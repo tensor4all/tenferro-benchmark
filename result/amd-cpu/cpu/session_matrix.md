@@ -1,11 +1,11 @@
 # CPU shared-session matrix results
 
-Raw data and provenance: `data/results/amd-cpu/cpu/session_matrix/20261127_191419`.
+Raw data and provenance: `data/results/amd-cpu/cpu/session_matrix/20261128_190024`.
 
 ### run_t1
 
 ```yaml
-timestamp: '2026-11-27T19:14:19Z'
+timestamp: '2026-11-28T19:00:24Z'
 tenferro_rs:
   path: extern/tenferro-rs
   commit: 1ba9f33521691170c763dfce9b6c9bb56ca523c2
@@ -15,7 +15,7 @@ tenferro_rs:
   resolved_path: /workspaces/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /workspaces/tenferro-benchmark
-  commit: 7da876a214acb65eb9ea099adef67b41ef8efc98
+  commit: d6cec71db99b06c18cedb6c1ed29639e47bfa54f
   dirty: false
 collection:
   command: 'BENCH_COMMAND_BUDGET_SECONDS=300 BENCHMARK_TARGET_PROFILE=amd-cpu /workspaces/tenferro-benchmark/scripts/run_cpu_session.sh
@@ -33,7 +33,7 @@ collection:
 ### run_t4
 
 ```yaml
-timestamp: '2026-11-27T19:14:52Z'
+timestamp: '2026-11-28T19:00:54Z'
 tenferro_rs:
   path: extern/tenferro-rs
   commit: 1ba9f33521691170c763dfce9b6c9bb56ca523c2
@@ -43,7 +43,7 @@ tenferro_rs:
   resolved_path: /workspaces/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /workspaces/tenferro-benchmark
-  commit: 7da876a214acb65eb9ea099adef67b41ef8efc98
+  commit: d6cec71db99b06c18cedb6c1ed29639e47bfa54f
   dirty: false
 collection:
   command: 'BENCH_COMMAND_BUDGET_SECONDS=300 BENCHMARK_TARGET_PROFILE=amd-cpu /workspaces/tenferro-benchmark/scripts/run_cpu_session.sh
@@ -61,14 +61,14 @@ collection:
 ## Case status
 
 - Manifest: `cpu/session_matrix` version 5, coverage `quick`, effort `standard`
-- Expected 86, selected 86, executed 86, unsupported 0, failed 0, skipped 0, missing 0, noisy 4.
+- Expected 86, selected 86, executed 86, unsupported 0, failed 0, skipped 0, missing 0, noisy 7.
 - Complete: **yes** — only executed cases count as covered; unsupported, skipped, failed, missing and unselected cases never do.
 
 | expected | selected | executed | unsupported | failed | skipped | missing | noisy |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 86 | 86 | 86 | 0 | 0 | 0 | 0 | 4 |
+| 86 | 86 | 86 | 0 | 0 | 0 | 0 | 7 |
 
-- Noisy: `bdot_f64_b1024_m4n4k4_canonical_into_auto[faer]@t4`, `chain3_f64_n4_einsum_alloc[faer]@t4`, `stream_f64_fresh_len32_einsum_alloc[faer]@t4`, `stream_f64_strides_len32_einsum_alloc[faer]@t4`
+- Noisy: `matmul_n4_count1024[pytorch]@t1`, `matmul_n16_count1024[faer]@t1`, `beinsum_f64_b1024_m4n4k4_direct_into_auto[faer]@t4`, `hadamard_f64_m64n64_dot_alloc[faer]@t4`, `hadamard_f64_m64n64_einsum_alloc[faer]@t4`, `chain3_f64_n4_einsum_alloc[faer]@t4`, `stream_f64_mixed_len32_einsum_alloc[faer]@t4`
 
 ## Loop of independent small calls
 
@@ -80,46 +80,46 @@ This independent-call loop lane uses concrete Tensor routes. Borrowed eager-sess
 
 | Case ID | Operation | Matrix | Operations | Threads | Provider | Route | Execution mode | Median total ms | IQR total ms | Median ns/op | CoV | Check |
 |---|---|---|---:|---:|---|---|---|---:|---:|---:|---:|---|
-| matmul_n16_count1024 | matmul | n16 | 1024 | 1 | faer | shared-session | not applicable | 2.77 | 0.06 | 2705.08 | 2.0% | passed |
-| matmul_n16_count1024 | matmul | n16 | 1024 | 1 | pytorch | shared-session | not applicable | 2.36 | 0.08 | 2304.69 | 3.9% | passed |
-| matmul_n16_count1024 | matmul | n16 | 1024 | 4 | faer | shared-session | not applicable | 3.29 | 0.13 | 3212.89 | 2.7% | passed |
-| matmul_n16_count1024 | matmul | n16 | 1024 | 4 | pytorch | shared-session | not applicable | 2.44 | 0.03 | 2382.81 | 5.1% | passed |
-| matmul_n2_count1024 | matmul | n2 | 1024 | 1 | faer | shared-session | not applicable | 2.36 | 0.02 | 2304.69 | 1.6% | passed |
-| matmul_n2_count1024 | matmul | n2 | 1024 | 1 | pytorch | shared-session | not applicable | 1.35 | 0.06 | 1318.36 | 7.3% | passed |
-| matmul_n2_count1024 | matmul | n2 | 1024 | 4 | faer | shared-session | not applicable | 2.81 | 0.01 | 2744.14 | 2.8% | passed |
-| matmul_n2_count1024 | matmul | n2 | 1024 | 4 | pytorch | shared-session | not applicable | 1.35 | 0.04 | 1318.36 | 7.6% | passed |
-| matmul_n32_count1024 | matmul | n32 | 1024 | 1 | faer | shared-session | not applicable | 5.35 | 0.09 | 5224.61 | 1.2% | passed |
-| matmul_n32_count1024 | matmul | n32 | 1024 | 1 | pytorch | shared-session | not applicable | 4.16 | 0.04 | 4062.50 | 2.6% | passed |
-| matmul_n32_count1024 | matmul | n32 | 1024 | 4 | faer | shared-session | not applicable | 9.05 | 0.18 | 8837.89 | 1.3% | passed |
-| matmul_n32_count1024 | matmul | n32 | 1024 | 4 | pytorch | shared-session | not applicable | 4.16 | 0.04 | 4062.50 | 2.7% | passed |
-| matmul_n4_count1024 | matmul | n4 | 1024 | 1 | faer | shared-session | not applicable | 2.42 | 0.02 | 2363.28 | 0.9% | passed |
-| matmul_n4_count1024 | matmul | n4 | 1024 | 1 | pytorch | shared-session | not applicable | 1.46 | 0.11 | 1425.78 | 7.8% | passed |
-| matmul_n4_count1024 | matmul | n4 | 1024 | 4 | faer | shared-session | not applicable | 2.81 | 0.01 | 2744.14 | 1.1% | passed |
-| matmul_n4_count1024 | matmul | n4 | 1024 | 4 | pytorch | shared-session | not applicable | 1.49 | 0.05 | 1455.08 | 7.9% | passed |
-| matmul_n8_count1024 | matmul | n8 | 1024 | 1 | faer | shared-session | not applicable | 2.46 | 0.02 | 2402.34 | 0.5% | passed |
-| matmul_n8_count1024 | matmul | n8 | 1024 | 1 | pytorch | shared-session | not applicable | 1.53 | 0.03 | 1494.14 | 6.4% | passed |
-| matmul_n8_count1024 | matmul | n8 | 1024 | 4 | faer | shared-session | not applicable | 2.85 | 0.01 | 2783.20 | 0.6% | passed |
-| matmul_n8_count1024 | matmul | n8 | 1024 | 4 | pytorch | shared-session | not applicable | 1.59 | 0.03 | 1552.73 | 7.0% | passed |
-| solve_n16_count1024 | solve | n16 | 1024 | 1 | faer | shared-session | not applicable | 4.30 | 0.12 | 4199.22 | 2.0% | passed |
-| solve_n16_count1024 | solve | n16 | 1024 | 1 | pytorch | shared-session | not applicable | 17.11 | 0.43 | 16708.98 | 1.9% | passed |
-| solve_n16_count1024 | solve | n16 | 1024 | 4 | faer | shared-session | not applicable | 4.79 | 0.09 | 4677.73 | 3.4% | passed |
-| solve_n16_count1024 | solve | n16 | 1024 | 4 | pytorch | shared-session | not applicable | 16.58 | 0.13 | 16191.41 | 1.3% | passed |
-| solve_n2_count1024 | solve | n2 | 1024 | 1 | faer | shared-session | not applicable | 1.39 | 0.03 | 1357.42 | 1.3% | passed |
-| solve_n2_count1024 | solve | n2 | 1024 | 1 | pytorch | shared-session | not applicable | 12.48 | 0.21 | 12187.50 | 1.2% | passed |
-| solve_n2_count1024 | solve | n2 | 1024 | 4 | faer | shared-session | not applicable | 1.88 | 0.02 | 1835.94 | 0.8% | passed |
-| solve_n2_count1024 | solve | n2 | 1024 | 4 | pytorch | shared-session | not applicable | 12.53 | 0.18 | 12236.33 | 3.9% | passed |
-| solve_n32_count1024 | solve | n32 | 1024 | 1 | faer | shared-session | not applicable | 13.23 | 0.66 | 12919.92 | 7.1% | passed |
-| solve_n32_count1024 | solve | n32 | 1024 | 1 | pytorch | shared-session | not applicable | 25.18 | 0.28 | 24589.84 | 1.0% | passed |
-| solve_n32_count1024 | solve | n32 | 1024 | 4 | faer | shared-session | not applicable | 17.13 | 0.18 | 16728.52 | 1.1% | passed |
-| solve_n32_count1024 | solve | n32 | 1024 | 4 | pytorch | shared-session | not applicable | 25.27 | 0.07 | 24677.73 | 0.7% | passed |
-| solve_n4_count1024 | solve | n4 | 1024 | 1 | faer | shared-session | not applicable | 1.48 | 0.02 | 1445.31 | 2.4% | passed |
-| solve_n4_count1024 | solve | n4 | 1024 | 1 | pytorch | shared-session | not applicable | 12.63 | 0.06 | 12333.98 | 2.9% | passed |
-| solve_n4_count1024 | solve | n4 | 1024 | 4 | faer | shared-session | not applicable | 1.96 | 0.06 | 1914.06 | 5.3% | passed |
-| solve_n4_count1024 | solve | n4 | 1024 | 4 | pytorch | shared-session | not applicable | 12.64 | 0.15 | 12343.75 | 1.6% | passed |
-| solve_n8_count1024 | solve | n8 | 1024 | 1 | faer | shared-session | not applicable | 2.04 | 0.04 | 1992.19 | 1.4% | passed |
-| solve_n8_count1024 | solve | n8 | 1024 | 1 | pytorch | shared-session | not applicable | 17.07 | 0.10 | 16669.92 | 2.0% | passed |
-| solve_n8_count1024 | solve | n8 | 1024 | 4 | faer | shared-session | not applicable | 2.53 | 0.07 | 2470.70 | 1.9% | passed |
-| solve_n8_count1024 | solve | n8 | 1024 | 4 | pytorch | shared-session | not applicable | 17.28 | 0.08 | 16875.00 | 0.6% | passed |
+| matmul_n16_count1024 | matmul | n16 | 1024 | 1 | faer | shared-session | not applicable | 1.25 | 0.20 | 1220.70 | 10.2% | passed |
+| matmul_n16_count1024 | matmul | n16 | 1024 | 1 | pytorch | shared-session | not applicable | 3.08 | 0.09 | 3007.81 | 5.9% | passed |
+| matmul_n16_count1024 | matmul | n16 | 1024 | 4 | faer | shared-session | not applicable | 1.77 | 0.07 | 1728.52 | 2.8% | passed |
+| matmul_n16_count1024 | matmul | n16 | 1024 | 4 | pytorch | shared-session | not applicable | 2.93 | 0.17 | 2861.33 | 6.4% | passed |
+| matmul_n2_count1024 | matmul | n2 | 1024 | 1 | faer | shared-session | not applicable | 0.97 | 0.01 | 947.27 | 1.1% | passed |
+| matmul_n2_count1024 | matmul | n2 | 1024 | 1 | pytorch | shared-session | not applicable | 1.69 | 0.08 | 1650.39 | 7.7% | passed |
+| matmul_n2_count1024 | matmul | n2 | 1024 | 4 | faer | shared-session | not applicable | 1.56 | 0.01 | 1523.44 | 0.6% | passed |
+| matmul_n2_count1024 | matmul | n2 | 1024 | 4 | pytorch | shared-session | not applicable | 1.61 | 0.12 | 1572.27 | 8.5% | passed |
+| matmul_n32_count1024 | matmul | n32 | 1024 | 1 | faer | shared-session | not applicable | 3.39 | 0.06 | 3310.55 | 1.7% | passed |
+| matmul_n32_count1024 | matmul | n32 | 1024 | 1 | pytorch | shared-session | not applicable | 6.59 | 0.18 | 6435.55 | 3.9% | passed |
+| matmul_n32_count1024 | matmul | n32 | 1024 | 4 | faer | shared-session | not applicable | 11.33 | 0.08 | 11064.45 | 0.5% | passed |
+| matmul_n32_count1024 | matmul | n32 | 1024 | 4 | pytorch | shared-session | not applicable | 7.38 | 0.15 | 7207.03 | 4.2% | passed |
+| matmul_n4_count1024 | matmul | n4 | 1024 | 1 | faer | shared-session | not applicable | 0.96 | 0.01 | 937.50 | 1.1% | passed |
+| matmul_n4_count1024 | matmul | n4 | 1024 | 1 | pytorch | shared-session | not applicable | 1.58 | 0.07 | 1542.97 | 11.0% | passed |
+| matmul_n4_count1024 | matmul | n4 | 1024 | 4 | faer | shared-session | not applicable | 1.51 | 0.02 | 1474.61 | 1.1% | passed |
+| matmul_n4_count1024 | matmul | n4 | 1024 | 4 | pytorch | shared-session | not applicable | 1.60 | 0.12 | 1562.50 | 7.8% | passed |
+| matmul_n8_count1024 | matmul | n8 | 1024 | 1 | faer | shared-session | not applicable | 1.04 | 0.05 | 1015.62 | 3.8% | passed |
+| matmul_n8_count1024 | matmul | n8 | 1024 | 1 | pytorch | shared-session | not applicable | 1.89 | 0.09 | 1845.70 | 6.0% | passed |
+| matmul_n8_count1024 | matmul | n8 | 1024 | 4 | faer | shared-session | not applicable | 1.52 | 0.04 | 1484.38 | 2.7% | passed |
+| matmul_n8_count1024 | matmul | n8 | 1024 | 4 | pytorch | shared-session | not applicable | 1.86 | 0.12 | 1816.41 | 8.8% | passed |
+| solve_n16_count1024 | solve | n16 | 1024 | 1 | faer | shared-session | not applicable | 2.97 | 0.08 | 2900.39 | 2.8% | passed |
+| solve_n16_count1024 | solve | n16 | 1024 | 1 | pytorch | shared-session | not applicable | 12.43 | 0.30 | 12138.67 | 1.9% | passed |
+| solve_n16_count1024 | solve | n16 | 1024 | 4 | faer | shared-session | not applicable | 3.74 | 0.24 | 3652.34 | 3.7% | passed |
+| solve_n16_count1024 | solve | n16 | 1024 | 4 | pytorch | shared-session | not applicable | 12.47 | 0.31 | 12177.73 | 2.0% | passed |
+| solve_n2_count1024 | solve | n2 | 1024 | 1 | faer | shared-session | not applicable | 1.01 | 0.01 | 986.33 | 0.7% | passed |
+| solve_n2_count1024 | solve | n2 | 1024 | 1 | pytorch | shared-session | not applicable | 9.87 | 0.36 | 9638.67 | 2.5% | passed |
+| solve_n2_count1024 | solve | n2 | 1024 | 4 | faer | shared-session | not applicable | 1.57 | 0.01 | 1533.20 | 2.5% | passed |
+| solve_n2_count1024 | solve | n2 | 1024 | 4 | pytorch | shared-session | not applicable | 9.64 | 0.32 | 9414.06 | 2.3% | passed |
+| solve_n32_count1024 | solve | n32 | 1024 | 1 | faer | shared-session | not applicable | 8.46 | 0.27 | 8261.72 | 1.8% | passed |
+| solve_n32_count1024 | solve | n32 | 1024 | 1 | pytorch | shared-session | not applicable | 20.71 | 0.22 | 20224.61 | 0.8% | passed |
+| solve_n32_count1024 | solve | n32 | 1024 | 4 | faer | shared-session | not applicable | 16.44 | 0.32 | 16054.69 | 1.4% | passed |
+| solve_n32_count1024 | solve | n32 | 1024 | 4 | pytorch | shared-session | not applicable | 28.24 | 0.38 | 27578.12 | 3.4% | passed |
+| solve_n4_count1024 | solve | n4 | 1024 | 1 | faer | shared-session | not applicable | 1.13 | 0.01 | 1103.52 | 1.2% | passed |
+| solve_n4_count1024 | solve | n4 | 1024 | 1 | pytorch | shared-session | not applicable | 10.05 | 0.18 | 9814.45 | 1.7% | passed |
+| solve_n4_count1024 | solve | n4 | 1024 | 4 | faer | shared-session | not applicable | 1.65 | 0.01 | 1611.33 | 0.7% | passed |
+| solve_n4_count1024 | solve | n4 | 1024 | 4 | pytorch | shared-session | not applicable | 9.84 | 0.24 | 9609.38 | 1.9% | passed |
+| solve_n8_count1024 | solve | n8 | 1024 | 1 | faer | shared-session | not applicable | 1.50 | 0.02 | 1464.84 | 0.8% | passed |
+| solve_n8_count1024 | solve | n8 | 1024 | 1 | pytorch | shared-session | not applicable | 9.93 | 0.24 | 9697.27 | 2.0% | passed |
+| solve_n8_count1024 | solve | n8 | 1024 | 4 | faer | shared-session | not applicable | 2.10 | 0.03 | 2050.78 | 1.1% | passed |
+| solve_n8_count1024 | solve | n8 | 1024 | 4 | pytorch | shared-session | not applicable | 10.58 | 0.14 | 10332.03 | 1.2% | passed |
 
 ## One-operation batched routes (tenferro-rs #1946 B2)
 
@@ -127,36 +127,36 @@ One public call per operation; many operations per wall-clock interval (calibrat
 
 | Case ID | Route (path / output / repr / layout) | Policy | Dtype | Batch×m×n×k | Threads | Workers | Ops/sample | Median ns/op | IQR ns/op | CoV | Status |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|
-| bdot_f64_b1024_m4n4k4_canonical_alloc_auto | concrete / allocating / view / canonical-copy | auto | f64 | 1024×4×4×4 | 1 | 1 | 3 | 281863.33 | 2404.50 | 0.7% | passed |
-| bdot_f64_b1024_m4n4k4_canonical_alloc_auto | concrete / allocating / view / canonical-copy | auto | f64 | 1024×4×4×4 | 4 | 4 | 7 | 123135.00 | 1346.64 | 1.5% | passed |
-| bdot_f64_b1024_m4n4k4_canonical_into_auto | concrete / reused / view / canonical-copy | auto | f64 | 1024×4×4×4 | 1 | 1 | 7 | 126772.86 | 1104.07 | 0.7% | passed |
-| bdot_f64_b1024_m4n4k4_canonical_into_auto | concrete / reused / view / canonical-copy | auto | f64 | 1024×4×4×4 | 4 | 4 | 13 | 54752.77 | 1113.15 | 13.8% | passed (NOISY) |
-| bdot_f64_b1024_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 3 | 267277.00 | 2680.33 | 1.1% | passed |
-| bdot_f64_b1024_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 8 | 95707.38 | 1410.25 | 2.4% | passed |
-| bdot_f64_b1024_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 15 | 49195.20 | 925.33 | 1.4% | passed |
-| bdot_f64_b1024_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 21 | 24300.24 | 453.14 | 1.1% | passed |
-| bdot_f64_b16_m64n64k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 16×64×64×64 | 1 | 1 | 4 | 122842.25 | 2771.38 | 2.2% | passed |
-| bdot_f64_b16_m64n64k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 16×64×64×64 | 4 | 4 | 4 | 181763.50 | 4632.62 | 2.5% | passed |
-| bdot_f64_b16_m64n64k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 16×64×64×64 | 1 | 1 | 4 | 118965.25 | 4969.12 | 2.7% | passed |
-| bdot_f64_b16_m64n64k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 16×64×64×64 | 4 | 4 | 3 | 171921.00 | 7121.83 | 3.7% | passed |
-| bdot_f64_b64_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×4×4×4 | 1 | 1 | 28 | 18299.14 | 554.09 | 2.5% | passed |
-| bdot_f64_b64_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×4×4×4 | 4 | 4 | 31 | 19083.94 | 2145.98 | 8.9% | passed |
-| bdot_f64_b64_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×4×4×4 | 1 | 1 | 137 | 4098.42 | 103.85 | 3.3% | passed |
-| bdot_f64_b64_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×4×4×4 | 4 | 4 | 111 | 5266.36 | 654.81 | 6.9% | passed |
-| bdot_f64_b64_m64n1k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×64×1×64 | 1 | 1 | 8 | 78305.12 | 4191.94 | 3.9% | passed |
-| bdot_f64_b64_m64n1k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×64×1×64 | 4 | 4 | 17 | 31642.76 | 829.47 | 1.6% | passed |
-| bdot_f64_b64_m64n1k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×64×1×64 | 1 | 1 | 9 | 69767.11 | 2161.28 | 3.3% | passed |
-| bdot_f64_b64_m64n1k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×64×1×64 | 4 | 4 | 23 | 27286.65 | 645.91 | 3.9% | passed |
-| beinsum_f64_b1024_m4n4k4_direct_alloc_auto | concrete-einsum / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 3 | 266431.00 | 4818.00 | 1.2% | passed |
-| beinsum_f64_b1024_m4n4k4_direct_alloc_auto | concrete-einsum / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 8 | 98761.88 | 1278.38 | 1.0% | passed |
-| beinsum_f64_b1024_m4n4k4_direct_into_auto | concrete-einsum / reused / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 15 | 50428.47 | 1167.77 | 1.7% | passed |
-| beinsum_f64_b1024_m4n4k4_direct_into_auto | concrete-einsum / reused / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 23 | 25170.22 | 898.91 | 2.3% | passed |
-| chain3_f64_n4_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×4×4×4 | 1 | 1 | 26 | 24487.92 | 937.73 | 6.7% | passed |
-| chain3_f64_n4_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×4×4×4 | 4 | 4 | 20 | 29858.70 | 5678.35 | 10.6% | passed (NOISY) |
-| hadamard_f64_m64n64_dot_alloc | concrete / allocating / owned / direct | auto | f64 | 1×64×64×1 | 1 | 1 | 165 | 3153.42 | 256.88 | 6.4% | passed |
-| hadamard_f64_m64n64_dot_alloc | concrete / allocating / owned / direct | auto | f64 | 1×64×64×1 | 4 | 4 | 139 | 3455.77 | 538.82 | 9.0% | passed |
-| hadamard_f64_m64n64_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×64×64×1 | 1 | 1 | 57 | 10505.25 | 420.93 | 2.5% | passed |
-| hadamard_f64_m64n64_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×64×64×1 | 4 | 4 | 42 | 12652.57 | 1935.64 | 8.9% | passed |
+| bdot_f64_b1024_m4n4k4_canonical_alloc_auto | concrete / allocating / view / canonical-copy | auto | f64 | 1024×4×4×4 | 1 | 1 | 9 | 91943.00 | 1105.06 | 0.9% | passed |
+| bdot_f64_b1024_m4n4k4_canonical_alloc_auto | concrete / allocating / view / canonical-copy | auto | f64 | 1024×4×4×4 | 4 | 4 | 15 | 52822.33 | 570.17 | 1.1% | passed |
+| bdot_f64_b1024_m4n4k4_canonical_into_auto | concrete / reused / view / canonical-copy | auto | f64 | 1024×4×4×4 | 1 | 1 | 12 | 77971.50 | 528.29 | 1.4% | passed |
+| bdot_f64_b1024_m4n4k4_canonical_into_auto | concrete / reused / view / canonical-copy | auto | f64 | 1024×4×4×4 | 4 | 4 | 17 | 45540.47 | 457.12 | 1.7% | passed |
+| bdot_f64_b1024_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 13 | 67678.08 | 789.62 | 1.0% | passed |
+| bdot_f64_b1024_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 14 | 40231.14 | 627.00 | 1.2% | passed |
+| bdot_f64_b1024_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 15 | 32367.40 | 917.00 | 2.1% | passed |
+| bdot_f64_b1024_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 25 | 21900.88 | 1016.88 | 6.3% | passed |
+| bdot_f64_b16_m64n64k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 16×64×64×64 | 1 | 1 | 6 | 79152.33 | 1047.33 | 1.3% | passed |
+| bdot_f64_b16_m64n64k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 16×64×64×64 | 4 | 4 | 5 | 87694.00 | 3201.70 | 2.0% | passed |
+| bdot_f64_b16_m64n64k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 16×64×64×64 | 1 | 1 | 7 | 77362.00 | 992.21 | 1.4% | passed |
+| bdot_f64_b16_m64n64k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 16×64×64×64 | 4 | 4 | 5 | 88200.80 | 2692.90 | 3.0% | passed |
+| bdot_f64_b64_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×4×4×4 | 1 | 1 | 72 | 5107.57 | 232.43 | 3.1% | passed |
+| bdot_f64_b64_m4n4k4_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×4×4×4 | 4 | 4 | 37 | 7770.97 | 166.46 | 6.3% | passed |
+| bdot_f64_b64_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×4×4×4 | 1 | 1 | 192 | 2900.34 | 42.33 | 1.2% | passed |
+| bdot_f64_b64_m4n4k4_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×4×4×4 | 4 | 4 | 111 | 4157.96 | 68.79 | 6.0% | passed |
+| bdot_f64_b64_m64n1k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×64×1×64 | 1 | 1 | 14 | 30246.29 | 673.89 | 1.5% | passed |
+| bdot_f64_b64_m64n1k64_direct_alloc_auto | concrete / allocating / owned / direct | auto | f64 | 64×64×1×64 | 4 | 4 | 14 | 25315.36 | 1133.43 | 2.5% | passed |
+| bdot_f64_b64_m64n1k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×64×1×64 | 1 | 1 | 13 | 46644.54 | 1299.27 | 1.9% | passed |
+| bdot_f64_b64_m64n1k64_direct_into_auto | concrete / reused / owned / direct | auto | f64 | 64×64×1×64 | 4 | 4 | 18 | 25365.39 | 1107.75 | 3.4% | passed |
+| beinsum_f64_b1024_m4n4k4_direct_alloc_auto | concrete-einsum / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 9 | 69509.78 | 2031.33 | 3.1% | passed |
+| beinsum_f64_b1024_m4n4k4_direct_alloc_auto | concrete-einsum / allocating / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 13 | 42262.69 | 1065.77 | 9.6% | passed |
+| beinsum_f64_b1024_m4n4k4_direct_into_auto | concrete-einsum / reused / owned / direct | auto | f64 | 1024×4×4×4 | 1 | 1 | 19 | 31250.05 | 670.47 | 1.2% | passed |
+| beinsum_f64_b1024_m4n4k4_direct_into_auto | concrete-einsum / reused / owned / direct | auto | f64 | 1024×4×4×4 | 4 | 4 | 7 | 22513.43 | 1433.57 | 23.4% | passed (NOISY) |
+| chain3_f64_n4_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×4×4×4 | 1 | 1 | 18 | 15730.00 | 597.00 | 3.3% | passed |
+| chain3_f64_n4_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×4×4×4 | 4 | 4 | 28 | 21902.14 | 4428.16 | 12.2% | passed (NOISY) |
+| hadamard_f64_m64n64_dot_alloc | concrete / allocating / owned / direct | auto | f64 | 1×64×64×1 | 1 | 1 | 242 | 1792.49 | 99.63 | 5.2% | passed |
+| hadamard_f64_m64n64_dot_alloc | concrete / allocating / owned / direct | auto | f64 | 1×64×64×1 | 4 | 4 | 161 | 2728.21 | 450.61 | 10.2% | passed (NOISY) |
+| hadamard_f64_m64n64_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×64×64×1 | 1 | 1 | 88 | 6741.93 | 163.36 | 1.5% | passed |
+| hadamard_f64_m64n64_einsum_alloc | concrete-einsum / allocating / owned / direct | auto | f64 | 1×64×64×1 | 4 | 4 | 61 | 9687.64 | 2022.01 | 13.0% | passed (NOISY) |
 
 ## Whole shape-sequence public-call diagnostics
 
@@ -164,22 +164,22 @@ One sample is the entire ordered sequence, with required planning/cache lookup i
 
 | Case | Provider | Threads | Calls/sequence | Median sequence ms | IQR ms | p90 ms | Maximum ms | CoV | Status |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| stream_f64_fixed_len32_einsum_alloc | faer | 1 | 32 | 0.13 | 0.00 | 0.140 | 0.151 | 4.4% | passed |
-| stream_f64_mixed_len32_einsum_alloc | faer | 1 | 32 | 0.13 | 0.00 | 0.149 | 0.173 | 8.3% | passed |
-| stream_f64_fresh_len32_einsum_alloc | faer | 1 | 32 | 0.27 | 0.02 | 0.296 | 0.336 | 8.2% | passed |
-| stream_f64_strides_len32_einsum_alloc | faer | 1 | 32 | 0.23 | 0.00 | 0.237 | 0.242 | 2.2% | passed |
-| eager_stream_f64_fixed_len128_einsum3_alloc | faer | 1 | 128 | 1.54 | 0.02 | 1.554 | 1.562 | 0.8% | passed |
-| eager_stream_f64_mixed_len128_einsum3_alloc | faer | 1 | 128 | 1.45 | 0.04 | 1.548 | 1.559 | 2.8% | passed |
-| eager_stream_f64_fresh_len128_einsum3_alloc | faer | 1 | 128 | 4.90 | 0.21 | 5.004 | 5.155 | 2.6% | passed |
-| eager_stream_f64_strides_len128_einsum3_alloc | faer | 1 | 128 | 1.90 | 0.07 | 1.971 | 2.146 | 4.4% | passed |
-| stream_f64_fixed_len32_einsum_alloc | faer | 4 | 32 | 0.18 | 0.00 | 0.196 | 0.203 | 9.4% | passed |
-| stream_f64_mixed_len32_einsum_alloc | faer | 4 | 32 | 0.18 | 0.01 | 0.195 | 0.197 | 7.8% | passed |
-| stream_f64_fresh_len32_einsum_alloc | faer | 4 | 32 | 0.30 | 0.07 | 0.352 | 0.358 | 11.3% | passed (NOISY; inconclusive) |
-| stream_f64_strides_len32_einsum_alloc | faer | 4 | 32 | 0.26 | 0.05 | 0.305 | 0.332 | 10.9% | passed (NOISY; inconclusive) |
-| eager_stream_f64_fixed_len128_einsum3_alloc | faer | 4 | 128 | 1.53 | 0.01 | 1.557 | 1.577 | 1.1% | passed |
-| eager_stream_f64_mixed_len128_einsum3_alloc | faer | 4 | 128 | 1.56 | 0.02 | 1.602 | 1.894 | 5.6% | passed |
-| eager_stream_f64_fresh_len128_einsum3_alloc | faer | 4 | 128 | 4.86 | 0.10 | 5.176 | 5.416 | 3.6% | passed |
-| eager_stream_f64_strides_len128_einsum3_alloc | faer | 4 | 128 | 1.93 | 0.04 | 2.030 | 2.057 | 2.5% | passed |
+| stream_f64_fixed_len32_einsum_alloc | faer | 1 | 32 | 0.06 | 0.00 | 0.065 | 0.065 | 2.5% | passed |
+| stream_f64_mixed_len32_einsum_alloc | faer | 1 | 32 | 0.07 | 0.00 | 0.073 | 0.093 | 9.2% | passed |
+| stream_f64_fresh_len32_einsum_alloc | faer | 1 | 32 | 0.15 | 0.01 | 0.170 | 0.180 | 8.1% | passed |
+| stream_f64_strides_len32_einsum_alloc | faer | 1 | 32 | 0.11 | 0.00 | 0.123 | 0.129 | 5.2% | passed |
+| eager_stream_f64_fixed_len128_einsum3_alloc | faer | 1 | 128 | 0.89 | 0.05 | 0.924 | 0.961 | 3.6% | passed |
+| eager_stream_f64_mixed_len128_einsum3_alloc | faer | 1 | 128 | 0.88 | 0.02 | 0.892 | 0.913 | 1.6% | passed |
+| eager_stream_f64_fresh_len128_einsum3_alloc | faer | 1 | 128 | 3.03 | 0.06 | 3.090 | 3.180 | 1.7% | passed |
+| eager_stream_f64_strides_len128_einsum3_alloc | faer | 1 | 128 | 1.07 | 0.05 | 1.128 | 1.307 | 5.8% | passed |
+| stream_f64_fixed_len32_einsum_alloc | faer | 4 | 32 | 0.11 | 0.00 | 0.110 | 0.118 | 2.4% | passed |
+| stream_f64_mixed_len32_einsum_alloc | faer | 4 | 32 | 0.12 | 0.00 | 0.128 | 1.699 | 182.0% | passed (NOISY; inconclusive) |
+| stream_f64_fresh_len32_einsum_alloc | faer | 4 | 32 | 0.22 | 0.01 | 0.228 | 0.232 | 4.1% | passed |
+| stream_f64_strides_len32_einsum_alloc | faer | 4 | 32 | 0.17 | 0.01 | 0.181 | 0.188 | 3.2% | passed |
+| eager_stream_f64_fixed_len128_einsum3_alloc | faer | 4 | 128 | 1.01 | 0.04 | 1.047 | 1.062 | 2.5% | passed |
+| eager_stream_f64_mixed_len128_einsum3_alloc | faer | 4 | 128 | 1.03 | 0.01 | 1.041 | 1.049 | 0.7% | passed |
+| eager_stream_f64_fresh_len128_einsum3_alloc | faer | 4 | 128 | 3.22 | 0.11 | 3.358 | 3.439 | 2.6% | passed |
+| eager_stream_f64_strides_len128_einsum3_alloc | faer | 4 | 128 | 1.20 | 0.02 | 1.226 | 1.238 | 1.3% | passed |
 
 ### Separate-process cache observations
 
@@ -199,25 +199,25 @@ Public EagerRuntime extension-store counters only. Provider GEMM-analysis/indexe
 Wall observations `wall_collection_t1.json`:
 ```json
 {
-  "latency_case_processes_seconds": 29.793825519000166,
-  "separate_cache_diagnostics_seconds": 0.38974345099995844,
-  "collection_total_seconds": 30.183569290000378
+  "latency_case_processes_seconds": 26.55270605899932,
+  "separate_cache_diagnostics_seconds": 0.29578995400061103,
+  "collection_total_seconds": 26.848496312999487
 }
 ```
 
 Wall observations `wall_collection_t4.json`:
 ```json
 {
-  "latency_case_processes_seconds": 30.334861280999576,
-  "separate_cache_diagnostics_seconds": 0.4129626140002074,
-  "collection_total_seconds": 30.74782409999989
+  "latency_case_processes_seconds": 27.142382232999807,
+  "separate_cache_diagnostics_seconds": 0.32026038599997264,
+  "collection_total_seconds": 27.46264280000014
 }
 ```
 
 Wall observations `wall_command.json`:
 ```json
 {
-  "command_seconds_through_collection": 70.688529363,
+  "command_seconds_through_collection": 63.20274315,
   "scope": "command startup through collection; excludes report rendering and publication",
   "budget_seconds": 300.0,
   "budget_status": "within_budget"
@@ -227,8 +227,8 @@ Wall observations `wall_command.json`:
 Wall observations `wall_phases.json`:
 ```json
 {
-  "build_and_checkout_seconds": 3.119095736,
-  "validation_metadata_and_collection_seconds": 67.508927309,
-  "command_before_report_seconds": 70.628023045
+  "build_and_checkout_seconds": 2.459450648,
+  "validation_metadata_and_collection_seconds": 60.692619359,
+  "command_before_report_seconds": 63.152070007
 }
 ```
