@@ -3,7 +3,7 @@
 - Target profile: `mac-cpu`
 - Suite: `cpu/permutation`
 - Suite file: `benchmarks/cpu/permutation.yaml`
-- Timestamp: `2026-11-28T19:06:11.366508+00:00`
+- Timestamp: `2026-11-29T18:54:35.721668+00:00`
 - tenferro-rs commit: `1ba9f33521691170c763dfce9b6c9bb56ca523c2`
 
 ## CPU Information
@@ -16,7 +16,7 @@
 - Cores per socket: `3`
 - Threads per core: `1`
 - NUMA nodes: `1`
-- Performance levels: `Standard: 3 physical / 3 logical (L1i 128 KiB, L1d 64 KiB, L2 4 MiB, 3 CPUs/L2)`
+- Performance levels: `Standard: 3 physical / 3 logical (L1i 192 KiB, L1d 128 KiB, L2 12 MiB, 3 CPUs/L2)`
 - Python platform: `macOS-26.7.2-arm64-arm-64bit-Mach-O`
 - Container: `none`
 
@@ -30,16 +30,16 @@ Median (p25 / p75) in ms. Missing backends are shown as `-`; the fastest backend
 
 | pattern | label | tenferro-rs (ms) | HPTT (ms) | strided-rs (ms) | Julia Base (ms) | Strided.jl (ms) | memcpy (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | **10.299 (9.896 / 10.605)** | skipped (rebuild with --features hptt) | 10.998 (10.465 / 11.865) | 17.812 (15.208 / 21.240) | 18.175 (15.264 / 19.501) | - |
-| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | **8.566 (8.207 / 8.953)** | - | - | 10.067 (9.231 / 10.810) |
-| `reverse_15d_3` | 15D 3^15 reverse | 34.360 (33.547 / 35.101) | skipped (rebuild with --features hptt) | **31.458 (31.189 / 32.833)** | 141.334 (124.736 / 151.479) | 39.632 (33.430 / 45.379) | - |
-| `reverse_23d_2` | 23D 2^23 reverse | **23.452 (22.906 / 24.672)** | skipped (rebuild with --features hptt) | 25.999 (25.780 / 26.664) | 120.825 (97.643 / 131.402) | 32.824 (25.032 / 36.286) | - |
-| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | 8654.682 (6442.168 / 10167.545) | skipped (rebuild with --features hptt) | 4557.631 (3749.843 / 8837.841) | **4020.154 (3201.706 / 5156.360)** | 9716.723 (6182.316 / 11594.306) | - |
-| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | **9.443 (8.530 / 10.192)** | skipped (rebuild with --features hptt) | 10.644 (10.209 / 12.044) | 24.165 (20.571 / 27.971) | 17.016 (13.366 / 19.935) | - |
-| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | **14.793 (14.678 / 15.645)** | - | 18.274 (16.773 / 19.772) | 246.318 (220.535 / 287.334) | 21.253 (19.442 / 22.166) | - |
-| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | **6.690 (6.428 / 7.369)** | skipped (rebuild with --features hptt) | 10.960 (10.217 / 12.040) | 15.989 (15.104 / 16.549) | 8.098 (7.962 / 8.477) | - |
-| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | 23.391 (19.854 / 27.171) | skipped (rebuild with --features hptt) | 22.952 (21.923 / 24.443) | **18.248 (18.066 / 18.554)** | 19.253 (18.827 / 20.053) | - |
-| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | **32.281 (29.854 / 44.994)** | skipped (rebuild with --features hptt) | 36.123 (32.366 / 47.221) | 281.018 (269.846 / 294.736) | 38.870 (37.684 / 40.887) | - |
+| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | **11.632 (11.307 / 12.540)** | skipped (rebuild with --features hptt) | 12.832 (12.090 / 14.245) | 13.993 (12.307 / 16.919) | 12.881 (12.073 / 13.206) | - |
+| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | 8.247 (7.566 / 9.124) | - | - | **8.190 (8.101 / 9.355)** |
+| `reverse_15d_3` | 15D 3^15 reverse | 55.111 (50.054 / 59.525) | skipped (rebuild with --features hptt) | 39.847 (37.771 / 42.312) | 116.972 (112.422 / 125.967) | **22.315 (21.512 / 22.976)** | - |
+| `reverse_23d_2` | 23D 2^23 reverse | 45.085 (41.954 / 49.417) | skipped (rebuild with --features hptt) | 28.478 (27.775 / 28.822) | 67.687 (64.946 / 72.860) | **24.255 (23.276 / 26.473)** | - |
+| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | 7311.524 (6705.184 / 9103.782) | skipped (rebuild with --features hptt) | 5427.640 (3126.368 / 6681.467) | **4668.302 (4123.207 / 7257.756)** | 8030.755 (6944.496 / 9724.382) | - |
+| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | 12.827 (11.357 / 16.210) | skipped (rebuild with --features hptt) | 13.443 (12.956 / 14.808) | 16.542 (16.243 / 16.670) | **10.613 (10.314 / 10.664)** | - |
+| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | **16.714 (15.154 / 18.732)** | - | 22.001 (20.640 / 26.103) | 195.155 (192.321 / 197.451) | 17.013 (16.673 / 17.727) | - |
+| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | **7.126 (6.985 / 7.384)** | skipped (rebuild with --features hptt) | 9.775 (9.524 / 10.064) | 19.997 (18.926 / 22.231) | 9.352 (8.904 / 10.373) | - |
+| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | 18.409 (17.683 / 24.538) | skipped (rebuild with --features hptt) | 21.466 (20.517 / 21.951) | **17.716 (17.304 / 18.139)** | 18.249 (17.293 / 18.813) | - |
+| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | **23.197 (22.841 / 24.273)** | skipped (rebuild with --features hptt) | 27.188 (26.563 / 28.209) | 238.310 (230.263 / 247.072) | 41.159 (34.709 / 46.250) | - |
 
 ## Threads: 4
 
@@ -47,13 +47,13 @@ Median (p25 / p75) in ms. Missing backends are shown as `-`; the fastest backend
 
 | pattern | label | tenferro-rs (ms) | HPTT (ms) | strided-rs (ms) | Julia Base (ms) | Strided.jl (ms) | memcpy (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | **8.904 (8.691 / 9.160)** | skipped (rebuild with --features hptt) | 10.193 (10.072 / 10.354) | 18.674 (15.308 / 21.950) | 11.182 (10.155 / 11.887) | - |
-| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | **13.400 (12.088 / 16.339)** | - | - | 15.777 (12.604 / 16.707) |
-| `reverse_15d_3` | 15D 3^15 reverse | 27.132 (25.912 / 29.081) | skipped (rebuild with --features hptt) | 26.299 (25.007 / 30.198) | 197.411 (176.716 / 215.964) | **23.978 (18.481 / 26.362)** | - |
-| `reverse_23d_2` | 23D 2^23 reverse | 41.184 (36.096 / 53.749) | skipped (rebuild with --features hptt) | **18.782 (18.063 / 22.778)** | 92.178 (81.906 / 114.689) | 24.289 (19.357 / 25.645) | - |
-| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | 12121.694 (6244.140 / 14150.712) | skipped (rebuild with --features hptt) | **6006.201 (5609.733 / 6755.165)** | 9564.638 (8007.440 / 11416.346) | 8117.141 (6456.694 / 10925.252) | - |
-| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | **9.012 (8.939 / 9.176)** | skipped (rebuild with --features hptt) | 11.717 (11.179 / 12.354) | 21.912 (18.544 / 25.408) | 13.295 (12.085 / 14.160) | - |
-| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | **10.804 (10.473 / 12.832)** | - | 13.836 (13.549 / 14.191) | 289.567 (242.008 / 309.054) | 14.633 (12.688 / 15.219) | - |
-| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | 10.200 (7.943 / 12.444) | skipped (rebuild with --features hptt) | **6.281 (5.860 / 7.312)** | 23.155 (20.881 / 27.732) | 7.974 (7.145 / 8.657) | - |
-| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | **14.356 (12.968 / 16.068)** | skipped (rebuild with --features hptt) | 17.542 (16.928 / 18.802) | 23.771 (21.485 / 25.123) | 15.293 (14.094 / 16.086) | - |
-| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | **17.553 (16.803 / 19.137)** | skipped (rebuild with --features hptt) | 21.034 (20.755 / 24.091) | 258.603 (252.741 / 264.943) | 33.110 (26.050 / 36.277) | - |
+| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | **7.590 (7.460 / 8.077)** | skipped (rebuild with --features hptt) | 9.669 (8.822 / 10.024) | 16.098 (14.208 / 17.736) | 12.552 (9.892 / 12.730) | - |
+| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | **8.508 (7.843 / 9.033)** | - | - | 9.543 (9.097 / 10.498) |
+| `reverse_15d_3` | 15D 3^15 reverse | 26.896 (23.303 / 33.099) | skipped (rebuild with --features hptt) | **14.983 (14.225 / 15.869)** | 121.654 (115.555 / 136.118) | 16.871 (15.888 / 17.816) | - |
+| `reverse_23d_2` | 23D 2^23 reverse | 29.921 (22.063 / 36.415) | skipped (rebuild with --features hptt) | 19.804 (17.322 / 23.291) | 70.829 (59.565 / 88.541) | **12.828 (11.278 / 14.676)** | - |
+| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | 10413.725 (4527.616 / 13450.034) | skipped (rebuild with --features hptt) | **3416.571 (3116.225 / 4208.200)** | 7955.645 (5900.210 / 8319.688) | 7111.288 (4529.716 / 8299.477) | - |
+| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | **8.443 (8.024 / 8.716)** | skipped (rebuild with --features hptt) | 10.131 (9.581 / 10.414) | 18.698 (17.427 / 19.736) | 11.204 (10.206 / 12.795) | - |
+| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | 13.298 (12.158 / 14.699) | - | 12.292 (11.724 / 12.972) | 182.044 (179.935 / 198.287) | **10.504 (10.078 / 10.645)** | - |
+| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | **3.534 (3.409 / 4.029)** | skipped (rebuild with --features hptt) | 6.685 (6.123 / 8.496) | 14.346 (13.211 / 14.932) | 4.804 (4.496 / 5.003) | - |
+| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | **12.078 (11.373 / 12.953)** | skipped (rebuild with --features hptt) | 15.210 (14.141 / 16.044) | 18.993 (18.588 / 19.955) | 14.009 (12.840 / 15.487) | - |
+| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | **16.144 (15.846 / 16.823)** | skipped (rebuild with --features hptt) | 17.123 (16.494 / 18.228) | 298.356 (284.111 / 327.872) | 27.402 (23.785 / 28.833) | - |
