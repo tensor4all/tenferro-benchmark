@@ -149,6 +149,10 @@ fn fixtures(op: &str) -> Result<Vec<Fixture>> {
             f("einsum_prepared_execute_into_n2", &[2, 2]),
             f("einsum_prepared_execute_into_n4", &[4, 4]),
         ],
+        // tenferro-rs#2769: the small-call floor measured against libtorch's
+        // `at::add_out` / `at::mm_out`, with owned operands and a caller output.
+        "owned_add" => vec![f("add_read_into_owned_n4", &[4, 4])],
+        "dot_general_into" => vec![f("dot_general_read_into_owned_n4", &[4, 4])],
         _ => return Err("unknown alloc counter op".into()),
     })
 }
@@ -187,7 +191,11 @@ fn host_into(
             .zip(x.iter().zip(y).zip(z))
             .for_each(|(o, ((&a, &b), &c))| *o = a * b + c),
         "concat" => concat_axis1_into(x, y, [fx.shape[0], fx.shape[1], fx.shape[2]], out),
-        "einsum_prepared" => matmul_into(x, y, fx.shape[0], out),
+        "einsum_prepared" | "dot_general_into" => matmul_into(x, y, fx.shape[0], out),
+        "owned_add" => out
+            .iter_mut()
+            .zip(x.iter().zip(y))
+            .for_each(|(o, (&a, &b))| *o = a + b),
         _ => unreachable!(),
     }
 }
@@ -393,6 +401,42 @@ fn session_op(
                     |s: &mut dyn Engine| <Tensor as CoreOps>::concatenate(&[&tx, &ty], 1, s);
                 check(data(&concat(s)?)?, want)?;
                 probe(label, bytes, timing, || Ok(concat(s)?))
+            }
+            "owned_add" => {
+                let mut dest =
+                    Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;
+                let mut step = || -> Result<()> {
+                    s.add_read_into(
+                        TensorRead::from_tensor(&tx),
+                        TensorRead::from_tensor(&ty),
+                        TensorWrite::Tensor(&mut dest),
+                    )?;
+                    Ok(())
+                };
+                step()?;
+                let probed = probe(label, bytes, timing, &mut step)?;
+                drop(step);
+                check(data(&dest)?, want)?;
+                Ok(probed)
+            }
+            "dot_general_into" => {
+                let config = matmul_config(&[1], &[0]);
+                let mut dest =
+                    Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;
+                let mut step = || -> Result<()> {
+                    s.dot_general_read_into(
+                        TensorRead::from_tensor(&tx),
+                        TensorRead::from_tensor(&ty),
+                        &config,
+                        TensorWrite::Tensor(&mut dest),
+                    )?;
+                    Ok(())
+                };
+                step()?;
+                let probed = probe(label, bytes, timing, &mut step)?;
+                drop(step);
+                check(data(&dest)?, want)?;
+                Ok(probed)
             }
             "einsum_prepared" => {
                 let plan = plan.as_ref().ok_or("missing einsum plan")?;

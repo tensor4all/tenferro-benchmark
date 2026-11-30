@@ -268,7 +268,7 @@ the adapter checks that original spelling and emits the correct summary ID.
 Unsupported explanations lost by old summaries are restored from raw notes.
 The overhead_smoke suite is collected once at 1T, with its own declared thread
 selection in the inventory; the other nightly suites use 1T and 4T. Its raw
-samples rebuild both ns/op and allocation counters. Eight steady-state rows
+samples rebuild both ns/op and allocation counters. Ten steady-state rows
 and two explicitly scoped session-entry diagnostics stay separate in Pages;
 this trend never gates. Filtered, legacy-scope or incomplete smoke runs cannot
 replace the standard nightly report.

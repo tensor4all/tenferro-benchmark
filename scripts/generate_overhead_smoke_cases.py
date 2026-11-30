@@ -153,6 +153,27 @@ ROWS = (
         None,
         "prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work)",
     ),
+    # tenferro-rs#2769: the two small-call floors that issue measures against
+    # libtorch's C++ `at::add_out` and `at::mm_out`, owned operands and a
+    # caller-owned output.
+    (
+        "owned_add_into_f64_n4",
+        "owned_add",
+        "add_read_into_owned_n4",
+        "owned_add_into_f64_counter",
+        ("tenferro-rs#2769", "tenferro-rs#2178"),
+        None,
+        "add_read_into, owned 4x4 operands, caller-owned output",
+    ),
+    (
+        "owned_dot_general_into_f64_n4",
+        "dot_general_into",
+        "dot_general_read_into_owned_n4",
+        "owned_dot_general_into_f64_counter",
+        ("tenferro-rs#2769", "tenferro-rs#2178"),
+        None,
+        "dot_general_read_into, owned 4x4 operands, caller-owned output",
+    ),
 )
 
 
@@ -197,12 +218,14 @@ def render(cases):
             "suite_id": SUITE_ID,
             "title": "CPU overhead smoke: ns/op and allocs/op trend (tenferro-rs #2178)",
             "description": (
-                "Ten small public tenferro-rs calls run on one thread, each reporting ns/op and "
-                "allocs/op for the nightly trend of the allocation-free provider APIs "
-                "(tenferro-rs #2178, tenferro-benchmark #197). allocs/op is the pooled steady "
-                "state of the matching cpu/perf_issues counter case; ns/op is a "
-                "reference indicator. Eight steady-state rows and two separately named runtime session-entry "
-                "diagnostics are reported in separate tables. No row gates."
+                f"{len(cases)} small public tenferro-rs calls run on one thread, each reporting "
+                "ns/op and allocs/op for the nightly trend of the allocation-free provider APIs "
+                "(tenferro-rs #2178, tenferro-rs #2769, tenferro-benchmark #197). allocs/op is "
+                "the pooled steady state of the matching cpu/perf_issues counter case; ns/op is "
+                f"a reference indicator. {sum(1 for c in cases if case_timing_scope(c) == STEADY_SCOPE)} "
+                "steady-state rows and "
+                f"{sum(1 for c in cases if case_timing_scope(c) == ENTRY_SCOPE)} separately named "
+                "runtime session-entry diagnostics are reported in separate tables. No row gates."
             ),
             "defaults": {
                 "device": {"kind": "cpu", "ordinal": 0},

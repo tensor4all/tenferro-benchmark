@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT / "data/instances/perf_issues.json"
 MANIFEST = ROOT / "benchmarks/cpu/manifests/perf_issues.yaml"
 SUITE = ROOT / "benchmarks/cpu/perf_issues.yaml"
-MANIFEST_VERSION = 27
+MANIFEST_VERSION = 28
 SUITE_ID = "cpu/perf_issues"
 
 GPU_INSTANCES = ROOT / "data/instances/gpu_perf_issues.json"
@@ -991,6 +991,21 @@ def cpu_umbrella_cases():
              threads=(1, 2), intent=f"{intent} Separate Rust allocator pass over 64 public calls "
              "after pool warmup, outputs dropped between calls; the host arm is a loop into a "
              "caller-owned buffer. Expected 0 once the allocation-free provider APIs are pinned.")
+    # tenferro-rs#2769: the small-call floor the libtorch comparison is about, with
+    # owned operands and a caller-owned output. One thread on purpose: the claim is
+    # per-call host cost, not throughput.
+    for cid, op, intent in (
+        ("owned_add_into_f64_counter", "owned_add",
+         "add_read_into with owned operands and a caller-owned 4x4 output, the small-add "
+         "floor compared with libtorch's at::add_out."),
+        ("owned_dot_general_into_f64_counter", "dot_general_into",
+         "dot_general_read_into with owned operands and a caller-owned 4x4 output, the "
+         "small-matmul floor compared with libtorch's at::mm_out."),
+    ):
+        pair(cid, "#2769", "alloc_counter", dict(op=op), scope="counter_diagnostic",
+             threads=(1,), intent=f"{intent} Separate Rust allocator pass over 64 public calls "
+             "after pool warmup, outputs dropped between calls; the host arm is a loop into a "
+             "caller-owned buffer. Expected 0 allocations.")
     return rows
 
 
