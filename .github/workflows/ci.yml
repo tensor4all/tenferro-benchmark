@@ -5,6 +5,11 @@ on:
     branches: [main]
   push:
     branches: [main]
+    # The PR run already validated the same tree, so a prose-only merge does
+    # not need a second full run. Anything a check reads besides Markdown
+    # (benchmarks/, data/, result/, scripts/, .devcontainer/) still runs.
+    paths-ignore:
+      - '**/*.md'
 
 permissions:
   contents: read

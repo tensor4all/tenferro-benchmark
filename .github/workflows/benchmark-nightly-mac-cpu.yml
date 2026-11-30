@@ -2,8 +2,10 @@ name: benchmark-nightly-mac-cpu
 
 on:
   schedule:
-    # 02:17 JST (17:17 UTC) every day; picked to avoid the :00/:30 herd.
-    - cron: "17 17 * * *"
+    # 02:17 JST Monday (Sunday 17:17 UTC), weekly: a shared hosted macOS
+    # runner is a noisy signal for the cost (#539). On-demand stays on
+    # workflow_dispatch.
+    - cron: "17 17 * * 0"
   workflow_dispatch:
     inputs:
       tenferro_ref:
