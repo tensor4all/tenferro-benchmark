@@ -40,8 +40,8 @@
       "identities_sha256": "937fa4f38cbbe98f0daf3b76ec98866622deaf707c1a6ef200270b7b8a10063e"
     },
     "cpu/overhead_smoke": {
-      "row_count": 10,
-      "identities_sha256": "2523684bbf328157d8339c4596abf857d240d17c7a8464201ea0cb6fac6667f1"
+      "row_count": 12,
+      "identities_sha256": "17cacb95142226381198a6106b1d3a9ac7f0d07647308a22cad3b7e244c26937"
     }
   },
   "suite_threads": {

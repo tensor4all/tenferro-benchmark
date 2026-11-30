@@ -10395,6 +10395,108 @@
   ]
  },
  {
+  "id": "owned_add_into_f64_counter",
+  "issues": [
+   "#2769"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "arm": "tenferro",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "op": "owned_add",
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64"
+  },
+  "measurement_scope": "counter_diagnostic",
+  "profiles": [
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2769: add_read_into with owned operands and a caller-owned 4x4 output, the small-add floor compared with libtorch's at::add_out. Separate Rust allocator pass over 64 public calls after pool warmup, outputs dropped between calls; the host arm is a loop into a caller-owned buffer. Expected 0 allocations.",
+  "thread_counts": [
+   1
+  ]
+ },
+ {
+  "id": "owned_add_into_f64_counter_host",
+  "issues": [
+   "#2769"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "arm": "host",
+  "backend": "rust-loop",
+  "dtype": "f64",
+  "params": {
+   "op": "owned_add",
+   "kind": "umbrella_alloc_counter",
+   "arm": "host",
+   "dtype": "f64"
+  },
+  "measurement_scope": "counter_diagnostic",
+  "profiles": [
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2769: add_read_into with owned operands and a caller-owned 4x4 output, the small-add floor compared with libtorch's at::add_out. Separate Rust allocator pass over 64 public calls after pool warmup, outputs dropped between calls; the host arm is a loop into a caller-owned buffer. Expected 0 allocations.",
+  "reference_for": "owned_add_into_f64_counter",
+  "thread_counts": [
+   1
+  ]
+ },
+ {
+  "id": "owned_dot_general_into_f64_counter",
+  "issues": [
+   "#2769"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "arm": "tenferro",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "op": "dot_general_into",
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64"
+  },
+  "measurement_scope": "counter_diagnostic",
+  "profiles": [
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2769: dot_general_read_into with owned operands and a caller-owned 4x4 output, the small-matmul floor compared with libtorch's at::mm_out. Separate Rust allocator pass over 64 public calls after pool warmup, outputs dropped between calls; the host arm is a loop into a caller-owned buffer. Expected 0 allocations.",
+  "thread_counts": [
+   1
+  ]
+ },
+ {
+  "id": "owned_dot_general_into_f64_counter_host",
+  "issues": [
+   "#2769"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "arm": "host",
+  "backend": "rust-loop",
+  "dtype": "f64",
+  "params": {
+   "op": "dot_general_into",
+   "kind": "umbrella_alloc_counter",
+   "arm": "host",
+   "dtype": "f64"
+  },
+  "measurement_scope": "counter_diagnostic",
+  "profiles": [
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2769: dot_general_read_into with owned operands and a caller-owned 4x4 output, the small-matmul floor compared with libtorch's at::mm_out. Separate Rust allocator pass over 64 public calls after pool warmup, outputs dropped between calls; the host arm is a loop into a caller-owned buffer. Expected 0 allocations.",
+  "reference_for": "owned_dot_general_into_f64_counter",
+  "thread_counts": [
+   1
+  ]
+ },
+ {
   "id": "pool_miss_f64_bins0",
   "issues": [
    "#2170"

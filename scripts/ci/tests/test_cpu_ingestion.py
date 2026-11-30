@@ -179,6 +179,8 @@ class OverheadIngestionTest(unittest.TestCase):
 
     def test_raw_to_bundle_to_committed_payload_to_pages_for_both_profiles(self):
         import generate_dashboard as dashboard
+        from scripts.generate_overhead_smoke_cases import STEADY_SCOPE, generate_cases
+        cases = generate_cases()
         for profile in ('amd-cpu','mac-cpu'):
             with self.subTest(profile=profile):
                 root,run,records = self.fixture(profile)
@@ -192,10 +194,13 @@ class OverheadIngestionTest(unittest.TestCase):
                 receipt,payload=validate_bundle(root/'bundle',profile,source)[0]
                 summary=json.loads(payload[f'result/{profile}/cpu/overhead_smoke.summary.json'])
                 self.assertEqual(summary['hardware']['threads'],[1])
-                self.assertEqual(len(summary['rows']),10)
+                self.assertEqual(len(summary['rows']),len(cases))
                 self.assertEqual({row['median'] for row in summary['rows']},{30})
                 self.assertEqual({row['host_allocations_per_op'] for row in summary['rows']},{2})
-                self.assertEqual(sum(row['timing_scope']=='steady_state_host_api' for row in summary['rows']),8)
+                self.assertEqual(
+                    sum(row['timing_scope']=='steady_state_host_api' for row in summary['rows']),
+                    sum(1 for case in cases if case['timing_scope']==STEADY_SCOPE),
+                )
                 for relative,data in payload.items():
                     path=root/'accepted'/relative
                     path.parent.mkdir(parents=True,exist_ok=True)

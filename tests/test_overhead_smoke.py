@@ -24,7 +24,7 @@ class OverheadSmokeTests(unittest.TestCase):
         diagnostic = [
             case for case in cases if case['timing_scope'] == generator.ENTRY_SCOPE
         ]
-        self.assertEqual(len(steady), 8)
+        self.assertEqual(len(steady), 10)
         self.assertEqual(len(diagnostic), 2)
         for case in diagnostic:
             self.assertTrue(case['id'].endswith('_session_entry_diagnostic'))

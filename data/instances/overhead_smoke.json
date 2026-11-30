@@ -231,5 +231,53 @@
   },
   "note": "prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work)",
   "timing_scope": "steady_state_host_api"
+ },
+ {
+  "id": "owned_add_into_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-rs#2178"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "fixture": "add_read_into_owned_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add",
+   "fixture": "add_read_into_owned_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "add_read_into, owned 4x4 operands, caller-owned output",
+  "counter_case": "cpu/perf_issues:owned_add_into_f64_counter",
+  "timing_scope": "steady_state_host_api"
+ },
+ {
+  "id": "owned_dot_general_into_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-rs#2178"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "fixture": "dot_general_read_into_owned_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "dot_general_into",
+   "fixture": "dot_general_read_into_owned_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "dot_general_read_into, owned 4x4 operands, caller-owned output",
+  "counter_case": "cpu/perf_issues:owned_dot_general_into_f64_counter",
+  "timing_scope": "steady_state_host_api"
  }
 ]

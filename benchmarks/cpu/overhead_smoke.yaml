@@ -2,11 +2,11 @@
 schema_version: 1
 suite_id: cpu/overhead_smoke
 title: 'CPU overhead smoke: ns/op and allocs/op trend (tenferro-rs #2178)'
-description: 'Ten small public tenferro-rs calls run on one thread, each reporting ns/op and allocs/op
-  for the nightly trend of the allocation-free provider APIs (tenferro-rs #2178, tenferro-benchmark #197).
-  allocs/op is the pooled steady state of the matching cpu/perf_issues counter case; ns/op is a reference
-  indicator. Eight steady-state rows and two separately named runtime session-entry diagnostics are reported
-  in separate tables. No row gates.'
+description: '12 small public tenferro-rs calls run on one thread, each reporting ns/op and allocs/op
+  for the nightly trend of the allocation-free provider APIs (tenferro-rs #2178, tenferro-rs #2769, tenferro-benchmark
+  #197). allocs/op is the pooled steady state of the matching cpu/perf_issues counter case; ns/op is a
+  reference indicator. 10 steady-state rows and 2 separately named runtime session-entry diagnostics are
+  reported in separate tables. No row gates.'
 defaults:
   device:
     kind: cpu
@@ -35,3 +35,5 @@ problems:
   - concatenate_axis1_f64_8x8x8
   - einsum_prepared_f64_n2
   - einsum_prepared_f64_n4
+  - owned_add_into_f64_n4
+  - owned_dot_general_into_f64_n4
