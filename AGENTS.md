@@ -435,7 +435,7 @@ BENCHMARK_TARGET_PROFILE=amd-cpu ./scripts/run_elementwise.sh 1 4
 
 `cpu/sampled_einsum` is a third standalone entry point (not wired into
 `run_all.sh`): the n30m14 circuit as one sampled einsum, with peak memory as a
-column and 100/1000 bitstrings left out until tenferro-rs#2850 moves. It needs
+column and 1000 bitstrings left out until tenferro-rs#2850 moves. It needs
 no devcontainer; see `docs/sampled-einsum-suite.md`:
 
 ```bash
