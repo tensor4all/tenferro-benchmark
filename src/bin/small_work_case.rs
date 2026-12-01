@@ -75,7 +75,7 @@ fn eager_to_tensor(
 fn eager_backward(
     engine: &mut CpuEngine,
     loss: &EagerTensor,
-) -> Result<tenferro_ad::Gradients, Box<dyn Error + Send + Sync>> {
+) -> Result<(), Box<dyn Error + Send + Sync>> {
     Ok(loss
         .runtime()
         .with_eager_session(engine, |session| session.backward(loss))?)

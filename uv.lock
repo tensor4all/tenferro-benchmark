@@ -36,7 +36,7 @@ wheels = [
 [[package]]
 name = "campaign-toolkit"
 version = "0.1.0"
-source = { git = "https://github.com/tensor4all/campaign-toolkit?rev=bcfc9901c5de004e60a2a88a9eb3d15b9a9e60ad#bcfc9901c5de004e60a2a88a9eb3d15b9a9e60ad" }
+source = { git = "https://github.com/tensor4all/campaign-toolkit?rev=7b9cdb1dec3784a225807d44cd73b9b84ef52eef#7b9cdb1dec3784a225807d44cd73b9b84ef52eef" }
 dependencies = [
     { name = "markdown" },
     { name = "pyyaml" },
@@ -1549,7 +1549,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "campaign-toolkit", git = "https://github.com/tensor4all/campaign-toolkit?rev=bcfc9901c5de004e60a2a88a9eb3d15b9a9e60ad" },
+    { name = "campaign-toolkit", git = "https://github.com/tensor4all/campaign-toolkit?rev=7b9cdb1dec3784a225807d44cd73b9b84ef52eef" },
     { name = "einsum-benchmark", specifier = ">=0.1.7" },
     { name = "jax", specifier = ">=0.10.1" },
     { name = "jax", extras = ["cuda12"], marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'gpu'", specifier = ">=0.10.1" },
