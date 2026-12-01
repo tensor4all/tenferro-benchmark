@@ -1,0 +1,55 @@
+schema_version: 1
+suite_id: cpu/sampled_einsum
+title: CPU sampled einsum (tenferro-rs #2675) on the n30m14 circuit
+description: >-
+  The 30-qubit, 14-cycle Sycamore circuit from Fanerst/sampled-einsum, evaluated
+  as one sampled einsum at a list of bitstrings: `Y[s] = T[sigma_s]` without
+  forming the full contraction. The fixture is the exporter's own n30m14 export
+  (vendored with its SHA-256 in data/instances/sampled_einsum/n30m14/), and the
+  plan is prepared outside the clock and executed inside it. Peak memory is a
+  first-class column: the plan's planned live temporaries and the process
+  high-water RSS. This is the case for tenferro-rs#2850: the ported v0 executor
+  ran the workload about 48x slower per sample than the prototype at the same
+  thread count, so the suite reports per-sample seconds and keeps 1000
+  bitstrings (the upstream point) out until that gap moves.
+defaults:
+  # The CPU regime floors are not policed yet (docs/regime-floors.md); this
+  # workload is memory-bound at 16 GiB of live temporaries, never per-call
+  # overhead.
+  regime: throughput
+  device: {kind: cpu, ordinal: 0}
+  # 10 bitstrings is ~40 s at 16 threads on the reference host, so the run
+  # protocol is reduced rather than the standard 15 samples. Nothing gates.
+  run: {warmups: 1, runs: 3, timing_scope: steady_state_host_api}
+backends:
+  - tenferro-rs
+problems:
+  - id: n30m14_b10_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum: {fixture: data/instances/sampled_einsum/n30m14, labels: 388, samples: 10, path: export, storage_dtype: c64}
+    intent: >-
+      The first 10 of the export's 1000 bitstrings, complex64, on 1 and 16
+      threads. The small point: the plan and its 16 GiB of live temporaries are
+      the same as at 1000 samples, so this row prices the plan and the
+      executor's fixed cost.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    notes: >-
+      Amplitudes are checked against the export's dense reference (fidelity
+      ~0.9999999996 for the complex64 route); a row whose fidelity regresses
+      fails instead of being reported as fast.
+  - id: n30m14_b100_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum: {fixture: data/instances/sampled_einsum/n30m14, labels: 388, samples: 100, path: export, storage_dtype: c64}
+    intent: >-
+      The first 100 bitstrings, complex64, 16 threads: the per-sample slope
+      point. 1000 bitstrings is the upstream measurement point and is left out
+      of the run until tenferro-rs#2850 moves.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    run: {warmups: 1, runs: 1, timing_scope: steady_state_host_api}
+    notes: >-
+      One measured run: the row takes about seven minutes on the reference host,
+      and the per-sample number is what this suite reports.

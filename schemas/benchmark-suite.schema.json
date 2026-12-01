@@ -14,33 +14,65 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": 1 },
+    "schema_version": {
+      "const": 1
+    },
     "suite_id": {
       "type": "string",
       "pattern": "^(cpu|gpu)/[a-z0-9][a-z0-9_.-]*$"
     },
-    "title": { "type": "string", "minLength": 1 },
-    "description": { "type": "string", "minLength": 1 },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
     "defaults": {
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "run": { "$ref": "#/$defs/run" },
-        "regime": { "enum": ["throughput", "latency"] },
-        "measure": { "enum": ["deferred_batch", "per_call"] },
-        "verify": { "$ref": "#/$defs/verify" },
-        "device": { "$ref": "#/$defs/device" },
-        "layout": { "$ref": "#/$defs/layout" }
+        "run": {
+          "$ref": "#/$defs/run"
+        },
+        "regime": {
+          "enum": [
+            "throughput",
+            "latency"
+          ]
+        },
+        "measure": {
+          "enum": [
+            "deferred_batch",
+            "per_call"
+          ]
+        },
+        "verify": {
+          "$ref": "#/$defs/verify"
+        },
+        "device": {
+          "$ref": "#/$defs/device"
+        },
+        "layout": {
+          "$ref": "#/$defs/layout"
+        }
       }
     },
-    "backends": { "$ref": "#/$defs/backend_list" },
+    "backends": {
+      "$ref": "#/$defs/backend_list"
+    },
     "problems": {
       "oneOf": [
-        { "$ref": "#/$defs/problem_selector" },
+        {
+          "$ref": "#/$defs/problem_selector"
+        },
         {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/problem" }
+          "items": {
+            "$ref": "#/$defs/problem"
+          }
         }
       ]
     }
@@ -49,41 +81,83 @@
     "backend_list": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "problem_selector": {
       "type": "object",
-      "required": ["source", "include"],
+      "required": [
+        "source",
+        "include"
+      ],
       "additionalProperties": false,
       "properties": {
-        "source": { "type": "string", "minLength": 1 },
-        "include": { "$ref": "#/$defs/problem_id_list" },
-        "exclude": { "$ref": "#/$defs/problem_id_list" },
-        "missing_source": { "enum": ["skip"], "description": "The only source that may be absent: an external or generated catalogue, named in the validator output on every run." }
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "include": {
+          "$ref": "#/$defs/problem_id_list"
+        },
+        "exclude": {
+          "$ref": "#/$defs/problem_id_list"
+        },
+        "missing_source": {
+          "enum": [
+            "skip"
+          ],
+          "description": "The only source that may be absent: an external or generated catalogue, named in the validator output on every run."
+        }
       }
     },
     "problem_id_list": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "device": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["cpu", "cuda", "metal"] },
-        "ordinal": { "type": "integer", "minimum": 0 }
+        "kind": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "metal"
+          ]
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "run": {
       "type": "object",
-      "required": ["warmups", "runs"],
+      "required": [
+        "warmups",
+        "runs"
+      ],
       "additionalProperties": false,
       "properties": {
-        "warmups": { "type": "integer", "minimum": 0 },
-        "runs": { "type": "integer", "minimum": 1 },
-        "min_runtime_ms": { "type": "number", "minimum": 0 },
+        "warmups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_runtime_ms": {
+          "type": "number",
+          "minimum": 0
+        },
         "timing_scope": {
           "enum": [
             "steady_state_host_api",
@@ -102,12 +176,29 @@
       "properties": {
         "mode": {
           "description": "How the case's numbers are checked. cpu_reference (default) re-runs the compiled graph on a CPU engine; analytic compares every output element against a closed-form reference built on the accelerator; finite_difference compares the directional derivative against a central difference of the primal loss; measure_only runs no check and is refused unless reason explains why.",
-          "enum": ["cpu_reference", "analytic", "finite_difference", "measure_only"]
+          "enum": [
+            "cpu_reference",
+            "analytic",
+            "finite_difference",
+            "measure_only"
+          ]
         },
-        "reference": { "type": "string", "minLength": 1 },
-        "rtol": { "type": "number", "minimum": 0 },
-        "atol": { "type": "number", "minimum": 0 },
-        "residual_rtol": { "type": "number", "minimum": 0 },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rtol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "atol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "residual_rtol": {
+          "type": "number",
+          "minimum": 0
+        },
         "reason": {
           "description": "Why a measure_only case carries no numerical check. Required, and non-blank, for that mode only.",
           "type": "string"
@@ -116,14 +207,33 @@
       "allOf": [
         {
           "if": {
-            "properties": { "mode": { "const": "measure_only" } },
-            "required": ["mode"]
+            "properties": {
+              "mode": {
+                "const": "measure_only"
+              }
+            },
+            "required": [
+              "mode"
+            ]
           },
           "then": {
-            "required": ["reason"],
-            "properties": { "reason": { "minLength": 1, "pattern": "\\S" } }
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "reason": {
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
           },
-          "else": { "required": ["reference", "rtol", "atol"] }
+          "else": {
+            "required": [
+              "reference",
+              "rtol",
+              "atol"
+            ]
+          }
         }
       ]
     },
@@ -131,27 +241,56 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "tenferro": { "enum": ["col_major"] },
-        "framework": { "enum": ["row_major_contiguous"] },
-        "sparse": { "enum": ["csr"] }
+        "tenferro": {
+          "enum": [
+            "col_major"
+          ]
+        },
+        "framework": {
+          "enum": [
+            "row_major_contiguous"
+          ]
+        },
+        "sparse": {
+          "enum": [
+            "csr"
+          ]
+        }
       }
     },
     "dtype": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "a": { "type": "string" },
-        "b": { "type": "string" },
-        "c": { "type": "string" },
-        "values": { "type": "string" },
-        "x": { "type": "string" },
-        "y": { "type": "string" },
-        "accum": { "type": "string" }
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "c": {
+          "type": "string"
+        },
+        "values": {
+          "type": "string"
+        },
+        "x": {
+          "type": "string"
+        },
+        "y": {
+          "type": "string"
+        },
+        "accum": {
+          "type": "string"
+        }
       }
     },
     "data": {
       "type": "object",
-      "required": ["generator", "seed"],
+      "required": [
+        "generator",
+        "seed"
+      ],
       "additionalProperties": true,
       "properties": {
         "generator": {
@@ -163,10 +302,13 @@
             "symmetric_normal",
             "suitesparse",
             "tensornetwork_fill",
-            "positive_ramp"
+            "positive_ramp",
+            "sampled_einsum_export"
           ]
         },
-        "seed": { "type": "integer" }
+        "seed": {
+          "type": "integer"
+        }
       }
     },
     "problem": {
@@ -180,14 +322,49 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "intent": { "type": "string", "minLength": 1 },
-        "notes": { "type": "string", "minLength": 1 },
-        "regime": { "enum": ["throughput", "latency"] },
-        "measure": { "enum": ["deferred_batch", "per_call"] },
-        "size_elements": { "type": "integer", "minimum": 1 },
-        "floor_exempt": { "type": "string", "minLength": 1 },
-        "family": { "enum": ["dense", "sparse", "einsum", "elementwise", "tensornetwork", "linalg_ad"] },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regime": {
+          "enum": [
+            "throughput",
+            "latency"
+          ]
+        },
+        "measure": {
+          "enum": [
+            "deferred_batch",
+            "per_call"
+          ]
+        },
+        "size_elements": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "floor_exempt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "enum": [
+            "dense",
+            "sparse",
+            "einsum",
+            "elementwise",
+            "tensornetwork",
+            "linalg_ad",
+            "sampled_einsum"
+          ]
+        },
         "op": {
           "enum": [
             "matmul",
@@ -205,28 +382,68 @@
             "vjp",
             "sqrt",
             "rsqrt",
-            "exp"
+            "exp",
+            "sampled_einsum"
           ]
         },
-        "dtype": { "$ref": "#/$defs/dtype" },
-        "layout": { "$ref": "#/$defs/layout" },
-        "data": { "$ref": "#/$defs/data" },
-        "run": { "$ref": "#/$defs/run" },
-        "verify": { "$ref": "#/$defs/verify" },
-        "only_backends": { "$ref": "#/$defs/backend_list" },
-        "skip_backends": { "$ref": "#/$defs/backend_list" },
-        "matmul": { "$ref": "#/$defs/matmul" },
-        "batched_matmul": { "$ref": "#/$defs/batched_matmul" },
-        "einsum": { "$ref": "#/$defs/einsum" },
-        "elementwise_chain": { "$ref": "#/$defs/elementwise_chain" },
-        "tensor_network": { "$ref": "#/$defs/tensor_network" },
-        "linalg": { "$ref": "#/$defs/linalg" },
-        "linalg_ad": { "$ref": "#/$defs/linalg_ad" },
-        "sparse": { "$ref": "#/$defs/sparse" }
+        "dtype": {
+          "$ref": "#/$defs/dtype"
+        },
+        "layout": {
+          "$ref": "#/$defs/layout"
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        },
+        "run": {
+          "$ref": "#/$defs/run"
+        },
+        "verify": {
+          "$ref": "#/$defs/verify"
+        },
+        "only_backends": {
+          "$ref": "#/$defs/backend_list"
+        },
+        "skip_backends": {
+          "$ref": "#/$defs/backend_list"
+        },
+        "matmul": {
+          "$ref": "#/$defs/matmul"
+        },
+        "batched_matmul": {
+          "$ref": "#/$defs/batched_matmul"
+        },
+        "einsum": {
+          "$ref": "#/$defs/einsum"
+        },
+        "elementwise_chain": {
+          "$ref": "#/$defs/elementwise_chain"
+        },
+        "tensor_network": {
+          "$ref": "#/$defs/tensor_network"
+        },
+        "linalg": {
+          "$ref": "#/$defs/linalg"
+        },
+        "linalg_ad": {
+          "$ref": "#/$defs/linalg_ad"
+        },
+        "sparse": {
+          "$ref": "#/$defs/sparse"
+        },
+        "sampled_einsum": {
+          "$ref": "#/$defs/sampled_einsum"
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "family": { "const": "dense" } } },
+          "if": {
+            "properties": {
+              "family": {
+                "const": "dense"
+              }
+            }
+          },
           "then": {
             "properties": {
               "op": {
@@ -243,11 +460,29 @@
           }
         },
         {
-          "if": { "properties": { "family": { "const": "einsum" } } },
-          "then": { "properties": { "op": { "const": "einsum" } } }
+          "if": {
+            "properties": {
+              "family": {
+                "const": "einsum"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "op": {
+                "const": "einsum"
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "family": { "const": "elementwise" } } },
+          "if": {
+            "properties": {
+              "family": {
+                "const": "elementwise"
+              }
+            }
+          },
           "then": {
             "properties": {
               "op": {
@@ -262,74 +497,96 @@
           }
         },
         {
-          "if": { "properties": { "family": { "const": "tensornetwork" } } },
-          "then": { "properties": { "op": { "const": "tensor_network_contract" } } }
-        },
-        {
-          "if": { "properties": { "family": { "const": "sparse" } } },
-          "then": { "properties": { "op": { "enum": ["spmv", "spmm"] } } }
-        },
-        {
-          "if": { "properties": { "family": { "const": "linalg_ad" } } },
+          "if": {
+            "properties": {
+              "family": {
+                "const": "tensornetwork"
+              }
+            }
+          },
           "then": {
-            "required": ["linalg_ad"],
-            "properties": { "op": { "enum": ["jvp", "vjp"] } }
-          }
-        },
-        {
-          "if": { "properties": { "op": { "const": "matmul" } } },
-          "then": {
-            "required": ["matmul"],
-            "not": {
-              "anyOf": [
-                { "required": ["batched_matmul"] },
-                { "required": ["einsum"] },
-                { "required": ["linalg"] },
-                { "required": ["sparse"] }
-              ]
+            "properties": {
+              "op": {
+                "const": "tensor_network_contract"
+              }
             }
           }
         },
         {
-          "if": { "properties": { "op": { "const": "batched_matmul" } } },
+          "if": {
+            "properties": {
+              "family": {
+                "const": "sparse"
+              }
+            }
+          },
           "then": {
-            "required": ["batched_matmul"],
-            "not": {
-              "anyOf": [
-                { "required": ["matmul"] },
-                { "required": ["einsum"] },
-                { "required": ["linalg"] },
-                { "required": ["sparse"] }
-              ]
+            "properties": {
+              "op": {
+                "enum": [
+                  "spmv",
+                  "spmm"
+                ]
+              }
             }
           }
         },
         {
-          "if": { "properties": { "op": { "const": "einsum" } } },
+          "if": {
+            "properties": {
+              "family": {
+                "const": "linalg_ad"
+              }
+            }
+          },
           "then": {
-            "required": ["einsum"],
-            "not": {
-              "anyOf": [
-                { "required": ["matmul"] },
-                { "required": ["batched_matmul"] },
-                { "required": ["tensor_network"] },
-                { "required": ["linalg"] },
-                { "required": ["sparse"] }
-              ]
+            "required": [
+              "linalg_ad"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "jvp",
+                  "vjp"
+                ]
+              }
             }
           }
         },
         {
-          "if": { "properties": { "op": { "const": "tensor_network_contract" } } },
+          "if": {
+            "properties": {
+              "op": {
+                "const": "matmul"
+              }
+            }
+          },
           "then": {
-            "required": ["tensor_network"],
+            "required": [
+              "matmul"
+            ],
             "not": {
               "anyOf": [
-                { "required": ["matmul"] },
-                { "required": ["batched_matmul"] },
-                { "required": ["einsum"] },
-                { "required": ["linalg"] },
-                { "required": ["sparse"] }
+                {
+                  "required": [
+                    "batched_matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "einsum"
+                  ]
+                },
+                {
+                  "required": [
+                    "linalg"
+                  ]
+                },
+                {
+                  "required": [
+                    "sparse"
+                  ]
+                }
               ]
             }
           }
@@ -337,64 +594,349 @@
         {
           "if": {
             "properties": {
-              "op": { "enum": ["qr", "solve", "svd", "eigh"] }
+              "op": {
+                "const": "batched_matmul"
+              }
             }
           },
           "then": {
-            "required": ["linalg"],
+            "required": [
+              "batched_matmul"
+            ],
             "not": {
               "anyOf": [
-                { "required": ["matmul"] },
-                { "required": ["batched_matmul"] },
-                { "required": ["einsum"] },
-                { "required": ["sparse"] }
+                {
+                  "required": [
+                    "matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "einsum"
+                  ]
+                },
+                {
+                  "required": [
+                    "linalg"
+                  ]
+                },
+                {
+                  "required": [
+                    "sparse"
+                  ]
+                }
               ]
             }
           }
         },
         {
-          "if": { "properties": { "op": { "enum": ["qr", "svd"] } } },
-          "then": {
+          "if": {
             "properties": {
-              "linalg": { "required": ["m", "n"] }
+              "op": {
+                "const": "einsum"
+              }
             }
-          }
-        },
-        {
-          "if": { "properties": { "op": { "const": "solve" } } },
+          },
           "then": {
-            "properties": {
-              "linalg": { "required": ["n", "rhs_cols"] }
-            }
-          }
-        },
-        {
-          "if": { "properties": { "op": { "const": "eigh" } } },
-          "then": {
-            "properties": {
-              "linalg": { "required": ["n"] }
-            }
-          }
-        },
-        {
-          "if": { "properties": { "op": { "enum": ["spmv", "spmm"] } } },
-          "then": {
-            "required": ["sparse"],
+            "required": [
+              "einsum"
+            ],
             "not": {
               "anyOf": [
-                { "required": ["matmul"] },
-                { "required": ["batched_matmul"] },
-                { "required": ["einsum"] },
-                { "required": ["linalg"] }
+                {
+                  "required": [
+                    "matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "batched_matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "tensor_network"
+                  ]
+                },
+                {
+                  "required": [
+                    "linalg"
+                  ]
+                },
+                {
+                  "required": [
+                    "sparse"
+                  ]
+                }
               ]
             }
           }
         },
         {
-          "if": { "properties": { "op": { "const": "spmm" } } },
+          "if": {
+            "properties": {
+              "op": {
+                "const": "tensor_network_contract"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tensor_network"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "batched_matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "einsum"
+                  ]
+                },
+                {
+                  "required": [
+                    "linalg"
+                  ]
+                },
+                {
+                  "required": [
+                    "sparse"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "qr",
+                  "solve",
+                  "svd",
+                  "eigh"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "linalg"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "batched_matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "einsum"
+                  ]
+                },
+                {
+                  "required": [
+                    "sparse"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "qr",
+                  "svd"
+                ]
+              }
+            }
+          },
           "then": {
             "properties": {
-              "sparse": { "required": ["rhs_cols"] }
+              "linalg": {
+                "required": [
+                  "m",
+                  "n"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "solve"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "linalg": {
+                "required": [
+                  "n",
+                  "rhs_cols"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "eigh"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "linalg": {
+                "required": [
+                  "n"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "spmv",
+                  "spmm"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sparse"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "batched_matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "einsum"
+                  ]
+                },
+                {
+                  "required": [
+                    "linalg"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "spmm"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sparse": {
+                "required": [
+                  "rhs_cols"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "sampled_einsum"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "op": {
+                "const": "sampled_einsum"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "sampled_einsum"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sampled_einsum"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "batched_matmul"
+                  ]
+                },
+                {
+                  "required": [
+                    "einsum"
+                  ]
+                },
+                {
+                  "required": [
+                    "tensor_network"
+                  ]
+                },
+                {
+                  "required": [
+                    "linalg"
+                  ]
+                },
+                {
+                  "required": [
+                    "sparse"
+                  ]
+                }
+              ]
             }
           }
         }
@@ -402,34 +944,79 @@
     },
     "elementwise_chain": {
       "type": "object",
-      "required": ["n"],
+      "required": [
+        "n"
+      ],
       "additionalProperties": false,
       "properties": {
-        "n": { "type": "integer", "minimum": 1 }
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "matmul": {
       "type": "object",
-      "required": ["m", "n", "k"],
+      "required": [
+        "m",
+        "n",
+        "k"
+      ],
       "additionalProperties": false,
       "properties": {
-        "m": { "type": "integer", "minimum": 1 },
-        "n": { "type": "integer", "minimum": 1 },
-        "k": { "type": "integer", "minimum": 1 },
-        "transpose_a": { "type": "boolean" },
-        "transpose_b": { "type": "boolean" }
+        "m": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transpose_a": {
+          "type": "boolean"
+        },
+        "transpose_b": {
+          "type": "boolean"
+        }
       }
     },
     "batched_matmul": {
       "type": "object",
-      "required": ["batch", "m", "n", "k", "batch_layout"],
+      "required": [
+        "batch",
+        "m",
+        "n",
+        "k",
+        "batch_layout"
+      ],
       "additionalProperties": false,
       "properties": {
-        "batch": { "type": "integer", "minimum": 1 },
-        "m": { "type": "integer", "minimum": 1 },
-        "n": { "type": "integer", "minimum": 1 },
-        "k": { "type": "integer", "minimum": 1 },
-        "batch_layout": { "enum": ["leading", "trailing"] }
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "m": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch_layout": {
+          "enum": [
+            "leading",
+            "trailing"
+          ]
+        }
       }
     },
     "einsum": {
@@ -443,23 +1030,45 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "format_rowmajor": { "type": "string", "minLength": 1 },
-        "format_colmajor": { "type": "string", "minLength": 1 },
-        "shapes_rowmajor": { "$ref": "#/$defs/shape_list" },
-        "shapes_colmajor": { "$ref": "#/$defs/shape_list" },
+        "format_rowmajor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format_colmajor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shapes_rowmajor": {
+          "$ref": "#/$defs/shape_list"
+        },
+        "shapes_colmajor": {
+          "$ref": "#/$defs/shape_list"
+        },
         "path": {
           "type": "object",
-          "required": ["strategy", "pairs"],
+          "required": [
+            "strategy",
+            "pairs"
+          ],
           "additionalProperties": false,
           "properties": {
-            "strategy": { "enum": ["opt_flops", "opt_size", "manual"] },
+            "strategy": {
+              "enum": [
+                "opt_flops",
+                "opt_size",
+                "manual"
+              ]
+            },
             "pairs": {
               "type": "array",
               "items": {
                 "type": "array",
                 "minItems": 2,
                 "maxItems": 2,
-                "items": { "type": "integer", "minimum": 0 }
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             }
           }
@@ -468,17 +1077,40 @@
     },
     "tensor_network": {
       "type": "object",
-      "required": ["source", "bond_dim", "fill_value", "execution"],
+      "required": [
+        "source",
+        "bond_dim",
+        "fill_value",
+        "execution"
+      ],
       "additionalProperties": false,
       "properties": {
-        "source": { "type": "string", "minLength": 1 },
-        "bond_dim": { "type": "integer", "minimum": 1 },
-        "fill_value": { "type": "number" },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bond_dim": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fill_value": {
+          "type": "number"
+        },
         "jax_compiler_options": {
           "type": "object",
-          "additionalProperties": { "type": ["number", "boolean", "string"] }
+          "additionalProperties": {
+            "type": [
+              "number",
+              "boolean",
+              "string"
+            ]
+          }
         },
-        "execution": { "enum": ["tree"] }
+        "execution": {
+          "enum": [
+            "tree"
+          ]
+        }
       }
     },
     "shape_list": {
@@ -487,27 +1119,56 @@
       "items": {
         "type": "array",
         "minItems": 1,
-        "items": { "type": "integer", "minimum": 1 }
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "linalg": {
       "type": "object",
-      "required": ["n"],
+      "required": [
+        "n"
+      ],
       "additionalProperties": false,
       "properties": {
-        "m": { "type": "integer", "minimum": 1 },
-        "n": { "type": "integer", "minimum": 1 },
-        "rhs_cols": { "type": "integer", "minimum": 1 },
-        "batch": { "type": "integer", "minimum": 1 },
-        "full_matrices": { "type": "boolean" }
+        "m": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rhs_cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "full_matrices": {
+          "type": "boolean"
+        }
       }
     },
     "linalg_ad": {
       "type": "object",
-      "required": ["suite", "loss", "n", "matrix_seed"],
+      "required": [
+        "suite",
+        "loss",
+        "n",
+        "matrix_seed"
+      ],
       "additionalProperties": false,
       "properties": {
-        "suite": { "enum": ["small", "large"] },
+        "suite": {
+          "enum": [
+            "small",
+            "large"
+          ]
+        },
         "loss": {
           "enum": [
             "grad_sum_svd_s",
@@ -517,25 +1178,103 @@
             "grad_sum_solve"
           ]
         },
-        "n": { "type": "integer", "minimum": 1 },
-        "matrix_seed": { "type": "integer", "minimum": 0 },
-        "rhs_seed": { "type": "integer", "minimum": 0 },
-        "rhs_cols": { "type": "integer", "minimum": 1 }
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "matrix_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rhs_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rhs_cols": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "sparse": {
       "type": "object",
-      "required": ["source", "storage", "rows", "cols", "nnz"],
+      "required": [
+        "source",
+        "storage",
+        "rows",
+        "cols",
+        "nnz"
+      ],
       "additionalProperties": false,
       "properties": {
-        "source": { "enum": ["suitesparse", "matrix_market"] },
-        "group": { "type": "string" },
-        "name": { "type": "string" },
-        "storage": { "enum": ["csr"] },
-        "rows": { "type": "integer", "minimum": 1 },
-        "cols": { "type": "integer", "minimum": 1 },
-        "nnz": { "type": "integer", "minimum": 0 },
-        "rhs_cols": { "type": "integer", "minimum": 1 }
+        "source": {
+          "enum": [
+            "suitesparse",
+            "matrix_market"
+          ]
+        },
+        "group": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "storage": {
+          "enum": [
+            "csr"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nnz": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rhs_cols": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "sampled_einsum": {
+      "type": "object",
+      "required": [
+        "fixture",
+        "labels",
+        "samples"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fixture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "enum": [
+            "export",
+            "auto"
+          ]
+        },
+        "storage_dtype": {
+          "enum": [
+            "c64",
+            "c128"
+          ]
+        }
       }
     }
   }
