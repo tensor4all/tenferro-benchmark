@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import statistics
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,7 +25,8 @@ if SCRIPTS not in sys.path:
     sys.path.insert(0, SCRIPTS)
 import report_summary
 
-SELECTION_PATH = Path(__file__).resolve().parents[2] / 'benchmarks/cpu/ingestion-selection.json'
+ROOT = Path(__file__).resolve().parents[2]
+SELECTION_PATH = ROOT / 'benchmarks/cpu/ingestion-selection.json'
 
 
 def identity_fingerprint(rows):
@@ -32,32 +34,74 @@ def identity_fingerprint(rows):
     return hashlib.sha256(json.dumps(sorted(rows), separators=(',', ':')).encode()).hexdigest()
 
 
-def validate_selection(document):
-    plan = json.loads(SELECTION_PATH.read_text())
+def declaration_text(relative, head_sha, fallback=None):
+    """A tracked workload declaration as the source run committed it.
+
+    A nightly measures one revision: a case merged into main while that run was
+    still collecting must not reject the rows the run did measure (#564/#565
+    landed mid-nightly and cost a whole night of every suite). Validation
+    therefore reads the declaration of the run's own commit. That history is
+    still this repository's, never the artifact's, so a run that dropped rows
+    against its own declaration is still rejected.
+
+    Checkouts without that revision (unit-test fixtures, exported trees) and
+    environments without git fall back to the worktree, which is the newest and
+    therefore strictest declaration.
+    """
+    if head_sha:
+        try:
+            shown = subprocess.run(['git', '-C', str(ROOT), 'show', f'{head_sha}:{relative}'],
+                                   text=True, capture_output=True)
+        except OSError:
+            shown = None
+        if shown is not None:
+            if shown.returncode == 0:
+                return shown.stdout
+            if shown.returncode != 128:
+                raise ValueError(f'Cannot read {relative} at {head_sha}: {shown.stderr.strip()}')
+    return (fallback or ROOT / relative).read_text()
+
+
+def perf_issues_inventory(head_sha=None):
+    """The perf_issues declaration: its case manifest and the case table it names."""
+    import benchmark_perf_issues
+    suite_path, manifest_path, _ = benchmark_perf_issues.SUITES['cpu']
+    suite_relative = suite_path.relative_to(ROOT).as_posix()
+    suite = yaml.safe_load(declaration_text(suite_relative, head_sha))
+    cases = {case['id']: case for case in json.loads(declaration_text(suite['problems']['source'], head_sha))}
+    manifest = yaml.safe_load(declaration_text(manifest_path.relative_to(ROOT).as_posix(), head_sha))
+    rows = sorted([
+        [case_id, f"threads={thread} / {cases[case_id]['measurement_scope']}", cases[case_id]['backend']]
+        for thread in (1, 4) for case_id in manifest['coverage']['quick']
+        if thread in cases[case_id].get('thread_counts', [thread])
+    ])
+    return rows, manifest['manifest_version']
+
+
+def validate_selection(document, head_sha=None):
+    plan = json.loads(declaration_text('benchmarks/cpu/ingestion-selection.json', head_sha, SELECTION_PATH))
     if plan['schema_version'] != 1:
         raise ValueError('Unsupported CPU workload inventory')
     rows = sorted(identities(document))
     fingerprint = identity_fingerprint(rows)
+    at = f' at {head_sha[:8]}' if head_sha else ''
     if document['suite_id'] == 'cpu/perf_issues':
-        import benchmark_perf_issues
-        suite_path, manifest_path, _ = benchmark_perf_issues.SUITES['cpu']
-        suite = yaml.safe_load(suite_path.read_text())
-        cases = {case['id']: case for case in json.loads((suite_path.parents[2] / suite['problems']['source']).read_text())}
-        manifest = yaml.safe_load(manifest_path.read_text())
-        expected_rows = sorted([
-            [case_id, f"threads={thread} / {cases[case_id]['measurement_scope']}", cases[case_id]['backend']]
-            for thread in (1, 4) for case_id in manifest['coverage']['quick']
-            if thread in cases[case_id].get('thread_counts', [thread])
-        ])
+        expected_rows, version = perf_issues_inventory(head_sha)
         if rows != expected_rows or document['hardware'].get('threads') != [1, 4]:
-            raise ValueError('CPU perf_issues workload selection does not match declared nightly inventory')
+            raise ValueError('CPU perf_issues workload selection does not match declared nightly inventory: '
+                             f'manifest version {version}{at}'
+                             f' (declared {len(expected_rows)} identities, collected {len(rows)})')
+        if version != perf_issues_inventory()[1]:
+            print(f'note: cpu/perf_issues was collected under manifest version {version}{at}; main has since '
+                  'moved on, and this run keeps the declaration it measured')
         return
     expected = plan['suites'].get(document['suite_id'])
     if expected != {'row_count': len(rows), 'identities_sha256': fingerprint}:
         declared = 'no declaration' if expected is None else f"{expected['row_count']} identities"
-        raise ValueError(f"CPU workload selection does not match declared nightly inventory: {document['suite_id']} "
-                         f"(declared {declared}, collected {len(rows)}); if the change is intended, regenerate "
-                         f"benchmarks/cpu/ingestion-selection.json with scripts/ci/generate_cpu_ingestion_selection.py")
+        raise ValueError(f"CPU workload selection does not match declared nightly inventory{at}: "
+                         f"{document['suite_id']} (declared {declared}, collected {len(rows)}); if the change is "
+                         "intended, regenerate benchmarks/cpu/ingestion-selection.json with "
+                         "scripts/ci/generate_cpu_ingestion_selection.py")
     expected_threads = plan.get('suite_threads', {}).get(document['suite_id'], plan['threads'])
     if document['hardware'].get('threads') != expected_threads:
         raise ValueError('CPU nightly thread selection mismatch')
@@ -291,5 +335,5 @@ def rebuild_cpu(bundle: Path, entry: dict, profile: str, source: dict, *, enforc
         raise ValueError('CPU thread coverage differs from declared selection')
     document['suite_id'] = entry['suite_id']
     if enforce_inventory:
-        validate_selection(document)
+        validate_selection(document, source.get('head_sha'))
     return document
