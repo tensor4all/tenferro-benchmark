@@ -11924,6 +11924,374 @@
   "reference_for": "eager_small_gemm_f64_eager-held-session"
  },
  {
+  "id": "eager_leaf_owned_f64_constant_from_2048x2048_t1",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "eager-leaf-import",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "op": "constant_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "eager-leaf-import",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_constant_from_2048x2048_pytorch_t1",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "pytorch-zero-copy",
+  "backend": "pytorch-cpu",
+  "dtype": "f64",
+  "params": {
+   "op": "constant_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "pytorch-zero-copy",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_constant_from_2048x2048_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_constant_from_2048x2048_copy_control_t1",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "copy-control",
+  "backend": "rust-loop",
+  "dtype": "f64",
+  "params": {
+   "op": "constant_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "copy-control",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_constant_from_2048x2048_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_variable_from_2048x2048_t1",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "eager-leaf-import",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "op": "variable_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "eager-leaf-import",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_variable_from_2048x2048_pytorch_t1",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "pytorch-zero-copy",
+  "backend": "pytorch-cpu",
+  "dtype": "f64",
+  "params": {
+   "op": "variable_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "pytorch-zero-copy",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_variable_from_2048x2048_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_variable_from_2048x2048_copy_control_t1",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "copy-control",
+  "backend": "rust-loop",
+  "dtype": "f64",
+  "params": {
+   "op": "variable_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "copy-control",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_variable_from_2048x2048_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_constant_from_2048x2048_t4",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "eager-leaf-import",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "op": "constant_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "eager-leaf-import",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_constant_from_2048x2048_pytorch_t4",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "pytorch-zero-copy",
+  "backend": "pytorch-cpu",
+  "dtype": "f64",
+  "params": {
+   "op": "constant_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "pytorch-zero-copy",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_constant_from_2048x2048_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_constant_from_2048x2048_copy_control_t4",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "copy-control",
+  "backend": "rust-loop",
+  "dtype": "f64",
+  "params": {
+   "op": "constant_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "copy-control",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_constant_from_2048x2048_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_variable_from_2048x2048_t4",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "eager-leaf-import",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "op": "variable_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "eager-leaf-import",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_variable_from_2048x2048_pytorch_t4",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "pytorch-zero-copy",
+  "backend": "pytorch-cpu",
+  "dtype": "f64",
+  "params": {
+   "op": "variable_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "pytorch-zero-copy",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_variable_from_2048x2048_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput"
+ },
+ {
+  "id": "eager_leaf_owned_f64_variable_from_2048x2048_copy_control_t4",
+  "issues": [
+   "#2771",
+   "#2860"
+  ],
+  "kind": "eager_leaf_owned",
+  "arm": "copy-control",
+  "backend": "rust-loop",
+  "dtype": "f64",
+  "params": {
+   "op": "variable_from",
+   "shape": [
+    2048,
+    2048
+   ],
+   "kind": "eager_leaf_owned",
+   "arm": "copy-control",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact column-major host tensor as an eager leaf at one and four threads. The removed work is the O(elements) payload copy into a second semantic allocation; the remaining cost is leaf registration. Setup (fixture construction, engine and runtime creation, leaf priming, payload restoration outside each sample, and the correctness check) is outside the timer. Throughput regime: the removed work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host buffer is the zero-copy external reference, and a Rust full-buffer clone is the copy-volume control.",
+  "reference_for": "eager_leaf_owned_f64_variable_from_2048x2048_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput"
+ },
+ {
   "id": "trace_metadata_trace-fold_f32_1024x64_k50",
   "issues": [
    "#2226",

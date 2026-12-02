@@ -2847,6 +2847,116 @@ fn eager_small_call(params: &Value, timing: &Timing) -> Result<CaseOutcome> {
     })
 }
 
+// ---------------------------------------------------------------------------
+// #2771 / #2860: import an owned compact host tensor as an eager leaf. The
+// payload copy the fix removes is O(elements); the copy-control arm times the
+// same full-buffer copy directly.
+// ---------------------------------------------------------------------------
+
+fn eager_leaf_owned(params: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
+    let op = param_str(params, "op")?;
+    if op != "constant_from" && op != "variable_from" {
+        return Err(format!("unknown eager_leaf_owned op {op}").into());
+    }
+    let arm = param_str(params, "arm")?;
+    let shape: Vec<usize> = params["shape"]
+        .as_array()
+        .ok_or("case parameter shape missing")?
+        .iter()
+        .map(|v| {
+            v.as_u64()
+                .map(|n| n as usize)
+                .ok_or("shape entry is not an integer")
+        })
+        .collect::<std::result::Result<_, _>>()?;
+    let n = shape.iter().product::<usize>();
+    let bytes = n * 8;
+    let data = values(n, 2771);
+    let check = |got: &[f64]| -> Result<f64> {
+        if got.len() != n {
+            return Err(format!("eager leaf payload length {} != {n}", got.len()).into());
+        }
+        let worst = got
+            .iter()
+            .zip(&data)
+            .map(|(g, w)| rel_error(*g, *w))
+            .fold(0.0, f64::max);
+        check_tol(worst, 1e-15, "eager leaf owned import")
+    };
+    let (error, measurement, timer, outside) = match arm {
+        "eager-leaf-import" => {
+            let mut setup = EagerSetup {
+                runtime: EagerRuntime::new()?,
+                engine: tenferro_einsum_benchmark::cpu_engine(Some(threads))?,
+            };
+            let (error, measurement) = setup.session(|s| -> Result<(f64, Measurement)> {
+                let first = if op == "constant_from" {
+                    s.constant_from(Tensor::from_vec_col_major(shape.clone(), data.clone())?)?
+                } else {
+                    s.variable_from(Tensor::from_vec_col_major(shape.clone(), data.clone())?)?
+                };
+                let error = check(first.value()?.as_slice::<f64>()?)?;
+                drop(first);
+                let mut batch = |count: usize| -> Result<u128> {
+                    let payloads = (0..count)
+                        .map(|_| Tensor::from_vec_col_major(shape.clone(), data.clone()))
+                        .collect::<std::result::Result<Vec<_>, _>>()?;
+                    let mut leaves = Vec::with_capacity(count);
+                    let start = Instant::now();
+                    for payload in payloads {
+                        leaves.push(if op == "constant_from" {
+                            s.constant_from(payload)?
+                        } else {
+                            s.variable_from(payload)?
+                        });
+                    }
+                    let elapsed = start.elapsed().as_nanos();
+                    black_box(&leaves);
+                    Ok(elapsed)
+                };
+                let measurement = measure_batches(timing, bytes, &mut batch)?;
+                Ok((error, measurement))
+            })?;
+            (
+                error,
+                measurement,
+                vec![
+                    "EagerSession::constant_from / variable_from on an owned compact host tensor",
+                    "leaf registration",
+                ],
+                vec![
+                    "runtime and engine construction",
+                    "payload Tensor construction before each sample clock",
+                    "eager session entry (held, outside the clock)",
+                    "correctness_check",
+                ],
+            )
+        }
+        "copy-control" => {
+            let first = data.clone();
+            let error = check(&first)?;
+            let measurement = measure(timing, bytes, || Ok(black_box(&data).clone()))?;
+            (
+                error,
+                measurement,
+                vec![
+                    "full-buffer f64 clone (copy-volume control)",
+                    "destination_allocation",
+                ],
+                vec!["source construction", "correctness_check"],
+            )
+        }
+        _ => return Err(format!("unknown eager_leaf_owned arm {arm}").into()),
+    };
+    Ok(CaseOutcome {
+        max_rel_error: error,
+        measurement: Some(measurement),
+        timer,
+        outside_timer: outside,
+        extra: json!({"op": op, "shape": shape, "dtype": "f64", "bytes": bytes}),
+    })
+}
+
 fn metadata_clone(timing: &Timing) -> Result<CaseOutcome> {
     use tenferro_tensor::{DynRank, Host, TypedTensor};
     let owner =
@@ -2959,6 +3069,7 @@ fn main() -> Result<()> {
         "axpby_strided_source" => axpby_strided_source(&params, &timing, threads),
         "erased_construct" => erased_construct(&params, &timing),
         "eager_small_call" => eager_small_call(&params, &timing),
+        "eager_leaf_owned" => eager_leaf_owned(&params, &timing, threads),
         "backward_live_leaves" => backward_live_leaves(&params, &timing),
         "tanh_chain" => tanh_chain(&params, &timing),
         "composed_norm" => composed_norm(&params, &timing),

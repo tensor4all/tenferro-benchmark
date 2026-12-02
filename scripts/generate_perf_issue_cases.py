@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT / "data/instances/perf_issues.json"
 MANIFEST = ROOT / "benchmarks/cpu/manifests/perf_issues.yaml"
 SUITE = ROOT / "benchmarks/cpu/perf_issues.yaml"
-MANIFEST_VERSION = 28
+MANIFEST_VERSION = 29
 SUITE_ID = "cpu/perf_issues"
 
 GPU_INSTANCES = ROOT / "data/instances/gpu_perf_issues.json"
@@ -561,6 +561,43 @@ def eager_small_call_cases():
     return rows
 
 
+def eager_leaf_owned_cases():
+    """#2771 / #2860: owned payload import as an eager leaf must not copy it."""
+    issues = ("#2771", "#2860")
+    intent = (
+        "tenferro-rs #2771 / #2860: import a 2048x2048 f64 (32 MiB) owned compact "
+        "column-major host tensor as an eager leaf at one and four threads. The removed "
+        "work is the O(elements) payload copy into a second semantic allocation; the "
+        "remaining cost is leaf registration. Setup (fixture construction, engine and "
+        "runtime creation, leaf priming, payload restoration outside each sample, and "
+        "the correctness check) is outside the timer. Throughput regime: the removed "
+        "work is a bandwidth-bound host copy. PyTorch torch.from_numpy on the same host "
+        "buffer is the zero-copy external reference, and a Rust full-buffer clone is "
+        "the copy-volume control.")
+    rows = []
+    for threads in (1, 4):
+        for op in ("constant_from", "variable_from"):
+            target = f"eager_leaf_owned_f64_{op}_2048x2048_t{threads}"
+            params = {"op": op, "shape": [2048, 2048]}
+            row = case(target, issues, "eager_leaf_owned", params,
+                       arm="eager-leaf-import", dtype="f64", intent=intent)
+            row.update(thread_counts=[threads], regime="throughput")
+            rows.append(row)
+            pytorch = f"eager_leaf_owned_f64_{op}_2048x2048_pytorch_t{threads}"
+            row = case(pytorch, issues, "eager_leaf_owned", params,
+                       arm="pytorch-zero-copy", backend="pytorch-cpu", dtype="f64",
+                       reference_for=target, intent=intent)
+            row.update(thread_counts=[threads], regime="throughput")
+            rows.append(row)
+            control = f"eager_leaf_owned_f64_{op}_2048x2048_copy_control_t{threads}"
+            row = case(control, issues, "eager_leaf_owned", params,
+                       arm="copy-control", backend="rust-loop", dtype="f64",
+                       reference_for=target, intent=intent)
+            row.update(thread_counts=[threads], regime="throughput")
+            rows.append(row)
+    return rows
+
+
 def metadata_clone_cases():
     rows = []
     for threads in (1, 4):
@@ -887,7 +924,8 @@ def generate_cases():
             + cpu_followup_cases() + cpu_umbrella_cases() + pool_state_cases()
             + small_grad_cases() + fft_axis_cases() + degenerate_dot_cases()
             + erased_binary_cases() + axpby_strided_source_cases()
-            + erased_construct_cases() + eager_small_call_cases() + trace_metadata_cases() + softmax_pool_cases()
+            + erased_construct_cases() + eager_small_call_cases() + eager_leaf_owned_cases()
+            + trace_metadata_cases() + softmax_pool_cases()
             + ad_prepare_cases() + deep_reverse_mode_prepare_cases() + small_tn_ad_prepare_cases()
             + small_batched_matmul_cases())
 
