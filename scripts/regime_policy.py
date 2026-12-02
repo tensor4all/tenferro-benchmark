@@ -81,6 +81,14 @@ FAMILY_FLOORS: dict[str, Floor] = {
         "(9.4e6 elements, 3.17 ms).",
         provisional=True,
     ),
+    "sampled_einsum": Floor(
+        "sampled_einsum",
+        1_048_576,
+        "the n30m14 case holds 2.1e9 planned live temporaries (16 GiB) and 4.0e11 "
+        "multiply-adds for ten bitstrings (tenferro-benchmark#551), so any declared "
+        "sample count is memory- or compute-bound, never per-call overhead.",
+        provisional=True,
+    ),
     "elementwise": Floor(
         "elementwise",
         262_144,

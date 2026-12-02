@@ -1,0 +1,37 @@
+schema_version: 1
+suite_id: gpu/sampled_einsum
+title: CUDA sampled einsum (tenferro-rs #2675) on the n30m14 circuit
+description: >-
+  The 30-qubit, 14-cycle Sycamore circuit as one sampled einsum on a device:
+  `Y[s] = T[sigma_s]` without forming the full contraction. The fixture is the
+  exporter's own n30m14 export (vendored in data/instances/sampled_einsum/,
+  SHA-256 in its README). Operands are uploaded once outside the clock,
+  `SampledEinsumPlan::execute` is timed and the batch ends with a device
+  synchronize; the result is downloaded after the clock for the amplitude
+  check. This is the device half of tenferro-benchmark#551, the counterpart of
+  cpu/sampled_einsum, and the case that tracks tenferro-rs#2850 on a GPU.
+defaults:
+  regime: throughput
+  device: {kind: cuda, ordinal: 0}
+  run: {warmups: 1, runs: 3, min_runtime_ms: 2, timing_scope: steady_state_host_api_plus_device_sync}
+  verify: {reference: the export's dense amplitudes (numpy/scipy complex128), rtol: 0.0005, atol: 0.0005}
+backends:
+  - tenferro-cuda
+problems:
+  - id: n30m14_b10_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    size_elements: 2147483648
+    sampled_einsum: {fixture: data/instances/sampled_einsum/n30m14, labels: 388, samples: 10, path: export, storage_dtype: c64}
+    intent: >-
+      The first 10 of the export's 1000 bitstrings, complex64, on one A100.
+      The plan holds about 16 GiB of live temporaries at this sample count, so
+      the small point already prices the memory-bound plan; 100 and 1000
+      bitstrings wait on tenferro-rs#2850, whose measured gap is on the CPU
+      side of the same executor.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    notes: >-
+      Amplitudes are checked against the exporter's dense reference before any
+      sample is timed; a row whose fidelity regresses fails instead of being
+      reported as fast.
