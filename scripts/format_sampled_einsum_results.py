@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Format cpu/sampled_einsum JSON rows as Markdown.
+
+Usage:
+    python scripts/format_sampled_einsum_results.py \\
+        data/results/<target_profile>/cpu/sampled_einsum/<timestamp>/sampled_einsum_<case>_t<N>_<ts>.json ... \\
+        [--run-metadata .../run.yaml] [--output result/<profile>/cpu/sampled_einsum.md]
+
+Each input is one JSON object from src/bin/benchmark_cpu_sampled_einsum.rs. A
+case is one sampled einsum over the n30m14 export at a given bitstring count;
+the page reports seconds, seconds per sample, the plan's planned peak live
+temporaries and the process high-water RSS, next to the amplitude fidelity.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from collect_cpu_info import collect_cpu_info, markdown as cpu_info_markdown  # noqa: E402
+
+
+def load(path: Path) -> dict[str, Any]:
+    with path.open() as fh:
+        row = json.load(fh)
+    required = (
+        "case_id",
+        "threads",
+        "bitstrings",
+        "median_seconds",
+        "peak_gib_planned",
+        "fidelity",
+    )
+    missing = [key for key in required if key not in row]
+    if missing:
+        raise SystemExit(f"{path}: missing {missing!r}")
+    return row
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inputs", nargs="+", type=Path)
+    parser.add_argument("--run-metadata", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    rows = [load(path) for path in args.inputs]
+    rows.sort(key=lambda row: (row["threads"], row["bitstrings"]))
+
+    lines = [
+        "# CPU Sampled Einsum (n30m14)",
+        "",
+        "- Suite: `cpu/sampled_einsum`",
+    ]
+    if args.run_metadata is not None:
+        run = json.loads(json.dumps({}))  # placeholder for symmetry
+        try:
+            import yaml
+
+            run = yaml.safe_load(args.run_metadata.read_text()) or {}
+        except Exception:  # noqa: BLE001 - metadata is advisory
+            run = {}
+        timestamp = run.get("timestamp")
+        if timestamp:
+            lines.append(f"- Collected at: `{timestamp}`")
+        commit = (run.get("tenferro_rs") or {}).get("commit")
+        if commit:
+            lines.append(f"- tenferro-rs: `{commit}`")
+    lines.append("")
+    lines.append(cpu_info_markdown(collect_cpu_info()).rstrip())
+    lines.append("")
+
+    lines.append(
+        "The workload is the 30-qubit, 14-cycle Sycamore circuit exported by "
+        "`Fanerst/sampled-einsum` (`data/n30m14`), evaluated as one sampled "
+        "einsum: `Y[s] = T[sigma_s]` without forming `T`. The fixture is the "
+        "exporter's own export, vendored with its SHA-256 in "
+        "`data/instances/sampled_einsum/n30m14/`. The plan is prepared outside "
+        "the clock and `SampledEinsumPlan::execute` is timed; amplitudes are "
+        "checked against the export's dense reference."
+    )
+    lines.append("")
+    lines.append(
+        "| threads | case | bitstrings | seconds | s/sample | planned peak (GiB) | RSS (GiB) | fidelity |"
+    )
+    lines.append("|---:|---|---:|---:|---:|---:|---:|---:|")
+    for row in rows:
+        rss = row.get("peak_rss_gib")
+        rss_text = f"{rss:.2f}" if isinstance(rss, (int, float)) else "-"
+        lines.append(
+            f"| {row['threads']} | `{row['case_id']}` | {row['bitstrings']} | "
+            f"{row['median_seconds']:.2f} | "
+            f"{row['median_seconds'] / row['bitstrings']:.3f} | "
+            f"{row['peak_gib_planned']:.2f} | {rss_text} | "
+            f"{row['fidelity']:.10f} |"
+        )
+    lines.append("")
+    lines.append(
+        "`planned peak` is the plan's live-temporary high-water mark; `RSS` is "
+        "the process high-water mark (Linux `VmHWM`). 1000 bitstrings, the "
+        "upstream measurement point, is not collected until tenferro-rs#2850 "
+        "moves: at the ported v0 executor's rate it is hours per run."
+    )
+    lines.append("")
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text("\n".join(lines).rstrip() + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

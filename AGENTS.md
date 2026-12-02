@@ -433,6 +433,15 @@ a kernel comparison. It needs no devcontainer; see
 BENCHMARK_TARGET_PROFILE=amd-cpu ./scripts/run_elementwise.sh 1 4
 ```
 
+`cpu/sampled_einsum` is a third standalone entry point (not wired into
+`run_all.sh`): the n30m14 circuit as one sampled einsum, with peak memory as a
+column and 1000 bitstrings left out until tenferro-rs#2850 moves. It needs
+no devcontainer; see `docs/sampled-einsum-suite.md`:
+
+```bash
+BENCHMARK_TARGET_PROFILE=amd-cpu ./scripts/run_sampled_einsum.sh 1 16
+```
+
 ## Local Linux Linalg AD Repro
 
 None. The `linux-cpu` linalg AD repro report is retired with its profile
