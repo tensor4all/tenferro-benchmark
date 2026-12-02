@@ -380,6 +380,18 @@ coverage:
   - eager_small_add_f64_pytorch
   - eager_small_gemm_f64_eager-held-session
   - eager_small_gemm_f64_pytorch
+  - eager_leaf_owned_f64_constant_from_2048x2048_t1
+  - eager_leaf_owned_f64_constant_from_2048x2048_pytorch_t1
+  - eager_leaf_owned_f64_constant_from_2048x2048_copy_control_t1
+  - eager_leaf_owned_f64_variable_from_2048x2048_t1
+  - eager_leaf_owned_f64_variable_from_2048x2048_pytorch_t1
+  - eager_leaf_owned_f64_variable_from_2048x2048_copy_control_t1
+  - eager_leaf_owned_f64_constant_from_2048x2048_t4
+  - eager_leaf_owned_f64_constant_from_2048x2048_pytorch_t4
+  - eager_leaf_owned_f64_constant_from_2048x2048_copy_control_t4
+  - eager_leaf_owned_f64_variable_from_2048x2048_t4
+  - eager_leaf_owned_f64_variable_from_2048x2048_pytorch_t4
+  - eager_leaf_owned_f64_variable_from_2048x2048_copy_control_t4
   - trace_metadata_trace-fold_f32_1024x64_k50
   - trace_metadata_trace-outputs_f32_1024x64_k50
   - trace_metadata_eager_f32_1024x64_k50
@@ -978,6 +990,18 @@ coverage:
   - eager_small_add_f64_pytorch
   - eager_small_gemm_f64_eager-held-session
   - eager_small_gemm_f64_pytorch
+  - eager_leaf_owned_f64_constant_from_2048x2048_t1
+  - eager_leaf_owned_f64_constant_from_2048x2048_pytorch_t1
+  - eager_leaf_owned_f64_constant_from_2048x2048_copy_control_t1
+  - eager_leaf_owned_f64_variable_from_2048x2048_t1
+  - eager_leaf_owned_f64_variable_from_2048x2048_pytorch_t1
+  - eager_leaf_owned_f64_variable_from_2048x2048_copy_control_t1
+  - eager_leaf_owned_f64_constant_from_2048x2048_t4
+  - eager_leaf_owned_f64_constant_from_2048x2048_pytorch_t4
+  - eager_leaf_owned_f64_constant_from_2048x2048_copy_control_t4
+  - eager_leaf_owned_f64_variable_from_2048x2048_t4
+  - eager_leaf_owned_f64_variable_from_2048x2048_pytorch_t4
+  - eager_leaf_owned_f64_variable_from_2048x2048_copy_control_t4
   - trace_metadata_trace-fold_f32_1024x64_k50
   - trace_metadata_trace-outputs_f32_1024x64_k50
   - trace_metadata_eager_f32_1024x64_k50

@@ -235,8 +235,10 @@ class PerfIssueCoverageTest(unittest.TestCase):
             {784: "latency", 1024: "throughput"},
         )
         cases = entries("data/instances/perf_issues.json")
+        # The #2860 eager_leaf_owned family also records #2771, so match on kind.
         self.assertEqual(
-            {case_id for case_id, case in cases.items() if "#2771" in case["issues"]},
+            {case_id for case_id, case in cases.items()
+             if "#2771" in case["issues"] and case["kind"] == "eager_leaf_import"},
             set(by_id),
         )
 

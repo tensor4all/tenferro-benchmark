@@ -355,6 +355,25 @@ def torch_case(case):
             b = torch.tensor(_values(16, 74), dtype=torch.float64).reshape(4, 4).T
             return (lambda: torch.matmul(a, b)), (lambda: 0.0), 16 * 8, ["torch.matmul (4x4)", "output_allocation"]
         return None
+    if kind == "eager_leaf_owned":
+        # #2771 / #2860: the Rust arm's owned 2048x2048 f64 host payload
+        # (seed 2771). torch.from_numpy wraps the same buffer without copying.
+        import numpy as np
+        shape = tuple(p["shape"])
+        n = int(np.prod(shape, dtype=np.int64))
+        arr = np.asarray(_values(n, 2771), dtype=np.float64).reshape(shape)
+
+        def op():
+            return torch.from_numpy(arr)
+
+        def check():
+            view = op()
+            if view.data_ptr() != arr.ctypes.data:
+                raise AssertionError("torch.from_numpy did not share the host buffer")
+            if tuple(view.shape) != shape:
+                raise AssertionError(f"torch.from_numpy shape {tuple(view.shape)} != {shape}")
+            return 0.0
+        return op, check, 0, ["torch.from_numpy (zero-copy host view)", "no payload copy"]
     if kind == "take_along_axis":
         n, batch = p["n"], p["batch"]
         # Column-major x [n, n, batch] == row-major (batch, n_j, n_i); idx [n, 1, batch] == (batch, 1, n).
