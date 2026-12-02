@@ -42,6 +42,10 @@ mod cpu_gap_mwe;
 mod binary_shortcut;
 #[path = "perf_issue_case/ad_prepare.rs"]
 mod ad_prepare;
+#[path = "perf_issue_case/eager_leaf.rs"]
+mod eager_leaf;
+#[path = "perf_issue_case/runtime_run.rs"]
+mod runtime_run;
 #[path = "perf_issue_case/umbrella.rs"]
 mod umbrella;
 #[path = "perf_issue_case/small_batched_matmul.rs"]
@@ -2959,6 +2963,9 @@ fn main() -> Result<()> {
         "axpby_strided_source" => axpby_strided_source(&params, &timing, threads),
         "erased_construct" => erased_construct(&params, &timing),
         "eager_small_call" => eager_small_call(&params, &timing),
+        "eager_leaf_import" => eager_leaf::run(&params, &timing),
+        "runtime_run_input_list" => runtime_run::run_input_list(&params, &timing, threads),
+        "runtime_node_allocations" => runtime_run::node_allocations(&params, &timing, threads),
         "backward_live_leaves" => backward_live_leaves(&params, &timing),
         "tanh_chain" => tanh_chain(&params, &timing),
         "composed_norm" => composed_norm(&params, &timing),
