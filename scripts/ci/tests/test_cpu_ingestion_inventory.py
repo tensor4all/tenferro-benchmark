@@ -1,8 +1,11 @@
 import json
+import subprocess
 from pathlib import Path
 import sys
 import unittest
 from unittest.mock import patch
+
+import yaml
 
 from scripts.ci import cpu_ingestion_adapter, generate_cpu_ingestion_selection as generator
 from scripts.ci.bundle_cpu_results import package_cpu
@@ -267,6 +270,105 @@ class CheckedInSessionMatrixLedgerTest(unittest.TestCase):
         with patch.object(Path, 'read_text', fake):
             with self.assertRaisesRegex(AssertionError, 'disagree on threads/coverage'):
                 nightly_selection()
+
+
+class SourceRevisionDeclarationTest(unittest.TestCase):
+    """A run is validated against the declaration it measured, not main's today.
+
+    Regression: nightly run 46934685312 committed 729ddec3 (perf_issues manifest
+    version 28, 827 identities) and collected exactly those. #565 (19:02Z) and
+    #564 (19:58Z) added cases while it was still collecting, so ingest-results
+    46952991190 checked its 827 rows against 0e1351fa's 839 and rejected the
+    complete collection, losing that night for every CPU suite.
+    """
+
+    SOURCE = '1'*40
+    ROOT = cpu_ingestion_adapter.ROOT
+
+    def setUp(self):
+        self.real = cpu_ingestion_adapter.declaration_text
+        self.rows, self.version = cpu_ingestion_adapter.perf_issues_inventory()
+        suite = yaml.safe_load((self.ROOT/'benchmarks/cpu/perf_issues.yaml').read_text())
+        self.cases = [case for case in json.loads((self.ROOT/suite['problems']['source']).read_text())]
+
+    def document(self, rows):
+        return {'suite_id': 'cpu/perf_issues', 'hardware': {'threads': [1, 4]},
+                'rows': [{'case': case, 'group': group, 'backend': backend, 'median': 1.0, 'status': 'ok'}
+                         for case, group, backend in rows]}
+
+    def older_declaration(self, rows):
+        """Serve `rows` as the perf_issues declaration committed by the source run."""
+        kept = {case for case, _, _ in rows}
+        suite = yaml.safe_load((self.ROOT/'benchmarks/cpu/perf_issues.yaml').read_text())
+        manifest = yaml.safe_load((self.ROOT/'benchmarks/cpu/manifests/perf_issues.yaml').read_text())
+        manifest['coverage'] = dict(manifest['coverage'],
+                                    quick=[case for case in manifest['coverage']['quick'] if case in kept])
+        declared = {
+            'benchmarks/cpu/perf_issues.yaml': yaml.safe_dump(suite),
+            'benchmarks/cpu/manifests/perf_issues.yaml': yaml.safe_dump(manifest),
+            suite['problems']['source']: json.dumps([case for case in self.cases if case['id'] in kept]),
+        }
+
+        def declaration_text(relative, head_sha, fallback=None):
+            if head_sha == self.SOURCE and relative in declared:
+                return declared[relative]
+            return self.real(relative, head_sha, fallback)
+        return patch.object(cpu_ingestion_adapter, 'declaration_text', declaration_text)
+
+    def test_the_complete_run_of_an_older_manifest_is_accepted(self):
+        # 22 identities are the cases #565 and #564 added after the run's commit:
+        # main declares 849, the run measured 827.
+        run_rows = self.rows[:-22]
+        self.assertEqual(len(run_rows), 827)
+        self.assertEqual(len(self.rows), 849)
+        with self.older_declaration(run_rows):
+            cpu_ingestion_adapter.validate_selection(self.document(run_rows), self.SOURCE)
+        with self.assertRaisesRegex(ValueError, rf'declared nightly inventory.*declared {len(self.rows)}'):
+            cpu_ingestion_adapter.validate_selection(self.document(run_rows))
+
+    def test_a_run_narrower_than_its_own_declaration_is_still_rejected(self):
+        with self.older_declaration(self.rows):
+            with self.assertRaisesRegex(ValueError, rf'declared nightly inventory.*collected {len(self.rows) - 12}'):
+                cpu_ingestion_adapter.validate_selection(self.document(self.rows[:-12]), self.SOURCE)
+
+    def test_a_missing_revision_falls_back_to_the_worktree(self):
+        self.assertEqual(cpu_ingestion_adapter.perf_issues_inventory('0'*40), (self.rows, self.version))
+
+    def test_the_checkout_reads_the_declaration_of_the_run_commit(self):
+        head = subprocess.check_output(['git', '-C', str(self.ROOT), 'rev-parse', 'HEAD'], text=True).strip()
+        for relative in ('benchmarks/cpu/manifests/perf_issues.yaml', 'data/instances/perf_issues.json',
+                         'benchmarks/cpu/ingestion-selection.json'):
+            self.assertEqual(cpu_ingestion_adapter.declaration_text(relative, head), (self.ROOT/relative).read_text())
+        self.assertEqual(cpu_ingestion_adapter.perf_issues_inventory(head), (self.rows, self.version))
+
+    def test_a_suite_ledger_regenerated_mid_nightly_is_accepted_at_its_own_revision(self):
+        plan = json.loads(cpu_ingestion_adapter.SELECTION_PATH.read_text())
+        threads = plan.get('suite_threads', {})
+        suite_id = next((name for name in plan['suites'] if threads.get(name, plan['threads']) == plan['threads']),
+                        None)
+        if suite_id is None:
+            self.skipTest('no declared suite runs the nightly thread selection')
+        document = {'suite_id': suite_id, 'hardware': {'threads': plan['threads']},
+                    'rows': [{'case': f'case{index}', 'group': '', 'backend': 'tenferro-rs'}
+                             for index in range(plan['suites'][suite_id]['row_count'])]}
+        rows = sorted(cpu_ingestion_adapter.identities(document))
+        declaration = {'row_count': len(rows),
+                       'identities_sha256': cpu_ingestion_adapter.identity_fingerprint(rows)}
+        # main has moved on: the same suite now declares one row the run lacks.
+        moved = {'row_count': len(rows) + 1,
+                 'identities_sha256': cpu_ingestion_adapter.identity_fingerprint(rows + [['extra', '', 'x']])}
+        at_source = json.dumps(dict(plan, suites=dict(plan['suites'], **{suite_id: declaration})))
+        on_main = json.dumps(dict(plan, suites=dict(plan['suites'], **{suite_id: moved})))
+
+        def declaration_text(relative, head_sha, fallback=None):
+            if relative == 'benchmarks/cpu/ingestion-selection.json':
+                return at_source if head_sha == self.SOURCE else on_main
+            return self.real(relative, head_sha, fallback)
+        with patch.object(cpu_ingestion_adapter, 'declaration_text', declaration_text):
+            cpu_ingestion_adapter.validate_selection(document, self.SOURCE)
+            with self.assertRaisesRegex(ValueError, 'declared nightly inventory'):
+                cpu_ingestion_adapter.validate_selection(document)
+
 
 if __name__ == '__main__':
     unittest.main()

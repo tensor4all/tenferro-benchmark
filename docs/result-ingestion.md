@@ -304,6 +304,17 @@ implementation. The nightly still rejects an accidental row change: the ledger
 has to be regenerated and reviewed in its own commit. `perf_issues` keeps its
 own declaration from the case manifest and does not enter this file.
 
+Both declarations are read at the source run's commit, not at the main that
+happens to be current when ingestion runs. A nightly measures one revision: a
+case merged into main while a run is still collecting (#564 and #565 landed
+mid-nightly on 2026-12-02 and ingest-results 46952991190 rejected a complete
+collection, losing that night for all ten suites) must not reject the rows the
+run did declare and measure. The declaration still comes from this repository's
+history, never from the artifact, so a run narrower than its own commit's
+declaration is still rejected, and a checkout without that revision falls back
+to the worktree. An accepted run whose declaration main has since moved past
+says so in the job log.
+
 Custom CPU filters or thread counts are diagnostic and cannot replace these
 standard nightly reports. Selected complete suites may be ingested
 independently; a missing workload inside a produced suite is rejected.
