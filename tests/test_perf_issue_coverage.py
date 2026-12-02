@@ -212,3 +212,90 @@ class PerfIssueCoverageTest(unittest.TestCase):
                 {case_id for case_id, case in cases.items() if issue in case["issues"]},
                 set(generated),
             )
+
+    def test_eager_leaf_import_cases_record_2771(self):
+        rows = gen.eager_leaf_import_cases()
+        self.assertEqual(len(rows), 4)
+        by_id = {row["id"]: row for row in rows}
+        self.assertEqual(len(by_id), len(rows))
+        for row in rows:
+            self.assertEqual(row["kind"], "eager_leaf_import")
+            self.assertEqual(row["issues"], ["#2771"])
+            self.assertEqual(row["thread_counts"], [1])
+            self.assertEqual(row["params"]["op"], "variable_from")
+            if row["arm"] == "payload-build":
+                self.assertEqual(row["backend"], "tenferro-rs")
+                self.assertEqual(by_id[row["reference_for"]]["arm"], "owned-import")
+            else:
+                self.assertEqual(row["arm"], "owned-import")
+                self.assertNotIn("reference_for", row)
+        # 784x128 is the issue's 401 KB per-call case; 1024x1024 is bandwidth-bound.
+        self.assertEqual(
+            {row["params"]["rows"]: row["regime"] for row in rows if row["arm"] == "owned-import"},
+            {784: "latency", 1024: "throughput"},
+        )
+        cases = entries("data/instances/perf_issues.json")
+        # The #2860 eager_leaf_owned family also records #2771, so match on kind.
+        self.assertEqual(
+            {case_id for case_id, case in cases.items()
+             if "#2771" in case["issues"] and case["kind"] == "eager_leaf_import"},
+            set(by_id),
+        )
+
+    def test_runtime_run_cases_record_2791_and_2834(self):
+        rows = gen.runtime_run_cases()
+        by_id = {row["id"]: row for row in rows}
+        self.assertEqual(len(by_id), len(rows))
+        input_list = [row for row in rows if row["kind"] == "runtime_run_input_list"]
+        nodes = [row for row in rows if row["kind"] == "runtime_node_allocations"]
+        self.assertEqual(len(input_list), 6)
+        self.assertEqual(len(nodes), 4)
+        for row in input_list:
+            self.assertEqual(row["issues"], ["#2791"])
+            self.assertEqual(row["regime"], "latency")
+            self.assertEqual(row["thread_counts"], [1])
+        for row in nodes:
+            self.assertEqual(row["issues"], ["#2834"])
+            self.assertEqual(row["regime"], "latency")
+            self.assertEqual(row["thread_counts"], [1, 8])
+            self.assertEqual(row["params"]["n"], 4096)
+        # Every timing row is steady state; only the counting passes are diagnostics,
+        # and each counter names the timing row it explains.
+        for row in rows:
+            if "counter" in row["arm"]:
+                self.assertEqual(row["measurement_scope"], "counter_diagnostic")
+                self.assertEqual(by_id[row["reference_for"]]["measurement_scope"],
+                                 "steady_state")
+            else:
+                self.assertEqual(row["measurement_scope"], "steady_state")
+        for inputs in (1, 4):
+            target = f"runtime_run_input_list_f64_run_in{inputs}_n8"
+            self.assertEqual(by_id[target]["arm"], "run")
+            self.assertNotIn("reference_for", by_id[target])
+            self.assertEqual(by_id[f"runtime_run_input_list_f64_run_cached_in{inputs}_n8"]
+                             ["reference_for"], target)
+            self.assertEqual(by_id[f"runtime_run_input_list_f64_counter_in{inputs}_n8"]
+                             ["reference_for"], target)
+        # One node of the AD fragment loop, and #2831's 200-node sin chain.
+        self.assertEqual(by_id["runtime_node_cost_f64_single_node_run_cached"]
+                         ["params"]["nodes"], 1)
+        self.assertEqual(by_id["runtime_node_cost_f64_single_node_run_cached"]["arm"],
+                         "single_node")
+        self.assertEqual(by_id["runtime_node_cost_f64_sin_chain_nodes200_run_cached"]
+                         ["params"]["nodes"], 200)
+        for target, counter in (
+            ("runtime_node_cost_f64_single_node_run_cached",
+             "runtime_node_cost_f64_single_node_counter"),
+            ("runtime_node_cost_f64_sin_chain_nodes200_run_cached",
+             "runtime_node_cost_f64_sin_chain_nodes200_counter"),
+        ):
+            self.assertEqual(by_id[counter]["reference_for"], target)
+        cases = entries("data/instances/perf_issues.json")
+        for issue, generated in (
+            ("#2791", [row["id"] for row in input_list]),
+            ("#2834", [row["id"] for row in nodes]),
+        ):
+            self.assertEqual(
+                {case_id for case_id, case in cases.items() if issue in case["issues"]},
+                set(generated),
+            )

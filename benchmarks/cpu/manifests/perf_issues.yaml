@@ -319,6 +319,16 @@ coverage:
   - lu_batched_f64_solve_n16_b1024_pytorch
   - axpby_accum_strided_dest_f64_block
   - axpby_accum_strided_dest_f64_block_host
+  - eager_leaf_import_f32_variable_from_784x128
+  - eager_leaf_import_f32_variable_from_784x128_payload-build
+  - eager_leaf_import_f32_variable_from_1024x1024
+  - eager_leaf_import_f32_variable_from_1024x1024_payload-build
+  - runtime_run_input_list_f64_run_in1_n8
+  - runtime_run_input_list_f64_run_cached_in1_n8
+  - runtime_run_input_list_f64_run_in4_n8
+  - runtime_run_input_list_f64_run_cached_in4_n8
+  - runtime_node_cost_f64_single_node_run_cached
+  - runtime_node_cost_f64_sin_chain_nodes200_run_cached
   - small_grad_qr_f64_trace-prepared_n4
   - small_grad_qr_f64_pytorch_n4
   - small_grad_qr_f64_trace-prepared_n16
@@ -915,6 +925,20 @@ coverage:
   - pool_cycle_f64_len64
   - pool_in_flight_f64_bins1000
   - pool_in_flight_f64_bins10000
+  - eager_leaf_import_f32_variable_from_784x128
+  - eager_leaf_import_f32_variable_from_784x128_payload-build
+  - eager_leaf_import_f32_variable_from_1024x1024
+  - eager_leaf_import_f32_variable_from_1024x1024_payload-build
+  - runtime_run_input_list_f64_run_in1_n8
+  - runtime_run_input_list_f64_run_cached_in1_n8
+  - runtime_run_input_list_f64_counter_in1_n8
+  - runtime_run_input_list_f64_run_in4_n8
+  - runtime_run_input_list_f64_run_cached_in4_n8
+  - runtime_run_input_list_f64_counter_in4_n8
+  - runtime_node_cost_f64_single_node_run_cached
+  - runtime_node_cost_f64_single_node_counter
+  - runtime_node_cost_f64_sin_chain_nodes200_run_cached
+  - runtime_node_cost_f64_sin_chain_nodes200_counter
   - small_grad_qr_f64_trace-prepared_n4
   - small_grad_qr_f64_pytorch_n4
   - small_grad_qr_f64_trace-prepared_n16

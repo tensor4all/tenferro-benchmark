@@ -922,12 +922,148 @@ def generate_cases():
     return (binary_shortcut_cases() + thin_complex_cases() + decode_cases() + decode_view_operand_cases() + other_cases() + b1_op_cases()
             + cpu_gap_cases() + metadata_clone_cases()
             + cpu_followup_cases() + cpu_umbrella_cases() + pool_state_cases()
+            + eager_leaf_import_cases() + runtime_run_cases()
             + small_grad_cases() + fft_axis_cases() + degenerate_dot_cases()
             + erased_binary_cases() + axpby_strided_source_cases()
             + erased_construct_cases() + eager_small_call_cases() + eager_leaf_owned_cases()
             + trace_metadata_cases() + softmax_pool_cases()
             + ad_prepare_cases() + deep_reverse_mode_prepare_cases() + small_tn_ad_prepare_cases()
             + small_batched_matmul_cases())
+
+
+def eager_leaf_import_cases():
+    """#2771: an owned, compact host payload imported as an eager leaf."""
+    issues = ("#2771",)
+    rows = []
+    for rows_, cols, regime, threads in ((784, 128, "latency", 1),
+                                         (1024, 1024, "throughput", 1)):
+        target = f"eager_leaf_import_f32_variable_from_{rows_}x{cols}"
+        intent = (
+            "tenferro-rs #2771: EagerRuntime::variable_from imports one owned, compact "
+            f"f32 [{rows_}, {cols}] host payload (the issue's 401 KB case at 784x128). The "
+            "payload is built before the clock and the import is timed, so the measured "
+            "cost is the import's own; the fix moves that payload into the leaf's retained "
+            "allocation instead of duplicating it. A separate counting pass builds the "
+            "payloads outside the counted region and reports the host bytes the import "
+            "allocates (one payload-sized buffer per import before #2860). Latency "
+            "regime: per-call import cost, not bandwidth; the payload-build control "
+            "builds the same tensor from a copied host slice. Eager runtime "
+            "construction, fixture construction and the value check are outside the "
+            "timer."
+            + (" Throughput regime at 4 MiB: the import is bandwidth-bound there, not "
+               "per-call bound." if regime == "throughput" else ""))
+        row = case(target, issues, "eager_leaf_import",
+                   {"rows": rows_, "cols": cols, "op": "variable_from"},
+                   arm="owned-import", dtype="f32", profiles=("amd-cpu", "mac-cpu"),
+                   intent=intent)
+        row.update(regime=regime, execution_path="eager-runtime-leaf", thread_counts=[threads])
+        rows.append(row)
+        ref = case(f"{target}_payload-build", issues, "eager_leaf_import",
+                   {"rows": rows_, "cols": cols, "op": "variable_from"},
+                   arm="payload-build", dtype="f32", profiles=("amd-cpu", "mac-cpu"),
+                   reference_for=target,
+                   intent="tenferro-rs #2771: Tensor::from_vec_col_major on a copied host "
+                          f"slice, the {rows_}x{cols} payload build the issue compares the "
+                          "eager leaf import against. Latency regime; fixture and check "
+                          "outside the timer.")
+        ref.update(regime=regime, execution_path="host-payload-build", thread_counts=[threads])
+        rows.append(ref)
+    return rows
+
+
+def runtime_run_cases():
+    """#2791: `Runtime::run` with a complete input list; #2834: per-node allocations."""
+    rows = []
+    n = 8
+    for inputs in (1, 4):
+        target = f"runtime_run_input_list_f64_run_in{inputs}_n{n}"
+        row = case(target, ("#2791",), "runtime_run_input_list",
+                   {"n": n, "inputs": inputs}, arm="run", dtype="f64",
+                   profiles=("amd-cpu", "mac-cpu"),
+                   intent="tenferro-rs #2791: one Runtime::run of a prepared traced program "
+                          f"with a complete input list ({inputs} ordered input(s), f64). The "
+                          "program and its reads are prepared before the clock, so the timed "
+                          "call is the per-call signature and input-list handling the issue "
+                          "measures: run re-derived the InputSignature from the caller's "
+                          "reads and copied the input list into an owned Vec to compare it "
+                          "with the prepared signature. run_cached, which checks nothing per "
+                          "call, is the reference arm on the same prepared program and "
+                          "reads. Latency regime: per-call dispatch, not compute.")
+        row.update(regime="latency", execution_path="runtime-run", thread_counts=[1])
+        rows.append(row)
+        ref = case(f"runtime_run_input_list_f64_run_cached_in{inputs}_n{n}", ("#2791",),
+                   "runtime_run_input_list", {"n": n, "inputs": inputs},
+                   arm="run_cached", dtype="f64", profiles=("amd-cpu", "mac-cpu"),
+                   reference_for=target,
+                   intent="tenferro-rs #2791: Runtime::run_cached of the same prepared "
+                          "program and reads, the reference for the per-call signature and "
+                          "input-list handling run does. Same fixture, same output check, "
+                          "same latency regime.")
+        ref.update(regime="latency", execution_path="runtime-run-cached", thread_counts=[1])
+        rows.append(ref)
+        counter = case(f"runtime_run_input_list_f64_counter_in{inputs}_n{n}", ("#2791",),
+                       "runtime_run_input_list", {"n": n, "inputs": inputs},
+                       arm="counter", dtype="f64", scope="counter_diagnostic",
+                       profiles=("amd-cpu", "mac-cpu"),
+                       reference_for=f"runtime_run_input_list_f64_run_in{inputs}_n{n}",
+                       intent="tenferro-rs #2791: separate Rust allocator pass over complete "
+                              f"Runtime::run calls with {inputs} ordered input(s), next to "
+                              "run_cached on the same prepared program, so the per-call input "
+                              "list and signature allocations the issue removed are "
+                              "separated from the run's own output allocation. Reads and "
+                              "outputs are rebuilt per repeat; pool reuse is invisible to "
+                              "the host allocator and per-allocation sizes are unavailable. "
+                              "Diagnostic only, never a steady-state timing.")
+        counter.update(regime="latency", execution_path="runtime-run-counter",
+                       thread_counts=[1])
+        rows.append(counter)
+    # #2834 measured `run_cached` + `into_tensor` of the AD fragment loop's
+    # per-node program (#2831: a 200-node sin chain + reduce_sum), 17.6
+    # allocations per node at 1 and 8 threads. One run of the single-node
+    # program is one node of that loop; the chain row keeps the graph shape.
+    for nodes in (1, 200):
+        chain = nodes > 1
+        target = (f"runtime_node_cost_f64_sin_chain_nodes{nodes}_run_cached" if chain
+                  else "runtime_node_cost_f64_single_node_run_cached")
+        shape = (f"a {nodes}-node sin chain plus reduce_sum (#2831's fragment-loop graph)"
+                 if chain else "one sin node, the AD fragment loop's per-node program")
+        row = case(target, ("#2834",), "runtime_node_allocations",
+                   {"n": 4096, "nodes": nodes},
+                   arm="chain" if chain else "single_node", dtype="f64",
+                   profiles=("amd-cpu", "mac-cpu"),
+                   intent="tenferro-rs #2834: one Runtime::run_cached of a prepared f64 "
+                          f"program with one input read and {shape}, on a warm engine. "
+                          "Latency regime: per-call and per-node dispatch, not "
+                          "throughput. The counter row reports the host allocations of "
+                          "one run plus its output materialization; the run record also "
+                          "carries the planned node and command counts and the per-node "
+                          "figures, so a per-node cost is a division by them."
+                          + (" The timed unit is one whole run of the chain." if chain
+                             else " The timed unit is one node, so ns/op is per node of "
+                                  "the AD fragment loop."))
+        row.update(regime="latency", execution_path="runtime-run-cached",
+                   thread_counts=[1, 8])
+        rows.append(row)
+        counter = case(
+            (f"runtime_node_cost_f64_sin_chain_nodes{nodes}_counter" if chain
+             else "runtime_node_cost_f64_single_node_counter"),
+            ("#2834",), "runtime_node_allocations", {"n": 4096, "nodes": nodes},
+            arm="chain_counter" if chain else "single_node_counter", dtype="f64",
+            scope="counter_diagnostic", profiles=("amd-cpu", "mac-cpu"),
+            reference_for=target,
+            intent="tenferro-rs #2834: separate Rust allocator pass over run_cached of "
+                   f"{shape}, reporting host allocations per run, per planned node and "
+                   "per execution command. The issue's per-node allocations sat outside "
+                   "the engine's pool; the counts are reported as measured, and pool "
+                   "reuse is invisible to the host allocator. Diagnostic only, never a "
+                   "steady-state timing."
+                   + (" The chain's intermediate buffers come from the pool, so its "
+                      "per-node count is the pooled baseline the single-node row's "
+                      "per-call entry is compared with." if chain else ""))
+        counter.update(regime="latency", execution_path="runtime-run-counter",
+                       thread_counts=[1, 8])
+        rows.append(counter)
+    return rows
 
 
 def cpu_umbrella_cases():
