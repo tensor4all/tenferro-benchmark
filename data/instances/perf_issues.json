@@ -17992,5 +17992,241 @@
   ],
   "regime": "throughput",
   "size_elements": 2097216
+ },
+ {
+  "id": "transposed_block_view_c64_2x2_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "view",
+  "backend": "tenferro-rs",
+  "dtype": "c64",
+  "params": {
+   "n": 2,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "view",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 16384
+ },
+ {
+  "id": "transposed_block_copy_c64_2x2_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "copy",
+  "backend": "tenferro-rs",
+  "dtype": "c64",
+  "params": {
+   "n": 2,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "copy",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "reference_for": "transposed_block_view_c64_2x2_b4096",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 16384
+ },
+ {
+  "id": "transposed_block_view_c64_4x4_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "view",
+  "backend": "tenferro-rs",
+  "dtype": "c64",
+  "params": {
+   "n": 4,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "view",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536
+ },
+ {
+  "id": "transposed_block_copy_c64_4x4_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "copy",
+  "backend": "tenferro-rs",
+  "dtype": "c64",
+  "params": {
+   "n": 4,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "copy",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "reference_for": "transposed_block_view_c64_4x4_b4096",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536
+ },
+ {
+  "id": "transposed_block_view_f64_2x2_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "view",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "n": 2,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "view",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 16384
+ },
+ {
+  "id": "transposed_block_copy_f64_2x2_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "copy",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "n": 2,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "copy",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "reference_for": "transposed_block_view_f64_2x2_b4096",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 16384
+ },
+ {
+  "id": "transposed_block_view_f64_4x4_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "view",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "n": 4,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "view",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536
+ },
+ {
+  "id": "transposed_block_copy_f64_4x4_b4096",
+  "issues": [
+   "#2752"
+  ],
+  "kind": "transposed_block",
+  "arm": "copy",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "n": 4,
+   "batch": 4096,
+   "kind": "transposed_block",
+   "arm": "copy",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major [n, n, batch] blocks whose second operand is read transposed. The view arm runs a prepared `a - transpose(b)` program, where the single-use transpose folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` program output, which cannot be a view and therefore materialises the transposed block. Both arms are checked against an independent scalar index reference before timing. The issue reports ns per block; the case also records blocks_per_op so ns/op / blocks_per_op is that figure. The workload is the tenferro-facing twin of strided-rs#526 and is measured against strided-basic 0.15 (pre-tenferro-rs#2823) and current main.",
+  "reference_for": "transposed_block_view_f64_4x4_b4096",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536
  }
 ]
