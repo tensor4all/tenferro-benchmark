@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT / "data/instances/perf_issues.json"
 MANIFEST = ROOT / "benchmarks/cpu/manifests/perf_issues.yaml"
 SUITE = ROOT / "benchmarks/cpu/perf_issues.yaml"
-MANIFEST_VERSION = 29
+MANIFEST_VERSION = 30
 SUITE_ID = "cpu/perf_issues"
 
 GPU_INSTANCES = ROOT / "data/instances/gpu_perf_issues.json"
@@ -918,6 +918,42 @@ def small_batched_matmul_cases():
     return rows
 
 
+def transposed_block_cases():
+    """#2752: a tiny transposed [n, n, batch] operand in an elementwise op."""
+    issues = ("#2752",)
+    intent = (
+        "tenferro-rs #2752 / strided-rs#526: an elementwise op on column-major "
+        "[n, n, batch] blocks whose second operand is read transposed. The view arm "
+        "runs a prepared `a - transpose(b)` program, where the single-use transpose "
+        "folds into the consumer; the copy arm runs a prepared `transpose(b * 1)` "
+        "program output, which cannot be a view and therefore materialises the "
+        "transposed block. Both arms are checked against an independent scalar "
+        "index reference before timing. The issue reports ns per block; the case "
+        "also records blocks_per_op so ns/op / blocks_per_op is that figure. The "
+        "workload is the tenferro-facing twin of strided-rs#526 and is measured "
+        "against strided-basic 0.15 (pre-tenferro-rs#2823) and current main."
+    )
+    rows = []
+    for dtype in ("c64", "f64"):
+        for n in (2, 4):
+            batch = 4096
+            view = f"transposed_block_view_{dtype}_{n}x{n}_b{batch}"
+            rows.append(case(
+                view, issues, "transposed_block", {"n": n, "batch": batch},
+                arm="view", dtype=dtype, profiles=("zen5-cpu", "amd-cpu", "mac-cpu"),
+                intent=intent))
+            rows[-1].update(thread_counts=[1], regime="throughput",
+                            size_elements=n * n * batch)
+            copy = f"transposed_block_copy_{dtype}_{n}x{n}_b{batch}"
+            rows.append(case(
+                copy, issues, "transposed_block", {"n": n, "batch": batch},
+                arm="copy", dtype=dtype, reference_for=view,
+                profiles=("zen5-cpu", "amd-cpu", "mac-cpu"), intent=intent))
+            rows[-1].update(thread_counts=[1], regime="throughput",
+                            size_elements=n * n * batch)
+    return rows
+
+
 def generate_cases():
     return (binary_shortcut_cases() + thin_complex_cases() + decode_cases() + decode_view_operand_cases() + other_cases() + b1_op_cases()
             + cpu_gap_cases() + metadata_clone_cases()
@@ -928,7 +964,7 @@ def generate_cases():
             + erased_construct_cases() + eager_small_call_cases() + eager_leaf_owned_cases()
             + trace_metadata_cases() + softmax_pool_cases()
             + ad_prepare_cases() + deep_reverse_mode_prepare_cases() + small_tn_ad_prepare_cases()
-            + small_batched_matmul_cases())
+            + small_batched_matmul_cases() + transposed_block_cases())
 
 
 def eager_leaf_import_cases():

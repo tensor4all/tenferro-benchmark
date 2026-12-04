@@ -110,6 +110,28 @@ class PerfIssueCoverageTest(unittest.TestCase):
             set(by_id),
         )
 
+    def test_transposed_block_pairs_every_shape_with_a_materialising_copy(self):
+        rows = gen.transposed_block_cases()
+        self.assertEqual(len(rows), 2 * 2 * 2)
+        by_id = {row["id"]: row for row in rows}
+        self.assertEqual(len(by_id), len(rows))
+        for row in rows:
+            self.assertEqual(row["kind"], "transposed_block")
+            self.assertIn("#2752", row["issues"])
+            self.assertEqual(row["thread_counts"], [1])
+            self.assertEqual(row["regime"], "throughput")
+            self.assertEqual(row["size_elements"],
+                             row["params"]["n"] ** 2 * row["params"]["batch"])
+            if row["arm"] == "copy":
+                self.assertIn(row["reference_for"], by_id)
+                self.assertEqual(by_id[row["reference_for"]]["arm"], "view")
+            else:
+                self.assertIsNone(row.get("reference_for"))
+        self.assertEqual(
+            {(row["params"]["dtype"], row["params"]["n"]) for row in rows},
+            {("c64", 2), ("c64", 4), ("f64", 2), ("f64", 4)},
+        )
+
     def test_ad_prepare_cases_are_diagnostic_and_paired(self):
         rows = (
             gen.ad_prepare_cases()
