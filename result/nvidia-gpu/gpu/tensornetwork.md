@@ -2,17 +2,17 @@
 
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/tensornetwork`
-- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261128_082346/gpu_tensornetwork.yaml`
-- Timestamp: `2026-11-28T08:23:46+00:00`
-- tenferro-rs commit: `1ba9f33521691170c763dfce9b6c9bb56ca523c2`
+- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261205_082855/gpu_tensornetwork.yaml`
+- Timestamp: `2026-12-05T08:28:55+00:00`
+- tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
 - Effort: `standard`; manifest version: `2`
-- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261128_082346/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
+- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261205_082855/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-12b45076-79d5-7b84-cb5c-7c6300074c8a`
+- UUID: `GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4`
 - Memory: `80 GiB`
 - Driver version: `595.112.07`
 - CUDA version: `13.2`
@@ -26,17 +26,18 @@
 
 ## CPU Information
 
-- Model: `AMD EPYC 9554 64-Core Processor`
+- Model: `AMD EPYC 9374F 32-Core Processor`
 - Vendor: `AuthenticAMD`
-- Logical CPUs: `252`
+- Logical CPUs: `128`
 - Sockets: `2`
-- Cores per socket: `126`
-- Threads per core: `1`
+- Cores per socket: `32`
+- Threads per core: `2`
 - NUMA nodes: `2`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-6.8.0-149-generic-x86_64-with-glibc2.39`
-- L3 domains (shared CPUs): `0-125; 126-251`
+- Python platform: `Linux-6.8.0-138-generic-x86_64-with-glibc2.39`
+- L3 domains (shared CPUs): `0-3,64-67; 4-7,68-71; 8-11,72-75; 12-15,76-79; 16-19,80-83; 20-23,84-87; 24-27,88-91; 28-31,92-95; 32-35,96-99; 36-39,100-103; 40-43,104-107; 44-47,108-111; 48-51,112-115; 52-55,116-119; 56-59,120-123; 60-63,124-127`
+- CPU boost: `enabled`
 - Container: `devcontainer`
 
 Median time is reported in milliseconds for `ok` records.
@@ -51,7 +52,7 @@ Non-`ok` cells show the structured backend status.
 
 | Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA tree JIT |
 |---|---:|---:|---:|---:|
-| tensornetwork_permutation_optimized_f32 | 66.191 | 65.911 | 102.939 | 114.803 |
+| tensornetwork_permutation_optimized_f32 | 51.716 | 49.322 | 100.392 | 132.649 |
 
 ## Sampling
 
@@ -59,7 +60,7 @@ JAX uses compiled JIT execution; compilation, planning and numerical checks are 
 
 | Problem | Backend | Ops/sample | Raw batch ms | Setup and precision |
 | --- | --- | ---: | --- | --- |
-| tensornetwork_permutation_optimized_f32 | tenferro-cuda-trace | 1 | 65.4207, 65.512, 98.9819, 87.0028, 65.4096, 66.8707, 111.322, 91.8199, 65.1927, 65.2355 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
-| tensornetwork_permutation_optimized_f32 | tenferro-cuda-eager | 1 | 67.3819, 65.9795, 64.4602, 65.313, 66.6012, 153.432, 64.5692, 64.776, 65.8416, 66.7491 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
-| tensornetwork_permutation_optimized_f32 | pytorch-cuda | 1 | 103.307, 103.169, 103.39, 102.57, 102.67, 102.622, 102.747, 110.81, 103.003, 102.876 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
-| tensornetwork_permutation_optimized_f32 | jax-cuda-tree-jit | 1 | 114.588, 114.877, 114.646, 114.991, 115.511, 117.84, 117.249, 114.531, 114.634, 114.729 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| tensornetwork_permutation_optimized_f32 | tenferro-cuda-trace | 1 | 52.097, 51.6673, 56.4462, 51.8029, 51.6667, 51.7437, 51.664, 51.6856, 51.6876, 57.3222 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
+| tensornetwork_permutation_optimized_f32 | tenferro-cuda-eager | 1 | 49.3205, 49.3214, 49.323, 49.3719, 49.257, 49.4381, 49.3341, 49.3272, 49.2608, 49.2896 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
+| tensornetwork_permutation_optimized_f32 | pytorch-cuda | 1 | 105.463, 101.113, 100.372, 100.382, 100.462, 100.401, 100.346, 100.383, 100.414, 100.358 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| tensornetwork_permutation_optimized_f32 | jax-cuda-tree-jit | 1 | 124.208, 124.315, 124.598, 129.956, 133.91, 132.694, 132.954, 133.482, 132.604, 136.116 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
