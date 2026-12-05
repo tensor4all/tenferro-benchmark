@@ -153,6 +153,35 @@ fn fixtures(op: &str) -> Result<Vec<Fixture>> {
         // `at::add_out` / `at::mm_out`, with owned operands and a caller output.
         "owned_add" => vec![f("add_read_into_owned_n4", &[4, 4])],
         "dot_general_into" => vec![f("dot_general_read_into_owned_n4", &[4, 4])],
+        // Size sweep for the libtorch-cpp reference suite. Kept separate from
+        // `dot_general_into` so the existing single-row counter case keeps its
+        // one 4x4 row.
+        "dot_general_into_sweep" => vec![
+            f("dot_general_read_into_owned_n2", &[2, 2]),
+            f("dot_general_read_into_owned_n4", &[4, 4]),
+            f("dot_general_read_into_owned_n8", &[8, 8]),
+            f("dot_general_read_into_owned_n16", &[16, 16]),
+        ],
+        // The allocating counterparts compared with `at::add`, `at::mul` by a
+        // scalar and `at::sum` in the libtorch-cpp reference suite.
+        "owned_add_alloc" => vec![
+            f("add_owned_n2", &[2, 2]),
+            f("add_owned_n4", &[4, 4]),
+            f("add_owned_n8", &[8, 8]),
+            f("add_owned_n16", &[16, 16]),
+        ],
+        "scale_real" => vec![
+            f("scale_real_n2", &[2, 2]),
+            f("scale_real_n4", &[4, 4]),
+            f("scale_real_n8", &[8, 8]),
+            f("scale_real_n16", &[16, 16]),
+        ],
+        "reduce_sum_all" => vec![
+            f("reduce_sum_all_n2", &[2, 2]),
+            f("reduce_sum_all_n4", &[4, 4]),
+            f("reduce_sum_all_n8", &[8, 8]),
+            f("reduce_sum_all_n16", &[16, 16]),
+        ],
         _ => return Err("unknown alloc counter op".into()),
     })
 }
@@ -191,11 +220,15 @@ fn host_into(
             .zip(x.iter().zip(y).zip(z))
             .for_each(|(o, ((&a, &b), &c))| *o = a * b + c),
         "concat" => concat_axis1_into(x, y, [fx.shape[0], fx.shape[1], fx.shape[2]], out),
-        "einsum_prepared" | "dot_general_into" => matmul_into(x, y, fx.shape[0], out),
-        "owned_add" => out
+        "einsum_prepared" | "dot_general_into" | "dot_general_into_sweep" => {
+            matmul_into(x, y, fx.shape[0], out)
+        }
+        "owned_add" | "owned_add_alloc" => out
             .iter_mut()
             .zip(x.iter().zip(y))
             .for_each(|(o, (&a, &b))| *o = a + b),
+        "scale_real" => out.iter_mut().zip(x).for_each(|(o, &a)| *o = a * 2.0),
+        "reduce_sum_all" => out[0] = x.iter().sum(),
         _ => unreachable!(),
     }
 }
@@ -205,6 +238,7 @@ fn out_len(op: &str, fx: &Fixture) -> usize {
     match op {
         "reduce_axis" => n / fx.shape[1],
         "concat" => 2 * n,
+        "reduce_sum_all" => 1,
         _ => n,
     }
 }
@@ -361,11 +395,11 @@ fn session_op(
     let plan = (op == "einsum_prepared")
         .then(|| ConcreteEinsumPlan::prepare(&[&tx, &ty], "ij,jk->ik", &Default::default()))
         .transpose()?;
-    // The caller-owned destination of the prepared einsum step (n x n output).
-    let out_shape = if op == "einsum_prepared" {
-        fx.shape.clone()
-    } else {
-        vec![want.len()]
+    // Destination for the caller-owned-output arms; allocating arms ignore it.
+    let out_shape = match op {
+        "einsum_prepared" => fx.shape.clone(),
+        "reduce_sum_all" => vec![],
+        _ => vec![want.len()],
     };
     let mut out = Tensor::from_vec_col_major(out_shape, vec![0.; want.len()])?;
     let mut backend = checked_backend(threads)?;
@@ -419,7 +453,19 @@ fn session_op(
                 check(data(&dest)?, want)?;
                 Ok(probed)
             }
-            "dot_general_into" => {
+            "owned_add_alloc" => {
+                check(a.add(&b, s)?.host_data()?, want)?;
+                probe(label, bytes, timing, || Ok(a.add(&b, s)?))
+            }
+            "scale_real" => {
+                check(a.scale_real(2.0, s)?.host_data()?, want)?;
+                probe(label, bytes, timing, || Ok(a.scale_real(2.0, s)?))
+            }
+            "reduce_sum_all" => {
+                check(a.reduce_sum(None, s)?.host_data()?, want)?;
+                probe(label, bytes, timing, || Ok(a.reduce_sum(None, s)?))
+            }
+            "dot_general_into" | "dot_general_into_sweep" => {
                 let config = matmul_config(&[1], &[0]);
                 let mut dest =
                     Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;

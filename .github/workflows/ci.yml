@@ -86,6 +86,7 @@ jobs:
             benchmarks/cpu/small_work.yaml \
             benchmarks/cpu/overhead_smoke.yaml \
             benchmarks/cpu/perf_issues.yaml \
+            benchmarks/cpu/libtorch_reference.yaml \
             benchmarks/gpu/dense.yaml \
             benchmarks/gpu/dense_throughput.yaml \
             benchmarks/gpu/einsum.yaml \

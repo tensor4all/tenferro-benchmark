@@ -18,3 +18,22 @@ add_executable(einsum_plan_test
 )
 target_link_libraries(einsum_plan_test PRIVATE einsum_plan)
 add_test(NAME einsum_plan_test COMMAND einsum_plan_test)
+
+# Optional LibTorch C++ reference arm for the CPU latency suites
+# (tenferro-benchmark#548). The default build stays torch-free.
+option(BUILD_LIBTORCH_REFERENCE_BENCHMARK
+    "Build the LibTorch C++ reference benchmark" OFF)
+if(BUILD_LIBTORCH_REFERENCE_BENCHMARK)
+    find_package(Torch REQUIRED)
+    add_executable(benchmark_libtorch_reference
+        benchmark_libtorch_reference.cpp
+    )
+    separate_arguments(TORCH_CXX_FLAG_LIST UNIX_COMMAND "${TORCH_CXX_FLAGS}")
+    target_compile_options(benchmark_libtorch_reference PRIVATE ${TORCH_CXX_FLAG_LIST})
+    target_link_libraries(benchmark_libtorch_reference PRIVATE ${TORCH_LIBRARIES})
+    set_target_properties(benchmark_libtorch_reference PROPERTIES
+        CXX_STANDARD 17
+        BUILD_WITH_INSTALL_RPATH ON
+        INSTALL_RPATH "${TORCH_INSTALL_PREFIX}/lib"
+    )
+endif()

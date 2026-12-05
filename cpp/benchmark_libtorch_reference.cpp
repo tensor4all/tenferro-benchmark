@@ -1,0 +1,385 @@
+// LibTorch C++ reference for the CPU latency suites (tenferro-benchmark#548).
+//
+// One process measures one operation at one size on one thread. The sampling
+// scheme mirrors src/bin/perf_issue_case.rs: explicit initialization, warmup
+// batches, calibration toward a target wall-clock interval, then retained-output
+// samples. Inputs, output allocation for the `_out` form and validation are
+// outside the clock; an allocating operation keeps its result until the clock
+// stops.
+#include <ATen/Parallel.h>
+#include <c10/core/InferenceMode.h>
+#include <torch/torch.h>
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
+#include <fstream>
+#include <functional>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+
+constexpr std::size_t kRetentionBudgetBytes = 512ull << 20;
+constexpr std::size_t kCalibrationMaxIterations = 1ull << 20;
+
+struct Args {
+    std::string op;
+    int64_t n = 4;
+    int threads = 1;
+    int warmups = 3;
+    int samples = 15;
+    uint64_t target_ns = 2'000'000;
+    std::string output;
+};
+
+struct Sample {
+    std::size_t sample_index;
+    uint64_t elapsed_ns;
+    std::size_t iterations;
+};
+
+struct Measurement {
+    std::size_t iterations = 0;
+    uint64_t calibrated_ns = 0;
+    std::vector<Sample> samples;
+};
+
+[[noreturn]] void usage_error(const std::string& message) {
+    throw std::invalid_argument(message);
+}
+
+uint64_t parse_u64(const std::string& value, const std::string& key) {
+    std::size_t consumed = 0;
+    unsigned long long parsed = 0;
+    try {
+        parsed = std::stoull(value, &consumed);
+    } catch (const std::exception&) {
+        usage_error("invalid value for " + key + ": " + value);
+    }
+    if (consumed != value.size()) {
+        usage_error("invalid value for " + key + ": " + value);
+    }
+    return static_cast<uint64_t>(parsed);
+}
+
+Args parse_args(int argc, char** argv) {
+    Args args;
+    for (int i = 1; i < argc; ++i) {
+        const std::string key = argv[i];
+        auto next = [&](const char* what) -> std::string {
+            if (i + 1 >= argc) {
+                usage_error(std::string("missing value for ") + what);
+            }
+            return argv[++i];
+        };
+        if (key == "--op") {
+            args.op = next("--op");
+        } else if (key == "--n") {
+            args.n = static_cast<int64_t>(parse_u64(next("--n"), "--n"));
+        } else if (key == "--threads") {
+            args.threads = static_cast<int>(parse_u64(next("--threads"), "--threads"));
+        } else if (key == "--warmups") {
+            args.warmups = static_cast<int>(parse_u64(next("--warmups"), "--warmups"));
+        } else if (key == "--samples") {
+            args.samples = static_cast<int>(parse_u64(next("--samples"), "--samples"));
+        } else if (key == "--target-ns") {
+            args.target_ns = parse_u64(next("--target-ns"), "--target-ns");
+        } else if (key == "--output") {
+            args.output = next("--output");
+        } else {
+            usage_error("unknown argument: " + key);
+        }
+    }
+    if (args.op.empty()) {
+        usage_error("--op is required");
+    }
+    if (args.n < 1) {
+        usage_error("--n must be positive");
+    }
+    if (args.threads < 1 || args.warmups < 0 || args.samples < 1) {
+        usage_error("--threads, --warmups and --samples must be valid");
+    }
+    return args;
+}
+
+torch::Tensor data(int64_t n, uint64_t seed) {
+    const int64_t len = n * n;
+    std::vector<double> values;
+    values.reserve(static_cast<std::size_t>(len));
+    // Same generator and seeds as the tenferro-rs arm's `values()` in
+    // src/bin/perf_issue_case.rs, so both sides see identical operands.
+    for (int64_t i = 0; i < len; ++i) {
+        const uint64_t x = (static_cast<uint64_t>(i) * 2'654'435'761ULL
+            + seed * 97ULL)
+            % 2001ULL;
+        values.push_back((static_cast<double>(x) / 1000.0 - 1.0) * 0.5);
+    }
+    return torch::from_blob(
+               values.data(),
+               {n, n},
+               torch::TensorOptions().dtype(torch::kFloat64))
+        .clone();
+}
+
+double max_relative_error(const torch::Tensor& got, const std::vector<double>& want) {
+    if (got.numel() != static_cast<int64_t>(want.size())) {
+        throw std::runtime_error("result element count differs from the host reference");
+    }
+    const double* actual = got.data_ptr<double>();
+    double worst = 0.0;
+    for (std::size_t i = 0; i < want.size(); ++i) {
+        if (!std::isfinite(actual[i])) {
+            return std::numeric_limits<double>::infinity();
+        }
+        const double error = std::abs(actual[i] - want[i]) / std::max(std::abs(want[i]), 1.0);
+        worst = std::max(worst, error);
+    }
+    return worst;
+}
+
+Measurement measure_batches(
+    const Args& args,
+    std::size_t retained_bytes,
+    const std::function<uint64_t(std::size_t)>& batch) {
+    const std::size_t cap = std::clamp<std::size_t>(
+        kRetentionBudgetBytes / std::max<std::size_t>(retained_bytes, 1),
+        1,
+        kCalibrationMaxIterations);
+
+    for (int i = 0; i < args.warmups; ++i) {
+        batch(1);
+    }
+
+    const auto calibration_start = std::chrono::steady_clock::now();
+    std::size_t iterations = 1;
+    uint64_t calibrated_ns = 0;
+    while (true) {
+        const uint64_t elapsed = batch(iterations);
+        if (elapsed >= args.target_ns || iterations >= cap) {
+            calibrated_ns = elapsed;
+            break;
+        }
+        if (std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now() - calibration_start)
+                .count()
+            >= 5'000'000'000LL) {
+            throw std::runtime_error("calibration deadline exceeded");
+        }
+        iterations = std::min(iterations * 2, cap);
+    }
+
+    Measurement measurement;
+    measurement.iterations = iterations;
+    measurement.calibrated_ns = calibrated_ns;
+    measurement.samples.reserve(static_cast<std::size_t>(args.samples));
+    for (int sample_index = 0; sample_index < args.samples; ++sample_index) {
+        const uint64_t elapsed_ns = batch(iterations);
+        if (elapsed_ns == 0) {
+            throw std::runtime_error("timed sample elapsed zero nanoseconds");
+        }
+        measurement.samples.push_back(
+            Sample{static_cast<std::size_t>(sample_index), elapsed_ns, iterations});
+    }
+    return measurement;
+}
+
+/// An allocating operation: every result is retained until the clock stops.
+Measurement measure_allocating(
+    const Args& args,
+    std::size_t retained_bytes,
+    const std::function<torch::Tensor()>& op) {
+    {
+        auto initialized = op();
+        volatile auto sink = initialized.numel();
+        (void)sink;
+    }
+    const auto batch = [&](std::size_t iterations) -> uint64_t {
+        std::vector<torch::Tensor> outputs;
+        outputs.reserve(iterations);
+        const auto start = std::chrono::steady_clock::now();
+        for (std::size_t i = 0; i < iterations; ++i) {
+            outputs.push_back(op());
+        }
+        const auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now() - start)
+                                 .count();
+        asm volatile("" : : "g"(&outputs) : "memory");
+        return static_cast<uint64_t>(elapsed);
+    };
+    return measure_batches(args, retained_bytes, batch);
+}
+
+/// A caller-owned output operation: the output buffer is reused and stays alive.
+Measurement measure_into(
+    const Args& args,
+    std::size_t retained_bytes,
+    const std::function<void()>& op) {
+    op();
+    const auto batch = [&](std::size_t iterations) -> uint64_t {
+        const auto start = std::chrono::steady_clock::now();
+        for (std::size_t i = 0; i < iterations; ++i) {
+            op();
+        }
+        const auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now() - start)
+                                 .count();
+        return static_cast<uint64_t>(elapsed);
+    };
+    return measure_batches(args, retained_bytes, batch);
+}
+
+std::string json_escape(const std::string& value) {
+    std::ostringstream out;
+    for (const char c : value) {
+        switch (c) {
+            case '"': out << "\\\""; break;
+            case '\\': out << "\\\\"; break;
+            case '\n': out << "\\n"; break;
+            case '\r': out << "\\r"; break;
+            case '\t': out << "\\t"; break;
+            default: out << c; break;
+        }
+    }
+    return out.str();
+}
+
+std::string render(
+    const Args& args,
+    const std::string& case_id,
+    double max_rel_error,
+    const Measurement& measurement) {
+    std::ostringstream out;
+    out << std::setprecision(17);
+    out << "{\"suite_id\":\"cpu/libtorch_reference\""
+        << ",\"case_id\":\"" << json_escape(case_id) << "\""
+        << ",\"backend\":\"libtorch-cpp\""
+        << ",\"op\":\"" << json_escape(args.op) << "\""
+        << ",\"n\":" << args.n
+        << ",\"dtype\":\"f64\""
+        << ",\"threads_requested\":" << args.threads
+        << ",\"correctness_status\":\"passed\""
+        << ",\"max_rel_error\":" << max_rel_error
+        << ",\"calibration\":{\"target_ns\":" << args.target_ns
+        << ",\"iterations\":" << measurement.iterations
+        << ",\"elapsed_ns\":" << measurement.calibrated_ns << "}"
+        << ",\"samples\":[";
+    for (std::size_t i = 0; i < measurement.samples.size(); ++i) {
+        if (i != 0) {
+            out << ",";
+        }
+        const auto& sample = measurement.samples[i];
+        out << "{\"sample_index\":" << sample.sample_index
+            << ",\"elapsed_ns\":" << sample.elapsed_ns
+            << ",\"iterations\":" << sample.iterations << "}";
+    }
+    out << "]}";
+    return out.str();
+}
+
+int run(const Args& args) {
+    at::set_num_threads(args.threads);
+    at::set_num_interop_threads(1);
+    c10::InferenceMode inference_mode(true);
+
+    const int64_t n = args.n;
+    const std::size_t matrix_bytes = static_cast<std::size_t>(n * n) * sizeof(double);
+    double max_rel_error = 0.0;
+    Measurement measurement;
+
+    if (args.op == "dot_general_into") {
+        const auto a = data(n, 120);
+        const auto b = data(n, 121);
+        auto out = at::empty({n, n}, torch::TensorOptions().dtype(torch::kFloat64));
+        const auto a_acc = a.accessor<double, 2>();
+        const auto b_acc = b.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n * n), 0.0);
+        for (int64_t j = 0; j < n; ++j) {
+            for (int64_t i = 0; i < n; ++i) {
+                double sum = 0.0;
+                for (int64_t k = 0; k < n; ++k) {
+                    sum += a_acc[i][k] * b_acc[k][j];
+                }
+                want[static_cast<std::size_t>(i * n + j)] = sum;
+            }
+        }
+        auto step = [&]() { at::mm_out(out, a, b); };
+        measurement = measure_into(args, matrix_bytes, step);
+        max_rel_error = max_relative_error(out, want);
+    } else if (args.op == "add") {
+        const auto a = data(n, 120);
+        const auto b = data(n, 121);
+        const auto a_acc = a.accessor<double, 2>();
+        const auto b_acc = b.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n * n), 0.0);
+        for (int64_t j = 0; j < n; ++j) {
+            for (int64_t i = 0; i < n; ++i) {
+                want[static_cast<std::size_t>(i * n + j)] = a_acc[i][j] + b_acc[i][j];
+            }
+        }
+        const auto op = [&]() { return at::add(a, b); };
+        measurement = measure_allocating(args, matrix_bytes, op);
+        max_rel_error = max_relative_error(op(), want);
+    } else if (args.op == "scale_real") {
+        const auto a = data(n, 120);
+        const auto a_acc = a.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n * n), 0.0);
+        for (int64_t j = 0; j < n; ++j) {
+            for (int64_t i = 0; i < n; ++i) {
+                want[static_cast<std::size_t>(i * n + j)] = 2.0 * a_acc[i][j];
+            }
+        }
+        const auto op = [&]() { return at::mul(a, 2.0); };
+        measurement = measure_allocating(args, matrix_bytes, op);
+        max_rel_error = max_relative_error(op(), want);
+    } else if (args.op == "reduce_sum_all") {
+        const auto a = data(n, 120);
+        const auto a_acc = a.accessor<double, 2>();
+        double want = 0.0;
+        for (int64_t j = 0; j < n; ++j) {
+            for (int64_t i = 0; i < n; ++i) {
+                want += a_acc[i][j];
+            }
+        }
+        const auto op = [&]() { return at::sum(a); };
+        measurement = measure_allocating(args, sizeof(double), op);
+        max_rel_error = max_relative_error(op(), std::vector<double>{want});
+    } else {
+        usage_error("unknown --op: " + args.op);
+    }
+
+    if (!std::isfinite(max_rel_error) || max_rel_error > 1e-12) {
+        throw std::runtime_error("numerical check failed: relative error "
+            + std::to_string(max_rel_error));
+    }
+
+    const std::string case_id = args.op + "_f64_n" + std::to_string(args.n);
+    const std::string document = render(args, case_id, max_rel_error, measurement);
+    std::cout << document << "\n";
+    if (!args.output.empty()) {
+        std::ofstream out(args.output);
+        if (!out) {
+            throw std::runtime_error("cannot open --output: " + args.output);
+        }
+        out << document << "\n";
+    }
+    return 0;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    try {
+        return run(parse_args(argc, argv));
+    } catch (const std::exception& error) {
+        std::cerr << "benchmark_libtorch_reference: " << error.what() << "\n";
+        return 1;
+    }
+}

@@ -1,0 +1,434 @@
+[
+ {
+  "id": "dot_general_into_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "dot_general_into",
+  "libtorch_op": "dot_general_into",
+  "fixture": "dot_general_read_into_owned_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "dot_general_into_sweep",
+   "fixture": "dot_general_read_into_owned_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "dot_general_read_into, owned n x n operands, caller-owned output",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm_out"
+ },
+ {
+  "id": "dot_general_into_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "dot_general_into",
+  "libtorch_op": "dot_general_into",
+  "fixture": "dot_general_read_into_owned_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "dot_general_into_sweep",
+   "fixture": "dot_general_read_into_owned_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "dot_general_read_into, owned n x n operands, caller-owned output",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm_out"
+ },
+ {
+  "id": "dot_general_into_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "dot_general_into",
+  "libtorch_op": "dot_general_into",
+  "fixture": "dot_general_read_into_owned_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "dot_general_into_sweep",
+   "fixture": "dot_general_read_into_owned_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "dot_general_read_into, owned n x n operands, caller-owned output",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm_out"
+ },
+ {
+  "id": "dot_general_into_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "dot_general_into",
+  "libtorch_op": "dot_general_into",
+  "fixture": "dot_general_read_into_owned_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "dot_general_into_sweep",
+   "fixture": "dot_general_read_into_owned_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "dot_general_read_into, owned n x n operands, caller-owned output",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm_out"
+ },
+ {
+  "id": "add_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "add",
+  "libtorch_op": "add",
+  "fixture": "add_owned_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_alloc",
+   "fixture": "add_owned_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating add, owned n x n operands",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add"
+ },
+ {
+  "id": "add_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "add",
+  "libtorch_op": "add",
+  "fixture": "add_owned_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_alloc",
+   "fixture": "add_owned_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating add, owned n x n operands",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add"
+ },
+ {
+  "id": "add_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "add",
+  "libtorch_op": "add",
+  "fixture": "add_owned_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_alloc",
+   "fixture": "add_owned_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating add, owned n x n operands",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add"
+ },
+ {
+  "id": "add_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "add",
+  "libtorch_op": "add",
+  "fixture": "add_owned_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_alloc",
+   "fixture": "add_owned_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating add, owned n x n operands",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add"
+ },
+ {
+  "id": "scale_real_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "scale_real",
+  "libtorch_op": "scale_real",
+  "fixture": "scale_real_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "scale_real",
+   "fixture": "scale_real_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating scale_real by 2.0, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mul"
+ },
+ {
+  "id": "scale_real_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "scale_real",
+  "libtorch_op": "scale_real",
+  "fixture": "scale_real_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "scale_real",
+   "fixture": "scale_real_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating scale_real by 2.0, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mul"
+ },
+ {
+  "id": "scale_real_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "scale_real",
+  "libtorch_op": "scale_real",
+  "fixture": "scale_real_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "scale_real",
+   "fixture": "scale_real_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating scale_real by 2.0, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mul"
+ },
+ {
+  "id": "scale_real_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "scale_real",
+  "libtorch_op": "scale_real",
+  "fixture": "scale_real_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "scale_real",
+   "fixture": "scale_real_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating scale_real by 2.0, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mul"
+ },
+ {
+  "id": "reduce_sum_all_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "reduce_sum_all",
+  "libtorch_op": "reduce_sum_all",
+  "fixture": "reduce_sum_all_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_all",
+   "fixture": "reduce_sum_all_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating full reduce_sum, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum"
+ },
+ {
+  "id": "reduce_sum_all_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "reduce_sum_all",
+  "libtorch_op": "reduce_sum_all",
+  "fixture": "reduce_sum_all_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_all",
+   "fixture": "reduce_sum_all_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating full reduce_sum, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum"
+ },
+ {
+  "id": "reduce_sum_all_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "reduce_sum_all",
+  "libtorch_op": "reduce_sum_all",
+  "fixture": "reduce_sum_all_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_all",
+   "fixture": "reduce_sum_all_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating full reduce_sum, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum"
+ },
+ {
+  "id": "reduce_sum_all_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "reduce_sum_all",
+  "libtorch_op": "reduce_sum_all",
+  "fixture": "reduce_sum_all_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_all",
+   "fixture": "reduce_sum_all_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating full reduce_sum, owned n x n operand",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum"
+ }
+]
