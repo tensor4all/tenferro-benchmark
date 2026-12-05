@@ -398,6 +398,17 @@ Edit `scripts/generate_overhead_smoke_cases.py` and rerun it to change the
 rows. Raw runs go to `data/results/<target_profile>/cpu/overhead_smoke/<timestamp>/`;
 the latest report is `result/<target_profile>/cpu/overhead_smoke.md`.
 
+### LibTorch C++ reference (`cpu/libtorch_reference`)
+
+An ad-hoc same-host ratio for tenferro-rs#2769: `dot_general_read_into` vs
+`at::mm_out`, `add` vs `at::add`, `scale_real` vs `at::mul(a, 2.0)`, and
+`reduce_sum(None)` vs `at::sum`, one thread and n = 2, 4, 8, 16 f64. It exists
+to separate C++ ATen dispatch from the Python loop used by the published
+suites. The runner records governor/boost and writes raw samples and a ratio
+report under `data/results/libtorch-cpp-reference/`; nothing is ingested and
+no row gates. Build and run instructions, including the CMake torch-free
+default, are in [docs/libtorch-reference-arm.md](docs/libtorch-reference-arm.md).
+
 ### CPU permutation suite (`cpu/permutation`)
 
 A standalone materialize/copy-kernel benchmark comparing tenferro-rs
@@ -578,9 +589,12 @@ kernel layer (both implement strided-array views and fused, cache-blocked
 elementwise/permutation kernels); the `strided-jl` column exists to make that
 lineage visible in the comparison, not merely to add another backend.
 
-C++ Torch/LibTorch runners are intentionally removed; PyTorch Python is the
-ATen comparison backend. The PyTorch CPU provider is detected at run time and
-recorded in `run.yaml` and generated reports.
+PyTorch Python is the ATen comparison backend of the published target-profile
+suites. The only C++ Torch/LibTorch runner is the ad-hoc
+`cpu/libtorch_reference` same-host ratio for tenferro-rs#2769 (see
+[docs/libtorch-reference-arm.md](docs/libtorch-reference-arm.md)); it is not
+ingested into a target profile and does not gate. The PyTorch CPU provider is
+detected at run time and recorded in `run.yaml` and generated reports.
 
 ### CPU provider pairs
 
@@ -626,6 +640,8 @@ Consequences to state in a report instead of assuming provider identity:
   `suite_id`, `run.yaml`, latest reports.
 - [Architecture terminology](docs/architecture.md): suite, runner, backend,
   strategy, target profile.
+- [LibTorch C++ reference arm](docs/libtorch-reference-arm.md): the ad-hoc
+  same-host ratio for tenferro-rs#2769.
 - [PyTorch einsum dispatch notes](docs/pytorch-einsum-dispatch.md): PyTorch
   source investigation notes.
 
