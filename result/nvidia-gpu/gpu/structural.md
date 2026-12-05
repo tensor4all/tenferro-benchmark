@@ -2,13 +2,13 @@
 
 Measured cells: **60**. Unsupported cells: **4**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
 
-Logical traffic: this run measured a plain device copy of 67108864 bytes at **1414.2 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
+Logical traffic: this run measured a plain device copy of 67108864 bytes at **1478.9 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
-Raw run: `data/results/nvidia-gpu/gpu/structural/20261128_082346/`.
+Raw run: `data/results/nvidia-gpu/gpu/structural/20261205_082855/`.
 
 Isolated public APIs and explicit unsupported timing contracts. Issue 155.
 
-This run compiled **1 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **34.2 s** of its 41.2 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
+This run compiled **1 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **29.5 s** of its 45.0 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
 
 Values are median (IQR) **µs per operation**. Samples time batches of declared operations plus device synchronization; retained output memory is limited to 256 MiB. Batch counts and raw durations are preserved in JSONL.
 
@@ -24,91 +24,91 @@ Stack selects actual public Tensor.stack/EagerSession.stack with two distinct in
 
 | Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda |
 | --- | ---: | ---: | ---: | ---: |
-| pad_default_f64_n1048576 † | 29.028 (0.083) | 28.784 (0.072) | 15.052 (0.078) | 61.104 (2.875) |
-| slice_default_f64_n1048576 | 12.538 (0.018) | unsupported | 6.307 (0.162) | 58.935 (2.023) |
-| reverse_default_f64_n1048576 | 10.776 (0.057) | 10.869 (0.040) | 10.549 (0.074) | 47.891 (3.035) |
-| concatenate_default_f64_n1048576 | 39.362 (0.100) | 39.700 (0.146) | 25.408 (0.170) | 75.238 (4.645) |
-| extract_diag_default_f64_n1048576 † | 6.218 (0.057) | 6.889 (0.049) | 5.111 (0.018) | 45.017 (4.737) |
-| embed_diag_default_f64_n1024 | 10.846 (0.036) | 11.005 (0.040) | 10.240 (0.039) | 44.220 (4.319) |
-| tril_default_f64_n1048576 | 15.614 (0.058) | 15.773 (0.058) | 10.776 (0.014) | 36.825 (8.286) |
-| triu_default_f64_n1048576 | 15.605 (0.035) | 15.764 (0.075) | 10.920 (0.025) | 39.187 (7.772) |
-| take_along_axis_broadcast_indices_f64_n1048576 | 35.919 (0.047) | 34.972 (0.046) | 15.400 (0.046) | 36.997 (2.718) |
-| scatter_default_f64_n1048576 | 51.720 (0.112) | 52.206 (0.123) | 22.664 (0.278) | 90.105 (4.071) |
-| cast_default_f64_n1048576 | 12.511 (0.027) | 22.530 (0.023) | 8.981 (0.035) | 58.972 (1.164) |
-| broadcast_in_dim_f64_n1048576 | 22.978 (0.033) | unsupported | 7.403 (0.036) | 56.529 (2.702) |
-| dynamic_slice_in_bounds_f64_n1048576 † | 9.762 (0.019) | 9.926 (0.021) | unsupported | 68.429 (1.781) |
-| gather_axis0_f64_n1048576 | 29.520 (0.030) | 29.690 (0.033) | 6.724 (0.185) | 58.728 (1.528) |
-| reshape_copy_f64_n1048576 | 14.674 (0.024) | 10.079 (0.048) | 8.707 (0.088) | unsupported |
-| stack_axis0_f64_n1048576 | 82.131 (0.152) | 76.017 (0.229) | 25.247 (0.238) | 79.240 (4.991) |
+| pad_default_f64_n1048576 | 28.546 (0.089) | 28.513 (0.043) | 14.962 (0.049) | 51.956 (1.016) |
+| slice_default_f64_n1048576 | 12.475 (0.028) | unsupported | 6.074 (0.026) | 41.812 (10.005) |
+| reverse_default_f64_n1048576 | 10.669 (0.020) | 10.751 (0.038) | 10.473 (0.087) | 30.403 (0.941) |
+| concatenate_default_f64_n1048576 | 36.215 (0.158) | 36.347 (0.152) | 24.118 (0.169) | 53.287 (3.353) |
+| extract_diag_default_f64_n1048576 † | 6.186 (0.009) | 6.187 (0.005) | 5.073 (0.034) | 26.122 (8.030) |
+| embed_diag_default_f64_n1024 | 10.772 (0.029) | 10.858 (0.028) | 10.188 (0.034) | 27.041 (0.869) |
+| tril_default_f64_n1048576 | 15.532 (0.051) | 15.577 (0.048) | 10.770 (0.023) | 22.585 (0.855) |
+| triu_default_f64_n1048576 | 15.503 (0.055) | 15.551 (0.015) | 10.902 (0.052) | 22.781 (0.649) |
+| take_along_axis_broadcast_indices_f64_n1048576 | 35.635 (0.043) | 34.607 (0.078) | 15.417 (0.040) | 24.600 (0.637) |
+| scatter_default_f64_n1048576 | 51.609 (0.193) | 51.855 (0.076) | 22.564 (0.094) | 77.199 (5.628) |
+| cast_default_f64_n1048576 | 12.452 (0.023) | 22.193 (0.052) | 8.984 (0.034) | 51.279 (0.611) |
+| broadcast_in_dim_f64_n1048576 | 22.824 (0.055) | unsupported | 7.394 (0.030) | 43.636 (1.868) |
+| dynamic_slice_in_bounds_f64_n1048576 † | 9.633 (0.009) | 9.703 (0.012) | unsupported | 62.075 (10.543) |
+| gather_axis0_f64_n1048576 † | 29.534 (0.025) | 29.573 (0.030) | 6.332 (0.135) | 42.695 (28.919) |
+| reshape_copy_f64_n1048576 | 14.587 (0.039) | 9.937 (0.038) | 8.630 (0.057) | unsupported |
+| stack_axis0_f64_n1048576 | 73.646 (0.204) | 67.813 (0.291) | 23.974 (0.161) | 81.131 (28.381) |
 
 ## Sampling
 
 | Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| broadcast_in_dim_f64_n1048576 | jax-cuda | 32 | 15 | 1.809 | 8396800 | 0.105 | 0 |
-| broadcast_in_dim_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.237 | 8396800 | 0.802 | 0 |
-| broadcast_in_dim_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.735 | 8396800 | 0.258 | 0 |
+| broadcast_in_dim_f64_n1048576 | jax-cuda | 32 | 15 | 1.396 | 8396800 | 0.130 | 0 |
+| broadcast_in_dim_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.237 | 8396800 | 0.768 | 0 |
+| broadcast_in_dim_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.730 | 8396800 | 0.249 | 0 |
 | broadcast_in_dim_f64_n1048576 | tenferro-cuda-eager | — | — | — | 8396800 | unavailable | Eager broadcast returns a lazy broadcast view, not the materialized full output required by this case. |
-| cast_default_f64_n1048576 | jax-cuda | 64 | 15 | 3.774 | 12582912 | 0.151 | 0 |
-| cast_default_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.575 | 12582912 | 0.991 | 0 |
-| cast_default_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 0.801 | 12582912 | 0.711 | 0 |
-| cast_default_f64_n1048576 | tenferro-cuda-eager | 64 | 15 | 1.442 | 12582912 | 0.395 | 0 |
-| concatenate_default_f64_n1048576 | jax-cuda | 16 | 15 | 1.204 | 33554432 | 0.315 | 0 |
-| concatenate_default_f64_n1048576 | pytorch-cuda | 16 | 15 | 0.407 | 33554432 | 0.934 | 0 |
-| concatenate_default_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 0.630 | 33554432 | 0.603 | 0 |
-| concatenate_default_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 0.635 | 33554432 | 0.598 | 0 |
-| dynamic_slice_in_bounds_f64_n1048576 | jax-cuda | 32 | 15 | 2.190 | 10485776 | 0.108 | 0 |
+| cast_default_f64_n1048576 | jax-cuda | 64 | 15 | 3.282 | 12582912 | 0.166 | 0 |
+| cast_default_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.575 | 12582912 | 0.947 | 0 |
+| cast_default_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 0.797 | 12582912 | 0.683 | 0 |
+| cast_default_f64_n1048576 | tenferro-cuda-eager | 64 | 15 | 1.420 | 12582912 | 0.383 | 0 |
+| concatenate_default_f64_n1048576 | jax-cuda | 16 | 15 | 0.853 | 33554432 | 0.426 | 0 |
+| concatenate_default_f64_n1048576 | pytorch-cuda | 16 | 15 | 0.386 | 33554432 | 0.941 | 0 |
+| concatenate_default_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 0.579 | 33554432 | 0.627 | 0 |
+| concatenate_default_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 0.582 | 33554432 | 0.624 | 0 |
+| dynamic_slice_in_bounds_f64_n1048576 | jax-cuda | 32 | 15 | 1.986 | 10485776 | 0.114 | 0 |
 | dynamic_slice_in_bounds_f64_n1048576 | pytorch-cuda | — | — | — | 10485776 | unavailable | No matched single materializing multidimensional slice API with CUDA-resident start indices and clamping; index construction/composed slicing is not substituted. |
-| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-direct | 128 | 15 | 1.250 | 10485776 | 0.759 | 0 |
-| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-eager | 128 | 15 | 1.271 | 10485776 | 0.747 | 0 |
-| embed_diag_default_f64_n1024 | jax-cuda | 32 | 15 | 1.415 | 8396800 | 0.134 | 0 |
-| embed_diag_default_f64_n1024 | pytorch-cuda | 32 | 15 | 0.328 | 8396800 | 0.580 | 0 |
-| embed_diag_default_f64_n1024 | tenferro-cuda-direct | 32 | 15 | 0.347 | 8396800 | 0.547 | 0 |
-| embed_diag_default_f64_n1024 | tenferro-cuda-eager | 32 | 15 | 0.352 | 8396800 | 0.540 | 0 |
-| extract_diag_default_f64_n1048576 | jax-cuda | 64 | 15 | 2.881 | 8396800 | 0.132 | 0 |
-| extract_diag_default_f64_n1048576 | pytorch-cuda | 512 | 15 | 2.617 | 8396800 | 1.162 | 0 |
-| extract_diag_default_f64_n1048576 | tenferro-cuda-direct | 512 | 15 | 3.184 | 8396800 | 0.955 | 0 |
-| extract_diag_default_f64_n1048576 | tenferro-cuda-eager | 512 | 15 | 3.527 | 8396800 | 0.862 | 0 |
-| gather_axis0_f64_n1048576 | jax-cuda | 64 | 15 | 3.759 | 12587008 | 0.152 | 0 |
-| gather_axis0_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.430 | 12587008 | 1.324 | 0 |
-| gather_axis0_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 1.889 | 12587008 | 0.301 | 0 |
-| gather_axis0_f64_n1048576 | tenferro-cuda-eager | 64 | 15 | 1.900 | 12587008 | 0.300 | 0 |
-| pad_default_f64_n1048576 | jax-cuda | 31 | 15 | 1.894 | 16908288 | 0.196 | 0 |
-| pad_default_f64_n1048576 | pytorch-cuda | 31 | 15 | 0.467 | 16908288 | 0.794 | 0 |
-| pad_default_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 0.464 | 16908288 | 0.412 | 0 |
-| pad_default_f64_n1048576 | tenferro-cuda-eager | 31 | 15 | 0.892 | 16908288 | 0.415 | 0 |
+| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-direct | 128 | 15 | 1.233 | 10485776 | 0.736 | 0 |
+| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-eager | 128 | 15 | 1.242 | 10485776 | 0.731 | 0 |
+| embed_diag_default_f64_n1024 | jax-cuda | 32 | 15 | 0.865 | 8396800 | 0.210 | 0 |
+| embed_diag_default_f64_n1024 | pytorch-cuda | 32 | 15 | 0.326 | 8396800 | 0.557 | 0 |
+| embed_diag_default_f64_n1024 | tenferro-cuda-direct | 32 | 15 | 0.345 | 8396800 | 0.527 | 0 |
+| embed_diag_default_f64_n1024 | tenferro-cuda-eager | 32 | 15 | 0.347 | 8396800 | 0.523 | 0 |
+| extract_diag_default_f64_n1048576 | jax-cuda | 128 | 15 | 3.344 | 8396800 | 0.217 | 0 |
+| extract_diag_default_f64_n1048576 | pytorch-cuda | 512 | 15 | 2.597 | 8396800 | 1.119 | 0 |
+| extract_diag_default_f64_n1048576 | tenferro-cuda-direct | 512 | 15 | 3.167 | 8396800 | 0.918 | 0 |
+| extract_diag_default_f64_n1048576 | tenferro-cuda-eager | 512 | 15 | 3.168 | 8396800 | 0.918 | 0 |
+| gather_axis0_f64_n1048576 | jax-cuda | 32 | 15 | 1.366 | 12587008 | 0.199 | 0 |
+| gather_axis0_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.405 | 12587008 | 1.344 | 0 |
+| gather_axis0_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 1.890 | 12587008 | 0.288 | 0 |
+| gather_axis0_f64_n1048576 | tenferro-cuda-eager | 64 | 15 | 1.893 | 12587008 | 0.288 | 0 |
+| pad_default_f64_n1048576 | jax-cuda | 31 | 15 | 1.611 | 16908288 | 0.220 | 0 |
+| pad_default_f64_n1048576 | pytorch-cuda | 31 | 15 | 0.464 | 16908288 | 0.764 | 0 |
+| pad_default_f64_n1048576 | tenferro-cuda-direct | 31 | 15 | 0.885 | 16908288 | 0.401 | 0 |
+| pad_default_f64_n1048576 | tenferro-cuda-eager | 31 | 15 | 0.884 | 16908288 | 0.401 | 0 |
 | reshape_copy_f64_n1048576 | jax-cuda | — | — | — | 16777216 | unavailable | No established single-call JAX reshape API that guarantees owned output materialization; native reshape may alias input. Reshape plus copy is a different composed contract. |
-| reshape_copy_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.279 | 16777216 | 1.362 | 0 |
-| reshape_copy_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.470 | 16777216 | 0.808 | 0 |
-| reshape_copy_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.323 | 16777216 | 1.177 | 0 |
-| reverse_default_f64_n1048576 | jax-cuda | 32 | 15 | 1.532 | 16777216 | 0.248 | 0 |
-| reverse_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.338 | 16777216 | 1.125 | 0 |
-| reverse_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.345 | 16777216 | 1.101 | 0 |
-| reverse_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.348 | 16777216 | 1.091 | 0 |
-| scatter_default_f64_n1048576 | jax-cuda | 32 | 15 | 2.883 | 25165824 | 0.197 | 0 |
-| scatter_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.725 | 25165824 | 0.785 | 0 |
-| scatter_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.655 | 25165824 | 0.344 | 0 |
-| scatter_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.671 | 25165824 | 0.341 | 0 |
-| slice_default_f64_n1048576 | jax-cuda | 64 | 15 | 3.772 | 12582912 | 0.151 | 0 |
-| slice_default_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.404 | 12582912 | 1.411 | 0 |
-| slice_default_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 0.802 | 12582912 | 0.710 | 0 |
+| reshape_copy_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.276 | 16777216 | 1.315 | 0 |
+| reshape_copy_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.467 | 16777216 | 0.778 | 0 |
+| reshape_copy_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.318 | 16777216 | 1.142 | 0 |
+| reverse_default_f64_n1048576 | jax-cuda | 32 | 15 | 0.973 | 16777216 | 0.373 | 0 |
+| reverse_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.335 | 16777216 | 1.083 | 0 |
+| reverse_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.341 | 16777216 | 1.063 | 0 |
+| reverse_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.344 | 16777216 | 1.055 | 0 |
+| scatter_default_f64_n1048576 | jax-cuda | 32 | 15 | 2.470 | 25165824 | 0.220 | 0 |
+| scatter_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.722 | 25165824 | 0.754 | 0 |
+| scatter_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.651 | 25165824 | 0.330 | 0 |
+| scatter_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.659 | 25165824 | 0.328 | 0 |
+| slice_default_f64_n1048576 | jax-cuda | 64 | 15 | 2.676 | 12582912 | 0.203 | 0 |
+| slice_default_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.389 | 12582912 | 1.401 | 0 |
+| slice_default_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 0.798 | 12582912 | 0.682 | 0 |
 | slice_default_f64_n1048576 | tenferro-cuda-eager | — | — | — | 12582912 | unavailable | EagerSession::slice returns a lazy metadata view; it is not equivalent to the materializing direct slice / torch.slice_copy / JAX slice contract. No copy is added inside its timer. |
-| stack_axis0_f64_n1048576 | jax-cuda | 16 | 15 | 1.268 | 33554432 | 0.299 | 0 |
-| stack_axis0_f64_n1048576 | pytorch-cuda | 16 | 15 | 0.404 | 33554432 | 0.940 | 0 |
-| stack_axis0_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 1.314 | 33554432 | 0.289 | 0 |
-| stack_axis0_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 1.216 | 33554432 | 0.312 | 0 |
-| take_along_axis_broadcast_indices_f64_n1048576 | jax-cuda | 64 | 15 | 2.368 | 12587008 | 0.241 | 0 |
-| take_along_axis_broadcast_indices_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.986 | 12587008 | 0.578 | 0 |
-| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 2.299 | 12587008 | 0.248 | 0 |
-| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-eager | 64 | 15 | 2.238 | 12587008 | 0.254 | 0 |
-| tril_default_f64_n1048576 | jax-cuda | 32 | 15 | 1.178 | 16777216 | 0.322 | 0 |
-| tril_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.345 | 16777216 | 1.101 | 0 |
-| tril_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.500 | 16777216 | 0.760 | 0 |
-| tril_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.505 | 16777216 | 0.752 | 0 |
-| triu_default_f64_n1048576 | jax-cuda | 32 | 15 | 1.254 | 16777216 | 0.303 | 0 |
-| triu_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.349 | 16777216 | 1.086 | 0 |
-| triu_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.499 | 16777216 | 0.760 | 0 |
-| triu_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.504 | 16777216 | 0.753 | 0 |
+| stack_axis0_f64_n1048576 | jax-cuda | 16 | 15 | 1.298 | 33554432 | 0.280 | 0 |
+| stack_axis0_f64_n1048576 | pytorch-cuda | 16 | 15 | 0.384 | 33554432 | 0.946 | 0 |
+| stack_axis0_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 1.178 | 33554432 | 0.308 | 0 |
+| stack_axis0_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 1.085 | 33554432 | 0.335 | 0 |
+| take_along_axis_broadcast_indices_f64_n1048576 | jax-cuda | 64 | 15 | 1.574 | 12587008 | 0.346 | 0 |
+| take_along_axis_broadcast_indices_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.987 | 12587008 | 0.552 | 0 |
+| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-direct | 64 | 15 | 2.281 | 12587008 | 0.239 | 0 |
+| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-eager | 64 | 15 | 2.215 | 12587008 | 0.246 | 0 |
+| tril_default_f64_n1048576 | jax-cuda | 32 | 15 | 0.723 | 16777216 | 0.502 | 0 |
+| tril_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.345 | 16777216 | 1.053 | 0 |
+| tril_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.497 | 16777216 | 0.730 | 0 |
+| tril_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.498 | 16777216 | 0.728 | 0 |
+| triu_default_f64_n1048576 | jax-cuda | 32 | 15 | 0.729 | 16777216 | 0.498 | 0 |
+| triu_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.349 | 16777216 | 1.041 | 0 |
+| triu_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.496 | 16777216 | 0.732 | 0 |
+| triu_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.498 | 16777216 | 0.730 | 0 |
 
 ## Run metadata
 
@@ -116,297 +116,126 @@ Stack selects actual public Tensor.stack/EagerSession.stack with two distinct in
 schema_version: 1
 target_profile: nvidia-gpu
 suite_id: gpu/structural
-suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261128_082346/gpu_structural.yaml
-timestamp: '2026-11-28T08:23:46+00:00'
+suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261205_082855/gpu_structural.yaml
+timestamp: '2026-12-05T08:28:55+00:00'
 tenferro_rs:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
-  commit: 1ba9f33521691170c763dfce9b6c9bb56ca523c2
+  commit: d87a554ba64117525dd5c2415b373f8ebd09891c
   dirty: false
   features:
   - cuda
   resolved_path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark
-  commit: 28b35e0408e272b66d7460e3fa12213799c543f9
+  commit: a06aae31dd2072902dd4f8fa6c110acbec87b6ae
   dirty: false
 resolved_deps:
   strided-perm:
   - 0.8.0
-  - 0.15.1
+  - 0.17.0
   strided-view:
   - 0.7.1
-  - 0.8.1
+  - 0.17.0
   threadteam:
   - 0.1.0
   - 0.6.1
 host:
-  cpu: AMD EPYC 9554 64-Core Processor
-  logical_cpus: 252
+  cpu: AMD EPYC 9374F 32-Core Processor
+  logical_cpus: 128
   power:
+    cpufreq_boost: '1'
+    governor: schedutil
+    scaling_max_freq_khz: '3850000'
     smt:
-      active: '0'
-      control: notsupported
+      active: '1'
+      control: 'on'
   numa:
     nodes: 2
     cpulists:
-      '0': 0-125
-      '1': 126-251
+      '0': 0-31,64-95
+      '1': 32-63,96-127
   smt_siblings:
-  - '0'
-  - '1'
-  - '2'
-  - '3'
-  - '4'
-  - '5'
-  - '6'
-  - '7'
-  - '8'
-  - '9'
-  - '10'
-  - '11'
-  - '12'
-  - '13'
-  - '14'
-  - '15'
-  - '16'
-  - '17'
-  - '18'
-  - '19'
-  - '20'
-  - '21'
-  - '22'
-  - '23'
-  - '24'
-  - '25'
-  - '26'
-  - '27'
-  - '28'
-  - '29'
-  - '30'
-  - '31'
-  - '32'
-  - '33'
-  - '34'
-  - '35'
-  - '36'
-  - '37'
-  - '38'
-  - '39'
-  - '40'
-  - '41'
-  - '42'
-  - '43'
-  - '44'
-  - '45'
-  - '46'
-  - '47'
-  - '48'
-  - '49'
-  - '50'
-  - '51'
-  - '52'
-  - '53'
-  - '54'
-  - '55'
-  - '56'
-  - '57'
-  - '58'
-  - '59'
-  - '60'
-  - '61'
-  - '62'
-  - '63'
-  - '64'
-  - '65'
-  - '66'
-  - '67'
-  - '68'
-  - '69'
-  - '70'
-  - '71'
-  - '72'
-  - '73'
-  - '74'
-  - '75'
-  - '76'
-  - '77'
-  - '78'
-  - '79'
-  - '80'
-  - '81'
-  - '82'
-  - '83'
-  - '84'
-  - '85'
-  - '86'
-  - '87'
-  - '88'
-  - '89'
-  - '90'
-  - '91'
-  - '92'
-  - '93'
-  - '94'
-  - '95'
-  - '96'
-  - '97'
-  - '98'
-  - '99'
-  - '100'
-  - '101'
-  - '102'
-  - '103'
-  - '104'
-  - '105'
-  - '106'
-  - '107'
-  - '108'
-  - '109'
-  - '110'
-  - '111'
-  - '112'
-  - '113'
-  - '114'
-  - '115'
-  - '116'
-  - '117'
-  - '118'
-  - '119'
-  - '120'
-  - '121'
-  - '122'
-  - '123'
-  - '124'
-  - '125'
-  - '126'
-  - '127'
-  - '128'
-  - '129'
-  - '130'
-  - '131'
-  - '132'
-  - '133'
-  - '134'
-  - '135'
-  - '136'
-  - '137'
-  - '138'
-  - '139'
-  - '140'
-  - '141'
-  - '142'
-  - '143'
-  - '144'
-  - '145'
-  - '146'
-  - '147'
-  - '148'
-  - '149'
-  - '150'
-  - '151'
-  - '152'
-  - '153'
-  - '154'
-  - '155'
-  - '156'
-  - '157'
-  - '158'
-  - '159'
-  - '160'
-  - '161'
-  - '162'
-  - '163'
-  - '164'
-  - '165'
-  - '166'
-  - '167'
-  - '168'
-  - '169'
-  - '170'
-  - '171'
-  - '172'
-  - '173'
-  - '174'
-  - '175'
-  - '176'
-  - '177'
-  - '178'
-  - '179'
-  - '180'
-  - '181'
-  - '182'
-  - '183'
-  - '184'
-  - '185'
-  - '186'
-  - '187'
-  - '188'
-  - '189'
-  - '190'
-  - '191'
-  - '192'
-  - '193'
-  - '194'
-  - '195'
-  - '196'
-  - '197'
-  - '198'
-  - '199'
-  - '200'
-  - '201'
-  - '202'
-  - '203'
-  - '204'
-  - '205'
-  - '206'
-  - '207'
-  - '208'
-  - '209'
-  - '210'
-  - '211'
-  - '212'
-  - '213'
-  - '214'
-  - '215'
-  - '216'
-  - '217'
-  - '218'
-  - '219'
-  - '220'
-  - '221'
-  - '222'
-  - '223'
-  - '224'
-  - '225'
-  - '226'
-  - '227'
-  - '228'
-  - '229'
-  - '230'
-  - '231'
-  - '232'
-  - '233'
-  - '234'
-  - '235'
-  - '236'
-  - '237'
-  - '238'
-  - '239'
-  - '240'
-  - '241'
-  - '242'
-  - '243'
-  - '244'
-  - '245'
-  - '246'
-  - '247'
-  - '248'
-  - '249'
-  - '250'
-  - '251'
+  - 0,64
+  - 1,65
+  - 2,66
+  - 3,67
+  - 4,68
+  - 5,69
+  - 6,70
+  - 7,71
+  - 8,72
+  - 9,73
+  - 10,74
+  - 11,75
+  - 12,76
+  - 13,77
+  - 14,78
+  - 15,79
+  - 16,80
+  - 17,81
+  - 18,82
+  - 19,83
+  - 20,84
+  - 21,85
+  - 22,86
+  - 23,87
+  - 24,88
+  - 25,89
+  - 26,90
+  - 27,91
+  - 28,92
+  - 29,93
+  - 30,94
+  - 31,95
+  - 32,96
+  - 33,97
+  - 34,98
+  - 35,99
+  - 36,100
+  - 37,101
+  - 38,102
+  - 39,103
+  - 40,104
+  - 41,105
+  - 42,106
+  - 43,107
+  - 44,108
+  - 45,109
+  - 46,110
+  - 47,111
+  - 48,112
+  - 49,113
+  - 50,114
+  - 51,115
+  - 52,116
+  - 53,117
+  - 54,118
+  - 55,119
+  - 56,120
+  - 57,121
+  - 58,122
+  - 59,123
+  - 60,124
+  - 61,125
+  - 62,126
+  - 63,127
   l3_domains:
-  - 0-125
-  - 126-251
+  - 0-3,64-67
+  - 4-7,68-71
+  - 8-11,72-75
+  - 12-15,76-79
+  - 16-19,80-83
+  - 20-23,84-87
+  - 24-27,88-91
+  - 28-31,92-95
+  - 32-35,96-99
+  - 36-39,100-103
+  - 40-43,104-107
+  - 44-47,108-111
+  - 48-51,112-115
+  - 52-55,116-119
+  - 56-59,120-123
+  - 60-63,124-127
 build:
   toolchain:
     rustc: null
@@ -415,8 +244,8 @@ build:
     target_cpu: null
 environment:
   container: devcontainer
-  hostname: 32b786430f5d
-  os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
+  hostname: 6249bcc348aa
+  os: Linux-6.8.0-138-generic-x86_64-with-glibc2.39
   arch: x86_64
   cpu: x86_64
   affinity:
@@ -425,13 +254,27 @@ environment:
     observer_cpus: null
     override_of: null
     thread_budget: '1'
-    measured_cpus: 0-251
+    measured_cpus: 0-127
     l3_domains:
-    - 0-125
-    - 126-251
-    cpu_boost: null
-    scaling_governor: null
-    scaling_driver: null
+    - 0-3,64-67
+    - 4-7,68-71
+    - 8-11,72-75
+    - 12-15,76-79
+    - 16-19,80-83
+    - 20-23,84-87
+    - 24-27,88-91
+    - 28-31,92-95
+    - 32-35,96-99
+    - 36-39,100-103
+    - 40-43,104-107
+    - 44-47,108-111
+    - 48-51,112-115
+    - 52-55,116-119
+    - 56-59,120-123
+    - 60-63,124-127
+    cpu_boost: enabled
+    scaling_governor: schedutil
+    scaling_driver: acpi-cpufreq
   env:
     OMP_NUM_THREADS: '1'
     RAYON_NUM_THREADS: '1'
@@ -441,7 +284,7 @@ environment:
     CUDA_HOME: /opt/tenferro-benchmark-ci/cuda
     CUDA_PATH: /opt/tenferro-benchmark-ci/cuda
     TENFERRO_CUTENSOR_PATH: /opt/tenferro-benchmark-ci/cutensor/lib/libcutensor.so.2
-    GPU_RUNTIME_SHA256: a261fcdef53ecfd3885b6d565dc834faef59287ce2da88c3d6754be96741f84d
+    GPU_RUNTIME_SHA256: b55777dcb9412c9001364a87494a1beeb7eb5ffba8244152a467d6fcdbfa729b
     UV_PROJECT_ENVIRONMENT: /opt/tenferro-benchmark-ci/venv
     BENCH_RUNS: '15'
     BENCH_WARMUPS: '3'
@@ -508,7 +351,7 @@ julia:
 cuda:
   device_ordinal: 0
   device_name: NVIDIA A100 80GB PCIe
-  device_uuid: GPU-12b45076-79d5-7b84-cb5c-7c6300074c8a
+  device_uuid: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
   device_memory_bytes: 85899345920
   driver_version: 595.112.07
   runtime_version: '12.8'
@@ -532,31 +375,31 @@ gpu_memory_calibration:
   traffic_model: one read plus one write of buffer_bytes per copy
   warmups: 3
   sample_ms:
-  - 0.094433
-  - 0.092729
-  - 0.096154
-  - 0.095014
-  - 0.092028
-  - 0.096446
-  - 0.094072
-  - 0.094543
-  - 0.095233
-  - 0.104988
-  - 0.09315
-  - 0.094972
-  - 0.094904
-  - 0.096244
-  - 0.093762
-  median_ms: 0.094904
-  bytes_per_second: 1414247323611.2283
+  - 0.089946
+  - 0.090817
+  - 0.090707
+  - 0.090878
+  - 0.091308
+  - 0.091148
+  - 0.089405
+  - 0.090727
+  - 0.091589
+  - 0.090196
+  - 0.090227
+  - 0.090757
+  - 0.090466
+  - 0.091439
+  - 0.091429
+  median_ms: 0.090757
+  bytes_per_second: 1478869156098.1523
   torch_version: 2.11.0+cu128
   cuda_version: '12.8'
-  timestamp: '2026-11-28T08:35:19.934578+00:00'
+  timestamp: '2026-12-05T08:39:22.768305+00:00'
 gpu_assignment:
   role: benchmark
   physical_device_index: 0
-  device_uuid: GPU-12b45076-79d5-7b84-cb5c-7c6300074c8a
-  cuda_visible_devices: GPU-12b45076-79d5-7b84-cb5c-7c6300074c8a
+  device_uuid: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
+  cuda_visible_devices: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
   process_device_ordinal: 0
   verification_only: false
 collection:
@@ -581,8 +424,8 @@ collection:
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/benchmark_gpu_public_api.py: d1ff68f86496d991bcbc730138fe6e3076001b3f23cc1a94c44b96f6857cb8ed
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/gpu_public_api_ops.py: e88823db3f4a1fe43dc13c4743c9d78ece6af76a968724091af318dd8d7f2528
     scripts/run_gpu_public_api.sh: 7995bcf409258185e07210969a738896f64860b67df251fcd1100d11128a5431
-    data/results/nvidia-gpu/gpu/structural/20261128_082346/fixtures/manifest.json: a320918ec2ed38973c5dcd570dd59f21d7fabb60d8cfb2d95483f723ae9fa443
-    target/release/benchmark_gpu_public_api: 54dda9d9f7540806d7ff5a5d68e1312bc33b0d58871d8e3e9467a819e7c59318
+    data/results/nvidia-gpu/gpu/structural/20261205_082855/fixtures/manifest.json: a320918ec2ed38973c5dcd570dd59f21d7fabb60d8cfb2d95483f723ae9fa443
+    target/release/benchmark_gpu_public_api: 4cf015533d68708ba7f0928eb49a6d8968875a5e9e2f7cea1e5ee3a50840fca2
   reference_numpy_version: 2.4.2
   measurement_cpu:
     policy: 'disabled (GPU_BENCH_CPU_SELECT unset): arms run on the allocation unpinned'
@@ -592,33 +435,33 @@ collection:
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-11-28T08:36:08Z'
+        finished_at: '2026-12-05T08:40:13Z'
       pytorch-cuda:
         arm: pytorch-cuda
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-11-28T08:36:03Z'
+        finished_at: '2026-12-05T08:40:02Z'
       tenferro-cuda-direct:
         arm: tenferro-cuda-direct
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-11-28T08:35:57Z'
+        finished_at: '2026-12-05T08:39:55Z'
       tenferro-cuda-eager:
         arm: tenferro-cuda-eager
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-11-28T08:35:59Z'
+        finished_at: '2026-12-05T08:39:56Z'
   compile:
-    case_wall_seconds: 41.173
+    case_wall_seconds: 45.03
     compiling_processes: 1
     modules_compiled: 1
     compile_time_ms: null
     compile_time_scope: 'not measured: no compile interval was recorded; `compile_modules`
       counts the NVRTC modules and the untimed wall is the case wall'
-    untimed_wall_seconds: 34.182
+    untimed_wall_seconds: 29.453
 ```
 
 ## Untimed work over the recorded budget
@@ -627,63 +470,63 @@ Each row records the wall clock it spent outside its timed region. These cases s
 
 | Case | Backend | Warning |
 | --- | --- | --- |
-| pad_default_f64_n1048576 | tenferro-cuda-direct | pad_default_f64_n1048576 untimed 138.0 ms is 1982% of the 7.0 ms timed region (budget 20%) |
-| slice_default_f64_n1048576 | tenferro-cuda-direct | slice_default_f64_n1048576 untimed 34.3 ms is 285% of the 12.0 ms timed region (budget 20%) |
-| reverse_default_f64_n1048576 | tenferro-cuda-direct | reverse_default_f64_n1048576 untimed 70.6 ms is 1362% of the 5.2 ms timed region (budget 20%) |
-| concatenate_default_f64_n1048576 | tenferro-cuda-direct | concatenate_default_f64_n1048576 untimed 151.3 ms is 1602% of the 9.4 ms timed region (budget 20%) |
-| extract_diag_default_f64_n1048576 | tenferro-cuda-direct | extract_diag_default_f64_n1048576 untimed 13.6 ms is 28% of the 48.1 ms timed region (budget 20%) |
-| embed_diag_default_f64_n1024 | tenferro-cuda-direct | embed_diag_default_f64_n1024 untimed 59.4 ms is 1141% of the 5.2 ms timed region (budget 20%) |
-| tril_default_f64_n1048576 | tenferro-cuda-direct | tril_default_f64_n1048576 untimed 68.1 ms is 909% of the 7.5 ms timed region (budget 20%) |
-| triu_default_f64_n1048576 | tenferro-cuda-direct | triu_default_f64_n1048576 untimed 64.6 ms is 862% of the 7.5 ms timed region (budget 20%) |
-| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-direct | take_along_axis_broadcast_indices_f64_n1048576 untimed 34181.8 ms is 99047% of the 34.5 ms timed region (budget 20%) |
-| scatter_default_f64_n1048576 | tenferro-cuda-direct | scatter_default_f64_n1048576 untimed 43.8 ms is 176% of the 24.8 ms timed region (budget 20%) |
-| cast_default_f64_n1048576 | tenferro-cuda-direct | cast_default_f64_n1048576 untimed 21.8 ms is 181% of the 12.1 ms timed region (budget 20%) |
-| broadcast_in_dim_f64_n1048576 | tenferro-cuda-direct | broadcast_in_dim_f64_n1048576 untimed 23.3 ms is 211% of the 11.0 ms timed region (budget 20%) |
-| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-direct | dynamic_slice_in_bounds_f64_n1048576 untimed 12.5 ms is 66% of the 18.8 ms timed region (budget 20%) |
-| gather_axis0_f64_n1048576 | tenferro-cuda-direct | gather_axis0_f64_n1048576 untimed 16.3 ms is 58% of the 28.3 ms timed region (budget 20%) |
-| reshape_copy_f64_n1048576 | tenferro-cuda-direct | reshape_copy_f64_n1048576 untimed 22.8 ms is 323% of the 7.0 ms timed region (budget 20%) |
-| stack_axis0_f64_n1048576 | tenferro-cuda-direct | stack_axis0_f64_n1048576 untimed 50.6 ms is 256% of the 19.7 ms timed region (budget 20%) |
-| pad_default_f64_n1048576 | tenferro-cuda-eager | pad_default_f64_n1048576 untimed 144.2 ms is 1078% of the 13.4 ms timed region (budget 20%) |
-| reverse_default_f64_n1048576 | tenferro-cuda-eager | reverse_default_f64_n1048576 untimed 77.9 ms is 1494% of the 5.2 ms timed region (budget 20%) |
-| concatenate_default_f64_n1048576 | tenferro-cuda-eager | concatenate_default_f64_n1048576 untimed 154.4 ms is 1620% of the 9.5 ms timed region (budget 20%) |
-| extract_diag_default_f64_n1048576 | tenferro-cuda-eager | extract_diag_default_f64_n1048576 untimed 15.3 ms is 29% of the 52.9 ms timed region (budget 20%) |
-| embed_diag_default_f64_n1024 | tenferro-cuda-eager | embed_diag_default_f64_n1024 untimed 62.1 ms is 1175% of the 5.3 ms timed region (budget 20%) |
-| tril_default_f64_n1048576 | tenferro-cuda-eager | tril_default_f64_n1048576 untimed 70.7 ms is 933% of the 7.6 ms timed region (budget 20%) |
-| triu_default_f64_n1048576 | tenferro-cuda-eager | triu_default_f64_n1048576 untimed 66.7 ms is 881% of the 7.6 ms timed region (budget 20%) |
-| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-eager | take_along_axis_broadcast_indices_f64_n1048576 untimed 42.9 ms is 116% of the 36.8 ms timed region (budget 20%) |
-| scatter_default_f64_n1048576 | tenferro-cuda-eager | scatter_default_f64_n1048576 untimed 83.5 ms is 333% of the 25.1 ms timed region (budget 20%) |
-| cast_default_f64_n1048576 | tenferro-cuda-eager | cast_default_f64_n1048576 untimed 55.3 ms is 256% of the 21.6 ms timed region (budget 20%) |
-| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-eager | dynamic_slice_in_bounds_f64_n1048576 untimed 13.3 ms is 70% of the 19.1 ms timed region (budget 20%) |
-| gather_axis0_f64_n1048576 | tenferro-cuda-eager | gather_axis0_f64_n1048576 untimed 19.7 ms is 69% of the 28.5 ms timed region (budget 20%) |
-| reshape_copy_f64_n1048576 | tenferro-cuda-eager | reshape_copy_f64_n1048576 untimed 61.4 ms is 1269% of the 4.8 ms timed region (budget 20%) |
-| stack_axis0_f64_n1048576 | tenferro-cuda-eager | stack_axis0_f64_n1048576 untimed 141.1 ms is 773% of the 18.3 ms timed region (budget 20%) |
-| pad_default_f64_n1048576 | pytorch-cuda | pad_default_f64_n1048576 untimed 239.1 ms is 3412% of the 7.0 ms timed region (budget 20%) |
-| slice_default_f64_n1048576 | pytorch-cuda | slice_default_f64_n1048576 untimed 51.8 ms is 856% of the 6.1 ms timed region (budget 20%) |
-| reverse_default_f64_n1048576 | pytorch-cuda | reverse_default_f64_n1048576 untimed 117.0 ms is 2309% of the 5.1 ms timed region (budget 20%) |
-| concatenate_default_f64_n1048576 | pytorch-cuda | concatenate_default_f64_n1048576 untimed 239.4 ms is 3927% of the 6.1 ms timed region (budget 20%) |
-| extract_diag_default_f64_n1048576 | pytorch-cuda | extract_diag_default_f64_n1048576 untimed 14.7 ms is 37% of the 39.4 ms timed region (budget 20%) |
-| embed_diag_default_f64_n1024 | pytorch-cuda | embed_diag_default_f64_n1024 untimed 115.9 ms is 2356% of the 4.9 ms timed region (budget 20%) |
-| tril_default_f64_n1048576 | pytorch-cuda | tril_default_f64_n1048576 untimed 122.6 ms is 2370% of the 5.2 ms timed region (budget 20%) |
-| triu_default_f64_n1048576 | pytorch-cuda | triu_default_f64_n1048576 untimed 107.8 ms is 2053% of the 5.3 ms timed region (budget 20%) |
-| take_along_axis_broadcast_indices_f64_n1048576 | pytorch-cuda | take_along_axis_broadcast_indices_f64_n1048576 untimed 86.3 ms is 584% of the 14.8 ms timed region (budget 20%) |
-| scatter_default_f64_n1048576 | pytorch-cuda | scatter_default_f64_n1048576 untimed 59.7 ms is 546% of the 10.9 ms timed region (budget 20%) |
-| cast_default_f64_n1048576 | pytorch-cuda | cast_default_f64_n1048576 untimed 36.9 ms is 428% of the 8.6 ms timed region (budget 20%) |
-| broadcast_in_dim_f64_n1048576 | pytorch-cuda | broadcast_in_dim_f64_n1048576 untimed 111.8 ms is 3140% of the 3.6 ms timed region (budget 20%) |
-| gather_axis0_f64_n1048576 | pytorch-cuda | gather_axis0_f64_n1048576 untimed 52.0 ms is 807% of the 6.4 ms timed region (budget 20%) |
-| reshape_copy_f64_n1048576 | pytorch-cuda | reshape_copy_f64_n1048576 untimed 113.6 ms is 2722% of the 4.2 ms timed region (budget 20%) |
-| stack_axis0_f64_n1048576 | pytorch-cuda | stack_axis0_f64_n1048576 untimed 286.1 ms is 4733% of the 6.0 ms timed region (budget 20%) |
-| pad_default_f64_n1048576 | jax-cuda | pad_default_f64_n1048576 untimed 335.6 ms is 1179% of the 28.5 ms timed region (budget 20%) |
-| slice_default_f64_n1048576 | jax-cuda | slice_default_f64_n1048576 untimed 97.1 ms is 172% of the 56.6 ms timed region (budget 20%) |
-| reverse_default_f64_n1048576 | jax-cuda | reverse_default_f64_n1048576 untimed 150.7 ms is 649% of the 23.2 ms timed region (budget 20%) |
-| concatenate_default_f64_n1048576 | jax-cuda | concatenate_default_f64_n1048576 untimed 264.9 ms is 1458% of the 18.2 ms timed region (budget 20%) |
-| extract_diag_default_f64_n1048576 | jax-cuda | extract_diag_default_f64_n1048576 untimed 61.2 ms is 144% of the 42.4 ms timed region (budget 20%) |
-| embed_diag_default_f64_n1024 | jax-cuda | embed_diag_default_f64_n1024 untimed 155.7 ms is 734% of the 21.2 ms timed region (budget 20%) |
-| tril_default_f64_n1048576 | jax-cuda | tril_default_f64_n1048576 untimed 152.7 ms is 866% of the 17.6 ms timed region (budget 20%) |
-| triu_default_f64_n1048576 | jax-cuda | triu_default_f64_n1048576 untimed 141.3 ms is 788% of the 17.9 ms timed region (budget 20%) |
-| take_along_axis_broadcast_indices_f64_n1048576 | jax-cuda | take_along_axis_broadcast_indices_f64_n1048576 untimed 112.4 ms is 315% of the 35.7 ms timed region (budget 20%) |
-| scatter_default_f64_n1048576 | jax-cuda | scatter_default_f64_n1048576 untimed 106.2 ms is 245% of the 43.4 ms timed region (budget 20%) |
-| cast_default_f64_n1048576 | jax-cuda | cast_default_f64_n1048576 untimed 75.2 ms is 133% of the 56.5 ms timed region (budget 20%) |
-| broadcast_in_dim_f64_n1048576 | jax-cuda | broadcast_in_dim_f64_n1048576 untimed 153.5 ms is 566% of the 27.1 ms timed region (budget 20%) |
-| dynamic_slice_in_bounds_f64_n1048576 | jax-cuda | dynamic_slice_in_bounds_f64_n1048576 untimed 96.8 ms is 297% of the 32.6 ms timed region (budget 20%) |
-| gather_axis0_f64_n1048576 | jax-cuda | gather_axis0_f64_n1048576 untimed 95.4 ms is 168% of the 56.6 ms timed region (budget 20%) |
-| stack_axis0_f64_n1048576 | jax-cuda | stack_axis0_f64_n1048576 untimed 295.1 ms is 1568% of the 18.8 ms timed region (budget 20%) |
+| pad_default_f64_n1048576 | tenferro-cuda-direct | pad_default_f64_n1048576 untimed 121.1 ms is 913% of the 13.3 ms timed region (budget 20%) |
+| slice_default_f64_n1048576 | tenferro-cuda-direct | slice_default_f64_n1048576 untimed 24.6 ms is 205% of the 12.0 ms timed region (budget 20%) |
+| reverse_default_f64_n1048576 | tenferro-cuda-direct | reverse_default_f64_n1048576 untimed 61.4 ms is 1199% of the 5.1 ms timed region (budget 20%) |
+| concatenate_default_f64_n1048576 | tenferro-cuda-direct | concatenate_default_f64_n1048576 untimed 130.5 ms is 1498% of the 8.7 ms timed region (budget 20%) |
+| extract_diag_default_f64_n1048576 | tenferro-cuda-direct | extract_diag_default_f64_n1048576 untimed 12.8 ms is 27% of the 47.5 ms timed region (budget 20%) |
+| embed_diag_default_f64_n1024 | tenferro-cuda-direct | embed_diag_default_f64_n1024 untimed 52.1 ms is 1008% of the 5.2 ms timed region (budget 20%) |
+| tril_default_f64_n1048576 | tenferro-cuda-direct | tril_default_f64_n1048576 untimed 59.6 ms is 800% of the 7.5 ms timed region (budget 20%) |
+| triu_default_f64_n1048576 | tenferro-cuda-direct | triu_default_f64_n1048576 untimed 56.7 ms is 762% of the 7.4 ms timed region (budget 20%) |
+| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-direct | take_along_axis_broadcast_indices_f64_n1048576 untimed 29452.5 ms is 86085% of the 34.2 ms timed region (budget 20%) |
+| scatter_default_f64_n1048576 | tenferro-cuda-direct | scatter_default_f64_n1048576 untimed 33.7 ms is 136% of the 24.8 ms timed region (budget 20%) |
+| cast_default_f64_n1048576 | tenferro-cuda-direct | cast_default_f64_n1048576 untimed 20.3 ms is 169% of the 12.0 ms timed region (budget 20%) |
+| broadcast_in_dim_f64_n1048576 | tenferro-cuda-direct | broadcast_in_dim_f64_n1048576 untimed 20.3 ms is 185% of the 11.0 ms timed region (budget 20%) |
+| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-direct | dynamic_slice_in_bounds_f64_n1048576 untimed 11.5 ms is 62% of the 18.5 ms timed region (budget 20%) |
+| gather_axis0_f64_n1048576 | tenferro-cuda-direct | gather_axis0_f64_n1048576 untimed 15.1 ms is 53% of the 28.4 ms timed region (budget 20%) |
+| reshape_copy_f64_n1048576 | tenferro-cuda-direct | reshape_copy_f64_n1048576 untimed 20.9 ms is 299% of the 7.0 ms timed region (budget 20%) |
+| stack_axis0_f64_n1048576 | tenferro-cuda-direct | stack_axis0_f64_n1048576 untimed 46.4 ms is 263% of the 17.7 ms timed region (budget 20%) |
+| pad_default_f64_n1048576 | tenferro-cuda-eager | pad_default_f64_n1048576 untimed 134.2 ms is 1012% of the 13.3 ms timed region (budget 20%) |
+| reverse_default_f64_n1048576 | tenferro-cuda-eager | reverse_default_f64_n1048576 untimed 64.8 ms is 1256% of the 5.2 ms timed region (budget 20%) |
+| concatenate_default_f64_n1048576 | tenferro-cuda-eager | concatenate_default_f64_n1048576 untimed 130.2 ms is 1493% of the 8.7 ms timed region (budget 20%) |
+| extract_diag_default_f64_n1048576 | tenferro-cuda-eager | extract_diag_default_f64_n1048576 untimed 13.9 ms is 29% of the 47.5 ms timed region (budget 20%) |
+| embed_diag_default_f64_n1024 | tenferro-cuda-eager | embed_diag_default_f64_n1024 untimed 52.7 ms is 1012% of the 5.2 ms timed region (budget 20%) |
+| tril_default_f64_n1048576 | tenferro-cuda-eager | tril_default_f64_n1048576 untimed 59.7 ms is 798% of the 7.5 ms timed region (budget 20%) |
+| triu_default_f64_n1048576 | tenferro-cuda-eager | triu_default_f64_n1048576 untimed 56.5 ms is 756% of the 7.5 ms timed region (budget 20%) |
+| take_along_axis_broadcast_indices_f64_n1048576 | tenferro-cuda-eager | take_along_axis_broadcast_indices_f64_n1048576 untimed 27.8 ms is 84% of the 33.2 ms timed region (budget 20%) |
+| scatter_default_f64_n1048576 | tenferro-cuda-eager | scatter_default_f64_n1048576 untimed 62.3 ms is 250% of the 24.9 ms timed region (budget 20%) |
+| cast_default_f64_n1048576 | tenferro-cuda-eager | cast_default_f64_n1048576 untimed 31.8 ms is 149% of the 21.3 ms timed region (budget 20%) |
+| dynamic_slice_in_bounds_f64_n1048576 | tenferro-cuda-eager | dynamic_slice_in_bounds_f64_n1048576 untimed 18.7 ms is 100% of the 18.6 ms timed region (budget 20%) |
+| gather_axis0_f64_n1048576 | tenferro-cuda-eager | gather_axis0_f64_n1048576 untimed 22.7 ms is 80% of the 28.4 ms timed region (budget 20%) |
+| reshape_copy_f64_n1048576 | tenferro-cuda-eager | reshape_copy_f64_n1048576 untimed 53.7 ms is 1126% of the 4.8 ms timed region (budget 20%) |
+| stack_axis0_f64_n1048576 | tenferro-cuda-eager | stack_axis0_f64_n1048576 untimed 121.1 ms is 744% of the 16.3 ms timed region (budget 20%) |
+| pad_default_f64_n1048576 | pytorch-cuda | pad_default_f64_n1048576 untimed 953.3 ms is 13671% of the 7.0 ms timed region (budget 20%) |
+| slice_default_f64_n1048576 | pytorch-cuda | slice_default_f64_n1048576 untimed 118.6 ms is 2034% of the 5.8 ms timed region (budget 20%) |
+| reverse_default_f64_n1048576 | pytorch-cuda | reverse_default_f64_n1048576 untimed 599.1 ms is 11876% of the 5.0 ms timed region (budget 20%) |
+| concatenate_default_f64_n1048576 | pytorch-cuda | concatenate_default_f64_n1048576 untimed 1498.0 ms is 25869% of the 5.8 ms timed region (budget 20%) |
+| extract_diag_default_f64_n1048576 | pytorch-cuda | extract_diag_default_f64_n1048576 untimed 14.9 ms is 38% of the 39.1 ms timed region (budget 20%) |
+| embed_diag_default_f64_n1024 | pytorch-cuda | embed_diag_default_f64_n1024 untimed 84.9 ms is 1736% of the 4.9 ms timed region (budget 20%) |
+| tril_default_f64_n1048576 | pytorch-cuda | tril_default_f64_n1048576 untimed 94.3 ms is 1825% of the 5.2 ms timed region (budget 20%) |
+| triu_default_f64_n1048576 | pytorch-cuda | triu_default_f64_n1048576 untimed 99.9 ms is 1908% of the 5.2 ms timed region (budget 20%) |
+| take_along_axis_broadcast_indices_f64_n1048576 | pytorch-cuda | take_along_axis_broadcast_indices_f64_n1048576 untimed 67.9 ms is 459% of the 14.8 ms timed region (budget 20%) |
+| scatter_default_f64_n1048576 | pytorch-cuda | scatter_default_f64_n1048576 untimed 52.3 ms is 483% of the 10.8 ms timed region (budget 20%) |
+| cast_default_f64_n1048576 | pytorch-cuda | cast_default_f64_n1048576 untimed 31.5 ms is 365% of the 8.6 ms timed region (budget 20%) |
+| broadcast_in_dim_f64_n1048576 | pytorch-cuda | broadcast_in_dim_f64_n1048576 untimed 99.5 ms is 2795% of the 3.6 ms timed region (budget 20%) |
+| gather_axis0_f64_n1048576 | pytorch-cuda | gather_axis0_f64_n1048576 untimed 48.0 ms is 788% of the 6.1 ms timed region (budget 20%) |
+| reshape_copy_f64_n1048576 | pytorch-cuda | reshape_copy_f64_n1048576 untimed 98.7 ms is 2383% of the 4.1 ms timed region (budget 20%) |
+| stack_axis0_f64_n1048576 | pytorch-cuda | stack_axis0_f64_n1048576 untimed 231.0 ms is 4012% of the 5.8 ms timed region (budget 20%) |
+| pad_default_f64_n1048576 | jax-cuda | pad_default_f64_n1048576 untimed 759.3 ms is 3132% of the 24.2 ms timed region (budget 20%) |
+| slice_default_f64_n1048576 | jax-cuda | slice_default_f64_n1048576 untimed 79.1 ms is 186% of the 42.6 ms timed region (budget 20%) |
+| reverse_default_f64_n1048576 | jax-cuda | reverse_default_f64_n1048576 untimed 678.0 ms is 4643% of the 14.6 ms timed region (budget 20%) |
+| concatenate_default_f64_n1048576 | jax-cuda | concatenate_default_f64_n1048576 untimed 2116.9 ms is 16596% of the 12.8 ms timed region (budget 20%) |
+| extract_diag_default_f64_n1048576 | jax-cuda | extract_diag_default_f64_n1048576 untimed 51.3 ms is 113% of the 45.3 ms timed region (budget 20%) |
+| embed_diag_default_f64_n1024 | jax-cuda | embed_diag_default_f64_n1024 untimed 423.8 ms is 3273% of the 12.9 ms timed region (budget 20%) |
+| tril_default_f64_n1048576 | jax-cuda | tril_default_f64_n1048576 untimed 580.4 ms is 5375% of the 10.8 ms timed region (budget 20%) |
+| triu_default_f64_n1048576 | jax-cuda | triu_default_f64_n1048576 untimed 431.0 ms is 3965% of the 10.9 ms timed region (budget 20%) |
+| take_along_axis_broadcast_indices_f64_n1048576 | jax-cuda | take_along_axis_broadcast_indices_f64_n1048576 untimed 96.6 ms is 411% of the 23.5 ms timed region (budget 20%) |
+| scatter_default_f64_n1048576 | jax-cuda | scatter_default_f64_n1048576 untimed 723.7 ms is 1938% of the 37.3 ms timed region (budget 20%) |
+| cast_default_f64_n1048576 | jax-cuda | cast_default_f64_n1048576 untimed 79.0 ms is 160% of the 49.3 ms timed region (budget 20%) |
+| broadcast_in_dim_f64_n1048576 | jax-cuda | broadcast_in_dim_f64_n1048576 untimed 504.3 ms is 2384% of the 21.1 ms timed region (budget 20%) |
+| dynamic_slice_in_bounds_f64_n1048576 | jax-cuda | dynamic_slice_in_bounds_f64_n1048576 untimed 102.4 ms is 331% of the 31.0 ms timed region (budget 20%) |
+| gather_axis0_f64_n1048576 | jax-cuda | gather_axis0_f64_n1048576 untimed 191.7 ms is 710% of the 27.0 ms timed region (budget 20%) |
+| stack_axis0_f64_n1048576 | jax-cuda | stack_axis0_f64_n1048576 untimed 2113.2 ms is 10728% of the 19.7 ms timed region (budget 20%) |
