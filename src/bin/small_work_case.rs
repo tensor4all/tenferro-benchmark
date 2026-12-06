@@ -8,6 +8,7 @@
 use std::error::Error;
 use std::hint::black_box;
 use std::time::Instant;
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 use num_complex::Complex64;
 use serde::Serialize;
@@ -288,7 +289,7 @@ fn trace_compile_einsum(dtype: DType) -> Result<CompiledGraph, Box<dyn Error + S
     let a = trace.input_symbolic_shape(dtype, 2)?;
     let b = trace.input_symbolic_shape(dtype, 2)?;
     let output = trace.einsum(&[&a, &b], "ij,jk->ik")?;
-    Ok(GraphCompiler::new().compile(&output)?)
+    Ok(GraphCompiler::new().compile_output(&output)?)
 }
 
 fn compiled_einsum(

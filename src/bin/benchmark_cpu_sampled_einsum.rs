@@ -48,10 +48,7 @@ fn arg(name: &str) -> Option<String> {
 }
 
 fn param_usize(params: &Value, key: &str) -> Option<usize> {
-    params
-        .get(key)
-        .and_then(Value::as_u64)
-        .map(|v| v as usize)
+    params.get(key).and_then(Value::as_u64).map(|v| v as usize)
 }
 
 /// `(fidelity, max |a - b| / max |b|)`, the exporter's own comparison.
@@ -85,7 +82,6 @@ fn peak_rss_gib() -> Option<f64> {
     None
 }
 
-
 /// The exporter's path is SSA (step `k` turns nodes `a`, `b` into node
 /// `n_inputs + k`); `EinsumOptimize::Path` takes positions in the shrinking
 /// live list, so map one onto the other.
@@ -96,13 +92,21 @@ fn ssa_path_to_positions(path: &[[usize; 2]], n_inputs: usize) -> Result<Vec<(us
         let left = live
             .iter()
             .position(|&node| node == a)
-            .ok_or_else(|| -> BoxError { format!("path step {step} names a dead node {a}").into() })?;
+            .ok_or_else(|| -> BoxError {
+                format!("path step {step} names a dead node {a}").into()
+            })?;
         let right = live
             .iter()
             .position(|&node| node == b)
-            .ok_or_else(|| -> BoxError { format!("path step {step} names a dead node {b}").into() })?;
+            .ok_or_else(|| -> BoxError {
+                format!("path step {step} names a dead node {b}").into()
+            })?;
         positions.push((left, right));
-        let (high, low) = if left > right { (left, right) } else { (right, left) };
+        let (high, low) = if left > right {
+            (left, right)
+        } else {
+            (right, left)
+        };
         live.remove(high);
         live.remove(low);
         live.push(n_inputs + step);

@@ -9,6 +9,7 @@
 use std::hint::black_box;
 use std::panic;
 use std::time::{Duration, Instant};
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 use serde_json::{json, Value};
 use tenferro_ad::{EagerRuntime, EagerSession, EagerTensor};
@@ -1088,7 +1089,7 @@ fn run_trace_tensor_network(
         sync_cubecl_runtime(&transfer_rt)?;
 
         let program = GraphCompiler::new()
-            .compile(&output)
+            .compile_output(&output)
             .map_err(|e| format!("compile: {e}"))?;
         let runtime = cuda_runtime_with_extensions(&compute_bk, false)?;
         let reads: Vec<TensorRead<'_>> = trace_inputs
@@ -1533,7 +1534,7 @@ fn run_semantic_trace_einsum(
             .einsum(&refs, expr)
             .map_err(|e| format!("einsum ({expr}): {e}"))?;
         let program = GraphCompiler::new()
-            .compile(&output)
+            .compile_output(&output)
             .map_err(|e| format!("compile: {e}"))?;
 
         let mut compute_bk = open_cuda_engine(device_ordinal)?;
@@ -1786,7 +1787,7 @@ fn run_trace(
         let output_refs: Vec<&TracedTensor> = outputs.iter().collect();
         let mut compiler = GraphCompiler::new();
         let program = compiler
-            .compile_many(&output_refs)
+            .compile_outputs(&output_refs)
             .map_err(|e| format!("compile: {e}"))?;
 
         let runtime = cuda_runtime_with_extensions(&compute_bk, true)?;
@@ -2564,7 +2565,7 @@ fn run_cpu_trace(
     let output_refs: Vec<&TracedTensor> = outputs.iter().collect();
     let mut compiler = GraphCompiler::new();
     let program = compiler
-        .compile_many(&output_refs)
+        .compile_outputs(&output_refs)
         .map_err(|e| format!("{e}"))?;
     let (runtime, mut engine) = cpu_runtime_with_extensions(true)?;
     run_cpu_reference(&runtime, &mut engine, &program, &[]).map_err(|e| format!("{e}"))

@@ -8,6 +8,7 @@ use std::hint::black_box;
 use std::panic;
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 use serde_json::{json, Value};
 use tenferro_ad::{AdContext, EagerRuntime, EagerSession, EagerTensor};
@@ -339,7 +340,7 @@ fn dispatch(
             let output_refs: Vec<&TracedTensor> = outputs.iter().collect();
             let mut compiler = GraphCompiler::new();
             let program = compiler
-                .compile_many(&output_refs)
+                .compile_outputs(&output_refs)
                 .map_err(|e| format!("compile: {e}"))?;
 
             let runtime = cuda_runtime_with_extensions(&compute_bk)?;

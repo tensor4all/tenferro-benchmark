@@ -10,6 +10,7 @@ use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Instant;
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 use num_complex::Complex64;
 use tenferro_ad::{EagerRuntime, EagerTensor};
@@ -1380,7 +1381,7 @@ fn time_trace_case(
     let graph_build_ms = start.elapsed().as_secs_f64() * 1000.0;
     let output_refs: Vec<&TracedTensor> = outputs.iter().collect();
     let start = Instant::now();
-    let program = GraphCompiler::new().compile_many(&output_refs)?;
+    let program = GraphCompiler::new().compile_outputs(&output_refs)?;
     let compile_ms = start.elapsed().as_secs_f64() * 1000.0;
     let start = Instant::now();
     let (runtime, mut engine) = cpu_trace_runtime()?;

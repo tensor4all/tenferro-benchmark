@@ -437,8 +437,7 @@ fn session_op(
                 probe(label, bytes, timing, || Ok(concat(s)?))
             }
             "owned_add" => {
-                let mut dest =
-                    Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;
+                let mut dest = Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;
                 let mut step = || -> Result<()> {
                     s.add_read_into(
                         TensorRead::from_tensor(&tx),
@@ -467,8 +466,7 @@ fn session_op(
             }
             "dot_general_into" | "dot_general_into_sweep" => {
                 let config = matmul_config(&[1], &[0]);
-                let mut dest =
-                    Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;
+                let mut dest = Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;
                 let mut step = || -> Result<()> {
                     s.dot_general_read_into(
                         TensorRead::from_tensor(&tx),
