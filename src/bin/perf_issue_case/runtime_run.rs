@@ -34,7 +34,7 @@ fn input_list_program(inputs: usize, n: usize) -> Result<CompiledGraph> {
         .zip(&shapes)
         .map(|(x, shape)| (x, DType::F64, shape.as_slice()))
         .collect();
-    let program = GraphCompiler::new().compile_with_input_specs(&y, &specs)?;
+    let program = GraphCompiler::new().compile_output_with_specs(&y, &specs)?;
     Ok(program)
 }
 
@@ -223,7 +223,7 @@ pub(super) fn node_allocations(p: &Value, timing: &Timing, threads: usize) -> Re
     }
     let out = if reduce { y.reduce_sum(Some(&[0]))? } else { y };
     let program =
-        GraphCompiler::new().compile_with_input_specs(&out, &[(&input, DType::F64, &[n])])?;
+        GraphCompiler::new().compile_output_with_specs(&out, &[(&input, DType::F64, &[n])])?;
     let mut backend = tenferro_einsum_benchmark::cpu_engine(Some(threads))?;
     let mut builder = Runtime::builder();
     builder.register_engine(runtime_engine_registration(&backend)?)?;

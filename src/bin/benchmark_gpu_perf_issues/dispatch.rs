@@ -1,5 +1,6 @@
 //! Public-operation regressions: prepared dispatch and batched GEMM routing.
 use super::*;
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 use tenferro_gpu::cuda::cuda_runtime_engine_registration;
 use tenferro_runtime::{DType, ExecutionEngine, GraphCompiler, Runtime, TraceContext};
 
@@ -42,7 +43,7 @@ pub(super) fn decode(p: &Value, timing: &Timing, device: usize) -> Result<CaseOu
         let tx = trace.input_concrete_shape(DType::F32, &[din, len])?;
         let tw = trace.input_concrete_shape(DType::F32, &[din, dout])?;
         let ty = tx.dot_general(&tw, cfg)?;
-        let program = GraphCompiler::new().compile_with_input_specs(
+        let program = GraphCompiler::new().compile_output_with_specs(
             &ty,
             &[
                 (&tx, DType::F32, &[din, len]),

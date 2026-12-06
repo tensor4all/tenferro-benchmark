@@ -523,7 +523,7 @@ fn fused(
         .iter()
         .map(|t| (t, DType::F64, shape.as_slice()))
         .collect();
-    let program = GraphCompiler::new().compile_with_input_specs(&out, &specs)?;
+    let program = GraphCompiler::new().compile_output_with_specs(&out, &specs)?;
     let mut backend = checked_backend(threads)?;
     let mut builder = Runtime::builder();
     builder.register_engine(runtime_engine_registration(&backend)?)?;
