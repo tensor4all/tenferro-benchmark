@@ -19,6 +19,7 @@ use std::hint::black_box;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::Instant;
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 use num_complex::Complex64;
 use serde::Serialize;
@@ -38,20 +39,20 @@ use tenferro_tensor::{
 #[path = "../../examples/cpu_gap_mwe.rs"]
 mod cpu_gap_mwe;
 
-#[path = "perf_issue_case/binary_shortcut.rs"]
-mod binary_shortcut;
 #[path = "perf_issue_case/ad_prepare.rs"]
 mod ad_prepare;
+#[path = "perf_issue_case/binary_shortcut.rs"]
+mod binary_shortcut;
 #[path = "perf_issue_case/eager_leaf.rs"]
 mod eager_leaf;
 #[path = "perf_issue_case/runtime_run.rs"]
 mod runtime_run;
-#[path = "perf_issue_case/umbrella.rs"]
-mod umbrella;
 #[path = "perf_issue_case/small_batched_matmul.rs"]
 mod small_batched_matmul;
 #[path = "perf_issue_case/transposed_block.rs"]
 mod transposed_block;
+#[path = "perf_issue_case/umbrella.rs"]
+mod umbrella;
 
 type BoxError = Box<dyn Error + Send + Sync>;
 type Result<T> = std::result::Result<T, BoxError>;
@@ -1690,7 +1691,7 @@ fn trace_metadata_case(params: &Value, timing: &Timing) -> Result<CaseOutcome> {
         y = y.neg()?;
         views.push(y);
         let refs: Vec<_> = views.iter().collect();
-        let program = GraphCompiler::new().compile_many(&refs)?;
+        let program = GraphCompiler::new().compile_outputs(&refs)?;
         let mut backend = tenferro_einsum_benchmark::cpu_engine(None)?;
         let mut builder = Runtime::builder();
         builder.register_engine(runtime_engine_registration(&backend)?)?;
@@ -2234,7 +2235,7 @@ fn small_grad_trace(params: &Value, timing: &Timing, threads: usize) -> Result<C
     let seed = trace
         .from_tensor_concrete_shape(Tensor::from_vec_col_major(Vec::<usize>::new(), vec![1.0])?)?;
     let grad = ad.vjp(&loss, &a, &seed)?;
-    let program = GraphCompiler::new().compile_many(&[&loss, &grad])?;
+    let program = GraphCompiler::new().compile_outputs(&[&loss, &grad])?;
     let mut builder = Runtime::builder();
     builder.register_engine(runtime_engine_registration(&backend)?)?;
     builder.install_extension_module(tenferro_linalg::extension_module::<CpuEngine>(

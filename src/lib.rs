@@ -1,10 +1,12 @@
 pub mod fingerprint;
+pub mod tenferro_compat;
 pub mod tensornetwork;
 pub mod thread_enforcement;
 pub mod verification_mode;
 
 use std::fmt::Display;
 
+use crate::tenferro_compat::GraphCompilerCompat;
 use tenferro_einsum::{
     ContractionTree, EinsumOptimize, EinsumOptions, Subscripts, TracedEinsumOps,
 };
@@ -82,7 +84,9 @@ pub fn compile_einsum(
         .einsum_with(&input_refs, &einsum_subscripts, &options)
         .map_err(|e| format!("{e}"))?;
     let mut compiler = GraphCompiler::with_compiler_options(compiler_options_from_env());
-    let program = compiler.compile(&output).map_err(|e| format!("{e}"))?;
+    let program = compiler
+        .compile_output(&output)
+        .map_err(|e| format!("{e}"))?;
 
     Ok(CompiledEinsum {
         program,

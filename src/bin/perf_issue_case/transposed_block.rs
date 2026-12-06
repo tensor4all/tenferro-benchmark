@@ -14,6 +14,7 @@
 //! tenferro-facing twin of strided-rs#526; the issue's table is ns per block,
 //! so the case also reports `blocks_per_op`.
 use super::*;
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 trait Elem: Copy + Default + PartialEq + std::fmt::Debug + tenferro_tensor::TensorScalar {
     const DTYPE: DType;
@@ -114,7 +115,7 @@ fn run_typed<T: Elem>(p: &Value, timing: &Timing, threads: usize) -> Result<Case
             let tb = trace.input_concrete_shape(T::DTYPE, &shape)?;
             let transposed = tb.transpose(&[1isize, 0, 2])?;
             let out = ta.sub(&transposed)?;
-            let program = GraphCompiler::new().compile_many(&[&out])?;
+            let program = GraphCompiler::new().compile_outputs(&[&out])?;
             (
                 want,
                 vec![TensorRead::from_tensor(&a), TensorRead::from_tensor(&b)],
@@ -129,7 +130,7 @@ fn run_typed<T: Elem>(p: &Value, timing: &Timing, threads: usize) -> Result<Case
             // cannot fold into a zero-copy view and must be copied.
             let scaled = tb.scale_real(1.0)?;
             let out = scaled.transpose(&[1isize, 0, 2])?;
-            let program = GraphCompiler::new().compile_many(&[&out])?;
+            let program = GraphCompiler::new().compile_outputs(&[&out])?;
             (
                 want,
                 vec![TensorRead::from_tensor(&b)],

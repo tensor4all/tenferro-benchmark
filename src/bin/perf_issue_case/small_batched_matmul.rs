@@ -152,7 +152,9 @@ fn run_typed<T: Elem>(p: &Value, timing: &Timing, threads: usize) -> Result<Case
             (
                 error,
                 measurement,
-                vec!["naive fixed-size loop over the batch into the preallocated output, one thread"],
+                vec![
+                    "naive fixed-size loop over the batch into the preallocated output, one thread",
+                ],
             )
         }
         "tenferro" => {

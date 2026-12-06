@@ -9,6 +9,7 @@ use std::io::Write;
 use std::panic;
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 use tenferro_ad::{AdContext, EagerRuntime, EagerSession, EagerTensor};
 use tenferro_cpu::{runtime_engine_id, runtime_engine_registration, CpuEngine};
@@ -2172,7 +2173,7 @@ fn bench_trace_row(
         let outputs = build(&trace)?;
         let output_refs: Vec<&TracedTensor> = outputs.iter().collect();
         let mut compiler = GraphCompiler::new();
-        let program = compiler.compile_many(&output_refs)?;
+        let program = compiler.compile_outputs(&output_refs)?;
         let runtime = cpu_runtime_with_extensions()?;
         let mut engine = cpu_engine();
         let target = ExecutionEngine::target(&*engine);
@@ -2281,7 +2282,7 @@ fn bench_einsum_trace_row(config: &BenchConfig, n: usize) -> Row {
             .from_tensor_concrete_shape(b)
             .map_err(|err| Error::Internal(err.to_string()))?;
         let output = trace.einsum(&[&a_value, &b_value], "ij,jk->ik")?;
-        let program = GraphCompiler::new().compile(&output)?;
+        let program = GraphCompiler::new().compile_output(&output)?;
         let runtime = cpu_runtime_with_extensions()?;
         let mut engine = cpu_engine();
         let target = ExecutionEngine::target(&*engine);
@@ -3482,7 +3483,7 @@ mod timing_tests {
             let gx = grad(&loss, &x).unwrap();
             let gy = grad(&loss, &y).unwrap();
             let program = GraphCompiler::new()
-                .compile_many(&[&output, &gx, &gy])
+                .compile_outputs(&[&output, &gx, &gy])
                 .unwrap();
             let target = ExecutionEngine::target(&*engine);
             let prepared = runtime

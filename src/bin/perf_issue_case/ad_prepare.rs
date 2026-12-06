@@ -10,6 +10,7 @@
 //! construction and the numerical oracle all outside the clock.
 
 use super::*;
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 /// One row of `cpu/perf_issues` (`kind = "ad_prepare"`).
 ///
@@ -66,7 +67,7 @@ fn run_chain(
         Some(gradient) => vec![&loss, gradient],
         None => vec![&loss],
     };
-    let program = GraphCompiler::new().compile_many(&roots)?;
+    let program = GraphCompiler::new().compile_outputs(&roots)?;
     let mut builder = Runtime::builder();
     builder.register_engine(runtime_engine_registration(&backend)?)?;
     let runtime = builder.build()?;
@@ -255,7 +256,7 @@ fn run_deep_reverse_mode(
     };
     let mut roots: Vec<&TracedTensor> = vec![&loss];
     roots.extend(grads.iter());
-    let program = GraphCompiler::new().compile_many(&roots)?;
+    let program = GraphCompiler::new().compile_outputs(&roots)?;
     let mut builder = Runtime::builder();
     builder.register_engine(runtime_engine_registration(&backend)?)?;
     let runtime = builder.build()?;
@@ -556,7 +557,7 @@ fn run_small_tn(p: &Value, timing: &Timing, threads: usize, arm: &str) -> Result
     };
     let mut roots: Vec<&TracedTensor> = vec![&loss];
     roots.extend(grads.iter());
-    let program = GraphCompiler::new().compile_many(&roots)?;
+    let program = GraphCompiler::new().compile_outputs(&roots)?;
     let mut builder = Runtime::builder();
     builder.register_engine(runtime_engine_registration(&backend)?)?;
     let runtime = builder.build()?;

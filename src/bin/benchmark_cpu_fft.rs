@@ -6,6 +6,7 @@ use std::hint::black_box;
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
+use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
 
 use num_complex::{Complex32, Complex64};
 use tenferro_ad::{EagerRuntime, EagerTensor};
@@ -306,7 +307,7 @@ fn time_trace_case(args: &Args, op: Op, input: &Tensor, n: usize) -> BenchResult
         Op::Rfft => traced.rfft_with(&options)?,
         Op::Irfft => traced.irfft_with(&options)?,
     };
-    let program = GraphCompiler::new().compile(&output)?;
+    let program = GraphCompiler::new().compile_output(&output)?;
     let mut engine = tenferro_einsum_benchmark::cpu_engine(Some(args.num_threads))?;
     let runtime = cpu_trace_runtime(&engine)?;
     let target = ExecutionEngine::target(&engine);

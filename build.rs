@@ -12,11 +12,20 @@ use std::path::PathBuf;
 fn probe_tenferro_apis() {
     let root =
         PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("extern/tenferro-rs");
-    let probes = [(
-        "tenferro_session_einsum",
-        "crates/tenferro-einsum/src/eager_ad.rs",
-        "pub trait EagerSessionEinsumExt",
-    )];
+    let probes = [
+        (
+            "tenferro_session_einsum",
+            "crates/tenferro-einsum/src/eager_ad.rs",
+            "pub trait EagerSessionEinsumExt",
+        ),
+        // Old GraphCompiler API: compile(&output) + compile_many; the new one
+        // (tenferro-rs #2962) has only compile(outputs, inputs).
+        (
+            "tenferro_compile_many",
+            "crates/tenferro-runtime/src/graph/compiler.rs",
+            "pub fn compile_many",
+        ),
+    ];
     for (cfg, file, needle) in probes {
         println!("cargo:rustc-check-cfg=cfg({cfg})");
         let path = root.join(file);
