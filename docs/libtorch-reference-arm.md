@@ -59,6 +59,13 @@ PyTorch Python arm, and do not use this wheel for that arm.
 The default CMake build stays torch-free; `BUILD_LIBTORCH_REFERENCE_BENCHMARK`
 is off unless requested.
 
+### Torch directory
+
+The runner resolves the Torch CMake directory in this order: `--torch-dir`, then
+the runner-scoped `TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR`, then the importable
+`torch` package. A bare `Torch_DIR` environment variable is ignored, so a stray
+shell setting cannot redirect the build.
+
 ## Run
 
 ```bash

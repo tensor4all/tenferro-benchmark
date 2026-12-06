@@ -241,7 +241,10 @@ C++ Torch/LibTorch is intentionally removed. Do not reintroduce LibTorch
 runners or `Torch_DIR`. The one exception is the measurement-only LibTorch C++
 reference arm (`cpu/libtorch_reference`), which is not a published, ingested or
 gated arm and stays out of the default build. `-DTorch_DIR` is allowed only for
-`BUILD_LIBTORCH_REFERENCE_BENCHMARK`; no other suite, CI build or
+`BUILD_LIBTORCH_REFERENCE_BENCHMARK`. The runner
+`scripts/benchmark_libtorch_reference.py` reads the torch dir only from
+`--torch-dir`, then the runner-scoped `TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR`; it
+ignores a bare `Torch_DIR` environment variable. No other suite, CI build or
 target-profile run may use LibTorch.
 
 tenferro-rs 0.12 has one CPU backend (its own faer-based kernels and thread
