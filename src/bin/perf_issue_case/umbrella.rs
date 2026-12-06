@@ -4,6 +4,7 @@ use super::*;
 #[path = "umbrella/alloc_counter.rs"]
 mod alloc_counter;
 use tenferro_einsum::ConcreteEinsumPlan;
+use tenferro_einsum_benchmark::tenferro_compat::LuFactorCompat;
 use tenferro_linalg::LinalgBackend;
 use tenferro_runtime::CoreOps;
 use tenferro_tensor::{
@@ -473,7 +474,7 @@ fn lu(p: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
     let mut backend = checked_backend(threads)?;
     let result = {
         let cpu = &mut backend;
-        let factors = LinalgBackend::lu_factor(cpu, &a)?;
+        let factors = LinalgBackend::lu_factor(cpu, &a)?.into_tensors();
         if factors.len() != 3 {
             return Err("expected packed LU, pivots and parity".into());
         }

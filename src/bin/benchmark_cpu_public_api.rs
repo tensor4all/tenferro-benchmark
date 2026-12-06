@@ -10,7 +10,7 @@ use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Instant;
-use tenferro_einsum_benchmark::tenferro_compat::GraphCompilerCompat;
+use tenferro_einsum_benchmark::tenferro_compat::{GraphCompilerCompat, LuFactorCompat};
 
 use num_complex::Complex64;
 use tenferro_ad::{EagerRuntime, EagerTensor};
@@ -2794,10 +2794,7 @@ fn batched_lu_factor_f64<const N: usize>(b: &mut CpuEngine) -> tenferro_tensor::
 fn batched_lu_factor_in_session<const N: usize>(
     session: &mut CpuEngine,
 ) -> tenferro_tensor::Result<()> {
-    consume_many(LinalgBackend::lu_factor(
-        session,
-        batched_well_conditioned(N, 1),
-    )?);
+    consume_many(LinalgBackend::lu_factor(session, batched_well_conditioned(N, 1))?.into_tensors());
     Ok(())
 }
 
@@ -2812,7 +2809,8 @@ fn batched_lu_factors(
     if let Some(factors) = cache.lock().unwrap().get(&n) {
         return Ok(factors);
     }
-    let mut outputs = LinalgBackend::lu_factor(session, batched_well_conditioned(n, 1))?;
+    let mut outputs =
+        LinalgBackend::lu_factor(session, batched_well_conditioned(n, 1))?.into_tensors();
     outputs.truncate(2);
     let pivots = outputs.pop().expect("lu_factor returns pivots");
     let packed = outputs.pop().expect("lu_factor returns packed LU");

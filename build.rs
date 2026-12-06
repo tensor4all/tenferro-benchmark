@@ -25,6 +25,18 @@ fn probe_tenferro_apis() {
             "crates/tenferro-runtime/src/graph/compiler.rs",
             "pub fn compile_many",
         ),
+        // `compile_with_input_specs` existed at the pin and was removed at main.
+        (
+            "tenferro_compile_with_input_specs",
+            "crates/tenferro-runtime/src/graph/compiler.rs",
+            "pub fn compile_with_input_specs",
+        ),
+        // `lu_factor` returns Vec<Tensor> at the pin, struct LuFactor<V> at main.
+        (
+            "tenferro_lu_factor_struct",
+            "crates/tenferro-linalg/src/results.rs",
+            "pub struct LuFactor<",
+        ),
     ];
     for (cfg, file, needle) in probes {
         println!("cargo:rustc-check-cfg=cfg({cfg})");

@@ -1198,7 +1198,7 @@ fn tanh_chain(params: &Value, timing: &Timing) -> Result<CaseOutcome> {
                 y = y.tanh()?;
             }
             let program = GraphCompiler::new()
-                .compile_with_input_specs(&y, &[(&x_in, DType::F32, &[rows, cols])])?;
+                .compile_output_with_specs(&y, &[(&x_in, DType::F32, &[rows, cols])])?;
             let mut backend = tenferro_einsum_benchmark::cpu_engine(None)?;
             let mut builder = Runtime::builder();
             builder.register_engine(runtime_engine_registration(&backend)?)?;
