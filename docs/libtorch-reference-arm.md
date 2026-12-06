@@ -41,7 +41,7 @@ The C++ arm needs a LibTorch distribution with CMake metadata. The PyTorch CPU
 wheel ships both headers and `share/cmake/Torch`, so it is enough:
 
 ```bash
-uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+uv pip install "torch==2.12.0" --index-url https://download.pytorch.org/whl/cpu
 uv pip install cmake ninja
 cmake -S cpp -B build/cpp-libtorch-reference \
   -DBUILD_LIBTORCH_REFERENCE_BENCHMARK=ON \
@@ -49,6 +49,12 @@ cmake -S cpp -B build/cpp-libtorch-reference \
   -DTorch_DIR="$PWD/.venv/lib/python3.12/site-packages/torch/share/cmake/Torch"
 cmake --build build/cpp-libtorch-reference --target benchmark_libtorch_reference
 ```
+
+The pinned `torch==2.12.0` CPU wheel is separate from the locked MKL /
+`BENCHMARK_TORCH_WHEEL` Python environment used by the PyTorch Python arm. The
+commands above install it into `.venv`, which replaces that environment's
+`torch`: recreate `.venv` with `BENCHMARK_TORCH_WHEEL` before collecting any
+PyTorch Python arm, and do not use this wheel for that arm.
 
 The default CMake build stays torch-free; `BUILD_LIBTORCH_REFERENCE_BENCHMARK`
 is off unless requested.
