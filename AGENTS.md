@@ -238,7 +238,11 @@ CPU comparisons use:
 - JAX Python
 
 C++ Torch/LibTorch is intentionally removed. Do not reintroduce LibTorch
-runners or `Torch_DIR`.
+runners or `Torch_DIR`. The one exception is the measurement-only LibTorch C++
+reference arm (`cpu/libtorch_reference`), which is not a published, ingested or
+gated arm and stays out of the default build. `-DTorch_DIR` is allowed only for
+`BUILD_LIBTORCH_REFERENCE_BENCHMARK`; no other suite, CI build or
+target-profile run may use LibTorch.
 
 tenferro-rs 0.12 has one CPU backend (its own faer-based kernels and thread
 pool, tenferro-rs #2608): the harness has no vendor BLAS/LAPACK provider to

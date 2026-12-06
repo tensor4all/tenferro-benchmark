@@ -3,7 +3,9 @@
 The generator registers 58 additional arms in `cpu/perf_issues`, manifest v6.
 Each family has a separately labelled PyTorch, direct public CPU operation or
 scalar host reference. Existing folded workloads remain registered under their
-original issue IDs. No LibTorch runner is used.
+original issue IDs. The separate `cpu/libtorch_reference` suite (see
+`docs/libtorch-reference-arm.md`) pairs a focused subset with a LibTorch C++ arm;
+the umbrella rows on this page themselves use the Python/scalar references.
 
 | Umbrella | Added family | Reference | Thread counts |
 |---|---|---|---|

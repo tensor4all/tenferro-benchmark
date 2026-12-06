@@ -1,0 +1,43 @@
+# LibTorch C++ reference arm for the CPU latency cases (tenferro-benchmark#548).
+schema_version: 1
+suite_id: cpu/libtorch_reference
+title: 'CPU latency LibTorch C++ reference: tenferro-rs versus at:: calls'
+description: 'One thread, one host, same-host ratio only. Each row pairs a public tenferro-rs call with
+  the matching LibTorch C++ ATen operator at n = 2, 4, 8 and 16 in f64. Inputs, caller-owned outputs and
+  validation are outside the clock; allocating results are retained until the clock stops. The runner
+  scripts/benchmark_libtorch_reference.py records governor/boost and emits the ratio table. No row gates.'
+defaults:
+  device:
+    kind: cpu
+    ordinal: 0
+  regime: latency
+  run:
+    warmups: 5
+    runs: 9
+    min_runtime_ms: 10
+  verify:
+    reference: independent f64 scalar host loops
+    rtol: 1.0e-12
+    atol: 0
+backends:
+- tenferro-rs
+- libtorch-cpp
+problems:
+  source: data/instances/libtorch_reference.json
+  include:
+  - dot_general_into_f64_n2
+  - dot_general_into_f64_n4
+  - dot_general_into_f64_n8
+  - dot_general_into_f64_n16
+  - add_f64_n2
+  - add_f64_n4
+  - add_f64_n8
+  - add_f64_n16
+  - scale_real_f64_n2
+  - scale_real_f64_n4
+  - scale_real_f64_n8
+  - scale_real_f64_n16
+  - reduce_sum_all_f64_n2
+  - reduce_sum_all_f64_n4
+  - reduce_sum_all_f64_n8
+  - reduce_sum_all_f64_n16

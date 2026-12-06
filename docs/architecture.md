@@ -53,5 +53,9 @@ GPU:
 - `jax-cuda`
 - vendor-specific CUDA backends
 
-C++ Torch/LibTorch is not a backend in this repository. PyTorch Python is the
-ATen comparison backend.
+C++ Torch/LibTorch is not a target-profile backend in this repository.
+PyTorch Python is the ATen comparison backend for the published suites. The
+ad-hoc `cpu/libtorch_reference` same-host ratio (see
+`docs/libtorch-reference-arm.md`) is the one exception: it runs a C++ ATen arm
+at fixed small shapes to separate ATen dispatch cost from the Python layer, and
+its results are not ingested into a target profile.

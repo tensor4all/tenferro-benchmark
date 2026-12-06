@@ -22,9 +22,10 @@ backend set of a committed `result/<profile>/cpu/<suite>.summary.json`.
 | `cpu/session_matrix` | `tenferro-blas-shared-session, tenferro-faer-shared-session, pytorch-python-loop` | 0 | **not applicable** |
 | `cpu/small_work`, `cpu/overhead_smoke` | `tenferro-rs` | 0 | **not applicable** |
 | `cpu/perf_issues` | per-case references (`benchmarks/cpu/perf_issues.yaml`) | 0 | **not applicable** |
+| `cpu/libtorch_reference` (ad-hoc, not a target profile) | `tenferro-rs, libtorch-cpp` | 0 (never ingested) | **not applicable**: same-host ratio against one C++ ATen reference |
 
 The eager/trace axis exists only in `cpu/einsum`, `cpu/cpu_ops` (+ its derived `linalg_jvp_vjp`
-page) and `cpu/public_api`. In the other six the "missing eager bar" is not a missing arm: those
+page) and `cpu/public_api`. In the other suites the "missing eager bar" is not a missing arm: those
 suite pages measure other arms (`tenferro-rs`, `tenferro-fft-*`, `*-shared-session`, or a per-case
 reference), and the dashboard's default eager+trace rule does not describe them.
 
