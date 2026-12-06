@@ -57,10 +57,18 @@ def load_plan() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 # ---------------------------------------------------------------------------
 
 
+TORCH_DIR_ENV = "TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR"
+
+
 def torch_dir(explicit: str | None) -> Path:
+    """Resolve the Torch CMake dir: ``--torch-dir``, then the runner-scoped env.
+
+    A bare ``Torch_DIR`` in the environment is deliberately ignored so an
+    unrelated shell setting cannot redirect this build.
+    """
     if explicit:
         return Path(explicit).expanduser().resolve()
-    environment = os.environ.get("Torch_DIR")
+    environment = os.environ.get(TORCH_DIR_ENV)
     if environment:
         return Path(environment).expanduser().resolve()
     try:
@@ -68,7 +76,8 @@ def torch_dir(explicit: str | None) -> Path:
     except ImportError as exc:
         raise RunError(
             "torch is not importable; install the locked Python environment "
-            "or pass --torch-dir pointing at share/cmake/Torch"
+            f"or pass --torch-dir (or set {TORCH_DIR_ENV}) pointing at "
+            "share/cmake/Torch"
         ) from exc
     candidate = Path(torch.utils.cmake_prefix_path) / "Torch"
     if not candidate.is_dir():

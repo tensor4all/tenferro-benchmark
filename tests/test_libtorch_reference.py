@@ -1,8 +1,10 @@
 """The LibTorch reference plan and its ratio orientation stay consistent."""
 
 import importlib.util
+import os
 from pathlib import Path
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/benchmark_libtorch_reference.py"
@@ -78,6 +80,37 @@ class LibTorchReferencePlanTest(unittest.TestCase):
         }
         report = self.module.render_report(ratio, host, metadata, ROOT / "run")
         self.assertIn("| 4 | 1500.0 | 750.0 | 2.00× | 18 |", report)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TorchDirPrecedenceTest(unittest.TestCase):
+    def setUp(self):
+        self.module = load_script()
+
+    def resolve(self, explicit, env):
+        with mock.patch.dict(os.environ, env, clear=True):
+            return self.module.torch_dir(explicit)
+
+    def test_flag_beats_runner_variable_and_bare_torch_dir(self):
+        got = self.resolve(
+            "/flag",
+            {self.module.TORCH_DIR_ENV: "/runner", "Torch_DIR": "/bare"},
+        )
+        self.assertEqual(got, Path("/flag").resolve())
+
+    def test_runner_variable_beats_bare_torch_dir(self):
+        got = self.resolve(
+            None, {self.module.TORCH_DIR_ENV: "/runner", "Torch_DIR": "/bare"}
+        )
+        self.assertEqual(got, Path("/runner").resolve())
+
+    def test_bare_torch_dir_is_ignored(self):
+        with mock.patch.dict("sys.modules", {"torch": None}):
+            with self.assertRaises(self.module.RunError):
+                self.resolve(None, {"Torch_DIR": "/bare"})
 
 
 if __name__ == "__main__":
