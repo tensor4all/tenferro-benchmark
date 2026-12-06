@@ -83,25 +83,13 @@ strided-rs = ["dep:strided-perm", "dep:strided-view", "strided-perm/parallel", "
 cpu-engine = ["dep:tenferro-cpu"]
 # tenferro-rs 0.12 has one CPU backend (its own faer-based kernels and thread
 # pool): the vendor BLAS/LAPACK provider features are gone (tenferro-rs #2608).
-#
-# tenferro-rs gates every dtype kernel behind a feature (tenferro-rs #2850
-# series): tenferro-linalg refuses to compile without `dtype-f32`/`dtype-f64`,
-# and the f64 arms of this harness need the f64 kernels in the einsum, fft and
-# linalg stacks. `dtype-f64` of these three crates forwards to tenferro-cpu
-# (and tenferro-ad / tenferro-gpu when present).
 native = [
-    "tenferro-einsum/dtype-f64",
-    "tenferro-fft/dtype-f64",
-    "tenferro-linalg/dtype-f64",
     "tenferro-einsum/autodiff",
     "tenferro-fft/autodiff",
     "tenferro-linalg/autodiff",
     "cpu-engine",
 ]
 cuda = [
-    "tenferro-einsum/dtype-f64",
-    "tenferro-fft/dtype-f64",
-    "tenferro-linalg/dtype-f64",
     "tenferro-fft/cuda",
     "tenferro-ad/cuda",
     "tenferro-einsum/cuda",
