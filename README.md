@@ -118,11 +118,6 @@ All profiles:
   `ln -s ../../tenferro-rs extern/tenferro-rs` (`extern/` is git-ignored).
   Cargo resolves the path dependencies through the link, so
   `cargo build --release --locked` works unchanged.
-  tenferro-rs gates dtype kernels behind features, and `tenferro-linalg` does
-  not compile without one. The `native` and `cuda` features of this crate
-  therefore enable `tenferro-einsum/dtype-f64`, `tenferro-fft/dtype-f64` and
-  `tenferro-linalg/dtype-f64`; a build with `--no-default-features` must pass
-  them itself.
   Only tenferro-rs is pinned by revision, in `pins/tenferro-rs.rev`:
   `TENFERRO_UPDATE=1` checks out that revision (`TENFERRO_REF=<ref>` overrides
   the pin); without it the script reuses an existing checkout as it is, or
