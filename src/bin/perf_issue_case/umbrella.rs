@@ -474,14 +474,11 @@ fn lu(p: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
     let result = {
         let cpu = &mut backend;
         let factors = LinalgBackend::lu_factor(cpu, &a)?;
-        if factors.len() != 3 {
-            return Err("expected packed LU, pivots and parity".into());
-        }
-        check(data(&factors[0])?, &expected.0)?;
-        if factors[1].as_slice::<i32>()? != expected.1 {
+        check(data(&factors.packed_lu)?, &expected.0)?;
+        if factors.pivots.as_slice::<i32>()? != expected.1 {
             return Err("wrong LU pivots".into());
         }
-        check(data(&factors[2])?, &expected.2)?;
+        check(data(&factors.parity)?, &expected.2)?;
         if lane {
             let row = counter("batched_lu_factor", bytes, || {
                 Ok(LinalgBackend::lu_factor(cpu, &a)?)
@@ -506,8 +503,8 @@ fn lu(p: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
             let got = LinalgBackend::lu_solve_prepared(
                 cpu,
                 &a,
-                &factors[0],
-                &factors[1],
+                &factors.packed_lu,
+                &factors.pivots,
                 &b,
                 false,
                 false,
@@ -518,8 +515,8 @@ fn lu(p: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
                     Ok(LinalgBackend::lu_solve_prepared(
                         cpu,
                         &a,
-                        &factors[0],
-                        &factors[1],
+                        &factors.packed_lu,
+                        &factors.pivots,
                         &b,
                         false,
                         false,

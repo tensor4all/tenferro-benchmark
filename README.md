@@ -113,6 +113,16 @@ All profiles:
 - A tenferro-rs checkout at `extern/tenferro-rs` (or `TENFERRO_RS_DIR`),
   cloned by `./scripts/setup_extern_deps.sh`; every `tenferro-*` dependency in
   `Cargo.toml` is a path into it, so nothing builds before the script has run.
+  When the checkout already lives elsewhere (for example a sibling clone), make
+  `extern/tenferro-rs` a symlink to it instead, e.g.
+  `ln -s ../../tenferro-rs extern/tenferro-rs` (`extern/` is git-ignored).
+  Cargo resolves the path dependencies through the link, so
+  `cargo build --release --locked` works unchanged.
+  tenferro-rs gates dtype kernels behind features, and `tenferro-linalg` does
+  not compile without one. The `native` and `cuda` features of this crate
+  therefore enable `tenferro-einsum/dtype-f64`, `tenferro-fft/dtype-f64` and
+  `tenferro-linalg/dtype-f64`; a build with `--no-default-features` must pass
+  them itself.
   Only tenferro-rs is pinned by revision, in `pins/tenferro-rs.rev`:
   `TENFERRO_UPDATE=1` checks out that revision (`TENFERRO_REF=<ref>` overrides
   the pin); without it the script reuses an existing checkout as it is, or
