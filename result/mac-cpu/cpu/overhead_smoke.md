@@ -2,8 +2,8 @@
 
 - Suite: `cpu/overhead_smoke`
 - Target profile: `mac-cpu`
-- Raw run: `data/results/mac-cpu/cpu/overhead_smoke/20261129_185430`
-- tenferro-rs commit: `1ba9f33521691170c763dfce9b6c9bb56ca523c2`
+- Raw run: `data/results/mac-cpu/cpu/overhead_smoke/20261206_191009`
+- tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
 - Collection command: `BENCHMARK_TARGET_PROFILE=mac-cpu /Users/runner/work/tenferro-benchmark/tenferro-benchmark/scripts/run_overhead_smoke.sh `
 
 Trend view for tenferro-rs #2178 (tenferro-benchmark #197); nothing here gates. Every row runs on one run thread; the prepared-runtime diagnostics set the CPU backend thread budget explicitly. **allocs/op** counts process-wide Rust allocator events over 64 calls after pool warmup, dropping outputs between calls. These observed counts include Rust workers and exclude foreign BLAS/C allocations; compare matching fixtures, thread budgets and execution scopes. **ns/op** is the median of retained-output batches, with destruction after the clock stops. Shared nightly runner timings are reference indicators only.
@@ -14,14 +14,16 @@ Inputs, entered reusable sessions, initialization, tracing and preparation are o
 
 | Case | Workload | Budget | Median ns/op | IQR ns | CoV | allocs/op | bytes/op | Refs |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| typed_elemwise_f64_add_bcast_n16 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 1127.2 | 128.4 | 14.3% NOISY | 0.00 | 0 | tenferro-rs#2178 |
-| typed_elemwise_f64_add_bcast_8x8x8 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 1346.7 | 228.2 | 11.6% NOISY | 0.00 | 0 | tenferro-rs#2178 |
-| typed_elemwise_f64_add_permuted_view_8x8x8 | add_read, lhs a permuted view (perm [2,0,1]) | 1 | 1521.1 | 195.1 | 10.1% NOISY | 0.00 | 0 | tenferro-rs#2178 |
-| permute_materialize_f64_r4_4x4x4x4 | materializing rank-4 transpose (perm [3,1,0,2]) | 1 | 1853.7 | 162.6 | 8.2% | 0.00 | 0 | tenferro-rs#2178 |
-| reduce_axis_f64_8x8x8 | typed reduce_sum over axis 1 | 1 | 2298.7 | 557.9 | 12.6% NOISY | 0.00 | 0 | tenferro-rs#2178 |
-| concatenate_axis1_f64_8x8x8 | concatenate two 8x8x8 tensors along axis 1 | 1 | 1837.8 | 184.9 | 14.2% NOISY | 0.00 | 0 | tenferro-rs#2178 |
-| einsum_prepared_f64_n2 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 1243.0 | 207.6 | 13.1% NOISY | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
-| einsum_prepared_f64_n4 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 1222.7 | 143.0 | 10.6% NOISY | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
+| typed_elemwise_f64_add_bcast_n16 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 941.4 | 20.5 | 4.9% | 0.00 | 0 | tenferro-rs#2178 |
+| typed_elemwise_f64_add_bcast_8x8x8 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 1143.2 | 27.8 | 1.8% | 0.00 | 0 | tenferro-rs#2178 |
+| typed_elemwise_f64_add_permuted_view_8x8x8 | add_read, lhs a permuted view (perm [2,0,1]) | 1 | 1064.4 | 55.3 | 3.3% | 0.00 | 0 | tenferro-rs#2178 |
+| permute_materialize_f64_r4_4x4x4x4 | materializing rank-4 transpose (perm [3,1,0,2]) | 1 | 1523.6 | 36.9 | 2.2% | 0.00 | 0 | tenferro-rs#2178 |
+| reduce_axis_f64_8x8x8 | typed reduce_sum over axis 1 | 1 | 1922.6 | 125.7 | 5.2% | 0.00 | 0 | tenferro-rs#2178 |
+| concatenate_axis1_f64_8x8x8 | concatenate two 8x8x8 tensors along axis 1 | 1 | 1621.3 | 97.6 | 19.2% NOISY | 0.00 | 0 | tenferro-rs#2178 |
+| einsum_prepared_f64_n2 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 1066.1 | 154.3 | 9.9% | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
+| einsum_prepared_f64_n4 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 1137.4 | 109.1 | 10.4% NOISY | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
+| owned_add_into_f64_n4 | add_read_into, owned 4x4 operands, caller-owned output | 1 | 532.3 | 62.1 | 10.4% NOISY | 0.00 | 0 | tenferro-rs#2769 tenferro-rs#2178 |
+| owned_dot_general_into_f64_n4 | dot_general_read_into, owned 4x4 operands, caller-owned output | 1 | 956.9 | 25.0 | 3.8% | 0.00 | 0 | tenferro-rs#2769 tenferro-rs#2178 |
 
 ## Runtime session-entry diagnostics
 
@@ -29,10 +31,10 @@ These rows time public `Runtime::run_prepared`, including its internal session e
 
 | Case | Workload | Budget | Median ns/op | IQR ns | CoV | allocs/op | bytes/op | Refs |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| prepared_mul_add_f64_budget1_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 1 (diagnostic) | 1 | 27708.3 | 2653.7 | 10.4% NOISY | 26.00 | 11968 | tenferro-rs#2178 strided-rs#305 |
-| prepared_mul_add_f64_budget2_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 2 (diagnostic) | 2 | 31658.8 | 12239.6 | 48.1% NOISY | 26.00 | 11968 | tenferro-rs#2178 strided-rs#305 |
+| prepared_mul_add_f64_budget1_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 1 (diagnostic) | 1 | 28782.6 | 2123.0 | 6.7% | 19.00 | 10768 | tenferro-rs#2178 strided-rs#305 |
+| prepared_mul_add_f64_budget2_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 2 (diagnostic) | 2 | 30416.7 | 2116.5 | 10.4% NOISY | 19.00 | 10768 | tenferro-rs#2178 strided-rs#305 |
 
-Numerical checks: **10/10 rows passed** against independent host loops before counting and sampling.
+Numerical checks: **12/12 rows passed** against independent host loops before counting and sampling.
 
 ## Prepared-runtime region execution (diagnostics)
 
@@ -40,8 +42,8 @@ Whether the runtime executed the traced region as one fused command or declined 
 
 | Case | Planned regions | Fused executions | Fallbacks |
 |---|---:|---:|---:|
-| prepared_mul_add_f64_budget1_32x32x32_session_entry_diagnostic | 1 | 344 | 0 |
-| prepared_mul_add_f64_budget2_32x32x32_session_entry_diagnostic | 1 | 344 | 0 |
+| prepared_mul_add_f64_budget1_32x32x32_session_entry_diagnostic | 1 | 616 | 0 |
+| prepared_mul_add_f64_budget2_32x32x32_session_entry_diagnostic | 1 | 616 | 0 |
 
 ## CPU Information
 
@@ -59,20 +61,20 @@ Whether the runtime executed the traced region as one fused command or declined 
 
 ## Run metadata
 
-Full metadata: `data/results/mac-cpu/cpu/overhead_smoke/20261129_185430/run.yaml`
+Full metadata: `data/results/mac-cpu/cpu/overhead_smoke/20261206_191009/run.yaml`
 
 ```yaml
-timestamp: '2026-11-29T18:54:30Z'
+timestamp: '2026-12-06T19:10:09Z'
 tenferro_rs:
   path: /Users/runner/work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
-  commit: 1ba9f33521691170c763dfce9b6c9bb56ca523c2
+  commit: d87a554ba64117525dd5c2415b373f8ebd09891c
   dirty: false
   features:
   - native
   resolved_path: /Users/runner/work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
 environment:
   container: none
-  hostname: sat12-bq150-e8fd3861-591e-48e0-9e6a-3d39d9f95a97-9AE6698EE66A.local
+  hostname: sjc22-be105-b8e1e82b-d038-41f2-9593-6890cb83605c-36AB2406239D.local
   os: macOS-26.7.2-arm64-arm-64bit-Mach-O
   arch: arm64
   cpu: arm
@@ -93,7 +95,7 @@ environment:
     OMP_DYNAMIC: 'FALSE'
     RAYON_NUM_THREADS: '1'
     BENCHMARK_TARGET_PROFILE: mac-cpu
-    BENCHMARK_COMMIT: e2e5dceeba8716fff613ceea5392ebd4fa73bd31
+    BENCHMARK_COMMIT: 479e36e267c55c110398c706f443317b174bef93
     OPENBLAS_NUM_THREADS: '1'
     GOTO_NUM_THREADS: '1'
     MKL_NUM_THREADS: '1'
@@ -124,6 +126,8 @@ collection:
     concatenate_axis1_f64_8x8x8: steady_state_host_api
     einsum_prepared_f64_n2: steady_state_host_api
     einsum_prepared_f64_n4: steady_state_host_api
+    owned_add_into_f64_n4: steady_state_host_api
+    owned_dot_general_into_f64_n4: steady_state_host_api
   setup_policy:
     steady_state_host_api: inputs, entered session, initialization, tracing and preparation
       outside timing

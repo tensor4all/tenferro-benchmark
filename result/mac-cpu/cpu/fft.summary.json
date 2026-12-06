@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target_profile": "mac-cpu",
   "suite_id": "cpu/fft",
-  "timestamp": "2026-11-29T18:20:50.674873+00:00",
-  "tenferro_commit": "1ba9f33521691170c763dfce9b6c9bb56ca523c2",
+  "timestamp": "2026-12-06T18:26:57.268899+00:00",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
   "hardware": {
     "cpu": "arm",
-    "host": "sat12-bq150-e8fd3861-591e-48e0-9e6a-3d39d9f95a97-9AE6698EE66A.local",
+    "host": "sjc22-be105-b8e1e82b-d038-41f2-9593-6890cb83605c-36AB2406239D.local",
     "threads": [
       1,
       4
@@ -18,8 +18,8 @@
       "case": "fft",
       "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
       "backend": "pytorch-cpu",
-      "median": 27.037708,
-      "iqr": 9.308625,
+      "median": 28.961834,
+      "iqr": 13.859417,
       "status": "ok",
       "verified": true
     },
@@ -27,615 +27,615 @@
       "case": "fft",
       "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
       "backend": "tenferro-fft-eager",
-      "median": 6.740083,
+      "median": 9.621459,
+      "iqr": 4.535666,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 11.369458,
+      "iqr": 7.617,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 8.2905,
+      "iqr": 3.997708,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 20.970041,
+      "iqr": 2.979749,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 8.603167,
+      "iqr": 2.217458,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 7.605167,
+      "iqr": 0.896291,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 6.955042,
+      "iqr": 0.349375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 26.054583,
+      "iqr": 8.068291,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 27.409834,
+      "iqr": 3.548209,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 23.38025,
+      "iqr": 1.987875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 23.740083,
+      "iqr": 9.950625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 26.3595,
+      "iqr": 5.621209,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 15.864291,
+      "iqr": 8.388458,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 17.788334,
+      "iqr": 4.299542,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "fft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 18.042834,
+      "iqr": 5.119583,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 24.079583,
+      "iqr": 7.01075,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 9.158542,
+      "iqr": 3.736334,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 11.949417,
+      "iqr": 6.159208,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 13.549292,
+      "iqr": 7.077542,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 20.609166,
+      "iqr": 1.860916,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 9.272125,
+      "iqr": 2.912666,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 7.902584,
+      "iqr": 2.324375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 7.511959,
+      "iqr": 2.875542,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 30.933916,
+      "iqr": 10.394959,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 23.397125,
+      "iqr": 7.042041,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 26.430959,
+      "iqr": 7.468626,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 25.002708,
+      "iqr": 16.451958,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 20.960833,
+      "iqr": 0.579249,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 17.354166,
+      "iqr": 3.092916,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 17.908875,
+      "iqr": 5.158626,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "ifft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 19.546291,
+      "iqr": 4.011208,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 9.081333,
+      "iqr": 3.662042,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 4.987708,
+      "iqr": 1.6825,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 5.757166,
+      "iqr": 4.875375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 7.62975,
+      "iqr": 4.426001,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 7.451,
+      "iqr": 2.115958,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 4.020333,
+      "iqr": 1.289166,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 3.917708,
+      "iqr": 0.112124,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 3.82775,
+      "iqr": 0.612458,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 13.144042,
+      "iqr": 9.10025,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 8.249042,
+      "iqr": 2.720459,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 8.501459,
+      "iqr": 2.641916,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-immediate",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-read",
+      "median": null,
+      "status": "skipped",
+      "verified": false,
+      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
+      "backend": "tenferro-fft-trace",
+      "median": 8.548625,
+      "iqr": 4.248333,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "pytorch-cpu",
+      "median": 10.868875,
+      "iqr": 4.517375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-eager",
+      "median": 7.277,
+      "iqr": 0.894458,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "irfft",
+      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
+      "backend": "tenferro-fft-executor-cached",
+      "median": 6.823584,
       "iqr": 0.236375,
       "status": "ok",
       "verified": true
     },
     {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 6.832458,
-      "iqr": 0.213459,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 6.824458,
-      "iqr": 0.382792,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 17.663042,
-      "iqr": 0.368124,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 6.705625,
-      "iqr": 0.234959,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 6.804458,
-      "iqr": 0.284333,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 6.656042,
-      "iqr": 0.156,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 18.339334,
-      "iqr": 5.589583,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 13.146208,
-      "iqr": 0.690375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 19.109125,
-      "iqr": 3.029959,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 14.552917,
-      "iqr": 0.759375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 21.351792,
-      "iqr": 7.127291,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 13.280167,
-      "iqr": 0.371292,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 13.271583,
-      "iqr": 1.015292,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "fft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 12.928875,
-      "iqr": 0.420625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 16.878875,
-      "iqr": 1.246625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 8.307917,
-      "iqr": 4.002917,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 7.539459,
-      "iqr": 0.853958,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 8.900708,
-      "iqr": 4.606416,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 17.521625,
-      "iqr": 0.320791,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 6.713292,
-      "iqr": 0.148,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 6.937458,
-      "iqr": 0.276458,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 6.619209,
-      "iqr": 0.120042,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 18.408042,
-      "iqr": 0.851292,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 13.492875,
-      "iqr": 3.160084,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 14.012542,
-      "iqr": 7.493083,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 13.517334,
-      "iqr": 3.064501,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 19.067167,
-      "iqr": 3.122,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 13.159917,
-      "iqr": 2.410541,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 14.08525,
-      "iqr": 0.567416,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "ifft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 13.482792,
-      "iqr": 0.494875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 6.565458,
-      "iqr": 1.198708,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 3.433792,
-      "iqr": 0.090583,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 3.35325,
-      "iqr": 0.24875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 3.468333,
-      "iqr": 0.174166,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 6.058917,
-      "iqr": 0.087875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 3.963,
-      "iqr": 1.000209,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 4.032458,
-      "iqr": 1.363208,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c32 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 4.533541,
-      "iqr": 1.679668,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 8.843542,
-      "iqr": 1.543916,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 5.986583,
-      "iqr": 0.111958,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 6.238208,
-      "iqr": 3.143584,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-immediate",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-read",
-      "median": null,
-      "status": "skipped",
-      "verified": false,
-      "reason": "API includes per-call planning or session entry; use shared cached executor for short operation timing"
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=1 / shape=1d_n1048576",
-      "backend": "tenferro-fft-trace",
-      "median": 5.850208,
-      "iqr": 0.140709,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "pytorch-cpu",
-      "median": 8.566875,
-      "iqr": 0.357833,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-eager",
-      "median": 9.907417,
-      "iqr": 4.525041,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "irfft",
-      "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
-      "backend": "tenferro-fft-executor-cached",
-      "median": 9.7755,
-      "iqr": 5.94375,
-      "status": "ok",
-      "verified": true
-    },
-    {
       "case": "irfft",
       "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-immediate",
@@ -657,8 +657,8 @@
       "case": "irfft",
       "group": "suite=cpu/fft / dtype=c64 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-trace",
-      "median": 7.085541,
-      "iqr": 2.116958,
+      "median": 7.857958,
+      "iqr": 2.652042,
       "status": "ok",
       "verified": true
     },
@@ -666,8 +666,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=1 / shape=1d_n1048576",
       "backend": "pytorch-cpu",
-      "median": 5.948917,
-      "iqr": 0.071417,
+      "median": 9.385166,
+      "iqr": 1.06225,
       "status": "ok",
       "verified": true
     },
@@ -675,8 +675,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=1 / shape=1d_n1048576",
       "backend": "tenferro-fft-eager",
-      "median": 3.481,
-      "iqr": 0.065499,
+      "median": 6.788209,
+      "iqr": 2.48975,
       "status": "ok",
       "verified": true
     },
@@ -684,8 +684,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=1 / shape=1d_n1048576",
       "backend": "tenferro-fft-executor-cached",
-      "median": 3.562792,
-      "iqr": 0.058,
+      "median": 4.540458,
+      "iqr": 4.076126,
       "status": "ok",
       "verified": true
     },
@@ -711,8 +711,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=1 / shape=1d_n1048576",
       "backend": "tenferro-fft-trace",
-      "median": 3.696125,
-      "iqr": 1.380709,
+      "median": 7.923333,
+      "iqr": 2.797041,
       "status": "ok",
       "verified": true
     },
@@ -720,8 +720,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=4 / shape=1d_n1048576",
       "backend": "pytorch-cpu",
-      "median": 7.636375,
-      "iqr": 3.663792,
+      "median": 6.695042,
+      "iqr": 0.185083,
       "status": "ok",
       "verified": true
     },
@@ -729,8 +729,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-eager",
-      "median": 3.684625,
-      "iqr": 0.3645,
+      "median": 4.028042,
+      "iqr": 0.125709,
       "status": "ok",
       "verified": true
     },
@@ -738,8 +738,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-executor-cached",
-      "median": 4.043083,
-      "iqr": 0.974458,
+      "median": 4.097458,
+      "iqr": 1.381166,
       "status": "ok",
       "verified": true
     },
@@ -765,8 +765,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f32 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-trace",
-      "median": 3.641708,
-      "iqr": 0.712001,
+      "median": 4.581958,
+      "iqr": 1.729667,
       "status": "ok",
       "verified": true
     },
@@ -774,8 +774,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=1 / shape=1d_n1048576",
       "backend": "pytorch-cpu",
-      "median": 10.182042,
-      "iqr": 2.059624,
+      "median": 11.7375,
+      "iqr": 2.3765,
       "status": "ok",
       "verified": true
     },
@@ -783,8 +783,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=1 / shape=1d_n1048576",
       "backend": "tenferro-fft-eager",
-      "median": 6.135167,
-      "iqr": 0.130041,
+      "median": 12.367375,
+      "iqr": 3.386001,
       "status": "ok",
       "verified": true
     },
@@ -792,8 +792,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=1 / shape=1d_n1048576",
       "backend": "tenferro-fft-executor-cached",
-      "median": 5.986917,
-      "iqr": 0.054792,
+      "median": 10.127166,
+      "iqr": 7.79675,
       "status": "ok",
       "verified": true
     },
@@ -819,8 +819,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=1 / shape=1d_n1048576",
       "backend": "tenferro-fft-trace",
-      "median": 5.984208,
-      "iqr": 0.139,
+      "median": 9.913875,
+      "iqr": 2.817458,
       "status": "ok",
       "verified": true
     },
@@ -828,8 +828,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=4 / shape=1d_n1048576",
       "backend": "pytorch-cpu",
-      "median": 12.821625,
-      "iqr": 4.280917,
+      "median": 10.652958,
+      "iqr": 0.51425,
       "status": "ok",
       "verified": true
     },
@@ -837,8 +837,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-eager",
-      "median": 6.29525,
-      "iqr": 1.312459,
+      "median": 6.814542,
+      "iqr": 1.235875,
       "status": "ok",
       "verified": true
     },
@@ -846,8 +846,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-executor-cached",
-      "median": 7.364791,
-      "iqr": 3.651167,
+      "median": 6.909458,
+      "iqr": 0.274292,
       "status": "ok",
       "verified": true
     },
@@ -873,8 +873,8 @@
       "case": "rfft",
       "group": "suite=cpu/fft / dtype=f64 / threads=4 / shape=1d_n1048576",
       "backend": "tenferro-fft-trace",
-      "median": 6.292084,
-      "iqr": 1.550625,
+      "median": 7.224667,
+      "iqr": 0.499083,
       "status": "ok",
       "verified": true
     }
