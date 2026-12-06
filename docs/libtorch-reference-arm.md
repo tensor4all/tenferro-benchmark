@@ -75,3 +75,43 @@ ad-hoc same-host ratio, not a published target-profile result.
 
 The table is `tenferro-rs ns/op / LibTorch C++ ns/op`; a value above 1 means
 tenferro-rs is slower on this host.
+
+## Recorded ratios (tenferro-rs#2769 baseline)
+
+Same-host `tenferro-rs ns/op / LibTorch C++ ns/op`, f64, one thread, taskset CPU 2,
+`--rounds 2 --samples 9 --target-ms 10` (18 samples per arm and case). A value above 1 means
+tenferro-rs is slower. This is the pre-fix baseline for the 1.5x acceptance in #2769; no row gates.
+
+| operation | n | tenferro-rs ns/op | LibTorch C++ ns/op | tenferro / LibTorch |
+|---|---:|---:|---:|---:|
+| `dot_general_read_into` vs `at::mm_out` | 2 | 1775.6 | 414.0 | 4.29x |
+| `dot_general_read_into` vs `at::mm_out` | **4** | 1806.0 | 435.6 | **4.15x** |
+| `dot_general_read_into` vs `at::mm_out` | 8 | 1871.1 | 557.5 | 3.36x |
+| `dot_general_read_into` vs `at::mm_out` | 16 | 2173.4 | 1364.4 | 1.59x |
+| `add` vs `at::add` | 2 | 1520.5 | 880.5 | 1.73x |
+| `add` vs `at::add` | **4** | 1523.2 | 861.1 | **1.77x** |
+| `add` vs `at::add` | 8 | 1600.6 | 1018.2 | 1.57x |
+| `add` vs `at::add` | 16 | 1666.8 | 1582.0 | 1.05x |
+| `scale_real` vs `at::mul(a, 2.0)` | 2 | 2621.1 | 1413.5 | 1.85x |
+| `scale_real` vs `at::mul(a, 2.0)` | **4** | 2639.0 | 1385.5 | **1.90x** |
+| `scale_real` vs `at::mul(a, 2.0)` | 8 | 2646.7 | 1505.4 | 1.76x |
+| `scale_real` vs `at::mul(a, 2.0)` | 16 | 2753.8 | 2037.1 | 1.35x |
+| `reduce_sum(None)` vs `at::sum` | 2 | 1825.8 | 1533.4 | 1.19x |
+| `reduce_sum(None)` vs `at::sum` | **4** | 1868.4 | 1535.8 | **1.22x** |
+| `reduce_sum(None)` vs `at::sum` | 8 | 1863.3 | 1532.9 | 1.22x |
+| `reduce_sum(None)` vs `at::sum` | 16 | 1888.0 | 1553.2 | 1.22x |
+
+Conditions of this run (2026-12-06):
+
+- Host `shinaoka-EVO-X1Pro` (AMD Ryzen AI 9 HX 470, 24 logical CPUs), Linux 7.0.0-44.
+- Governor `performance` (`amd-pstate-epp`), boost **disabled**, `cpuinfo_max_khz` 2000000. Recorded, not changed.
+- Load average at the start of the measured run was 6.92 (7.02 / 3.55 over 5 / 15 min), partly from the
+  `cargo build` that the runner performs immediately before measuring on the same host. The host was
+  not otherwise quiesced, so absolute ns are inflated (about 2.4x the M2 numbers in #2769) and
+  the run was not repeated. Read the ratios as indicative; the n = 4 `dot_general` gap (about 4x)
+  matches the ~4x reported in #2769.
+- tenferro-rs `d87a554ba64117525dd5c2415b373f8ebd09891c` (the `pins/tenferro-rs.rev` pin), not current
+  tenferro-rs `main` (`a514c1da8`): `main` does not build against this checkout. It requires `dtype-*`
+  features that `Cargo.toml` (`default-features = false`) does not enable, and after enabling them
+  `tenferro-cpu` needs an `elem-simd-math` version that conflicts with the locked set.
+- LibTorch `2.12.0+cpu` (C++ arm, `InferenceMode`, one thread); benchmark commit `a13e4a006bc0`.
