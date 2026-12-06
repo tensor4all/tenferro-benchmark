@@ -82,10 +82,6 @@ class LibTorchReferencePlanTest(unittest.TestCase):
         self.assertIn("| 4 | 1500.0 | 750.0 | 2.00× | 18 |", report)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TorchDirPrecedenceTest(unittest.TestCase):
     def setUp(self):
         self.module = load_script()
