@@ -2,31 +2,31 @@
 
 - Target profile: `amd-cpu`
 - tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
-- Benchmark commit: `5e76f604ed0b43923dbf3ee8aac410ceab682b51`
+- Benchmark commit: `e10c636d662fe57c4b0cb80a6a6b269401a478d2`
 
 Generated from the explicit runs below; each section retains its own provenance and thread settings.
 
 ## Threads: 1
 
-Source report: `data/results/amd-cpu/cpu/einsum/20261206_175217/linalg_jvp_vjp_report.md`.
+Source report: `data/results/amd-cpu/cpu/einsum/20261208_175212/linalg_jvp_vjp_report.md`.
 
 
 - Suite: `cpu/linalg_jvp_vjp`
 - Target profile: `amd-cpu`
 - Suite file: `benchmarks/cpu/einsum.yaml`
-- Run metadata: `data/results/amd-cpu/cpu/einsum/20261206_175217/run.yaml`
-- Timestamp: `2026-12-06T17:52:17.155795+00:00`
+- Run metadata: `data/results/amd-cpu/cpu/einsum/20261208_175212/run.yaml`
+- Timestamp: `2026-12-08T17:52:12.103845+00:00`
 
 Latest run: `./scripts/run_all.sh 1`.
 
-Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261206_175217`.
+Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261208_175212`.
 
 - tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
 
 ### CPU Information
 
-- Model: `AMD EPYC 7763 64-Core Processor`
-- Vendor: `AuthenticAMD`
+- Model: `Intel(R) Xeon(R) 6975P-C`
+- Vendor: `GenuineIntel`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -34,7 +34,7 @@ Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261206_175
 - NUMA nodes: `1`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`
+- Python platform: `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3`
 - Container: `devcontainer`
 
@@ -64,7 +64,7 @@ Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261206_175
 - JAX: dot backend `xla_cpu`, version `0.10.1`, jaxlib `0.10.1`, default backend `cpu`, LAPACK provider `none_detected`
 
 
-- CSV: `data/results/amd-cpu/cpu/einsum/20261206_175217/cpu_ops_t1_20261206_175217.csv`
+- CSV: `data/results/amd-cpu/cpu/einsum/20261208_175212/cpu_ops_t1_20261208_175212.csv`
 
 ### Linalg JVP/VJP Benchmark Items
 
@@ -86,56 +86,56 @@ operation.
 
 | suite | benchmark | dtype | threads | shape | tenferro-rs eager per call, incl. AD prepare (ms) | tenferro-rs trace mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU) (ms) |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| large | `grad_sum_eigh_jvp` | f64 | 1 | `256x256` | 16.669 ± 0.028 | 12.214 ± 0.107 | 10.294 ± 0.160 | 9.015 ± 0.073 |
-| large | `grad_sum_eigh_jvp` | f64 | 1 | `512x512` | 88.999 ± 0.617 | 65.312 ± 0.270 | 65.900 ± 0.628 | 57.295 ± 0.372 |
-| large | `grad_sum_eigh_vjp` | f64 | 1 | `256x256` | 9.326 ± 0.093 | 12.229 ± 0.046 | 8.441 ± 0.194 | 9.012 ± 0.068 |
-| large | `grad_sum_eigh_vjp` | f64 | 1 | `512x512` | 54.427 ± 0.480 | 65.719 ± 0.208 | 51.888 ± 0.539 | 57.368 ± 0.566 |
-| large | `grad_sum_lu_jvp` | f64 | 1 | `256x256` | 9.368 ± 0.213 | 4.776 ± 0.016 | 12.405 ± 0.229 | 4.381 ± 0.025 |
-| large | `grad_sum_lu_jvp` | f64 | 1 | `512x512` | 70.109 ± 0.720 | 33.798 ± 0.941 | 80.913 ± 1.636 | 31.849 ± 0.433 |
-| large | `grad_sum_lu_vjp` | f64 | 1 | `256x256` | 8.542 ± 0.053 | 5.092 ± 0.188 | 5.413 ± 0.163 | 4.293 ± 0.043 |
-| large | `grad_sum_lu_vjp` | f64 | 1 | `512x512` | 68.178 ± 0.337 | 38.806 ± 0.888 | 42.380 ± 0.414 | 32.350 ± 1.343 |
-| large | `grad_sum_qr_jvp` | f64 | 1 | `256x256` | 14.215 ± 0.590 | 8.153 ± 0.148 | 7.263 ± 0.061 | 7.075 ± 0.029 |
-| large | `grad_sum_qr_jvp` | f64 | 1 | `512x512` | 105.971 ± 1.176 | 57.820 ± 0.372 | 51.722 ± 0.829 | 47.700 ± 0.401 |
-| large | `grad_sum_qr_vjp` | f64 | 1 | `256x256` | 11.135 ± 0.148 | 8.074 ± 0.094 | 7.343 ± 0.199 | 7.184 ± 0.047 |
-| large | `grad_sum_qr_vjp` | f64 | 1 | `512x512` | 91.492 ± 0.795 | 57.215 ± 0.835 | 51.337 ± 0.701 | 53.092 ± 0.266 |
-| large | `grad_sum_solve_jvp` | f64 | 1 | `256x256,rhs=1` | 1.260 ± 0.007 | 1.070 ± 0.007 | 1.230 ± 0.027 | 0.668 ± 0.006 |
-| large | `grad_sum_solve_jvp` | f64 | 1 | `512x512,rhs=1` | 6.676 ± 0.057 | 6.248 ± 0.207 | 5.509 ± 0.056 | 4.131 ± 0.035 |
-| large | `grad_sum_solve_vjp` | f64 | 1 | `256x256,rhs=1` | 0.723 ± 0.006 | 1.099 ± 0.008 | 1.706 ± 0.024 | 0.679 ± 0.006 |
-| large | `grad_sum_solve_vjp` | f64 | 1 | `512x512,rhs=1` | 3.495 ± 0.024 | 6.293 ± 0.071 | 9.392 ± 0.049 | 4.078 ± 0.031 |
-| large | `grad_sum_svd_s_jvp` | f64 | 1 | `256x256` | 27.574 ± 0.217 | 20.346 ± 0.101 | 20.870 ± 0.176 | 15.667 ± 0.944 |
-| large | `grad_sum_svd_s_jvp` | f64 | 1 | `512x512` | 178.106 ± 0.611 | 131.027 ± 0.584 | 133.525 ± 0.652 | 107.150 ± 0.556 |
-| large | `grad_sum_svd_s_vjp` | f64 | 1 | `256x256` | 14.425 ± 0.162 | 20.187 ± 0.071 | 16.011 ± 0.108 | 15.547 ± 0.060 |
-| large | `grad_sum_svd_s_vjp` | f64 | 1 | `512x512` | 93.463 ± 0.241 | 128.233 ± 1.688 | 105.832 ± 0.661 | 113.144 ± 1.237 |
-| small | `grad_sum_eigh_jvp` | f64 | 1 | `2x2` | 0.163 ± 0.005 | 0.033 ± 0.001 | 0.190 ± 0.003 | 0.011 ± 0.000 |
-| small | `grad_sum_eigh_jvp` | f64 | 1 | `4x4` | 0.174 ± 0.003 | 0.039 ± 0.008 | 0.195 ± 0.003 | 0.014 ± 0.000 |
-| small | `grad_sum_eigh_jvp` | f64 | 1 | `8x8` | 0.187 ± 0.002 | 0.049 ± 0.007 | 0.205 ± 0.005 | 0.013 ± 0.000 |
-| small | `grad_sum_eigh_vjp` | f64 | 1 | `2x2` | 0.094 ± 0.001 | 0.033 ± 0.000 | 0.193 ± 0.002 | 0.012 ± 0.001 |
-| small | `grad_sum_eigh_vjp` | f64 | 1 | `4x4` | 0.099 ± 0.001 | 0.040 ± 0.001 | 0.195 ± 0.003 | 0.015 ± 0.000 |
-| small | `grad_sum_eigh_vjp` | f64 | 1 | `8x8` | 0.107 ± 0.001 | 0.050 ± 0.000 | 0.201 ± 0.002 | 0.014 ± 0.003 |
-| small | `grad_sum_lu_jvp` | f64 | 1 | `2x2` | 0.313 ± 0.003 | 0.031 ± 0.000 | 0.269 ± 0.005 | 0.013 ± 0.000 |
-| small | `grad_sum_lu_jvp` | f64 | 1 | `4x4` | 0.319 ± 0.006 | 0.031 ± 0.001 | 0.265 ± 0.002 | 0.013 ± 0.000 |
-| small | `grad_sum_lu_jvp` | f64 | 1 | `8x8` | 0.328 ± 0.002 | 0.035 ± 0.000 | 0.270 ± 0.003 | 0.022 ± 0.003 |
-| small | `grad_sum_lu_vjp` | f64 | 1 | `2x2` | 0.171 ± 0.001 | 0.029 ± 0.000 | 0.252 ± 0.003 | 0.013 ± 0.000 |
-| small | `grad_sum_lu_vjp` | f64 | 1 | `4x4` | 0.173 ± 0.001 | 0.030 ± 0.000 | 0.251 ± 0.005 | 0.015 ± 0.001 |
-| small | `grad_sum_lu_vjp` | f64 | 1 | `8x8` | 0.182 ± 0.004 | 0.034 ± 0.000 | 0.254 ± 0.003 | 0.014 ± 0.000 |
-| small | `grad_sum_qr_jvp` | f64 | 1 | `2x2` | 0.348 ± 0.003 | 0.050 ± 0.000 | 0.212 ± 0.006 | 0.013 ± 0.000 |
-| small | `grad_sum_qr_jvp` | f64 | 1 | `4x4` | 0.356 ± 0.005 | 0.052 ± 0.001 | 0.211 ± 0.003 | 0.014 ± 0.001 |
-| small | `grad_sum_qr_jvp` | f64 | 1 | `8x8` | 0.366 ± 0.003 | 0.058 ± 0.000 | 0.214 ± 0.006 | 0.017 ± 0.000 |
-| small | `grad_sum_qr_vjp` | f64 | 1 | `2x2` | 0.168 ± 0.002 | 0.054 ± 0.000 | 0.243 ± 0.007 | 0.013 ± 0.000 |
-| small | `grad_sum_qr_vjp` | f64 | 1 | `4x4` | 0.172 ± 0.027 | 0.056 ± 0.000 | 0.242 ± 0.003 | 0.015 ± 0.000 |
-| small | `grad_sum_qr_vjp` | f64 | 1 | `8x8` | 0.178 ± 0.001 | 0.062 ± 0.000 | 0.245 ± 0.004 | 0.015 ± 0.000 |
-| small | `grad_sum_solve_jvp` | f64 | 1 | `2x2,rhs=1` | 0.143 ± 0.001 | 0.027 ± 0.001 | 0.400 ± 0.004 | 0.012 ± 0.000 |
-| small | `grad_sum_solve_jvp` | f64 | 1 | `4x4,rhs=1` | 0.145 ± 0.001 | 0.028 ± 0.002 | 0.399 ± 0.005 | 0.013 ± 0.000 |
-| small | `grad_sum_solve_jvp` | f64 | 1 | `8x8,rhs=1` | 0.149 ± 0.003 | 0.030 ± 0.000 | 0.401 ± 0.008 | 0.016 ± 0.008 |
-| small | `grad_sum_solve_vjp` | f64 | 1 | `2x2,rhs=1` | 0.099 ± 0.001 | 0.028 ± 0.000 | 0.241 ± 0.004 | 0.014 ± 0.000 |
-| small | `grad_sum_solve_vjp` | f64 | 1 | `4x4,rhs=1` | 0.101 ± 0.001 | 0.028 ± 0.001 | 0.240 ± 0.003 | 0.014 ± 0.000 |
-| small | `grad_sum_solve_vjp` | f64 | 1 | `8x8,rhs=1` | 0.102 ± 0.002 | 0.031 ± 0.001 | 0.241 ± 0.004 | 0.016 ± 0.000 |
-| small | `grad_sum_svd_s_jvp` | f64 | 1 | `2x2` | 0.139 ± 0.002 | 0.020 ± 0.000 | 0.256 ± 0.003 | 0.014 ± 0.000 |
-| small | `grad_sum_svd_s_jvp` | f64 | 1 | `4x4` | 0.146 ± 0.001 | 0.024 ± 0.000 | 0.261 ± 0.003 | 0.017 ± 0.000 |
-| small | `grad_sum_svd_s_jvp` | f64 | 1 | `8x8` | 0.165 ± 0.000 | 0.038 ± 0.000 | 0.275 ± 0.007 | 0.019 ± 0.000 |
-| small | `grad_sum_svd_s_vjp` | f64 | 1 | `2x2` | 0.085 ± 0.001 | 0.019 ± 0.000 | 0.210 ± 0.003 | 0.014 ± 0.000 |
-| small | `grad_sum_svd_s_vjp` | f64 | 1 | `4x4` | 0.088 ± 0.001 | 0.024 ± 0.001 | 0.215 ± 0.004 | 0.017 ± 0.000 |
-| small | `grad_sum_svd_s_vjp` | f64 | 1 | `8x8` | 0.100 ± 0.001 | 0.037 ± 0.000 | 0.225 ± 0.003 | 0.019 ± 0.000 |
+| large | `grad_sum_eigh_jvp` | f64 | 1 | `256x256` | 10.950 ± 0.129 | 8.387 ± 0.085 | 4.868 ± 0.059 | 6.095 ± 0.067 |
+| large | `grad_sum_eigh_jvp` | f64 | 1 | `512x512` | 56.596 ± 0.393 | 41.990 ± 0.360 | 28.443 ± 0.374 | 37.457 ± 0.256 |
+| large | `grad_sum_eigh_vjp` | f64 | 1 | `256x256` | 5.953 ± 0.057 | 8.260 ± 0.035 | 4.017 ± 0.033 | 5.955 ± 0.055 |
+| large | `grad_sum_eigh_vjp` | f64 | 1 | `512x512` | 35.925 ± 0.141 | 41.936 ± 0.107 | 22.128 ± 0.231 | 37.413 ± 0.413 |
+| large | `grad_sum_lu_jvp` | f64 | 1 | `256x256` | 5.543 ± 0.052 | 2.971 ± 0.035 | 4.181 ± 0.033 | 4.114 ± 0.020 |
+| large | `grad_sum_lu_jvp` | f64 | 1 | `512x512` | 39.692 ± 0.323 | 18.842 ± 0.041 | 34.544 ± 0.453 | 28.032 ± 0.160 |
+| large | `grad_sum_lu_vjp` | f64 | 1 | `256x256` | 5.031 ± 0.116 | 2.990 ± 0.036 | 2.813 ± 0.068 | 4.145 ± 0.063 |
+| large | `grad_sum_lu_vjp` | f64 | 1 | `512x512` | 38.057 ± 0.284 | 22.613 ± 0.248 | 18.506 ± 0.047 | 29.376 ± 0.357 |
+| large | `grad_sum_qr_jvp` | f64 | 1 | `256x256` | 8.063 ± 0.111 | 4.989 ± 0.060 | 3.412 ± 0.030 | 5.522 ± 0.125 |
+| large | `grad_sum_qr_jvp` | f64 | 1 | `512x512` | 66.788 ± 0.429 | 35.361 ± 0.507 | 24.630 ± 0.155 | 33.689 ± 0.102 |
+| large | `grad_sum_qr_vjp` | f64 | 1 | `256x256` | 6.238 ± 0.081 | 4.891 ± 0.049 | 3.334 ± 0.041 | 5.326 ± 0.186 |
+| large | `grad_sum_qr_vjp` | f64 | 1 | `512x512` | 56.486 ± 0.981 | 34.623 ± 1.765 | 23.071 ± 0.553 | 38.841 ± 0.286 |
+| large | `grad_sum_solve_jvp` | f64 | 1 | `256x256,rhs=1` | 0.930 ± 0.019 | 0.726 ± 0.007 | 0.733 ± 0.009 | 0.531 ± 0.009 |
+| large | `grad_sum_solve_jvp` | f64 | 1 | `512x512,rhs=1` | 4.543 ± 0.043 | 4.149 ± 0.057 | 2.883 ± 0.024 | 3.069 ± 0.036 |
+| large | `grad_sum_solve_vjp` | f64 | 1 | `256x256,rhs=1` | 0.530 ± 0.008 | 0.708 ± 0.006 | 0.896 ± 0.032 | 0.559 ± 0.017 |
+| large | `grad_sum_solve_vjp` | f64 | 1 | `512x512,rhs=1` | 2.495 ± 0.057 | 4.090 ± 0.034 | 4.537 ± 0.042 | 3.057 ± 0.100 |
+| large | `grad_sum_svd_s_jvp` | f64 | 1 | `256x256` | 20.630 ± 0.091 | 15.601 ± 0.023 | 8.832 ± 0.104 | 10.119 ± 0.075 |
+| large | `grad_sum_svd_s_jvp` | f64 | 1 | `512x512` | 132.827 ± 1.967 | 99.491 ± 0.613 | 60.434 ± 0.628 | 68.814 ± 0.745 |
+| large | `grad_sum_svd_s_vjp` | f64 | 1 | `256x256` | 10.741 ± 0.122 | 15.513 ± 0.057 | 7.262 ± 0.161 | 10.080 ± 0.045 |
+| large | `grad_sum_svd_s_vjp` | f64 | 1 | `512x512` | 67.754 ± 0.260 | 94.759 ± 0.519 | 42.538 ± 0.233 | 74.808 ± 1.198 |
+| small | `grad_sum_eigh_jvp` | f64 | 1 | `2x2` | 0.075 ± 0.001 | 0.015 ± 0.000 | 0.085 ± 0.001 | 0.007 ± 0.000 |
+| small | `grad_sum_eigh_jvp` | f64 | 1 | `4x4` | 0.081 ± 0.001 | 0.017 ± 0.000 | 0.086 ± 0.001 | 0.008 ± 0.000 |
+| small | `grad_sum_eigh_jvp` | f64 | 1 | `8x8` | 0.093 ± 0.001 | 0.024 ± 0.000 | 0.091 ± 0.002 | 0.015 ± 0.000 |
+| small | `grad_sum_eigh_vjp` | f64 | 1 | `2x2` | 0.032 ± 0.001 | 0.014 ± 0.000 | 0.079 ± 0.001 | 0.008 ± 0.000 |
+| small | `grad_sum_eigh_vjp` | f64 | 1 | `4x4` | 0.034 ± 0.001 | 0.017 ± 0.000 | 0.081 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_eigh_vjp` | f64 | 1 | `8x8` | 0.041 ± 0.000 | 0.024 ± 0.000 | 0.085 ± 0.000 | 0.016 ± 0.000 |
+| small | `grad_sum_lu_jvp` | f64 | 1 | `2x2` | 0.196 ± 0.002 | 0.019 ± 0.000 | 0.131 ± 0.003 | 0.009 ± 0.001 |
+| small | `grad_sum_lu_jvp` | f64 | 1 | `4x4` | 0.200 ± 0.002 | 0.019 ± 0.000 | 0.128 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_lu_jvp` | f64 | 1 | `8x8` | 0.220 ± 0.005 | 0.022 ± 0.000 | 0.131 ± 0.002 | 0.019 ± 0.000 |
+| small | `grad_sum_lu_vjp` | f64 | 1 | `2x2` | 0.079 ± 0.003 | 0.017 ± 0.000 | 0.111 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_lu_vjp` | f64 | 1 | `4x4` | 0.081 ± 0.004 | 0.017 ± 0.000 | 0.111 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_lu_vjp` | f64 | 1 | `8x8` | 0.094 ± 0.001 | 0.021 ± 0.000 | 0.113 ± 0.002 | 0.018 ± 0.000 |
+| small | `grad_sum_qr_jvp` | f64 | 1 | `2x2` | 0.219 ± 0.001 | 0.024 ± 0.000 | 0.098 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_qr_jvp` | f64 | 1 | `4x4` | 0.225 ± 0.002 | 0.025 ± 0.000 | 0.097 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_qr_jvp` | f64 | 1 | `8x8` | 0.240 ± 0.002 | 0.029 ± 0.000 | 0.099 ± 0.001 | 0.018 ± 0.001 |
+| small | `grad_sum_qr_vjp` | f64 | 1 | `2x2` | 0.073 ± 0.000 | 0.023 ± 0.000 | 0.105 ± 0.004 | 0.008 ± 0.000 |
+| small | `grad_sum_qr_vjp` | f64 | 1 | `4x4` | 0.075 ± 0.002 | 0.024 ± 0.000 | 0.105 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_qr_vjp` | f64 | 1 | `8x8` | 0.085 ± 0.001 | 0.028 ± 0.000 | 0.106 ± 0.001 | 0.016 ± 0.000 |
+| small | `grad_sum_solve_jvp` | f64 | 1 | `2x2,rhs=1` | 0.064 ± 0.001 | 0.016 ± 0.000 | 0.206 ± 0.003 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_jvp` | f64 | 1 | `4x4,rhs=1` | 0.065 ± 0.001 | 0.016 ± 0.000 | 0.207 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_jvp` | f64 | 1 | `8x8,rhs=1` | 0.067 ± 0.001 | 0.016 ± 0.000 | 0.209 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_vjp` | f64 | 1 | `2x2,rhs=1` | 0.039 ± 0.001 | 0.015 ± 0.000 | 0.101 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_vjp` | f64 | 1 | `4x4,rhs=1` | 0.038 ± 0.000 | 0.016 ± 0.000 | 0.101 ± 0.000 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_vjp` | f64 | 1 | `8x8,rhs=1` | 0.039 ± 0.001 | 0.016 ± 0.000 | 0.101 ± 0.001 | 0.010 ± 0.000 |
+| small | `grad_sum_svd_s_jvp` | f64 | 1 | `2x2` | 0.062 ± 0.000 | 0.011 ± 0.000 | 0.121 ± 0.002 | 0.008 ± 0.000 |
+| small | `grad_sum_svd_s_jvp` | f64 | 1 | `4x4` | 0.068 ± 0.001 | 0.014 ± 0.000 | 0.124 ± 0.002 | 0.010 ± 0.000 |
+| small | `grad_sum_svd_s_jvp` | f64 | 1 | `8x8` | 0.086 ± 0.000 | 0.025 ± 0.000 | 0.135 ± 0.002 | 0.015 ± 0.000 |
+| small | `grad_sum_svd_s_vjp` | f64 | 1 | `2x2` | 0.031 ± 0.002 | 0.010 ± 0.000 | 0.086 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_svd_s_vjp` | f64 | 1 | `4x4` | 0.034 ± 0.002 | 0.014 ± 0.000 | 0.089 ± 0.001 | 0.011 ± 0.000 |
+| small | `grad_sum_svd_s_vjp` | f64 | 1 | `8x8` | 0.045 ± 0.001 | 0.024 ± 0.000 | 0.096 ± 0.002 | 0.015 ± 0.000 |
 
 ### Loss Definitions
 
@@ -147,25 +147,25 @@ operation.
 
 ## Threads: 4
 
-Source report: `data/results/amd-cpu/cpu/einsum/20261206_183317/linalg_jvp_vjp_report.md`.
+Source report: `data/results/amd-cpu/cpu/einsum/20261208_182044/linalg_jvp_vjp_report.md`.
 
 
 - Suite: `cpu/linalg_jvp_vjp`
 - Target profile: `amd-cpu`
 - Suite file: `benchmarks/cpu/einsum.yaml`
-- Run metadata: `data/results/amd-cpu/cpu/einsum/20261206_183317/run.yaml`
-- Timestamp: `2026-12-06T18:33:17.588474+00:00`
+- Run metadata: `data/results/amd-cpu/cpu/einsum/20261208_182044/run.yaml`
+- Timestamp: `2026-12-08T18:20:44.093635+00:00`
 
 Latest run: `./scripts/run_all.sh 4`.
 
-Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261206_183317`.
+Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261208_182044`.
 
 - tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
 
 ### CPU Information
 
-- Model: `AMD EPYC 7763 64-Core Processor`
-- Vendor: `AuthenticAMD`
+- Model: `Intel(R) Xeon(R) 6975P-C`
+- Vendor: `GenuineIntel`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -173,7 +173,7 @@ Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261206_183
 - NUMA nodes: `1`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`
+- Python platform: `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3`
 - Container: `devcontainer`
 
@@ -203,7 +203,7 @@ Derived from the CPU ops CSV under `data/results/amd-cpu/cpu/einsum/20261206_183
 - JAX: dot backend `xla_cpu`, version `0.10.1`, jaxlib `0.10.1`, default backend `cpu`, LAPACK provider `none_detected`
 
 
-- CSV: `data/results/amd-cpu/cpu/einsum/20261206_183317/cpu_ops_t4_20261206_183317.csv`
+- CSV: `data/results/amd-cpu/cpu/einsum/20261208_182044/cpu_ops_t4_20261208_182044.csv`
 
 ### Linalg JVP/VJP Benchmark Items
 
@@ -225,56 +225,56 @@ operation.
 
 | suite | benchmark | dtype | threads | shape | tenferro-rs eager per call, incl. AD prepare (ms) | tenferro-rs trace mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU) (ms) |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| large | `grad_sum_eigh_jvp` | f64 | 4 | `256x256` | 18.217 ± 0.130 | 14.552 ± 0.033 | 7.212 ± 0.193 | 9.742 ± 1.348 |
-| large | `grad_sum_eigh_jvp` | f64 | 4 | `512x512` | 88.388 ± 0.094 | 64.093 ± 0.202 | 42.606 ± 1.012 | 57.326 ± 4.118 |
-| large | `grad_sum_eigh_vjp` | f64 | 4 | `256x256` | 11.004 ± 0.106 | 14.541 ± 0.022 | 5.980 ± 0.132 | 9.220 ± 0.858 |
-| large | `grad_sum_eigh_vjp` | f64 | 4 | `512x512` | 49.174 ± 0.176 | 63.523 ± 0.230 | 30.479 ± 1.962 | 54.641 ± 7.890 |
-| large | `grad_sum_lu_jvp` | f64 | 4 | `256x256` | 6.979 ± 0.120 | 3.845 ± 0.012 | 8.524 ± 0.089 | 5.292 ± 2.784 |
-| large | `grad_sum_lu_jvp` | f64 | 4 | `512x512` | 39.059 ± 0.451 | 21.096 ± 0.341 | 50.383 ± 1.123 | 35.019 ± 5.739 |
-| large | `grad_sum_lu_vjp` | f64 | 4 | `256x256` | 6.024 ± 0.034 | 3.936 ± 0.009 | 3.676 ± 0.034 | 4.753 ± 0.807 |
-| large | `grad_sum_lu_vjp` | f64 | 4 | `512x512` | 36.349 ± 0.514 | 23.142 ± 0.848 | 24.458 ± 0.216 | 33.969 ± 0.989 |
-| large | `grad_sum_qr_jvp` | f64 | 4 | `256x256` | 12.865 ± 0.090 | 9.106 ± 0.016 | 5.038 ± 1.554 | 9.984 ± 2.562 |
-| large | `grad_sum_qr_jvp` | f64 | 4 | `512x512` | 56.931 ± 0.870 | 33.195 ± 0.342 | 33.791 ± 0.318 | 51.953 ± 12.602 |
-| large | `grad_sum_qr_vjp` | f64 | 4 | `256x256` | 9.045 ± 0.191 | 9.108 ± 0.062 | 5.281 ± 0.059 | 10.990 ± 3.306 |
-| large | `grad_sum_qr_vjp` | f64 | 4 | `512x512` | 47.356 ± 0.807 | 32.910 ± 0.605 | 34.004 ± 0.699 | 51.854 ± 7.484 |
-| large | `grad_sum_solve_jvp` | f64 | 4 | `256x256,rhs=1` | 1.414 ± 0.009 | 1.227 ± 0.008 | 1.130 ± 4.854 | 0.996 ± 0.516 |
-| large | `grad_sum_solve_jvp` | f64 | 4 | `512x512,rhs=1` | 5.199 ± 0.039 | 4.943 ± 0.075 | 3.023 ± 0.534 | 3.837 ± 0.072 |
-| large | `grad_sum_solve_vjp` | f64 | 4 | `256x256,rhs=1` | 0.846 ± 0.008 | 1.247 ± 0.003 | 1.263 ± 0.038 | 0.968 ± 0.019 |
-| large | `grad_sum_solve_vjp` | f64 | 4 | `512x512,rhs=1` | 2.868 ± 0.087 | 5.015 ± 0.122 | 4.748 ± 0.046 | 3.722 ± 0.024 |
-| large | `grad_sum_svd_s_jvp` | f64 | 4 | `256x256` | 29.251 ± 0.255 | 22.119 ± 0.110 | 16.557 ± 0.122 | 16.492 ± 0.625 |
-| large | `grad_sum_svd_s_jvp` | f64 | 4 | `512x512` | 174.203 ± 0.215 | 125.289 ± 0.250 | 94.074 ± 1.817 | 104.951 ± 4.727 |
-| large | `grad_sum_svd_s_vjp` | f64 | 4 | `256x256` | 16.565 ± 0.236 | 22.062 ± 0.212 | 14.721 ± 0.091 | 19.026 ± 2.406 |
-| large | `grad_sum_svd_s_vjp` | f64 | 4 | `512x512` | 89.067 ± 0.777 | 124.177 ± 0.133 | 83.392 ± 0.481 | 104.933 ± 6.442 |
-| small | `grad_sum_eigh_jvp` | f64 | 4 | `2x2` | 0.175 ± 0.001 | 0.044 ± 0.001 | 0.194 ± 0.039 | 0.012 ± 0.000 |
-| small | `grad_sum_eigh_jvp` | f64 | 4 | `4x4` | 0.183 ± 0.001 | 0.049 ± 0.000 | 0.196 ± 0.004 | 0.015 ± 0.001 |
-| small | `grad_sum_eigh_jvp` | f64 | 4 | `8x8` | 0.198 ± 0.005 | 0.061 ± 0.001 | 0.203 ± 0.003 | 0.019 ± 0.000 |
-| small | `grad_sum_eigh_vjp` | f64 | 4 | `2x2` | 0.106 ± 0.001 | 0.044 ± 0.000 | 0.187 ± 0.003 | 0.012 ± 0.000 |
-| small | `grad_sum_eigh_vjp` | f64 | 4 | `4x4` | 0.112 ± 0.002 | 0.050 ± 0.000 | 0.194 ± 0.003 | 0.017 ± 0.000 |
-| small | `grad_sum_eigh_vjp` | f64 | 4 | `8x8` | 0.120 ± 0.001 | 0.061 ± 0.001 | 0.200 ± 0.004 | 0.020 ± 0.001 |
-| small | `grad_sum_lu_jvp` | f64 | 4 | `2x2` | 0.346 ± 0.013 | 0.043 ± 0.001 | 0.378 ± 0.005 | 0.013 ± 0.000 |
-| small | `grad_sum_lu_jvp` | f64 | 4 | `4x4` | 0.355 ± 0.001 | 0.043 ± 0.000 | 0.375 ± 0.005 | 0.015 ± 0.001 |
-| small | `grad_sum_lu_jvp` | f64 | 4 | `8x8` | 0.358 ± 0.001 | 0.048 ± 0.001 | 0.373 ± 0.005 | 0.021 ± 0.001 |
-| small | `grad_sum_lu_vjp` | f64 | 4 | `2x2` | 0.204 ± 0.002 | 0.040 ± 0.000 | 0.329 ± 0.008 | 0.013 ± 0.000 |
-| small | `grad_sum_lu_vjp` | f64 | 4 | `4x4` | 0.209 ± 0.010 | 0.041 ± 0.000 | 0.329 ± 0.005 | 0.016 ± 0.000 |
-| small | `grad_sum_lu_vjp` | f64 | 4 | `8x8` | 0.216 ± 0.004 | 0.046 ± 0.000 | 0.333 ± 0.009 | 0.019 ± 0.003 |
-| small | `grad_sum_qr_jvp` | f64 | 4 | `2x2` | 0.375 ± 0.004 | 0.066 ± 0.001 | 0.285 ± 0.005 | 0.013 ± 0.001 |
-| small | `grad_sum_qr_jvp` | f64 | 4 | `4x4` | 0.382 ± 0.001 | 0.067 ± 0.000 | 0.281 ± 0.003 | 0.016 ± 0.000 |
-| small | `grad_sum_qr_jvp` | f64 | 4 | `8x8` | 0.393 ± 0.003 | 0.075 ± 0.000 | 0.286 ± 0.068 | 0.021 ± 0.000 |
-| small | `grad_sum_qr_vjp` | f64 | 4 | `2x2` | 0.198 ± 0.002 | 0.070 ± 0.000 | 0.313 ± 0.007 | 0.013 ± 0.000 |
-| small | `grad_sum_qr_vjp` | f64 | 4 | `4x4` | 0.200 ± 0.002 | 0.071 ± 0.000 | 0.310 ± 0.003 | 0.016 ± 0.000 |
-| small | `grad_sum_qr_vjp` | f64 | 4 | `8x8` | 0.210 ± 0.001 | 0.078 ± 0.000 | 0.315 ± 0.008 | 0.018 ± 0.001 |
-| small | `grad_sum_solve_jvp` | f64 | 4 | `2x2,rhs=1` | 0.155 ± 0.002 | 0.037 ± 0.000 | 0.402 ± 0.003 | 0.013 ± 0.000 |
-| small | `grad_sum_solve_jvp` | f64 | 4 | `4x4,rhs=1` | 0.155 ± 0.001 | 0.037 ± 0.000 | 0.401 ± 0.003 | 0.014 ± 0.000 |
-| small | `grad_sum_solve_jvp` | f64 | 4 | `8x8,rhs=1` | 0.158 ± 0.001 | 0.040 ± 0.000 | 0.402 ± 0.007 | 0.014 ± 0.000 |
-| small | `grad_sum_solve_vjp` | f64 | 4 | `2x2,rhs=1` | 0.113 ± 0.003 | 0.037 ± 0.000 | 0.238 ± 0.003 | 0.014 ± 0.000 |
-| small | `grad_sum_solve_vjp` | f64 | 4 | `4x4,rhs=1` | 0.112 ± 0.001 | 0.038 ± 0.000 | 0.240 ± 0.003 | 0.016 ± 0.000 |
-| small | `grad_sum_solve_vjp` | f64 | 4 | `8x8,rhs=1` | 0.117 ± 0.005 | 0.040 ± 0.001 | 0.240 ± 0.004 | 0.016 ± 0.000 |
-| small | `grad_sum_svd_s_jvp` | f64 | 4 | `2x2` | 0.148 ± 0.003 | 0.026 ± 0.000 | 0.258 ± 0.006 | 0.013 ± 0.000 |
-| small | `grad_sum_svd_s_jvp` | f64 | 4 | `4x4` | 0.155 ± 0.003 | 0.031 ± 0.001 | 0.262 ± 0.004 | 0.019 ± 0.000 |
-| small | `grad_sum_svd_s_jvp` | f64 | 4 | `8x8` | 0.172 ± 0.002 | 0.044 ± 0.000 | 0.278 ± 0.003 | 0.032 ± 0.000 |
-| small | `grad_sum_svd_s_vjp` | f64 | 4 | `2x2` | 0.095 ± 0.001 | 0.026 ± 0.000 | 0.207 ± 0.004 | 0.014 ± 0.000 |
-| small | `grad_sum_svd_s_vjp` | f64 | 4 | `4x4` | 0.099 ± 0.002 | 0.030 ± 0.001 | 0.213 ± 0.004 | 0.019 ± 0.001 |
-| small | `grad_sum_svd_s_vjp` | f64 | 4 | `8x8` | 0.109 ± 0.001 | 0.043 ± 0.000 | 0.226 ± 0.003 | 0.032 ± 0.006 |
+| large | `grad_sum_eigh_jvp` | f64 | 4 | `256x256` | 12.804 ± 0.195 | 9.294 ± 0.107 | 7.069 ± 3.222 | 7.410 ± 0.282 |
+| large | `grad_sum_eigh_jvp` | f64 | 4 | `512x512` | 39.872 ± 0.291 | 34.508 ± 0.145 | 20.600 ± 0.425 | 37.913 ± 0.487 |
+| large | `grad_sum_eigh_vjp` | f64 | 4 | `256x256` | 6.590 ± 0.044 | 9.150 ± 0.183 | 3.630 ± 0.144 | 8.980 ± 1.988 |
+| large | `grad_sum_eigh_vjp` | f64 | 4 | `512x512` | 23.211 ± 0.440 | 34.456 ± 0.189 | 14.842 ± 0.424 | 37.847 ± 2.748 |
+| large | `grad_sum_lu_jvp` | f64 | 4 | `256x256` | 4.975 ± 0.082 | 2.863 ± 0.005 | 2.904 ± 0.062 | 4.391 ± 0.931 |
+| large | `grad_sum_lu_jvp` | f64 | 4 | `512x512` | 26.888 ± 0.290 | 14.672 ± 0.194 | 20.859 ± 0.199 | 29.017 ± 2.146 |
+| large | `grad_sum_lu_vjp` | f64 | 4 | `256x256` | 4.144 ± 0.029 | 2.891 ± 0.089 | 2.110 ± 0.041 | 4.568 ± 1.641 |
+| large | `grad_sum_lu_vjp` | f64 | 4 | `512x512` | 23.630 ± 0.339 | 15.758 ± 0.127 | 11.464 ± 0.237 | 28.835 ± 3.923 |
+| large | `grad_sum_qr_jvp` | f64 | 4 | `256x256` | 6.581 ± 0.027 | 4.290 ± 0.032 | 2.540 ± 0.072 | 7.984 ± 1.999 |
+| large | `grad_sum_qr_jvp` | f64 | 4 | `512x512` | 39.252 ± 0.579 | 23.611 ± 0.193 | 13.831 ± 0.272 | 40.917 ± 5.253 |
+| large | `grad_sum_qr_vjp` | f64 | 4 | `256x256` | 4.907 ± 0.027 | 4.274 ± 0.128 | 2.510 ± 0.104 | 7.506 ± 0.247 |
+| large | `grad_sum_qr_vjp` | f64 | 4 | `512x512` | 32.278 ± 0.191 | 22.822 ± 0.060 | 13.284 ± 0.234 | 41.416 ± 2.753 |
+| large | `grad_sum_solve_jvp` | f64 | 4 | `256x256,rhs=1` | 1.212 ± 0.006 | 0.964 ± 0.006 | 1.672 ± 0.999 | 0.749 ± 0.248 |
+| large | `grad_sum_solve_jvp` | f64 | 4 | `512x512,rhs=1` | 4.154 ± 0.034 | 4.015 ± 0.040 | 2.032 ± 0.035 | 3.037 ± 0.103 |
+| large | `grad_sum_solve_vjp` | f64 | 4 | `256x256,rhs=1` | 0.684 ± 0.006 | 0.995 ± 0.027 | 0.812 ± 0.021 | 0.733 ± 0.326 |
+| large | `grad_sum_solve_vjp` | f64 | 4 | `512x512,rhs=1` | 2.294 ± 0.075 | 3.978 ± 0.045 | 2.971 ± 0.045 | 2.757 ± 0.045 |
+| large | `grad_sum_svd_s_jvp` | f64 | 4 | `256x256` | 22.225 ± 0.314 | 16.183 ± 0.079 | 8.021 ± 0.067 | 11.983 ± 1.000 |
+| large | `grad_sum_svd_s_jvp` | f64 | 4 | `512x512` | 99.203 ± 5.710 | 78.664 ± 0.425 | 45.462 ± 1.132 | 71.110 ± 7.995 |
+| large | `grad_sum_svd_s_vjp` | f64 | 4 | `256x256` | 11.414 ± 0.285 | 16.390 ± 0.041 | 7.229 ± 0.177 | 11.809 ± 0.351 |
+| large | `grad_sum_svd_s_vjp` | f64 | 4 | `512x512` | 50.595 ± 0.659 | 77.992 ± 0.795 | 34.580 ± 0.313 | 71.001 ± 6.340 |
+| small | `grad_sum_eigh_jvp` | f64 | 4 | `2x2` | 0.082 ± 0.001 | 0.019 ± 0.000 | 0.085 ± 0.002 | 0.008 ± 0.000 |
+| small | `grad_sum_eigh_jvp` | f64 | 4 | `4x4` | 0.086 ± 0.002 | 0.021 ± 0.000 | 0.087 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_eigh_jvp` | f64 | 4 | `8x8` | 0.097 ± 0.000 | 0.028 ± 0.000 | 0.091 ± 0.002 | 0.015 ± 0.000 |
+| small | `grad_sum_eigh_vjp` | f64 | 4 | `2x2` | 0.037 ± 0.001 | 0.018 ± 0.000 | 0.078 ± 0.000 | 0.008 ± 0.000 |
+| small | `grad_sum_eigh_vjp` | f64 | 4 | `4x4` | 0.039 ± 0.000 | 0.020 ± 0.000 | 0.081 ± 0.001 | 0.010 ± 0.000 |
+| small | `grad_sum_eigh_vjp` | f64 | 4 | `8x8` | 0.046 ± 0.000 | 0.028 ± 0.001 | 0.083 ± 0.002 | 0.015 ± 0.002 |
+| small | `grad_sum_lu_jvp` | f64 | 4 | `2x2` | 0.216 ± 0.003 | 0.023 ± 0.000 | 0.173 ± 0.006 | 0.009 ± 0.000 |
+| small | `grad_sum_lu_jvp` | f64 | 4 | `4x4` | 0.217 ± 0.002 | 0.023 ± 0.000 | 0.170 ± 0.005 | 0.009 ± 0.000 |
+| small | `grad_sum_lu_jvp` | f64 | 4 | `8x8` | 0.236 ± 0.004 | 0.027 ± 0.001 | 0.171 ± 0.003 | 0.016 ± 0.002 |
+| small | `grad_sum_lu_vjp` | f64 | 4 | `2x2` | 0.093 ± 0.001 | 0.021 ± 0.000 | 0.135 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_lu_vjp` | f64 | 4 | `4x4` | 0.093 ± 0.001 | 0.021 ± 0.000 | 0.136 ± 0.002 | 0.010 ± 0.000 |
+| small | `grad_sum_lu_vjp` | f64 | 4 | `8x8` | 0.106 ± 0.001 | 0.025 ± 0.000 | 0.136 ± 0.001 | 0.016 ± 0.001 |
+| small | `grad_sum_qr_jvp` | f64 | 4 | `2x2` | 0.234 ± 0.001 | 0.030 ± 0.000 | 0.123 ± 0.002 | 0.008 ± 0.000 |
+| small | `grad_sum_qr_jvp` | f64 | 4 | `4x4` | 0.245 ± 0.002 | 0.031 ± 0.000 | 0.121 ± 0.002 | 0.010 ± 0.000 |
+| small | `grad_sum_qr_jvp` | f64 | 4 | `8x8` | 0.254 ± 0.002 | 0.036 ± 0.000 | 0.123 ± 0.002 | 0.017 ± 0.000 |
+| small | `grad_sum_qr_vjp` | f64 | 4 | `2x2` | 0.087 ± 0.000 | 0.029 ± 0.000 | 0.124 ± 0.002 | 0.008 ± 0.000 |
+| small | `grad_sum_qr_vjp` | f64 | 4 | `4x4` | 0.088 ± 0.001 | 0.030 ± 0.000 | 0.126 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_qr_vjp` | f64 | 4 | `8x8` | 0.099 ± 0.001 | 0.035 ± 0.000 | 0.126 ± 0.002 | 0.015 ± 0.000 |
+| small | `grad_sum_solve_jvp` | f64 | 4 | `2x2,rhs=1` | 0.069 ± 0.000 | 0.019 ± 0.000 | 0.207 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_jvp` | f64 | 4 | `4x4,rhs=1` | 0.070 ± 0.000 | 0.019 ± 0.000 | 0.209 ± 0.003 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_jvp` | f64 | 4 | `8x8,rhs=1` | 0.072 ± 0.001 | 0.020 ± 0.000 | 0.210 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_vjp` | f64 | 4 | `2x2,rhs=1` | 0.043 ± 0.000 | 0.019 ± 0.000 | 0.099 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_vjp` | f64 | 4 | `4x4,rhs=1` | 0.043 ± 0.000 | 0.019 ± 0.000 | 0.101 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_solve_vjp` | f64 | 4 | `8x8,rhs=1` | 0.044 ± 0.001 | 0.020 ± 0.000 | 0.100 ± 0.000 | 0.010 ± 0.000 |
+| small | `grad_sum_svd_s_jvp` | f64 | 4 | `2x2` | 0.067 ± 0.001 | 0.013 ± 0.000 | 0.120 ± 0.002 | 0.009 ± 0.000 |
+| small | `grad_sum_svd_s_jvp` | f64 | 4 | `4x4` | 0.073 ± 0.001 | 0.017 ± 0.000 | 0.126 ± 0.002 | 0.011 ± 0.000 |
+| small | `grad_sum_svd_s_jvp` | f64 | 4 | `8x8` | 0.091 ± 0.001 | 0.028 ± 0.000 | 0.136 ± 0.001 | 0.016 ± 0.000 |
+| small | `grad_sum_svd_s_vjp` | f64 | 4 | `2x2` | 0.036 ± 0.000 | 0.013 ± 0.000 | 0.085 ± 0.001 | 0.009 ± 0.000 |
+| small | `grad_sum_svd_s_vjp` | f64 | 4 | `4x4` | 0.038 ± 0.001 | 0.016 ± 0.000 | 0.089 ± 0.001 | 0.011 ± 0.000 |
+| small | `grad_sum_svd_s_vjp` | f64 | 4 | `8x8` | 0.049 ± 0.001 | 0.027 ± 0.001 | 0.095 ± 0.001 | 0.016 ± 0.001 |
 
 ### Loss Definitions
 
