@@ -2,31 +2,31 @@
 
 - Target profile: `amd-cpu`
 - tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
-- Benchmark commit: `e10c636d662fe57c4b0cb80a6a6b269401a478d2`
+- Benchmark commit: `0dac353b0db59206806053f2fd3a37b1fe8c891b`
 
 Generated from the explicit runs below; each section retains its own provenance and thread settings.
 
 ## Threads: 1
 
-Source report: `data/results/amd-cpu/cpu/einsum/20261208_175212/report.md`.
+Source report: `data/results/amd-cpu/cpu/einsum/20261209_175249/report.md`.
 
 
 - Suite: `cpu/einsum`
 - Target profile: `amd-cpu`
 - Suite file: `benchmarks/cpu/einsum.yaml`
-- Run metadata: `data/results/amd-cpu/cpu/einsum/20261208_175212/run.yaml`
-- Timestamp: `2026-12-08T17:52:12.103845+00:00`
+- Run metadata: `data/results/amd-cpu/cpu/einsum/20261209_175249/run.yaml`
+- Timestamp: `2026-12-09T17:52:49.947299+00:00`
 
 Latest run: `./scripts/run_all.sh 1`.
 
-This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum/20261208_175212`.
+This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum/20261209_175249`.
 
 - tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
 
 ### CPU Information
 
-- Model: `Intel(R) Xeon(R) 6975P-C`
-- Vendor: `GenuineIntel`
+- Model: `AMD EPYC 9V74 80-Core Processor`
+- Vendor: `AuthenticAMD`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -34,7 +34,7 @@ This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum
 - NUMA nodes: `1`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`
+- Python platform: `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3`
 - Container: `devcontainer`
 
@@ -89,11 +89,11 @@ This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum
 
 Logs:
 
-- `data/results/amd-cpu/cpu/einsum/20261208_175212/jax_cpu_t1_20261208_175212.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_175212/julia_omeinsum_t1_20261208_175212.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_175212/pytorch_cpu_t1_20261208_175212.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_175212/tenferro_eager_t1_20261208_175212.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_175212/tenferro_trace_t1_20261208_175212.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_175249/jax_cpu_t1_20261209_175249.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_175249/julia_omeinsum_t1_20261209_175249.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_175249/pytorch_cpu_t1_20261209_175249.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_175249/tenferro_eager_t1_20261209_175249.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_175249/tenferro_trace_t1_20261209_175249.log`
 
 ##### Strategy: opt_flops
 
@@ -101,30 +101,30 @@ Median ± IQR (ms). JULIA_NUM_THREADS=1, OMP_NUM_THREADS=1, RAYON_NUM_THREADS=1.
 
 | Instance | tenferro-rs trace mode (ms) | tenferro-rs eager mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU dot) (ms) | OMEinsum.jl OpenBLAS (ms) |
 |---|---:|---:|---:|---:|---:|
-| bin_batched_matmul_b32_m128_n128_k128 | 1.992 ± 0.025 | 1.447 ± 0.034 | **1.388 ± 0.058** | 3.836 ± 0.036 | 7.517 ± 3.535 |
-| bin_batched_matmul_b32_m64_n64_k64 | 0.314 ± 0.032 | **0.186 ± 0.015** | 0.226 ± 0.036 | 0.745 ± 0.019 | 0.626 ± 1.013 |
-| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.951 ± 0.005 | 0.949 ± 0.012 | **0.329 ± 0.031** | 0.506 ± 0.023 | 2.372 ± 1.588 |
-| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 0.737 ± 0.030 | 0.972 ± 0.011 | **0.336 ± 0.018** | 0.518 ± 0.032 | 4.576 ± 4.606 |
-| bin_elementwise_mul_2048x2048 | **1.416 ± 0.021** | 1.429 ± 0.022 | 9.665 ± 0.284 | 14.610 ± 0.133 | 12.748 ± 2.280 |
-| bin_elementwise_mul_512x512 | 0.220 ± 0.023 | **0.219 ± 0.015** | 0.249 ± 0.022 | 0.506 ± 0.036 | 0.237 ± 0.428 |
-| bin_matmul_1024 | 27.084 ± 0.263 | 21.978 ± 0.065 | **20.202 ± 0.123** | 54.137 ± 0.308 | 51.498 ± 4.837 |
-| bin_matmul_256 | 0.460 ± 0.039 | **0.331 ± 0.016** | 0.395 ± 0.026 | 1.058 ± 0.024 | 0.745 ± 0.084 |
-| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.008 ± 0.002 | **0.006 ± 0.000** | 0.018 ± 0.006 | 0.115 ± 0.014 | 0.008 ± 0.001 |
-| bin_omeinsum_high_d_12x12_contract_4_batch_4 | 0.027 ± 0.002 | **0.022 ± 0.001** | 0.073 ± 0.008 | 0.147 ± 0.010 | 0.031 ± 0.017 |
-| bin_omeinsum_matmul_10x10 | 0.014 ± 0.000 | **0.009 ± 0.000** | 0.015 ± 0.001 | 0.070 ± 0.006 | 0.014 ± 0.002 |
-| bin_outer_product_4096 | 43.925 ± 0.440 | 43.532 ± 0.368 | **36.521 ± 0.209** | 39.160 ± 0.387 | 275.671 ± 34.119 |
-| bin_permuted_r4_abcd_dbef_acef_d32 | 25.040 ± 0.330 | **22.374 ± 0.091** | 30.838 ± 0.376 | 58.814 ± 0.751 | 42.804 ± 8.743 |
-| gm_queen5_5_3.wcsp | 4680.025 ± 33.474 | **3681.599 ± 46.446** | 4288.002 ± 25.825 | 4698.229 ± 32.522 | 6605.040 ± 104.853 |
-| lm_batch_likelihood_brackets_4_4d | 15.995 ± 0.139 | 25.688 ± 0.535 | 20.957 ± 0.227 | **15.148 ± 0.144** | 32.442 ± 20.282 |
-| lm_batch_likelihood_sentence_3_12d | 29.443 ± 0.527 | 63.519 ± 1.653 | **26.249 ± 0.467** | 74.000 ± 1.408 | 58.524 ± 19.747 |
-| lm_batch_likelihood_sentence_4_4d | 18.451 ± 0.114 | 26.306 ± 0.665 | 24.938 ± 0.351 | **17.951 ± 0.224** | 29.254 ± 1.843 |
-| nary_matmul_chain_64 | 0.027 ± 0.003 | **0.022 ± 0.000** | 0.037 ± 0.007 | 0.130 ± 0.009 | 0.048 ± 0.020 |
-| str_matrix_chain_multiplication_100 | **6.147 ± 0.149** | 6.615 ± 0.150 | 6.734 ± 0.505 | 14.143 ± 0.742 | 12.908 ± 0.514 |
-| str_mps_varying_inner_product_200 | 9.484 ± 0.281 | 8.645 ± 0.255 | **8.319 ± 0.622** | 20.159 ± 2.230 | 18.467 ± 7.505 |
-| str_nw_mera_closed_120 | **725.611 ± 5.088** | 770.816 ± 4.232 | 1020.559 ± 13.583 | 2090.837 ± 13.296 | 1263.927 ± 15.474 |
-| str_nw_mera_open_26 | **587.259 ± 5.277** | 844.240 ± 3.890 | 658.476 ± 6.481 | 1705.798 ± 29.476 | 1140.221 ± 55.102 |
-| tensornetwork_permutation_focus_step409_316 | **188.648 ± 1.033** | 311.450 ± 5.799 | 450.884 ± 2.795 | 660.110 ± 14.153 | 407.226 ± 52.598 |
-| tensornetwork_permutation_light_415 | **193.158 ± 1.654** | 225.478 ± 1.612 | 414.987 ± 3.422 | 679.873 ± 10.986 | 417.886 ± 14.423 |
+| bin_batched_matmul_b32_m128_n128_k128 | 3.151 ± 0.115 | **2.417 ± 0.013** | 3.532 ± 0.037 | 3.723 ± 0.113 | 8.326 ± 3.972 |
+| bin_batched_matmul_b32_m64_n64_k64 | 0.409 ± 0.016 | **0.316 ± 0.011** | 0.555 ± 0.012 | 0.576 ± 0.010 | 0.560 ± 1.093 |
+| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.641 ± 0.021 | 0.627 ± 0.009 | **0.121 ± 0.008** | 0.454 ± 0.010 | 2.296 ± 2.488 |
+| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 1.253 ± 0.010 | 0.643 ± 0.010 | **0.129 ± 0.003** | 0.451 ± 0.016 | 5.212 ± 5.847 |
+| bin_elementwise_mul_2048x2048 | 2.405 ± 0.854 | **2.127 ± 0.065** | 14.224 ± 0.628 | 17.519 ± 0.506 | 16.169 ± 3.298 |
+| bin_elementwise_mul_512x512 | **0.074 ± 0.009** | 0.075 ± 0.001 | 0.080 ± 0.004 | 0.223 ± 0.009 | 0.122 ± 0.177 |
+| bin_matmul_1024 | 44.350 ± 0.983 | **38.590 ± 0.168** | 51.928 ± 0.464 | 47.564 ± 0.817 | 57.654 ± 3.796 |
+| bin_matmul_256 | 0.670 ± 0.014 | **0.596 ± 0.009** | 1.235 ± 0.005 | 0.815 ± 0.026 | 1.306 ± 0.891 |
+| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.012 ± 0.003 | **0.005 ± 0.000** | 0.021 ± 0.002 | 0.127 ± 0.022 | 0.010 ± 0.001 |
+| bin_omeinsum_high_d_12x12_contract_4_batch_4 | **0.021 ± 0.001** | 0.022 ± 0.001 | 0.095 ± 0.004 | 0.164 ± 0.022 | 0.036 ± 0.002 |
+| bin_omeinsum_matmul_10x10 | 0.013 ± 0.000 | **0.007 ± 0.000** | 0.019 ± 0.001 | 0.076 ± 0.012 | 0.019 ± 0.000 |
+| bin_outer_product_4096 | 55.548 ± 0.724 | 54.399 ± 0.167 | **44.726 ± 0.448** | 50.682 ± 1.778 | 229.364 ± 40.131 |
+| bin_permuted_r4_abcd_dbef_acef_d32 | 43.322 ± 0.628 | **41.200 ± 0.453** | 52.423 ± 1.010 | 49.921 ± 0.379 | 55.469 ± 10.504 |
+| gm_queen5_5_3.wcsp | 6024.658 ± 25.494 | **5038.836 ± 87.102** | 5659.618 ± 34.656 | 6057.301 ± 47.993 | 8173.593 ± 64.878 |
+| lm_batch_likelihood_brackets_4_4d | 21.778 ± 0.325 | 26.172 ± 0.261 | 27.592 ± 0.958 | **13.694 ± 0.526** | 30.405 ± 24.666 |
+| lm_batch_likelihood_sentence_3_12d | **49.160 ± 0.595** | 103.948 ± 0.587 | 63.863 ± 0.500 | 78.734 ± 0.600 | 68.527 ± 8.285 |
+| lm_batch_likelihood_sentence_4_4d | 23.830 ± 0.355 | 28.672 ± 0.284 | 29.570 ± 0.413 | **13.910 ± 0.227** | 22.853 ± 2.273 |
+| nary_matmul_chain_64 | **0.030 ± 0.001** | **0.030 ± 0.005** | 0.051 ± 0.024 | 0.119 ± 0.010 | 0.049 ± 0.015 |
+| str_matrix_chain_multiplication_100 | **9.174 ± 0.146** | 9.732 ± 0.115 | 15.285 ± 0.105 | 12.725 ± 0.076 | 15.079 ± 0.627 |
+| str_mps_varying_inner_product_200 | **11.668 ± 0.121** | 12.885 ± 0.090 | 21.676 ± 0.319 | 19.553 ± 0.131 | 24.193 ± 2.602 |
+| str_nw_mera_closed_120 | **1186.167 ± 2.474** | 1215.140 ± 7.748 | 1766.797 ± 13.503 | 1874.574 ± 18.230 | 1738.522 ± 45.560 |
+| str_nw_mera_open_26 | **941.056 ± 2.938** | 1260.443 ± 4.373 | 1095.758 ± 6.039 | 1551.251 ± 17.378 | 1544.978 ± 12.788 |
+| tensornetwork_permutation_focus_step409_316 | **268.038 ± 1.220** | 361.641 ± 5.496 | 753.313 ± 4.769 | 743.090 ± 175.721 | 478.184 ± 26.283 |
+| tensornetwork_permutation_light_415 | **271.082 ± 1.241** | 312.188 ± 2.367 | 718.360 ± 4.680 | 717.436 ± 103.386 | 496.474 ± 11.104 |
 
 ##### Strategy: opt_size
 
@@ -132,52 +132,52 @@ Median ± IQR (ms). JULIA_NUM_THREADS=1, OMP_NUM_THREADS=1, RAYON_NUM_THREADS=1.
 
 | Instance | tenferro-rs trace mode (ms) | tenferro-rs eager mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU dot) (ms) | OMEinsum.jl OpenBLAS (ms) |
 |---|---:|---:|---:|---:|---:|
-| bin_batched_matmul_b32_m128_n128_k128 | 1.992 ± 0.025 | 1.447 ± 0.034 | **1.388 ± 0.058** | 3.836 ± 0.036 | 7.517 ± 3.535 |
-| bin_batched_matmul_b32_m64_n64_k64 | 0.314 ± 0.032 | **0.186 ± 0.015** | 0.226 ± 0.036 | 0.745 ± 0.019 | 0.626 ± 1.013 |
-| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.951 ± 0.005 | 0.949 ± 0.012 | **0.329 ± 0.031** | 0.506 ± 0.023 | 2.372 ± 1.588 |
-| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 0.737 ± 0.030 | 0.972 ± 0.011 | **0.336 ± 0.018** | 0.518 ± 0.032 | 4.576 ± 4.606 |
-| bin_elementwise_mul_2048x2048 | **1.416 ± 0.021** | 1.429 ± 0.022 | 9.665 ± 0.284 | 14.610 ± 0.133 | 12.748 ± 2.280 |
-| bin_elementwise_mul_512x512 | 0.220 ± 0.023 | **0.219 ± 0.015** | 0.249 ± 0.022 | 0.506 ± 0.036 | 0.237 ± 0.428 |
-| bin_matmul_1024 | 27.084 ± 0.263 | 21.978 ± 0.065 | **20.202 ± 0.123** | 54.137 ± 0.308 | 51.498 ± 4.837 |
-| bin_matmul_256 | 0.460 ± 0.039 | **0.331 ± 0.016** | 0.395 ± 0.026 | 1.058 ± 0.024 | 0.745 ± 0.084 |
-| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.008 ± 0.002 | **0.006 ± 0.000** | 0.018 ± 0.006 | 0.115 ± 0.014 | 0.008 ± 0.001 |
-| bin_omeinsum_high_d_12x12_contract_4_batch_4 | 0.027 ± 0.002 | **0.022 ± 0.001** | 0.073 ± 0.008 | 0.147 ± 0.010 | 0.031 ± 0.017 |
-| bin_omeinsum_matmul_10x10 | 0.014 ± 0.000 | **0.009 ± 0.000** | 0.015 ± 0.001 | 0.070 ± 0.006 | 0.014 ± 0.002 |
-| bin_outer_product_4096 | 43.925 ± 0.440 | 43.532 ± 0.368 | **36.521 ± 0.209** | 39.160 ± 0.387 | 275.671 ± 34.119 |
-| bin_permuted_r4_abcd_dbef_acef_d32 | 25.040 ± 0.330 | **22.374 ± 0.091** | 30.838 ± 0.376 | 58.814 ± 0.751 | 42.804 ± 8.743 |
-| gm_queen5_5_3.wcsp | **1382.171 ± 23.198** | 1459.413 ± 10.059 | 1770.651 ± 13.599 | 1927.705 ± 20.454 | 2299.319 ± 13.213 |
-| lm_batch_likelihood_brackets_4_4d | 18.232 ± 0.112 | 26.078 ± 0.325 | 20.096 ± 0.148 | **15.144 ± 0.285** | 33.344 ± 17.618 |
-| lm_batch_likelihood_sentence_3_12d | 32.342 ± 0.399 | 93.233 ± 1.818 | **28.744 ± 1.500** | 86.959 ± 1.715 | 95.290 ± 47.028 |
-| lm_batch_likelihood_sentence_4_4d | **16.707 ± 0.089** | 32.762 ± 0.943 | 19.953 ± 0.151 | 17.023 ± 0.155 | 28.518 ± 41.043 |
-| nary_matmul_chain_64 | 0.027 ± 0.003 | **0.022 ± 0.000** | 0.037 ± 0.007 | 0.130 ± 0.009 | 0.048 ± 0.020 |
-| str_matrix_chain_multiplication_100 | 7.593 ± 0.125 | 7.247 ± 0.270 | **6.330 ± 0.129** | 14.613 ± 0.161 | 13.578 ± 1.135 |
-| str_mps_varying_inner_product_200 | 10.880 ± 0.197 | 9.185 ± 0.385 | **8.312 ± 0.594** | 24.700 ± 6.369 | 17.113 ± 1.085 |
-| str_nw_mera_closed_120 | 681.055 ± 4.701 | **657.484 ± 12.155** | 771.023 ± 3.632 | 1746.570 ± 10.509 | 1015.434 ± 28.658 |
-| str_nw_mera_open_26 | **585.136 ± 6.233** | 845.488 ± 3.031 | 670.786 ± 8.612 | 1733.189 ± 36.733 | 1122.272 ± 45.406 |
-| tensornetwork_permutation_focus_step409_316 | **188.648 ± 1.033** | 311.450 ± 5.799 | 450.884 ± 2.795 | 660.110 ± 14.153 | 407.226 ± 52.598 |
-| tensornetwork_permutation_light_415 | **193.158 ± 1.654** | 225.478 ± 1.612 | 414.987 ± 3.422 | 679.873 ± 10.986 | 417.886 ± 14.423 |
+| bin_batched_matmul_b32_m128_n128_k128 | 3.151 ± 0.115 | **2.417 ± 0.013** | 3.532 ± 0.037 | 3.723 ± 0.113 | 8.326 ± 3.972 |
+| bin_batched_matmul_b32_m64_n64_k64 | 0.409 ± 0.016 | **0.316 ± 0.011** | 0.555 ± 0.012 | 0.576 ± 0.010 | 0.560 ± 1.093 |
+| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.641 ± 0.021 | 0.627 ± 0.009 | **0.121 ± 0.008** | 0.454 ± 0.010 | 2.296 ± 2.488 |
+| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 1.253 ± 0.010 | 0.643 ± 0.010 | **0.129 ± 0.003** | 0.451 ± 0.016 | 5.212 ± 5.847 |
+| bin_elementwise_mul_2048x2048 | 2.405 ± 0.854 | **2.127 ± 0.065** | 14.224 ± 0.628 | 17.519 ± 0.506 | 16.169 ± 3.298 |
+| bin_elementwise_mul_512x512 | **0.074 ± 0.009** | 0.075 ± 0.001 | 0.080 ± 0.004 | 0.223 ± 0.009 | 0.122 ± 0.177 |
+| bin_matmul_1024 | 44.350 ± 0.983 | **38.590 ± 0.168** | 51.928 ± 0.464 | 47.564 ± 0.817 | 57.654 ± 3.796 |
+| bin_matmul_256 | 0.670 ± 0.014 | **0.596 ± 0.009** | 1.235 ± 0.005 | 0.815 ± 0.026 | 1.306 ± 0.891 |
+| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.012 ± 0.003 | **0.005 ± 0.000** | 0.021 ± 0.002 | 0.127 ± 0.022 | 0.010 ± 0.001 |
+| bin_omeinsum_high_d_12x12_contract_4_batch_4 | **0.021 ± 0.001** | 0.022 ± 0.001 | 0.095 ± 0.004 | 0.164 ± 0.022 | 0.036 ± 0.002 |
+| bin_omeinsum_matmul_10x10 | 0.013 ± 0.000 | **0.007 ± 0.000** | 0.019 ± 0.001 | 0.076 ± 0.012 | 0.019 ± 0.000 |
+| bin_outer_product_4096 | 55.548 ± 0.724 | 54.399 ± 0.167 | **44.726 ± 0.448** | 50.682 ± 1.778 | 229.364 ± 40.131 |
+| bin_permuted_r4_abcd_dbef_acef_d32 | 43.322 ± 0.628 | **41.200 ± 0.453** | 52.423 ± 1.010 | 49.921 ± 0.379 | 55.469 ± 10.504 |
+| gm_queen5_5_3.wcsp | **1857.806 ± 17.022** | 1967.639 ± 15.694 | 2634.368 ± 122.242 | 2182.506 ± 26.782 | 2952.282 ± 101.661 |
+| lm_batch_likelihood_brackets_4_4d | 22.061 ± 0.413 | 24.658 ± 0.410 | 28.556 ± 0.476 | **12.574 ± 0.226** | 24.143 ± 28.071 |
+| lm_batch_likelihood_sentence_3_12d | **50.229 ± 0.733** | 99.908 ± 1.381 | 68.353 ± 0.831 | 106.342 ± 5.273 | 83.632 ± 44.819 |
+| lm_batch_likelihood_sentence_4_4d | 21.816 ± 1.121 | 27.310 ± 0.142 | 30.238 ± 0.246 | **12.528 ± 3.513** | 23.220 ± 11.689 |
+| nary_matmul_chain_64 | **0.030 ± 0.001** | **0.030 ± 0.005** | 0.051 ± 0.024 | 0.119 ± 0.010 | 0.049 ± 0.015 |
+| str_matrix_chain_multiplication_100 | **10.659 ± 0.188** | 11.331 ± 0.107 | 15.266 ± 0.092 | 12.548 ± 0.771 | 15.396 ± 1.058 |
+| str_mps_varying_inner_product_200 | **13.348 ± 0.123** | 14.321 ± 0.128 | 20.372 ± 0.092 | 23.024 ± 0.754 | 22.171 ± 1.705 |
+| str_nw_mera_closed_120 | 1160.362 ± 3.414 | **1082.849 ± 13.398** | 1399.785 ± 5.740 | 1464.210 ± 34.657 | 1409.246 ± 31.033 |
+| str_nw_mera_open_26 | **950.716 ± 6.621** | 1267.862 ± 11.507 | 1120.187 ± 3.625 | 1590.713 ± 15.376 | 1497.564 ± 71.308 |
+| tensornetwork_permutation_focus_step409_316 | **268.038 ± 1.220** | 361.641 ± 5.496 | 753.313 ± 4.769 | 743.090 ± 175.721 | 478.184 ± 26.283 |
+| tensornetwork_permutation_light_415 | **271.082 ± 1.241** | 312.188 ± 2.367 | 718.360 ± 4.680 | 717.436 ± 103.386 | 496.474 ± 11.104 |
 
 ## Threads: 4
 
-Source report: `data/results/amd-cpu/cpu/einsum/20261208_182044/report.md`.
+Source report: `data/results/amd-cpu/cpu/einsum/20261209_182733/report.md`.
 
 
 - Suite: `cpu/einsum`
 - Target profile: `amd-cpu`
 - Suite file: `benchmarks/cpu/einsum.yaml`
-- Run metadata: `data/results/amd-cpu/cpu/einsum/20261208_182044/run.yaml`
-- Timestamp: `2026-12-08T18:20:44.093635+00:00`
+- Run metadata: `data/results/amd-cpu/cpu/einsum/20261209_182733/run.yaml`
+- Timestamp: `2026-12-09T18:27:33.015853+00:00`
 
 Latest run: `./scripts/run_all.sh 4`.
 
-This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum/20261208_182044`.
+This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum/20261209_182733`.
 
 - tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
 
 ### CPU Information
 
-- Model: `Intel(R) Xeon(R) 6975P-C`
-- Vendor: `GenuineIntel`
+- Model: `AMD EPYC 9V74 80-Core Processor`
+- Vendor: `AuthenticAMD`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -185,7 +185,7 @@ This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum
 - NUMA nodes: `1`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`
+- Python platform: `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3`
 - Container: `devcontainer`
 
@@ -240,11 +240,11 @@ This file is generated from one suite run under `data/results/amd-cpu/cpu/einsum
 
 Logs:
 
-- `data/results/amd-cpu/cpu/einsum/20261208_182044/jax_cpu_t4_20261208_182044.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_182044/julia_omeinsum_t4_20261208_182044.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_182044/pytorch_cpu_t4_20261208_182044.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_182044/tenferro_eager_t4_20261208_182044.log`
-- `data/results/amd-cpu/cpu/einsum/20261208_182044/tenferro_trace_t4_20261208_182044.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_182733/jax_cpu_t4_20261209_182733.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_182733/julia_omeinsum_t4_20261209_182733.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_182733/pytorch_cpu_t4_20261209_182733.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_182733/tenferro_eager_t4_20261209_182733.log`
+- `data/results/amd-cpu/cpu/einsum/20261209_182733/tenferro_trace_t4_20261209_182733.log`
 
 ##### Strategy: opt_flops
 
@@ -252,30 +252,30 @@ Median ± IQR (ms). JULIA_NUM_THREADS=4, OMP_NUM_THREADS=4, RAYON_NUM_THREADS=4.
 
 | Instance | tenferro-rs trace mode (ms) | tenferro-rs eager mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU dot) (ms) | OMEinsum.jl OpenBLAS (ms) |
 |---|---:|---:|---:|---:|---:|
-| bin_batched_matmul_b32_m128_n128_k128 | 1.528 ± 0.063 | 1.226 ± 0.039 | **0.778 ± 0.036** | 2.578 ± 0.445 | 7.075 ± 3.299 |
-| bin_batched_matmul_b32_m64_n64_k64 | 0.413 ± 0.028 | 0.358 ± 0.030 | **0.120 ± 0.022** | 0.664 ± 0.021 | 0.582 ± 0.214 |
-| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.343 ± 0.026 | 0.340 ± 0.023 | **0.185 ± 0.013** | 0.405 ± 0.036 | 0.659 ± 0.314 |
-| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 0.252 ± 0.027 | 0.335 ± 0.032 | **0.186 ± 0.023** | 0.410 ± 0.022 | 3.877 ± 2.938 |
-| bin_elementwise_mul_2048x2048 | 0.615 ± 0.020 | **0.605 ± 0.021** | 4.398 ± 0.150 | 7.803 ± 0.093 | 12.124 ± 1.698 |
-| bin_elementwise_mul_512x512 | 0.122 ± 0.004 | **0.120 ± 0.004** | 0.129 ± 0.003 | 0.386 ± 0.074 | 0.238 ± 0.429 |
-| bin_matmul_1024 | 15.014 ± 0.148 | 13.899 ± 0.109 | **10.460 ± 0.086** | 27.376 ± 0.445 | 43.143 ± 5.588 |
-| bin_matmul_256 | 0.285 ± 0.021 | **0.213 ± 0.013** | **0.213 ± 0.021** | 0.685 ± 0.066 | 0.601 ± 0.042 |
-| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.008 ± 0.000 | **0.007 ± 0.000** | 0.021 ± 0.000 | 0.109 ± 0.020 | 0.008 ± 0.001 |
-| bin_omeinsum_high_d_12x12_contract_4_batch_4 | **0.027 ± 0.001** | 0.030 ± 0.001 | 0.091 ± 0.005 | 0.182 ± 0.023 | 0.029 ± 0.001 |
-| bin_omeinsum_matmul_10x10 | 0.017 ± 0.001 | **0.011 ± 0.000** | 0.018 ± 0.001 | 0.071 ± 0.011 | 0.014 ± 0.001 |
-| bin_outer_product_4096 | 16.793 ± 0.574 | 16.874 ± 0.480 | **14.053 ± 0.325** | 21.925 ± 0.192 | 261.632 ± 38.830 |
-| bin_permuted_r4_abcd_dbef_acef_d32 | 12.289 ± 0.066 | **11.773 ± 0.062** | 14.274 ± 0.204 | 30.956 ± 1.855 | 35.654 ± 9.948 |
-| gm_queen5_5_3.wcsp | 2404.617 ± 23.054 | 2624.644 ± 50.242 | **1818.757 ± 39.847** | 3030.592 ± 30.888 | 5968.902 ± 95.944 |
-| lm_batch_likelihood_brackets_4_4d | **9.690 ± 0.069** | 15.273 ± 0.320 | 10.336 ± 0.098 | 20.581 ± 0.808 | 33.340 ± 15.972 |
-| lm_batch_likelihood_sentence_3_12d | 15.283 ± 0.172 | 63.244 ± 0.664 | **13.869 ± 0.265** | 47.355 ± 7.093 | 53.858 ± 7.189 |
-| lm_batch_likelihood_sentence_4_4d | **10.484 ± 0.104** | 15.605 ± 0.236 | 11.350 ± 0.171 | 22.434 ± 1.073 | 25.246 ± 7.012 |
-| nary_matmul_chain_64 | 0.045 ± 0.010 | 0.044 ± 0.001 | **0.038 ± 0.003** | 0.110 ± 0.015 | 0.052 ± 0.019 |
-| str_matrix_chain_multiplication_100 | **4.325 ± 0.075** | 5.428 ± 0.086 | 4.533 ± 0.145 | 12.455 ± 0.517 | 13.532 ± 0.626 |
-| str_mps_varying_inner_product_200 | **8.828 ± 0.143** | 10.084 ± 0.318 | 8.855 ± 0.155 | 24.989 ± 0.302 | 18.527 ± 1.999 |
-| str_nw_mera_closed_120 | **384.317 ± 5.487** | 426.603 ± 8.913 | 540.277 ± 9.592 | 896.461 ± 13.763 | 841.802 ± 53.326 |
-| str_nw_mera_open_26 | 349.789 ± 6.753 | 436.582 ± 8.700 | **325.779 ± 11.047** | 750.226 ± 11.478 | 855.805 ± 52.654 |
-| tensornetwork_permutation_focus_step409_316 | **119.617 ± 1.520** | 142.905 ± 3.314 | 206.478 ± 4.146 | 338.959 ± 10.042 | 367.189 ± 26.332 |
-| tensornetwork_permutation_light_415 | 137.218 ± 2.088 | **102.885 ± 1.779** | 201.336 ± 2.434 | 347.395 ± 9.366 | 354.793 ± 41.360 |
+| bin_batched_matmul_b32_m128_n128_k128 | 1.810 ± 0.005 | **1.606 ± 0.011** | 2.283 ± 2.601 | 2.555 ± 0.612 | 8.743 ± 6.083 |
+| bin_batched_matmul_b32_m64_n64_k64 | 0.425 ± 0.015 | 0.363 ± 0.010 | **0.292 ± 0.013** | 0.575 ± 0.015 | 0.721 ± 0.981 |
+| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.254 ± 0.005 | 0.250 ± 0.011 | **0.078 ± 0.006** | 0.469 ± 0.020 | 2.894 ± 2.581 |
+| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 0.255 ± 0.012 | 0.254 ± 0.011 | **0.080 ± 0.009** | 0.359 ± 0.024 | 4.078 ± 5.205 |
+| bin_elementwise_mul_2048x2048 | 0.840 ± 0.047 | **0.759 ± 0.082** | 5.403 ± 0.130 | 9.815 ± 0.500 | 18.238 ± 0.377 |
+| bin_elementwise_mul_512x512 | **0.058 ± 0.003** | **0.058 ± 0.006** | 0.060 ± 0.013 | 0.233 ± 0.018 | 0.116 ± 0.810 |
+| bin_matmul_1024 | 21.847 ± 0.466 | **18.935 ± 0.065** | 31.891 ± 0.256 | 26.332 ± 0.973 | 33.612 ± 8.290 |
+| bin_matmul_256 | 0.400 ± 0.021 | **0.337 ± 0.013** | 0.815 ± 0.015 | 0.616 ± 0.034 | 0.727 ± 0.039 |
+| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.012 ± 0.000 | **0.008 ± 0.000** | 0.029 ± 0.002 | 0.128 ± 0.013 | 0.014 ± 0.001 |
+| bin_omeinsum_high_d_12x12_contract_4_batch_4 | **0.034 ± 0.001** | 0.035 ± 0.001 | 0.137 ± 0.013 | 0.185 ± 0.019 | **0.034 ± 0.001** |
+| bin_omeinsum_matmul_10x10 | 0.026 ± 0.001 | 0.019 ± 0.000 | 0.030 ± 0.002 | 0.074 ± 0.016 | **0.017 ± 0.001** |
+| bin_outer_product_4096 | 18.407 ± 0.357 | 18.023 ± 0.432 | **16.385 ± 0.471** | 26.377 ± 1.807 | 260.312 ± 30.022 |
+| bin_permuted_r4_abcd_dbef_acef_d32 | 20.703 ± 0.059 | **19.735 ± 0.019** | 27.233 ± 0.332 | 28.691 ± 0.997 | 36.978 ± 9.121 |
+| gm_queen5_5_3.wcsp | 2819.510 ± 26.996 | 3104.580 ± 53.207 | **2417.491 ± 40.376** | 3851.726 ± 62.317 | 7431.587 ± 123.830 |
+| lm_batch_likelihood_brackets_4_4d | **11.893 ± 0.087** | 16.630 ± 0.456 | 13.497 ± 0.220 | 17.871 ± 0.663 | 27.591 ± 13.534 |
+| lm_batch_likelihood_sentence_3_12d | **24.016 ± 0.732** | 48.213 ± 0.732 | 53.150 ± 0.919 | 47.131 ± 7.443 | 58.321 ± 12.056 |
+| lm_batch_likelihood_sentence_4_4d | **13.226 ± 0.286** | 17.765 ± 0.410 | 14.761 ± 0.313 | 18.968 ± 0.830 | 25.583 ± 5.117 |
+| nary_matmul_chain_64 | **0.047 ± 0.001** | 0.050 ± 0.001 | 0.061 ± 0.002 | 0.161 ± 0.014 | 0.097 ± 0.029 |
+| str_matrix_chain_multiplication_100 | **5.799 ± 0.094** | 8.327 ± 0.131 | 9.708 ± 0.104 | 12.747 ± 0.511 | 13.026 ± 0.728 |
+| str_mps_varying_inner_product_200 | **11.141 ± 0.118** | 13.055 ± 0.134 | 21.892 ± 0.432 | 25.253 ± 0.558 | 24.535 ± 3.280 |
+| str_nw_mera_closed_120 | **569.763 ± 9.174** | 620.930 ± 14.587 | 855.507 ± 9.729 | 924.266 ± 28.743 | 1076.178 ± 53.797 |
+| str_nw_mera_open_26 | **510.101 ± 9.251** | 616.520 ± 11.502 | 531.715 ± 17.041 | 779.338 ± 18.972 | 1104.315 ± 35.760 |
+| tensornetwork_permutation_focus_step409_316 | **149.335 ± 1.397** | 165.607 ± 1.212 | 300.414 ± 5.827 | 381.620 ± 12.950 | 445.823 ± 37.586 |
+| tensornetwork_permutation_light_415 | 167.775 ± 0.674 | **135.095 ± 2.208** | 295.245 ± 4.189 | 388.332 ± 6.506 | 453.164 ± 33.010 |
 
 ##### Strategy: opt_size
 
@@ -283,27 +283,27 @@ Median ± IQR (ms). JULIA_NUM_THREADS=4, OMP_NUM_THREADS=4, RAYON_NUM_THREADS=4.
 
 | Instance | tenferro-rs trace mode (ms) | tenferro-rs eager mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU dot) (ms) | OMEinsum.jl OpenBLAS (ms) |
 |---|---:|---:|---:|---:|---:|
-| bin_batched_matmul_b32_m128_n128_k128 | 1.528 ± 0.063 | 1.226 ± 0.039 | **0.778 ± 0.036** | 2.578 ± 0.445 | 7.075 ± 3.299 |
-| bin_batched_matmul_b32_m64_n64_k64 | 0.413 ± 0.028 | 0.358 ± 0.030 | **0.120 ± 0.022** | 0.664 ± 0.021 | 0.582 ± 0.214 |
-| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.343 ± 0.026 | 0.340 ± 0.023 | **0.185 ± 0.013** | 0.405 ± 0.036 | 0.659 ± 0.314 |
-| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 0.252 ± 0.027 | 0.335 ± 0.032 | **0.186 ± 0.023** | 0.410 ± 0.022 | 3.877 ± 2.938 |
-| bin_elementwise_mul_2048x2048 | 0.615 ± 0.020 | **0.605 ± 0.021** | 4.398 ± 0.150 | 7.803 ± 0.093 | 12.124 ± 1.698 |
-| bin_elementwise_mul_512x512 | 0.122 ± 0.004 | **0.120 ± 0.004** | 0.129 ± 0.003 | 0.386 ± 0.074 | 0.238 ± 0.429 |
-| bin_matmul_1024 | 15.014 ± 0.148 | 13.899 ± 0.109 | **10.460 ± 0.086** | 27.376 ± 0.445 | 43.143 ± 5.588 |
-| bin_matmul_256 | 0.285 ± 0.021 | **0.213 ± 0.013** | **0.213 ± 0.021** | 0.685 ± 0.066 | 0.601 ± 0.042 |
-| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.008 ± 0.000 | **0.007 ± 0.000** | 0.021 ± 0.000 | 0.109 ± 0.020 | 0.008 ± 0.001 |
-| bin_omeinsum_high_d_12x12_contract_4_batch_4 | **0.027 ± 0.001** | 0.030 ± 0.001 | 0.091 ± 0.005 | 0.182 ± 0.023 | 0.029 ± 0.001 |
-| bin_omeinsum_matmul_10x10 | 0.017 ± 0.001 | **0.011 ± 0.000** | 0.018 ± 0.001 | 0.071 ± 0.011 | 0.014 ± 0.001 |
-| bin_outer_product_4096 | 16.793 ± 0.574 | 16.874 ± 0.480 | **14.053 ± 0.325** | 21.925 ± 0.192 | 261.632 ± 38.830 |
-| bin_permuted_r4_abcd_dbef_acef_d32 | 12.289 ± 0.066 | **11.773 ± 0.062** | 14.274 ± 0.204 | 30.956 ± 1.855 | 35.654 ± 9.948 |
-| gm_queen5_5_3.wcsp | **635.253 ± 8.317** | 767.807 ± 13.300 | 724.556 ± 11.433 | 1249.503 ± 15.162 | 2151.839 ± 89.275 |
-| lm_batch_likelihood_brackets_4_4d | 11.292 ± 0.304 | 15.944 ± 0.148 | **9.955 ± 0.145** | 20.505 ± 0.953 | 29.041 ± 4.839 |
-| lm_batch_likelihood_sentence_3_12d | 17.551 ± 0.217 | 62.430 ± 0.577 | **13.983 ± 0.154** | 44.108 ± 2.946 | 58.919 ± 60.991 |
-| lm_batch_likelihood_sentence_4_4d | 10.453 ± 0.073 | 17.973 ± 0.269 | **10.183 ± 0.098** | 22.895 ± 2.346 | 28.743 ± 9.516 |
-| nary_matmul_chain_64 | 0.045 ± 0.010 | 0.044 ± 0.001 | **0.038 ± 0.003** | 0.110 ± 0.015 | 0.052 ± 0.019 |
-| str_matrix_chain_multiplication_100 | 5.303 ± 0.143 | 5.738 ± 0.155 | **4.377 ± 0.124** | 12.067 ± 0.586 | 13.733 ± 0.986 |
-| str_mps_varying_inner_product_200 | **9.974 ± 0.124** | 10.783 ± 0.421 | 10.948 ± 0.587 | 27.800 ± 0.577 | 17.057 ± 2.080 |
-| str_nw_mera_closed_120 | 418.794 ± 7.567 | **398.790 ± 8.982** | 418.481 ± 7.577 | 776.530 ± 14.945 | 666.987 ± 81.664 |
-| str_nw_mera_open_26 | 351.436 ± 9.345 | 452.258 ± 5.413 | **327.932 ± 12.258** | 768.351 ± 14.076 | 831.723 ± 28.915 |
-| tensornetwork_permutation_focus_step409_316 | **119.617 ± 1.520** | 142.905 ± 3.314 | 206.478 ± 4.146 | 338.959 ± 10.042 | 367.189 ± 26.332 |
-| tensornetwork_permutation_light_415 | 137.218 ± 2.088 | **102.885 ± 1.779** | 201.336 ± 2.434 | 347.395 ± 9.366 | 354.793 ± 41.360 |
+| bin_batched_matmul_b32_m128_n128_k128 | 1.810 ± 0.005 | **1.606 ± 0.011** | 2.283 ± 2.601 | 2.555 ± 0.612 | 8.743 ± 6.083 |
+| bin_batched_matmul_b32_m64_n64_k64 | 0.425 ± 0.015 | 0.363 ± 0.010 | **0.292 ± 0.013** | 0.575 ± 0.015 | 0.721 ± 0.981 |
+| bin_batched_outer_product_compact_j16_k16_o64_t64 | 0.254 ± 0.005 | 0.250 ± 0.011 | **0.078 ± 0.006** | 0.469 ± 0.020 | 2.894 ± 2.581 |
+| bin_batched_outer_product_noncompact_j16_k16_o64_t64 | 0.255 ± 0.012 | 0.254 ± 0.011 | **0.080 ± 0.009** | 0.359 ± 0.024 | 4.078 ± 5.205 |
+| bin_elementwise_mul_2048x2048 | 0.840 ± 0.047 | **0.759 ± 0.082** | 5.403 ± 0.130 | 9.815 ± 0.500 | 18.238 ± 0.377 |
+| bin_elementwise_mul_512x512 | **0.058 ± 0.003** | **0.058 ± 0.006** | 0.060 ± 0.013 | 0.233 ± 0.018 | 0.116 ± 0.810 |
+| bin_matmul_1024 | 21.847 ± 0.466 | **18.935 ± 0.065** | 31.891 ± 0.256 | 26.332 ± 0.973 | 33.612 ± 8.290 |
+| bin_matmul_256 | 0.400 ± 0.021 | **0.337 ± 0.013** | 0.815 ± 0.015 | 0.616 ± 0.034 | 0.727 ± 0.039 |
+| bin_omeinsum_batched_matmul_8x8_batch_4 | 0.012 ± 0.000 | **0.008 ± 0.000** | 0.029 ± 0.002 | 0.128 ± 0.013 | 0.014 ± 0.001 |
+| bin_omeinsum_high_d_12x12_contract_4_batch_4 | **0.034 ± 0.001** | 0.035 ± 0.001 | 0.137 ± 0.013 | 0.185 ± 0.019 | **0.034 ± 0.001** |
+| bin_omeinsum_matmul_10x10 | 0.026 ± 0.001 | 0.019 ± 0.000 | 0.030 ± 0.002 | 0.074 ± 0.016 | **0.017 ± 0.001** |
+| bin_outer_product_4096 | 18.407 ± 0.357 | 18.023 ± 0.432 | **16.385 ± 0.471** | 26.377 ± 1.807 | 260.312 ± 30.022 |
+| bin_permuted_r4_abcd_dbef_acef_d32 | 20.703 ± 0.059 | **19.735 ± 0.019** | 27.233 ± 0.332 | 28.691 ± 0.997 | 36.978 ± 9.121 |
+| gm_queen5_5_3.wcsp | **866.713 ± 9.196** | 939.500 ± 13.773 | 1071.160 ± 17.819 | 1466.054 ± 35.380 | 2668.528 ± 47.071 |
+| lm_batch_likelihood_brackets_4_4d | **12.349 ± 0.199** | 15.981 ± 0.198 | 14.017 ± 0.166 | 18.312 ± 0.850 | 29.223 ± 26.287 |
+| lm_batch_likelihood_sentence_3_12d | **24.968 ± 0.681** | 51.563 ± 0.944 | 31.221 ± 0.370 | 51.021 ± 11.819 | 82.007 ± 50.995 |
+| lm_batch_likelihood_sentence_4_4d | **11.961 ± 0.273** | 17.561 ± 0.511 | 14.801 ± 0.180 | 18.261 ± 1.350 | 31.164 ± 10.623 |
+| nary_matmul_chain_64 | **0.047 ± 0.001** | 0.050 ± 0.001 | 0.061 ± 0.002 | 0.161 ± 0.014 | 0.097 ± 0.029 |
+| str_matrix_chain_multiplication_100 | **7.117 ± 0.238** | 8.253 ± 0.211 | 9.732 ± 0.185 | 13.082 ± 3.201 | 12.823 ± 1.666 |
+| str_mps_varying_inner_product_200 | **12.947 ± 0.186** | 14.882 ± 0.190 | 25.277 ± 0.471 | 27.578 ± 0.621 | 21.328 ± 1.789 |
+| str_nw_mera_closed_120 | 616.531 ± 14.264 | **575.141 ± 12.408** | 685.093 ± 6.872 | 753.424 ± 47.556 | 858.168 ± 60.143 |
+| str_nw_mera_open_26 | **513.805 ± 11.489** | 635.660 ± 16.554 | 535.559 ± 19.753 | 798.395 ± 19.711 | 1091.803 ± 38.922 |
+| tensornetwork_permutation_focus_step409_316 | **149.335 ± 1.397** | 165.607 ± 1.212 | 300.414 ± 5.827 | 381.620 ± 12.950 | 445.823 ± 37.586 |
+| tensornetwork_permutation_light_415 | 167.775 ± 0.674 | **135.095 ± 2.208** | 295.245 ± 4.189 | 388.332 ± 6.506 | 453.164 ± 33.010 |
