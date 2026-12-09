@@ -2875,6 +2875,309 @@ fn wide_reduction(params: &Value, timing: &Timing, device: usize) -> Result<Case
     })
 }
 
+// ---------------------------------------------------------------------------
+// #3015 / #3019 (benchmark #590): CUDA high-rank (rank > 24) permutation
+// ---------------------------------------------------------------------------
+
+fn reverse_flat_index(mut out_idx: usize, rank: usize, dim: usize) -> usize {
+    let mut src_idx = 0usize;
+    for _ in 0..rank {
+        let digit = out_idx % dim;
+        out_idx /= dim;
+        src_idx = src_idx * dim + digit;
+    }
+    src_idx
+}
+
+fn high_rank_permute(params: &Value, timing: &Timing, device: usize) -> Result<CaseOutcome> {
+    let rank = param_usize(params, "rank")?;
+    let dim = param_usize(params, "dim")?;
+    let elements = dim
+        .checked_pow(u32::try_from(rank)?)
+        .ok_or("high_rank_permute element count overflow")?;
+    let shape = vec![dim; rank];
+    let perm: Vec<isize> = (0..rank as isize).rev().collect();
+    let data = values(elements, 3015);
+    let mut bk = backend(device)?;
+    let rt = bk.runtime().clone();
+    let a = upload_tensor(&rt, &host(shape, data.clone())?)?;
+    rt.synchronize()?;
+    let bytes = elements * 8;
+    let error = bk.with_backend_session(|s| -> Result<f64> {
+        let out = a.transpose(&perm, s)?;
+        device_sync(s)?;
+        let got = download_tensor(&rt, &out)?;
+        let got = got.as_slice::<f64>()?;
+        if got.len() != elements {
+            return Err(format!("output length {} != {elements}", got.len()).into());
+        }
+        let mut worst = 0.0f64;
+        // Check first, last, single-axis unit corners, and strided probes.
+        let mut probes = vec![0usize, elements - 1];
+        let mut stride = 1usize;
+        for _ in 0..rank {
+            if stride < elements {
+                probes.push(stride);
+            }
+            stride = stride.saturating_mul(dim);
+        }
+        let step = (elements / 256).max(1);
+        for t in 0..256 {
+            probes.push((t * step) % elements);
+        }
+        for out_idx in probes {
+            let expected = data[reverse_flat_index(out_idx, rank, dim)];
+            worst = worst_of(
+                worst,
+                (got[out_idx] - expected).abs() / expected.abs().max(1.0),
+            );
+        }
+        check_tol(worst, 1e-12, "high_rank_permute")
+    })??;
+    let m = bk.with_backend_session(|s| {
+        measure(timing, bytes, |it| {
+            timed_in_session(it, s, |s| Ok(a.transpose(&perm, s)?))
+        })
+    })??;
+    Ok(CaseOutcome {
+        max_rel_error: error,
+        measurement: Some(m),
+        timer: vec![
+            "TensorStructural::transpose materializing a rank-25 axis-reversed CUDA tensor",
+            "intrinsic output allocation",
+            "device synchronize at the batch edge",
+        ],
+        outside_timer: vec![
+            "backend construction",
+            "host tensor construction and upload",
+            "plan initialization and host index-reversal check",
+        ],
+        extra: json!({"rank": rank, "dim": dim, "elements": elements, "bytes": bytes}),
+    })
+}
+
+// ---------------------------------------------------------------------------
+// #2998 / #3010 (benchmark #591): cuTENSOR per-call workspace borrow/retention
+// ---------------------------------------------------------------------------
+
+fn verify_square_dot_probes(
+    dtype: &str,
+    n: usize,
+    got: &Tensor,
+    a_f64: Option<&[f64]>,
+    b_f64: Option<&[f64]>,
+    a_c64: Option<&[Complex64]>,
+    b_c64: Option<&[Complex64]>,
+    probe_count: usize,
+) -> Result<f64> {
+    let mut worst = 0.0f64;
+    match dtype {
+        "f64" => {
+            let a = a_f64.ok_or("missing f64 lhs host reference")?;
+            let b = b_f64.ok_or("missing f64 rhs host reference")?;
+            let out = got.as_slice::<f64>()?;
+            for t in 0..probe_count {
+                let (i, j) = ((t * 37) % n, (t * 91) % n);
+                let expected: f64 = (0..n).map(|k| a[i + k * n] * b[k + j * n]).sum();
+                let actual = out[i + j * n];
+                worst = worst_of(worst, (actual - expected).abs() / expected.abs().max(1.0));
+            }
+        }
+        "c64" => {
+            let a = a_c64.ok_or("missing c64 lhs host reference")?;
+            let b = b_c64.ok_or("missing c64 rhs host reference")?;
+            let out = got.as_slice::<Complex64>()?;
+            for t in 0..probe_count {
+                let (i, j) = ((t * 37) % n, (t * 91) % n);
+                let expected: Complex64 = (0..n).map(|k| a[i + k * n] * b[k + j * n]).sum();
+                let actual = out[i + j * n];
+                let diff = actual - expected;
+                let err = if diff.re.is_finite()
+                    && diff.im.is_finite()
+                    && expected.re.is_finite()
+                    && expected.im.is_finite()
+                {
+                    diff.norm() / expected.norm().max(1.0)
+                } else {
+                    f64::INFINITY
+                };
+                worst = worst_of(worst, err);
+            }
+        }
+        other => return Err(format!("unsupported cuTENSOR workspace dtype {other}").into()),
+    }
+    check_tol(worst, 1e-10, "cutensor_workspace dot_general")
+}
+
+fn cutensor_workspace_borrow(
+    params: &Value,
+    timing: &Timing,
+    device: usize,
+) -> Result<CaseOutcome> {
+    let n = param_usize(params, "n")?;
+    let dtype = param_str(params, "dtype")?;
+    let mut bk = backend(device)?;
+    let rt = bk.runtime().clone();
+    let cfg = matmul_cfg(&[1], &[0]);
+    let (a, b, a_f64, b_f64, a_c64, b_c64, elem_bytes) = match dtype {
+        "f64" => {
+            let ah = values(n * n, 2998);
+            let bh = values(n * n, 2999);
+            let a = upload_tensor(&rt, &host(vec![n, n], ah.clone())?)?;
+            let b = upload_tensor(&rt, &host(vec![n, n], bh.clone())?)?;
+            (a, b, Some(ah), Some(bh), None, None, 8usize)
+        }
+        "c64" => {
+            let ah = complex_values(n * n, 2998);
+            let bh = complex_values(n * n, 3000);
+            let a = upload_tensor(&rt, &host_c64(vec![n, n], ah.clone())?)?;
+            let b = upload_tensor(&rt, &host_c64(vec![n, n], bh.clone())?)?;
+            (a, b, None, None, Some(ah), Some(bh), 16usize)
+        }
+        other => return Err(format!("unsupported cutensor_workspace_borrow dtype {other}").into()),
+    };
+    rt.synchronize()?;
+    let bytes = n * n * elem_bytes;
+    let error = bk.with_backend_session(|s| -> Result<f64> {
+        let out = a.dot_general(&b, cfg.clone(), s)?;
+        device_sync(s)?;
+        let downloaded = download_tensor(&rt, &out)?;
+        verify_square_dot_probes(
+            dtype,
+            n,
+            &downloaded,
+            a_f64.as_deref(),
+            b_f64.as_deref(),
+            a_c64.as_deref(),
+            b_c64.as_deref(),
+            64,
+        )
+    })??;
+    let m = bk.with_backend_session(|s| {
+        measure(timing, bytes, |it| {
+            timed_in_session(it, s, |s| Ok(a.dot_general(&b, cfg.clone(), s)?))
+        })
+    })??;
+    Ok(CaseOutcome {
+        max_rel_error: error,
+        measurement: Some(m),
+        timer: vec![
+            "repeated 2-D cuTENSOR dot_general on one CUDA handle (per-call workspace borrow/release)",
+            "device synchronize at the batch edge",
+        ],
+        outside_timer: vec![
+            "backend and cuTENSOR handle construction",
+            "host operand construction and upload",
+            "plan warmup and correctness check (download)",
+        ],
+        extra: json!({"n": n, "dtype": dtype, "output_bytes": bytes}),
+    })
+}
+
+fn cutensor_workspace_retention(params: &Value, device: usize) -> Result<CaseOutcome> {
+    let dtype = param_str(params, "dtype")?;
+    let shapes: Vec<usize> = params["shapes"]
+        .as_array()
+        .ok_or("case parameter shapes missing")?
+        .iter()
+        .map(|v| {
+            v.as_u64()
+                .map(|n| n as usize)
+                .ok_or_else(|| BoxError::from("shape entry must be an unsigned integer"))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    if shapes.is_empty() {
+        return Err("cutensor_workspace_retention requires at least one shape".into());
+    }
+    let ctx = CudaContext::new(device)?;
+    let free_start = device_free_bytes(&ctx)?;
+    let mut bk = backend(device)?;
+    let rt = bk.runtime().clone();
+    let cfg = matmul_cfg(&[1], &[0]);
+    let mut min_free = free_start;
+    let mut worst_error = 0.0f64;
+    let mut per_cycle = Vec::with_capacity(shapes.len());
+
+    for (idx, &n) in shapes.iter().enumerate() {
+        let seed = 3010 + (idx as u64) * 4;
+        let (a, b, a_f64, b_f64, a_c64, b_c64) = match dtype {
+            "f64" => {
+                let ah = values(n * n, seed);
+                let bh = values(n * n, seed + 1);
+                let a = upload_tensor(&rt, &host(vec![n, n], ah.clone())?)?;
+                let b = upload_tensor(&rt, &host(vec![n, n], bh.clone())?)?;
+                (a, b, Some(ah), Some(bh), None, None)
+            }
+            "c64" => {
+                let ah = complex_values(n * n, seed);
+                let bh = complex_values(n * n, seed + 2);
+                let a = upload_tensor(&rt, &host_c64(vec![n, n], ah.clone())?)?;
+                let b = upload_tensor(&rt, &host_c64(vec![n, n], bh.clone())?)?;
+                (a, b, None, None, Some(ah), Some(bh))
+            }
+            other => {
+                return Err(
+                    format!("unsupported cutensor_workspace_retention dtype {other}").into(),
+                )
+            }
+        };
+        rt.synchronize()?;
+        let out = bk.with_backend_session(|s| -> Result<Tensor> {
+            let out = a.dot_general(&b, cfg.clone(), s)?;
+            device_sync(s)?;
+            Ok(out)
+        })??;
+        let free_while_alive = device_free_bytes(&ctx)?;
+        min_free = min_free.min(free_while_alive);
+        let downloaded = download_tensor(&rt, &out)?;
+        let err = verify_square_dot_probes(
+            dtype,
+            n,
+            &downloaded,
+            a_f64.as_deref(),
+            b_f64.as_deref(),
+            a_c64.as_deref(),
+            b_c64.as_deref(),
+            16,
+        )?;
+        worst_error = worst_of(worst_error, err);
+        drop(out);
+        drop(a);
+        drop(b);
+        rt.synchronize()?;
+        let free_after_shape = device_free_bytes(&ctx)?;
+        per_cycle.push(json!({
+            "shape": n,
+            "free_bytes_while_alive": free_while_alive,
+            "free_bytes_after_shape": free_after_shape,
+            "retained_bytes": free_start as i64 - free_after_shape as i64,
+        }));
+    }
+
+    let free_after_shapes = device_free_bytes(&ctx)?;
+    drop(bk);
+    drop(rt);
+    let free_after_drop = device_free_bytes(&ctx)?;
+
+    Ok(CaseOutcome {
+        max_rel_error: worst_error,
+        measurement: None,
+        timer: Vec::new(),
+        outside_timer: vec!["everything (a state diagnostic, no timing)"],
+        extra: json!({
+            "dtype": dtype,
+            "shapes_count": shapes.len(),
+            "free_bytes_start": free_start,
+            "free_bytes_after_shapes": free_after_shapes,
+            "free_bytes_after_drop": free_after_drop,
+            "peak_used_bytes": free_start.saturating_sub(min_free),
+            "retained_bytes_on_handle": free_start as i64 - free_after_shapes as i64,
+            "retained_bytes_after_drop": free_start as i64 - free_after_drop as i64,
+            "per_cycle": per_cycle,
+        }),
+    })
+}
+
 fn main() -> Result<()> {
     let case_id = arg("--case").ok_or("--case is required")?;
     let params: Value = serde_json::from_str(&arg("--params").ok_or("--params is required")?)?;
@@ -2916,6 +3219,9 @@ fn main() -> Result<()> {
         "borrowed_input_gemm" => borrowed_input_gemm(&params, &timing, device),
         "matrix_norm" => matrix_norm(&params, &timing, device),
         "wide_reduction" => wide_reduction(&params, &timing, device),
+        "high_rank_permute" => high_rank_permute(&params, &timing, device),
+        "cutensor_workspace_borrow" => cutensor_workspace_borrow(&params, &timing, device),
+        "cutensor_workspace_retention" => cutensor_workspace_retention(&params, device),
         _ => Err(format!("unknown case kind {kind}").into()),
     }?;
     let mut output = json!({

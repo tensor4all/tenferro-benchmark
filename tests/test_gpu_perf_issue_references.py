@@ -7,16 +7,21 @@ class ReferenceFixtureTest(unittest.TestCase):
     def test_fixtures_and_oracles(self):
         import torch
         definitions = [
-            ('prepared_decode', dict(in_=7, out=5, len=3), (3,5)),
-            ('standard_batched_matmul', dict(n=3, batch=2), (2,3,3)),
-            ('linalg_readback_latency', dict(n=4, op='solve'), (4,1)),
-            ('linalg_readback_latency', dict(n=4, op='qr'), (4,4)),
+            ('prepared_decode', dict(in_=7, out=5, len=3), 'f32', (3,5)),
+            ('standard_batched_matmul', dict(n=3, batch=2), 'f64', (2,3,3)),
+            ('linalg_readback_latency', dict(n=4, op='solve'), 'f64', (4,1)),
+            ('linalg_readback_latency', dict(n=4, op='qr'), 'f64', (4,4)),
+            ('high_rank_permute', dict(rank=5, dim=2), 'f64', (2,2,2,2,2)),
+            ('cutensor_workspace_borrow', dict(n=4), 'f64', (4,4)),
+            ('cutensor_workspace_borrow', dict(n=4), 'c64', (4,4)),
+            ('cutensor_workspace_retention', dict(shapes=[3, 4]), 'f64', (4,4)),
+            ('cutensor_workspace_retention', dict(shapes=[3, 4]), 'c64', (4,4)),
         ]
-        for kind, params, shape in definitions:
-            with self.subTest(kind=kind, params=params):
+        for kind, params, dtype, shape in definitions:
+            with self.subTest(kind=kind, dtype=dtype, params=params):
                 if 'in_' in params:
                     params['in'] = params.pop('in_')
-                op, check, retained_bytes = fixture(dict(kind=kind, params=params), 'cpu')
+                op, check, retained_bytes = fixture(dict(kind=kind, dtype=dtype, params=params), 'cpu')
                 out = op()
                 check(out)
                 if isinstance(out, torch.Tensor):

@@ -43,13 +43,13 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT / "data/instances/perf_issues.json"
 MANIFEST = ROOT / "benchmarks/cpu/manifests/perf_issues.yaml"
 SUITE = ROOT / "benchmarks/cpu/perf_issues.yaml"
-MANIFEST_VERSION = 30
+MANIFEST_VERSION = 31
 SUITE_ID = "cpu/perf_issues"
 
 GPU_INSTANCES = ROOT / "data/instances/gpu_perf_issues.json"
 GPU_MANIFEST = ROOT / "benchmarks/gpu/manifests/perf_issues.yaml"
 GPU_SUITE = ROOT / "benchmarks/gpu/perf_issues.yaml"
-GPU_MANIFEST_VERSION = 13
+GPU_MANIFEST_VERSION = 14
 GPU_SUITE_ID = "gpu/perf_issues"
 
 DIAGNOSTIC_SCOPES = {"session_entry_diagnostic", "counter_diagnostic", "eager_ad_workflow",
@@ -954,6 +954,53 @@ def transposed_block_cases():
     return rows
 
 
+def gemm_l1_f32_c32_cases():
+    """#2764 / #2979 / #2964 / #2922 (benchmark #589): serial rank-2 CPU GEMM f32/c32 L1 plan path."""
+    issues = ("#2764", "#2979", "#2964", "#2922")
+    rows = []
+    specs = (
+        ("gemm", 256, "throughput",
+         "256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay"),
+        ("dot_general_l1", 16, "latency",
+         "16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead"),
+    )
+    for prefix, n, regime, detail in specs:
+        for dtype in ("f32", "c32"):
+            for threads in (1, 4):
+                target = f"{prefix}_{dtype}_mm{n}_t{threads}"
+                control_note = (
+                    " 4-thread control alongside the 1-thread serial faer replay path."
+                    if threads == 4 else
+                    " 1-thread target on the serial L1-plan / direct faer GEMM replay path."
+                )
+                intent = (
+                    f"tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): "
+                    f"rank-2 dot_general (C = A x B) in {dtype} with reused column-major "
+                    f"[{n}, {n}] operands and a caller-owned output via dot_general_read_into "
+                    f"on CpuEngine::with_threads({threads}); {detail}.{control_note} "
+                    "Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical "
+                    "logical operands (torch float32 / complex64). Fixtures, engine/session, "
+                    "operands, output preallocation and correctness checks are outside timing."
+                )
+                for arm, backend in (("dot-general-into", "tenferro-rs"), ("pytorch", "pytorch-cpu")):
+                    cid = target if arm == "dot-general-into" else f"{target}_pytorch"
+                    row = case(
+                        cid, issues, "gemm_l1_plan", {"n": n},
+                        arm=arm, backend=backend, dtype=dtype,
+                        reference_for=None if arm == "dot-general-into" else target,
+                        profiles=("zen5-cpu", "amd-cpu", "mac-cpu"),
+                        intent=intent,
+                    )
+                    row.update(
+                        thread_counts=[threads],
+                        regime=regime,
+                        size_elements=n * n,
+                        execution_path=arm,
+                    )
+                    rows.append(row)
+    return rows
+
+
 def generate_cases():
     return (binary_shortcut_cases() + thin_complex_cases() + decode_cases() + decode_view_operand_cases() + other_cases() + b1_op_cases()
             + cpu_gap_cases() + metadata_clone_cases()
@@ -964,7 +1011,8 @@ def generate_cases():
             + erased_construct_cases() + eager_small_call_cases() + eager_leaf_owned_cases()
             + trace_metadata_cases() + softmax_pool_cases()
             + ad_prepare_cases() + deep_reverse_mode_prepare_cases() + small_tn_ad_prepare_cases()
-            + small_batched_matmul_cases() + transposed_block_cases())
+            + small_batched_matmul_cases() + transposed_block_cases()
+            + gemm_l1_f32_c32_cases())
 
 
 def eager_leaf_import_cases():
@@ -1402,6 +1450,89 @@ def gpu_wide_reduction_cases(gpu):
     return rows
 
 
+def gpu_high_rank_permute_cases(gpu):
+    """#3015 / #3019 (benchmark #590): CUDA rank > 24 permutation materialization."""
+    issues = ("#3015", "#3019")
+    intent = (
+        "tenferro-rs #3015 / #3019 (tenferro-benchmark #590): materialize a rank-25 "
+        "axis-reversed [2; 25] f64 CUDA tensor (2^25 elements = 256 MiB per operand, "
+        "perm = [24, ..., 0]) through public TensorStructural::transpose. Rank 25 "
+        "exceeds the former hard-coded VENDOR_PERMUTATION_MAX_RANK = 24 gate so "
+        "coalesced high-rank views route to cutensorPermute (up to MAX_TENSOR_MODES) "
+        "instead of the slower catalogue device-geometry fallback. Reference arm: "
+        "pytorch-cuda x.permute(...).contiguous() on the identical logical tensor. "
+        "Fixtures, H2D upload, engine/plan initialization and verification stay outside "
+        "timing; intrinsic output allocation and batch-edge device synchronization "
+        "stay inside. Throughput regime (byte-bound materialization)."
+    )
+    target = "permute_reverse_25d_2_f64"
+    rows = []
+    for arm, backend in (("transpose", "tenferro-cuda"), ("pytorch", "pytorch-cuda")):
+        row = case(
+            target if arm == "transpose" else f"{target}_pytorch",
+            issues, "high_rank_permute", {"rank": 25, "dim": 2},
+            arm=arm, backend=backend, dtype="f64",
+            reference_for=None if arm == "transpose" else target,
+            profiles=gpu, intent=intent,
+        )
+        row.update(regime="throughput", execution_path=arm, size_elements=1 << 25)
+        rows.append(row)
+    return rows
+
+
+def gpu_cutensor_workspace_cases(gpu):
+    """#2998 / #3010 (benchmark #591): cuTENSOR per-call workspace borrow and retention."""
+    issues = ("#2998", "#3010")
+    rows = []
+    for dtype in ("f64", "c64"):
+        target = f"cutensor_workspace_borrow_{dtype}_n512"
+        borrow_intent = (
+            f"tenferro-rs #2998 / #3010 (tenferro-benchmark #591): repeated 512x512x512 "
+            f"{dtype} cuTENSOR contraction (dot_general) on one CUDA handle. #3010 "
+            "replaced the handle-retained contraction workspace with a per-call borrowed "
+            "workspace (one pooled allocation plus stream-ordered cuMemFreeAsync per "
+            "launch); this latency companion watches that per-call borrow/release "
+            "overhead against pytorch-cuda torch.matmul, with c64 as the complex64 "
+            "user-workload control. Fixtures, H2D upload, engine/plan initialization "
+            "and correctness checks are outside timing; batch-edge device "
+            "synchronization is inside. Latency regime (per-call dispatch overhead, not "
+            "GEMM throughput)."
+        )
+        for arm, backend in (("dot-general", "tenferro-cuda"), ("pytorch", "pytorch-cuda")):
+            row = case(
+                target if arm == "dot-general" else f"{target}_pytorch",
+                issues, "cutensor_workspace_borrow", {"n": 512},
+                arm=arm, backend=backend, dtype=dtype,
+                reference_for=None if arm == "dot-general" else target,
+                profiles=gpu, intent=borrow_intent,
+            )
+            row.update(regime="latency", execution_path=arm)
+            rows.append(row)
+        retention_target = f"cutensor_workspace_retention_{dtype}_shapes"
+        shapes = [256, 512, 768, 1024]
+        retention_intent = (
+            f"tenferro-rs #2998 / #3010 (tenferro-benchmark #591): sequence of distinct "
+            f"2-D square {dtype} cuTENSOR contractions (shapes {shapes}) on one CUDA "
+            "handle, exercising handle-wide workspace retention vs per-call borrow/release "
+            "(#3010) with c64 as the complex64 user-workload control. State diagnostic "
+            "(bytes counter, no timing): records external device memory before, at peak, "
+            "and after dropping outputs (driver free/used bytes for tenferro-cuda; "
+            "torch.cuda.max_memory_allocated / memory_allocated for pytorch-cuda)."
+        )
+        for arm, backend in (("distinct-shapes", "tenferro-cuda"), ("pytorch", "pytorch-cuda")):
+            row = case(
+                retention_target if arm == "distinct-shapes" else f"{retention_target}_pytorch",
+                issues, "cutensor_workspace_retention", {"shapes": shapes},
+                arm=arm, backend=backend, dtype=dtype,
+                scope="state_diagnostic",
+                reference_for=None if arm == "distinct-shapes" else retention_target,
+                profiles=gpu, intent=retention_intent,
+            )
+            row.update(regime="latency", execution_path=arm)
+            rows.append(row)
+    return rows
+
+
 def generate_gpu_cases():
     """gpu/perf_issues (CUDA): run by benchmark_gpu_perf_issues on the local device."""
     rows = []
@@ -1512,6 +1643,8 @@ def generate_gpu_cases():
     rows += gpu_shape_stream_cases(gpu)
     rows += gpu_matrix_norm_cases(gpu)
     rows += gpu_wide_reduction_cases(gpu)
+    rows += gpu_high_rank_permute_cases(gpu)
+    rows += gpu_cutensor_workspace_cases(gpu)
     return rows
 
 

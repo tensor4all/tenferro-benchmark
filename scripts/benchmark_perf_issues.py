@@ -102,6 +102,34 @@ def torch_case(case):
             torch.testing.assert_close(out, expected, rtol=1e-10, atol=1e-10)
             return float(((out-expected).abs()/expected.abs().clamp(min=1.)).max())
         return op, check, m*n*(16 if complex_dtype else 8), ['declared allocating PyTorch product', 'output_allocation']
+    if kind == "gemm_l1_plan":
+        n = p["n"]
+        complex_dtype = case["dtype"] == "c32"
+        dtype = torch.complex64 if complex_dtype else torch.float32
+        if complex_dtype:
+            ar = torch.tensor(_values(n * n, 2764), dtype=torch.float32)
+            ai = torch.tensor(_values(n * n, 2765), dtype=torch.float32)
+            br = torch.tensor(_values(n * n, 2766), dtype=torch.float32)
+            bi = torch.tensor(_values(n * n, 2767), dtype=torch.float32)
+            a = torch.complex(ar, ai).reshape(n, n).T.contiguous()
+            b = torch.complex(br, bi).reshape(n, n).T.contiguous()
+            ref_a, ref_b = a.to(torch.complex128), b.to(torch.complex128)
+        else:
+            a = torch.tensor(_values(n * n, 2764), dtype=torch.float32).reshape(n, n).T.contiguous()
+            b = torch.tensor(_values(n * n, 2765), dtype=torch.float32).reshape(n, n).T.contiguous()
+            ref_a, ref_b = a.double(), b.double()
+        out = torch.empty((n, n), dtype=dtype)
+        expected = torch.matmul(ref_a, ref_b)
+
+        def op():
+            return torch.matmul(a, b, out=out)
+
+        def check():
+            got = op().to(expected.dtype)
+            return float(((got - expected).abs() / expected.abs().clamp(min=1.0)).max())
+
+        elem_bytes = 8 if complex_dtype else 4
+        return op, check, n * n * elem_bytes, ["torch.matmul(out=...) into a reused caller-owned output"]
     if kind == "decode_projection":
         din, dout, length = p["in"], p["out"], p["len"]
         # Same logical x (in, len) and W (in, out) as the Rust arms; PyTorch's
@@ -396,7 +424,7 @@ def run_torch(case, threads, config, correctness_only):
     torch.set_num_threads(threads)
     op, check, retained, timer = torch_case(case)
     error = check()
-    tol = 1e-4 if case["dtype"] == "f32" else 1e-10
+    tol = 1e-4 if case["dtype"] in ("f32", "c32") else 1e-10
     if case["kind"] == "small_grad_trace":
         # The check is a finite-difference gradient test; its noise floor is ~1e-10 at n=16
         # (eigh). The Rust arm checks the same gradient against 1e-5 with its own step.
