@@ -298,11 +298,12 @@ class PerfIssueSuiteTest(unittest.TestCase):
         cpu = {i for c in gen.generate_cases() for i in c["issues"]}
         gpu = {i for c in gen.generate_gpu_cases() for i in c["issues"]}
         self.assertTrue({"#1992", "#2003", "#1995", "#1900", "#1615", "#2007", "#1803", "#1990",
-                         "#2006", "#1885", "#1975", "#1976", "#2008"} <= cpu)
+                         "#2006", "#1885", "#1975", "#1976", "#2008",
+                         "#2764", "#2979", "#2964", "#2922"} <= cpu)
         self.assertEqual(gpu, {"#2436", "#2440", "#2445", "#2009", "#1887", "#1885", "#2078", "#2079", "#2080", "#2081",
                                "#2082", "#2083", "#1924", "#1839", "#1849", "#1846", "#1852",
                                "#1923", "#1898", "#1873", "#1805", "#1949", "#1925", "#1720", "#2192", "#2204", "#2195", "#2193", "#2197",
-                               "#2636", "#2637"})
+                               "#2636", "#2637", "#3015", "#3019", "#2998", "#3010"})
         einsum = (ROOT / "benchmarks/cpu/einsum.yaml").read_text()
         for name in gen.einsum_instances():
             self.assertIn(name, einsum)

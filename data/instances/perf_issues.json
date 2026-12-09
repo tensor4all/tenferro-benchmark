@@ -18228,5 +18228,525 @@
   ],
   "regime": "throughput",
   "size_elements": 65536
+ },
+ {
+  "id": "gemm_f32_mm256_t1",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "f32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "gemm_f32_mm256_t1_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "f32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "gemm_f32_mm256_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "gemm_f32_mm256_t4",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "f32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "gemm_f32_mm256_t4_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "f32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "gemm_f32_mm256_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "gemm_c32_mm256_t1",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "c32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "gemm_c32_mm256_t1_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "c32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "gemm_c32_mm256_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "gemm_c32_mm256_t4",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "c32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "gemm_c32_mm256_t4_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "c32",
+  "params": {
+   "n": 256,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [256, 256] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 256x256x256 throughput GEMM exercising the f32/c32 L1 plan table and direct faer replay. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "gemm_c32_mm256_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "throughput",
+  "size_elements": 65536,
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "dot_general_l1_f32_mm16_t1",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "f32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "dot_general_l1_f32_mm16_t1_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "f32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "dot_general_l1_f32_mm16_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "dot_general_l1_f32_mm16_t4",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "f32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   4
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "dot_general_l1_f32_mm16_t4_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "f32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "f32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in f32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "dot_general_l1_f32_mm16_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "dot_general_l1_c32_mm16_t1",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "c32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "dot_general_l1_c32_mm16_t1_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "c32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(1); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 1-thread target on the serial L1-plan / direct faer GEMM replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "dot_general_l1_c32_mm16_t1",
+  "thread_counts": [
+   1
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "dot_general_l1_c32_mm16_t4",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "dot-general-into",
+  "backend": "tenferro-rs",
+  "dtype": "c32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "dot-general-into",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "thread_counts": [
+   4
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "dot-general-into"
+ },
+ {
+  "id": "dot_general_l1_c32_mm16_t4_pytorch",
+  "issues": [
+   "#2764",
+   "#2979",
+   "#2964",
+   "#2922"
+  ],
+  "kind": "gemm_l1_plan",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "c32",
+  "params": {
+   "n": 16,
+   "kind": "gemm_l1_plan",
+   "arm": "pytorch",
+   "dtype": "c32"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "zen5-cpu",
+   "amd-cpu",
+   "mac-cpu"
+  ],
+  "intent": "tenferro-rs #2764 / #2979 / #2964 / #2922 (tenferro-benchmark #589): rank-2 dot_general (C = A x B) in c32 with reused column-major [16, 16] operands and a caller-owned output via dot_general_read_into on CpuEngine::with_threads(4); 16x16x16 small-call latency arm watching per-call L1 plan hit and dispatch overhead. 4-thread control alongside the 1-thread serial faer replay path. Reference arm: pytorch-cpu torch.matmul(..., out=...) on identical logical operands (torch float32 / complex64). Fixtures, engine/session, operands, output preallocation and correctness checks are outside timing.",
+  "reference_for": "dot_general_l1_c32_mm16_t4",
+  "thread_counts": [
+   4
+  ],
+  "regime": "latency",
+  "size_elements": 256,
+  "execution_path": "pytorch"
  }
 ]

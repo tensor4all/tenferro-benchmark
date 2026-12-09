@@ -71,12 +71,160 @@ def fixture(case, device):
                 torch.testing.assert_close(q @ r, a, rtol=1e-10, atol=1e-10)
                 torch.testing.assert_close(q.T @ q, torch.eye(n,device=device,dtype=a.dtype), rtol=1e-10, atol=1e-10)
             return op, check, 2*n*n*8
+    if kind == 'high_rank_permute':
+        rank, dim = int(p['rank']), int(p['dim'])
+        elements = dim ** rank
+        shape = [dim] * rank
+        perm = tuple(reversed(range(rank)))
+        x = values(elements, 3015, torch.float64).reshape(shape)
+        op = lambda: x.permute(perm).contiguous()
+        def check(out):
+            if tuple(out.shape) != tuple(shape):
+                raise AssertionError(f'high_rank_permute shape {tuple(out.shape)} != {tuple(shape)}')
+            if not out.is_contiguous():
+                raise AssertionError('high_rank_permute output is not contiguous')
+            ref = x.permute(perm)
+            # Check corners and strided probes without materializing a second full copy.
+            flat_out = out.reshape(-1)
+            probes = [0, elements - 1]
+            stride = 1
+            for _ in range(rank):
+                if stride < elements:
+                    probes.append(stride)
+                stride *= dim
+            step = max(elements // 64, 1)
+            for t in range(64):
+                probes.append((t * step) % elements)
+            for out_idx in probes:
+                idx = []
+                rem = out_idx
+                for _ in range(rank):
+                    idx.append(rem % dim)
+                    rem //= dim
+                idx.reverse()
+                torch.testing.assert_close(flat_out[out_idx], ref[tuple(idx)], rtol=1e-12, atol=1e-12)
+        return op, check, elements * 8
+    if kind == 'cutensor_workspace_borrow':
+        n = int(p['n'])
+        complex_dtype = case['dtype'] == 'c64'
+        if complex_dtype:
+            ar = values(n * n, 2998, torch.float64)
+            ai = values(n * n, 2999, torch.float64)
+            br = values(n * n, 3000, torch.float64)
+            bi = values(n * n, 3001, torch.float64)
+            a = torch.complex(ar, ai).reshape(n, n).T.contiguous()
+            b = torch.complex(br, bi).reshape(n, n).T.contiguous()
+            elem_bytes = 16
+        else:
+            a = values(n * n, 2998, torch.float64).reshape(n, n).T.contiguous()
+            b = values(n * n, 2999, torch.float64).reshape(n, n).T.contiguous()
+            elem_bytes = 8
+        op = lambda: torch.matmul(a, b)
+        ah, bh = a.cpu(), b.cpu()
+        probes = [((t * 37) % n, (t * 91) % n) for t in range(min(64, n * n))]
+        expected = [torch.dot(ah[i], bh[:, j]) for i, j in probes]
+        def check(out):
+            got = out.cpu()
+            for (i, j), exp in zip(probes, expected):
+                torch.testing.assert_close(got[i, j], exp, rtol=1e-10, atol=1e-10)
+        return op, check, n * n * elem_bytes
+    if kind == 'cutensor_workspace_retention':
+        shapes = [int(n) for n in p['shapes']]
+        complex_dtype = case['dtype'] == 'c64'
+        elem_bytes = 16 if complex_dtype else 8
+        def run_shape(idx, n):
+            seed = 3010 + idx * 4
+            if complex_dtype:
+                ar = values(n * n, seed, torch.float64)
+                ai = values(n * n, seed + 1, torch.float64)
+                br = values(n * n, seed + 2, torch.float64)
+                bi = values(n * n, seed + 3, torch.float64)
+                a = torch.complex(ar, ai).reshape(n, n).T.contiguous()
+                b = torch.complex(br, bi).reshape(n, n).T.contiguous()
+            else:
+                a = values(n * n, seed, torch.float64).reshape(n, n).T.contiguous()
+                b = values(n * n, seed + 1, torch.float64).reshape(n, n).T.contiguous()
+            out = torch.matmul(a, b)
+            return a, b, out
+        def op():
+            # Returns the last shape's output for fixture smoke tests.
+            last = None
+            for idx, n in enumerate(shapes):
+                a, b, out = run_shape(idx, n)
+                last = (a, b, out)
+            return last[2]
+        def check(out):
+            n = shapes[-1]
+            a, b, _ = run_shape(len(shapes) - 1, n)
+            ah, bh, gh = a.cpu(), b.cpu(), out.cpu()
+            for t in range(min(16, n * n)):
+                i, j = (t * 37) % n, (t * 91) % n
+                torch.testing.assert_close(gh[i, j], torch.dot(ah[i], bh[:, j]), rtol=1e-10, atol=1e-10)
+        return op, check, max(shapes) ** 2 * elem_bytes
     raise ValueError(f'unsupported CUDA reference kind: {kind}')
+
+
+def _run_cutensor_workspace_retention(case, device):
+    import torch
+    p = case['params']
+    shapes = [int(n) for n in p['shapes']]
+    complex_dtype = case['dtype'] == 'c64'
+    dev = f'cuda:{device}'
+
+    def vals(n, seed):
+        i = torch.arange(n, dtype=torch.int64, device=dev)
+        return (((i * 2654435761 + seed * 97) % 2001).to(torch.float64) / 1000 - 1) * 0.5
+
+    torch.cuda.synchronize(device)
+    torch.cuda.reset_peak_memory_stats(device)
+    allocated_start = int(torch.cuda.memory_allocated(device))
+    per_cycle = []
+    for idx, n in enumerate(shapes):
+        seed = 3010 + idx * 4
+        if complex_dtype:
+            a = torch.complex(vals(n * n, seed), vals(n * n, seed + 1)).reshape(n, n).T.contiguous()
+            b = torch.complex(vals(n * n, seed + 2), vals(n * n, seed + 3)).reshape(n, n).T.contiguous()
+        else:
+            a = vals(n * n, seed).reshape(n, n).T.contiguous()
+            b = vals(n * n, seed + 1).reshape(n, n).T.contiguous()
+        out = torch.matmul(a, b)
+        torch.cuda.synchronize(device)
+        peak_bytes = int(torch.cuda.max_memory_allocated(device))
+        ah, bh, gh = a.cpu(), b.cpu(), out.cpu()
+        for t in range(min(16, n * n)):
+            i, j = (t * 37) % n, (t * 91) % n
+            torch.testing.assert_close(gh[i, j], torch.dot(ah[i], bh[:, j]), rtol=1e-10, atol=1e-10)
+        del out, a, b, ah, bh, gh
+        torch.cuda.synchronize(device)
+        after_bytes = int(torch.cuda.memory_allocated(device))
+        per_cycle.append(dict(
+            shape=n,
+            max_memory_allocated_bytes=peak_bytes,
+            memory_allocated_after_shape_bytes=after_bytes,
+            retained_bytes=after_bytes - allocated_start,
+        ))
+    peak_allocated = int(torch.cuda.max_memory_allocated(device))
+    allocated_after_drop = int(torch.cuda.memory_allocated(device))
+    return dict(
+        correctness_status='passed',
+        samples=[],
+        execution_path='pytorch',
+        scope=dict(timer=[], outside_timer=['everything (a state diagnostic, no timing)']),
+        dtype=case['dtype'],
+        shapes_count=len(shapes),
+        allocated_bytes_start=allocated_start,
+        peak_allocated_bytes=peak_allocated,
+        allocated_bytes_after_drop=allocated_after_drop,
+        retained_bytes_after_drop=allocated_after_drop - allocated_start,
+        per_cycle=per_cycle,
+    )
 
 
 def run(case, config, correctness_only=False, device=0):
     import torch
     torch.cuda.set_device(device)
+    if case.get('measurement_scope') == 'state_diagnostic' and case['kind'] == 'cutensor_workspace_retention':
+        return _run_cutensor_workspace_retention(case, device)
     op, check, retained_bytes = fixture(case, f'cuda:{device}')
     first = op()  # Explicit lazy initialization even with zero warmups.
     check(first)

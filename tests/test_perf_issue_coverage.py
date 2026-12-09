@@ -321,3 +321,77 @@ class PerfIssueCoverageTest(unittest.TestCase):
                 {case_id for case_id, case in cases.items() if issue in case["issues"]},
                 set(generated),
             )
+
+    def test_gemm_l1_f32_c32_cases_record_2764_and_controls(self):
+        rows = gen.gemm_l1_f32_c32_cases()
+        by_id = {row["id"]: row for row in rows}
+        self.assertEqual(len(by_id), 16)
+        for required in (
+            "gemm_f32_mm256_t1",
+            "gemm_c32_mm256_t1",
+            "dot_general_l1_f32_mm16_t1",
+            "dot_general_l1_c32_mm16_t1",
+        ):
+            self.assertIn(required, by_id)
+            self.assertEqual(by_id[required]["thread_counts"], [1])
+            self.assertIn(f"{required}_pytorch", by_id)
+            self.assertEqual(by_id[f"{required}_pytorch"]["reference_for"], required)
+        for row in rows:
+            self.assertEqual(row["kind"], "gemm_l1_plan")
+            self.assertEqual(set(row["issues"]), {"#2764", "#2979", "#2964", "#2922"})
+            self.assertIn("#589", row["intent"])
+            expected_regime = "throughput" if row["params"]["n"] == 256 else "latency"
+            self.assertEqual(row["regime"], expected_regime)
+            if row["backend"] == "pytorch-cpu":
+                self.assertIn(row["reference_for"], by_id)
+            else:
+                self.assertNotIn("reference_for", row)
+        cases = entries("data/instances/perf_issues.json")
+        self.assertEqual(
+            {case_id for case_id, case in cases.items() if "#2764" in case["issues"]},
+            set(by_id),
+        )
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from benchmark_perf_issues import torch_case
+        for cid in ("dot_general_l1_f32_mm16_t1_pytorch", "dot_general_l1_c32_mm16_t1_pytorch"):
+            op, check, retained, _ = torch_case(by_id[cid])
+            self.assertLess(check(), 1e-4)
+            out = op()
+            self.assertEqual(retained, out.numel() * out.element_size())
+
+    def test_high_rank_permute_and_cutensor_workspace_cases(self):
+        perm_rows = gen.gpu_high_rank_permute_cases(("nvidia-gpu",))
+        self.assertEqual(
+            {row["id"] for row in perm_rows},
+            {"permute_reverse_25d_2_f64", "permute_reverse_25d_2_f64_pytorch"},
+        )
+        for row in perm_rows:
+            self.assertEqual(row["kind"], "high_rank_permute")
+            self.assertEqual(row["regime"], "throughput")
+            self.assertEqual(row["size_elements"], 1 << 25)
+            self.assertEqual((row["params"]["rank"], row["params"]["dim"]), (25, 2))
+            self.assertEqual(set(row["issues"]), {"#3015", "#3019"})
+            self.assertIn("#590", row["intent"])
+        ws_rows = gen.gpu_cutensor_workspace_cases(("nvidia-gpu",))
+        ws_by_id = {row["id"]: row for row in ws_rows}
+        self.assertIn("cutensor_workspace_borrow_f64_n512", ws_by_id)
+        self.assertIn("cutensor_workspace_retention_f64_shapes", ws_by_id)
+        self.assertEqual(len(ws_by_id), 8)
+        for row in ws_rows:
+            self.assertEqual(set(row["issues"]), {"#2998", "#3010"})
+            self.assertIn("#591", row["intent"])
+            self.assertEqual(row["regime"], "latency")
+            if row["kind"] == "cutensor_workspace_retention":
+                self.assertEqual(row["measurement_scope"], "state_diagnostic")
+            else:
+                self.assertEqual(row["measurement_scope"], "steady_state")
+        cases = entries("data/instances/gpu_perf_issues.json")
+        for issue, generated in (
+            ("#3015", [row["id"] for row in perm_rows]),
+            ("#2998", [row["id"] for row in ws_rows]),
+        ):
+            self.assertEqual(
+                {case_id for case_id, case in cases.items() if issue in case["issues"]},
+                set(generated),
+            )

@@ -4839,5 +4839,274 @@
   "regime": "throughput",
   "execution_path": "merged-narrow",
   "size_elements": 1048576
+ },
+ {
+  "id": "permute_reverse_25d_2_f64",
+  "issues": [
+   "#3015",
+   "#3019"
+  ],
+  "kind": "high_rank_permute",
+  "arm": "transpose",
+  "backend": "tenferro-cuda",
+  "dtype": "f64",
+  "params": {
+   "rank": 25,
+   "dim": 2,
+   "kind": "high_rank_permute",
+   "arm": "transpose",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #3015 / #3019 (tenferro-benchmark #590): materialize a rank-25 axis-reversed [2; 25] f64 CUDA tensor (2^25 elements = 256 MiB per operand, perm = [24, ..., 0]) through public TensorStructural::transpose. Rank 25 exceeds the former hard-coded VENDOR_PERMUTATION_MAX_RANK = 24 gate so coalesced high-rank views route to cutensorPermute (up to MAX_TENSOR_MODES) instead of the slower catalogue device-geometry fallback. Reference arm: pytorch-cuda x.permute(...).contiguous() on the identical logical tensor. Fixtures, H2D upload, engine/plan initialization and verification stay outside timing; intrinsic output allocation and batch-edge device synchronization stay inside. Throughput regime (byte-bound materialization).",
+  "regime": "throughput",
+  "execution_path": "transpose",
+  "size_elements": 33554432
+ },
+ {
+  "id": "permute_reverse_25d_2_f64_pytorch",
+  "issues": [
+   "#3015",
+   "#3019"
+  ],
+  "kind": "high_rank_permute",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "f64",
+  "params": {
+   "rank": 25,
+   "dim": 2,
+   "kind": "high_rank_permute",
+   "arm": "pytorch",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #3015 / #3019 (tenferro-benchmark #590): materialize a rank-25 axis-reversed [2; 25] f64 CUDA tensor (2^25 elements = 256 MiB per operand, perm = [24, ..., 0]) through public TensorStructural::transpose. Rank 25 exceeds the former hard-coded VENDOR_PERMUTATION_MAX_RANK = 24 gate so coalesced high-rank views route to cutensorPermute (up to MAX_TENSOR_MODES) instead of the slower catalogue device-geometry fallback. Reference arm: pytorch-cuda x.permute(...).contiguous() on the identical logical tensor. Fixtures, H2D upload, engine/plan initialization and verification stay outside timing; intrinsic output allocation and batch-edge device synchronization stay inside. Throughput regime (byte-bound materialization).",
+  "reference_for": "permute_reverse_25d_2_f64",
+  "regime": "throughput",
+  "execution_path": "pytorch",
+  "size_elements": 33554432
+ },
+ {
+  "id": "cutensor_workspace_borrow_f64_n512",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_borrow",
+  "arm": "dot-general",
+  "backend": "tenferro-cuda",
+  "dtype": "f64",
+  "params": {
+   "n": 512,
+   "kind": "cutensor_workspace_borrow",
+   "arm": "dot-general",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): repeated 512x512x512 f64 cuTENSOR contraction (dot_general) on one CUDA handle. #3010 replaced the handle-retained contraction workspace with a per-call borrowed workspace (one pooled allocation plus stream-ordered cuMemFreeAsync per launch); this latency companion watches that per-call borrow/release overhead against pytorch-cuda torch.matmul, with c64 as the complex64 user-workload control. Fixtures, H2D upload, engine/plan initialization and correctness checks are outside timing; batch-edge device synchronization is inside. Latency regime (per-call dispatch overhead, not GEMM throughput).",
+  "regime": "latency",
+  "execution_path": "dot-general"
+ },
+ {
+  "id": "cutensor_workspace_borrow_f64_n512_pytorch",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_borrow",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "f64",
+  "params": {
+   "n": 512,
+   "kind": "cutensor_workspace_borrow",
+   "arm": "pytorch",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): repeated 512x512x512 f64 cuTENSOR contraction (dot_general) on one CUDA handle. #3010 replaced the handle-retained contraction workspace with a per-call borrowed workspace (one pooled allocation plus stream-ordered cuMemFreeAsync per launch); this latency companion watches that per-call borrow/release overhead against pytorch-cuda torch.matmul, with c64 as the complex64 user-workload control. Fixtures, H2D upload, engine/plan initialization and correctness checks are outside timing; batch-edge device synchronization is inside. Latency regime (per-call dispatch overhead, not GEMM throughput).",
+  "reference_for": "cutensor_workspace_borrow_f64_n512",
+  "regime": "latency",
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "cutensor_workspace_retention_f64_shapes",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_retention",
+  "arm": "distinct-shapes",
+  "backend": "tenferro-cuda",
+  "dtype": "f64",
+  "params": {
+   "shapes": [
+    256,
+    512,
+    768,
+    1024
+   ],
+   "kind": "cutensor_workspace_retention",
+   "arm": "distinct-shapes",
+   "dtype": "f64"
+  },
+  "measurement_scope": "state_diagnostic",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): sequence of distinct 2-D square f64 cuTENSOR contractions (shapes [256, 512, 768, 1024]) on one CUDA handle, exercising handle-wide workspace retention vs per-call borrow/release (#3010) with c64 as the complex64 user-workload control. State diagnostic (bytes counter, no timing): records external device memory before, at peak, and after dropping outputs (driver free/used bytes for tenferro-cuda; torch.cuda.max_memory_allocated / memory_allocated for pytorch-cuda).",
+  "regime": "latency",
+  "execution_path": "distinct-shapes"
+ },
+ {
+  "id": "cutensor_workspace_retention_f64_shapes_pytorch",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_retention",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "f64",
+  "params": {
+   "shapes": [
+    256,
+    512,
+    768,
+    1024
+   ],
+   "kind": "cutensor_workspace_retention",
+   "arm": "pytorch",
+   "dtype": "f64"
+  },
+  "measurement_scope": "state_diagnostic",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): sequence of distinct 2-D square f64 cuTENSOR contractions (shapes [256, 512, 768, 1024]) on one CUDA handle, exercising handle-wide workspace retention vs per-call borrow/release (#3010) with c64 as the complex64 user-workload control. State diagnostic (bytes counter, no timing): records external device memory before, at peak, and after dropping outputs (driver free/used bytes for tenferro-cuda; torch.cuda.max_memory_allocated / memory_allocated for pytorch-cuda).",
+  "reference_for": "cutensor_workspace_retention_f64_shapes",
+  "regime": "latency",
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "cutensor_workspace_borrow_c64_n512",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_borrow",
+  "arm": "dot-general",
+  "backend": "tenferro-cuda",
+  "dtype": "c64",
+  "params": {
+   "n": 512,
+   "kind": "cutensor_workspace_borrow",
+   "arm": "dot-general",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): repeated 512x512x512 c64 cuTENSOR contraction (dot_general) on one CUDA handle. #3010 replaced the handle-retained contraction workspace with a per-call borrowed workspace (one pooled allocation plus stream-ordered cuMemFreeAsync per launch); this latency companion watches that per-call borrow/release overhead against pytorch-cuda torch.matmul, with c64 as the complex64 user-workload control. Fixtures, H2D upload, engine/plan initialization and correctness checks are outside timing; batch-edge device synchronization is inside. Latency regime (per-call dispatch overhead, not GEMM throughput).",
+  "regime": "latency",
+  "execution_path": "dot-general"
+ },
+ {
+  "id": "cutensor_workspace_borrow_c64_n512_pytorch",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_borrow",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "c64",
+  "params": {
+   "n": 512,
+   "kind": "cutensor_workspace_borrow",
+   "arm": "pytorch",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): repeated 512x512x512 c64 cuTENSOR contraction (dot_general) on one CUDA handle. #3010 replaced the handle-retained contraction workspace with a per-call borrowed workspace (one pooled allocation plus stream-ordered cuMemFreeAsync per launch); this latency companion watches that per-call borrow/release overhead against pytorch-cuda torch.matmul, with c64 as the complex64 user-workload control. Fixtures, H2D upload, engine/plan initialization and correctness checks are outside timing; batch-edge device synchronization is inside. Latency regime (per-call dispatch overhead, not GEMM throughput).",
+  "reference_for": "cutensor_workspace_borrow_c64_n512",
+  "regime": "latency",
+  "execution_path": "pytorch"
+ },
+ {
+  "id": "cutensor_workspace_retention_c64_shapes",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_retention",
+  "arm": "distinct-shapes",
+  "backend": "tenferro-cuda",
+  "dtype": "c64",
+  "params": {
+   "shapes": [
+    256,
+    512,
+    768,
+    1024
+   ],
+   "kind": "cutensor_workspace_retention",
+   "arm": "distinct-shapes",
+   "dtype": "c64"
+  },
+  "measurement_scope": "state_diagnostic",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): sequence of distinct 2-D square c64 cuTENSOR contractions (shapes [256, 512, 768, 1024]) on one CUDA handle, exercising handle-wide workspace retention vs per-call borrow/release (#3010) with c64 as the complex64 user-workload control. State diagnostic (bytes counter, no timing): records external device memory before, at peak, and after dropping outputs (driver free/used bytes for tenferro-cuda; torch.cuda.max_memory_allocated / memory_allocated for pytorch-cuda).",
+  "regime": "latency",
+  "execution_path": "distinct-shapes"
+ },
+ {
+  "id": "cutensor_workspace_retention_c64_shapes_pytorch",
+  "issues": [
+   "#2998",
+   "#3010"
+  ],
+  "kind": "cutensor_workspace_retention",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "c64",
+  "params": {
+   "shapes": [
+    256,
+    512,
+    768,
+    1024
+   ],
+   "kind": "cutensor_workspace_retention",
+   "arm": "pytorch",
+   "dtype": "c64"
+  },
+  "measurement_scope": "state_diagnostic",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #2998 / #3010 (tenferro-benchmark #591): sequence of distinct 2-D square c64 cuTENSOR contractions (shapes [256, 512, 768, 1024]) on one CUDA handle, exercising handle-wide workspace retention vs per-call borrow/release (#3010) with c64 as the complex64 user-workload control. State diagnostic (bytes counter, no timing): records external device memory before, at peak, and after dropping outputs (driver free/used bytes for tenferro-cuda; torch.cuda.max_memory_allocated / memory_allocated for pytorch-cuda).",
+  "reference_for": "cutensor_workspace_retention_c64_shapes",
+  "regime": "latency",
+  "execution_path": "pytorch"
  }
 ]
