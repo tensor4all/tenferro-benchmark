@@ -1,0 +1,2470 @@
+{
+  "schema_version": 2,
+  "target_profile": "ryzen-9955hx-cpu",
+  "suite_id": "cpu/session_matrix",
+  "timestamp": "2026-12-10T06:03:20Z",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+    "host": "6c2ecdadd8ff",
+    "threads": [
+      1,
+      4,
+      8
+    ]
+  },
+  "unit": "ns",
+  "rows": [
+    {
+      "case": "bdot_c64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 54917.8125,
+      "iqr": 111.78125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 16119.307692307691,
+      "iqr": 155.56410256410163,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 9694.387096774193,
+      "iqr": 66.65322580645079,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 39483.95652173913,
+      "iqr": 68.84782608695241,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 11491.5,
+      "iqr": 51.198529411765776,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 7221.486842105263,
+      "iqr": 104.21710526315837,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 54850.1875,
+      "iqr": 193.125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 16145.630434782608,
+      "iqr": 81.34782608695605,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 9739.75,
+      "iqr": 169.296875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 37936.875,
+      "iqr": 150.68750000000728,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 11454.073529411764,
+      "iqr": 85.08823529411711,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_c64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 7156.986486486487,
+      "iqr": 200.79729729729752,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_canonical_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 15139.452830188678,
+      "iqr": 71.16981132075671,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_canonical_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 6132.336633663366,
+      "iqr": 96.16831683168311,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_canonical_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4442.9320388349515,
+      "iqr": 50.441747572815984,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_canonical_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 15802.351851851852,
+      "iqr": 49.074074074072996,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_canonical_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 6120.058823529412,
+      "iqr": 19.55392156862763,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_canonical_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4456.3,
+      "iqr": 43.850000000000364,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 10398.034482758621,
+      "iqr": 66.84482758620652,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4785.25,
+      "iqr": 194.74374999999964,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3704.472222222222,
+      "iqr": 59.208333333333485,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_backend-outer-min-items-4096",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_backend-outer-min-items-4096",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_backend-outer-min-items-4096",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-outer-parallel",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-outer-parallel",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-outer-parallel",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-provider-items",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-provider-items",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-provider-items",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-sequential",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-sequential",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-sequential",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-whole-batch-vendor",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-whole-batch-vendor",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_forced-whole-batch-vendor",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_scoped-outer-min-items-4096",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_scoped-outer-min-items-4096",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_alloc_scoped-outer-min-items-4096",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 11033.246376811594,
+      "iqr": 34.48550724637607,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4717.08988764045,
+      "iqr": 23.18539325842721,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3731.586956521739,
+      "iqr": 34.24456521739148,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_backend-outer-min-items-4096",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_backend-outer-min-items-4096",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_backend-outer-min-items-4096",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-outer-parallel",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-outer-parallel",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-outer-parallel",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-provider-items",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-provider-items",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-provider-items",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-sequential",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-sequential",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-sequential",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-whole-batch-vendor",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-whole-batch-vendor",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_forced-whole-batch-vendor",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_scoped-outer-min-items-4096",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_scoped-outer-min-items-4096",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_direct_into_scoped-outer-min-items-4096",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 14720.87037037037,
+      "iqr": 53.138888888890506,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 5616.531914893617,
+      "iqr": 89.57978723404267,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4221.899082568807,
+      "iqr": 58.449541284404404,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 13524.133333333333,
+      "iqr": 37.3166666666657,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 5459.447916666667,
+      "iqr": 29.47395833333394,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4098.712871287129,
+      "iqr": 30.311881188118605,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b16_m64n64k64_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 79321.83333333333,
+      "iqr": 319.79166666668607,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b16_m64n64k64_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 57038.73333333333,
+      "iqr": 1116.0666666666657,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b16_m64n64k64_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 49461.3125,
+      "iqr": 1072.65625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b16_m64n64k64_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 66189.66666666667,
+      "iqr": 8238.874999999993,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b16_m64n64k64_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 58365.5625,
+      "iqr": 1073.90625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b16_m64n64k64_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 49621.05882352941,
+      "iqr": 597.8823529411748,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b256_m4n4k4_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 3096.6331658291456,
+      "iqr": 18.27386934673359,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b256_m4n4k4_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 3692.5227272727275,
+      "iqr": 29.826704545454504,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b256_m4n4k4_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3243.959731543624,
+      "iqr": 14.72818791946247,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b256_m4n4k4_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 2977.8504672897197,
+      "iqr": 14.184579439252047,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b256_m4n4k4_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 3358.4949494949497,
+      "iqr": 13.565656565656809,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b256_m4n4k4_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3319.796875,
+      "iqr": 29.40625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b320_m4n4k4_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 3622.13125,
+      "iqr": 29.400000000000546,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b320_m4n4k4_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 3773.587912087912,
+      "iqr": 25.324175824175654,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b320_m4n4k4_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3932.5416666666665,
+      "iqr": 20.77083333333303,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b320_m4n4k4_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 3791.1754385964914,
+      "iqr": 14.02192982456154,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b320_m4n4k4_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 3719.233695652174,
+      "iqr": 18.10597826086996,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b320_m4n4k4_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3863.8907103825136,
+      "iqr": 25.980874316939662,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b4096_m4n4k4_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 42745.0,
+      "iqr": 186.125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b4096_m4n4k4_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 15521.846153846154,
+      "iqr": 418.9538461538468,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b4096_m4n4k4_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 11906.541176470588,
+      "iqr": 193.36470588235352,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b4096_m4n4k4_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 41205.36363636364,
+      "iqr": 97.6818181818162,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b4096_m4n4k4_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 11885.857142857143,
+      "iqr": 142.20408163265347,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b4096_m4n4k4_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 7684.2830188679245,
+      "iqr": 57.47169811320782,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m16n16k16_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 8541.765432098766,
+      "iqr": 51.6543209876545,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m16n16k16_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4222.583333333333,
+      "iqr": 23.842592592592155,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m16n16k16_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3524.095238095238,
+      "iqr": 49.02380952380963,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m16n16k16_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 9915.888888888889,
+      "iqr": 37.49999999999818,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m16n16k16_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4582.9384615384615,
+      "iqr": 26.007692307692196,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m16n16k16_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3653.8359375,
+      "iqr": 32.171875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m32n32k32_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 36060.52631578947,
+      "iqr": 1638.8947368420995,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m32n32k32_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 48128.294117647056,
+      "iqr": 548.382352941182,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m32n32k32_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 49442.5,
+      "iqr": 1196.28125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m32n32k32_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 36127.608695652176,
+      "iqr": 246.97826086956047,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m32n32k32_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 43381.705882352944,
+      "iqr": 4561.235294117643,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m32n32k32_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 46626.64705882353,
+      "iqr": 6335.735294117643,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1356.0840336134454,
+      "iqr": 10.805322128851458,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 1514.3216783216783,
+      "iqr": 10.17657342657344,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 1543.490990990991,
+      "iqr": 16.47297297297291,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_backend-lane-min-work-0",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_backend-lane-min-work-0",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_backend-lane-min-work-0",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_scoped-lane-min-work-0",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_scoped-lane-min-work-0",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_alloc_scoped-lane-min-work-0",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1425.1278195488721,
+      "iqr": 7.853383458646704,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 1526.9692307692308,
+      "iqr": 6.041538461538494,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 1558.5033333333333,
+      "iqr": 8.566666666666833,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_backend-lane-min-work-0",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_backend-lane-min-work-0",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_backend-lane-min-work-0",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_scoped-lane-min-work-0",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_scoped-lane-min-work-0",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m4n4k4_direct_into_scoped-lane-min-work-0",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "the batch-policy API was removed in tenferro-rs #2004; only the compiled backend's default policy is expressible"
+    },
+    {
+      "case": "bdot_f64_b64_m64n1k64_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 25048.885714285716,
+      "iqr": 187.91428571428696,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m64n1k64_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 6875.714285714285,
+      "iqr": 95.63265306122503,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m64n1k64_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4738.846153846154,
+      "iqr": 43.31538461538457,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m64n1k64_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 36514.53846153846,
+      "iqr": 165.86538461538294,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m64n1k64_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 8319.222222222223,
+      "iqr": 26.883333333333212,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m64n1k64_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 6587.778947368421,
+      "iqr": 81.73157894736869,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m8n8k8_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 4442.12,
+      "iqr": 27.088000000000648,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m8n8k8_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 3262.2457627118642,
+      "iqr": 23.432203389830647,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m8n8k8_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3287.7763157894738,
+      "iqr": 26.5,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m8n8k8_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 3011.7398843930637,
+      "iqr": 12.572254335260368,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m8n8k8_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 2843.5,
+      "iqr": 27.940721649484658,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "bdot_f64_b64_m8n8k8_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 2873.9171270718234,
+      "iqr": 19.314917127071567,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 12843.2,
+      "iqr": 138.9499999999989,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 5717.291666666667,
+      "iqr": 97.34027777777737,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_direct_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4642.766233766234,
+      "iqr": 42.48051948051943,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 10514.220588235294,
+      "iqr": 40.0,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4894.425531914893,
+      "iqr": 25.57978723404267,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_direct_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3903.412844036697,
+      "iqr": 156.53669724770634,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 14980.5,
+      "iqr": 68.55208333333212,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 6653.840579710145,
+      "iqr": 47.70289855072497,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_strided_alloc_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 5258.681818181818,
+      "iqr": 101.84848484848499,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 13990.88679245283,
+      "iqr": 58.60377358490405,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 5830.068181818182,
+      "iqr": 61.42613636363603,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "beinsum_f64_b1024_m4n4k4_strided_into_auto",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4546.479166666667,
+      "iqr": 135.88020833333303,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "chain3_f64_n4_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 11907.82,
+      "iqr": 84.94999999999891,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "chain3_f64_n4_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 12305.632653061224,
+      "iqr": 110.62244897959135,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "chain3_f64_n4_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 12360.365853658537,
+      "iqr": 67.207317073171,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "chain3_f64_n64_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 22210.130434782608,
+      "iqr": 136.08695652174356,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "chain3_f64_n64_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 21361.458333333332,
+      "iqr": 131.29166666667152,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "chain3_f64_n64_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 20862.055555555555,
+      "iqr": 320.05555555555475,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_cold_len128_einsum3_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 4049.8125,
+      "iqr": 61.9140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_cold_len128_einsum3_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4983.2890625,
+      "iqr": 329.95703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_cold_len128_einsum3_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 4820.328125,
+      "iqr": 287.13671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_fixed_len128_einsum3_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 4167.1484375,
+      "iqr": 64.8515625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_fixed_len128_einsum3_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4782.0546875,
+      "iqr": 243.19140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_fixed_len128_einsum3_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 5200.1875,
+      "iqr": 201.66796875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_fresh_len128_einsum3_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 17218.7578125,
+      "iqr": 305.0625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_fresh_len128_einsum3_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 18054.3125,
+      "iqr": 243.54296875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_fresh_len128_einsum3_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 17733.3984375,
+      "iqr": 286.51953125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_mixed_len128_einsum3_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 4015.375,
+      "iqr": 118.421875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_mixed_len128_einsum3_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 4759.8203125,
+      "iqr": 326.44140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_mixed_len128_einsum3_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 5050.6796875,
+      "iqr": 66.53125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_strides_len128_einsum3_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 5240.3359375,
+      "iqr": 58.234375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_strides_len128_einsum3_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 5740.421875,
+      "iqr": 182.56640625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_strides_len128_einsum3_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 5717.796875,
+      "iqr": 266.20703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_thrash_len128_einsum3_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 15755.84375,
+      "iqr": 49.89453125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_thrash_len128_einsum3_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 16609.953125,
+      "iqr": 337.51171875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "eager_stream_f64_thrash_len128_einsum3_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 16834.515625,
+      "iqr": 127.3125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m256n256_dot_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 13932.295081967213,
+      "iqr": 276.01639344262367,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m256n256_dot_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 10282.848837209302,
+      "iqr": 1208.5581395348818,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m256n256_dot_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 9770.902173913044,
+      "iqr": 1255.896739130434,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m256n256_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 16188.25925925926,
+      "iqr": 165.51851851852007,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m256n256_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 9321.55,
+      "iqr": 309.10000000000036,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m256n256_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 8448.75,
+      "iqr": 69.58928571428442,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m64n64_dot_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1393.3567073170732,
+      "iqr": 30.224085365853625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m64n64_dot_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 1511.2020547945206,
+      "iqr": 25.390410958904113,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m64n64_dot_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 1490.5302325581395,
+      "iqr": 26.14418604651155,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m64n64_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 5436.4,
+      "iqr": 17.74166666666588,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m64n64_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 5492.203539823009,
+      "iqr": 38.38938053097263,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "hadamard_f64_m64n64_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 5387.517543859649,
+      "iqr": 45.39035087719276,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n16_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 1098.6416015625,
+      "iqr": 40.20263671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n16_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 805.794921875,
+      "iqr": 4.58837890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n16_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 1105.1181640625,
+      "iqr": 22.24365234375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n16_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 966.9384765625,
+      "iqr": 3.8251953125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n16_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 1098.171875,
+      "iqr": 37.5654296875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n16_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 989.373046875,
+      "iqr": 11.60888671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n2_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 702.955078125,
+      "iqr": 22.69921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n2_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 670.294921875,
+      "iqr": 5.087890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n2_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 729.7822265625,
+      "iqr": 18.82470703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n2_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 820.32421875,
+      "iqr": 3.6884765625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n2_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 727.904296875,
+      "iqr": 12.5283203125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n2_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 838.3466796875,
+      "iqr": 4.779296875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n32_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 3867.2734375,
+      "iqr": 466.71826171875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n32_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1739.6728515625,
+      "iqr": 48.19140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n32_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 3379.578125,
+      "iqr": 124.9375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n32_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 3045.6474609375,
+      "iqr": 49.07666015625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n32_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 3352.3779296875,
+      "iqr": 213.7333984375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n32_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3162.166015625,
+      "iqr": 57.5205078125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n4_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 695.646484375,
+      "iqr": 15.26806640625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n4_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 675.08984375,
+      "iqr": 3.82470703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n4_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 698.6494140625,
+      "iqr": 13.49755859375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n4_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 846.0068359375,
+      "iqr": 3.6455078125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n4_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 694.4423828125,
+      "iqr": 8.193359375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n4_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 862.66015625,
+      "iqr": 3.04296875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n8_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 747.990234375,
+      "iqr": 3.849609375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n8_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 740.3203125,
+      "iqr": 10.1650390625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n8_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 753.3916015625,
+      "iqr": 19.47509765625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n8_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 894.056640625,
+      "iqr": 1.1103515625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n8_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 751.2978515625,
+      "iqr": 5.3955078125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "matmul_n8_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 918.6640625,
+      "iqr": 6.38427734375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n16_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 8062.7333984375,
+      "iqr": 26.11328125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n16_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1886.736328125,
+      "iqr": 3.576171875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n16_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 7628.458984375,
+      "iqr": 301.49560546875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n16_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 2101.349609375,
+      "iqr": 8.47802734375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n16_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 7594.21484375,
+      "iqr": 291.19873046875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n16_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 2114.7734375,
+      "iqr": 7.2255859375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n2_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 6071.5810546875,
+      "iqr": 16.6474609375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n2_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 773.322265625,
+      "iqr": 5.36669921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n2_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 6202.43359375,
+      "iqr": 45.57421875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n2_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 974.970703125,
+      "iqr": 3.189453125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n2_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 6167.611328125,
+      "iqr": 18.29638671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n2_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 999.919921875,
+      "iqr": 2.7255859375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n32_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 14066.12890625,
+      "iqr": 223.6044921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n32_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 5552.1943359375,
+      "iqr": 84.916015625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n32_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 13017.5048828125,
+      "iqr": 124.6494140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n32_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 7019.009765625,
+      "iqr": 89.92041015625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n32_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 12683.3984375,
+      "iqr": 103.92578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n32_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 7060.4169921875,
+      "iqr": 134.51025390625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n4_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 6185.505859375,
+      "iqr": 26.25537109375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n4_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 829.619140625,
+      "iqr": 4.06494140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n4_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 6283.0146484375,
+      "iqr": 115.671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n4_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 1020.2802734375,
+      "iqr": 4.994140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n4_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 6090.1611328125,
+      "iqr": 107.986328125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n4_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 1085.912109375,
+      "iqr": 3.6298828125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n8_count1024",
+      "group": "threads=1",
+      "backend": "pytorch-cpu",
+      "median": 6631.130859375,
+      "iqr": 15.09228515625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n8_count1024",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1115.822265625,
+      "iqr": 5.55712890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n8_count1024",
+      "group": "threads=4",
+      "backend": "pytorch-cpu",
+      "median": 6537.1845703125,
+      "iqr": 18.98046875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n8_count1024",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 1319.5361328125,
+      "iqr": 6.6865234375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n8_count1024",
+      "group": "threads=8",
+      "backend": "pytorch-cpu",
+      "median": 6517.890625,
+      "iqr": 35.9462890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "solve_n8_count1024",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 1367.0673828125,
+      "iqr": 18.990234375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_fixed_len32_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1439.59375,
+      "iqr": 11.578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_fixed_len32_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 1574.21875,
+      "iqr": 9.21875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_fixed_len32_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 1614.28125,
+      "iqr": 27.25,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_fresh_len32_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 2954.3125,
+      "iqr": 90.484375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_fresh_len32_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 3086.4375,
+      "iqr": 86.875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_fresh_len32_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 3193.21875,
+      "iqr": 78.71875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_mixed_len32_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 1453.6875,
+      "iqr": 13.0,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_mixed_len32_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 1587.65625,
+      "iqr": 11.125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_mixed_len32_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 1661.875,
+      "iqr": 20.984375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_strides_len32_einsum_alloc",
+      "group": "threads=1",
+      "backend": "tenferro-faer",
+      "median": 2500.625,
+      "iqr": 20.03125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_strides_len32_einsum_alloc",
+      "group": "threads=4",
+      "backend": "tenferro-faer",
+      "median": 2639.65625,
+      "iqr": 18.1875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "stream_f64_strides_len32_einsum_alloc",
+      "group": "threads=8",
+      "backend": "tenferro-faer",
+      "median": 2789.625,
+      "iqr": 27.078125,
+      "status": "ok",
+      "verified": true
+    }
+  ],
+  "source_runs": [
+    {
+      "run": "data/results/ryzen-9955hx-cpu/cpu/session_matrix/20261210_060320",
+      "threads": [
+        1
+      ],
+      "host": {
+        "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+        "logical_cpus": 32,
+        "power": {
+          "amd_pstate_status": "active",
+          "governor": "powersave",
+          "energy_performance_preference": "performance",
+          "scaling_max_freq_khz": "5458000",
+          "smt": {
+            "active": "1",
+            "control": "on"
+          },
+          "cpufreq_boost": "1"
+        },
+        "numa": {
+          "nodes": 1,
+          "cpulists": {
+            "0": "0-31"
+          },
+          "balancing": "0"
+        },
+        "smt_siblings": [
+          "0,16",
+          "1,17",
+          "2,18",
+          "3,19",
+          "4,20",
+          "5,21",
+          "6,22",
+          "7,23",
+          "8,24",
+          "9,25",
+          "10,26",
+          "11,27",
+          "12,28",
+          "13,29",
+          "14,30",
+          "15,31"
+        ],
+        "l3_domains": [
+          "0-7,16-23",
+          "8-15,24-31"
+        ]
+      },
+      "toolchain": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+        "rustc_release": "1.100.1",
+        "rustflags": null,
+        "target_cpu": null
+      },
+      "power": "boost on, powersave, epp performance, max 5458000 kHz, amd-pstate active, smt {'active': '1', 'control': 'on'}"
+    },
+    {
+      "run": "data/results/ryzen-9955hx-cpu/cpu/session_matrix/20261210_060320",
+      "threads": [
+        4
+      ],
+      "host": {
+        "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+        "logical_cpus": 32,
+        "power": {
+          "amd_pstate_status": "active",
+          "governor": "powersave",
+          "energy_performance_preference": "performance",
+          "scaling_max_freq_khz": "5458000",
+          "smt": {
+            "active": "1",
+            "control": "on"
+          },
+          "cpufreq_boost": "1"
+        },
+        "numa": {
+          "nodes": 1,
+          "cpulists": {
+            "0": "0-31"
+          },
+          "balancing": "0"
+        },
+        "smt_siblings": [
+          "0,16",
+          "1,17",
+          "2,18",
+          "3,19",
+          "4,20",
+          "5,21",
+          "6,22",
+          "7,23",
+          "8,24",
+          "9,25",
+          "10,26",
+          "11,27",
+          "12,28",
+          "13,29",
+          "14,30",
+          "15,31"
+        ],
+        "l3_domains": [
+          "0-7,16-23",
+          "8-15,24-31"
+        ]
+      },
+      "toolchain": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+        "rustc_release": "1.100.1",
+        "rustflags": null,
+        "target_cpu": null
+      },
+      "power": "boost on, powersave, epp performance, max 5458000 kHz, amd-pstate active, smt {'active': '1', 'control': 'on'}"
+    },
+    {
+      "run": "data/results/ryzen-9955hx-cpu/cpu/session_matrix/20261210_060320",
+      "threads": [
+        8
+      ],
+      "host": {
+        "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+        "logical_cpus": 32,
+        "power": {
+          "amd_pstate_status": "active",
+          "governor": "powersave",
+          "energy_performance_preference": "performance",
+          "scaling_max_freq_khz": "5458000",
+          "smt": {
+            "active": "1",
+            "control": "on"
+          },
+          "cpufreq_boost": "1"
+        },
+        "numa": {
+          "nodes": 1,
+          "cpulists": {
+            "0": "0-31"
+          },
+          "balancing": "0"
+        },
+        "smt_siblings": [
+          "0,16",
+          "1,17",
+          "2,18",
+          "3,19",
+          "4,20",
+          "5,21",
+          "6,22",
+          "7,23",
+          "8,24",
+          "9,25",
+          "10,26",
+          "11,27",
+          "12,28",
+          "13,29",
+          "14,30",
+          "15,31"
+        ],
+        "l3_domains": [
+          "0-7,16-23",
+          "8-15,24-31"
+        ]
+      },
+      "toolchain": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+        "rustc_release": "1.100.1",
+        "rustflags": null,
+        "target_cpu": null
+      },
+      "power": "boost on, powersave, epp performance, max 5458000 kHz, amd-pstate active, smt {'active': '1', 'control': 'on'}"
+    }
+  ],
+  "timing_policy": {
+    "version": 2,
+    "scope": "operation execution and completion synchronization",
+    "setup": "inputs, transfers, runtime/session/handles, plans and compilation outside timer",
+    "cleanup": "returned outputs retained until after timer stops",
+    "minimum_untimed_priming_runs": 1,
+    "short_operation_sampling": "many operations per interval; shared session where supported; see docs/short-operation-sessions.md",
+    "trace_execution": "prepare_compiled and caller-held session entry outside timing; run_prepared_in inside",
+    "setup_diagnostics": false
+  }
+}

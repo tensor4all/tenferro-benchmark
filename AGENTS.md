@@ -137,7 +137,8 @@ nightly CPU workflows). It never gates. Its rows reuse the `cpu/perf_issues`
 
 Use target profiles to keep latest reports for multiple hardware classes:
 
-- `zen5-cpu` (latest CPU generation: AMD Ryzen AI 9 HX 470 workstation, pinned rows)
+- `ryzen-9955hx-cpu` (latest CPU profile: AMD Ryzen 9 9955HX, manually collected pinned rows)
+- `zen5-cpu` (historical AMD Ryzen AI 9 HX 470 workstation, pinned rows)
 - `nvidia-gpu` (latest GPU generation: A100)
 - `mac-cpu`, `amd-cpu` (EPYC 7713P), `mac-gpu`: older generations, kept
   for history only
@@ -154,7 +155,7 @@ carry two different tenferro revisions); see
 `suite_id` remains the workload identity. Do not encode hardware in `suite_id`.
 
 **Only the latest generation is linked.** The Pages site and the README link only
-`zen5-cpu` and `nvidia-gpu` (`LATEST_PROFILES` in `scripts/generate_dashboard.py`),
+`ryzen-9955hx-cpu` and `nvidia-gpu` (`LATEST_PROFILES` in `scripts/generate_dashboard.py`),
 because people mistake old data for current. Older profiles stay in `result/` and in git
 history but are neither generated into the site nor linked. Moving to a new hardware
 generation means changing `LATEST_PROFILES`.
@@ -217,8 +218,8 @@ data/results/<target_profile>/<suite_id>/<timestamp>/
 ```
 
 A run directory is the record of a measurement. It is tracked in git for the
-maintained and optional profiles (`data/results/zen5-cpu/`,
-`data/results/zen2-cpu/`, without build noise) and local-only for every other
+maintained and optional profiles (`data/results/ryzen-9955hx-cpu/`,
+`data/results/zen5-cpu/`, `data/results/zen2-cpu/`, without build noise) and local-only for every other
 profile, so each published page can be traced to the record it names.
 `scripts/regenerate_report_summaries.py --publish <run dir>...` renders the
 selected runs and writes `result/<profile>/cpu/<suite>.{md,summary.json}`;
@@ -341,7 +342,14 @@ When a PR includes the refreshed report, include the exact collection command
 above in the PR comment, together with any additional relevant environment
 variables, as required by the benchmark-result policy.
 
-## zen5-cpu Workflow (pinned workstation rows)
+## Manual Ryzen 9 9955HX workflow
+
+Use `ryzen-9955hx-cpu` with the Linux CPU devcontainer and the current
+campaign pin. The 1T, 4T and 8T measured masks are `0`, `0-3` and `0-7`;
+the observer stays on CPUs `8-15,24-31`. Record the host power settings
+before and after sequential collection. See [the manual procedure](docs/9955hx-cpu.md).
+
+## Historical zen5-cpu workflow (pinned HX 470 rows)
 
 `zen5-cpu` is the AMD Ryzen AI 9 HX 470 workstation (12 cores, SMT2, two L3 domains:
 cores 0-3 with siblings 12-15, cores 4-11 with siblings 16-23); see the workspace

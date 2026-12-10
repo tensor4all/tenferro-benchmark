@@ -7,7 +7,7 @@
 A point is one median of one case, engine and thread budget in one recorded run,
 with the conditions it was measured under (``campaign_toolkit``'s
 ``schemas/trend-points.schema.json``).  The points come from the
-``result/zen5-cpu/cpu/*.summary.json`` sidecars in git history: every
+maintained CPU profile’s summary sidecars in git history: every
 publication commit that changed a summary sidecar is read, and a point is kept
 once per measurement identity ``(source run, case, engine, threads)``, so a
 commit that only carries a summary over adds nothing.  The newest point wins
@@ -43,12 +43,13 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import generate_history  # noqa: E402
+from generate_readme_results import published_profiles  # noqa: E402
 
 from campaign_toolkit import jsonschema_lite, trend  # noqa: E402
 from campaign_toolkit.descriptor import schemas_dir  # noqa: E402
 
 CAMPAIGN = "tenferro-benchmark"
-PROFILE = "zen5-cpu"
+PROFILE = published_profiles()[0]
 SCHEMA = "trend-points.schema.json"
 SUMMARY_RE = re.compile(r"^result/(?P<profile>[^/]+)/cpu/(?P<suite>[^/]+)\.summary\.json$")
 THREADS_IN_GROUP = re.compile(r"^(?:Threads|threads)[:=]\s*\d+$")

@@ -51,7 +51,7 @@
     },
     "schema_version": { "const": 1 },
     "target_profile": {
-      "enum": ["mac-cpu", "mac-gpu", "amd-cpu", "zen5-cpu", "zen2-cpu", "nvidia-gpu"]
+      "enum": ["mac-cpu", "mac-gpu", "amd-cpu", "zen5-cpu", "zen2-cpu", "ryzen-9955hx-cpu", "nvidia-gpu"]
     },
     "suite_id": {
       "type": "string",
@@ -243,7 +243,8 @@
         "l3_domains": { "type": ["array", "null"], "items": { "type": "string" } },
         "cpu_boost": { "type": ["string", "null"] },
         "scaling_governor": { "type": ["string", "null"] },
-        "scaling_driver": { "type": ["string", "null"] }
+        "scaling_driver": { "type": ["string", "null"] },
+        "energy_performance_preference": { "type": "string" }
       }
     },
     "blas": {

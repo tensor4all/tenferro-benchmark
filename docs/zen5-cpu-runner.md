@@ -1,11 +1,9 @@
 # The zen5-cpu self-hosted runner
 
-`benchmark-weekly-zen5-cpu.yml` is the only scheduled job that can refresh the CPU page
-(<https://tensor4all.org/tenferro-benchmark/cpu/>): the page is rendered from the
-`maintained` profiles in `benchmarks/profiles.yaml`, which is `zen5-cpu` alone, and
-`zen5-cpu` is one machine. Before this job the page refreshed only when someone collected
-by hand (#468 on 2026-11-12), and it went stale for 11 days while every scheduled job was
-green (#515).
+The HX 470 reports are historical. The active CPU profile is collected
+manually on the [Ryzen 9 9955HX](9955hx-cpu.md).
+`benchmark-weekly-zen5-cpu.yml` remains a manual-dispatch workflow for
+rerunning the historical HX 470 profile.
 
 ## Why a self-hosted runner, and not the nightlies
 
@@ -47,7 +45,7 @@ HTTPS, so the host needs no inbound port or public address.
 
 ## Safety on a public repository
 
-- The workflow triggers on `schedule` and `workflow_dispatch` only. No `pull_request` job
+- The workflow triggers on `workflow_dispatch` only. No `pull_request` job
   targets the `zen5-cpu` label, so code from a fork never runs on the host. Keep it that
   way: a review must reject any workflow that adds `zen5-cpu` to a PR-triggered job.
 - *Settings → Actions → General → Fork pull request workflows* should require approval for

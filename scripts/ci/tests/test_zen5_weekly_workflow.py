@@ -1,4 +1,4 @@
-"""The CPU page refreshes only from zen5-cpu (#515): a scheduled job must collect it."""
+"""The historical HX 470 job remains a trusted manual runner workflow."""
 from pathlib import Path
 import re
 import sys
@@ -35,14 +35,14 @@ class Zen5WeeklyWorkflowTest(unittest.TestCase):
         self.job = self.doc['jobs']['zen5-cpu']
         self.run = '\n'.join(step.get('run', '') for step in self.job['steps'])
 
-    def test_every_maintained_profile_has_a_scheduled_collection(self):
+    def test_current_profile_uses_manual_9955hx_collection(self):
         maintained = yaml.safe_load((ROOT / 'benchmarks/profiles.yaml').read_text())['maintained']
-        self.assertEqual(maintained, ['zen5-cpu'])
-        self.assertIn('schedule', self.doc['on'])
+        self.assertEqual(maintained, ['ryzen-9955hx-cpu'])
+        self.assertNotIn('schedule', self.doc['on'])
         self.assertEqual(self.job['env']['BENCHMARK_TARGET_PROFILE'], 'zen5-cpu')
 
     def test_only_trusted_triggers_reach_the_self_hosted_runner(self):
-        self.assertEqual(set(self.doc['on']), {'schedule', 'workflow_dispatch'})
+        self.assertEqual(set(self.doc['on']), {'workflow_dispatch'})
         self.assertEqual(self.job['runs-on'], ['self-hosted', 'linux', 'x64', 'zen5-cpu'])
         for path in WORKFLOWS.glob('*.yml'):
             doc = load(path)

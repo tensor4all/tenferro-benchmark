@@ -9,18 +9,16 @@ reference backends on CPU and GPU workloads.
 
 ## Latest Results
 
-The published pages cover only the latest hardware generation, so older data
-is never mistaken for current: **`zen5-cpu`** (AMD Ryzen AI 9 HX 470 workstation,
-pinned 1/4/8-thread rows; see [AGENTS.md](AGENTS.md#zen5-cpu-workflow-pinned-workstation-rows)) and
-**`nvidia-gpu`** (A100). Older profiles (`amd-cpu`, `mac-cpu`, `mac-gpu`) are
-kept in `result/` and git history but are not linked from here or from the
-Pages site.
+The published CPU and GPU profiles are **`ryzen-9955hx-cpu`** (AMD Ryzen 9
+9955HX with pinned 1/4/8-thread rows) and **`nvidia-gpu`** (NVIDIA A100).
+The CPU suite list links the measurements recorded so far on the 9955HX.
+Earlier hardware profiles remain in `result/` and git history.
 
 - Live pages, generated in CI on every deploy: <https://tensor4all.org/tenferro-benchmark/>
   (landing page, per-suite pages, and a per-commit
   [history](https://tensor4all.org/tenferro-benchmark/history.html)).
 - Source of truth (never duplicated into this README): the tracked reports under
-  [`result/zen5-cpu/`](result/zen5-cpu/) and [`result/nvidia-gpu/`](result/nvidia-gpu/).
+  [`result/ryzen-9955hx-cpu/`](result/ryzen-9955hx-cpu/) and [`result/nvidia-gpu/`](result/nvidia-gpu/).
   Each file is the latest report for one `target_profile` x `suite_id` pair;
   the table below is generated from them
   (`scripts/generate_readme_results.py`, checked by CI).
@@ -40,16 +38,7 @@ first:
 <!-- results:begin -->
 | Target profile | Suite | Report |
 |---|---|---|
-| `zen5-cpu` | `cpu/cpu_ops` | [result/zen5-cpu/cpu/cpu_ops.md](result/zen5-cpu/cpu/cpu_ops.md) |
-| `zen5-cpu` | `cpu/einsum` | [result/zen5-cpu/cpu/einsum.md](result/zen5-cpu/cpu/einsum.md) |
-| `zen5-cpu` | `cpu/fft` | [result/zen5-cpu/cpu/fft.md](result/zen5-cpu/cpu/fft.md) |
-| `zen5-cpu` | `cpu/linalg_jvp_vjp` | [result/zen5-cpu/cpu/linalg_jvp_vjp.md](result/zen5-cpu/cpu/linalg_jvp_vjp.md) |
-| `zen5-cpu` | `cpu/permutation` | [result/zen5-cpu/cpu/permutation.md](result/zen5-cpu/cpu/permutation.md) |
-| `zen5-cpu` | `cpu/public_api` | [result/zen5-cpu/cpu/public_api.md](result/zen5-cpu/cpu/public_api.md) |
-| `zen5-cpu` | `cpu/overhead_smoke` | [result/zen5-cpu/cpu/overhead_smoke.md](result/zen5-cpu/cpu/overhead_smoke.md) |
-| `zen5-cpu` | `cpu/perf_issues` | [result/zen5-cpu/cpu/perf_issues.md](result/zen5-cpu/cpu/perf_issues.md) |
-| `zen5-cpu` | `cpu/session_matrix` | [result/zen5-cpu/cpu/session_matrix.md](result/zen5-cpu/cpu/session_matrix.md) |
-| `zen5-cpu` | `cpu/small_work` | [result/zen5-cpu/cpu/small_work.md](result/zen5-cpu/cpu/small_work.md) |
+| `ryzen-9955hx-cpu` | `cpu/session_matrix` | [result/ryzen-9955hx-cpu/cpu/session_matrix.md](result/ryzen-9955hx-cpu/cpu/session_matrix.md) |
 | `nvidia-gpu` | `gpu/dense` | [result/nvidia-gpu/gpu/dense.md](result/nvidia-gpu/gpu/dense.md) |
 | `nvidia-gpu` | `gpu/dense_throughput` | [result/nvidia-gpu/gpu/dense_throughput.md](result/nvidia-gpu/gpu/dense_throughput.md) |
 | `nvidia-gpu` | `gpu/einsum` | [result/nvidia-gpu/gpu/einsum.md](result/nvidia-gpu/gpu/einsum.md) |
@@ -95,7 +84,7 @@ A live dashboard is published to GitHub Pages at
 <https://tensor4all.org/tenferro-benchmark/> (`scripts/generate_dashboard.py`).
 It reads machine-readable `result/<profile>/<suite>.summary.json` sidecars
 written next to each maintained report (schema `summary-schema-v1`), shows the
-latest-generation profiles only (`zen5-cpu`, `nvidia-gpu`), and flags per-case anomalies. A CPU
+latest-generation profiles only (`ryzen-9955hx-cpu`, `nvidia-gpu`), and flags per-case anomalies. A CPU
 sidecar is written by `scripts/regenerate_report_summaries.py --publish`, which
 derives both the page and its summary from explicitly selected run directories;
 `--check` re-derives every maintained page from the runs its summary records and
@@ -134,8 +123,8 @@ built with the container's wheels (see the GPU note below).
 
 Profile-specific:
 
-- `zen5-cpu`: the AMD Ryzen AI 9 HX 470 workstation; thread rows 1/4/8 run under
-  `taskset` (see AGENTS.md).
+- `ryzen-9955hx-cpu`: manual 1/4/8-thread collection in the CPU devcontainer.
+  See [9955HX collection](docs/9955hx-cpu.md).
 - `mac-cpu`: runs natively (no Docker).
 - `amd-cpu`: the [devcontainer CLI](https://github.com/devcontainers/cli)
   and Docker; tenferro uses its own faer-based kernels and PyTorch uses its

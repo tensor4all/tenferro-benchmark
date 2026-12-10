@@ -22,6 +22,12 @@ expect "$(cpu_pinning_observer_mask zen2-cpu 1)" "4-63,68-127" "zen2 1T observer
 expect "$(cpu_pinning_observer_mask zen2-cpu 4)" "4-63,68-127" "zen2 4T observer"
 expect "$(cpu_pinning_observer_mask zen2-cpu 8)" "8-63,72-127" "zen2 8T observer"
 expect "$(cpu_pinning_observer_mask zen2-cpu 64)" "" "zen2 64T observer"
+expect "$(cpu_pinning_measured_mask ryzen-9955hx-cpu 1)" "0" "9955HX 1T measured"
+expect "$(cpu_pinning_measured_mask ryzen-9955hx-cpu 4)" "0-3" "9955HX 4T measured"
+expect "$(cpu_pinning_measured_mask ryzen-9955hx-cpu 8)" "0-7" "9955HX 8T measured"
+for threads in 1 4 8; do
+    expect "$(cpu_pinning_observer_mask ryzen-9955hx-cpu "$threads")" "8-15,24-31" "9955HX ${threads}T observer"
+done
 expect "$(cpu_pinning_measured_mask amd-cpu 4)" "" "amd-cpu is unpinned"
 expect "$(cpu_pinning_measured_mask mac-cpu 1)" "" "mac-cpu is unpinned"
 status=0
@@ -92,4 +98,4 @@ assert a["observer_cpus"] == "0-3,12-15" and a["thread_budget"] == "8", a
 for key in ("measured_cpus", "l3_domains", "cpu_boost", "scaling_governor"):
     assert key in a, key
 PY
-echo "PASS: zen5-cpu and zen2-cpu pinning tables, per-row taskset, and affinity metadata"
+echo "PASS: CPU pinning tables, per-row taskset, and affinity metadata"

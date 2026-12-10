@@ -76,6 +76,16 @@ MAINTAINED: set[tuple[str, str]] = {
     ("zen5-cpu", "cpu/overhead_smoke"),
     ("zen5-cpu", "cpu/small_work"),
     ("zen5-cpu", "cpu/session_matrix"),
+    ("ryzen-9955hx-cpu", "cpu/einsum"),
+    ("ryzen-9955hx-cpu", "cpu/cpu_ops"),
+    ("ryzen-9955hx-cpu", "cpu/public_api"),
+    ("ryzen-9955hx-cpu", "cpu/linalg_jvp_vjp"),
+    ("ryzen-9955hx-cpu", "cpu/permutation"),
+    ("ryzen-9955hx-cpu", "cpu/perf_issues"),
+    ("ryzen-9955hx-cpu", "cpu/overhead_smoke"),
+    ("ryzen-9955hx-cpu", "cpu/small_work"),
+    ("ryzen-9955hx-cpu", "cpu/session_matrix"),
+    ("ryzen-9955hx-cpu", "cpu/fft"),
     ("nvidia-gpu", "gpu/dense"),
     ("nvidia-gpu", "gpu/einsum"),
     ("nvidia-gpu", "gpu/tensornetwork"),
@@ -97,7 +107,7 @@ MAINTAINED: set[tuple[str, str]] = {
     ("nvidia-gpu", "gpu/structural"),
 }
 
-PROFILE_ORDER = ["nvidia-gpu", "zen5-cpu", "zen2-cpu", "mac-cpu", "amd-cpu"]
+PROFILE_ORDER = ["nvidia-gpu", "ryzen-9955hx-cpu", "zen5-cpu", "zen2-cpu", "mac-cpu", "amd-cpu"]
 
 # Retired profiles keep their files under result/ and in git history, but are
 # never discovered, generated or linked, not even with --all-profiles.

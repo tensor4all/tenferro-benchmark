@@ -39,11 +39,11 @@ default_target_profile() {
 
 BENCHMARK_TARGET_PROFILE="${BENCHMARK_TARGET_PROFILE:-$(default_target_profile)}"
 case "$BENCHMARK_TARGET_PROFILE" in
-    mac-cpu|amd-cpu|zen5-cpu)
+    mac-cpu|amd-cpu|zen5-cpu|ryzen-9955hx-cpu)
         export BENCHMARK_TARGET_PROFILE
         ;;
     *)
-        echo "ERROR: BENCHMARK_TARGET_PROFILE must be mac-cpu, amd-cpu, or zen5-cpu for CPU FFT." >&2
+        echo "ERROR: BENCHMARK_TARGET_PROFILE must be mac-cpu, amd-cpu, zen5-cpu, or ryzen-9955hx-cpu for CPU FFT." >&2
         exit 1
         ;;
 esac
@@ -65,6 +65,8 @@ prepare_cpu_benchmark_python_venv "$PROJECT_DIR"
 # shellcheck source=scripts/benchmark_host_idle.sh
 source "$SCRIPT_DIR/benchmark_host_idle.sh"
 assert_benchmark_host_idle
+cargo build --release --no-default-features --features native --bin benchmark_cpu_fft
+BINARY="${CARGO_TARGET_DIR:-$PROJECT_DIR/target}/release/benchmark_cpu_fft"
 
 RESULTS_ROOT="$PROJECT_DIR/data/results"
 REPORTS_DIR="$PROJECT_DIR/result"
@@ -145,7 +147,7 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
     collect_run_metadata "$RUN_T_YAML"
 
     assert_benchmark_host_idle
-    cargo run --release --no-default-features --features native --bin benchmark_cpu_fft -- \
+    "$BINARY" \
         --num-threads "$NUM_THREADS" \
         --lengths "${FFT_BENCH_LENGTHS:-1048576}" \
         --output "$CSV"

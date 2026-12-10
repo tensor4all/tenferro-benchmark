@@ -1,0 +1,20 @@
+{
+  "collected_at": "2026-12-10T06:03:20Z",
+  "files": {
+    "result/ryzen-9955hx-cpu/cpu/session_matrix.md": "2daa4a621b8304dfae858b551bb7fcba42184ca54fa9f917d84f9639868c8996",
+    "result/ryzen-9955hx-cpu/cpu/session_matrix.summary.json": "6d597e8d8efd6be453f4431ce150b0a481d2d39ebbef8e8067cbe6796e89e852"
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+    "host": "6c2ecdadd8ff",
+    "threads": [
+      1,
+      4,
+      8
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/session_matrix",
+  "target_profile": "ryzen-9955hx-cpu",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+}

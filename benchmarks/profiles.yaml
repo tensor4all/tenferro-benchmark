@@ -8,6 +8,7 @@
 # `scripts/sync_pinning_rows.py` copies the thread rows of these profiles into
 # `benchmarks/cpu_pinning_rows.tsv`, which `scripts/cpu_pinning.sh` reads.
 maintained:
-  - zen5-cpu
+  - ryzen-9955hx-cpu
 optional:
   - zen2-cpu
+  - zen5-cpu
