@@ -18,19 +18,37 @@ Setup, input transfers, library/plan initialization, JIT compilation, validation
 
 All measured output elements are checked against independently generated NumPy/SciPy reference results before and after sampling. Unsupported rows include unavailable APIs and APIs whose internal setup cannot be excluded; these are not performance measurements. Short batches limited by output memory remain identifiable in the sampling table.
 
-| Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda |
-| --- | ---: | ---: | ---: | ---: |
-| sigmoid_f64_n1048576 † | 90.103 (0.116) | 90.134 (0.060) | 10.518 (0.175) | 39.765 (1.514) |
-| silu_f64_n1048576 | 100.270 (0.069) | 99.298 (0.123) | 11.059 (0.037) | 35.139 (6.631) |
-| softplus_f64_n1048576 | 28.316 (0.094) | 28.226 (0.040) | 25.629 (0.045) | 30.451 (6.459) |
-| gelu_f64_n1048576 † | 73.308 (0.078) | 73.470 (0.227) | 14.883 (0.043) | 510.409 (40.529) |
-| gelu_tanh_f64_n1048576 † | 113.038 (0.119) | 112.569 (0.081) | 9.420 (0.044) | 663.792 (17.575) |
-| softmax_f64_n1048576 † | 89.802 (0.091) | 90.014 (0.054) | 16.327 (0.031) | 303.976 (4.190) |
-| log_softmax_f64_n1048576 | 91.817 (0.059) | 91.534 (0.122) | 12.716 (0.035) | 37.461 (2.712) |
-| masked_softmax_f64_n1048576 † | 115.285 (0.134) | 115.960 (0.154) | unsupported | 604.117 (43.826) |
-| masked_log_softmax_f64_n1048576 | 113.373 (0.100) | 113.781 (0.135) | unsupported | 44.622 (3.322) |
-| layer_norm_f64_n1048576 | 86.749 (0.098) | 86.322 (0.123) | 30.397 (0.041) | 111.227 (1.742) |
-| rms_norm_f64_n1048576 | 48.072 (0.046) | 47.913 (0.158) | 30.199 (0.037) | unsupported |
+| Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
+| --- | ---: | ---: | ---: |
+| sigmoid_f64_n1048576 † | 90.103 (0.116) | 10.518 (0.175) | 39.765 (1.514) |
+| silu_f64_n1048576 | 100.270 (0.069) | 11.059 (0.037) | 35.139 (6.631) |
+| softplus_f64_n1048576 | 28.316 (0.094) | 25.629 (0.045) | 30.451 (6.459) |
+| gelu_f64_n1048576 † | 73.308 (0.078) | 14.883 (0.043) | 510.409 (40.529) |
+| gelu_tanh_f64_n1048576 † | 113.038 (0.119) | 9.420 (0.044) | 663.792 (17.575) |
+| softmax_f64_n1048576 † | 89.802 (0.091) | 16.327 (0.031) | 303.976 (4.190) |
+| log_softmax_f64_n1048576 | 91.817 (0.059) | 12.716 (0.035) | 37.461 (2.712) |
+| masked_softmax_f64_n1048576 † | 115.285 (0.134) | unsupported | 604.117 (43.826) |
+| masked_log_softmax_f64_n1048576 | 113.373 (0.100) | unsupported | 44.622 (3.322) |
+| layer_norm_f64_n1048576 | 86.749 (0.098) | 30.397 (0.041) | 111.227 (1.742) |
+| rms_norm_f64_n1048576 | 48.072 (0.046) | 30.199 (0.037) | unsupported |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+| Case | tenferro-cuda-eager |
+| --- | ---: |
+| sigmoid_f64_n1048576 † | 90.134 (0.060) |
+| silu_f64_n1048576 | 99.298 (0.123) |
+| softplus_f64_n1048576 | 28.226 (0.040) |
+| gelu_f64_n1048576 † | 73.470 (0.227) |
+| gelu_tanh_f64_n1048576 † | 112.569 (0.081) |
+| softmax_f64_n1048576 † | 90.014 (0.054) |
+| log_softmax_f64_n1048576 | 91.534 (0.122) |
+| masked_softmax_f64_n1048576 † | 115.960 (0.154) |
+| masked_log_softmax_f64_n1048576 | 113.781 (0.135) |
+| layer_norm_f64_n1048576 | 86.322 (0.123) |
+| rms_norm_f64_n1048576 | 47.913 (0.158) |
 
 ## Sampling
 

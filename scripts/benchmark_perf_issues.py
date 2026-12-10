@@ -694,6 +694,7 @@ def render_report(run_dir, target, suite_key="cpu"):
         lines += cs.markdown_section(status)
     passed = sum(r["correctness_status"] == "passed" for r in rows)
     lines += [f"Numerical checks: **{passed}/{len(rows)} recorded rows passed** (case × thread count).", ""]
+    # GPU eager measurements stay on their issue rows with the declared Arm and Backend.
     header = ["| Case ID | Issues | Arm | Backend | Dtype | Workload | Threads | Ops/batch | Median ns/op | IQR ns | CoV | Status |",
               "|---|---|---|---|---|---|---:|---:|---:|---:|---:|---|"]
 

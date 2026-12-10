@@ -18,24 +18,47 @@ Setup, input transfers, library/plan initialization, JIT compilation, validation
 
 All measured output elements are checked against independently generated NumPy/SciPy reference results before and after sampling. Unsupported rows include unavailable APIs and APIs whose internal setup cannot be excluded; these are not performance measurements. Short batches limited by output memory remain identifiable in the sampling table.
 
-| Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda |
-| --- | ---: | ---: | ---: | ---: |
-| cholesky_f64_512x512 | 316.226 (0.911) | 325.634 (1.843) | 315.485 (1.189) | 304.357 (5.756) |
-| svdvals_f64_512x512 | 77834.172 (26.105) | 77991.449 (25.338) | 84457.207 (20.812) | 77978.740 (32.524) |
-| eigvalsh_f64_512x512 | 5567.848 (13.570) | 5490.962 (9.403) | 5567.358 (23.515) | 6108.958 (70.907) |
-| pinv_f64_512x512 | 78339.597 (42.721) | 78352.406 (47.758) | 84708.427 (35.323) | 78353.357 (30.728) |
-| inv_f64_512x512 | 1892.364 (3.480) | 1915.059 (3.931) | 1763.935 (5.576) | 1806.574 (15.027) |
-| det_f64_512x512 | 1561.809 (2.992) | 1569.305 (6.455) | 1299.923 (5.489) | 1353.514 (17.066) |
-| norm_f64_512x512 † | 16.928 (0.009) | 16.821 (0.038) | 9.503 (0.015) | 68.435 (2.626) |
-| triangular_solve_f64_512x512 † | 193.952 (1.842) | 212.101 (0.481) | 305.216 (0.200) | 214.641 (0.297) |
-| svd_full_tall_f64_512x256 | 19591.667 (18.562) | 19643.155 (28.668) | 19818.440 (9.094) | 19721.283 (18.237) |
-| slogdet_positive_f64_256x256 | 634.779 (2.813) | 636.386 (1.426) | 560.829 (0.872) | 568.303 (1.420) |
-| householder_qr_tall_f64_512x256 | 1321.165 (8.355) | 1354.060 (6.034) | 1325.031 (7.096) | 1395.267 (17.351) |
-| householder_from_factors_default_f64_512x256 | 1440.281 (9.624) | 1462.714 (7.702) | unsupported | unsupported |
-| householder_append_default_f64_512x256 | 758.210 (2.301) | 782.559 (3.489) | unsupported | unsupported |
-| householder_r_default_f64_512x256 † | 14.816 (0.009) | 15.076 (0.038) | 4.634 (0.013) | 43.937 (23.249) |
-| householder_q_columns_prefix_f64_512x256 † | 156.712 (0.134) | 157.455 (0.163) | 39.304 (0.048) | 141.485 (77.802) |
-| lu_tall_f64_s256 | 782.737 (2.853) | 786.766 (3.405) | unsupported | unsupported |
+| Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
+| --- | ---: | ---: | ---: |
+| cholesky_f64_512x512 | 316.226 (0.911) | 315.485 (1.189) | 304.357 (5.756) |
+| svdvals_f64_512x512 | 77834.172 (26.105) | 84457.207 (20.812) | 77978.740 (32.524) |
+| eigvalsh_f64_512x512 | 5567.848 (13.570) | 5567.358 (23.515) | 6108.958 (70.907) |
+| pinv_f64_512x512 | 78339.597 (42.721) | 84708.427 (35.323) | 78353.357 (30.728) |
+| inv_f64_512x512 | 1892.364 (3.480) | 1763.935 (5.576) | 1806.574 (15.027) |
+| det_f64_512x512 | 1561.809 (2.992) | 1299.923 (5.489) | 1353.514 (17.066) |
+| norm_f64_512x512 † | 16.928 (0.009) | 9.503 (0.015) | 68.435 (2.626) |
+| triangular_solve_f64_512x512 † | 193.952 (1.842) | 305.216 (0.200) | 214.641 (0.297) |
+| svd_full_tall_f64_512x256 | 19591.667 (18.562) | 19818.440 (9.094) | 19721.283 (18.237) |
+| slogdet_positive_f64_256x256 | 634.779 (2.813) | 560.829 (0.872) | 568.303 (1.420) |
+| householder_qr_tall_f64_512x256 | 1321.165 (8.355) | 1325.031 (7.096) | 1395.267 (17.351) |
+| householder_from_factors_default_f64_512x256 | 1440.281 (9.624) | unsupported | unsupported |
+| householder_append_default_f64_512x256 | 758.210 (2.301) | unsupported | unsupported |
+| householder_r_default_f64_512x256 † | 14.816 (0.009) | 4.634 (0.013) | 43.937 (23.249) |
+| householder_q_columns_prefix_f64_512x256 † | 156.712 (0.134) | 39.304 (0.048) | 141.485 (77.802) |
+| lu_tall_f64_s256 | 782.737 (2.853) | unsupported | unsupported |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+| Case | tenferro-cuda-eager |
+| --- | ---: |
+| cholesky_f64_512x512 | 325.634 (1.843) |
+| svdvals_f64_512x512 | 77991.449 (25.338) |
+| eigvalsh_f64_512x512 | 5490.962 (9.403) |
+| pinv_f64_512x512 | 78352.406 (47.758) |
+| inv_f64_512x512 | 1915.059 (3.931) |
+| det_f64_512x512 | 1569.305 (6.455) |
+| norm_f64_512x512 † | 16.821 (0.038) |
+| triangular_solve_f64_512x512 † | 212.101 (0.481) |
+| svd_full_tall_f64_512x256 | 19643.155 (28.668) |
+| slogdet_positive_f64_256x256 | 636.386 (1.426) |
+| householder_qr_tall_f64_512x256 | 1354.060 (6.034) |
+| householder_from_factors_default_f64_512x256 | 1462.714 (7.702) |
+| householder_append_default_f64_512x256 | 782.559 (3.489) |
+| householder_r_default_f64_512x256 † | 15.076 (0.038) |
+| householder_q_columns_prefix_f64_512x256 † | 157.455 (0.163) |
+| lu_tall_f64_s256 | 786.766 (3.405) |
 
 ## Sampling
 

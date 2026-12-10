@@ -18,90 +18,179 @@ Setup, input transfers, library/plan initialization, JIT compilation, validation
 
 All measured output elements are checked against independently generated NumPy/SciPy reference results before and after sampling. Unsupported rows include unavailable APIs and APIs whose internal setup cannot be excluded; these are not performance measurements. Short batches limited by output memory remain identifiable in the sampling table.
 
-| Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda | jax-cuda-jit |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| cholesky_f32_32x32 | 70.674 (1.584) | 99.296 (2.484) | 67.605 (2.207) | 68.695 (2.945) | 67.072 (2.556) |
-| cholesky_f64_32x32 | 79.573 (1.298) | 109.069 (2.586) | 71.546 (1.067) | 73.526 (1.546) | 68.038 (0.414) |
-| svdvals_f32_32x32 † | 707.828 (8.074) | unsupported | 419.852 (4.178) | 741.487 (6.800) | 720.871 (9.820) |
-| svdvals_f64_32x32 † | 1000.488 (12.005) | unsupported | 732.634 (3.141) | 1046.615 (6.658) | 1029.530 (7.727) |
-| eigvalsh_f32_32x32 † | 224.192 (2.312) | 258.456 (3.891) | 574.911 (10.719) | 582.191 (9.114) | 589.437 (8.004) |
-| eigvalsh_f64_32x32 † | 267.282 (5.122) | 304.293 (3.755) | 281.805 (2.417) | 745.892 (10.394) | 731.484 (8.185) |
-| pinv_f32_32x32 † | unsupported | unsupported | 523.707 (5.354) | 997.649 (10.918) | 740.177 (3.776) |
-| pinv_f64_32x32 † | unsupported | unsupported | 868.221 (8.274) | 1309.100 (16.840) | 1064.306 (12.045) |
-| inv_f32_32x32 † | unsupported | unsupported | 209.165 (3.512) | 125.171 (2.738) | 135.306 (6.658) |
-| inv_f64_32x32 † | unsupported | unsupported | 208.342 (5.766) | 126.706 (3.416) | 138.427 (4.678) |
-| det_f32_32x32 † | 210.526 (7.596) | 249.007 (10.520) | 108.699 (6.501) | 110.404 (15.067) | 83.987 (2.929) |
-| det_f64_32x32 † | 222.618 (3.495) | 259.936 (10.493) | 104.977 (1.583) | 85.783 (8.054) | 86.737 (1.234) |
-| norm_f32_32x32 † | 17.935 (0.537) | 18.471 (0.490) | 7.208 (0.188) | 41.785 (0.507) | 42.957 (1.028) |
-| norm_f64_32x32 † | 17.738 (0.437) | 18.635 (0.376) | 7.554 (0.072) | 42.580 (0.568) | 42.218 (1.033) |
-| triangular_solve_f32_32x32 † | 17.901 (0.057) | 49.962 (2.018) | 28.073 (0.400) | 81.531 (5.798) | 74.958 (1.648) |
-| triangular_solve_f64_32x32 † | 19.196 (0.043) | 48.713 (0.781) | 26.300 (0.189) | 79.995 (3.748) | 73.434 (2.075) |
-| svd_full_square_f32_32x32 † | 662.475 (6.690) | 677.535 (6.254) | 357.909 (7.378) | 684.598 (4.320) | 687.589 (15.079) |
-| svd_full_tall_f32_64x32 | 1047.165 (9.170) | 1071.780 (9.382) | 1064.910 (13.598) | 1071.686 (13.275) | 1090.307 (15.148) |
-| svd_full_wide_f32_32x64 | 1128.806 (10.105) | 1145.696 (3.840) | 1142.687 (9.618) | 1147.502 (10.258) | 1160.098 (13.790) |
-| slogdet_positive_f32_32x32 † | 195.315 (3.325) | 233.882 (6.854) | 146.168 (2.105) | 107.462 (2.167) | 123.853 (3.266) |
-| slogdet_negative_f32_32x32 † | 193.618 (1.905) | 232.204 (3.465) | 140.470 (5.405) | 106.941 (3.026) | 108.914 (2.381) |
-| svd_full_square_f64_32x32 † | 974.085 (4.941) | 978.943 (10.407) | 613.519 (0.415) | 972.074 (4.524) | 1008.715 (5.830) |
-| svd_full_tall_f64_64x32 | 1471.807 (18.048) | 1504.973 (17.018) | 1523.499 (13.163) | 1483.459 (8.800) | 1514.425 (12.705) |
-| svd_full_wide_f64_32x64 | 1511.518 (16.453) | 1522.948 (8.560) | 1612.626 (12.735) | 1565.775 (28.660) | 1565.171 (45.101) |
-| slogdet_positive_f64_32x32 † | 202.490 (11.145) | 243.564 (6.933) | 140.773 (4.842) | 104.451 (2.342) | 102.775 (1.550) |
-| slogdet_negative_f64_32x32 † | 207.630 (5.454) | 235.521 (5.672) | 146.289 (1.951) | 102.668 (1.669) | 110.160 (4.122) |
-| svd_full_square_c32_32x32 † | 989.891 (11.497) | 1006.363 (6.968) | 606.979 (4.584) | 993.474 (10.312) | 1020.301 (14.780) |
-| svd_full_tall_c32_64x32 | 1414.911 (26.541) | 1435.612 (9.612) | 1415.382 (13.540) | 1411.012 (7.400) | 1456.769 (6.560) |
-| svd_full_wide_c32_32x64 | 1420.476 (18.723) | 1453.993 (11.162) | 1446.053 (11.735) | 1426.598 (9.078) | 1419.608 (5.953) |
-| slogdet_positive_c32_32x32 † | 205.734 (4.206) | 255.624 (4.251) | 136.456 (2.399) | 109.338 (6.926) | 100.622 (1.521) |
-| slogdet_negative_c32_32x32 † | 205.299 (6.042) | 255.381 (2.631) | 135.859 (2.736) | 100.456 (3.391) | 105.028 (2.292) |
-| svd_full_square_c64_32x32 | 1821.463 (7.718) | 1874.655 (10.953) | 1242.433 (4.810) | 1943.703 (61.221) | 1835.161 (15.896) |
-| svd_full_tall_c64_64x32 | 2304.162 (41.086) | 2350.414 (39.855) | 2302.433 (24.096) | 2408.096 (95.552) | 2409.168 (36.015) |
-| svd_full_wide_c64_32x64 | 2445.406 (20.960) | 2470.056 (23.831) | 2434.007 (36.769) | 2537.529 (96.287) | 2475.329 (21.766) |
-| slogdet_positive_c64_32x32 † | 219.091 (4.553) | 255.217 (5.944) | 143.255 (0.412) | 110.553 (5.754) | 104.452 (1.301) |
-| slogdet_negative_c64_32x32 † | 212.665 (7.184) | 257.080 (3.029) | 144.031 (2.234) | 108.729 (8.377) | 105.096 (40.232) |
-| householder_qr_square_f32_32x32 † | 122.055 (3.827) | 153.305 (2.366) | 83.078 (0.092) | 84.916 (0.307) | 85.586 (0.794) |
-| householder_qr_tall_f32_64x32 | 164.407 (2.254) | 200.686 (2.891) | 124.922 (0.058) | 131.060 (1.445) | 130.508 (0.722) |
-| householder_qr_wide_f32_32x64 † | 168.581 (3.034) | 200.229 (3.092) | 124.039 (0.148) | 132.256 (2.858) | 130.076 (1.368) |
-| householder_qr_square_f64_32x32 † | 141.402 (2.738) | 172.855 (1.988) | 99.332 (0.090) | 101.782 (0.728) | 101.362 (0.125) |
-| householder_qr_tall_f64_64x32 | 183.341 (2.713) | 220.096 (1.438) | 138.872 (0.067) | 145.778 (1.354) | 143.761 (0.434) |
-| householder_qr_wide_f64_32x64 | 183.662 (3.418) | 213.186 (3.118) | 140.129 (0.335) | 146.037 (1.075) | 145.073 (0.374) |
-| householder_qr_square_c32_32x32 † | 131.801 (1.529) | 156.419 (2.704) | 94.653 (0.096) | 97.388 (0.699) | 96.483 (0.171) |
-| householder_qr_tall_c32_64x32 | 184.500 (1.324) | 212.209 (7.108) | 144.740 (0.175) | 150.777 (0.668) | 149.856 (0.317) |
-| householder_qr_wide_c32_32x64 | 187.392 (1.322) | 217.363 (3.092) | 145.865 (0.203) | 150.995 (0.916) | 150.837 (0.208) |
-| slogdet_phase_c32_32x32 † | 209.848 (6.073) | 248.249 (3.160) | 139.795 (1.732) | 102.511 (2.517) | 114.937 (2.297) |
-| householder_qr_square_c64_32x32 | 165.530 (2.043) | 192.131 (1.789) | 126.710 (0.345) | 131.983 (0.554) | 131.120 (0.626) |
-| householder_qr_tall_c64_64x32 | 217.079 (1.975) | 246.431 (1.303) | 173.392 (0.214) | 180.118 (0.542) | 178.798 (0.598) |
-| householder_qr_wide_c64_32x64 † | 228.292 (1.110) | 255.617 (1.969) | 182.652 (0.094) | 188.483 (0.678) | 189.807 (0.920) |
-| slogdet_phase_c64_32x32 † | 215.624 (3.419) | 253.142 (2.334) | 138.926 (1.294) | 114.622 (3.056) | 108.602 (3.849) |
-| householder_from_factors_default_f32_64x32 | 294.755 (5.633) | 339.589 (4.424) | unsupported | unsupported | unsupported |
-| householder_append_default_f32_64x32 † | 187.536 (5.549) | 238.088 (11.298) | unsupported | unsupported | unsupported |
-| householder_r_default_f32_64x32 † | 16.115 (0.670) | 24.664 (0.382) | 5.262 (0.158) | 44.144 (0.940) | 40.061 (0.705) |
-| householder_q_columns_prefix_f32_64x32 † | 67.165 (2.566) | 94.531 (5.058) | 63.404 (1.499) | 145.676 (5.139) | 105.067 (6.737) |
-| householder_q_columns_complement_f32_64x32 † | 67.931 (2.332) | 93.737 (1.580) | 247.378 (0.363) | unsupported | unsupported |
-| householder_from_factors_default_f64_64x32 | 311.125 (7.728) | 352.502 (5.560) | unsupported | unsupported | unsupported |
-| householder_append_default_f64_64x32 † | 205.146 (4.855) | 251.275 (7.878) | unsupported | unsupported | unsupported |
-| householder_r_default_f64_64x32 † | 17.224 (0.534) | 24.919 (0.251) | 5.163 (0.077) | 72.060 (15.546) | 45.771 (2.067) |
-| householder_q_columns_prefix_f64_64x32 † | 76.861 (3.592) | 98.094 (2.121) | 65.976 (1.729) | 144.011 (11.332) | 120.757 (5.122) |
-| householder_q_columns_complement_f64_64x32 † | 78.829 (3.881) | 95.092 (1.919) | 276.790 (0.255) | unsupported | unsupported |
-| householder_from_factors_default_c32_64x32 | 311.573 (5.180) | 346.008 (3.138) | unsupported | unsupported | unsupported |
-| householder_append_default_c32_64x32 | 187.635 (4.708) | 232.662 (4.823) | unsupported | unsupported | unsupported |
-| householder_r_default_c32_64x32 † | 16.066 (0.474) | 25.412 (0.556) | 5.048 (0.088) | 45.638 (1.887) | 47.841 (1.136) |
-| householder_q_columns_prefix_c32_64x32 † | 77.194 (0.270) | 90.313 (7.341) | 59.711 (2.046) | 139.578 (6.137) | 108.657 (10.446) |
-| householder_q_columns_complement_c32_64x32 † | 80.378 (0.140) | 87.619 (3.622) | 263.692 (0.717) | unsupported | unsupported |
-| householder_from_factors_default_c64_64x32 | 343.969 (5.639) | 388.785 (11.174) | unsupported | unsupported | unsupported |
-| householder_append_default_c64_64x32 † | 220.766 (5.902) | 261.820 (8.230) | unsupported | unsupported | unsupported |
-| householder_r_default_c64_64x32 † | 17.000 (0.736) | 26.409 (0.852) | 5.274 (0.120) | 43.797 (1.326) | 44.413 (1.876) |
-| householder_q_columns_prefix_c64_64x32 † | 80.611 (0.302) | 92.505 (4.596) | 64.990 (1.079) | 141.026 (4.043) | 107.328 (3.969) |
-| householder_q_columns_complement_c64_64x32 † | 84.679 (0.341) | 94.647 (2.622) | 286.297 (0.496) | unsupported | unsupported |
-| lu_square_f32_s32 | 147.151 (2.995) | 163.722 (1.904) | unsupported | unsupported | unsupported |
-| lu_square_f64_s32 | 153.271 (2.189) | 165.876 (3.255) | unsupported | unsupported | unsupported |
-| lu_square_c32_s32 | 151.971 (2.886) | 169.151 (3.551) | unsupported | unsupported | unsupported |
-| lu_square_c64_s32 | 157.115 (2.708) | 180.663 (4.223) | unsupported | unsupported | unsupported |
-| lu_tall_f32_s32 | 152.650 (1.480) | 166.440 (3.283) | unsupported | unsupported | unsupported |
-| lu_tall_f64_s32 | 153.105 (2.012) | 171.116 (3.553) | unsupported | unsupported | unsupported |
-| lu_tall_c32_s32 | 153.061 (1.702) | 171.788 (5.637) | unsupported | unsupported | unsupported |
-| lu_tall_c64_s32 | 154.494 (1.717) | 174.433 (4.503) | unsupported | unsupported | unsupported |
-| lu_wide_f32_s32 | 157.169 (2.242) | 175.392 (1.519) | unsupported | unsupported | unsupported |
-| lu_wide_f64_s32 | 161.289 (1.820) | 179.447 (3.623) | unsupported | unsupported | unsupported |
-| lu_wide_c32_s32 | 158.555 (3.753) | 178.151 (5.652) | unsupported | unsupported | unsupported |
-| lu_wide_c64_s32 | 168.290 (2.985) | 186.817 (4.886) | unsupported | unsupported | unsupported |
+| Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda | jax-cuda-jit |
+| --- | ---: | ---: | ---: | ---: |
+| cholesky_f32_32x32 | 70.674 (1.584) | 67.605 (2.207) | 68.695 (2.945) | 67.072 (2.556) |
+| cholesky_f64_32x32 | 79.573 (1.298) | 71.546 (1.067) | 73.526 (1.546) | 68.038 (0.414) |
+| svdvals_f32_32x32 † | 707.828 (8.074) | 419.852 (4.178) | 741.487 (6.800) | 720.871 (9.820) |
+| svdvals_f64_32x32 † | 1000.488 (12.005) | 732.634 (3.141) | 1046.615 (6.658) | 1029.530 (7.727) |
+| eigvalsh_f32_32x32 † | 224.192 (2.312) | 574.911 (10.719) | 582.191 (9.114) | 589.437 (8.004) |
+| eigvalsh_f64_32x32 † | 267.282 (5.122) | 281.805 (2.417) | 745.892 (10.394) | 731.484 (8.185) |
+| pinv_f32_32x32 † | unsupported | 523.707 (5.354) | 997.649 (10.918) | 740.177 (3.776) |
+| pinv_f64_32x32 † | unsupported | 868.221 (8.274) | 1309.100 (16.840) | 1064.306 (12.045) |
+| inv_f32_32x32 † | unsupported | 209.165 (3.512) | 125.171 (2.738) | 135.306 (6.658) |
+| inv_f64_32x32 † | unsupported | 208.342 (5.766) | 126.706 (3.416) | 138.427 (4.678) |
+| det_f32_32x32 † | 210.526 (7.596) | 108.699 (6.501) | 110.404 (15.067) | 83.987 (2.929) |
+| det_f64_32x32 † | 222.618 (3.495) | 104.977 (1.583) | 85.783 (8.054) | 86.737 (1.234) |
+| norm_f32_32x32 † | 17.935 (0.537) | 7.208 (0.188) | 41.785 (0.507) | 42.957 (1.028) |
+| norm_f64_32x32 † | 17.738 (0.437) | 7.554 (0.072) | 42.580 (0.568) | 42.218 (1.033) |
+| triangular_solve_f32_32x32 † | 17.901 (0.057) | 28.073 (0.400) | 81.531 (5.798) | 74.958 (1.648) |
+| triangular_solve_f64_32x32 † | 19.196 (0.043) | 26.300 (0.189) | 79.995 (3.748) | 73.434 (2.075) |
+| svd_full_square_f32_32x32 † | 662.475 (6.690) | 357.909 (7.378) | 684.598 (4.320) | 687.589 (15.079) |
+| svd_full_tall_f32_64x32 | 1047.165 (9.170) | 1064.910 (13.598) | 1071.686 (13.275) | 1090.307 (15.148) |
+| svd_full_wide_f32_32x64 | 1128.806 (10.105) | 1142.687 (9.618) | 1147.502 (10.258) | 1160.098 (13.790) |
+| slogdet_positive_f32_32x32 † | 195.315 (3.325) | 146.168 (2.105) | 107.462 (2.167) | 123.853 (3.266) |
+| slogdet_negative_f32_32x32 † | 193.618 (1.905) | 140.470 (5.405) | 106.941 (3.026) | 108.914 (2.381) |
+| svd_full_square_f64_32x32 † | 974.085 (4.941) | 613.519 (0.415) | 972.074 (4.524) | 1008.715 (5.830) |
+| svd_full_tall_f64_64x32 | 1471.807 (18.048) | 1523.499 (13.163) | 1483.459 (8.800) | 1514.425 (12.705) |
+| svd_full_wide_f64_32x64 | 1511.518 (16.453) | 1612.626 (12.735) | 1565.775 (28.660) | 1565.171 (45.101) |
+| slogdet_positive_f64_32x32 † | 202.490 (11.145) | 140.773 (4.842) | 104.451 (2.342) | 102.775 (1.550) |
+| slogdet_negative_f64_32x32 † | 207.630 (5.454) | 146.289 (1.951) | 102.668 (1.669) | 110.160 (4.122) |
+| svd_full_square_c32_32x32 † | 989.891 (11.497) | 606.979 (4.584) | 993.474 (10.312) | 1020.301 (14.780) |
+| svd_full_tall_c32_64x32 | 1414.911 (26.541) | 1415.382 (13.540) | 1411.012 (7.400) | 1456.769 (6.560) |
+| svd_full_wide_c32_32x64 | 1420.476 (18.723) | 1446.053 (11.735) | 1426.598 (9.078) | 1419.608 (5.953) |
+| slogdet_positive_c32_32x32 † | 205.734 (4.206) | 136.456 (2.399) | 109.338 (6.926) | 100.622 (1.521) |
+| slogdet_negative_c32_32x32 † | 205.299 (6.042) | 135.859 (2.736) | 100.456 (3.391) | 105.028 (2.292) |
+| svd_full_square_c64_32x32 | 1821.463 (7.718) | 1242.433 (4.810) | 1943.703 (61.221) | 1835.161 (15.896) |
+| svd_full_tall_c64_64x32 | 2304.162 (41.086) | 2302.433 (24.096) | 2408.096 (95.552) | 2409.168 (36.015) |
+| svd_full_wide_c64_32x64 | 2445.406 (20.960) | 2434.007 (36.769) | 2537.529 (96.287) | 2475.329 (21.766) |
+| slogdet_positive_c64_32x32 † | 219.091 (4.553) | 143.255 (0.412) | 110.553 (5.754) | 104.452 (1.301) |
+| slogdet_negative_c64_32x32 † | 212.665 (7.184) | 144.031 (2.234) | 108.729 (8.377) | 105.096 (40.232) |
+| householder_qr_square_f32_32x32 † | 122.055 (3.827) | 83.078 (0.092) | 84.916 (0.307) | 85.586 (0.794) |
+| householder_qr_tall_f32_64x32 | 164.407 (2.254) | 124.922 (0.058) | 131.060 (1.445) | 130.508 (0.722) |
+| householder_qr_wide_f32_32x64 † | 168.581 (3.034) | 124.039 (0.148) | 132.256 (2.858) | 130.076 (1.368) |
+| householder_qr_square_f64_32x32 † | 141.402 (2.738) | 99.332 (0.090) | 101.782 (0.728) | 101.362 (0.125) |
+| householder_qr_tall_f64_64x32 | 183.341 (2.713) | 138.872 (0.067) | 145.778 (1.354) | 143.761 (0.434) |
+| householder_qr_wide_f64_32x64 | 183.662 (3.418) | 140.129 (0.335) | 146.037 (1.075) | 145.073 (0.374) |
+| householder_qr_square_c32_32x32 † | 131.801 (1.529) | 94.653 (0.096) | 97.388 (0.699) | 96.483 (0.171) |
+| householder_qr_tall_c32_64x32 | 184.500 (1.324) | 144.740 (0.175) | 150.777 (0.668) | 149.856 (0.317) |
+| householder_qr_wide_c32_32x64 | 187.392 (1.322) | 145.865 (0.203) | 150.995 (0.916) | 150.837 (0.208) |
+| slogdet_phase_c32_32x32 † | 209.848 (6.073) | 139.795 (1.732) | 102.511 (2.517) | 114.937 (2.297) |
+| householder_qr_square_c64_32x32 | 165.530 (2.043) | 126.710 (0.345) | 131.983 (0.554) | 131.120 (0.626) |
+| householder_qr_tall_c64_64x32 | 217.079 (1.975) | 173.392 (0.214) | 180.118 (0.542) | 178.798 (0.598) |
+| householder_qr_wide_c64_32x64 † | 228.292 (1.110) | 182.652 (0.094) | 188.483 (0.678) | 189.807 (0.920) |
+| slogdet_phase_c64_32x32 † | 215.624 (3.419) | 138.926 (1.294) | 114.622 (3.056) | 108.602 (3.849) |
+| householder_from_factors_default_f32_64x32 | 294.755 (5.633) | unsupported | unsupported | unsupported |
+| householder_append_default_f32_64x32 † | 187.536 (5.549) | unsupported | unsupported | unsupported |
+| householder_r_default_f32_64x32 † | 16.115 (0.670) | 5.262 (0.158) | 44.144 (0.940) | 40.061 (0.705) |
+| householder_q_columns_prefix_f32_64x32 † | 67.165 (2.566) | 63.404 (1.499) | 145.676 (5.139) | 105.067 (6.737) |
+| householder_q_columns_complement_f32_64x32 † | 67.931 (2.332) | 247.378 (0.363) | unsupported | unsupported |
+| householder_from_factors_default_f64_64x32 | 311.125 (7.728) | unsupported | unsupported | unsupported |
+| householder_append_default_f64_64x32 † | 205.146 (4.855) | unsupported | unsupported | unsupported |
+| householder_r_default_f64_64x32 † | 17.224 (0.534) | 5.163 (0.077) | 72.060 (15.546) | 45.771 (2.067) |
+| householder_q_columns_prefix_f64_64x32 † | 76.861 (3.592) | 65.976 (1.729) | 144.011 (11.332) | 120.757 (5.122) |
+| householder_q_columns_complement_f64_64x32 † | 78.829 (3.881) | 276.790 (0.255) | unsupported | unsupported |
+| householder_from_factors_default_c32_64x32 | 311.573 (5.180) | unsupported | unsupported | unsupported |
+| householder_append_default_c32_64x32 | 187.635 (4.708) | unsupported | unsupported | unsupported |
+| householder_r_default_c32_64x32 † | 16.066 (0.474) | 5.048 (0.088) | 45.638 (1.887) | 47.841 (1.136) |
+| householder_q_columns_prefix_c32_64x32 † | 77.194 (0.270) | 59.711 (2.046) | 139.578 (6.137) | 108.657 (10.446) |
+| householder_q_columns_complement_c32_64x32 † | 80.378 (0.140) | 263.692 (0.717) | unsupported | unsupported |
+| householder_from_factors_default_c64_64x32 | 343.969 (5.639) | unsupported | unsupported | unsupported |
+| householder_append_default_c64_64x32 † | 220.766 (5.902) | unsupported | unsupported | unsupported |
+| householder_r_default_c64_64x32 † | 17.000 (0.736) | 5.274 (0.120) | 43.797 (1.326) | 44.413 (1.876) |
+| householder_q_columns_prefix_c64_64x32 † | 80.611 (0.302) | 64.990 (1.079) | 141.026 (4.043) | 107.328 (3.969) |
+| householder_q_columns_complement_c64_64x32 † | 84.679 (0.341) | 286.297 (0.496) | unsupported | unsupported |
+| lu_square_f32_s32 | 147.151 (2.995) | unsupported | unsupported | unsupported |
+| lu_square_f64_s32 | 153.271 (2.189) | unsupported | unsupported | unsupported |
+| lu_square_c32_s32 | 151.971 (2.886) | unsupported | unsupported | unsupported |
+| lu_square_c64_s32 | 157.115 (2.708) | unsupported | unsupported | unsupported |
+| lu_tall_f32_s32 | 152.650 (1.480) | unsupported | unsupported | unsupported |
+| lu_tall_f64_s32 | 153.105 (2.012) | unsupported | unsupported | unsupported |
+| lu_tall_c32_s32 | 153.061 (1.702) | unsupported | unsupported | unsupported |
+| lu_tall_c64_s32 | 154.494 (1.717) | unsupported | unsupported | unsupported |
+| lu_wide_f32_s32 | 157.169 (2.242) | unsupported | unsupported | unsupported |
+| lu_wide_f64_s32 | 161.289 (1.820) | unsupported | unsupported | unsupported |
+| lu_wide_c32_s32 | 158.555 (3.753) | unsupported | unsupported | unsupported |
+| lu_wide_c64_s32 | 168.290 (2.985) | unsupported | unsupported | unsupported |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+| Case | tenferro-cuda-eager |
+| --- | ---: |
+| cholesky_f32_32x32 | 99.296 (2.484) |
+| cholesky_f64_32x32 | 109.069 (2.586) |
+| svdvals_f32_32x32 † | unsupported |
+| svdvals_f64_32x32 † | unsupported |
+| eigvalsh_f32_32x32 † | 258.456 (3.891) |
+| eigvalsh_f64_32x32 † | 304.293 (3.755) |
+| pinv_f32_32x32 † | unsupported |
+| pinv_f64_32x32 † | unsupported |
+| inv_f32_32x32 † | unsupported |
+| inv_f64_32x32 † | unsupported |
+| det_f32_32x32 † | 249.007 (10.520) |
+| det_f64_32x32 † | 259.936 (10.493) |
+| norm_f32_32x32 † | 18.471 (0.490) |
+| norm_f64_32x32 † | 18.635 (0.376) |
+| triangular_solve_f32_32x32 † | 49.962 (2.018) |
+| triangular_solve_f64_32x32 † | 48.713 (0.781) |
+| svd_full_square_f32_32x32 † | 677.535 (6.254) |
+| svd_full_tall_f32_64x32 | 1071.780 (9.382) |
+| svd_full_wide_f32_32x64 | 1145.696 (3.840) |
+| slogdet_positive_f32_32x32 † | 233.882 (6.854) |
+| slogdet_negative_f32_32x32 † | 232.204 (3.465) |
+| svd_full_square_f64_32x32 † | 978.943 (10.407) |
+| svd_full_tall_f64_64x32 | 1504.973 (17.018) |
+| svd_full_wide_f64_32x64 | 1522.948 (8.560) |
+| slogdet_positive_f64_32x32 † | 243.564 (6.933) |
+| slogdet_negative_f64_32x32 † | 235.521 (5.672) |
+| svd_full_square_c32_32x32 † | 1006.363 (6.968) |
+| svd_full_tall_c32_64x32 | 1435.612 (9.612) |
+| svd_full_wide_c32_32x64 | 1453.993 (11.162) |
+| slogdet_positive_c32_32x32 † | 255.624 (4.251) |
+| slogdet_negative_c32_32x32 † | 255.381 (2.631) |
+| svd_full_square_c64_32x32 | 1874.655 (10.953) |
+| svd_full_tall_c64_64x32 | 2350.414 (39.855) |
+| svd_full_wide_c64_32x64 | 2470.056 (23.831) |
+| slogdet_positive_c64_32x32 † | 255.217 (5.944) |
+| slogdet_negative_c64_32x32 † | 257.080 (3.029) |
+| householder_qr_square_f32_32x32 † | 153.305 (2.366) |
+| householder_qr_tall_f32_64x32 | 200.686 (2.891) |
+| householder_qr_wide_f32_32x64 † | 200.229 (3.092) |
+| householder_qr_square_f64_32x32 † | 172.855 (1.988) |
+| householder_qr_tall_f64_64x32 | 220.096 (1.438) |
+| householder_qr_wide_f64_32x64 | 213.186 (3.118) |
+| householder_qr_square_c32_32x32 † | 156.419 (2.704) |
+| householder_qr_tall_c32_64x32 | 212.209 (7.108) |
+| householder_qr_wide_c32_32x64 | 217.363 (3.092) |
+| slogdet_phase_c32_32x32 † | 248.249 (3.160) |
+| householder_qr_square_c64_32x32 | 192.131 (1.789) |
+| householder_qr_tall_c64_64x32 | 246.431 (1.303) |
+| householder_qr_wide_c64_32x64 † | 255.617 (1.969) |
+| slogdet_phase_c64_32x32 † | 253.142 (2.334) |
+| householder_from_factors_default_f32_64x32 | 339.589 (4.424) |
+| householder_append_default_f32_64x32 † | 238.088 (11.298) |
+| householder_r_default_f32_64x32 † | 24.664 (0.382) |
+| householder_q_columns_prefix_f32_64x32 † | 94.531 (5.058) |
+| householder_q_columns_complement_f32_64x32 † | 93.737 (1.580) |
+| householder_from_factors_default_f64_64x32 | 352.502 (5.560) |
+| householder_append_default_f64_64x32 † | 251.275 (7.878) |
+| householder_r_default_f64_64x32 † | 24.919 (0.251) |
+| householder_q_columns_prefix_f64_64x32 † | 98.094 (2.121) |
+| householder_q_columns_complement_f64_64x32 † | 95.092 (1.919) |
+| householder_from_factors_default_c32_64x32 | 346.008 (3.138) |
+| householder_append_default_c32_64x32 | 232.662 (4.823) |
+| householder_r_default_c32_64x32 † | 25.412 (0.556) |
+| householder_q_columns_prefix_c32_64x32 † | 90.313 (7.341) |
+| householder_q_columns_complement_c32_64x32 † | 87.619 (3.622) |
+| householder_from_factors_default_c64_64x32 | 388.785 (11.174) |
+| householder_append_default_c64_64x32 † | 261.820 (8.230) |
+| householder_r_default_c64_64x32 † | 26.409 (0.852) |
+| householder_q_columns_prefix_c64_64x32 † | 92.505 (4.596) |
+| householder_q_columns_complement_c64_64x32 † | 94.647 (2.622) |
+| lu_square_f32_s32 | 163.722 (1.904) |
+| lu_square_f64_s32 | 165.876 (3.255) |
+| lu_square_c32_s32 | 169.151 (3.551) |
+| lu_square_c64_s32 | 180.663 (4.223) |
+| lu_tall_f32_s32 | 166.440 (3.283) |
+| lu_tall_f64_s32 | 171.116 (3.553) |
+| lu_tall_c32_s32 | 171.788 (5.637) |
+| lu_tall_c64_s32 | 174.433 (4.503) |
+| lu_wide_f32_s32 | 175.392 (1.519) |
+| lu_wide_f64_s32 | 179.447 (3.623) |
+| lu_wide_c32_s32 | 178.151 (5.652) |
+| lu_wide_c64_s32 | 186.817 (4.886) |
 
 ## Sampling
 

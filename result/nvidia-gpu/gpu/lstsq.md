@@ -18,9 +18,17 @@ Setup, input transfers, library/plan initialization, JIT compilation, validation
 
 All measured output elements are checked against independently generated NumPy/SciPy reference results before and after sampling. Unsupported rows include unavailable APIs and APIs whose internal setup cannot be excluded; these are not performance measurements. Short batches limited by output memory remain identifiable in the sampling table.
 
-| Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda |
-| --- | ---: | ---: | ---: | ---: |
-| lstsq_tall_f64_s256_rhs8 | 1677.159 (9.184) | 1707.870 (8.778) | unsupported | unsupported |
+| Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
+| --- | ---: | ---: | ---: |
+| lstsq_tall_f64_s256_rhs8 | 1677.159 (9.184) | unsupported | unsupported |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+| Case | tenferro-cuda-eager |
+| --- | ---: |
+| lstsq_tall_f64_s256_rhs8 | 1707.870 (8.778) |
 
 ## Sampling
 

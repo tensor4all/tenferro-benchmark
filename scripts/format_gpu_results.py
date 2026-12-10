@@ -15,7 +15,15 @@ from typing import Any
 
 import yaml
 
+import regime_policy
 import report_summary
+
+EAGER_BACKEND = "tenferro-cuda-eager"
+EAGER_SECTION = "API-inclusive eager results"
+EAGER_NOTE = (
+    "These values include eager dispatch through the `EagerTensor` API and any AD "
+    "bookkeeping or output wrapping performed by the call."
+)
 
 PREFERRED_BACKENDS = [
     "tenferro-cuda-trace",
@@ -95,10 +103,6 @@ def markdown_cell(value: object) -> str:
     return str(value).replace("\\", "\\\\").replace("|", "\\|")
 
 
-def choose_duplicate_record(existing: dict[str, Any], candidate: dict[str, Any]) -> dict[str, Any]:
-    raise ValueError(f"Duplicate GPU result: {candidate['suite_id']}/{candidate['problem_id']}/{candidate['backend']}")
-
-
 def load_run_metadata(path: Path | None) -> dict[str, Any] | None:
     if path is None:
         return None
@@ -168,7 +172,43 @@ def unmeasured_section(rows: list[dict[str, Any]]) -> list[str]:
     return lines + [""]
 
 
-def format_markdown(records: list[dict[str, Any]], run_metadata: dict[str, Any] | None = None) -> str:
+def mixed_suite_regimes(records: list[dict[str, Any]]) -> dict[tuple[str, str], str]:
+    """Split timing tables for suites whose canonical manifest declares both regimes."""
+    root = Path(__file__).resolve().parents[1]
+    regimes = {}
+    for suite_id in {record["suite_id"] for record in records}:
+        manifest = root / "benchmarks" / f"{suite_id}.yaml"
+        if not manifest.is_file():
+            continue
+        suite = yaml.safe_load(manifest.read_text())
+        defaults, cases, _ = regime_policy.declared_cases(suite, root)
+        declared = {case["id"]: case.get("regime", defaults.get("regime")) for case in cases}
+        if len(set(declared.values()) - {None}) > 1:
+            regimes.update({(suite_id, case): regime for case, regime in declared.items() if regime})
+    return regimes
+
+
+def timing_table(records: list[dict[str, Any]]) -> list[str]:
+    backends = backend_order(records)
+    lines = [
+        "| Problem | " + " | ".join(markdown_cell(BACKEND_LABELS.get(b, b)) for b in backends) + " |",
+        "|---|" + "|".join("---:" for _ in backends) + "|",
+    ]
+    by_problem_backend = {(record["problem_id"], record["backend"]): record for record in records}
+    for problem_id in sorted({record["problem_id"] for record in records}):
+        cells = [markdown_cell(problem_id)]
+        cells.extend(markdown_cell(format_cell(by_problem_backend.get((problem_id, backend))))
+                     for backend in backends)
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines + [""]
+
+
+def format_markdown(
+    records: list[dict[str, Any]],
+    run_metadata: dict[str, Any] | None = None,
+    *,
+    cpu_info: str | None = None,
+) -> str:
     if not records:
         # A run whose every case failed still has to publish what happened to
         # each one, so the plan's own rows decide whether there is anything to say.
@@ -187,11 +227,13 @@ def format_markdown(records: list[dict[str, Any]], run_metadata: dict[str, Any] 
     if len(keys) != len(set(keys)):
         raise ValueError("Duplicate GPU (suite, problem, backend) rows")
 
-    backends = backend_order(records)
-    by_suite_op: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    regimes = mixed_suite_regimes(records)
+    by_suite_op: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for record in records:
         policy = "destination reuse" if record["backend"].endswith("-destination-reuse") else "allocating output"
-        by_suite_op[(record["suite_id"], record["op"], policy)].append(record)
+        suite_id = record["suite_id"]
+        regime = regimes.get((suite_id, record["problem_id"]), "")
+        by_suite_op[(suite_id, regime, record["op"], policy)].append(record)
 
     lines = ["# GPU Benchmark Results", ""]
     lines.extend(run_metadata_lines(run_metadata))
@@ -200,7 +242,7 @@ def format_markdown(records: list[dict[str, Any]], run_metadata: dict[str, Any] 
     if gpu_markdown:
         lines.append(gpu_markdown.rstrip())
         lines.append("")
-    lines.append(cpu_info_markdown(collect_cpu_info()).rstrip())
+    lines.append((cpu_info if cpu_info is not None else cpu_info_markdown(collect_cpu_info())).rstrip())
     lines.append("")
     lines.append("Median time is reported in milliseconds for `ok` records.")
     lines.append("Inputs are prepared on the GPU before timed runs; initial host-to-device transfer is outside the timed region.")
@@ -227,33 +269,22 @@ def format_markdown(records: list[dict[str, Any]], run_metadata: dict[str, Any] 
         )
     lines.append("")
 
-    for (suite_id, op, policy), group in sorted(by_suite_op.items()):
-        backends = backend_order(group)
-        lines.append(f"## {markdown_cell(suite_id)} / {markdown_cell(op)} / {policy}")
-        lines.append("")
-        if op == "svd":
-            lines.append("> **SVD note:** SVD rows use synchronized timed regions and matched Rust/Python input generators. tenferro-rs CUDA uses its backend default driver policy, currently gesvdj for matrices with both dimensions at most 1024 and gesvd otherwise. The cuSOLVER column pins torch.linalg.svd driver=gesvd as a QR-based cuSOLVER comparison; PyTorch's default row may use a different SVD driver and row-major framework layout.")
-            lines.append("")
-        header = "| Problem | " + " | ".join(markdown_cell(BACKEND_LABELS.get(b, b)) for b in backends) + " |"
-        separator = "|---|" + "|".join("---:" for _ in backends) + "|"
-        lines.append(header)
-        lines.append(separator)
-
-        by_problem_backend: dict[tuple[str, str], dict[str, Any]] = {}
-        problem_ids = sorted({record["problem_id"] for record in group})
-        for record in group:
-            key = (record["problem_id"], record["backend"])
-            if key in by_problem_backend:
-                by_problem_backend[key] = choose_duplicate_record(by_problem_backend[key], record)
-            else:
-                by_problem_backend[key] = record
-
-        for problem_id in problem_ids:
-            row = [markdown_cell(problem_id)]
-            for backend in backends:
-                row.append(markdown_cell(format_cell(by_problem_backend.get((problem_id, backend)))))
-            lines.append("| " + " | ".join(row) + " |")
-        lines.append("")
+    eager_tables = []
+    for (suite_id, regime, op, policy), group in sorted(by_suite_op.items()):
+        label = " / ".join(markdown_cell(item) for item in (suite_id, op, policy, regime) if item)
+        # The explicitly named per-call-session diagnostic retains its own column.
+        headline = [record for record in group if record["backend"] != EAGER_BACKEND]
+        eager = [record for record in group if record["backend"] == EAGER_BACKEND]
+        if headline:
+            lines += [f"## {label}", ""]
+            if op == "svd":
+                lines.append("> **SVD note:** SVD rows use synchronized timed regions and matched Rust/Python input generators. tenferro-rs CUDA uses its backend default driver policy, currently gesvdj for matrices with both dimensions at most 1024 and gesvd otherwise. The cuSOLVER column pins torch.linalg.svd driver=gesvd as a QR-based cuSOLVER comparison; PyTorch's default row may use a different SVD driver and row-major framework layout.")
+                lines.append("")
+            lines += timing_table(headline)
+        if eager:
+            eager_tables += [f"### {label}", ""] + timing_table(eager)
+    if eager_tables:
+        lines += [f"## {EAGER_SECTION}", "", EAGER_NOTE, ""] + eager_tables
 
     batched = []
     for record in records:

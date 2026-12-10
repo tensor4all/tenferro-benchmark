@@ -31,7 +31,7 @@
     "data/results/nvidia-gpu/gpu/fft/20261205_082855/wall_backends.jsonl": "2ea4aa7b4b77acf2cf803fe5fb71a8b21f9679b8c5b7e981b6fe1d327a64e0ce",
     "data/results/nvidia-gpu/gpu/fft/20261205_082855/wall_command.json": "72bbab030dd51ce3a3061262401a5eab7cd7bbc7b4eed070ce1e3c6b278fd83c",
     "data/results/nvidia-gpu/gpu/fft/20261205_082855/wall_phases.json": "13fbd25c40b8e63bba7ab55bed2ba7299d9137b4ecd31e8a97c45b93d8501f25",
-    "result/nvidia-gpu/gpu/fft.md": "03234826dc172ea3c6175e0141f97d59606dc453edf94255d98de6f483e82626",
+    "result/nvidia-gpu/gpu/fft.md": "6e56c37cd0ba17ddf786e62a593916888b6fd82b79751c06eaa7464b17880d64",
     "result/nvidia-gpu/gpu/fft.summary.json": "ffca213c1983007c16cabc0589d09a5d48201f20a8dac2ba03a51aa49b68f9bd"
   },
   "hardware": {

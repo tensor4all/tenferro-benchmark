@@ -17,6 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+import render_run  # noqa: E402
 import report_summary  # noqa: E402
 from format_gpu_results import build_summary, format_markdown  # noqa: E402
 from scripts.ci import prepare_result_bundle as packaging  # noqa: E402
@@ -149,6 +150,14 @@ class PartialPublicationTest(unittest.TestCase):
         (run / 'report.summary.json').write_text(
             json.dumps(build_summary(records, meta), indent=2) + '\n')
         return run
+
+    def test_an_all_failed_suite_renders_from_its_record(self):
+        run = self.run_directory(problems=['matmul_missing'], records=[])
+
+        markdown, _ = render_run.render(run, self.root / 'rendered')
+
+        self.assertIn('No case in this run produced a measurement', markdown.read_text())
+        self.assertIn('| matmul_missing |', markdown.read_text())
 
     def test_failed_and_unrecorded_cases_publish_beside_the_measured_row(self):
         problems = ['matmul', 'matmul_failed', 'matmul_missing']

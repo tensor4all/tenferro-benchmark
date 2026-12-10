@@ -48,12 +48,33 @@ tenferro-rs uses native column-major GPU tensors; PyTorch and vendor-wrapper col
 The cuSOLVER column is torch.linalg with preferred_linalg_library=cusolver; for SVD it pins driver=gesvd as a QR-based cuSOLVER comparison. tenferro-rs CUDA SVD uses its backend default driver policy, currently gesvdj for matrices with both dimensions at most 1024 and gesvd otherwise.
 Non-`ok` cells show the structured backend status.
 
-## gpu/elementwise / elementwise_chain / allocating output
+## gpu/elementwise / elementwise_chain / allocating output / latency
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| elementwise_chain_f64_1k | 0.122 | 0.097 | 0.088 | 0.057 |
-| elementwise_chain_f64_1m | 0.342 | 0.329 | 0.304 | 0.081 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| elementwise_chain_f64_1k | 0.122 | 0.088 | 0.057 |
+
+## gpu/elementwise / elementwise_chain / allocating output / throughput
+
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| elementwise_chain_f64_1m | 0.342 | 0.304 | 0.081 |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+### gpu/elementwise / elementwise_chain / allocating output / latency
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| elementwise_chain_f64_1k | 0.097 |
+
+### gpu/elementwise / elementwise_chain / allocating output / throughput
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| elementwise_chain_f64_1m | 0.329 |
 
 ## Sampling
 

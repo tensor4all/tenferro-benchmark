@@ -18,12 +18,23 @@ Setup, input transfers, library/plan initialization, JIT compilation, validation
 
 All measured output elements are checked against independently generated NumPy/SciPy reference results before and after sampling. Unsupported rows include unavailable APIs and APIs whose internal setup cannot be excluded; these are not performance measurements. Short batches limited by output memory remain identifiable in the sampling table.
 
-| Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda |
-| --- | ---: | ---: | ---: | ---: |
-| fft_c64_n1048576 † | 130.971 (0.193) | 157.771 (0.573) | 99.847 (0.202) | 554.091 (16.047) |
-| ifft_c64_n1048576 † | 151.826 (0.922) | 177.903 (0.732) | 110.658 (0.085) | 638.394 (14.208) |
-| rfft_f64_n1048576 † | 77.647 (0.257) | 91.064 (0.227) | 49.757 (0.073) | 598.173 (9.493) |
-| irfft_c64_n1048576 † | 94.136 (0.363) | 107.394 (0.318) | 69.443 (0.087) | 624.956 (11.417) |
+| Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
+| --- | ---: | ---: | ---: |
+| fft_c64_n1048576 † | 130.971 (0.193) | 99.847 (0.202) | 554.091 (16.047) |
+| ifft_c64_n1048576 † | 151.826 (0.922) | 110.658 (0.085) | 638.394 (14.208) |
+| rfft_f64_n1048576 † | 77.647 (0.257) | 49.757 (0.073) | 598.173 (9.493) |
+| irfft_c64_n1048576 † | 94.136 (0.363) | 69.443 (0.087) | 624.956 (11.417) |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+| Case | tenferro-cuda-eager |
+| --- | ---: |
+| fft_c64_n1048576 † | 157.771 (0.573) |
+| ifft_c64_n1048576 † | 177.903 (0.732) |
+| rfft_f64_n1048576 † | 91.064 (0.227) |
+| irfft_c64_n1048576 † | 107.394 (0.318) |
 
 ## Sampling
 

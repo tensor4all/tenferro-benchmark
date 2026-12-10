@@ -48,44 +48,95 @@ tenferro-rs uses native column-major GPU tensors; PyTorch and vendor-wrapper col
 The cuSOLVER column is torch.linalg with preferred_linalg_library=cusolver; for SVD it pins driver=gesvd as a QR-based cuSOLVER comparison. tenferro-rs CUDA SVD uses its backend default driver policy, currently gesvdj for matrices with both dimensions at most 1024 and gesvd otherwise.
 Non-`ok` cells show the structured backend status.
 
-## gpu/dense / batched_matmul / allocating output
+## gpu/dense / batched_matmul / allocating output / latency
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| dense_batched_matmul_f64_b1024_256 | 2.361 | 2.356 | 2.075 | 2.294 |
-| dense_batched_matmul_f64_b16_32 | 0.018 | 0.009 | 0.007 | 0.043 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| dense_batched_matmul_f64_b16_32 | 0.018 | 0.007 | 0.043 |
 
-## gpu/dense / eigh / allocating output
+## gpu/dense / batched_matmul / allocating output / throughput
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| dense_eigh_f64_1024 | 14.283 | 13.928 | 14.284 | 14.274 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| dense_batched_matmul_f64_b1024_256 | 2.361 | 2.075 | 2.294 |
 
-## gpu/dense / matmul / allocating output
+## gpu/dense / eigh / allocating output / throughput
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| dense_matmul_f64_3072 | 3.163 | 3.158 | 3.127 | 3.352 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| dense_eigh_f64_1024 | 14.283 | 14.284 | 14.274 |
 
-## gpu/dense / qr / allocating output
+## gpu/dense / matmul / allocating output / throughput
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| dense_qr_f64_1536 | 11.840 | 11.794 | 11.792 | 12.038 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| dense_matmul_f64_3072 | 3.163 | 3.127 | 3.352 |
 
-## gpu/dense / solve / allocating output
+## gpu/dense / qr / allocating output / throughput
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| dense_solve_f64_2048_rhs16 | 10.400 | 10.272 | 10.262 | 10.811 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| dense_qr_f64_1536 | 11.840 | 11.792 | 12.038 |
 
-## gpu/dense / svd / allocating output
+## gpu/dense / solve / allocating output / throughput
+
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| dense_solve_f64_2048_rhs16 | 10.400 | 10.262 | 10.811 |
+
+## gpu/dense / svd / allocating output / throughput
 
 > **SVD note:** SVD rows use synchronized timed regions and matched Rust/Python input generators. tenferro-rs CUDA uses its backend default driver policy, currently gesvdj for matrices with both dimensions at most 1024 and gesvd otherwise. The cuSOLVER column pins torch.linalg.svd driver=gesvd as a QR-based cuSOLVER comparison; PyTorch's default row may use a different SVD driver and row-major framework layout.
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| dense_svd_f64_256 | 11.935 | 11.904 | 12.180 | 12.141 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| dense_svd_f64_256 | 11.935 | 12.180 | 12.141 |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+### gpu/dense / batched_matmul / allocating output / latency
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| dense_batched_matmul_f64_b16_32 | 0.009 |
+
+### gpu/dense / batched_matmul / allocating output / throughput
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| dense_batched_matmul_f64_b1024_256 | 2.356 |
+
+### gpu/dense / eigh / allocating output / throughput
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| dense_eigh_f64_1024 | 13.928 |
+
+### gpu/dense / matmul / allocating output / throughput
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| dense_matmul_f64_3072 | 3.158 |
+
+### gpu/dense / qr / allocating output / throughput
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| dense_qr_f64_1536 | 11.794 |
+
+### gpu/dense / solve / allocating output / throughput
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| dense_solve_f64_2048_rhs16 | 10.272 |
+
+### gpu/dense / svd / allocating output / throughput
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| dense_svd_f64_256 | 11.904 |
 
 ## Sampling
 

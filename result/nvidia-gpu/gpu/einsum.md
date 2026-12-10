@@ -50,9 +50,19 @@ Non-`ok` cells show the structured backend status.
 
 ## gpu/einsum / einsum / allocating output
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA JIT |
-|---|---:|---:|---:|---:|
-| einsum_bin_matmul_3072_f64 | 3.170 | 3.159 | 3.161 | 3.293 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
+|---|---:|---:|---:|
+| einsum_bin_matmul_3072_f64 | 3.170 | 3.161 | 3.293 |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+### gpu/einsum / einsum / allocating output
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| einsum_bin_matmul_3072_f64 | 3.159 |
 
 ## Sampling
 

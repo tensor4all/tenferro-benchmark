@@ -831,6 +831,34 @@ def render_gpu_public_api(run_dir: Path, out_dir: Path) -> list[Path]:
     return write_outputs(run_dir, out_dir, "report.md", name, summary, markdown.splitlines())
 
 
+def render_gpu_records(run_dir: Path, out_dir: Path) -> list[Path]:
+    import format_gpu_results
+
+    metadata, _ = load_metadata(run_dir)
+    records_path = run_dir / "records.jsonl"
+    collection_report = run_dir / "report.md"
+    for source in (records_path, collection_report):
+        if not source.is_file():
+            raise RenderError(f"{run_dir}: no {source.name} from collection")
+    records = format_gpu_results.load_records([records_path])
+    cpu_info = None
+    if records:
+        # The collector's report preserves CPU topology and settings absent from run.yaml.
+        recorded_cpu_info = re.search(
+            r"^## CPU Information\n\n(?:- [^\n]+\n)+", collection_report.read_text(), re.MULTILINE
+        )
+        if recorded_cpu_info is None:
+            raise RenderError(f"{collection_report}: no recorded CPU information")
+        cpu_info = recorded_cpu_info.group()
+    name = str(metadata["suite_id"]).split("/")[-1]
+    try:
+        markdown = format_gpu_results.format_markdown(records, metadata, cpu_info=cpu_info)
+        summary = format_gpu_results.build_summary(records, metadata)
+    except (KeyError, ValueError) as error:
+        raise RenderError(f"{run_dir}: {error}") from None
+    return write_outputs(run_dir, out_dir, "report.md", name, summary, markdown.splitlines())
+
+
 def _gpu_records(run_dir: Path, suite: dict[str, Any]) -> list[dict[str, Any]]:
     """The folded records of the run's declared selection.
 
@@ -893,6 +921,10 @@ RENDERERS = {
     "cpu/small_work": render_small_work,
     "cpu/session_matrix": render_session_matrix,
     "cpu/perf_issues": render_perf_issues,
+    "gpu/dense": render_gpu_records,
+    "gpu/einsum": render_gpu_records,
+    "gpu/elementwise": render_gpu_records,
+    "gpu/tensornetwork": render_gpu_records,
     # GPU suites collected by scripts/run_gpu_public_api.sh; their page producer
     # is the one collection publishes with, so a rendered page and a published
     # page come from the same code.
