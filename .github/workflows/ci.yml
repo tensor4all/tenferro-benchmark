@@ -21,7 +21,7 @@ concurrency:
 jobs:
   validate:
     if: github.repository == 'tensor4all/tenferro-benchmark'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       # setup_extern_deps.sh checks out the pinned revision
       # (pins/tenferro-rs.rev). Latest upstream main is exercised separately by
@@ -271,7 +271,7 @@ jobs:
 
   followup-mwe:
     if: github.repository == 'tensor4all/tenferro-benchmark'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       TENFERRO_UPDATE: "1"
       CARGO_TARGET_DIR: target/followup-ci
