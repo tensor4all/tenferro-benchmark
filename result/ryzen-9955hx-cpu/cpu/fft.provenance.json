@@ -1,0 +1,20 @@
+{
+  "collected_at": "2026-12-10T09:05:29.249845+00:00",
+  "files": {
+    "result/ryzen-9955hx-cpu/cpu/fft.md": "c0570e43a88fef3c3248a08c8ef04c7b14d98ae0b4a7138284443f5be305005c",
+    "result/ryzen-9955hx-cpu/cpu/fft.summary.json": "a5afcf6c5838d0b21efd9e4504d1c4f781d0d71c4d9ae20cbf9b0e4ac200b794"
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+    "host": "6c2ecdadd8ff",
+    "threads": [
+      1,
+      4,
+      8
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/fft",
+  "target_profile": "ryzen-9955hx-cpu",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+}

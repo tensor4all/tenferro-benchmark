@@ -105,6 +105,14 @@ FFT_TIMING_DISCIPLINE = (
     "- This initial suite only measures 1D transforms to avoid row-major/column-major batched-axis layout artifacts.",
 )
 
+FFT_AUDITED_TIMING_DISCIPLINE = (
+    "- Inputs, FFT planning, and caller-owned CPU engine setup are outside timing.",
+    "- The direct path reuses the warmed `FftExecutor` and its plan cache.",
+    "- The trace path compiles and prepares the graph before timing. `Runtime::run` executes it on the same caller-owned engine.",
+    "- Timed calls allocate their outputs, which are retained until the timer stops.",
+    "- The suite measures one-dimensional transforms.",
+)
+
 
 class RenderError(RuntimeError):
     """The run directory does not contain what its suite needs."""
@@ -620,11 +628,16 @@ def render_fft(run_dir: Path, out_dir: Path) -> list[Path]:
     metadata, metadata_path = load_metadata(run_dir)
     target = metadata.get("target_profile") or "unknown"
     threads = recorded_threads(run_dir, metadata)
-    table = format_cpu_fft_results.format_table(csvs)
+    setup_inclusive_backends = (metadata.get("collection") or {}).get("setup_inclusive_backends", {})
+    table = format_cpu_fft_results.format_table(csvs, setup_inclusive_backends)
     cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
     summary = format_cpu_ops_results.build_summary(
         csvs, metadata, suite_id="cpu/fft", run_dir=run_dir, cpu_model=cpu_model
     )
+    if setup_inclusive_backends:
+        summary["rows"] = [
+            row for row in summary["rows"] if row["backend"] not in setup_inclusive_backends
+        ]
     lines = run_header(
         title="CPU FFT Benchmark Results",
         suite_id="cpu/fft",
@@ -641,7 +654,8 @@ def render_fft(run_dir: Path, out_dir: Path) -> list[Path]:
         ],
     )
     lines += cpu_info_section(run_dir) + thread_env_section(run_dir)
-    lines += ["## Timing Discipline", ""] + list(FFT_TIMING_DISCIPLINE) + [""]
+    timing_discipline = FFT_AUDITED_TIMING_DISCIPLINE if setup_inclusive_backends else FFT_TIMING_DISCIPLINE
+    lines += ["## Timing Discipline", "", *timing_discipline, ""]
     lines += [f"## Threads: {' '.join(str(thread) for thread in threads) or 'unknown'}", ""]
     for csv_path in csvs:
         lines.append(f"- CSV: `{relative_artifact(run_dir, csv_path)}`")
