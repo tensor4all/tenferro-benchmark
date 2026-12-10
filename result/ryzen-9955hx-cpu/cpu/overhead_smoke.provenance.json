@@ -1,0 +1,18 @@
+{
+  "collected_at": "2026-12-10T08:18:07Z",
+  "files": {
+    "result/ryzen-9955hx-cpu/cpu/overhead_smoke.md": "ce80046c5e3f686e0f7365d4984024d095ad2c6b82cba06f2c43cc166c1b498b",
+    "result/ryzen-9955hx-cpu/cpu/overhead_smoke.summary.json": "705901d4c2f99971c0477833e71a6bd4307cef5e5c707f92df79e5baabd92d95"
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+    "host": "6c2ecdadd8ff",
+    "threads": [
+      1
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/overhead_smoke",
+  "target_profile": "ryzen-9955hx-cpu",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+}

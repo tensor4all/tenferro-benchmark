@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "target_profile": "ryzen-9955hx-cpu",
+  "suite_id": "cpu/overhead_smoke",
+  "timestamp": "2026-12-10T08:18:07Z",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+    "host": "6c2ecdadd8ff",
+    "threads": [
+      1
+    ]
+  },
+  "unit": "ns",
+  "rows": [
+    {
+      "case": "concatenate_axis1_f64_8x8x8",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 1055.080078125,
+      "iqr": 12.2275390625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    },
+    {
+      "case": "einsum_prepared_f64_n2",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 752.009521484375,
+      "iqr": 1.8309326171875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 2.0,
+      "host_allocated_bytes_per_op": 1408.0
+    },
+    {
+      "case": "einsum_prepared_f64_n4",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 794.26611328125,
+      "iqr": 1.9114990234375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 2.0,
+      "host_allocated_bytes_per_op": 1408.0
+    },
+    {
+      "case": "owned_add_into_f64_n4",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 331.6934814453125,
+      "iqr": 0.78765869140625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    },
+    {
+      "case": "owned_dot_general_into_f64_n4",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 669.108154296875,
+      "iqr": 2.8875732421875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    },
+    {
+      "case": "permute_materialize_f64_r4_4x4x4x4",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 1241.849609375,
+      "iqr": 4.37841796875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    },
+    {
+      "case": "prepared_mul_add_f64_budget1_32x32x32_session_entry_diagnostic",
+      "group": "threads=1 / scope=public_path_latency_including_internal_session_entry",
+      "backend": "tenferro-rs",
+      "median": 15086.1328125,
+      "iqr": 465.3984375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "public_path_latency_including_internal_session_entry",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 19.0,
+      "host_allocated_bytes_per_op": 10768.0
+    },
+    {
+      "case": "prepared_mul_add_f64_budget2_32x32x32_session_entry_diagnostic",
+      "group": "threads=1 / scope=public_path_latency_including_internal_session_entry",
+      "backend": "tenferro-rs",
+      "median": 16008.0,
+      "iqr": 391.4375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "public_path_latency_including_internal_session_entry",
+      "backend_thread_budget": 2,
+      "host_allocations_per_op": 19.0,
+      "host_allocated_bytes_per_op": 10768.0
+    },
+    {
+      "case": "reduce_axis_f64_8x8x8",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 1209.87548828125,
+      "iqr": 3.072265625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    },
+    {
+      "case": "typed_elemwise_f64_add_bcast_8x8x8",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 856.70703125,
+      "iqr": 2.79833984375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    },
+    {
+      "case": "typed_elemwise_f64_add_bcast_n16",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 730.73681640625,
+      "iqr": 1.3671875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    },
+    {
+      "case": "typed_elemwise_f64_add_permuted_view_8x8x8",
+      "group": "threads=1 / scope=steady_state_host_api",
+      "backend": "tenferro-rs",
+      "median": 830.35400390625,
+      "iqr": 3.189697265625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "steady_state_host_api",
+      "backend_thread_budget": 1,
+      "host_allocations_per_op": 0.0,
+      "host_allocated_bytes_per_op": 0.0
+    }
+  ],
+  "source_runs": [
+    {
+      "run": "data/results/ryzen-9955hx-cpu/cpu/overhead_smoke/20261210_081806",
+      "threads": [
+        1
+      ],
+      "host": {
+        "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+        "logical_cpus": 32,
+        "power": {
+          "amd_pstate_status": "active",
+          "governor": "powersave",
+          "energy_performance_preference": "performance",
+          "scaling_max_freq_khz": "5458000",
+          "smt": {
+            "active": "1",
+            "control": "on"
+          },
+          "cpufreq_boost": "1"
+        },
+        "numa": {
+          "nodes": 1,
+          "cpulists": {
+            "0": "0-31"
+          },
+          "balancing": "0"
+        },
+        "smt_siblings": [
+          "0,16",
+          "1,17",
+          "2,18",
+          "3,19",
+          "4,20",
+          "5,21",
+          "6,22",
+          "7,23",
+          "8,24",
+          "9,25",
+          "10,26",
+          "11,27",
+          "12,28",
+          "13,29",
+          "14,30",
+          "15,31"
+        ],
+        "l3_domains": [
+          "0-7,16-23",
+          "8-15,24-31"
+        ]
+      },
+      "toolchain": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+        "rustc_release": "1.100.1",
+        "rustflags": null,
+        "target_cpu": null
+      },
+      "power": "boost on, powersave, epp performance, max 5458000 kHz, amd-pstate active, smt {'active': '1', 'control': 'on'}"
+    }
+  ],
+  "timing_policy": {
+    "version": 2,
+    "scope": "operation execution and completion synchronization",
+    "setup": "inputs, transfers, runtime/session/handles, plans and compilation outside timer",
+    "cleanup": "returned outputs retained until after timer stops",
+    "minimum_untimed_priming_runs": 1,
+    "short_operation_sampling": "many operations per interval; shared session where supported; see docs/short-operation-sessions.md",
+    "trace_execution": "prepare_compiled and caller-held session entry outside timing; run_prepared_in inside",
+    "setup_diagnostics": false
+  }
+}
