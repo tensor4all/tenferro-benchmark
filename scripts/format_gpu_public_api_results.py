@@ -9,8 +9,16 @@ import numpy as np
 import yaml
 
 import gpu_bandwidth_guard as guard
+from format_gpu_results import EAGER_BACKEND, EAGER_NOTE, EAGER_SECTION
 
 GIGABYTE = 1e9
+# The routine driver adds these after the public-API collector renders its page.
+# They remain in run.yaml with the routine selection and suite wall times.
+ROUTINE_COLLECTION_FIELDS = {
+    "effort", "gpu_routine_manifest_version", "gpu_routine_selection_file",
+    "gpu_routine_vendor_arms", "expected_case_ids", "selected_case_ids",
+    "suite_started_at", "suite_finished_at", "suite_seconds",
+}
 
 
 def read_route_notes(suite, rows, backends):
@@ -121,6 +129,24 @@ def mixed_batching_cases(suite, rows):
     return mixed
 
 
+def timing_table(cases, backends, rows, mixed):
+    lines = ['| Case | ' + ' | '.join(backends) + ' |',
+             '| --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
+    for case in cases:
+        case_id = case["id"]
+        cells = [case_id + (f" {BATCHING_MARK}" if case_id in mixed else "")]
+        for backend in backends:
+            row = rows[case_id, backend]
+            if row["status"] == "ok":
+                samples = row["samples_us"]
+                iqr = np.percentile(samples, 75) - np.percentile(samples, 25)
+                cells.append(f'{np.median(samples):.3f} ({iqr:.3f})')
+            else:
+                cells.append(row["status"])
+        lines.append('| ' + ' | '.join(cells) + ' |')
+    return lines + [""]
+
+
 def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False):
     rows = load_rows(suite, paths, allow_partial=allow_partial)
     mixed = mixed_batching_cases(suite, rows)
@@ -161,45 +187,36 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
             'Values are median (IQR) **µs per operation**. Samples time batches of declared operations plus device synchronization; retained output memory is limited to 256 MiB. Batch counts and raw durations are preserved in JSONL.', "",
             f'Cases marked {BATCHING_MARK} (**{len(mixed)}** of {len(suite["cases"])}) were sampled with a different number of operations per sample on different arms (see Ops/sample in the sampling table). Each value is still per operation, but the arms amortise launch and synchronization over different batch sizes, so a ratio between their columns is approximate and is not presented as a like-for-like comparison.', "",
             'Setup, input transfers, library/plan initialization, JIT compilation, validation downloads and output destruction are outside timing. Intrinsic output allocation is inside timing; output-reuse rows instead use preallocated destinations across samples. Accumulating destinations are restored from prepared GPU seeds and synchronized before every batch clock, including initialization and calibration. Direct and eager each use one entered session across samples; direct FFT uses cached `FftExecutor`. JAX eager and compiled JIT are separate arms.', "",
-            'All measured output elements are checked against independently generated NumPy/SciPy reference results before and after sampling. Unsupported rows include unavailable APIs and APIs whose internal setup cannot be excluded; these are not performance measurements. Short batches limited by output memory remain identifiable in the sampling table.', "",
-            '| Case | ' + ' | '.join(backends) + ' |',
-            '| --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
+            'All measured output elements are checked against independently generated NumPy/SciPy reference results before and after sampling. Unsupported rows include unavailable APIs and APIs whose internal setup cannot be excluded; these are not performance measurements. Short batches limited by output memory remain identifiable in the sampling table.', ""]
     if any(case.get("dtype") in {"i32", "i64"} for case in suite["cases"]):
-        text[-2:-2] = [
+        text += [
             'I32/I64 outputs require exact integer equality without conversion to floating point. Division and remainder truncate toward zero; axis-1 sum preserves the input dtype. Arithmetic fixtures avoid overflow, and I64 unary/order fixtures include values above 2**53 to detect loss of integer precision. A zero verification value in these rows means exact equality.', ""]
     if any(case.get("op") == "reshape" for case in suite["cases"]):
-        text[-2:-2] = [
+        text += [
             'Reshape-copy cases add a leading singleton dimension and materialize the full output. Direct Tensor.reshape and EagerSession.reshape copy device data; PyTorch calls public view_copy. Direct/PyTorch initial/final allocation-pointer checks are untimed and reject input aliasing. Eager reshape copies its input before returning a descriptor view; original CUDA placement/shape/dtype are checked and a public inspection copy is made outside timing. JAX reshape has no established matching owned-output guarantee and remains unsupported; reshape-plus-copy composition is not substituted.', ""]
     if any(case.get("op") == "stack" for case in suite["cases"]):
-        text[-2:-2] = [
+        text += [
             'Stack selects actual public Tensor.stack/EagerSession.stack with two distinct inputs and axis 0 or 2. Their intrinsic intermediate allocations are part of this public stack operation. PyTorch/JAX use native stack; final outputs are fully verified. Direct Rust initial/final pointer checks reject aliasing either input outside timing; eager original descriptors are checked before any untimed inspection copy.', ""]
     if any(case.get("read_op") for case in suite["cases"]):
-        text[-2:-2] = [
+        text += [
             'Transposed-read cases use prepared native CUDA views in tenferro and PyTorch. JAX compares the same logical values in its native representation; its columns do not claim an equivalent public strided-view contract. View creation and input conversion are outside timing.', ""]
-        text[-2:-2] = read_route_notes(suite, rows, backends)
+        text += read_route_notes(suite, rows, backends)
     if any(case.get("jax_ref_addupdate") for case in suite["cases"]):
-        text[-2:-2] = [
+        text += [
             'Unit-coefficient AXPBY uses native JAX Ref.addupdate with caller-owned fixed buffers. Its synchronization includes one GPU scalar completion token per destination and block_until_ready; tokens are retained through clock stop and included in the logical retention bound. Helper compilation and seed restoration are untimed. Full Ref snapshots are used only for untimed inspection. This scalar-token synchronization cost is included in the reported latency; it performs no full output copy or D2H transfer inside timing.', ""]
     if any(case.get("op") == "dot_general_axes" and case.get("variant") == "batch" for case in suite["cases"]):
-        text[-2:-2] = [
+        text += [
             'Generalized batch dot preserves native output order: tenferro [m,n,b], PyTorch/JAX [b,m,n]. Input permutation views and dimension-number configurations are prepared before timing. Output axes are normalized only on downloaded CPU arrays for verification; no timed output transpose or copy is added.', ""]
     if any(case.get("op", "").startswith("einsum_plan") for case in suite["cases"]):
-        text[-2:-2] = [
+        text += [
             'Prepared einsum uses the public ConcreteEinsumPlan for ik,kj->ij, built once outside execution and sampling. Native matrix multiplication/reuse/accumulation references match the selected mathematical and output-ownership contracts; they do not assert an equivalent prepared-plan interface. Transposed input views/values, read/write handles and accumulation seed restoration are untimed.', ""]
-    for case in suite["cases"]:
-        cells = []
-        for backend in backends:
-            row = rows[case["id"], backend]
-            if row["status"] == "unsupported":
-                cells.append("unsupported")
-            elif row["status"] != "ok":
-                cells.append(row["status"])
-            else:
-                v = row["samples_us"]
-                cells.append(f'{np.median(v):.3f} ({np.percentile(v, 75)-np.percentile(v, 25):.3f})')
-        label = case["id"] + (f" {BATCHING_MARK}" if case["id"] in mixed else "")
-        text.append('| ' + label + ' | ' + ' | '.join(cells) + ' |')
-    text += ["", "## Sampling", "", "| Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    headline_backends = [backend for backend in backends if backend != EAGER_BACKEND]
+    if headline_backends:
+        text += timing_table(suite["cases"], headline_backends, rows, mixed)
+    if EAGER_BACKEND in backends:
+        text += [f"## {EAGER_SECTION}", "", EAGER_NOTE, ""]
+        text += timing_table(suite["cases"], [EAGER_BACKEND], rows, mixed)
+    text += ["## Sampling", "", "| Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     # Sorted, so the page does not depend on the order the backends' files were
     # passed in (the collector starts Rust arms before Python arms).
     for key, row in sorted(rows.items()):
@@ -220,8 +237,15 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
         for (case, backend), row in not_measured:
             text.append(f'| {case} | {backend} | {row["status"]} | '
                         f'{str(row.get("reason") or "").replace("|", "/")} |')
-    text += ["", "## Run metadata", "", "```yaml", yaml.safe_dump(metadata, sort_keys=False).rstrip(), "```", ""]
-    return "\n".join(text)
+    page_metadata = dict(metadata)
+    if "collection" in page_metadata and page_metadata["collection"] is not None:
+        page_metadata["collection"] = {
+            key: value for key, value in page_metadata["collection"].items()
+            if key not in ROUTINE_COLLECTION_FIELDS
+        }
+    text += ["", "## Run metadata", "", "```yaml", yaml.safe_dump(page_metadata, sort_keys=False).rstrip(), "```", ""]
+    markdown = "\n".join(text) + overhead_warning_section(rows, backends)
+    return markdown.rstrip() + "\n"
 
 
 def main():
@@ -248,15 +272,13 @@ def main():
     else:
         content = render(suite, args.inputs, metadata, args.run_metadata.parent.name,
                          allow_partial=args.allow_partial)
-        content += overhead_warning_section(load_rows(suite, args.inputs,
-                                                      allow_partial=args.allow_partial))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temp = args.output.with_suffix(".tmp")
     temp.write_text(content)
     temp.replace(args.output)
 
 
-def overhead_warning_section(rows):
+def overhead_warning_section(rows, backends):
     """The recorded untimed-budget warnings as a page section, or "".
 
     The budget has no measured basis, so a case over it is reported here and is still
@@ -266,6 +288,7 @@ def overhead_warning_section(rows):
               if (warning := (row.get("overhead") or {}).get("warning"))]
     if not warned:
         return ""
+    warned.sort(key=lambda entry: backends.index(entry[0][1]))
     budget = (rows[warned[0][0]].get("overhead") or {}).get("budget_ratio")
     text = ["", "## Untimed work over the recorded budget", "",
             f'Each row records the wall clock it spent outside its timed region. These cases '

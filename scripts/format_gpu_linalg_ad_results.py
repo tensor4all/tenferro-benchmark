@@ -29,6 +29,7 @@ BACKEND_ORDER = [
 
 BACKEND_LABELS = {
     "tenferro-cuda-trace": "tenferro-rs CUDA trace",
+    # The linalg AD timing table keeps this explicitly labelled per-call AD arm.
     "tenferro-cuda-eager": "tenferro-rs CUDA eager, per call, incl. AD prepare",
     "tenferro-cuda-trace-deferred-batch": "tenferro-rs CUDA trace (deferred batch throughput)",
     "pytorch-cuda": "PyTorch CUDA",

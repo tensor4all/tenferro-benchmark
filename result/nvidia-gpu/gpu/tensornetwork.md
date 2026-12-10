@@ -50,9 +50,19 @@ Non-`ok` cells show the structured backend status.
 
 ## gpu/tensornetwork / tensor_network_contract / allocating output
 
-| Problem | tenferro-rs CUDA trace | tenferro-rs CUDA eager | PyTorch CUDA | JAX CUDA tree JIT |
-|---|---:|---:|---:|---:|
-| tensornetwork_permutation_optimized_f32 | 51.716 | 49.322 | 100.392 | 132.649 |
+| Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA tree JIT |
+|---|---:|---:|---:|
+| tensornetwork_permutation_optimized_f32 | 51.716 | 100.392 | 132.649 |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+### gpu/tensornetwork / tensor_network_contract / allocating output
+
+| Problem | tenferro-rs CUDA eager |
+|---|---:|
+| tensornetwork_permutation_optimized_f32 | 49.322 |
 
 ## Sampling
 

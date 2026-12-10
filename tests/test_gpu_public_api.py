@@ -431,6 +431,29 @@ class PartialPageTest(unittest.TestCase):
         # The measured cell keeps its number.
         self.assertIn("add_f64_1024", page)
 
+    def test_eager_rows_keep_their_cells_in_a_separate_table(self):
+        path = self.rows()
+        direct, failed = [json.loads(line) for line in path.read_text().splitlines()]
+        eager = {
+            **direct, "backend": "tenferro-cuda-eager",
+            "timing": {"operations_per_sample": 2, "batch_ms": [1.2, 1.0, 1.4]},
+        }
+        suite = {**self.SUITE, "backends": [
+            "tenferro-cuda-direct", "tenferro-cuda-eager", "pytorch-cuda",
+        ]}
+        direct["backend"] = "tenferro-cuda-direct"
+        path.write_text("".join(json.dumps(row) + "\n" for row in (direct, eager, failed)))
+        page = formatter.render(suite, [path], {}, "20260101_000000", allow_partial=True)
+        headline, appendix = page.split("## API-inclusive eager results", 1)
+        eager_table, sampling = appendix.split("## Sampling", 1)
+        self.assertIn("| Case | tenferro-cuda-direct | pytorch-cuda |", headline)
+        self.assertIn("| add_f64_1024 † | 1000.000 (100.000) | runtime_failed |", headline)
+        self.assertNotIn("tenferro-cuda-eager", headline)
+        self.assertIn("| Case | tenferro-cuda-eager |", eager_table)
+        self.assertIn("| add_f64_1024 † | 600.000 (100.000) |", eager_table)
+        self.assertIn("| mul_f64_1024 | missing |", eager_table)
+        self.assertIn("| add_f64_1024 | tenferro-cuda-eager | 2 |", sampling)
+
 
 class OverheadBudgetDiagnostic(unittest.TestCase):
     """The budget labels the untimed split; it never decides anything."""
@@ -467,11 +490,7 @@ class OverheadBudgetDiagnostic(unittest.TestCase):
             path = Path(temp) / "rows.jsonl"
             for candidate, expected in ((row, True), (quiet, False)):
                 path.write_text(json.dumps(candidate) + "\n")
-                # The section is appended to the page the CLI writes, not by render(),
-                # so this mirrors main(): render, then the recorded warnings.
-                rows = formatter.load_rows(suite, [path])
                 report = formatter.render(suite, [path], {}, "test")
-                report += formatter.overhead_warning_section(rows)
                 self.assertEqual("## Untimed work over the recorded budget" in report, expected)
                 self.assertIn("| one | 50.000 (0.000) |", report)
                 if expected:

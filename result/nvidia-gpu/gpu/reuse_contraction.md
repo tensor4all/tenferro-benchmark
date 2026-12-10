@@ -29,64 +29,127 @@ Generalized batch dot preserves native output order: tenferro [m,n,b], PyTorch/J
 
 Prepared einsum uses the public ConcreteEinsumPlan for ik,kj->ij, built once outside execution and sampling. Native matrix multiplication/reuse/accumulation references match the selected mathematical and output-ownership contracts; they do not assert an equivalent prepared-plan interface. Transposed input views/values, read/write handles and accumulation seed restoration are untimed.
 
-| Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda |
-| --- | ---: | ---: | ---: | ---: |
-| add_into_f64_n1048576 | 13.380 (0.436) | 12.946 (0.298) | 12.103 (0.157) | unsupported |
-| add_read_into_f64_n1048576 | 13.230 (0.560) | 13.177 (0.606) | 11.805 (0.210) | unsupported |
-| sub_into_f64_n1048576 | 13.328 (0.681) | 13.275 (0.424) | 12.014 (0.192) | unsupported |
-| sub_read_into_f64_n1048576 | 13.021 (0.334) | 12.981 (0.811) | 12.190 (0.110) | unsupported |
-| mul_into_f64_n1048576 | 13.349 (0.757) | 13.504 (0.327) | 12.049 (0.154) | unsupported |
-| mul_read_into_f64_n1048576 | 13.513 (0.178) | 13.041 (0.387) | 12.362 (0.215) | unsupported |
-| div_into_f64_n1048576 | 13.005 (0.336) | 12.972 (0.497) | 13.059 (0.089) | unsupported |
-| div_read_into_f64_n1048576 | 13.423 (0.424) | 12.985 (0.521) | 13.135 (0.054) | unsupported |
-| neg_into_f64_n1048576 | 8.650 (0.015) | 8.642 (0.041) | 7.621 (0.071) | unsupported |
-| neg_read_into_f64_n1048576 | 8.657 (0.024) | 8.656 (0.043) | 7.736 (0.028) | unsupported |
-| conj_into_c64_n1048576 | 23.753 (0.143) | 23.721 (0.137) | 23.718 (0.236) | unsupported |
-| conj_read_into_c64_n1048576 | 23.706 (0.126) | 23.770 (0.124) | 23.886 (0.133) | unsupported |
-| tensordot_f64_n262144 † | 28.279 (0.195) | 28.315 (0.359) | 25.272 (0.304) | 76.296 (1.255) |
-| vdot_read_f64_n262144 † | 11.278 (0.018) | unsupported | 9.755 (0.115) | 29.237 (1.667) |
-| norm_squared_read_f64_n262144 † | 10.737 (0.069) | unsupported | 9.357 (0.009) | 31.683 (1.010) |
-| axpby_read_into_accum_f64_n1048576 † | 109.745 (1.076) | unsupported | 15.412 (0.079) | unsupported |
-| dot_general_read_into_f64_s256 | 7.523 (0.005) | unsupported | 7.582 (0.005) | unsupported |
-| dot_general_read_into_accum_f64_s256 | 8.849 (0.013) | unsupported | 8.896 (0.015) | unsupported |
-| dot_general_read_into_accum_cached_f64_s256 | 8.844 (0.010) | unsupported | 8.903 (0.007) | unsupported |
-| add_strided_read_f64_n1048576 | 34.665 (0.066) | 34.540 (0.102) | 12.402 (0.139) | 33.638 (5.414) |
-| mul_strided_read_f64_n1048576 | 34.628 (0.048) | 34.133 (0.029) | 12.112 (0.175) | 39.782 (6.727) |
-| neg_strided_read_f64_n1048576 | 18.915 (0.026) | 18.973 (0.045) | 7.680 (0.042) | 35.650 (3.315) |
-| exp_strided_read_f64_n1048576 | 18.990 (0.043) | 19.034 (0.062) | 8.133 (0.041) | 31.396 (9.365) |
-| tanh_strided_read_f64_n1048576 | 19.004 (0.032) | 19.043 (0.038) | 8.123 (0.060) | 30.351 (6.588) |
-| reduce_sum_strided_read_f64_n1048576 † | 36.554 (0.029) | 35.881 (0.053) | 13.488 (0.022) | 45.179 (13.287) |
-| conj_strided_read_c64_n1048576 | 29.606 (0.188) | 29.306 (0.209) | 23.901 (0.183) | 33.772 (1.407) |
-| dot_general_batch_f64_s256 † | 11.787 (0.013) | 11.825 (0.011) | 16.497 (0.011) | 44.004 (1.985) |
-| dot_conj_l0r0_c64_n262144 † | 24.246 (0.044) | 24.298 (0.017) | 12.597 (0.012) | 32.917 (1.556) |
-| einsum_plan_owned_f64_s256 † | 8.782 (0.013) | unsupported | 7.742 (0.005) | 32.186 (0.895) |
-| einsum_plan_read_f64_s256 † | 8.780 (0.018) | unsupported | 7.701 (0.004) | 31.676 (0.795) |
-| einsum_plan_strided_read_f64_s256 † | 20.466 (0.018) | unsupported | 7.583 (0.005) | 28.574 (0.724) |
-| einsum_plan_into_f64_s256 | 6.053 (0.003) | unsupported | 7.708 (0.006) | unsupported |
-| einsum_plan_read_into_f64_s256 | 6.055 (0.006) | unsupported | 7.695 (0.009) | unsupported |
-| einsum_plan_read_into_accum_f64_s256 † | 7.352 (0.003) | unsupported | 8.867 (0.016) | unsupported |
-| einsum_plan_strided_read_into_f64_s256 † | 17.850 (0.011) | unsupported | 7.602 (0.009) | unsupported |
-| einsum_plan_strided_read_into_accum_f64_s256 † | 19.157 (0.020) | unsupported | 8.715 (0.013) | unsupported |
-| sub_strided_read_f64_n1048576 | 34.609 (0.093) | 34.369 (0.039) | 12.304 (0.122) | 31.549 (0.679) |
-| div_strided_read_f64_n1048576 | 34.654 (0.094) | 34.160 (0.028) | 12.970 (0.113) | 31.490 (0.880) |
-| rem_strided_read_f64_n1048576 | 34.646 (0.076) | 34.175 (0.067) | 12.360 (0.130) | 32.593 (1.304) |
-| pow_strided_read_f64_n1048576 | 36.179 (0.046) | 35.926 (0.055) | 29.136 (0.063) | 35.646 (1.221) |
-| maximum_strided_read_f64_n1048576 | 34.642 (0.127) | 34.200 (0.065) | 12.321 (0.111) | 34.748 (0.985) |
-| minimum_strided_read_f64_n1048576 | 34.665 (0.051) | 34.169 (0.104) | 12.023 (0.122) | 32.621 (1.011) |
-| abs_strided_read_f64_n1048576 | 18.920 (0.080) | 18.989 (0.044) | 7.667 (0.046) | 27.873 (0.978) |
-| sign_strided_read_f64_n1048576 | 18.947 (0.056) | 19.004 (0.040) | 7.590 (0.037) | 28.930 (1.169) |
-| expm1_strided_read_f64_n1048576 | 19.170 (0.031) | 19.233 (0.031) | 9.718 (0.050) | 27.912 (0.753) |
-| log_strided_read_f64_n1048576 | 19.431 (0.050) | 19.479 (0.061) | 12.508 (0.041) | 26.485 (1.194) |
-| log1p_strided_read_f64_n1048576 | 19.431 (0.029) | 19.479 (0.032) | 12.991 (0.038) | 29.005 (1.585) |
-| erf_strided_read_f64_n1048576 | 19.704 (0.036) | 19.777 (0.028) | 14.334 (0.046) | 37.533 (1.595) |
-| sin_strided_read_f64_n1048576 | 21.071 (0.037) | 21.349 (0.047) | 10.912 (0.072) | 30.825 (1.435) |
-| cos_strided_read_f64_n1048576 | 21.083 (0.047) | 21.308 (0.040) | 10.960 (0.070) | 25.911 (0.401) |
-| sqrt_strided_read_f64_n1048576 | 18.930 (0.051) | 18.986 (0.045) | 7.717 (0.055) | 28.505 (0.863) |
-| rsqrt_strided_read_f64_n1048576 | 18.922 (0.032) | 18.972 (0.042) | 7.617 (0.036) | 38.034 (1.401) |
-| reduce_prod_strided_read_f64_n1048576 † | 36.000 (0.032) | 35.651 (0.040) | 13.444 (0.011) | 39.243 (1.039) |
-| reduce_max_strided_read_f64_n1048576 † | 36.671 (0.058) | 36.548 (0.056) | 13.556 (0.006) | 43.996 (15.118) |
-| reduce_min_strided_read_f64_n1048576 † | 36.630 (0.037) | 35.965 (0.060) | 13.567 (0.013) | 64.305 (1.738) |
-| reduce_sum_squares_strided_read_f64_n1048576 † | 36.609 (0.068) | 35.989 (0.060) | 21.212 (0.030) | 1407.633 (586.527) |
+| Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
+| --- | ---: | ---: | ---: |
+| add_into_f64_n1048576 | 13.380 (0.436) | 12.103 (0.157) | unsupported |
+| add_read_into_f64_n1048576 | 13.230 (0.560) | 11.805 (0.210) | unsupported |
+| sub_into_f64_n1048576 | 13.328 (0.681) | 12.014 (0.192) | unsupported |
+| sub_read_into_f64_n1048576 | 13.021 (0.334) | 12.190 (0.110) | unsupported |
+| mul_into_f64_n1048576 | 13.349 (0.757) | 12.049 (0.154) | unsupported |
+| mul_read_into_f64_n1048576 | 13.513 (0.178) | 12.362 (0.215) | unsupported |
+| div_into_f64_n1048576 | 13.005 (0.336) | 13.059 (0.089) | unsupported |
+| div_read_into_f64_n1048576 | 13.423 (0.424) | 13.135 (0.054) | unsupported |
+| neg_into_f64_n1048576 | 8.650 (0.015) | 7.621 (0.071) | unsupported |
+| neg_read_into_f64_n1048576 | 8.657 (0.024) | 7.736 (0.028) | unsupported |
+| conj_into_c64_n1048576 | 23.753 (0.143) | 23.718 (0.236) | unsupported |
+| conj_read_into_c64_n1048576 | 23.706 (0.126) | 23.886 (0.133) | unsupported |
+| tensordot_f64_n262144 † | 28.279 (0.195) | 25.272 (0.304) | 76.296 (1.255) |
+| vdot_read_f64_n262144 † | 11.278 (0.018) | 9.755 (0.115) | 29.237 (1.667) |
+| norm_squared_read_f64_n262144 † | 10.737 (0.069) | 9.357 (0.009) | 31.683 (1.010) |
+| axpby_read_into_accum_f64_n1048576 † | 109.745 (1.076) | 15.412 (0.079) | unsupported |
+| dot_general_read_into_f64_s256 | 7.523 (0.005) | 7.582 (0.005) | unsupported |
+| dot_general_read_into_accum_f64_s256 | 8.849 (0.013) | 8.896 (0.015) | unsupported |
+| dot_general_read_into_accum_cached_f64_s256 | 8.844 (0.010) | 8.903 (0.007) | unsupported |
+| add_strided_read_f64_n1048576 | 34.665 (0.066) | 12.402 (0.139) | 33.638 (5.414) |
+| mul_strided_read_f64_n1048576 | 34.628 (0.048) | 12.112 (0.175) | 39.782 (6.727) |
+| neg_strided_read_f64_n1048576 | 18.915 (0.026) | 7.680 (0.042) | 35.650 (3.315) |
+| exp_strided_read_f64_n1048576 | 18.990 (0.043) | 8.133 (0.041) | 31.396 (9.365) |
+| tanh_strided_read_f64_n1048576 | 19.004 (0.032) | 8.123 (0.060) | 30.351 (6.588) |
+| reduce_sum_strided_read_f64_n1048576 † | 36.554 (0.029) | 13.488 (0.022) | 45.179 (13.287) |
+| conj_strided_read_c64_n1048576 | 29.606 (0.188) | 23.901 (0.183) | 33.772 (1.407) |
+| dot_general_batch_f64_s256 † | 11.787 (0.013) | 16.497 (0.011) | 44.004 (1.985) |
+| dot_conj_l0r0_c64_n262144 † | 24.246 (0.044) | 12.597 (0.012) | 32.917 (1.556) |
+| einsum_plan_owned_f64_s256 † | 8.782 (0.013) | 7.742 (0.005) | 32.186 (0.895) |
+| einsum_plan_read_f64_s256 † | 8.780 (0.018) | 7.701 (0.004) | 31.676 (0.795) |
+| einsum_plan_strided_read_f64_s256 † | 20.466 (0.018) | 7.583 (0.005) | 28.574 (0.724) |
+| einsum_plan_into_f64_s256 | 6.053 (0.003) | 7.708 (0.006) | unsupported |
+| einsum_plan_read_into_f64_s256 | 6.055 (0.006) | 7.695 (0.009) | unsupported |
+| einsum_plan_read_into_accum_f64_s256 † | 7.352 (0.003) | 8.867 (0.016) | unsupported |
+| einsum_plan_strided_read_into_f64_s256 † | 17.850 (0.011) | 7.602 (0.009) | unsupported |
+| einsum_plan_strided_read_into_accum_f64_s256 † | 19.157 (0.020) | 8.715 (0.013) | unsupported |
+| sub_strided_read_f64_n1048576 | 34.609 (0.093) | 12.304 (0.122) | 31.549 (0.679) |
+| div_strided_read_f64_n1048576 | 34.654 (0.094) | 12.970 (0.113) | 31.490 (0.880) |
+| rem_strided_read_f64_n1048576 | 34.646 (0.076) | 12.360 (0.130) | 32.593 (1.304) |
+| pow_strided_read_f64_n1048576 | 36.179 (0.046) | 29.136 (0.063) | 35.646 (1.221) |
+| maximum_strided_read_f64_n1048576 | 34.642 (0.127) | 12.321 (0.111) | 34.748 (0.985) |
+| minimum_strided_read_f64_n1048576 | 34.665 (0.051) | 12.023 (0.122) | 32.621 (1.011) |
+| abs_strided_read_f64_n1048576 | 18.920 (0.080) | 7.667 (0.046) | 27.873 (0.978) |
+| sign_strided_read_f64_n1048576 | 18.947 (0.056) | 7.590 (0.037) | 28.930 (1.169) |
+| expm1_strided_read_f64_n1048576 | 19.170 (0.031) | 9.718 (0.050) | 27.912 (0.753) |
+| log_strided_read_f64_n1048576 | 19.431 (0.050) | 12.508 (0.041) | 26.485 (1.194) |
+| log1p_strided_read_f64_n1048576 | 19.431 (0.029) | 12.991 (0.038) | 29.005 (1.585) |
+| erf_strided_read_f64_n1048576 | 19.704 (0.036) | 14.334 (0.046) | 37.533 (1.595) |
+| sin_strided_read_f64_n1048576 | 21.071 (0.037) | 10.912 (0.072) | 30.825 (1.435) |
+| cos_strided_read_f64_n1048576 | 21.083 (0.047) | 10.960 (0.070) | 25.911 (0.401) |
+| sqrt_strided_read_f64_n1048576 | 18.930 (0.051) | 7.717 (0.055) | 28.505 (0.863) |
+| rsqrt_strided_read_f64_n1048576 | 18.922 (0.032) | 7.617 (0.036) | 38.034 (1.401) |
+| reduce_prod_strided_read_f64_n1048576 † | 36.000 (0.032) | 13.444 (0.011) | 39.243 (1.039) |
+| reduce_max_strided_read_f64_n1048576 † | 36.671 (0.058) | 13.556 (0.006) | 43.996 (15.118) |
+| reduce_min_strided_read_f64_n1048576 † | 36.630 (0.037) | 13.567 (0.013) | 64.305 (1.738) |
+| reduce_sum_squares_strided_read_f64_n1048576 † | 36.609 (0.068) | 21.212 (0.030) | 1407.633 (586.527) |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+| Case | tenferro-cuda-eager |
+| --- | ---: |
+| add_into_f64_n1048576 | 12.946 (0.298) |
+| add_read_into_f64_n1048576 | 13.177 (0.606) |
+| sub_into_f64_n1048576 | 13.275 (0.424) |
+| sub_read_into_f64_n1048576 | 12.981 (0.811) |
+| mul_into_f64_n1048576 | 13.504 (0.327) |
+| mul_read_into_f64_n1048576 | 13.041 (0.387) |
+| div_into_f64_n1048576 | 12.972 (0.497) |
+| div_read_into_f64_n1048576 | 12.985 (0.521) |
+| neg_into_f64_n1048576 | 8.642 (0.041) |
+| neg_read_into_f64_n1048576 | 8.656 (0.043) |
+| conj_into_c64_n1048576 | 23.721 (0.137) |
+| conj_read_into_c64_n1048576 | 23.770 (0.124) |
+| tensordot_f64_n262144 † | 28.315 (0.359) |
+| vdot_read_f64_n262144 † | unsupported |
+| norm_squared_read_f64_n262144 † | unsupported |
+| axpby_read_into_accum_f64_n1048576 † | unsupported |
+| dot_general_read_into_f64_s256 | unsupported |
+| dot_general_read_into_accum_f64_s256 | unsupported |
+| dot_general_read_into_accum_cached_f64_s256 | unsupported |
+| add_strided_read_f64_n1048576 | 34.540 (0.102) |
+| mul_strided_read_f64_n1048576 | 34.133 (0.029) |
+| neg_strided_read_f64_n1048576 | 18.973 (0.045) |
+| exp_strided_read_f64_n1048576 | 19.034 (0.062) |
+| tanh_strided_read_f64_n1048576 | 19.043 (0.038) |
+| reduce_sum_strided_read_f64_n1048576 † | 35.881 (0.053) |
+| conj_strided_read_c64_n1048576 | 29.306 (0.209) |
+| dot_general_batch_f64_s256 † | 11.825 (0.011) |
+| dot_conj_l0r0_c64_n262144 † | 24.298 (0.017) |
+| einsum_plan_owned_f64_s256 † | unsupported |
+| einsum_plan_read_f64_s256 † | unsupported |
+| einsum_plan_strided_read_f64_s256 † | unsupported |
+| einsum_plan_into_f64_s256 | unsupported |
+| einsum_plan_read_into_f64_s256 | unsupported |
+| einsum_plan_read_into_accum_f64_s256 † | unsupported |
+| einsum_plan_strided_read_into_f64_s256 † | unsupported |
+| einsum_plan_strided_read_into_accum_f64_s256 † | unsupported |
+| sub_strided_read_f64_n1048576 | 34.369 (0.039) |
+| div_strided_read_f64_n1048576 | 34.160 (0.028) |
+| rem_strided_read_f64_n1048576 | 34.175 (0.067) |
+| pow_strided_read_f64_n1048576 | 35.926 (0.055) |
+| maximum_strided_read_f64_n1048576 | 34.200 (0.065) |
+| minimum_strided_read_f64_n1048576 | 34.169 (0.104) |
+| abs_strided_read_f64_n1048576 | 18.989 (0.044) |
+| sign_strided_read_f64_n1048576 | 19.004 (0.040) |
+| expm1_strided_read_f64_n1048576 | 19.233 (0.031) |
+| log_strided_read_f64_n1048576 | 19.479 (0.061) |
+| log1p_strided_read_f64_n1048576 | 19.479 (0.032) |
+| erf_strided_read_f64_n1048576 | 19.777 (0.028) |
+| sin_strided_read_f64_n1048576 | 21.349 (0.047) |
+| cos_strided_read_f64_n1048576 | 21.308 (0.040) |
+| sqrt_strided_read_f64_n1048576 | 18.986 (0.045) |
+| rsqrt_strided_read_f64_n1048576 | 18.972 (0.042) |
+| reduce_prod_strided_read_f64_n1048576 † | 35.651 (0.040) |
+| reduce_max_strided_read_f64_n1048576 † | 36.548 (0.056) |
+| reduce_min_strided_read_f64_n1048576 † | 35.965 (0.060) |
+| reduce_sum_squares_strided_read_f64_n1048576 † | 35.989 (0.060) |
 
 ## Sampling
 

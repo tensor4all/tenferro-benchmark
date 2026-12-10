@@ -58,7 +58,7 @@
     "data/results/nvidia-gpu/gpu/reuse_contraction/20261205_082855/wall_backends.jsonl": "af8d284da8a0765c63f7411aeb0619c0169ec311d1455e05fd8783e64cc327e7",
     "data/results/nvidia-gpu/gpu/reuse_contraction/20261205_082855/wall_command.json": "d2a84a7665b05e2fefa69cbe74483937fdbbd054519d48b8cd99385d23c44b50",
     "data/results/nvidia-gpu/gpu/reuse_contraction/20261205_082855/wall_phases.json": "5921f700750b90cb5b07edaf5f9f6972fe05529239352371950621cc4ea9689f",
-    "result/nvidia-gpu/gpu/reuse_contraction.md": "e2e52a6b84d95de8b6560f319792df21925ba93a3499f5b5273a777453e9a77a",
+    "result/nvidia-gpu/gpu/reuse_contraction.md": "3d9c08b1680db33aac9b070e7b63f7a5ea00f3360e33f0339e9b0af1c88fb678",
     "result/nvidia-gpu/gpu/reuse_contraction.summary.json": "5080301e845a4ee5338739dea808c5ad70d5a4aeea50ecf936e5873c2ae550ab"
   },
   "hardware": {

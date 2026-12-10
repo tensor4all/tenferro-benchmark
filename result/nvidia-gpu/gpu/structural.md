@@ -22,24 +22,47 @@ Reshape-copy cases add a leading singleton dimension and materialize the full ou
 
 Stack selects actual public Tensor.stack/EagerSession.stack with two distinct inputs and axis 0 or 2. Their intrinsic intermediate allocations are part of this public stack operation. PyTorch/JAX use native stack; final outputs are fully verified. Direct Rust initial/final pointer checks reject aliasing either input outside timing; eager original descriptors are checked before any untimed inspection copy.
 
-| Case | tenferro-cuda-direct | tenferro-cuda-eager | pytorch-cuda | jax-cuda |
-| --- | ---: | ---: | ---: | ---: |
-| pad_default_f64_n1048576 | 28.546 (0.089) | 28.513 (0.043) | 14.962 (0.049) | 51.956 (1.016) |
-| slice_default_f64_n1048576 | 12.475 (0.028) | unsupported | 6.074 (0.026) | 41.812 (10.005) |
-| reverse_default_f64_n1048576 | 10.669 (0.020) | 10.751 (0.038) | 10.473 (0.087) | 30.403 (0.941) |
-| concatenate_default_f64_n1048576 | 36.215 (0.158) | 36.347 (0.152) | 24.118 (0.169) | 53.287 (3.353) |
-| extract_diag_default_f64_n1048576 † | 6.186 (0.009) | 6.187 (0.005) | 5.073 (0.034) | 26.122 (8.030) |
-| embed_diag_default_f64_n1024 | 10.772 (0.029) | 10.858 (0.028) | 10.188 (0.034) | 27.041 (0.869) |
-| tril_default_f64_n1048576 | 15.532 (0.051) | 15.577 (0.048) | 10.770 (0.023) | 22.585 (0.855) |
-| triu_default_f64_n1048576 | 15.503 (0.055) | 15.551 (0.015) | 10.902 (0.052) | 22.781 (0.649) |
-| take_along_axis_broadcast_indices_f64_n1048576 | 35.635 (0.043) | 34.607 (0.078) | 15.417 (0.040) | 24.600 (0.637) |
-| scatter_default_f64_n1048576 | 51.609 (0.193) | 51.855 (0.076) | 22.564 (0.094) | 77.199 (5.628) |
-| cast_default_f64_n1048576 | 12.452 (0.023) | 22.193 (0.052) | 8.984 (0.034) | 51.279 (0.611) |
-| broadcast_in_dim_f64_n1048576 | 22.824 (0.055) | unsupported | 7.394 (0.030) | 43.636 (1.868) |
-| dynamic_slice_in_bounds_f64_n1048576 † | 9.633 (0.009) | 9.703 (0.012) | unsupported | 62.075 (10.543) |
-| gather_axis0_f64_n1048576 † | 29.534 (0.025) | 29.573 (0.030) | 6.332 (0.135) | 42.695 (28.919) |
-| reshape_copy_f64_n1048576 | 14.587 (0.039) | 9.937 (0.038) | 8.630 (0.057) | unsupported |
-| stack_axis0_f64_n1048576 | 73.646 (0.204) | 67.813 (0.291) | 23.974 (0.161) | 81.131 (28.381) |
+| Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
+| --- | ---: | ---: | ---: |
+| pad_default_f64_n1048576 | 28.546 (0.089) | 14.962 (0.049) | 51.956 (1.016) |
+| slice_default_f64_n1048576 | 12.475 (0.028) | 6.074 (0.026) | 41.812 (10.005) |
+| reverse_default_f64_n1048576 | 10.669 (0.020) | 10.473 (0.087) | 30.403 (0.941) |
+| concatenate_default_f64_n1048576 | 36.215 (0.158) | 24.118 (0.169) | 53.287 (3.353) |
+| extract_diag_default_f64_n1048576 † | 6.186 (0.009) | 5.073 (0.034) | 26.122 (8.030) |
+| embed_diag_default_f64_n1024 | 10.772 (0.029) | 10.188 (0.034) | 27.041 (0.869) |
+| tril_default_f64_n1048576 | 15.532 (0.051) | 10.770 (0.023) | 22.585 (0.855) |
+| triu_default_f64_n1048576 | 15.503 (0.055) | 10.902 (0.052) | 22.781 (0.649) |
+| take_along_axis_broadcast_indices_f64_n1048576 | 35.635 (0.043) | 15.417 (0.040) | 24.600 (0.637) |
+| scatter_default_f64_n1048576 | 51.609 (0.193) | 22.564 (0.094) | 77.199 (5.628) |
+| cast_default_f64_n1048576 | 12.452 (0.023) | 8.984 (0.034) | 51.279 (0.611) |
+| broadcast_in_dim_f64_n1048576 | 22.824 (0.055) | 7.394 (0.030) | 43.636 (1.868) |
+| dynamic_slice_in_bounds_f64_n1048576 † | 9.633 (0.009) | unsupported | 62.075 (10.543) |
+| gather_axis0_f64_n1048576 † | 29.534 (0.025) | 6.332 (0.135) | 42.695 (28.919) |
+| reshape_copy_f64_n1048576 | 14.587 (0.039) | 8.630 (0.057) | unsupported |
+| stack_axis0_f64_n1048576 | 73.646 (0.204) | 23.974 (0.161) | 81.131 (28.381) |
+
+## API-inclusive eager results
+
+These values include eager dispatch through the `EagerTensor` API and any AD bookkeeping or output wrapping performed by the call.
+
+| Case | tenferro-cuda-eager |
+| --- | ---: |
+| pad_default_f64_n1048576 | 28.513 (0.043) |
+| slice_default_f64_n1048576 | unsupported |
+| reverse_default_f64_n1048576 | 10.751 (0.038) |
+| concatenate_default_f64_n1048576 | 36.347 (0.152) |
+| extract_diag_default_f64_n1048576 † | 6.187 (0.005) |
+| embed_diag_default_f64_n1024 | 10.858 (0.028) |
+| tril_default_f64_n1048576 | 15.577 (0.048) |
+| triu_default_f64_n1048576 | 15.551 (0.015) |
+| take_along_axis_broadcast_indices_f64_n1048576 | 34.607 (0.078) |
+| scatter_default_f64_n1048576 | 51.855 (0.076) |
+| cast_default_f64_n1048576 | 22.193 (0.052) |
+| broadcast_in_dim_f64_n1048576 | unsupported |
+| dynamic_slice_in_bounds_f64_n1048576 † | 9.703 (0.012) |
+| gather_axis0_f64_n1048576 † | 29.573 (0.030) |
+| reshape_copy_f64_n1048576 | 9.937 (0.038) |
+| stack_axis0_f64_n1048576 | 67.813 (0.291) |
 
 ## Sampling
 

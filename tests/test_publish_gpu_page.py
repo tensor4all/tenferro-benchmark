@@ -109,6 +109,15 @@ class PublishGpuPageTest(unittest.TestCase):
             },
         )
 
+    def test_gpu_check_reproduces_the_page_and_detects_edits(self):
+        run = self.copy_run("linalg_public_api_throughput", "20261102_210935")
+        regenerate.publish([run], self.root / "result", self.root)
+        args = self.root / "result", self.root / "data/results", [SUITE]
+        self.assertEqual(regenerate.check_gpu(*args), 0)
+        with (self.root / PAGE).open("a") as report:
+            report.write("changed\n")
+        self.assertEqual(regenerate.check_gpu(*args), 1)
+
     def test_the_page_states_that_its_shape_class_is_not_a_measured_classification(self):
         regenerate.publish([self.root / GPU_RUN], self.root / "result", self.root)
         page = (self.root / PAGE).read_text()

@@ -11,6 +11,7 @@ Usage::
 
     uv run python scripts/regenerate_report_summaries.py --publish RUN_DIR...
     uv run python scripts/regenerate_report_summaries.py --check
+    uv run python scripts/regenerate_report_summaries.py --check --profile nvidia-gpu
     uv run python scripts/regenerate_report_summaries.py
     uv run python scripts/regenerate_report_summaries.py --profile nvidia-gpu
 
@@ -27,6 +28,10 @@ compares page and summary bytes.  A maintained page without a summary, or whose
 source run is not tracked by git, is an error.  Pages listed in
 ``benchmarks/unverified-pages.txt`` are printed as UNVERIFIED instead: their raw
 records are not in git yet.
+
+``--check --profile nvidia-gpu`` compares renderable GPU pages and sidecars
+against their named runs. Restore the original run directories from the recorded
+artifacts when they are absent locally.
 
 Without those flags the maintained GPU reports are regenerated from the newest
 local raw run their Markdown names.
@@ -561,6 +566,40 @@ def _display(path: Path, root: Path, result_dir: Path) -> str:
     return str(path)
 
 
+def check_gpu(result_dir: Path, data_dir: Path, suites: list[str] | None = None) -> int:
+    import render_run
+
+    renderable = {suite for suite in render_run.RENDERERS if suite.startswith("gpu/")}
+    selected = renderable if suites is None else set(suites)
+    unsupported = selected - renderable
+    if unsupported:
+        print(f"no GPU report renderer for {', '.join(sorted(unsupported))}", file=sys.stderr)
+        return 1
+    profile = "nvidia-gpu"
+    problems = []
+    with tempfile.TemporaryDirectory(prefix="check-gpu-run-") as temporary:
+        for suite in sorted(selected):
+            name = suite.split("/")[-1]
+            report = result_dir / profile / f"{suite}.md"
+            try:
+                run = run_dir_from_report(report, data_dir / profile / suite)
+                if run is None:
+                    raise FileNotFoundError(f"{report} records no source run")
+                markdown, summary = render_run.render(run, Path(temporary) / name)
+                for rendered, published in (
+                    (markdown, report),
+                    (summary, report_summary.summary_path_for_report(report)),
+                ):
+                    if rendered.read_bytes() != published.read_bytes():
+                        problems.append(f"{published}: differs from {run}")
+            except (FileNotFoundError, render_run.RenderError) as error:
+                problems.append(str(error))
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    print(f"checked {len(selected)} GPU pages from their recorded runs: {'FAILED' if problems else 'ok'}")
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--result-dir", type=Path, default=ROOT / "result")
@@ -591,6 +630,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {path}")
         return 0
     if args.check:
+        if args.profiles == ["nvidia-gpu"]:
+            return check_gpu(args.result_dir, args.data_dir, args.suites)
         return check(args.result_dir)
     written = regenerate(
         args.result_dir,

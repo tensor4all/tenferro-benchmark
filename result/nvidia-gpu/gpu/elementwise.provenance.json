@@ -31,7 +31,7 @@
     "data/results/nvidia-gpu/gpu/elementwise/20261205_082855/run.yaml": "8e13a360b7c912e30e3889d7c24b213664f4ee0118a77dfec9d4c458a38492af",
     "data/results/nvidia-gpu/gpu/elementwise/20261205_082855/wall_backends.jsonl": "17f1bdf68bd266ae5fd72ad5de3004358090a3f894ffeb5f2234db0468d20314",
     "data/results/nvidia-gpu/gpu/elementwise/20261205_082855/wall_command.json": "8b9c8e1a39faf9e27029d4405c63a367844c09be731ee9e54bccccc6c5e6ad65",
-    "result/nvidia-gpu/gpu/elementwise.md": "0a36c0cc8585295c9df6d518a06612280f34377be2e7e2b62507c16e1ca64bcf",
+    "result/nvidia-gpu/gpu/elementwise.md": "213d07f235d4f96bbeceb03100bd95f58bd79b47fa1bc2347a330bfbee8d688d",
     "result/nvidia-gpu/gpu/elementwise.summary.json": "498b269c8d1bb5391b5bfb4a44e0a289f0998dbff727b8533470797a65fa927f"
   },
   "hardware": {
