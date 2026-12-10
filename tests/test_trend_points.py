@@ -163,7 +163,7 @@ class Fixture(unittest.TestCase):
         )
 
     def build(self) -> list[dict]:
-        return trend_points.build_points(self.repo)
+        return trend_points.build_points(self.repo, "zen5-cpu")
 
     def find(self, points: list[dict], *, suite: str, engine: str, threads: int,
              timestamp_prefix: str) -> dict:
@@ -185,7 +185,7 @@ class TrendPointsTest(Fixture):
         out = Path(self.temp.name) / "points.json"
         chart_dir = Path(self.temp.name) / "trend"
         self.assertEqual(
-            trend_points.main(["--repo", str(self.repo), "--out", str(out), "--render", str(chart_dir)]), 0)
+            trend_points.main(["--repo", str(self.repo), "--profile", "zen5-cpu", "--out", str(out), "--render", str(chart_dir)]), 0)
         # `read_points` validates the document against the toolkit schema.
         written = trend.read_points(out)
         self.assertEqual(written, points)
@@ -285,7 +285,7 @@ class TrendPageTest(Fixture):
     def test_cpu_pages_embed_and_link_the_rendered_charts(self):
         trend_dir = Path(self.temp.name) / "site/trend"
         self.assertEqual(trend_points.main([
-            "--repo", str(self.repo), "--out", str(trend_dir / "points.json"),
+            "--repo", str(self.repo), "--profile", "zen5-cpu", "--out", str(trend_dir / "points.json"),
             "--render", str(trend_dir)]), 0)
         site = self.site(trend_dir)
 
@@ -304,7 +304,7 @@ class TrendPageTest(Fixture):
     def test_trend_links_resolve_from_each_family_page(self):
         trend_dir = Path(self.temp.name) / "site/trend"
         self.assertEqual(trend_points.main([
-            "--repo", str(self.repo), "--out", str(trend_dir / "points.json"),
+            "--repo", str(self.repo), "--profile", "zen5-cpu", "--out", str(trend_dir / "points.json"),
             "--render", str(trend_dir)]), 0)
         site = self.site(trend_dir)
         for page in (site / "cpu/index.html", site / "cpu/latency/index.html"):

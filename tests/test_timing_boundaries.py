@@ -26,11 +26,16 @@ class TimingBoundaries(unittest.TestCase):
         measured = source.split("fn run_instance_eager_in_scope(", 1)[1].split(
             "fn run_instance(", 1
         )[0]
-        self.assertIn(".with_execution_scope(", wrapper)
+        self.assertIn("let mut engine = cpu_engine()?", wrapper)
+        self.assertIn("run_instance_eager_in_scope(&mut engine,", wrapper)
         self.assertNotIn("Instant::now()", wrapper)
-        self.assertIn("EagerRuntime::with_cpu_backend(backend.clone())", measured)
-        self.assertNotIn("cpu_backend_from_env()", measured)
-        self.assertNotIn(".with_execution_scope(", measured)
+        entered = measured.split("ctx.with_eager_session(engine,", 1)
+        self.assertEqual(len(entered), 2)
+        self.assertIn("let prepared = prepare_eager_path", entered[0])
+        sample = entered[1].split("let mut durations", 1)[1].split("let (median, iqr)", 1)[0]
+        self.assertLess(sample.index("source_operands.to_vec()"), sample.index("let t0 = Instant::now()"))
+        self.assertIn("contract_once_eager(", sample)
+        self.assertNotIn("with_eager_session(", sample)
 
     def test_setup_and_destruction_outside_clock_even_with_zero_warmups(self):
         state = {

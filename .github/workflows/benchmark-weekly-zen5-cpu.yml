@@ -1,28 +1,19 @@
 name: benchmark-weekly-zen5-cpu
 
-# The CPU page (https://tensor4all.org/tenferro-benchmark/cpu/) is rendered only
-# from the `maintained` profiles of benchmarks/profiles.yaml, which is zen5-cpu
-# alone, and only from the committed result/ tree. Until this workflow, nothing
-# collected zen5-cpu on a schedule, so the page aged silently while every
-# scheduled job stayed green (#515). This job collects the recorded zen5-cpu
-# suites at the pin, renders the pages with the repository generators, checks
-# them, and opens a results pull request. It never merges.
+# The HX 470 runner is retained for a manual historical-profile rerun.
+# The current 9955HX CPU page is refreshed by manual collection on its own host.
 #
 # Runner: the zen5-cpu profile is one physical machine (AMD Ryzen AI 9 HX 470,
 # "evo"). A repository self-hosted runner registered on that host with the
 # extra label `zen5-cpu` is the only runner that can take this job
-# (docs/zen5-cpu-runner.md). The job runs on schedule and on manual dispatch
-# only: no pull_request trigger ever reaches the self-hosted runner of this
-# public repository.
+# (docs/zen5-cpu-runner.md). This job accepts manual dispatch only.
+# Pull-request workflows use GitHub-hosted runners.
 #
 # A busy host is a failure, not a skip: the harness idle gate refuses a row
 # whose measured CPUs were > 5% busy, the job goes red, and the nightly monitor
 # sees it. The gate is never relaxed here (no BENCHMARK_ALLOW_BUSY_HOST).
 
 on:
-  schedule:
-    # Monday 02:00 JST (Sunday 17:00 UTC), when the workstation is quiet.
-    - cron: "0 17 * * 0"
   workflow_dispatch:
 
 permissions:

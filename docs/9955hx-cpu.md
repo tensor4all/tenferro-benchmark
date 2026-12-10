@@ -37,10 +37,5 @@ devcontainer exec --workspace-folder . taskset -c 8-15,24-31 bash -c '
 
 A manual run records raw results under
 `data/results/ryzen-9955hx-cpu/cpu/session_matrix/`. Keep the host power
-snapshots with the record. The profile is optional until its CPU publication
-has been reviewed. The affinity table is generated from the shared
-campaign-toolkit profile. In the preparation checkout the candidate definition
-lives in `extern/campaign-toolkit`. Use
-`PYTHONPATH="$PWD/extern/campaign-toolkit" .venv/bin/python scripts/sync_pinning_rows.py --check`
-there until the benchmark dependency names a toolkit revision carrying the
-profile.
+snapshots with the record. The Pages workflow renders the committed reports from their named runs.
+The affinity table comes from the shared campaign-toolkit profile.

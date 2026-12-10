@@ -192,36 +192,36 @@ class DashboardTests(unittest.TestCase):
         )
 
     def test_latest_generation_only_is_published_and_linked(self):
-        # The default publication covers zen5-cpu and nvidia-gpu; the legacy
+        # The default publication covers ryzen-9955hx-cpu and nvidia-gpu; the legacy
         # mac-cpu/amd-cpu reports are neither generated nor linked.
-        for legacy in ("amd-cpu", "mac-cpu"):
+        for legacy in ("amd-cpu", "mac-cpu", "zen5-cpu"):
             (self.result / legacy / "cpu").mkdir(parents=True, exist_ok=True)
             (self.result / legacy / "cpu" / "cpu_ops.md").write_text("# old\n")
         output = self.root / "site"
         self.assertEqual(self.generate(output, dashboard.LATEST_PROFILES), 0)
         pages = "".join(path.read_text() for path in output.rglob("*.html"))
-        for legacy in ("amd-cpu", "mac-cpu", "mac-gpu"):
+        for legacy in ("amd-cpu", "mac-cpu", "mac-gpu", "zen5-cpu"):
             self.assertNotIn(legacy, pages)
             self.assertFalse((output / legacy).exists(), legacy)
         self.assertTrue((output / "nvidia-gpu/gpu/dense.html").exists())
         index = (output / "index.html").read_text()
         self.assertIn('href="gpu/index.html"', index)
-        # zen5-cpu has no committed report yet: an unlinked placeholder, not an old CPU page.
+        # ryzen-9955hx-cpu has no committed report yet: an unlinked placeholder, not an old CPU page.
         self.assertNotIn('href="cpu/index.html"', index)
         self.assertIn("no results published yet", index)
-        self.assertIn("zen5-cpu", index)
+        self.assertIn("ryzen-9955hx-cpu", index)
 
-    def test_zen5_cpu_report_gets_the_cpu_family_page(self):
-        (self.result / "zen5-cpu" / "cpu").mkdir(parents=True)
-        (self.result / "zen5-cpu" / "cpu" / "einsum.md").write_text("# einsum\n")
+    def test_9955hx_cpu_report_gets_the_cpu_family_page(self):
+        (self.result / "ryzen-9955hx-cpu" / "cpu").mkdir(parents=True)
+        (self.result / "ryzen-9955hx-cpu" / "cpu" / "einsum.md").write_text("# einsum\n")
         output = self.root / "site"
         self.assertEqual(self.generate(output, dashboard.LATEST_PROFILES), 0)
         index = (output / "index.html").read_text()
         self.assertIn('href="cpu/index.html"', index)
-        self.assertIn("AMD Ryzen AI 9 HX 470", (output / "cpu/index.html").read_text())
-        self.assertTrue((output / "zen5-cpu/cpu/einsum.html").exists())
+        self.assertIn("AMD Ryzen 9 9955HX", (output / "cpu/index.html").read_text())
+        self.assertTrue((output / "ryzen-9955hx-cpu/cpu/einsum.html").exists())
 
-    def test_zen5_cpu_latency_suites_count_as_latency_cases(self):
+    def test_9955hx_cpu_latency_suites_count_as_latency_cases(self):
         # The per-call suites declare `regime: latency`; their maintained pages
         # must show up as latency cases on the CPU family card, never as compute.
         suites = {
@@ -231,12 +231,12 @@ class DashboardTests(unittest.TestCase):
         }
         cpu_benchmarks = self.root / "benchmarks" / "cpu"
         cpu_benchmarks.mkdir(parents=True)
-        zen5 = self.result / "zen5-cpu" / "cpu"
-        zen5.mkdir(parents=True)
+        current_cpu = self.result / "ryzen-9955hx-cpu" / "cpu"
+        current_cpu.mkdir(parents=True)
         for suite_id, cases in suites.items():
             stem = suite_id.split("/", 1)[1]
-            (zen5 / f"{stem}.md").write_text(f"# {suite_id}\n")
-            (zen5 / f"{stem}.summary.json").write_text(
+            (current_cpu / f"{stem}.md").write_text(f"# {suite_id}\n")
+            (current_cpu / f"{stem}.summary.json").write_text(
                 json.dumps(
                     summary_document(
                         [row(case, "tenferro-rs", 100.0, group="ns/op") for case in cases]
@@ -260,10 +260,11 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("0 compute cases", card)
         self.assertIn("3 latency cases", card)
         for suite in suites:
-            self.assertTrue((output / "zen5-cpu" / f"{suite}.html").exists(), suite)
+            self.assertTrue((output / "ryzen-9955hx-cpu" / f"{suite}.html").exists(), suite)
 
     def test_library_profile_supplies_labels_and_latest_profiles(self):
-        self.assertEqual(dashboard.LATEST_PROFILES, ("zen5-cpu", "nvidia-gpu"))
+        self.assertEqual(dashboard.LATEST_PROFILES, ("ryzen-9955hx-cpu", "nvidia-gpu"))
+        self.assertEqual(dashboard.profile_label("ryzen-9955hx-cpu"), "AMD Ryzen 9 9955HX")
         self.assertEqual(dashboard.profile_label("zen5-cpu"), "AMD Ryzen AI 9 HX 470")
         self.assertEqual(dashboard.profile_label("zen2-cpu"), "AMD EPYC 7702P")
         # GPU and legacy labels stay local.

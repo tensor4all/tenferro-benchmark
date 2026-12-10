@@ -1,5 +1,5 @@
 # Rendering-only dependencies, matching the repository uv.lock.
 Markdown==3.11
 PyYAML==6.0.3
-campaign-toolkit @ git+https://github.com/tensor4all/campaign-toolkit@7b9cdb1dec3784a225807d44cd73b9b84ef52eef
+campaign-toolkit @ git+https://github.com/tensor4all/campaign-toolkit@16736043c728a3fe6d3311979e3a4f674e41a6cf
 jsonschema==4.26.0

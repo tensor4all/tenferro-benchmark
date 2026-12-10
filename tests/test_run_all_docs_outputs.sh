@@ -24,6 +24,7 @@ cp "$ROOT/scripts/thread_env.sh" "$TMP/scripts/thread_env.sh"
 cp "$ROOT/scripts/publish_run.sh" "$TMP/scripts/publish_run.sh"
 mkdir -p "$TMP/benchmarks"
 cp -r "$ROOT/benchmarks/"* "$TMP/benchmarks/"
+cp -r "$ROOT/data/cell-corrections" "$TMP/data/"
 cp "$ROOT/scripts/cpu_pinning.sh" "$TMP/scripts/cpu_pinning.sh"
 cat > "$TMP/scripts/suite_instances.py" <<'PY'
 #!/usr/bin/env python3
