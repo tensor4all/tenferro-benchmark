@@ -219,6 +219,10 @@ def collect_affinity(sysfs: Path = SYSFS_CPU) -> dict[str, Any]:
     affinity["scaling_driver"] = (
         read_sysfs(sysfs / f"cpu{first}" / "cpufreq" / "scaling_driver") if first is not None else None
     )
+    if first is not None:
+        preference = read_sysfs(sysfs / f"cpu{first}" / "cpufreq" / "energy_performance_preference")
+        if preference is not None:
+            affinity["energy_performance_preference"] = preference
     return affinity
 
 

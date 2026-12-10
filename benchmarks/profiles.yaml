@@ -11,3 +11,4 @@ maintained:
   - zen5-cpu
 optional:
   - zen2-cpu
+  - ryzen-9955hx-cpu
