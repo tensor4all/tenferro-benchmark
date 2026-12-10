@@ -38,6 +38,7 @@ first:
 <!-- results:begin -->
 | Target profile | Suite | Report |
 |---|---|---|
+| `ryzen-9955hx-cpu` | `cpu/overhead_smoke` | [result/ryzen-9955hx-cpu/cpu/overhead_smoke.md](result/ryzen-9955hx-cpu/cpu/overhead_smoke.md) |
 | `ryzen-9955hx-cpu` | `cpu/session_matrix` | [result/ryzen-9955hx-cpu/cpu/session_matrix.md](result/ryzen-9955hx-cpu/cpu/session_matrix.md) |
 | `nvidia-gpu` | `gpu/dense` | [result/nvidia-gpu/gpu/dense.md](result/nvidia-gpu/gpu/dense.md) |
 | `nvidia-gpu` | `gpu/dense_throughput` | [result/nvidia-gpu/gpu/dense_throughput.md](result/nvidia-gpu/gpu/dense_throughput.md) |
