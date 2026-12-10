@@ -43,12 +43,19 @@ def format_value(row: dict[str, str]) -> str:
     return f"{float(median_ms):.3f}"
 
 
-def format_table(paths: list[Path]) -> str:
+def format_table(
+    paths: list[Path], setup_inclusive_backends: dict[str, str] | None = None
+) -> str:
+    setup_inclusive_backends = setup_inclusive_backends or {}
+    backends = [backend for backend in BACKEND_ORDER if backend not in setup_inclusive_backends]
     by_key: dict[tuple[str, str, str, str, str], dict[str, str]] = defaultdict(dict)
     notes: set[str] = set()
     for path in paths:
         with path.open(newline="") as f:
             for row in csv.DictReader(f):
+                backend = row_value(row, "backend")
+                if backend in setup_inclusive_backends:
+                    continue
                 key = (
                     row_value(row, "suite"),
                     row_value(row, "benchmark"),
@@ -56,7 +63,6 @@ def format_table(paths: list[Path]) -> str:
                     row_value(row, "threads"),
                     row_value(row, "shape"),
                 )
-                backend = row_value(row, "backend")
                 if backend:
                     by_key[key][backend] = format_value(row)
                 note = row_value(row, "notes")
@@ -68,17 +74,29 @@ def format_table(paths: list[Path]) -> str:
         "",
         "Median ± IQR (ms). Missing backends are shown as `-`.",
         "",
-        'Timing audit: PyTorch 2.12 CPU torch.fft creates and commits a DFTI descriptor per call even after warmup ([upstream source](https://github.com/pytorch/pytorch/blob/7661cd9c6b841b62b7f411aa52ec51f05457263b/aten/src/ATen/native/mkl/SpectralOps.cpp#L490)). Its rows include setup and are noncompliant as operation-only performance evidence; warmed execution does not remove that setup. Input tensors are untimed and allocation-returning calls retain output allocation. Traced calls also include internal session work. No historical timing values have been edited.',
-        "",
+    ]
+    if setup_inclusive_backends:
+        lines.extend([
+            "### Timing audit",
+            "",
+            "The raw CSV files retain these setup-inclusive measurements as noncompliant diagnostics.",
+            "",
+            *(f"- `{backend}`. {reason}" for backend, reason in sorted(setup_inclusive_backends.items())),
+            "",
+        ])
+    else:
+        lines.extend([
+            'Timing audit: PyTorch 2.12 CPU torch.fft creates and commits a DFTI descriptor per call even after warmup ([upstream source](https://github.com/pytorch/pytorch/blob/7661cd9c6b841b62b7f411aa52ec51f05457263b/aten/src/ATen/native/mkl/SpectralOps.cpp#L490)). Its rows include setup and are noncompliant as operation-only performance evidence; warmed execution does not remove that setup. Input tensors are untimed and allocation-returning calls retain output allocation. Traced calls also include internal session work. No historical timing values have been edited.',
+            "",
+        ])
+    table_header = [
         "| suite | benchmark | dtype | threads | shape | "
-        + " | ".join(BACKEND_LABELS[b] for b in BACKEND_ORDER)
+        + " | ".join(BACKEND_LABELS[b] for b in backends)
         + " |",
         "|---|---|---:|---:|---|"
-        + "|".join("---:" for _ in BACKEND_ORDER)
+        + "|".join("---:" for _ in backends)
         + "|",
     ]
-    table_header = lines[-2:]
-    lines = lines[:-2]
     current_suite = None
     for key in sorted(by_key):
         if key[0] != current_suite:
@@ -96,7 +114,7 @@ def format_table(paths: list[Path]) -> str:
                     dtype,
                     threads,
                     f"`{shape}`",
-                    *(values.get(backend, "-") for backend in BACKEND_ORDER),
+                    *(values.get(backend, "-") for backend in backends),
                 ]
             )
             + " |"

@@ -1,0 +1,14 @@
+## CPU Information
+
+- Model: `AMD Ryzen 9 9955HX 16-Core Processor`
+- Vendor: `AuthenticAMD`
+- Logical CPUs: `32`
+- Sockets: `1`
+- Cores per socket: `16`
+- Threads per core: `2`
+- NUMA nodes: `1`
+- Transparent huge pages: `madvise (always [madvise] never)`
+- Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
+- Python platform: `Linux-6.8.0-155-generic-x86_64-with-glibc2.39`
+- L3 domains (shared CPUs): `0-7,16-23; 8-15,24-31`
+- Container: `devcontainer`

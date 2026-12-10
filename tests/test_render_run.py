@@ -355,6 +355,30 @@ class RenderRunTest(unittest.TestCase):
             json.dumps(document, indent=2) + "\n", json.dumps(expected, indent=2) + "\n"
         )
 
+    def test_fft_timing_audit_excludes_setup_inclusive_measurements(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory) / self.fixture("fft").name
+            shutil.copytree(self.fixture("fft"), run_dir)
+            metadata_path = run_dir / "run.yaml"
+            metadata = yaml.safe_load(metadata_path.read_text())
+            reason = "The MKL path commits a new FFT descriptor per call."
+            metadata.setdefault("collection", {})["setup_inclusive_backends"] = {
+                "pytorch-cpu": reason,
+            }
+            metadata_path.write_text(yaml.safe_dump(metadata))
+            outputs = render_to(Path(directory) / "out", run_dir)
+            report = outputs["report.md"].decode()
+            summary = json.loads(outputs["fft.summary.json"])
+
+        self.assertIn(reason, report)
+        self.assertIn("tenferro-rs cached primary (ms)", report)
+        self.assertNotIn("PyTorch torch.fft (ms)", report)
+        self.assertNotIn("0.014 ±", report)
+        self.assertEqual(
+            [row["backend"] for row in summary["rows"] if row["status"] == "ok"],
+            ["tenferro-fft-executor-cached"],
+        )
+
     def test_rust_only_permutation_run_renders(self):
         # A supported collection with no Julia participant records only its Rust
         # output; an empty optional JSONL placeholder is not a record.
