@@ -1,0 +1,6 @@
+{
+  "command_seconds_through_collection": 55.765025252,
+  "scope": "command startup through collection; excludes report rendering and publication",
+  "budget_seconds": 600.0,
+  "budget_status": "within_budget"
+}
