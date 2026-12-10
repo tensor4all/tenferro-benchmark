@@ -65,6 +65,8 @@ prepare_cpu_benchmark_python_venv "$PROJECT_DIR"
 # shellcheck source=scripts/benchmark_host_idle.sh
 source "$SCRIPT_DIR/benchmark_host_idle.sh"
 assert_benchmark_host_idle
+cargo build --release --no-default-features --features native --bin benchmark_cpu_fft
+BINARY="${CARGO_TARGET_DIR:-$PROJECT_DIR/target}/release/benchmark_cpu_fft"
 
 RESULTS_ROOT="$PROJECT_DIR/data/results"
 REPORTS_DIR="$PROJECT_DIR/result"
@@ -145,7 +147,7 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
     collect_run_metadata "$RUN_T_YAML"
 
     assert_benchmark_host_idle
-    cargo run --release --no-default-features --features native --bin benchmark_cpu_fft -- \
+    "$BINARY" \
         --num-threads "$NUM_THREADS" \
         --lengths "${FFT_BENCH_LENGTHS:-1048576}" \
         --output "$CSV"

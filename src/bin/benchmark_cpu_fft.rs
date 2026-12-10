@@ -223,7 +223,7 @@ fn emit_case(
             "TensorReadFftExt on an owned contiguous TensorRead; materialization and one-shot planning included"
         }
         TenferroMode::ExecutorCached => "FftExecutor reused across warmups and measured runs",
-        TenferroMode::Eager => "EagerTensorFftExt with one reused eager runtime and input",
+        TenferroMode::Eager => "EagerFftOps with one reused eager session and prepared input",
         TenferroMode::Trace => {
             "TracedTensorFftExt graph compiled once; compiled program reused across runs"
         }
@@ -277,9 +277,25 @@ fn time_case(
     // The caller-held engine is built once per case, outside every timer.
     let mut engine = tenferro_einsum_benchmark::cpu_engine(Some(args.num_threads))?;
     let mut executor = FftExecutor::default();
+    let options = fft_options(op, n);
 
-    for _ in 0..args.warmups.max(1) {
-        consume(run_fft(mode, op, input, n, &mut engine, &mut executor)?);
+    consume(run_fft(
+        mode,
+        op,
+        input,
+        &options,
+        &mut engine,
+        &mut executor,
+    )?);
+    for _ in 0..args.warmups {
+        consume(run_fft(
+            mode,
+            op,
+            input,
+            &options,
+            &mut engine,
+            &mut executor,
+        )?);
     }
 
     let mut times = Vec::with_capacity(args.runs);
@@ -288,7 +304,14 @@ fn time_case(
         let mut outputs = Vec::with_capacity(count);
         let start = Instant::now();
         for _ in 0..count {
-            outputs.push(run_fft(mode, op, input, n, &mut engine, &mut executor)?);
+            outputs.push(run_fft(
+                mode,
+                op,
+                input,
+                &options,
+                &mut engine,
+                &mut executor,
+            )?);
         }
         times.push(start.elapsed().as_secs_f64() * 1000.0 / count as f64);
         black_box(&outputs);
@@ -313,7 +336,13 @@ fn time_trace_case(args: &Args, op: Op, input: &Tensor, n: usize) -> BenchResult
     let target = ExecutionEngine::target(&engine);
     let prepared = runtime.prepare(&program, &[], std::slice::from_ref(&target))?;
 
-    for _ in 0..args.warmups.max(1) {
+    consume(
+        runtime
+            .run(&mut [&mut engine], &prepared, &[])?
+            .remove(0)
+            .into_tensor(&mut engine)?,
+    );
+    for _ in 0..args.warmups {
         consume(
             runtime
                 .run(&mut [&mut engine], &prepared, &[])?
@@ -321,10 +350,11 @@ fn time_trace_case(args: &Args, op: Op, input: &Tensor, n: usize) -> BenchResult
                 .into_tensor(&mut engine)?,
         );
     }
+    let mut engines: [&mut dyn ExecutionEngine; 1] = [&mut engine];
     let mut times = Vec::with_capacity(args.runs);
     for _ in 0..args.runs {
         let start = Instant::now();
-        let outputs = runtime.run(&mut [&mut engine], &prepared, &[])?;
+        let outputs = runtime.run(&mut engines, &prepared, &[])?;
         times.push(start.elapsed().as_secs_f64() * 1000.0);
         black_box(outputs);
     }
@@ -334,33 +364,30 @@ fn time_trace_case(args: &Args, op: Op, input: &Tensor, n: usize) -> BenchResult
 fn time_eager_case(args: &Args, op: Op, input: &Tensor, n: usize) -> BenchResult<(f64, f64)> {
     let runtime = EagerRuntime::new()?;
     let input = runtime.constant_from(input.duplicate()?)?;
-    // The engine is caller-held (tenferro-rs #2206) and built once per case,
-    // outside every timer. tenferro-rs #1938 moved eager FFTs onto
-    // `EagerSession`; enter one eager session per call, as the pre-#1938
-    // tensor-owned FFT methods did, so that per-call entry stays measured.
+    let options = fft_options(op, n);
     let mut engine = tenferro_einsum_benchmark::cpu_engine(Some(args.num_threads))?;
-    let mut run = || -> Result<EagerTensor, tenferro_ad::Error> {
-        input.runtime().with_eager_session(&mut engine, |session| {
-            let options = fft_options(op, n);
+    let times = runtime.with_eager_session(&mut engine, |session| {
+        let mut run = || -> Result<EagerTensor, tenferro_ad::Error> {
             match op {
                 Op::Fft => session.fft_with(&input, &options),
                 Op::Ifft => session.ifft_with(&input, &options),
                 Op::Rfft => session.rfft_with(&input, &options),
                 Op::Irfft => session.irfft_with(&input, &options),
             }
-        })
-    };
-
-    for _ in 0..args.warmups.max(1) {
+        };
         consume_eager(run()?);
-    }
-    let mut times = Vec::with_capacity(args.runs);
-    for _ in 0..args.runs {
-        let start = Instant::now();
-        let output = run()?;
-        times.push(start.elapsed().as_secs_f64() * 1000.0);
-        consume_eager(output);
-    }
+        for _ in 0..args.warmups {
+            consume_eager(run()?);
+        }
+        let mut times = Vec::with_capacity(args.runs);
+        for _ in 0..args.runs {
+            let start = Instant::now();
+            let output = run()?;
+            times.push(start.elapsed().as_secs_f64() * 1000.0);
+            consume_eager(output);
+        }
+        Ok::<_, tenferro_ad::Error>(times)
+    })?;
     Ok(median_iqr(&times))
 }
 
@@ -376,30 +403,29 @@ fn run_fft(
     mode: TenferroMode,
     op: Op,
     input: &Tensor,
-    n: usize,
+    options: &FftOptions,
     session: &mut dyn Engine,
     executor: &mut FftExecutor,
 ) -> tenferro_tensor::Result<Tensor> {
-    let options = fft_options(op, n);
     match (mode, op) {
-        (TenferroMode::Immediate, Op::Fft) => input.fft_with(&options, session),
-        (TenferroMode::Immediate, Op::Ifft) => input.ifft_with(&options, session),
-        (TenferroMode::Immediate, Op::Rfft) => input.rfft_with(&options, session),
-        (TenferroMode::Immediate, Op::Irfft) => input.irfft_with(&options, session),
-        (TenferroMode::Read, Op::Fft) => TensorRead::from_tensor(input).fft_with(&options, session),
+        (TenferroMode::Immediate, Op::Fft) => input.fft_with(options, session),
+        (TenferroMode::Immediate, Op::Ifft) => input.ifft_with(options, session),
+        (TenferroMode::Immediate, Op::Rfft) => input.rfft_with(options, session),
+        (TenferroMode::Immediate, Op::Irfft) => input.irfft_with(options, session),
+        (TenferroMode::Read, Op::Fft) => TensorRead::from_tensor(input).fft_with(options, session),
         (TenferroMode::Read, Op::Ifft) => {
-            TensorRead::from_tensor(input).ifft_with(&options, session)
+            TensorRead::from_tensor(input).ifft_with(options, session)
         }
         (TenferroMode::Read, Op::Rfft) => {
-            TensorRead::from_tensor(input).rfft_with(&options, session)
+            TensorRead::from_tensor(input).rfft_with(options, session)
         }
         (TenferroMode::Read, Op::Irfft) => {
-            TensorRead::from_tensor(input).irfft_with(&options, session)
+            TensorRead::from_tensor(input).irfft_with(options, session)
         }
-        (TenferroMode::ExecutorCached, Op::Fft) => executor.fft_with(input, &options, session),
-        (TenferroMode::ExecutorCached, Op::Ifft) => executor.ifft_with(input, &options, session),
-        (TenferroMode::ExecutorCached, Op::Rfft) => executor.rfft_with(input, &options, session),
-        (TenferroMode::ExecutorCached, Op::Irfft) => executor.irfft_with(input, &options, session),
+        (TenferroMode::ExecutorCached, Op::Fft) => executor.fft_with(input, options, session),
+        (TenferroMode::ExecutorCached, Op::Ifft) => executor.ifft_with(input, options, session),
+        (TenferroMode::ExecutorCached, Op::Rfft) => executor.rfft_with(input, options, session),
+        (TenferroMode::ExecutorCached, Op::Irfft) => executor.irfft_with(input, options, session),
         (TenferroMode::Trace, _) => unreachable!("trace FFT uses time_trace_case"),
         (TenferroMode::Eager, _) => unreachable!("eager FFT uses time_eager_case"),
     }
