@@ -1,9 +1,13 @@
 """The network-volume cache for the prepared GPU runtime (#403)."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -85,6 +89,62 @@ class LookupTest(unittest.TestCase):
             bundle = Path(directory) / '_gpu_environment'
             self.assertEqual(runtime_cache.lookup(str(mount), SHA_A, bundle), 'miss')
             self.assertFalse(bundle.exists())
+
+    def test_an_unreadable_archive_or_manifest_is_a_miss(self):
+        if os.geteuid() == 0:
+            self.skipTest('root bypasses chmod 000 permission checks')
+        with tempfile.TemporaryDirectory() as directory:
+            mount = Path(directory) / 'volume'
+            entry = mount / 'runtime' / SHA_A
+            write_bundle(entry)
+            bundle = Path(directory) / '_gpu_environment'
+            archive = entry / runtime_cache.ARCHIVE
+            manifest = entry / runtime_cache.MANIFEST
+            try:
+                archive.chmod(0)
+                self.assertEqual(runtime_cache.status(str(mount), SHA_A), 'miss')
+                self.assertEqual(runtime_cache.lookup(str(mount), SHA_A, bundle), 'miss')
+                self.assertFalse(bundle.exists())
+                archive.chmod(0o644)
+                manifest.chmod(0)
+                self.assertEqual(runtime_cache.status(str(mount), SHA_A), 'miss')
+                self.assertEqual(runtime_cache.lookup(str(mount), SHA_A, bundle), 'miss')
+                self.assertFalse(bundle.exists())
+            finally:
+                archive.chmod(0o644)
+                manifest.chmod(0o644)
+
+    def test_copy_oserror_in_lookup_degrades_to_miss_and_cleans_up(self):
+        for exc in (PermissionError('denied'), OSError('io failure')):
+            with self.subTest(error=type(exc).__name__), tempfile.TemporaryDirectory() as directory:
+                mount = Path(directory) / 'volume'
+                write_bundle(mount / 'runtime' / SHA_A)
+                bundle = Path(directory) / '_gpu_environment'
+                with mock.patch.object(runtime_cache.shutil, 'copyfile', side_effect=exc):
+                    self.assertEqual(runtime_cache.lookup(str(mount), SHA_A, bundle), 'miss')
+                self.assertFalse(bundle.exists())
+
+    def test_copy_oserror_on_manifest_cleans_archive_and_preserves_existing_transfer_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mount = Path(directory) / 'volume'
+            write_bundle(mount / 'runtime' / SHA_A, payload=b'cached bytes')
+            bundle = Path(directory) / '_gpu_environment'
+            bundle.mkdir()
+            (bundle / 'runtime.parts.json').write_text('[]\n')
+            (bundle / runtime_cache.MANIFEST).write_text('{"downloaded": true}\n')
+            real_copyfile = shutil.copyfile
+
+            def fail_on_manifest(src, dst, *args, **kwargs):
+                if Path(src).name == runtime_cache.MANIFEST:
+                    raise PermissionError('manifest unreadable')
+                return real_copyfile(src, dst, *args, **kwargs)
+
+            with mock.patch.object(runtime_cache.shutil, 'copyfile', side_effect=fail_on_manifest):
+                self.assertEqual(runtime_cache.lookup(str(mount), SHA_A, bundle), 'miss')
+            self.assertFalse((bundle / runtime_cache.ARCHIVE).exists())
+            self.assertEqual((bundle / 'runtime.parts.json').read_text(), '[]\n')
+            self.assertEqual((bundle / runtime_cache.MANIFEST).read_text(), '{"downloaded": true}\n')
+            self.assertEqual(list(bundle.glob('*.partial-*')), [])
 
 
 class StoreTest(unittest.TestCase):
@@ -172,6 +232,31 @@ class CliTest(unittest.TestCase):
         with mock.patch('sys.stderr'):
             self.assertEqual(runtime_cache.main(['status', '--sha256', 'nope']), 1)
 
+    def test_lookup_prints_bare_state_on_stdout_and_human_line_on_stderr(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mount = Path(directory) / 'volume'
+            write_bundle(mount / 'runtime' / SHA_A)
+            bundle = Path(directory) / '_gpu_environment'
+            for expected, args in (
+                ('hit', ['lookup', '--sha256', SHA_A, '--mount', str(mount), '--bundle', str(bundle)]),
+                ('miss', ['lookup', '--sha256', SHA_B, '--mount', str(mount), '--bundle', str(bundle)]),
+                ('disabled', ['lookup', '--sha256', SHA_A, '--mount', str(Path(directory) / 'absent'),
+                              '--bundle', str(bundle)]),
+            ):
+                with self.subTest(expected=expected):
+                    stdout, stderr = io.StringIO(), io.StringIO()
+                    with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                        self.assertEqual(runtime_cache.main(args), 0)
+                    self.assertEqual(stdout.getvalue(), f'{expected}\n')
+                    self.assertEqual(stderr.getvalue(), f'runtime cache: {expected}\n')
+
+    def test_mount_path_prints_configured_mount(self):
+        with tempfile.TemporaryDirectory() as directory:
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                self.assertEqual(runtime_cache.main(['mount-path', '--mount', directory]), 0)
+            self.assertEqual(stdout.getvalue(), f'{directory}\n')
+
 
 class RestoreWiringTest(unittest.TestCase):
     def test_the_restore_verifies_before_it_extracts_and_writes_back_only_on_a_miss(self):
@@ -202,6 +287,186 @@ class RestoreWiringTest(unittest.TestCase):
         restore = next(step for step in steps
                        if step.get('name') == 'Verify and extract prepared runtime')
         self.assertEqual(restore['run'], 'bash scripts/ci/restore_gpu_environment.sh')
+
+
+class RestoreExecutionTest(unittest.TestCase):
+    """Execute the real restore_gpu_environment.sh fragment against a stubbed environment."""
+
+    def _run_restore_fragment(
+        self,
+        workdir: Path,
+        mount: Path,
+        sha: str = SHA_A,
+        *,
+        verify_fail: bool = False,
+        lookup_copy_error: bool = False,
+    ) -> tuple[subprocess.CompletedProcess[str], list[str]]:
+        ci_dir = workdir / 'scripts' / 'ci'
+        ci_dir.mkdir(parents=True, exist_ok=True)
+        log_path = workdir / 'calls.log'
+
+        # Thin wrapper around the real runtime_cache.py CLI that pins --mount to
+        # the temporary directory and logs every subcommand invoked by the shell.
+        (ci_dir / 'runtime_cache.py').write_text(
+            'import os, sys\n'
+            'from pathlib import Path\n'
+            'from unittest import mock\n'
+            'from scripts.ci import runtime_cache\n'
+            'cmd = sys.argv[1]\n'
+            'with Path(os.environ["STUB_CALL_LOG"]).open("a", encoding="utf-8") as fh:\n'
+            '    fh.write(f"runtime_cache:{cmd}\\n")\n'
+            'argv = sys.argv[1:] + ["--mount", os.environ["STUB_CACHE_MOUNT"]]\n'
+            'if cmd == "lookup" and os.environ.get("STUB_LOOKUP_COPY_ERROR") == "1":\n'
+            '    with mock.patch.object(runtime_cache.shutil, "copyfile",\n'
+            '                           side_effect=PermissionError("denied")):\n'
+            '        raise SystemExit(runtime_cache.main(argv))\n'
+            'raise SystemExit(runtime_cache.main(argv))\n',
+            encoding='utf-8',
+        )
+
+        # Stub gpu_environment.py that records assemble/verify calls without needing
+        # the real CUDA runtime archive.
+        (ci_dir / 'gpu_environment.py').write_text(
+            'import os, sys\n'
+            'from pathlib import Path\n'
+            'cmd = sys.argv[1]\n'
+            'with Path(os.environ["STUB_CALL_LOG"]).open("a", encoding="utf-8") as fh:\n'
+            '    fh.write(f"gpu_environment:{cmd}\\n")\n'
+            'if cmd == "assemble":\n'
+            '    bundle = Path("_gpu_environment")\n'
+            '    (bundle / "runtime.parts.json").read_text()\n'
+            '    (bundle / "runtime.tar.zst").write_bytes(b"assembled archive")\n'
+            '    raise SystemExit(0)\n'
+            'if cmd == "verify":\n'
+            '    if os.environ.get("STUB_VERIFY_FAIL") == "1":\n'
+            '        print("verify failed", file=sys.stderr)\n'
+            '        raise SystemExit(1)\n'
+            '    raise SystemExit(0)\n'
+            'raise SystemExit(2)\n',
+            encoding='utf-8',
+        )
+
+        env = os.environ.copy()
+        pythonpath = env.get('PYTHONPATH', '')
+        env['PYTHONPATH'] = f'{ROOT}:{pythonpath}' if pythonpath else str(ROOT)
+        env['GPU_RUNTIME_SHA256'] = sha
+        env['GPU_BENCH_RUNTIME_BACKENDS'] = 'tenferro-cuda-trace,pytorch-cuda'
+        env['STUB_CALL_LOG'] = str(log_path)
+        env['STUB_CACHE_MOUNT'] = str(mount)
+        env['STUB_VERIFY_FAIL'] = '1' if verify_fail else '0'
+        env['STUB_LOOKUP_COPY_ERROR'] = '1' if lookup_copy_error else '0'
+        # Ensure `python3` in the shell resolves to the test interpreter.
+        bin_dir = workdir / 'bin'
+        bin_dir.mkdir(exist_ok=True)
+        python3_shim = bin_dir / 'python3'
+        if not python3_shim.exists():
+            python3_shim.symlink_to(sys.executable)
+        env['PATH'] = f'{bin_dir}:{env.get("PATH", "")}'
+
+        script_path = ROOT / 'scripts/ci/restore_gpu_environment.sh'
+        result = subprocess.run(
+            ['bash', '-c', 'source "$1"; prepare_verified_runtime', '_', str(script_path)],
+            cwd=workdir,
+            env=env,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        calls = log_path.read_text(encoding='utf-8').splitlines() if log_path.exists() else []
+        return result, calls
+
+    def test_hit_skips_assemble_and_store_and_runs_verify(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory) / 'work'
+            mount = Path(directory) / 'volume'
+            write_bundle(mount / 'runtime' / SHA_A, sha=SHA_A, payload=b'cached archive')
+            result, calls = self._run_restore_fragment(workdir, mount, SHA_A)
+            self.assertEqual(result.returncode, 0, msg=result.stderr)
+            self.assertEqual(calls, ['runtime_cache:lookup', 'gpu_environment:verify'])
+            self.assertIn('Prepared-runtime source: hit', result.stdout)
+            self.assertEqual((workdir / '_gpu_environment' / runtime_cache.ARCHIVE).read_bytes(),
+                             b'cached archive')
+
+    def test_hit_verify_failure_prints_delete_hint_and_does_not_store(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory) / 'work'
+            mount = Path(directory) / 'volume'
+            write_bundle(mount / 'runtime' / SHA_A, sha=SHA_A, payload=b'bad cached archive')
+            result, calls = self._run_restore_fragment(workdir, mount, SHA_A, verify_fail=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(
+                calls,
+                ['runtime_cache:lookup', 'gpu_environment:verify', 'runtime_cache:mount-path'],
+            )
+            self.assertIn(f'{mount}/runtime/{SHA_A}', result.stderr)
+            self.assertIn('did not verify', result.stderr)
+
+    def test_miss_with_downloaded_parts_assembles_verifies_and_stores(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory) / 'work'
+            mount = Path(directory) / 'volume'
+            mount.mkdir()
+            bundle = workdir / '_gpu_environment'
+            bundle.mkdir(parents=True)
+            (bundle / 'runtime.parts.json').write_text('[]\n')
+            (bundle / runtime_cache.MANIFEST).write_text(
+                json.dumps({'archive_sha256': SHA_A}) + '\n')
+            result, calls = self._run_restore_fragment(workdir, mount, SHA_A)
+            self.assertEqual(result.returncode, 0, msg=result.stderr)
+            self.assertEqual(
+                calls,
+                ['runtime_cache:lookup', 'gpu_environment:assemble',
+                 'gpu_environment:verify', 'runtime_cache:store'],
+            )
+            self.assertIn('Prepared-runtime source: miss', result.stdout)
+            self.assertEqual((mount / 'runtime' / SHA_A / runtime_cache.ARCHIVE).read_bytes(),
+                             b'assembled archive')
+
+    def test_miss_verify_failure_does_not_store_or_print_cache_hint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory) / 'work'
+            mount = Path(directory) / 'volume'
+            mount.mkdir()
+            bundle = workdir / '_gpu_environment'
+            bundle.mkdir(parents=True)
+            (bundle / 'runtime.parts.json').write_text('[]\n')
+            (bundle / runtime_cache.MANIFEST).write_text(
+                json.dumps({'archive_sha256': SHA_A}) + '\n')
+            result, calls = self._run_restore_fragment(workdir, mount, SHA_A, verify_fail=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(
+                calls,
+                ['runtime_cache:lookup', 'gpu_environment:assemble', 'gpu_environment:verify'],
+            )
+            self.assertNotIn('did not verify', result.stderr)
+            self.assertFalse((mount / 'runtime' / SHA_A).exists())
+
+    def test_probe_hit_but_restore_miss_without_parts_fails_explicitly(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory) / 'work'
+            mount = Path(directory) / 'volume'
+            mount.mkdir()
+            # Entry disappeared between probe and restore, so transfer parts were never downloaded.
+            result, calls = self._run_restore_fragment(workdir, mount, SHA_A)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(calls, ['runtime_cache:lookup', 'runtime_cache:mount-path'])
+            self.assertIn(f'{mount}/runtime/{SHA_A}', result.stderr)
+            self.assertIn('runtime.parts.json', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+            self.assertNotIn('FileNotFoundError', result.stderr)
+
+    def test_probe_hit_but_copy_permission_error_fails_explicitly_without_traceback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory) / 'work'
+            mount = Path(directory) / 'volume'
+            write_bundle(mount / 'runtime' / SHA_A, sha=SHA_A)
+            result, calls = self._run_restore_fragment(
+                workdir, mount, SHA_A, lookup_copy_error=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(calls, ['runtime_cache:lookup', 'runtime_cache:mount-path'])
+            self.assertIn(f'{mount}/runtime/{SHA_A}', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+            self.assertNotIn('PermissionError', result.stderr)
 
 
 if __name__ == '__main__':

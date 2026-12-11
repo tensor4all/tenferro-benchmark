@@ -93,7 +93,10 @@ def cache_enabled(mount: str | None = None, config_path: Path = DEFAULT_CONFIG) 
     exactly as it did before this cache existed.
     """
     root = root_dir(mount, config_path)
-    return root.parent.is_dir()
+    try:
+        return root.parent.is_dir()
+    except OSError:
+        return False
 
 
 def status(mount: str | None, sha256: str, config_path: Path = DEFAULT_CONFIG) -> str:
@@ -104,9 +107,11 @@ def status(mount: str | None, sha256: str, config_path: Path = DEFAULT_CONFIG) -
     entry = entry_dir(mount, sha256, config_path)
     archive = entry / ARCHIVE
     manifest = entry / MANIFEST
-    if not archive.is_file() or not manifest.is_file():
-        return 'miss'
     try:
+        if not archive.is_file() or not manifest.is_file():
+            return 'miss'
+        with archive.open('rb'):
+            pass
         document = json.loads(manifest.read_text())
     except (OSError, ValueError):
         return 'miss'
@@ -118,8 +123,12 @@ def status(mount: str | None, sha256: str, config_path: Path = DEFAULT_CONFIG) -
 def _install(source: Path, destination: Path) -> None:
     """Copy one file atomically so a killed pod cannot leave a half archive."""
     temporary = destination.with_name(f'.{destination.name}.partial-{os.getpid()}')
-    shutil.copyfile(source, temporary)
-    temporary.replace(destination)
+    try:
+        shutil.copyfile(source, temporary)
+        temporary.replace(destination)
+    except OSError:
+        temporary.unlink(missing_ok=True)
+        raise
 
 
 def lookup(
@@ -134,9 +143,24 @@ def lookup(
         return state
     entry = entry_dir(mount, sha256, config_path)
     bundle = Path(bundle)
-    bundle.mkdir(parents=True, exist_ok=True)
-    _install(entry / ARCHIVE, bundle / ARCHIVE)
-    _install(entry / MANIFEST, bundle / MANIFEST)
+    created_bundle = not bundle.exists()
+    had_archive = (bundle / ARCHIVE).exists()
+    had_manifest = (bundle / MANIFEST).exists()
+    try:
+        bundle.mkdir(parents=True, exist_ok=True)
+        _install(entry / ARCHIVE, bundle / ARCHIVE)
+        _install(entry / MANIFEST, bundle / MANIFEST)
+    except OSError:
+        if not had_archive:
+            (bundle / ARCHIVE).unlink(missing_ok=True)
+        if not had_manifest:
+            (bundle / MANIFEST).unlink(missing_ok=True)
+        if created_bundle:
+            try:
+                bundle.rmdir()
+            except OSError:
+                pass
+        return 'miss'
     return state
 
 
@@ -222,10 +246,17 @@ def main(argv: list[str] | None = None) -> int:
         if name == 'probe':
             command.add_argument('--github-output', type=Path,
                                  help='append hit=<true|false> here ($GITHUB_OUTPUT)')
+    mount_cmd = commands.add_parser('mount-path')
+    mount_cmd.add_argument('--mount', default='',
+                           help='volume mount path (default: runpod_config.json)')
+    mount_cmd.add_argument('--config', type=Path, default=DEFAULT_CONFIG)
     args = parser.parse_args(argv)
     try:
-        state = status(args.mount, args.sha256, args.config)
+        if args.command == 'mount-path':
+            print(mount_path(args.mount, args.config))
+            return 0
         if args.command in ('status', 'probe'):
+            state = status(args.mount, args.sha256, args.config)
             print(f'runtime cache: {state}')
             if args.command == 'probe' and args.github_output is not None:
                 hit = 'true' if state == 'hit' else 'false'
@@ -234,7 +265,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == 'lookup':
             state = lookup(args.mount, args.sha256, args.bundle, args.config)
-            print(f'runtime cache: {state}')
+            print(f'runtime cache: {state}', file=sys.stderr)
+            print(state)
             return 0
         if store(args.mount, args.sha256, args.bundle, args.config, args.keep_previous):
             print('runtime cache: stored')
