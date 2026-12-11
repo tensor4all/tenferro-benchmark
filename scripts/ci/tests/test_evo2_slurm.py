@@ -7,6 +7,7 @@ and idle-gate retry loop against temporary synthetic files only.
 from __future__ import annotations
 
 from pathlib import Path
+import os
 import subprocess
 import sys
 import tempfile
@@ -85,7 +86,7 @@ class Evo2ProfileContractTest(unittest.TestCase):
                 "affinity": {
                     "pinning": "slurm",
                     "placement": "allocated",
-                    "requested_measured_cpus": "0-31",
+                    "requested_measured_cpus": "0-7",
                     "observer_cpus": "",
                     "override_of": None,
                     "thread_budget": "8",
@@ -195,12 +196,29 @@ class Evo2SbatchScriptTest(unittest.TestCase):
             res = self._run_helper("verify_evo2_power_state", {"PATH": "/usr/bin:/bin", "EVO2_SYSFS_CPU": str(good_offline)})
             self.assertEqual(res.returncode, 0, res.stderr)
 
+            # An online CPU with no cpuN directory must be skipped, not abort the
+            # loop under `set -e` (the last one is the interesting case).
+            good_missing_cpu_dir = make_fake_sysfs(
+                root / "good_missing_cpu_dir",
+                boost="1",
+                cpus=3,
+                online="0-3",
+                per_cpu_boost={0: "0", 1: "0", 2: "0"},
+            )
+            res = self._run_helper("verify_evo2_power_state", {"PATH": "/usr/bin:/bin", "EVO2_SYSFS_CPU": str(good_missing_cpu_dir)})
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("boost=0 (per-cpu, 3 CPUs", res.stdout)
+
             # Whole-host boost=1 without complete per-CPU files fails.
             bad_boost = make_fake_sysfs(root / "bad_boost", boost="1")
             res = self._run_helper("verify_evo2_power_state", {"PATH": "/usr/bin:/bin", "EVO2_SYSFS_CPU": str(bad_boost)})
             self.assertEqual(res.returncode, 2)
 
-            # Partial per-CPU files fall back to whole-host boost.
+            # Partial per-CPU files are not a reason to ignore them: the CPUs
+            # that expose a switch are read first, and the whole-host file only
+            # covers the CPUs without one.
+            # Some CPUs with, some without, all present ones 0, whole-host 1 ->
+            # the missing CPUs fall back to whole-host boost=1, so refuse.
             bad_partial = make_fake_sysfs(
                 root / "bad_partial",
                 boost="1",
@@ -208,6 +226,41 @@ class Evo2SbatchScriptTest(unittest.TestCase):
                 per_cpu_boost={0: "0", 1: "0", 2: "0"},
             )
             res = self._run_helper("verify_evo2_power_state", {"PATH": "/usr/bin:/bin", "EVO2_SYSFS_CPU": str(bad_partial)})
+            self.assertEqual(res.returncode, 2)
+
+            # Mirror case: some CPUs with, some without, whole-host 0 but one
+            # per-CPU switch 1 must fail (previously the whole-host 0 won).
+            bad_partial_per_cpu_on = make_fake_sysfs(
+                root / "bad_partial_per_cpu_on",
+                boost="0",
+                cpus=4,
+                per_cpu_boost={0: "0", 1: "1"},
+            )
+            res = self._run_helper("verify_evo2_power_state", {"PATH": "/usr/bin:/bin", "EVO2_SYSFS_CPU": str(bad_partial_per_cpu_on)})
+            self.assertEqual(res.returncode, 2)
+            self.assertIn("cpu1/cpufreq/boost", res.stderr)
+
+            # Partial per-CPU files, all 0, whole-host 0: the present switches
+            # are verified individually and the whole-host file covers the rest.
+            good_partial = make_fake_sysfs(
+                root / "good_partial",
+                boost="0",
+                cpus=4,
+                per_cpu_boost={0: "0", 1: "0"},
+            )
+            res = self._run_helper("verify_evo2_power_state", {"PATH": "/usr/bin:/bin", "EVO2_SYSFS_CPU": str(good_partial)})
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("boost=0 (per-cpu, 2 CPUs", res.stdout)
+
+            # Partial per-CPU files with no whole-host switch leaves the CPUs
+            # without a file unverified: refuse instead of assuming boost off.
+            missing_whole_partial = make_fake_sysfs(
+                root / "missing_whole_partial",
+                boost=None,
+                cpus=4,
+                per_cpu_boost={0: "0"},
+            )
+            res = self._run_helper("verify_evo2_power_state", {"PATH": "/usr/bin:/bin", "EVO2_SYSFS_CPU": str(missing_whole_partial)})
             self.assertEqual(res.returncode, 2)
 
             # Any online CPU with per-CPU boost=1 fails even when whole-host is 0.
@@ -253,6 +306,143 @@ class Evo2SbatchScriptTest(unittest.TestCase):
                 per_cpu_boost={0: "0", 1: "1", 2: "0", 3: "0"},
             )
             self.assertEqual(crm.collect_affinity(boost_on_sysfs)["cpu_boost"], "enabled")
+
+            # Mirror case: some CPUs with, some without a per-CPU switch, whole
+            # host 0 and one present per-CPU switch 1 (a whole-host-only
+            # fallback would have recorded "disabled").
+            partial_on = make_fake_sysfs(
+                root / "partial_on",
+                boost="0",
+                cpus=4,
+                per_cpu_boost={0: "0", 1: "1"},
+            )
+            self.assertEqual(crm.collect_affinity(partial_on)["cpu_boost"], "enabled")
+
+            # Partial per-CPU switches, all 0: the whole-host file covers the
+            # CPUs without one.
+            partial_off = make_fake_sysfs(
+                root / "partial_off",
+                boost="0",
+                cpus=4,
+                per_cpu_boost={0: "0", 1: "0"},
+            )
+            self.assertEqual(crm.collect_affinity(partial_off)["cpu_boost"], "disabled")
+
+            # Partial per-CPU switches and no whole-host file: unrecorded, not off.
+            partial_unknown = make_fake_sysfs(
+                root / "partial_unknown",
+                boost=None,
+                cpus=4,
+                per_cpu_boost={0: "0"},
+            )
+            self.assertIsNone(crm.collect_affinity(partial_unknown)["cpu_boost"])
+
+    def test_collect_affinity_records_the_row_mask_under_allocated_placement(self):
+        import collect_run_metadata as crm
+
+        saved = dict(os.environ)
+        try:
+            os.environ.update({
+                "BENCHMARK_CPU_PINNING": "slurm",
+                "BENCHMARK_CPU_PLACEMENT": "allocated",
+                "BENCHMARK_MEASURED_CPUS": "0-31",
+                "BENCHMARK_REQUESTED_MEASURED_CPUS": "0-7",
+                "BENCHMARK_OBSERVER_CPUS": "",
+                "RAYON_NUM_THREADS": "8",
+            })
+            affinity = crm.collect_affinity()
+        finally:
+            os.environ.clear()
+            os.environ.update(saved)
+        # The pinning row is what the record asks for; the allocation stays the
+        # observed mask consumers compare `measured_cpus` with.
+        self.assertEqual(affinity["requested_measured_cpus"], "0-7")
+        self.assertEqual(affinity["placement"], "allocated")
+        self.assertEqual(affinity["thread_budget"], "8")
+
+    def test_wait_for_idle_allocation_passes_the_allocation_to_the_gate(self):
+        env = {
+            "PATH": "/usr/bin:/bin",
+            "PINNED_IDLE_SECONDS": "0",
+            "PINNED_RETRIES": "1",
+            "PINNED_WAIT": "0",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            (fake_root / "scripts").mkdir()
+            seen = fake_root / "idle_seen_cpus"
+            # The real gate reads BENCHMARK_MEASURED_CPUS; record what it gets
+            # instead of only stubbing a verdict.
+            (fake_root / "scripts/benchmark_host_idle.sh").write_text(
+                "assert_benchmark_host_idle() {\n"
+                "    printf '%s' \"${BENCHMARK_MEASURED_CPUS:-}\n\" > \"$IDLE_SEEN_CPUS\"\n"
+                "    return 0\n"
+                "}\n"
+            )
+            env["IDLE_SEEN_CPUS"] = str(seen)
+            res = self._run_helper(
+                f'wait_for_idle_allocation "{fake_root}" "0-31"',
+                env,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(seen.read_text().strip(), "0-31")
+
+    def test_wait_for_idle_allocation_refuses_allow_busy_host(self):
+        # The refusal must be the gate's own return code, not a textual absence
+        # of `export BENCHMARK_ALLOW_BUSY_HOST=1` in the script.
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            (fake_root / "scripts").mkdir()
+            res = self._run_helper(
+                f'wait_for_idle_allocation "{fake_root}" "0-31"',
+                {"PATH": "/usr/bin:/bin", "BENCHMARK_ALLOW_BUSY_HOST": "1"},
+            )
+            self.assertEqual(res.returncode, 2)
+            self.assertIn("BENCHMARK_ALLOW_BUSY_HOST=1 is forbidden", res.stderr)
+
+    def test_unknown_pinned_placement_is_refused(self):
+        script = (
+            "set -euo pipefail\n"
+            f'source "{ROOT / "scripts/cpu_pinning.sh"}"\n'
+            "apply_cpu_affinity 4\n"
+        )
+        res = subprocess.run(
+            ["bash", "-c", script],
+            env={
+                "PATH": "/usr/bin:/bin",
+                "BENCHMARK_TARGET_PROFILE": "evo2-zen5-16c",
+                "PINNED_PLACEMENT": "bogus",
+                "SLURM_JOB_ID": "1",
+            },
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("neither 'declared' nor 'allocated'", res.stderr)
+
+    def test_allocated_placement_refuses_a_narrow_allocation(self):
+        script = (
+            f'source "{ROOT / "scripts/cpu_pinning.sh"}"\n'
+            "apply_cpu_affinity 4\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            status = Path(tmp) / "status"
+            status.write_text("Name:\tbash\nCpus_allowed_list:\t0-7\n")
+            res = subprocess.run(
+                ["bash", "-c", script],
+                env={
+                    "PATH": "/usr/bin:/bin",
+                    "BENCHMARK_TARGET_PROFILE": "evo2-zen5-16c",
+                    "PINNED_PLACEMENT": "allocated",
+                    "SLURM_JOB_ID": "1",
+                    "BENCHMARK_PROC_STATUS": str(status),
+                    "BENCHMARK_ALLOCATED_MIN_CPUS": "32",
+                },
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 2)
+            self.assertIn("fewer than the 32 of the whole node", res.stderr)
 
     def test_wait_for_idle_allocation_retries_and_exits_75_when_busy(self):
         env = {
