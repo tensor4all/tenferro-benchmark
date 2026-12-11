@@ -51,7 +51,7 @@
     },
     "schema_version": { "const": 1 },
     "target_profile": {
-      "enum": ["mac-cpu", "mac-gpu", "amd-cpu", "zen5-cpu", "zen2-cpu", "ryzen-9955hx-cpu", "nvidia-gpu"]
+      "enum": ["mac-cpu", "mac-gpu", "amd-cpu", "zen5-cpu", "zen2-cpu", "ryzen-9955hx-cpu", "evo2-zen5-16c", "nvidia-gpu"]
     },
     "suite_id": {
       "type": "string",
@@ -127,6 +127,24 @@
           "additionalProperties": false,
           "properties": {
             "cpufreq_boost": { "type": "string" },
+            "cpufreq_boost_per_cpu": {
+              "type": "object",
+              "description": "Each online CPU's own `/sys/devices/system/cpu/cpuN/cpufreq/boost` as collected by `campaign_toolkit.hostinfo`.",
+              "additionalProperties": false,
+              "required": ["online", "values", "were_all_zero"],
+              "properties": {
+                "online": { "type": "string" },
+                "values": {
+                  "type": "object",
+                  "additionalProperties": { "type": ["string", "null"] }
+                },
+                "were_all_zero": { "type": "boolean" }
+              }
+            },
+            "boost_disabled": {
+              "type": "boolean",
+              "description": "The `campaign_toolkit.hostinfo.boost_decision` verdict derived from the raw boost switches."
+            },
             "intel_no_turbo": { "type": "string" },
             "amd_pstate_status": { "type": "string" },
             "platform_profile": { "type": "string" },
@@ -231,10 +249,11 @@
     },
     "affinity": {
       "type": "object",
-      "description": "CPU placement of the measured process (pinned profiles run each thread row under taskset).",
+      "description": "CPU placement of the measured process (pinned profiles run each thread row under taskset, or inherit Slurm cgroup allocation under PINNED_PLACEMENT=allocated).",
       "additionalProperties": false,
       "properties": {
-        "pinning": { "enum": ["none", "taskset"] },
+        "pinning": { "enum": ["none", "taskset", "slurm"] },
+        "placement": { "enum": ["declared", "allocated"] },
         "requested_measured_cpus": { "type": ["string", "null"] },
         "observer_cpus": { "type": ["string", "null"] },
         "override_of": { "type": ["string", "null"] },

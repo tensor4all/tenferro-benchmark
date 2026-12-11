@@ -5,6 +5,36 @@ manually on the [Ryzen 9 9955HX](9955hx-cpu.md).
 `benchmark-weekly-zen5-cpu.yml` remains a manual-dispatch workflow for
 rerunning the historical HX 470 profile.
 
+## Collecting on evo2 via Slurm (`evo2-zen5-16c`)
+
+`evo2` (AMD Ryzen AI MAX+ 395, 16 physical / 32 logical threads, SMT2, profile
+`evo2-zen5-16c`) is a **Slurm-only measurement host** (single node, partition
+`bench`, one job owns the entire machine exclusively, cgroup CPU allocation).
+Do **not** install a GitHub Actions runner, worker slot, or any resident
+process on `evo2`, and do **not** build outside a Slurm allocation: checkout
+sync and Cargo/Python/Julia builds happen inside the job before the idle gate
+and before any timing starts.
+
+A worker on `evo` submits the batch job and waits for completion with two
+commands:
+
+```bash
+job_id=$(ssh evo2 "sbatch --parsable --chdir=<evo2-repo-path> scripts/evo2/run.sbatch")
+ssh evo2 "until sacct -j ${job_id} -X -n -o State | grep -Eq 'COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL'; do sleep 60; done; sacct -j ${job_id} --format=JobID,JobName,Partition,AllocCPUS,State,ExitCode,Elapsed -X"
+```
+
+`scripts/evo2/run.sbatch` refuses to run outside Slurm, checks the CPU model
+(`Ryzen AI MAX+ 395`), verifies `cpufreq/boost=0`,
+`scaling_max_freq=3000000`, and `scaling_governor=performance` (before and
+after collection), builds `extern/tenferro-rs` at `pins/tenferro-rs.rev`
+inside the allocation, runs a `pinned.sh`-equivalent idle check across the
+allocated CPUs (exiting 75 if busy; `BENCHMARK_ALLOW_BUSY_HOST=1` is refused),
+and records the zen5 CPU suite set (`run_all.sh 1 4 8`, `run_cpu_public_api.sh
+4 8`, `run_perf_issues.sh 1 4 8`) with `PINNED_PLACEMENT=allocated`. Pass a
+mode argument (`main`, `public_api`, `perf_issues`, `fft`, `session_matrix`,
+`small_work`, `overhead_smoke`, `permutation`) to run one suite instead of
+`all`.
+
 ## Why a self-hosted runner, and not the nightlies
 
 The other choice in #515 was to add `amd-cpu` / `mac-cpu` to `maintained` so the existing

@@ -64,6 +64,11 @@ ENV_KEYS = (
     "BENCH_RUNS",
     "BENCH_WARMUPS",
     "USE_CUDA",
+    "PINNED_PLACEMENT",
+    "SLURM_JOB_ID",
+    "SLURM_JOB_PARTITION",
+    "SLURM_CPUS_PER_TASK",
+    "SLURM_JOB_CPUS_PER_NODE",
 )
 
 
@@ -202,6 +207,9 @@ def collect_affinity(sysfs: Path = SYSFS_CPU) -> dict[str, Any]:
         "override_of": os.environ.get("BENCHMARK_CPU_AFFINITY_OVERRIDE"),
         "thread_budget": os.environ.get("RAYON_NUM_THREADS") or os.environ.get("OMP_NUM_THREADS"),
     }
+    placement = os.environ.get("BENCHMARK_CPU_PLACEMENT") or os.environ.get("PINNED_PLACEMENT")
+    if placement in ("declared", "allocated"):
+        affinity["placement"] = placement
     measured: list[int] | None = None
     if hasattr(os, "sched_getaffinity"):
         measured = sorted(os.sched_getaffinity(0))

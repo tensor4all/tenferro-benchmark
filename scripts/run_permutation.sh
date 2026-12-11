@@ -80,11 +80,11 @@ default_target_profile() {
 
 BENCHMARK_TARGET_PROFILE="${BENCHMARK_TARGET_PROFILE:-$(default_target_profile)}"
 case "$BENCHMARK_TARGET_PROFILE" in
-    mac-cpu|amd-cpu|zen5-cpu|ryzen-9955hx-cpu)
+    mac-cpu|amd-cpu|zen5-cpu|ryzen-9955hx-cpu|evo2-zen5-16c)
         export BENCHMARK_TARGET_PROFILE
         ;;
     *)
-        echo "ERROR: BENCHMARK_TARGET_PROFILE must be mac-cpu, amd-cpu, zen5-cpu, or ryzen-9955hx-cpu for cpu/permutation." >&2
+        echo "ERROR: BENCHMARK_TARGET_PROFILE must be mac-cpu, amd-cpu, zen5-cpu, ryzen-9955hx-cpu, or evo2-zen5-16c for cpu/permutation." >&2
         exit 1
         ;;
 esac
