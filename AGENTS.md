@@ -450,8 +450,13 @@ BENCHMARK_TARGET_PROFILE=amd-cpu ./scripts/run_elementwise.sh 1 4
 
 `cpu/sampled_einsum` is a third standalone entry point (not wired into
 `run_all.sh`): the n30m14 circuit as one sampled einsum, with peak memory as a
-column and 1000 bitstrings left out until tenferro-rs#2850 moves. It needs
-no devcontainer; see `docs/sampled-einsum-suite.md`:
+column. Its `gather_free` (v1) rows and its 1000-bitstring row are declared with
+a `not_run_reason` and not collected — 1000 bitstrings is hours per run at the
+ported v0 executor's rate (tenferro-rs#2850) and v1 has no public selector at
+the pin. `gpu/sampled_einsum` declares the same circuit on a device and **no row
+has run on a device yet** (tenferro-rs#2675 lists CUDA as open), so it lands
+red by declaration, with no numbers. Neither needs a devcontainer; see
+`docs/sampled-einsum-suite.md`:
 
 ```bash
 BENCHMARK_TARGET_PROFILE=amd-cpu ./scripts/run_sampled_einsum.sh 1 16

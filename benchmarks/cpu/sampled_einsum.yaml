@@ -7,14 +7,26 @@ description: >-
   forming the full contraction. The fixture is the exporter's own n30m14 export
   (vendored with its SHA-256 in data/instances/sampled_einsum/n30m14/), and the
   plan is prepared outside the clock and executed inside it. Peak memory is a
-  first-class column: the plan's planned live temporaries and the process
-  high-water RSS. This is the case for tenferro-rs#2850: the ported v0 executor
-  ran the workload about 48x slower per sample than the prototype at the same
-  thread count, so the suite reports per-sample seconds and keeps 1000
-  bitstrings (the upstream point) out until that gap moves.
+  first-class column: the plan's planned live temporaries, the peak the executor
+  actually held, and the process high-water RSS. Rows name the circuit (qubits,
+  cycles), the bitstring count, the step geometry and the executor path (`gather`
+  is the v0 composition that gathers each pair's rows; `gather_free` is the v1
+  path of tenferro-rs#2675, which has no public selector yet, so its rows are
+  declared and not recorded). The geometry below is what `--plan-only` reports
+  for the row's bitstring count, not a guess: the path has 223 steps at every
+  count, 11 of them become pair steps at 10 bitstrings and 6 at 100 and 1000, and
+  the step with the most multiply-adds is the same dense step (123, 2^30 output
+  elements, 1.37e11 multiply-adds) because its cost does not depend on the sample
+  axis. The gathered side is tenferro-rs#2756's histogram at the 1000-bitstring
+  point: pair step 172 gathers 3.4e7 elements per pair over 423 pairs
+  (`m`=2^20, `k`=32, `n`=2), which is the shape that made the plan cache reach
+  21.89 GiB at a 24 GiB bound. This is the case for tenferro-rs#2850: the ported
+  v0 executor ran the workload about 48x slower per sample than the prototype at
+  the same thread count, so 1000 bitstrings (the upstream point) is declared but
+  not recorded until that gap moves.
 defaults:
   # The CPU regime floors are not policed yet (docs/regime-floors.md); this
-  # workload is memory-bound at 16 GiB of live temporaries, never per-call
+  # workload is memory-bound at 16-24 GiB of live temporaries, never per-call
   # overhead.
   regime: throughput
   device: {kind: cpu, ordinal: 0}
@@ -27,12 +39,24 @@ problems:
   - id: n30m14_b10_c64
     family: sampled_einsum
     op: sampled_einsum
-    sampled_einsum: {fixture: data/instances/sampled_einsum/n30m14, labels: 388, samples: 10, path: export, storage_dtype: c64}
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 10
+      path: export
+      storage_dtype: c64
+      execution: gather
+      circuit: {qubits: 30, cycles: 14}
+      threads: [1, 16]
+      geometry:
+        steps: 223
+        pair_steps: 11
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
     intent: >-
       The first 10 of the export's 1000 bitstrings, complex64, on 1 and 16
-      threads. The small point: the plan and its 16 GiB of live temporaries are
-      the same as at 1000 samples, so this row prices the plan and the
-      executor's fixed cost.
+      threads, on the gathering v0 executor. The small point: the plan and its
+      16 GiB of live temporaries are already the size of the large ones (24 GiB
+      at 100), so this row prices the plan and the executor's fixed cost.
     dtype: {x: c64, y: c64}
     data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
     notes: >-
@@ -42,14 +66,125 @@ problems:
   - id: n30m14_b100_c64
     family: sampled_einsum
     op: sampled_einsum
-    sampled_einsum: {fixture: data/instances/sampled_einsum/n30m14, labels: 388, samples: 100, path: export, storage_dtype: c64}
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 100
+      path: export
+      storage_dtype: c64
+      execution: gather
+      circuit: {qubits: 30, cycles: 14}
+      threads: [16]
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
     intent: >-
-      The first 100 bitstrings, complex64, 16 threads: the per-sample slope
-      point. 1000 bitstrings is the upstream measurement point and is left out
-      of the run until tenferro-rs#2850 moves.
+      The first 100 bitstrings, complex64, 16 threads, on the gathering v0
+      executor: the per-sample slope point. Its planned peak is the 24 GiB the
+      issue reports, so the peak-memory column is the number to read here.
     dtype: {x: c64, y: c64}
     data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
     run: {warmups: 1, runs: 1, timing_scope: steady_state_host_api}
     notes: >-
       One measured run: the row takes about seven minutes on the reference host,
       and the per-sample number is what this suite reports.
+  - id: n30m14_b1000_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 1000
+      path: export
+      storage_dtype: c64
+      execution: gather
+      circuit: {qubits: 30, cycles: 14}
+      threads: [16]
+      status: declared
+      not_run_reason: >-
+        Declared, not recorded: 1000 bitstrings is the upstream measurement
+        point, and at the ported v0 executor's measured ~4.2 s per sample at 16
+        threads (tenferro-rs#2850) one warmup plus one run is about 2.4 hours.
+        The row is collected when the gap in tenferro-rs#2850 moves and a quiet
+        measuring host runs the suite.
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
+    intent: >-
+      The full 1000 bitstrings of the export, complex64, 16 threads, on the
+      gathering v0 executor: the count the upstream prototype measured (88 s at
+      16 threads), so a recorded row is directly comparable with it.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    run: {warmups: 1, runs: 1, timing_scope: steady_state_host_api}
+    notes: >-
+      Same plan shape as n30m14_b100_c64 and the same 24 GiB planned peak; only
+      the sample axis grows, so the two rows are the per-sample slope and its
+      intercept. At this point tenferro-rs#2756's histogram puts the gather in
+      pair step 172 (423 pairs, 3.4e7 elements gathered per pair), while the
+      most multiply-adds still sit in the dense step 123.
+  - id: n30m14_b100_gather_free_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 100
+      path: export
+      storage_dtype: c64
+      execution: gather_free
+      circuit: {qubits: 30, cycles: 14}
+      threads: [16]
+      status: declared
+      not_run_reason: >-
+        Declared, not recorded: the gather-free v1 executor is not in
+        tenferro-rs's public API at the pin (d87a554b; tenferro-rs#2756 landed
+        its plan and counters, not a selectable path), so there is nothing this
+        row could run. It is the side-by-side point the issue asks for and is
+        collected once v1 ships.
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
+    intent: >-
+      The same 100 bitstrings and 16 threads on the gather-free path, so the v0
+      row above and this one are one comparison: same output, same plan, and the
+      only difference is the 3.4e7 gathered elements per pair at the gather's
+      dominant step.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    run: {warmups: 1, runs: 1, timing_scope: steady_state_host_api}
+    notes: >-
+      `execute_with_stats().gathered_rows` is the counter that proves the path:
+      a v1 row is only a v1 row when it reports zero gathered rows on a workload
+      v0 gathers.
+  - id: n30m14_b1000_gather_free_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 1000
+      path: export
+      storage_dtype: c64
+      execution: gather_free
+      circuit: {qubits: 30, cycles: 14}
+      threads: [16]
+      status: declared
+      not_run_reason: >-
+        Declared, not recorded: the gather-free v1 executor is not in
+        tenferro-rs's public API at the pin (d87a554b), so the row cannot run;
+        it is the upstream 1000-bitstring point on the path that removes the
+        gather, and is collected with n30m14_b100_gather_free_c64 once v1 ships.
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
+    intent: >-
+      The full 1000 bitstrings on the gather-free path, same threads and plan as
+      the v0 row, once v1 is selectable.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    run: {warmups: 1, runs: 1, timing_scope: steady_state_host_api}

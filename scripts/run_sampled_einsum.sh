@@ -13,10 +13,14 @@ set -euo pipefail
 # host, so it must not ride in run_all.sh's nightly budget. Opt in by running it
 # explicitly; it is not wired into run_all.sh.
 #
-# Rows: n30m14_b10_c64 at every requested thread count (1 warmup + 3 runs) and
-# n30m14_b100_c64 at 16 threads only (1 warmup + 1 run, ~7 min). 1000
-# bitstrings, the upstream measurement point, is left out until
-# tenferro-rs#2850 (the ported executor's ~48x gap) moves.
+# Rows: n30m14_b10_c64 (1 and 16 threads, 1 warmup + 3 runs), n30m14_b100_c64
+# (16 threads, 1 warmup + 1 run, ~7 min). The 1000-bitstring row and the two
+# gather-free rows are DECLARED in the suite (`status: declared`) and are not
+# collected: 1000 bitstrings is hours per run at the ported v0 executor's rate
+# (tenferro-rs#2850) and the gather-free v1 path has no public selector at the
+# tenferro-rs pin. The suite file, not this script, says which rows run:
+# `suite_cases` below reads the recorded rows out of
+# benchmarks/cpu/sampled_einsum.yaml for the requested thread count.
 #
 # Usage: ./scripts/run_sampled_einsum.sh [NUM_THREADS...]
 #   e.g. ./scripts/run_sampled_einsum.sh 1 16
@@ -118,6 +122,49 @@ write_run_metadata() {
     "${PYTHON[@]}" "$SCRIPT_DIR/collect_run_metadata.py" "${args[@]}"
 }
 
+# The suite is the source of truth for what runs: one `<case_id>\t<params json>`
+# line per problem that is `recorded` (not `declared`) at this thread count, and
+# one `skipped: ...` line on stderr for every declared row, so a declaration
+# that is not collected is visible in the run log instead of silently absent.
+suite_cases() {
+    local threads="$1"
+    "${PYTHON[@]}" - "$SUITE_FILE" "$threads" <<'PY'
+import json
+import sys
+
+import yaml
+
+path, threads = sys.argv[1], int(sys.argv[2])
+with open(path) as fh:
+    suite = yaml.safe_load(fh)
+defaults = suite.get("defaults") or {}
+for problem in suite.get("problems") or []:
+    block = problem.get("sampled_einsum") or {}
+    status = block.get("status", "recorded")
+    if status != "recorded":
+        reason = " ".join(str(block.get("not_run_reason", "")).split())
+        print(f"skipped: {problem['id']} ({status}): {reason}", file=sys.stderr)
+        continue
+    declared_threads = block.get("threads")
+    if declared_threads and threads not in declared_threads:
+        continue
+    run = problem.get("run") or defaults.get("run") or {}
+    circuit = block.get("circuit") or {}
+    params = {
+        "fixture": block.get("fixture"),
+        "bitstrings": block["samples"],
+        "dtype": block.get("storage_dtype", "c64"),
+        "execution": block.get("execution", "gather"),
+        "qubits": circuit.get("qubits"),
+        "cycles": circuit.get("cycles"),
+        "threads": threads,
+        "warmups": run.get("warmups", 1),
+        "runs": run.get("runs", 1),
+    }
+    print(f"{problem['id']}\t{json.dumps(params, sort_keys=True)}")
+PY
+}
+
 write_run_metadata "$RUN_YAML"
 "${PYTHON[@]}" "$SCRIPT_DIR/validate_benchmark_suite.py" --kind run "$RUN_YAML"
 
@@ -149,22 +196,25 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
     write_run_metadata "$RUN_T_YAML"
     "${PYTHON[@]}" "$SCRIPT_DIR/validate_benchmark_suite.py" --kind run "$RUN_T_YAML"
 
-    # n30m14_b10_c64 at every thread count; n30m14_b100_c64 only on the widest
-    # declared width (the suite declares it at 16 threads and it is ~7 min).
-    cases=("n30m14_b10_c64:10:1:3")
-    if [[ "$NUM_THREADS" == "16" ]]; then
-        cases+=("n30m14_b100_c64:100:1:1")
-    fi
-    for entry in "${cases[@]}"; do
-        IFS=: read -r case_id samples warmups runs <<<"$entry"
+    # n30m14_b10_c64 at every thread count it declares; n30m14_b100_c64 at 16
+    # threads only (the suite declares it there and it is ~7 min).
+    rows_before=${#INPUTS[@]}
+    while IFS=$'\t' read -r case_id params; do
+        [[ -z "$case_id" ]] && continue
         OUT="$RUN_DIR/sampled_einsum_${case_id}_t${NUM_THREADS}_${TIMESTAMP}.json"
-        echo "Running $case_id (samples=$samples, threads=$NUM_THREADS, runs=$runs)..."
-        "$BINARY" --case "$case_id" --threads "$NUM_THREADS" \
-            --params "{\"bitstrings\":$samples,\"dtype\":\"c64\",\"threads\":$NUM_THREADS,\"warmups\":$warmups,\"runs\":$runs}" \
-            >"$OUT"
+        echo "Running $case_id (threads=$NUM_THREADS)..."
+        "$BINARY" --case "$case_id" --threads "$NUM_THREADS" --params "$params" >"$OUT"
         INPUTS+=("$OUT")
-    done
+    done < <(suite_cases "$NUM_THREADS")
+    if [[ ${#INPUTS[@]} -eq $rows_before ]]; then
+        echo "No recorded row is declared at $NUM_THREADS threads; nothing to run." >&2
+    fi
 done
+
+if [[ ${#INPUTS[@]} -eq 0 ]]; then
+    echo "ERROR: $SUITE_ID declares no recorded row at ${THREAD_COUNTS[*]} threads." >&2
+    exit 1
+fi
 
 # ---------------------------------------------------------------------------
 # cpu/sampled_einsum has no scripts/render_run.py renderer, so its page is

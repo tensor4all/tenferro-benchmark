@@ -7,9 +7,10 @@ Usage:
         [--run-metadata .../run.yaml] [--output result/<profile>/cpu/sampled_einsum.md]
 
 Each input is one JSON object from src/bin/benchmark_cpu_sampled_einsum.rs. A
-case is one sampled einsum over the n30m14 export at a given bitstring count;
-the page reports seconds, seconds per sample, the plan's planned peak live
-temporaries and the process high-water RSS, next to the amplitude fidelity.
+case is one sampled einsum over the n30m14 export at a given bitstring count and
+executor path; the page reports seconds, seconds per sample, the plan's planned
+and executed peak live temporaries, the process high-water RSS, the step
+geometry and the amplitude fidelity.
 """
 
 from __future__ import annotations
@@ -42,6 +43,46 @@ def load(path: Path) -> dict[str, Any]:
     if missing:
         raise SystemExit(f"{path}: missing {missing!r}")
     return row
+
+
+def circuit_label(row: dict[str, Any]) -> str:
+    qubits, cycles = row.get("qubits"), row.get("cycles")
+    if isinstance(qubits, int) and isinstance(cycles, int):
+        return f"{qubits}q × {cycles}c"
+    return "-"
+
+
+def step_label(row: dict[str, Any]) -> str:
+    steps = row.get("steps")
+    pair_steps = row.get("pair_steps")
+    if not isinstance(steps, int):
+        return "-"
+    text = f"{steps}" if not isinstance(pair_steps, int) else f"{steps} ({pair_steps} pair)"
+    dominant = row.get("dominant_step") or {}
+    if isinstance(dominant, dict) and "step" in dominant:
+        parts = [f"#{dominant['step']}", str(dominant.get("kind", "?"))]
+        out = dominant.get("out_elements")
+        if isinstance(out, int):
+            parts.append(f"{out / 1e9:.2f}G out")
+        flops = dominant.get("flops")
+        if isinstance(flops, (int, float)):
+            parts.append(f"{flops:.2e} madds")
+        rows = dominant.get("rows")
+        if isinstance(rows, int):
+            parts.append(f"rows {rows}")
+        text += "; " + " ".join(parts)
+    return text
+
+
+def peak_label(row: dict[str, Any]) -> str:
+    planned = row.get("peak_gib_planned")
+    executed = row.get("executed_peak_gib")
+    if not isinstance(planned, (int, float)):
+        return "-"
+    text = f"{planned:.2f}"
+    if isinstance(executed, (int, float)):
+        text += f" / {executed:.2f}"
+    return text
 
 
 def main() -> int:
@@ -88,25 +129,34 @@ def main() -> int:
     )
     lines.append("")
     lines.append(
-        "| threads | case | bitstrings | seconds | s/sample | planned peak (GiB) | RSS (GiB) | fidelity |"
+        "| threads | case | path | circuit | bitstrings | steps | seconds | s/sample | planned/executed peak (GiB) | RSS (GiB) | fidelity |"
     )
-    lines.append("|---:|---|---:|---:|---:|---:|---:|---:|")
+    lines.append("|---:|---|---|---|---:|---|---:|---:|---:|---:|---:|")
     for row in rows:
         rss = row.get("peak_rss_gib")
         rss_text = f"{rss:.2f}" if isinstance(rss, (int, float)) else "-"
         lines.append(
-            f"| {row['threads']} | `{row['case_id']}` | {row['bitstrings']} | "
+            f"| {row['threads']} | `{row['case_id']}` | "
+            f"{row.get('execution', 'gather')} | {circuit_label(row)} | "
+            f"{row['bitstrings']} | {step_label(row)} | "
             f"{row['median_seconds']:.2f} | "
             f"{row['median_seconds'] / row['bitstrings']:.3f} | "
-            f"{row['peak_gib_planned']:.2f} | {rss_text} | "
+            f"{peak_label(row)} | {rss_text} | "
             f"{row['fidelity']:.10f} |"
         )
     lines.append("")
     lines.append(
-        "`planned peak` is the plan's live-temporary high-water mark; `RSS` is "
-        "the process high-water mark (Linux `VmHWM`). 1000 bitstrings, the "
-        "upstream measurement point, is not collected until tenferro-rs#2850 "
-        "moves: at the ported v0 executor's rate it is hours per run."
+        "`planned/executed peak` is the plan's live-temporary high-water mark "
+        "(`report().peak_elements`) next to what the executor actually held "
+        "(`execute_with_stats().peak_elements`); `RSS` is the process high-water "
+        "mark (Linux `VmHWM`). `steps` is the planned step count with its pair "
+        "steps, then the dominant step (the most multiply-adds): its index, kind, "
+        "output elements, multiply-adds and row count. The 1000-bitstring rows "
+        "and the `gather_free` (v1) rows are declared in "
+        "`benchmarks/cpu/sampled_einsum.yaml` with a reason and are "
+        "not collected: 1000 bitstrings is hours per run at the ported v0 "
+        "executor's rate (tenferro-rs#2850), and the gather-free path has no "
+        "public selector at the tenferro-rs pin."
     )
     lines.append("")
 

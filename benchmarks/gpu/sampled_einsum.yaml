@@ -1,0 +1,155 @@
+schema_version: 1
+suite_id: gpu/sampled_einsum
+title: GPU sampled einsum (tenferro-rs #2675) on the n30m14 circuit
+description: >-
+  The same 30-qubit, 14-cycle Sycamore circuit as cpu/sampled_einsum
+  (`Fanerst/sampled-einsum`'s `data/n30m14` export), evaluated as one sampled
+  einsum `Y[s] = T[sigma_s]` on a CUDA device at 100 and 1000 bitstrings, on the
+  gathering v0 executor and on the gather-free v1 path. **No row here has been
+  run on a device yet**: tenferro-rs#2675's worklog lists CUDA as open (the
+  executor is engine-generic and uploads gather indices, but no GPU run
+  happened), and the v1 path is not in the public API. Every row is therefore
+  declared and unrecorded; the first device run turns them into a
+  correctness-and-speed pair, with the fidelity against the export's `artensor`
+  amplitudes next to the time. Declaring the gap is the point: a suite that
+  documents what has never run is better than a missing suite.
+defaults:
+  regime: throughput
+  device: {kind: cuda, ordinal: 0}
+  run:
+    warmups: 1
+    runs: 3
+    timing_scope: steady_state_host_api_plus_device_sync
+  verify:
+    mode: measure_only
+    reason: >-
+      No device run of the sampled-einsum executor exists yet (tenferro-rs#2675:
+      CUDA is open), so there is no measured number for a reference to be
+      checked against. The first device run adds the fidelity column against the
+      export's `artensor` amplitudes and replaces this reason with the
+      tolerance it uses; until then this suite publishes no number at all.
+backends:
+  - tenferro-cuda-direct
+  - tenferro-cuda-eager
+problems:
+  - id: n30m14_b100_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 100
+      path: export
+      storage_dtype: c64
+      execution: gather
+      circuit: {qubits: 30, cycles: 14}
+      threads: [1]
+      status: declared
+      not_run_reason: >-
+        Not run on a device yet: no CUDA execution of the sampled-einsum
+        executor exists (tenferro-rs#2675), so this row has no number. It is the
+        per-sample slope point on the gathering v0 path, the same row
+        cpu/sampled_einsum records on the host.
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
+    size_elements: 2147483648
+    intent: >-
+      The first 100 bitstrings, complex64, on a CUDA device with the gathering v0
+      executor: the row that says whether the plan's 24 GiB of live temporaries
+      and its 423-pair gathered step are device work at all.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    notes: >-
+      The plan is prepared outside the clock (it is a function of the samples)
+      and its report is the peak-memory column, exactly as in the CPU suite; the
+      upload of the gather indices is setup, not the measured operation.
+  - id: n30m14_b1000_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 1000
+      path: export
+      storage_dtype: c64
+      execution: gather
+      circuit: {qubits: 30, cycles: 14}
+      threads: [1]
+      status: declared
+      not_run_reason: >-
+        Not run on a device yet: no CUDA execution of the sampled-einsum
+        executor exists (tenferro-rs#2675), so this row has no number. It is the
+        upstream 1000-bitstring point (88 s at 16 threads on the host prototype)
+        on the gathering v0 path.
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
+    size_elements: 2147483648
+    intent: >-
+      The full 1000 bitstrings the export stores, complex64, on a CUDA device:
+      the point the upstream measurements of this circuit use.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+  - id: n30m14_b100_gather_free_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 100
+      path: export
+      storage_dtype: c64
+      execution: gather_free
+      circuit: {qubits: 30, cycles: 14}
+      threads: [1]
+      status: declared
+      not_run_reason: >-
+        Not run on a device yet, and not selectable: the gather-free v1 executor
+        is not in tenferro-rs's public API at the pin (d87a554b), so nothing
+        could run even on a device. The row is the device half of the
+        side-by-side comparison the issue asks for.
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
+    size_elements: 2147483648
+    intent: >-
+      The same 100 bitstrings on the gather-free path. On a device the gather is
+      a second transfer of 3.4e7 elements per pair at the dominant step, so this
+      is where v1 has the most to remove.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}
+    notes: >-
+      A v1 row is only a v1 row when its report shows zero gathered rows on a
+      workload v0 gathers; "no gathers" is the feature, and faster without it is
+      not the same claim.
+  - id: n30m14_b1000_gather_free_c64
+    family: sampled_einsum
+    op: sampled_einsum
+    sampled_einsum:
+      fixture: data/instances/sampled_einsum/n30m14
+      labels: 388
+      samples: 1000
+      path: export
+      storage_dtype: c64
+      execution: gather_free
+      circuit: {qubits: 30, cycles: 14}
+      threads: [1]
+      status: declared
+      not_run_reason: >-
+        Not run on a device yet, and not selectable: the gather-free v1 executor
+        is not in tenferro-rs's public API at the pin (d87a554b). The row is the
+        upstream 1000-bitstring point on the path that removes the gather.
+      geometry:
+        steps: 223
+        pair_steps: 6
+        dominant: {step: 123, kind: dense, out_elements: 1073741824, flops: 137438953472.0}
+    size_elements: 2147483648
+    intent: >-
+      The full 1000 bitstrings on the gather-free path, the device counterpart of
+      cpu/sampled_einsum's 1000-bitstring v0 row.
+    dtype: {x: c64, y: c64}
+    data: {generator: sampled_einsum_export, seed: 0, source: Fanerst/sampled-einsum, export: n30m14}

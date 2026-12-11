@@ -129,6 +129,17 @@ FAMILY_FLOORS: dict[str, Floor] = {
         "every published pattern is 3.9e8-5.4e8 elements (5.0-8.4 ms); the catalogue "
         "is GPU-only and explicitly sized for steady-state timing.",
     ),
+    "sampled_einsum": Floor(
+        "sampled_einsum",
+        1_048_576,
+        "the n30m14 plan holds 2^31 live elements (16 GiB in c64) at 10 bitstrings "
+        "and 3.2e9 (24 GiB) at 100 and 1000, and one 100-bitstring execution is "
+        "~420 s at 16 threads on the host (tenferro-rs#2850), so the smallest "
+        "declared working set is six orders above the 0.1 ms dispatch scale; the "
+        "floor sits at the einsum family's 2^20 because no sampled-einsum row has "
+        "been measured on a device yet.",
+        provisional=True,
+    ),
     "sparse": Floor(
         "sparse",
         1_048_576,

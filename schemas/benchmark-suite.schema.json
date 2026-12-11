@@ -1274,8 +1274,144 @@
             "c64",
             "c128"
           ]
+        },
+        "execution": {
+          "description": "Which executor path the row measures. `gather` is v0: each pair step gathers its rows with index_select and contracts them as a batch. `gather_free` is v1: the configuration axis is last and each pair reads its rows in place, with no gathered copies (tenferro-rs#2675).",
+          "enum": [
+            "gather",
+            "gather_free"
+          ]
+        },
+        "circuit": {
+          "description": "The circuit the fixture exports: qubits and cycles, as in the circuit's own name (`n30m14` = 30 qubits, 14 cycles).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "qubits",
+            "cycles"
+          ],
+          "properties": {
+            "qubits": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cycles": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "geometry": {
+          "description": "The step geometry of the planned contraction: how many steps the path has, how many of them are pair steps, and the dominant step. The dominant step is the one with the most multiply-adds, as `report().steps` orders and ranks them (`kind` is the step kind the plan built: dense, one_sided, full_product, outer_select, or pairs); `m`, `k`, `n` and `pairs` describe it as a job shape when it is stated in that form (tenferro-rs#2756's per-step histogram, which is stated at the 1000-bitstring point). A row records the geometry the plan actually built, so this is the declaration a run is checked against.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "steps"
+          ],
+          "properties": {
+            "steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "pair_steps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dominant": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "step",
+                "kind"
+              ],
+              "properties": {
+                "step": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "kind": {
+                  "enum": [
+                    "dense",
+                    "one_sided",
+                    "full_product",
+                    "outer_select",
+                    "pairs"
+                  ]
+                },
+                "out_elements": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "flops": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "m": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "k": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "pairs": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "threads": {
+          "description": "The thread counts this row is declared at. The runner collects the row at each requested thread count this list contains, and skips it at the others.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "status": {
+          "description": "`recorded` (the default) means the runner collects this row. `declared` means the row is part of the declaration but no number exists yet: `not_run_reason` says why and the runner skips it. A declared row is a documented gap, not a measurement.",
+          "enum": [
+            "recorded",
+            "declared"
+          ]
+        },
+        "not_run_reason": {
+          "type": "string",
+          "minLength": 1
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "declared"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "not_run_reason"
+            ],
+            "properties": {
+              "not_run_reason": {
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
