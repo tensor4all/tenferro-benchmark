@@ -11,7 +11,7 @@ caller-owned output.
 
 The run directory keeps the original per-process samples, the host power state
 and both toolchains. The table is a same-host ratio only: it is not a cross-host
-comparison and it does not gate. Two rows (``dot_general_into`` n=4 and ``add``
+comparison, and no row blocks. Two rows (``dot_general_into`` n=4 and ``add``
 n=4) name the tenferro-rs#2769 acceptance targets as **report-only** rows: they
 are printed with their distance to the target and never fail the run.
 
@@ -59,13 +59,32 @@ class LibTorchUnavailable(RunError):
 # and does not fail the run, because a regression on this host has no baseline
 # comparison until then. The threshold is published in the report and in
 # ``gates.json``; nothing here is a measured value.
+#
+# Promotion to blocking is explicit: set ``blocking`` to True on the row and
+# ``main()`` will exit non-zero when that row is above target. Every row is
+# False today, so the gate remains report-only.
 REPORT_ONLY_GATES = (
-    {"case_id": "dot_general_into_f64_n4", "op": "dot_general_into", "n": 4, "max_ratio": 1.5},
-    {"case_id": "add_f64_n4", "op": "add", "n": 4, "max_ratio": 1.5},
+    {
+        "case_id": "dot_general_into_f64_n4",
+        "op": "dot_general_into",
+        "n": 4,
+        "max_ratio": 1.5,
+        "blocking": False,
+    },
+    {
+        "case_id": "add_f64_n4",
+        "op": "add",
+        "n": 4,
+        "max_ratio": 1.5,
+        "blocking": False,
+    },
 )
 GATE_NOTE = (
     "report-only (non-blocking): the tenferro-rs#2769 target is published, not "
     "enforced; a row above it is reported with its distance and does not fail the run"
+)
+GATE_BLOCKING_NOTE = (
+    "blocking: the tenferro-rs#2769 target is enforced; a row above it fails the run"
 )
 BOTH_ARMS = ("tenferro-rs", "libtorch-cpp")
 
@@ -151,7 +170,7 @@ def find_cmake() -> str:
     local = ROOT / ".venv" / "bin" / "cmake"
     if local.is_file() and os.access(local, os.X_OK):
         return str(local)
-    raise LibTorchUnavailable("cmake is required; install it or put it on PATH")
+    raise RunError("cmake is required; install it or put it on PATH")
 
 
 def find_cargo() -> str:
@@ -417,6 +436,7 @@ def collect(
                         "round": round_index,
                         "command": command,
                         "correctness_status": document["correctness_status"],
+                        "validation_kind": document.get("validation_kind"),
                         "max_rel_error": document.get("max_rel_error"),
                         "calibration": document.get("calibration"),
                         "samples_ns": values,
@@ -448,6 +468,7 @@ def aggregate(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "iqr_ns": q[2] - q[0],
                 "min_ns": ordered[0],
                 "max_ns": ordered[-1],
+                "validation_kind": group[0].get("validation_kind"),
                 "processes": [record["command"] for record in group],
             }
         )
@@ -485,6 +506,7 @@ def ratio_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     if tenferro is None
                     else tenferro["median_ns"] / reference["median_ns"]
                 ),
+                "validation_kind": reference.get("validation_kind"),
                 "samples": (
                     reference["samples"]
                     if tenferro is None
@@ -502,6 +524,7 @@ def gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for gate in REPORT_ONLY_GATES:
         row = index.get(gate["case_id"])
         measured = None if row is None else row["ratio"]
+        blocking = bool(gate["blocking"])
         result.append(
             {
                 "case_id": gate["case_id"],
@@ -509,17 +532,26 @@ def gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "n": gate["n"],
                 "max_ratio": gate["max_ratio"],
                 "source": "tenferro-rs#2769",
-                "blocking": False,
+                "blocking": blocking,
                 "measured_ratio": measured,
                 "status": (
                     "not_measured"
                     if measured is None
                     else ("met" if measured <= gate["max_ratio"] else "above_target")
                 ),
-                "note": GATE_NOTE,
+                "note": GATE_NOTE if not blocking else GATE_BLOCKING_NOTE,
             }
         )
     return result
+
+
+def blocking_gate_failures(gates: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The blocking gates that are above target; empty while every gate is report-only."""
+    return [
+        gate
+        for gate in gates
+        if gate["blocking"] and gate["status"] == "above_target"
+    ]
 
 
 def render_report(
@@ -542,13 +574,28 @@ def render_report(
         if metadata["cpu"] is None
         else f"pinned with `taskset -c {metadata['cpu']}`"
     )
+    blocking = any(gate["blocking"] for gate in gates)
+    gate_heading = "## tenferro-rs#2769 acceptance rows" + (
+        "" if blocking else " (report-only)"
+    )
+    gate_intro = (
+        f"**{GATE_BLOCKING_NOTE}.**" if blocking else f"**{GATE_NOTE}.**"
+    ) + " `max_ratio` is tenferro-rs ns/op divided by LibTorch C++ ns/op."
+    gate_summary = (
+        "These two rows are the only ones that name a threshold; a blocking row above "
+        "target fails the run."
+        if blocking
+        else "These two rows are the only ones that name a threshold. They do not fail "
+        "the run and no other row has a gate."
+    )
 
     lines = [
         "# CPU latency: tenferro-rs vs LibTorch C++ reference",
         "",
         f"- Suite: `{SUITE_ID}`",
         f"- Host: `{host['hostname']}` — {host['cpu_model']}",
-        f"- Threads: 1 (both arms); {pin}",        f"- Governor: `{', '.join(host['scaling_governors']) or 'unrecorded'}` "
+        f"- Threads: 1 (both arms); {pin}",
+        f"- Governor: `{', '.join(host['scaling_governors']) or 'unrecorded'}` "
         f"(`{', '.join(host['scaling_drivers']) or 'unknown'}`); "
         f"boost: **{host['boost']}** (recorded, not changed)",
         f"- tenferro-rs: `{metadata['tenferro_commit']}`",
@@ -559,11 +606,11 @@ def render_report(
         "the timed batches retain every allocating result until the clock stops and reuse "
         "the caller-owned output for `_into`. The statistic is the median of all normalized "
         "batch samples over the balanced rounds, not a per-call timer. **Ratios are only "
-        "meaningful within this host and run.** The headline table above is the n = 4 grid "
-        "(the tenferro-rs#2769 comparison size); the size sweep below is complete.",
+        "meaningful within this host and run.** The headline table below is the n = 4 grid "
+        "(the tenferro-rs#2769 comparison size); the size sweep after it is complete.",
         "",
-        "| operation | n | tenferro-rs ns/op | LibTorch C++ ns/op | tenferro / LibTorch | samples/arm |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| operation | n | tenferro-rs ns/op | LibTorch C++ ns/op | tenferro / LibTorch | samples/arm | LibTorch validation |",
+        "|---|---:|---:|---:|---:|---:|---|",
     ]
     for row in ratio:
         if row["n"] != 4:
@@ -572,7 +619,7 @@ def render_report(
             f"| `{row['op']}` vs `at::{row['at_op']}` | {row['n']} | "
             f"{tenferro_text(row)} | "
             f"{row['libtorch_ns']:.1f} | "
-            f"{ratio_text(row)} | {row['samples']} |"
+            f"{ratio_text(row)} | {row['samples']} | {row.get('validation_kind') or '—'} |"
         )
     lines += [
         "",
@@ -580,11 +627,16 @@ def render_report(
         "The `add` row compares allocating calls (`Tensor::add` vs `at::add`); `dot_general_into` "
         "compares caller-owned outputs (`dot_general_read_into` vs `at::mm_out`). The "
         "`empty_alloc` row has no tenferro arm: it prices LibTorch's `at::empty` allocation "
-        "floor and its ratio is left blank rather than borrowed from another row.",
+        "floor and its ratio is left blank rather than borrowed from another row. Its "
+        "`validation_kind` is `metadata` (shape, size and dtype), not a numerical check; "
+        "every other LibTorch row is `numerical`. The `reduce_sum_axis` and "
+        "`transpose_contiguous` rows read the same flat f64 values as their partners, but "
+        "tenferro-rs is column-major and ATen is row-major, so the two arms touch different "
+        "axes; each arm is checked against its own reference loop.",
         "",
-        "## tenferro-rs#2769 acceptance rows (report-only)",
+        gate_heading,
         "",
-        f"**{GATE_NOTE}.** `max_ratio` is tenferro-rs ns/op divided by LibTorch C++ ns/op.",
+        gate_intro,
         "",
         "| case | max ratio | measured ratio | status |",
         "|---|---:|---:|---|",
@@ -598,18 +650,18 @@ def render_report(
         )
     lines += [
         "",
-        "These two rows are the only ones that name a threshold. They do not fail the run "
-        "and no other row has a gate.",
+        gate_summary,
         "",
         "## Size sweep",
         "",
-        "| operation | n | tenferro-rs ns/op | LibTorch C++ ns/op | tenferro / LibTorch |",
-        "|---|---:|---:|---:|---:|",
+        "| operation | n | tenferro-rs ns/op | LibTorch C++ ns/op | tenferro / LibTorch | LibTorch validation |",
+        "|---|---:|---:|---:|---:|---|",
     ]
     for row in ratio:
         lines.append(
             f"| `{row['op']}` vs `at::{row['at_op']}` | {row['n']} | "
-            f"{tenferro_text(row)} | {row['libtorch_ns']:.1f} | {ratio_text(row)} |"
+            f"{tenferro_text(row)} | {row['libtorch_ns']:.1f} | {ratio_text(row)} | "
+            f"{row.get('validation_kind') or '—'} |"
         )
     lines += [
         "",
@@ -808,12 +860,6 @@ def main() -> int:
         ratio = ratio_rows(rows)
         gates = gate_rows(ratio)
 
-        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        run_dir = (
-            args.output_dir
-            if args.output_dir is not None
-            else ROOT / "data" / "results" / "libtorch-cpp-reference" / timestamp
-        )
         metadata = {
             "suite_id": SUITE_ID,
             "timestamp": timestamp,
@@ -849,15 +895,22 @@ def main() -> int:
             "sizes": sorted(wanted_sizes),
             "suite_title": suite["title"],
             "note": (
-                "same-host ratio only; no cross-host comparison and no gate; "
-                "tenferro-rs#2769 rows are report-only"
+                "same-host ratio only; no cross-host comparison; the only gates are "
+                "the two report-only tenferro-rs#2769 rows"
             ),
             "report_only_gates": [gate["case_id"] for gate in gates],
         }
         write_outputs(run_dir, records, rows, ratio, gates, metadata, host)
         print(render_report(ratio, gates, host, metadata, run_dir))
         print(f"\nraw run: {run_dir}")
-        return 0
+        failures = blocking_gate_failures(gates)
+        for gate in failures:
+            print(
+                f"benchmark_libtorch_reference: blocking gate {gate['case_id']} is "
+                f"above target ({gate['measured_ratio']:.2f}x > {gate['max_ratio']:.2f}x)",
+                file=sys.stderr,
+            )
+        return 1 if failures else 0
     except LibTorchUnavailable as error:
         if args.require_libtorch:
             print(f"benchmark_libtorch_reference: {error}", file=sys.stderr)

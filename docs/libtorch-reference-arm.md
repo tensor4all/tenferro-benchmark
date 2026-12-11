@@ -20,7 +20,7 @@ ATen call itself costs.
 
 `matmul_alloc` is the allocating counterpart of `dot_general_into`
 (`Tensor::matmul` vs `at::mm`); the `_into`/`_out` pair stays caller-owned.
-The three one-axis/transpose rows read the same flat f64 values as their
+The two one-axis/transpose rows read the same flat f64 values as their
 partner, but the two layouts differ: tenferro-rs is column-major and ATen is
 row-major, so `sum(a, 1)` and `t().contiguous()` touch a different axis than
 the tenferro-rs row. Each arm is checked against its own host loop; the compare
@@ -50,8 +50,10 @@ Each size `n = 2, 4, 8, 16` is a separate case in
   (`dot_general_into` n=4 and `add` n=4, 1.5x tenferro/libtorch), and they are
   **report-only**: the distance is printed and the run never fails. The owned-add
   counterpart `owned_add_into_f64_n4` is measured in the same table and is the
-  exact #2769 owned-operand case; promote either row to blocking only when the
-  upstream targets are met (see `REPORT_ONLY_GATES` in the runner).
+  exact #2769 owned-operand case. Promotion is explicit: set that row's
+  `blocking: True` in `REPORT_ONLY_GATES`; `gate_rows` carries the flag and
+  `main()` exits non-zero when a blocking row is above target. Both rows stay
+  `blocking: False` until the upstream targets are met.
 
 ## Build
 

@@ -392,6 +392,11 @@ that is absent or not writable, a full volume (the write is skipped after the
 old generation is pruned, and the run continues) or an unreadable entry (a miss)
 all just download again. The cache is never a reason to lose a night.
 
+A malformed `GPU_RUNTIME_SHA256` is the one deliberate exception: the probe
+exits non-zero before it writes `$GITHUB_OUTPUT`, because a value that is not 64
+lowercase hex characters cannot name an entry and every later step would fail.
+It means the preparation job is broken, not that the cache missed.
+
 ### Cost: the pod is pinned to the volume's data center
 
 A RunPod network volume lives in one data center and a pod can only mount a
