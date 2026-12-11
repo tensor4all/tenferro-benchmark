@@ -32,6 +32,7 @@ constexpr std::size_t kCalibrationMaxIterations = 1ull << 20;
 
 struct Args {
     std::string op;
+    std::string case_id;
     int64_t n = 4;
     int threads = 1;
     int warmups = 3;
@@ -82,6 +83,8 @@ Args parse_args(int argc, char** argv) {
         };
         if (key == "--op") {
             args.op = next("--op");
+        } else if (key == "--case-id") {
+            args.case_id = next("--case-id");
         } else if (key == "--n") {
             args.n = static_cast<int64_t>(parse_u64(next("--n"), "--n"));
         } else if (key == "--threads") {
@@ -254,6 +257,7 @@ std::string json_escape(const std::string& value) {
 std::string render(
     const Args& args,
     const std::string& case_id,
+    const std::string& validation_kind,
     double max_rel_error,
     const Measurement& measurement) {
     std::ostringstream out;
@@ -266,6 +270,7 @@ std::string render(
         << ",\"dtype\":\"f64\""
         << ",\"threads_requested\":" << args.threads
         << ",\"correctness_status\":\"passed\""
+        << ",\"validation_kind\":\"" << json_escape(validation_kind) << "\""
         << ",\"max_rel_error\":" << max_rel_error
         << ",\"calibration\":{\"target_ns\":" << args.target_ns
         << ",\"iterations\":" << measurement.iterations
@@ -292,6 +297,7 @@ int run(const Args& args) {
     const int64_t n = args.n;
     const std::size_t matrix_bytes = static_cast<std::size_t>(n * n) * sizeof(double);
     double max_rel_error = 0.0;
+    std::string validation_kind = "numerical";
     Measurement measurement;
 
     if (args.op == "dot_general_into") {
@@ -351,6 +357,92 @@ int run(const Args& args) {
         const auto op = [&]() { return at::sum(a); };
         measurement = measure_allocating(args, sizeof(double), op);
         max_rel_error = max_relative_error(op(), std::vector<double>{want});
+    } else if (args.op == "mm") {
+        const auto a = data(n, 120);
+        const auto b = data(n, 121);
+        const auto a_acc = a.accessor<double, 2>();
+        const auto b_acc = b.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n * n), 0.0);
+        for (int64_t j = 0; j < n; ++j) {
+            for (int64_t i = 0; i < n; ++i) {
+                double sum = 0.0;
+                for (int64_t k = 0; k < n; ++k) {
+                    sum += a_acc[i][k] * b_acc[k][j];
+                }
+                want[static_cast<std::size_t>(i * n + j)] = sum;
+            }
+        }
+        const auto op = [&]() { return at::mm(a, b); };
+        measurement = measure_allocating(args, matrix_bytes, op);
+        max_rel_error = max_relative_error(op(), want);
+    } else if (args.op == "add_out") {
+        const auto a = data(n, 120);
+        const auto b = data(n, 121);
+        auto out = at::empty({n, n}, torch::TensorOptions().dtype(torch::kFloat64));
+        const auto a_acc = a.accessor<double, 2>();
+        const auto b_acc = b.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n * n), 0.0);
+        for (int64_t j = 0; j < n; ++j) {
+            for (int64_t i = 0; i < n; ++i) {
+                want[static_cast<std::size_t>(i * n + j)] = a_acc[i][j] + b_acc[i][j];
+            }
+        }
+        auto step = [&]() { at::add_out(out, a, b); };
+        measurement = measure_into(args, matrix_bytes, step);
+        max_rel_error = max_relative_error(out, want);
+    } else if (args.op == "exp") {
+        const auto a = data(n, 120);
+        const auto a_acc = a.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n * n), 0.0);
+        for (int64_t j = 0; j < n; ++j) {
+            for (int64_t i = 0; i < n; ++i) {
+                want[static_cast<std::size_t>(i * n + j)] = std::exp(a_acc[i][j]);
+            }
+        }
+        const auto op = [&]() { return at::exp(a); };
+        measurement = measure_allocating(args, matrix_bytes, op);
+        max_rel_error = max_relative_error(op(), want);
+    } else if (args.op == "sum_axis") {
+        // Row-major [n, n]: axis 1 is the contiguous axis, so out[i] sums the
+        // row whose flat offsets are i*n .. i*n+n-1.
+        const auto a = data(n, 120);
+        const auto a_acc = a.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n), 0.0);
+        for (int64_t i = 0; i < n; ++i) {
+            double sum = 0.0;
+            for (int64_t j = 0; j < n; ++j) {
+                sum += a_acc[i][j];
+            }
+            want[static_cast<std::size_t>(i)] = sum;
+        }
+        const auto op = [&]() { return at::sum(a, 1); };
+        measurement = measure_allocating(args, static_cast<std::size_t>(n) * sizeof(double), op);
+        max_rel_error = max_relative_error(op(), want);
+    } else if (args.op == "t_contiguous") {
+        const auto a = data(n, 120);
+        const auto a_acc = a.accessor<double, 2>();
+        std::vector<double> want(static_cast<std::size_t>(n * n), 0.0);
+        for (int64_t i = 0; i < n; ++i) {
+            for (int64_t j = 0; j < n; ++j) {
+                want[static_cast<std::size_t>(i * n + j)] = a_acc[j][i];
+            }
+        }
+        const auto op = [&]() { return a.transpose(0, 1).contiguous(); };
+        measurement = measure_allocating(args, matrix_bytes, op);
+        max_rel_error = max_relative_error(op(), want);
+    } else if (args.op == "empty") {
+        // The allocation floor: no arithmetic touches the result, so the check
+        // is metadata (shape, size and dtype) rather than numerical.
+        validation_kind = "metadata";
+        const auto op = [&]() {
+            return at::empty({n, n}, torch::TensorOptions().dtype(torch::kFloat64));
+        };
+        measurement = measure_allocating(args, matrix_bytes, op);
+        const auto sample = op();
+        if (sample.sizes() != at::IntArrayRef({n, n}) || sample.scalar_type() != at::kDouble
+            || sample.numel() != n * n) {
+            throw std::runtime_error("at::empty returned the wrong shape, size or dtype");
+        }
     } else {
         usage_error("unknown --op: " + args.op);
     }
@@ -360,8 +452,11 @@ int run(const Args& args) {
             + std::to_string(max_rel_error));
     }
 
-    const std::string case_id = args.op + "_f64_n" + std::to_string(args.n);
-    const std::string document = render(args, case_id, max_rel_error, measurement);
+    const std::string case_id = args.case_id.empty()
+        ? args.op + "_f64_n" + std::to_string(args.n)
+        : args.case_id;
+    const std::string document =
+        render(args, case_id, validation_kind, max_rel_error, measurement);
     std::cout << document << "\n";
     if (!args.output.empty()) {
         std::ofstream out(args.output);

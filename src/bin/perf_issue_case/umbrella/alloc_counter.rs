@@ -145,6 +145,39 @@ fn fixtures(op: &str) -> Result<Vec<Fixture>> {
             f("run_prepared_mul_add_32x32x32", &[32, 32, 32]),
         ],
         "concat" => vec![f("concatenate_axis1_8x8x8", &[8, 8, 8])],
+        // The tenferro-rs#2769 comparison grid: n = 2, 4, 8, 16. The sweep ops
+        // reuse the labels of #572 where the operation is the same, so the two
+        // suites never name one measurement two ways.
+        "matmul_alloc" => vec![
+            f("matmul_alloc_f64_n2", &[2, 2]),
+            f("matmul_alloc_f64_n4", &[4, 4]),
+            f("matmul_alloc_f64_n8", &[8, 8]),
+            f("matmul_alloc_f64_n16", &[16, 16]),
+        ],
+        "owned_add_into_sweep" => vec![
+            f("owned_add_into_f64_n2", &[2, 2]),
+            f("owned_add_into_f64_n4", &[4, 4]),
+            f("owned_add_into_f64_n8", &[8, 8]),
+            f("owned_add_into_f64_n16", &[16, 16]),
+        ],
+        "exp" => vec![
+            f("exp_f64_n2", &[2, 2]),
+            f("exp_f64_n4", &[4, 4]),
+            f("exp_f64_n8", &[8, 8]),
+            f("exp_f64_n16", &[16, 16]),
+        ],
+        "reduce_sum_axis" => vec![
+            f("reduce_sum_axis1_f64_n2", &[2, 2]),
+            f("reduce_sum_axis1_f64_n4", &[4, 4]),
+            f("reduce_sum_axis1_f64_n8", &[8, 8]),
+            f("reduce_sum_axis1_f64_n16", &[16, 16]),
+        ],
+        "transpose_contiguous" => vec![
+            f("transpose_contiguous_f64_n2", &[2, 2]),
+            f("transpose_contiguous_f64_n4", &[4, 4]),
+            f("transpose_contiguous_f64_n8", &[8, 8]),
+            f("transpose_contiguous_f64_n16", &[16, 16]),
+        ],
         "einsum_prepared" => vec![
             f("einsum_prepared_execute_into_n2", &[2, 2]),
             f("einsum_prepared_execute_into_n4", &[4, 4]),
@@ -193,6 +226,8 @@ fn perm_for(fx: &Fixture) -> Vec<usize> {
     match fx.label {
         "add_read_permuted_lhs_8x8x8" => PERMUTED_VIEW.to_vec(),
         l if l.starts_with("transpose_r4") => PERMUTE_R4.to_vec(),
+        // Result of `t().contiguous()`: the transpose permutation itself.
+        l if l.starts_with("transpose_contiguous") => vec![1, 0],
         _ => (0..fx.shape.len()).collect(),
     }
 }
@@ -227,8 +262,23 @@ fn host_into(
             .iter_mut()
             .zip(x.iter().zip(y))
             .for_each(|(o, (&a, &b))| *o = a + b),
+        "owned_add_into_sweep" => out
+            .iter_mut()
+            .zip(x.iter().zip(y))
+            .for_each(|(o, (&a, &b))| *o = a + b),
         "scale_real" => out.iter_mut().zip(x).for_each(|(o, &a)| *o = a * 2.0),
         "reduce_sum_all" => out[0] = x.iter().sum(),
+        "matmul_alloc" => matmul_into(x, y, fx.shape[0], out),
+        "exp" => out.iter_mut().zip(x).for_each(|(o, &a)| *o = a.exp()),
+        // Column-major [n, n] read, axis 1 reduced: out[i] = sum_j x[i + n*j].
+        "reduce_sum_axis" => {
+            let n = fx.shape[0];
+            for (i, o) in out.iter_mut().enumerate() {
+                *o = (0..n).map(|j| x[i + n * j]).sum();
+            }
+        }
+        // The transpose is materialised, so the gather is the reference.
+        "transpose_contiguous" => gather.into(x, out),
         _ => unreachable!(),
     }
 }
@@ -237,6 +287,7 @@ fn out_len(op: &str, fx: &Fixture) -> usize {
     let n: usize = fx.shape.iter().product();
     match op {
         "reduce_axis" => n / fx.shape[1],
+        "reduce_sum_axis" => fx.shape[0],
         "concat" => 2 * n,
         "reduce_sum_all" => 1,
         _ => n,
@@ -463,6 +514,40 @@ fn session_op(
             "reduce_sum_all" => {
                 check(a.reduce_sum(None, s)?.host_data()?, want)?;
                 probe(label, bytes, timing, || Ok(a.reduce_sum(None, s)?))
+            }
+            "matmul_alloc" => {
+                check(a.matmul(&b, s)?.host_data()?, want)?;
+                probe(label, bytes, timing, || Ok(a.matmul(&b, s)?))
+            }
+            "exp" => {
+                check(a.exp(s)?.host_data()?, want)?;
+                probe(label, bytes, timing, || Ok(a.exp(s)?))
+            }
+            "reduce_sum_axis" => {
+                check(a.reduce_sum(Some(&[1isize]), s)?.host_data()?, want)?;
+                probe(label, bytes, timing, || {
+                    Ok(a.reduce_sum(Some(&[1isize]), s)?)
+                })
+            }
+            "transpose_contiguous" => {
+                check(a.transpose(&perm, s)?.host_data()?, want)?;
+                probe(label, bytes, timing, || Ok(a.transpose(&perm, s)?))
+            }
+            "owned_add_into_sweep" => {
+                let mut dest = Tensor::from_vec_col_major(fx.shape.clone(), vec![0.; want.len()])?;
+                let mut step = || -> Result<()> {
+                    s.add_read_into(
+                        TensorRead::from_tensor(&tx),
+                        TensorRead::from_tensor(&ty),
+                        TensorWrite::Tensor(&mut dest),
+                    )?;
+                    Ok(())
+                };
+                step()?;
+                let probed = probe(label, bytes, timing, &mut step)?;
+                drop(step);
+                check(data(&dest)?, want)?;
+                Ok(probed)
             }
             "dot_general_into" | "dot_general_into_sweep" => {
                 let config = matmul_config(&[1], &[0]);
