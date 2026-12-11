@@ -297,40 +297,43 @@ class RestoreWiringTest(unittest.TestCase):
                        if step.get('name') == 'Verify and extract prepared runtime')
         self.assertEqual(transfer['if'], "steps.runtime_cache.outputs.hit != 'true'")
         self.assertEqual(restore['run'], 'bash scripts/ci/restore_gpu_environment.sh')
+        self.assertIn('--sha256 "$GPU_RUNTIME_SHA256"', probe['run'])
 
-        # Execute the workflow's own probe shell, with a python3 shim that only
-        # pins --mount to a temporary volume. The step still writes the output
-        # that the transfer condition above reads, so a reworded step that stops
-        # writing hit= fails here rather than only in a YAML string check.
+        # Execute the workflow's own probe shell, with python3 symlinked to
+        # sys.executable and a thin runtime_cache.py wrapper that only pins
+        # --mount to a temporary volume (matching RestoreExecutionTest).
+        # The step still writes the output that the transfer condition above
+        # reads, and probing a single populated volume with SHA_A (hit) and
+        # SHA_B (miss) also catches a hard-coded digest at runtime.
         with tempfile.TemporaryDirectory() as directory:
             workdir = Path(directory) / 'work'
             bin_dir = workdir / 'bin'
             bin_dir.mkdir(parents=True)
-            shim = bin_dir / 'python3'
-            shim.write_text(
-                f'#!{sys.executable}\n'
-                'import os, runpy, sys\n'
-                'script, rest = sys.argv[1], sys.argv[2:]\n'
-                'sys.argv = [script, *rest, "--mount", os.environ["STUB_CACHE_MOUNT"]]\n'
-                'runpy.run_path(script, run_name="__main__")\n',
+            (bin_dir / 'python3').symlink_to(sys.executable)
+            ci_dir = workdir / 'scripts' / 'ci'
+            ci_dir.mkdir(parents=True)
+            (ci_dir / 'runtime_cache.py').write_text(
+                'import os, sys\n'
+                'from scripts.ci import runtime_cache\n'
+                'argv = sys.argv[1:] + ["--mount", os.environ["STUB_CACHE_MOUNT"]]\n'
+                'raise SystemExit(runtime_cache.main(argv))\n',
                 encoding='utf-8',
             )
-            shim.chmod(0o755)
-            for state in ('hit', 'miss'):
+            mount = Path(directory) / 'volume'
+            write_bundle(mount / 'runtime' / SHA_A)
+            for state, sha in (('hit', SHA_A), ('miss', SHA_B)):
                 with self.subTest(state=state):
-                    mount = Path(directory) / state
-                    mount.mkdir()
-                    if state == 'hit':
-                        write_bundle(mount / 'runtime' / SHA_A)
                     output = Path(directory) / f'output-{state}'
                     output.write_text('')
                     env = os.environ.copy()
-                    env['GPU_RUNTIME_SHA256'] = SHA_A
+                    pythonpath = env.get('PYTHONPATH', '')
+                    env['PYTHONPATH'] = f'{ROOT}:{pythonpath}' if pythonpath else str(ROOT)
+                    env['GPU_RUNTIME_SHA256'] = sha
                     env['GITHUB_OUTPUT'] = str(output)
                     env['STUB_CACHE_MOUNT'] = str(mount)
                     env['PATH'] = f'{bin_dir}:{env.get("PATH", "")}'
                     result = subprocess.run(
-                        ['bash', '-c', probe['run']], cwd=ROOT, env=env,
+                        ['bash', '-c', probe['run']], cwd=workdir, env=env,
                         text=True, capture_output=True, check=False)
                     self.assertEqual(result.returncode, 0, msg=result.stderr)
                     self.assertEqual(output.read_text(),

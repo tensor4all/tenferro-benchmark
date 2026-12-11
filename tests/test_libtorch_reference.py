@@ -1,10 +1,17 @@
 """The LibTorch reference plan and its ratio orientation stay consistent."""
 
+import contextlib
 import importlib.util
+import io
+import json
 import os
-from pathlib import Path
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/benchmark_libtorch_reference.py"
@@ -149,6 +156,169 @@ class LibTorchReferencePlanTest(unittest.TestCase):
         failures = self.module.blocking_gate_failures(gates)
         self.assertEqual([gate["case_id"] for gate in failures],
                          ["dot_general_into_f64_n4"])
+
+    def test_a_blocking_gate_that_is_not_measured_is_a_failure(self):
+        self.assertEqual(self.module.blocking_gate_failures(self.module.gate_rows([])), [])
+        blocking_gate = {
+            "case_id": "dot_general_into_f64_n4",
+            "op": "dot_general_into",
+            "n": 4,
+            "max_ratio": 1.5,
+            "blocking": True,
+        }
+        with mock.patch.object(self.module, "REPORT_ONLY_GATES", (blocking_gate,)):
+            unmeasured = self.module.gate_rows([{"case_id": "exp_f64_n4", "ratio": 1.0}])
+            met = self.module.gate_rows([{"case_id": "dot_general_into_f64_n4", "ratio": 1.2}])
+        self.assertEqual(unmeasured[0]["status"], "not_measured")
+        self.assertEqual(
+            [gate["case_id"] for gate in self.module.blocking_gate_failures(unmeasured)],
+            ["dot_general_into_f64_n4"],
+        )
+        self.assertEqual(self.module.blocking_gate_failures(met), [])
+
+    def test_missing_blocking_key_defaults_to_report_only(self):
+        gate_without_flag = {
+            "case_id": "dot_general_into_f64_n4",
+            "op": "dot_general_into",
+            "n": 4,
+            "max_ratio": 1.5,
+        }
+        with mock.patch.object(self.module, "REPORT_ONLY_GATES", (gate_without_flag,)):
+            gates = self.module.gate_rows([{"case_id": "dot_general_into_f64_n4", "ratio": 2.0}])
+        self.assertFalse(gates[0]["blocking"])
+        gate_row_without_flag = {
+            "case_id": "dot_general_into_f64_n4",
+            "max_ratio": 1.5,
+            "measured_ratio": 2.0,
+            "status": "above_target",
+        }
+        self.assertEqual(self.module.blocking_gate_failures([gate_row_without_flag]), [])
+        meta = self.module.gate_run_metadata([gate_row_without_flag])
+        self.assertEqual(meta["report_only_gates"], ["dot_general_into_f64_n4"])
+        self.assertEqual(meta["blocking_gates"], [])
+        host = {
+            "hostname": "h",
+            "cpu_model": "cpu",
+            "scaling_governors": ["powersave"],
+            "scaling_drivers": ["intel_pstate"],
+            "boost": "disabled",
+        }
+        metadata = {
+            "cpu": 0,
+            "tenferro_commit": "a",
+            "torch_version": "b",
+            "samples_per_process": 9,
+            "rounds": 2,
+        }
+        report = self.module.render_report(
+            [], [gate_row_without_flag], host, metadata, ROOT / "run"
+        )
+        self.assertIn("## tenferro-rs#2769 acceptance rows (report-only)", report)
+
+    def test_gate_run_metadata_tracks_report_only_and_blocking_gates(self):
+        default_meta = self.module.gate_run_metadata(self.module.gate_rows([]))
+        self.assertEqual(
+            default_meta["report_only_gates"],
+            ["dot_general_into_f64_n4", "add_f64_n4"],
+        )
+        self.assertEqual(default_meta["blocking_gates"], [])
+        self.assertIn("2 report-only tenferro-rs#2769 rows", default_meta["note"])
+
+        mixed = [
+            {"case_id": "dot_general_into_f64_n4", "blocking": True},
+            {"case_id": "add_f64_n4", "blocking": False},
+        ]
+        mixed_meta = self.module.gate_run_metadata(mixed)
+        self.assertEqual(mixed_meta["blocking_gates"], ["dot_general_into_f64_n4"])
+        self.assertEqual(mixed_meta["report_only_gates"], ["add_f64_n4"])
+        self.assertIn("2 tenferro-rs#2769 rows (1 blocking, 1 report-only)", mixed_meta["note"])
+
+        single_blocking = [{"case_id": "dot_general_into_f64_n4", "blocking": True}]
+        blocking_meta = self.module.gate_run_metadata(single_blocking)
+        self.assertEqual(blocking_meta["blocking_gates"], ["dot_general_into_f64_n4"])
+        self.assertEqual(blocking_meta["report_only_gates"], [])
+        self.assertIn("1 blocking tenferro-rs#2769 row", blocking_meta["note"])
+
+        empty_meta = self.module.gate_run_metadata([])
+        self.assertEqual(empty_meta["blocking_gates"], [])
+        self.assertEqual(empty_meta["report_only_gates"], [])
+        self.assertIn("no gates configured", empty_meta["note"])
+
+    def test_render_report_switches_wording_and_count_for_blocking_gates(self):
+        host = {
+            "hostname": "h",
+            "cpu_model": "cpu",
+            "scaling_governors": ["powersave"],
+            "scaling_drivers": ["intel_pstate"],
+            "boost": "disabled",
+        }
+        metadata = {
+            "cpu": 0,
+            "tenferro_commit": "a",
+            "torch_version": "b",
+            "samples_per_process": 9,
+            "rounds": 2,
+        }
+        ratio = [
+            {
+                "case_id": "dot_general_into_f64_n4",
+                "op": "dot_general_into",
+                "libtorch_op": "dot_general_into",
+                "at_op": "mm_out",
+                "n": 4,
+                "tenferro_ns": 2000.0,
+                "libtorch_ns": 1000.0,
+                "ratio": 2.0,
+                "validation_kind": "numerical",
+                "samples": 18,
+            }
+        ]
+        one_blocking = (
+            {
+                "case_id": "dot_general_into_f64_n4",
+                "op": "dot_general_into",
+                "n": 4,
+                "max_ratio": 1.5,
+                "blocking": True,
+            },
+        )
+        with mock.patch.object(self.module, "REPORT_ONLY_GATES", one_blocking):
+            report_one = self.module.render_report(
+                ratio, self.module.gate_rows(ratio), host, metadata, ROOT / "run"
+            )
+        self.assertIn("## tenferro-rs#2769 acceptance rows\n", report_one)
+        self.assertNotIn("## tenferro-rs#2769 acceptance rows (report-only)", report_one)
+        self.assertIn(self.module.GATE_BLOCKING_NOTE, report_one)
+        self.assertNotIn(self.module.GATE_NOTE, report_one)
+        self.assertIn("This 1 row is the only one that names a threshold; a blocking row", report_one)
+        self.assertNotIn("These two rows", report_one)
+
+        mixed = (
+            one_blocking[0],
+            {
+                "case_id": "add_f64_n4",
+                "op": "add",
+                "n": 4,
+                "max_ratio": 1.5,
+                "blocking": False,
+            },
+        )
+        with mock.patch.object(self.module, "REPORT_ONLY_GATES", mixed):
+            report_mixed = self.module.render_report(
+                ratio, self.module.gate_rows(ratio), host, metadata, ROOT / "run"
+            )
+        self.assertIn("## tenferro-rs#2769 acceptance rows\n", report_mixed)
+        self.assertIn("These 2 rows are the only ones that name a threshold; a blocking row", report_mixed)
+        self.assertNotIn("These two rows", report_mixed)
+
+        one_report_only = ({**one_blocking[0], "blocking": False},)
+        with mock.patch.object(self.module, "REPORT_ONLY_GATES", one_report_only):
+            report_ro = self.module.render_report(
+                ratio, self.module.gate_rows(ratio), host, metadata, ROOT / "run"
+            )
+        self.assertIn("## tenferro-rs#2769 acceptance rows (report-only)", report_ro)
+        self.assertIn("This 1 row is the only one that names a threshold. It does not fail", report_ro)
+        self.assertNotIn("These two rows", report_ro)
 
     def test_ratio_is_tenferro_over_libtorch(self):
         rows = [
@@ -331,6 +501,151 @@ class OmissionExitTest(unittest.TestCase):
             self.assertEqual(code, 0)
             document = (Path(directory) / "run" / "omissions.json").read_text()
         self.assertIn('"status": "skipped"', document)
+
+
+class BlockingGateExitTest(unittest.TestCase):
+    def _run_main(self, directory, *, extra_argv, gates, tenferro_ns, libtorch_ns):
+        module = load_script()
+        base = Path(directory)
+        rust_bin = base / "perf_issue_case"
+        cpp_bin = base / "benchmark_libtorch_reference"
+        torch_cmake = base / "Torch"
+        run_dir = base / "run"
+        rust_bin.write_text("#!/bin/sh\n")
+        cpp_bin.write_text("#!/bin/sh\n")
+        torch_cmake.mkdir()
+
+        def fake_run_one(command, _env):
+            is_rust = str(rust_bin) in command
+            return {
+                "correctness_status": "passed",
+                "validation_kind": None if is_rust else "numerical",
+                "max_rel_error": 0.0,
+                "samples": [
+                    {"elapsed_ns": tenferro_ns if is_rust else libtorch_ns, "iterations": 1}
+                ],
+            }
+
+        def fake_subprocess_run(command, **kwargs):
+            return subprocess.CompletedProcess(command, 0, stdout="deadbeef\n", stderr="")
+
+        argv = [
+            "benchmark_libtorch_reference.py",
+            "--skip-build",
+            "--rust-binary",
+            str(rust_bin),
+            "--cpp-binary",
+            str(cpp_bin),
+            "--torch-dir",
+            str(torch_cmake),
+            "--output-dir",
+            str(run_dir),
+            "--rounds",
+            "1",
+            "--samples",
+            "1",
+            "--warmups",
+            "0",
+            "--cpu-warmup-seconds",
+            "0",
+            *extra_argv,
+        ]
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with mock.patch.object(module, "REPORT_ONLY_GATES", gates), \
+                mock.patch.object(module, "run_one", side_effect=fake_run_one), \
+                mock.patch.object(module.subprocess, "run", side_effect=fake_subprocess_run), \
+                mock.patch.object(module.sys, "argv", argv), \
+                contextlib.redirect_stdout(stdout), \
+                contextlib.redirect_stderr(stderr):
+            code = module.main()
+        return module, code, stdout.getvalue(), stderr.getvalue(), run_dir
+
+    def test_main_exits_one_when_a_blocking_gate_is_above_target(self):
+        gates = (
+            {
+                "case_id": "dot_general_into_f64_n4",
+                "op": "dot_general_into",
+                "n": 4,
+                "max_ratio": 1.5,
+                "blocking": True,
+            },
+            {
+                "case_id": "add_f64_n4",
+                "op": "add",
+                "n": 4,
+                "max_ratio": 1.5,
+                "blocking": False,
+            },
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            module, code, _stdout, stderr, run_dir = self._run_main(
+                directory,
+                extra_argv=["--ops", "dot_general_into,add", "--sizes", "4"],
+                gates=gates,
+                tenferro_ns=2000,
+                libtorch_ns=1000,
+            )
+            self.assertEqual(code, 1)
+            self.assertIn(
+                "blocking gate dot_general_into_f64_n4 is above target (2.00x > 1.50x)",
+                stderr,
+            )
+            self.assertNotIn("blocking gate add_f64_n4", stderr)
+            run_meta = yaml.safe_load((run_dir / "run.yaml").read_text())
+            self.assertEqual(run_meta["blocking_gates"], ["dot_general_into_f64_n4"])
+            self.assertEqual(run_meta["report_only_gates"], ["add_f64_n4"])
+            self.assertIn("1 blocking, 1 report-only", run_meta["note"])
+            report = (run_dir / "report.md").read_text()
+            self.assertIn("## tenferro-rs#2769 acceptance rows\n", report)
+            self.assertIn(module.GATE_BLOCKING_NOTE, report)
+
+    def test_main_exits_one_when_a_blocking_gate_is_not_measured(self):
+        gates = (
+            {
+                "case_id": "dot_general_into_f64_n4",
+                "op": "dot_general_into",
+                "n": 4,
+                "max_ratio": 1.5,
+                "blocking": True,
+            },
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            _module, code, _stdout, stderr, run_dir = self._run_main(
+                directory,
+                extra_argv=["--ops", "exp", "--sizes", "4"],
+                gates=gates,
+                tenferro_ns=1000,
+                libtorch_ns=1000,
+            )
+            self.assertEqual(code, 1)
+            self.assertIn(
+                "blocking gate dot_general_into_f64_n4 was not measured",
+                stderr,
+            )
+            recorded_gates = json.loads((run_dir / "gates.json").read_text())
+            self.assertEqual(recorded_gates[0]["status"], "not_measured")
+            self.assertTrue(recorded_gates[0]["blocking"])
+
+    def test_main_exits_zero_when_a_blocking_gate_is_met(self):
+        gates = (
+            {
+                "case_id": "dot_general_into_f64_n4",
+                "op": "dot_general_into",
+                "n": 4,
+                "max_ratio": 1.5,
+                "blocking": True,
+            },
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            _module, code, _stdout, stderr, _run_dir = self._run_main(
+                directory,
+                extra_argv=["--ops", "dot_general_into", "--sizes", "4"],
+                gates=gates,
+                tenferro_ns=1000,
+                libtorch_ns=1000,
+            )
+            self.assertEqual(code, 0)
+            self.assertEqual(stderr, "")
 
 
 if __name__ == "__main__":

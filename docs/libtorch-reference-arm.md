@@ -52,8 +52,8 @@ Each size `n = 2, 4, 8, 16` is a separate case in
   counterpart `owned_add_into_f64_n4` is measured in the same table and is the
   exact #2769 owned-operand case. Promotion is explicit: set that row's
   `blocking: True` in `REPORT_ONLY_GATES`; `gate_rows` carries the flag and
-  `main()` exits non-zero when a blocking row is above target. Both rows stay
-  `blocking: False` until the upstream targets are met.
+  `main()` exits non-zero when a blocking row is above target or not measured.
+  Both rows stay `blocking: False` until the upstream targets are met.
 
 ## Build
 
