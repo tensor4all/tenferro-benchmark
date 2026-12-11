@@ -1383,6 +1383,28 @@
                   "type": "integer",
                   "minimum": 1
                 }
+              },
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "pairs"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "chunks"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "chunks"
+                  ]
+                }
               }
             }
           }

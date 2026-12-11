@@ -81,21 +81,27 @@ fn compare(a: &[Complex64], b: &[Complex64]) -> (f64, f64) {
 /// The kind is the step kind alone (`pairs`, not `pairs/4_chunks`): the chunk
 /// count is a separate field, so a declaration can name a kind the schema
 /// enumerates and a pair-dominant plan can be written down and matched
-/// (schemas/benchmark-suite.schema.json).
-fn dominant_kind(kind: &SampledStepKind) -> (&'static str, Option<usize>) {
+/// (schemas/benchmark-suite.schema.json). `SampledStepKind` is
+/// `#[non_exhaustive]`; an unrecognized variant fails loudly rather than
+/// emitting a kind the schema rejects.
+fn dominant_kind(kind: &SampledStepKind) -> Result<(&'static str, Option<usize>)> {
     match kind {
-        SampledStepKind::Dense => ("dense", None),
-        SampledStepKind::OneSided => ("one_sided", None),
-        SampledStepKind::FullProduct => ("full_product", None),
-        SampledStepKind::OuterSelect => ("outer_select", None),
-        SampledStepKind::Pairs { chunks } => ("pairs", Some(*chunks)),
-        _ => ("unknown", None),
+        SampledStepKind::Dense => Ok(("dense", None)),
+        SampledStepKind::OneSided => Ok(("one_sided", None)),
+        SampledStepKind::FullProduct => Ok(("full_product", None)),
+        SampledStepKind::OuterSelect => Ok(("outer_select", None)),
+        SampledStepKind::Pairs { chunks } => Ok(("pairs", Some(*chunks))),
+        other => Err(format!(
+            "unsupported SampledStepKind variant {other:?}: update dominant_kind and \
+             schemas/benchmark-suite.schema.json"
+        )
+        .into()),
     }
 }
 
 /// One plan step as the suite's `geometry.dominant` object.
-fn dominant_step_json(index: usize, step: &SampledStepReport) -> Value {
-    let (kind, chunks) = dominant_kind(&step.kind);
+fn dominant_step_json(index: usize, step: &SampledStepReport) -> Result<Value> {
+    let (kind, chunks) = dominant_kind(&step.kind)?;
     let mut dominant = json!({
         "step": index,
         "kind": kind,
@@ -108,7 +114,7 @@ fn dominant_step_json(index: usize, step: &SampledStepReport) -> Value {
     if let Some(chunks) = chunks {
         dominant["chunks"] = json!(chunks);
     }
-    dominant
+    Ok(dominant)
 }
 
 /// Process high-water RSS in GiB, or `None` where the kernel does not expose it.
@@ -196,7 +202,7 @@ fn main() -> Result<()> {
     // suite's declared geometry is a statement about the plan, and this is how
     // it is obtained and re-checked without spending the execution (the
     // 1000-bitstring plan is the case that matters: at v0's rate the execution
-    // is hours, the plan is seconds).
+    // is hours, whereas planning takes milliseconds).
     let plan_only = flag("--plan-only");
 
     let export: Export =
@@ -302,7 +308,8 @@ fn main() -> Result<()> {
                 .partial_cmp(&b.flops)
                 .unwrap_or(std::cmp::Ordering::Equal)
         })
-        .map(|(index, step)| dominant_step_json(index, step));
+        .map(|(index, step)| dominant_step_json(index, step))
+        .transpose()?;
 
     if plan_only {
         println!(
@@ -446,25 +453,91 @@ mod dominant_step_tests {
         &schema["$defs"]["sampled_einsum"]["properties"]["geometry"]["properties"]["dominant"]
     }
 
-    #[test]
-    fn a_pair_step_is_kind_pairs_with_its_chunk_count_beside_it() {
-        assert_eq!(
-            dominant_kind(&SampledStepKind::Pairs { chunks: 4 }),
-            ("pairs", Some(4))
-        );
-        assert_eq!(dominant_kind(&SampledStepKind::Dense), ("dense", None));
-    }
-
-    #[test]
-    fn every_emitted_dominant_step_fits_the_schema() {
-        let schema = schema();
-        let dominant = dominant_schema(&schema);
+    fn assert_matches_dominant_schema(emitted: &Value, dominant: &Value) {
         let properties = dominant["properties"]
             .as_object()
             .expect("geometry.dominant has properties");
+        let required = dominant["required"]
+            .as_array()
+            .expect("geometry.dominant has required");
         let kinds = properties["kind"]["enum"]
             .as_array()
             .expect("geometry.dominant.kind is an enum");
+
+        assert_eq!(
+            dominant["additionalProperties"],
+            json!(false),
+            "geometry.dominant is expected to stay closed"
+        );
+        let fields = emitted.as_object().expect("a JSON object");
+        for req in required {
+            let req_key = req.as_str().expect("required entry is a string");
+            assert!(
+                fields.contains_key(req_key),
+                "required key {req_key} missing from emitted dominant step"
+            );
+        }
+        for (key, value) in fields {
+            let prop = properties
+                .get(key)
+                .unwrap_or_else(|| panic!("{key} is not a property of geometry.dominant"));
+            if let Some(ty) = prop.get("type").and_then(Value::as_str) {
+                match ty {
+                    "integer" => assert!(
+                        value.is_u64() || value.is_i64(),
+                        "{key} must be an integer, got {value}"
+                    ),
+                    "number" => assert!(value.is_number(), "{key} must be a number, got {value}"),
+                    other => panic!("unexpected schema type {other} for {key}"),
+                }
+            }
+            if let Some(min) = prop.get("minimum").and_then(Value::as_f64) {
+                let got = value
+                    .as_f64()
+                    .unwrap_or_else(|| panic!("{key} must be numeric for minimum check"));
+                assert!(got >= min, "{key}={got} is below schema minimum {min}");
+            }
+        }
+        let kind = emitted["kind"].as_str().expect("kind is a string");
+        assert!(
+            kinds.iter().any(|allowed| allowed.as_str() == Some(kind)),
+            "{kind} is not in the geometry.dominant.kind enum"
+        );
+        assert_eq!(
+            emitted.get("chunks").is_some(),
+            kind == "pairs",
+            "chunks must be present if and only if kind is pairs"
+        );
+    }
+
+    #[test]
+    fn a_pair_step_is_kind_pairs_with_its_chunk_count_beside_it() {
+        assert_eq!(
+            dominant_kind(&SampledStepKind::Pairs { chunks: 4 }).unwrap(),
+            ("pairs", Some(4))
+        );
+        assert_eq!(
+            dominant_kind(&SampledStepKind::Dense).unwrap(),
+            ("dense", None)
+        );
+        assert_eq!(
+            dominant_kind(&SampledStepKind::OneSided).unwrap(),
+            ("one_sided", None)
+        );
+        assert_eq!(
+            dominant_kind(&SampledStepKind::FullProduct).unwrap(),
+            ("full_product", None)
+        );
+        assert_eq!(
+            dominant_kind(&SampledStepKind::OuterSelect).unwrap(),
+            ("outer_select", None)
+        );
+    }
+
+    #[test]
+    fn emitted_dominant_steps_match_schema_properties_and_constraints() {
+        let schema = schema();
+        let dominant = dominant_schema(&schema);
 
         // A tiny sampled einsum: the point is the shape of the emitted object,
         // not the plan (the suite's own geometry is checked from Python against
@@ -477,27 +550,46 @@ mod dominant_step_tests {
                 .unwrap();
 
         let mut seen = 0usize;
-        assert!(
-            dominant["additionalProperties"] == json!(false),
-            "geometry.dominant is expected to stay closed"
-        );
         for (index, step) in plan.report().steps.iter().enumerate() {
-            let emitted = dominant_step_json(index, step);
-            let fields = emitted.as_object().expect("a JSON object");
-            for key in fields.keys() {
-                assert!(
-                    properties.contains_key(key),
-                    "{key} is not a property of geometry.dominant"
-                );
-            }
-            let kind = emitted["kind"].as_str().expect("kind is a string");
-            assert!(
-                kinds.iter().any(|allowed| allowed.as_str() == Some(kind)),
-                "{kind} is not in the geometry.dominant.kind enum"
-            );
-            assert_eq!(emitted.get("chunks").is_some(), kind == "pairs");
+            let emitted = dominant_step_json(index, step).unwrap();
+            assert_matches_dominant_schema(&emitted, dominant);
             seen += 1;
         }
         assert!(seen > 0, "the plan reported no steps");
+    }
+
+    #[test]
+    fn pair_step_dominant_json_emits_kind_pairs_and_chunks() {
+        let schema = schema();
+        let dominant = dominant_schema(&schema);
+
+        // Force a real `SampledStepKind::Pairs { chunks }` step so the `chunks`
+        // insertion in `dominant_step_json` is exercised against a plan report.
+        let a = Tensor::from_vec_col_major(vec![2, 2, 4, 3], vec![1.0_f64; 48]).unwrap();
+        let b = Tensor::from_vec_col_major(vec![2, 3, 2, 3], vec![1.0_f64; 36]).unwrap();
+        let (i, k) = (u32::from(b'i'), u32::from(b'k'));
+        let samples = Samples::new([i, k], 5, vec![0, 3, 1, 2, 2, 0, 1, 1, 0, 1]);
+        let options = SampleOptions::default()
+            .max_chunk_elements(80)
+            .outer_select_ratio(0.0);
+        let plan =
+            SampledEinsumPlan::prepare(&[&a, &b], "axiy,xykc->axiykc", &samples, &options).unwrap();
+
+        let (index, step) = plan
+            .report()
+            .steps
+            .iter()
+            .enumerate()
+            .find(|(_, step)| matches!(step.kind, SampledStepKind::Pairs { .. }))
+            .expect("expected a Pairs step from the forced plan");
+        let SampledStepKind::Pairs { chunks } = step.kind else {
+            unreachable!()
+        };
+        assert!(chunks >= 2, "expected multiple chunks, got {chunks}");
+
+        let emitted = dominant_step_json(index, step).unwrap();
+        assert_eq!(emitted["kind"], json!("pairs"));
+        assert_eq!(emitted["chunks"], json!(chunks));
+        assert_matches_dominant_schema(&emitted, dominant);
     }
 }

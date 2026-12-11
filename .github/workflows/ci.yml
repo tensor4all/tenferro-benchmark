@@ -156,10 +156,10 @@ jobs:
         # tests/test_sampled_einsum_suite.py checks the declared geometry, the
         # planned peak and the working set against `benchmark_cpu_sampled_einsum
         # --plan-only`, so the claim that the declaration cannot drift holds
-        # where it is asserted. `cargo check` above never produces a binary; this
-        # build does. It is the dev profile because the plan is what is checked,
-        # not the speed (`--plan-only` itself runs in milliseconds), and because
-        # it is ~1m30s cold where a release build is minutes: the dev
+        # where it is asserted. The `cargo check` steps below never produce a
+        # binary; this build does. It is the dev profile because the plan is what
+        # is checked, not the speed (`--plan-only` itself runs in milliseconds),
+        # and because it is ~1m30s cold where a release build is minutes: the dev
         # dependencies built here are the ones this job's `cargo test` steps
         # below then reuse, so they finish in about a second.
         run: cargo build --locked --bin benchmark_cpu_sampled_einsum

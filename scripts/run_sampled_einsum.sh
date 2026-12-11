@@ -138,9 +138,15 @@ write_run_metadata() {
 # in a fresh checkout, and those are not case lines. (The inline Python near the
 # top of this script needs only the standard library and so calls python3
 # directly; this one needs PyYAML from the uv venv.)
-suite_cases() {
+suite_cases() (
+    # Command substitution `$(...)` strips `errexit` unless `inherit_errexit`
+    # is set, so re-enable `set -euo pipefail` inside this subshell; mktemp,
+    # Python, or cat failures then exit non-zero and still trigger the EXIT
+    # trap to remove the temp file.
+    set -euo pipefail
     local threads="$1"
-    local cases
+    local cases=""
+    trap '[[ -z "$cases" ]] || rm -f -- "$cases"' EXIT
     cases="$(mktemp "${TMPDIR:-/tmp}/sampled_einsum_cases.XXXXXX")"
     "${PYTHON[@]}" - "$SUITE_FILE" "$threads" "$cases" <<'PY'
 import json
@@ -194,8 +200,7 @@ with open(cases_path, "w") as cases:
         )
 PY
     cat "$cases"
-    rm -f "$cases"
-}
+)
 
 write_run_metadata "$RUN_YAML"
 "${PYTHON[@]}" "$SCRIPT_DIR/validate_benchmark_suite.py" --kind run "$RUN_YAML"
@@ -231,13 +236,19 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
     # n30m14_b10_c64 at every thread count it declares; n30m14_b100_c64 at 16
     # threads only (the suite declares it there and it is ~7 min).
     rows_before=${#INPUTS[@]}
-    while IFS=$'\t' read -r case_id params; do
-        [[ -z "$case_id" ]] && continue
-        OUT="$RUN_DIR/sampled_einsum_${case_id}_t${NUM_THREADS}_${TIMESTAMP}.json"
-        echo "Running $case_id (threads=$NUM_THREADS)..."
-        "$BINARY" --case "$case_id" --threads "$NUM_THREADS" --params "$params" >"$OUT"
-        INPUTS+=("$OUT")
-    done < <(suite_cases "$NUM_THREADS")
+    # Read the case list into a variable instead of `< <(...)` so a failure in
+    # `suite_cases` (e.g. mktemp or Python) aborts with its real error instead
+    # of being masked as "no recorded row is declared".
+    suite_case_lines="$(suite_cases "$NUM_THREADS")"
+    if [[ -n "$suite_case_lines" ]]; then
+        while IFS=$'\t' read -r case_id params; do
+            [[ -z "$case_id" ]] && continue
+            OUT="$RUN_DIR/sampled_einsum_${case_id}_t${NUM_THREADS}_${TIMESTAMP}.json"
+            echo "Running $case_id (threads=$NUM_THREADS)..."
+            "$BINARY" --case "$case_id" --threads "$NUM_THREADS" --params "$params" >"$OUT"
+            INPUTS+=("$OUT")
+        done <<< "$suite_case_lines"
+    fi
     if [[ ${#INPUTS[@]} -eq $rows_before ]]; then
         echo "No recorded row is declared at $NUM_THREADS threads; nothing to run." >&2
     fi

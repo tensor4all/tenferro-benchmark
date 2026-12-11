@@ -13,6 +13,7 @@ would make such a claim false.
 import functools
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -31,11 +32,34 @@ import validate_benchmark_suite as validator  # noqa: E402
 CPU_SUITE = ROOT / "benchmarks" / "cpu" / "sampled_einsum.yaml"
 GPU_SUITE = ROOT / "benchmarks" / "gpu" / "sampled_einsum.yaml"
 
-# The plan's live-temporary high-water mark at each bitstring count, in GiB for
-# c64 (8 B per element): 2^31 elements at 10 bitstrings, 3.2e9 from 100 up. The
-# `--plan-only` report states it as `peak_gib_planned`, so it is checked rather
-# than quoted (the issue's 21.89 GiB plan cache sits next to the 24 GiB bound).
-PLANNED_PEAK_GIB = {10: 16.0, 100: 24.0, 1000: 24.0}
+# Element sizes in bytes for the storage dtypes `benchmark_cpu_sampled_einsum`
+# supports (`peak_gib_planned` scales with element size).
+STORAGE_DTYPE_BYTES = {"c64": 8, "c128": 16}
+
+# The plan's live-temporary high-water mark at each bitstring count for n30m14,
+# in GiB at 8 B/element (`c64`): 2^31 elements at 10 bitstrings, 3.2e9 from 100
+# up. The `--plan-only` report states it as `peak_gib_planned`, so it is checked
+# rather than quoted (the issue's 21.89 GiB plan cache sits next to the 24 GiB
+# bound), scaled by `storage_dtype` element size.
+PLANNED_PEAK_GIB_C64 = {10: 16.0, 100: 24.0, 1000: 24.0}
+
+
+def expected_planned_peak_gib(case_id: str, samples: int, storage_dtype: str) -> float:
+    """Expected `peak_gib_planned` for `(samples, storage_dtype)`."""
+    if samples not in PLANNED_PEAK_GIB_C64:
+        known = ", ".join(str(count) for count in sorted(PLANNED_PEAK_GIB_C64))
+        raise AssertionError(
+            f"{case_id}: no PLANNED_PEAK_GIB_C64 expectation for samples={samples} "
+            f"(known bitstring counts: {known}); update PLANNED_PEAK_GIB_C64 in "
+            f"tests/test_sampled_einsum_suite.py"
+        )
+    if storage_dtype not in STORAGE_DTYPE_BYTES:
+        known = ", ".join(sorted(STORAGE_DTYPE_BYTES))
+        raise AssertionError(
+            f"{case_id}: unknown storage_dtype={storage_dtype!r} for peak_gib_planned "
+            f"(known dtypes: {known})"
+        )
+    return PLANNED_PEAK_GIB_C64[samples] * (STORAGE_DTYPE_BYTES[storage_dtype] / 8.0)
 
 
 def load(path: Path) -> dict:
@@ -66,10 +90,11 @@ def sampled_binary() -> Path:
     `cargo build --release`: CI's `cargo check` never produced the binary, which
     left the "the declaration cannot drift" claim unverified where it was
     asserted. A release binary is preferred; the dev profile is enough for the
-    plan (the geometry is a fact of the plan, not of the optimisation level) and
-    reuses the artifacts the same CI job's `cargo test` steps already built.
-    Only a machine without a toolchain skips: a build that fails is an error,
-    because the claim this test makes would otherwise go unchecked silently.
+    plan (the geometry is a fact of the plan, not of the optimisation level),
+    and in CI this build precedes the job's `cargo test` steps so they reuse its
+    compiled dependencies. Only a machine without a toolchain skips: a build
+    that fails is an error, because the claim this test makes would otherwise go
+    unchecked silently.
     """
     for profile in ("release", "debug"):
         binary = target_dir() / profile / "benchmark_cpu_sampled_einsum"
@@ -97,26 +122,59 @@ def sampled_binary() -> Path:
     return built
 
 
-@functools.lru_cache(maxsize=None)
-def plan_report(case_id: str, samples: int) -> dict:
-    """The `--plan-only` report for one bitstring count.
+def plan_params(block: dict) -> dict:
+    """Build the `--plan-only` params payload from a declared `sampled_einsum` block.
 
-    `execution` is `gather` because that is the only path the binary runs, and
-    the plan (the geometry this checks) is the same on either path.
+    `benchmark_cpu_sampled_einsum` refuses `execution: gather_free` because v1
+    has no public selector at this tenferro-rs pin; the plan geometry is shared
+    between `gather` and `gather_free`, so `--plan-only` maps only that known
+    declared path to `gather` and passes any other value through to fail loudly.
     """
+    circuit = block["circuit"]
+    execution = block["execution"]
+    plan_execution = "gather" if execution == "gather_free" else execution
+    return {
+        "fixture": block["fixture"],
+        "bitstrings": block["samples"],
+        "dtype": block["storage_dtype"],
+        "execution": plan_execution,
+        "qubits": circuit["qubits"],
+        "cycles": circuit["cycles"],
+        "threads": 1,
+    }
+
+
+@functools.lru_cache(maxsize=None)
+def _plan_report_cached(
+    fixture: str,
+    samples: int,
+    storage_dtype: str,
+    qubits: int,
+    cycles: int,
+    plan_execution: str,
+) -> dict:
     params = json.dumps(
         {
-            "fixture": "data/instances/sampled_einsum/n30m14",
+            "fixture": fixture,
             "bitstrings": samples,
-            "dtype": "c64",
-            "execution": "gather",
-            "qubits": 30,
-            "cycles": 14,
+            "dtype": storage_dtype,
+            "execution": plan_execution,
+            "qubits": qubits,
+            "cycles": cycles,
             "threads": 1,
         }
     )
     out = subprocess.run(
-        [str(sampled_binary()), "--case", case_id, "--threads", "1", "--plan-only", "--params", params],
+        [
+            str(sampled_binary()),
+            "--case",
+            f"plan_b{samples}_{storage_dtype}",
+            "--threads",
+            "1",
+            "--plan-only",
+            "--params",
+            params,
+        ],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -124,6 +182,19 @@ def plan_report(case_id: str, samples: int) -> dict:
         timeout=600,
     ).stdout
     return json.loads(out)
+
+
+def plan_report(problem: dict) -> dict:
+    """The `--plan-only` report for a declared problem block."""
+    params = plan_params(problem["sampled_einsum"])
+    return _plan_report_cached(
+        params["fixture"],
+        params["bitstrings"],
+        params["dtype"],
+        params["qubits"],
+        params["cycles"],
+        params["execution"],
+    )
 
 
 def assert_declared_plan(case: unittest.TestCase, problem: dict, report: dict) -> None:
@@ -141,9 +212,10 @@ def assert_declared_plan(case: unittest.TestCase, problem: dict, report: dict) -
     case.assertEqual(errors, [], f"{case_id}: the emitted dominant step is not a geometry.dominant")
     for key, declared in geometry["dominant"].items():
         case.assertEqual(report["dominant_step"].get(key), declared, f"{case_id}: dominant.{key}")
+    expected_peak = expected_planned_peak_gib(case_id, block["samples"], block["storage_dtype"])
     case.assertAlmostEqual(
         report["peak_gib_planned"],
-        PLANNED_PEAK_GIB[block["samples"]],
+        expected_peak,
         delta=0.01,
         msg=f"{case_id}: peak_gib_planned",
     )
@@ -209,6 +281,58 @@ class SuiteValidationTest(unittest.TestCase):
             ).iter_errors(suite)
         ]
         self.assertEqual(suite_errors, [])
+
+    def test_chunks_is_required_for_pairs_and_forbidden_otherwise(self):
+        dense_with_chunks = {
+            "step": 123,
+            "kind": "dense",
+            "chunks": 4,
+            "out_elements": 1073741824,
+            "flops": 137438953472.0,
+        }
+        dense_errors = [error.message for error in dominant_validator().iter_errors(dense_with_chunks)]
+        self.assertTrue(dense_errors, "dense dominant step with chunks must fail schema validation")
+
+        pairs_without_chunks = {
+            "step": 172,
+            "kind": "pairs",
+            "out_elements": 1073741824,
+            "flops": 137438953472.0,
+        }
+        pairs_errors = [error.message for error in dominant_validator().iter_errors(pairs_without_chunks)]
+        self.assertTrue(pairs_errors, "pairs dominant step without chunks must fail schema validation")
+
+    def test_planned_peak_expectation_names_missing_entries_and_scales_with_dtype(self):
+        self.assertEqual(expected_planned_peak_gib("case_c64", 10, "c64"), 16.0)
+        self.assertEqual(expected_planned_peak_gib("case_c128", 10, "c128"), 32.0)
+        self.assertEqual(expected_planned_peak_gib("case_c128_100", 100, "c128"), 48.0)
+        with self.assertRaisesRegex(AssertionError, r"case_new.*samples=500.*PLANNED_PEAK_GIB_C64"):
+            expected_planned_peak_gib("case_new", 500, "c64")
+        with self.assertRaisesRegex(AssertionError, r"case_bad_dtype.*storage_dtype='f32'"):
+            expected_planned_peak_gib("case_bad_dtype", 10, "f32")
+
+    def test_plan_params_reads_declared_block_fields(self):
+        block = {
+            "fixture": "data/instances/sampled_einsum/custom",
+            "samples": 50,
+            "storage_dtype": "c128",
+            "execution": "gather_free",
+            "circuit": {"qubits": 20, "cycles": 8},
+        }
+        self.assertEqual(
+            plan_params(block),
+            {
+                "fixture": "data/instances/sampled_einsum/custom",
+                "bitstrings": 50,
+                "dtype": "c128",
+                "execution": "gather",
+                "qubits": 20,
+                "cycles": 8,
+                "threads": 1,
+            },
+        )
+        block_other = dict(block, execution="unknown_path")
+        self.assertEqual(plan_params(block_other)["execution"], "unknown_path")
 
     def test_declared_rows_carry_a_reason(self):
         for path in (CPU_SUITE, GPU_SUITE):
@@ -279,8 +403,7 @@ class CpuSuiteTest(unittest.TestCase):
         # binary when it is missing, so it runs in CI rather than only after a
         # local release build (a machine without a toolchain is the only skip).
         for problem in self.suite["problems"]:
-            block = problem["sampled_einsum"]
-            report = plan_report(problem["id"], block["samples"])
+            report = plan_report(problem)
             assert_declared_plan(self, problem, report)
 
 
@@ -307,8 +430,7 @@ class GpuSuiteTest(unittest.TestCase):
         # 3.2e9 elements at 100 and 1000 bitstrings, not the 2^31 of the
         # 10-bitstring plan the rows do not present.
         for problem in self.suite["problems"]:
-            block = problem["sampled_einsum"]
-            report = plan_report(problem["id"], block["samples"])
+            report = plan_report(problem)
             assert_declared_plan(self, problem, report)
             self.assertAlmostEqual(
                 problem["size_elements"],
@@ -424,6 +546,56 @@ class FormatterTest(unittest.TestCase):
         self.assertIn("gathered rows / chunks", page)
         self.assertIn("33,554,432 / 4", page)
         self.assertIn("execute_with_stats().gathered_rows", page)
+
+
+class SuiteCasesScriptTest(unittest.TestCase):
+    def _suite_cases_fn(self) -> str:
+        script = (ROOT / "scripts" / "run_sampled_einsum.sh").read_text()
+        match = re.search(r"suite_cases\(\)\s*\([\s\S]*?\n\)", script)
+        self.assertIsNotNone(match, "suite_cases() subshell definition not found")
+        return match.group(0)
+
+    def _run_suite_cases(self, suite_file: str, threads: int, tmpdir: str) -> subprocess.CompletedProcess:
+        fn = self._suite_cases_fn()
+        cmd = (
+            f'PYTHON=("{sys.executable}"); '
+            f'SUITE_FILE="{suite_file}"; '
+            f"{fn}\n"
+            f'out="$(suite_cases {threads})"\n'
+            f'printf "%s" "$out"'
+        )
+        env = dict(os.environ, TMPDIR=tmpdir)
+        return subprocess.run(
+            ["bash", "-euo", "pipefail", "-c", cmd],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+    def test_suite_cases_cleans_up_temp_file_on_python_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            res = self._run_suite_cases(str(Path(td) / "missing.yaml"), 16, td)
+            self.assertNotEqual(res.returncode, 0)
+            leaked = list(Path(td).glob("sampled_einsum_cases.*"))
+            self.assertEqual(leaked, [], f"leaked temp files on error: {leaked}")
+
+    def test_suite_cases_propagates_mktemp_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            bad_tmp = str(Path(td) / "no_such_tmpdir")
+            res = self._run_suite_cases(str(CPU_SUITE), 16, bad_tmp)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn("mktemp", res.stderr.lower())
+            self.assertNotIn("Traceback", res.stderr)
+
+    def test_suite_cases_undeclared_thread_count_reports_declared_on_stderr(self):
+        with tempfile.TemporaryDirectory() as td:
+            res = self._run_suite_cases(str(CPU_SUITE), 8, td)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(res.stdout, "")
+            self.assertIn("declared: no recorded row", res.stderr)
+            self.assertEqual(list(Path(td).glob("sampled_einsum_cases.*")), [])
 
 
 if __name__ == "__main__":
