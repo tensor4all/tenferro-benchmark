@@ -48,10 +48,12 @@ seconds, the execution is hours at 1000 bitstrings), and `tests/test_sampled_ein
 checks every declared row of both suites against it. That check needs the binary,
 so the test builds the planner when it is missing (`cargo build --bin
 benchmark_cpu_sampled_einsum`; the dev profile is enough because it is the plan
-that is checked, not the speed, and `--plan-only` takes milliseconds), and CI
-builds the same binary before the unittest step. Only a machine without a Rust
-toolchain skips the check, which is why "the declaration cannot drift" holds
-where it is asserted rather than only after a local `cargo build --release`:
+that is checked, not the speed, and `--plan-only` itself takes milliseconds),
+and CI builds the same binary before the unittest step: about a minute and a
+half cold, and the dev dependencies it builds are the ones that job's `cargo
+test` steps then reuse. Only a machine without a Rust toolchain skips the check,
+which is why "the declaration cannot drift" holds where it is asserted rather
+than only after a local `cargo build --release`:
 
 - 223 steps at every bitstring count (the path is fixed);
 - **11** of them are pair steps at 10 bitstrings, **6** from 100 up;
