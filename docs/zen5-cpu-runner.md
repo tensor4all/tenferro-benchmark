@@ -38,7 +38,8 @@ that has no cell recorded yet also pays the cold in-allocation build
 `submit_cells.sh` adds `EVO2_BUILD_ALLOWANCE_MINUTES` (default 20) to that
 cell's time limit and, when the total no longer fits the 30-minute `perf`
 ceiling, sends that first cell to `bench` to warm the build. Later cells reuse
-the incremental build, which the 10-minute margin covers. The default table
+the incremental build, which the remaining margin covers (at most 10 minutes;
+the `perf` cap can reduce it, as it does for `fft` at 25 + 10 > 30). The default table
 starts with `cpu/einsum` at 1T, so the default run pays the cold build on
 `bench`; a subset that starts with a `perf` cell is paid for the same way.
 
@@ -133,10 +134,13 @@ RUN_OVERHEAD_SMOKE_SUITE=0` to `run_all.sh`, because `run_all.sh`'s defaults
 differ between its single- and multi-thread-count paths and a default change
 must not silently add or drop a suite or a thread row. `cpu/permutation` runs
 only when `RUN_PERMUTATION_SUITE=1` is exported in the submit environment
-(Slurm propagates it). The whole set is what `benchmark-weekly-zen5-cpu.yml`
-collects, so its `#SBATCH --time=12:00:00` walltime (the workflow's
-`timeout-minutes: 720`) is the same budget; it also has to cover the builds
-above and the post-collection rendering. A cell submitted by `submit_cells.sh`
+(Slurm propagates it). The suite set is the same one
+`benchmark-weekly-zen5-cpu.yml` collects, and its `#SBATCH --time=12:00:00`
+walltime (the workflow's `timeout-minutes: 720`) is the same budget; it also
+has to cover the builds above and the post-collection rendering. The thread
+rows are not identical: this fallback and the per-cell path run `cpu/fft` at
+1T/4T, while the workflow's own `run_all.sh 1 4 8` collects its historical 8T
+row under the `zen5-cpu` profile. A cell submitted by `submit_cells.sh`
 gets its own `--time` instead (declared budget plus 10 minutes, plus the
 first-cell build allowance described above, capped at 30 on `perf`). Pass a mode
 argument (`main`, `public_api`, `perf_issues`, `fft`, `session_matrix`,

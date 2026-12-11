@@ -26,7 +26,8 @@
 #   dir that has no cell yet also pays the cold in-allocation build, so its
 #   time limit gets EVO2_BUILD_ALLOWANCE_MINUTES on top; if that no longer fits
 #   the perf ceiling the first cell goes to bench. Later cells reuse the warm
-#   build, which the 10-minute margin covers.
+#   build, which the remaining margin covers (the perf cap may reduce it below
+#   the 10-minute default).
 #
 # The run dir must be on a filesystem the compute node sees: the job writes
 # `cells/<id>.runs` there for aggregate_cells.sh.
