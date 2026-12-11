@@ -70,7 +70,27 @@ def step_label(row: dict[str, Any]) -> str:
         rows = dominant.get("rows")
         if isinstance(rows, int):
             parts.append(f"rows {rows}")
+        chunks = dominant.get("chunks")
+        if isinstance(chunks, int):
+            parts.append(f"{chunks} chunks")
         text += "; " + " ".join(parts)
+    return text
+
+
+def gather_label(row: dict[str, Any]) -> str:
+    """The gather counters: rows gathered, then how many chunks they came in.
+
+    `gathered_rows == 0` is the criterion that a `gather_free` (v1) row really
+    ran v1: it is zero when nothing was gathered, and v0 gathers on this
+    workload. Both counters are emitted by `execute_with_stats()`.
+    """
+    gathered = row.get("gathered_rows")
+    chunks = row.get("chunks")
+    if not isinstance(gathered, int):
+        return "-"
+    text = f"{gathered:,}"
+    if isinstance(chunks, int):
+        text += f" / {chunks}"
     return text
 
 
@@ -129,9 +149,9 @@ def main() -> int:
     )
     lines.append("")
     lines.append(
-        "| threads | case | path | circuit | bitstrings | steps | seconds | s/sample | planned/executed peak (GiB) | RSS (GiB) | fidelity |"
+        "| threads | case | path | circuit | bitstrings | steps | seconds | s/sample | planned/executed peak (GiB) | gathered rows / chunks | RSS (GiB) | fidelity |"
     )
-    lines.append("|---:|---|---|---|---:|---|---:|---:|---:|---:|---:|")
+    lines.append("|---:|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|")
     for row in rows:
         rss = row.get("peak_rss_gib")
         rss_text = f"{rss:.2f}" if isinstance(rss, (int, float)) else "-"
@@ -141,7 +161,7 @@ def main() -> int:
             f"{row['bitstrings']} | {step_label(row)} | "
             f"{row['median_seconds']:.2f} | "
             f"{row['median_seconds'] / row['bitstrings']:.3f} | "
-            f"{peak_label(row)} | {rss_text} | "
+            f"{peak_label(row)} | {gather_label(row)} | {rss_text} | "
             f"{row['fidelity']:.10f} |"
         )
     lines.append("")
@@ -151,7 +171,12 @@ def main() -> int:
         "(`execute_with_stats().peak_elements`); `RSS` is the process high-water "
         "mark (Linux `VmHWM`). `steps` is the planned step count with its pair "
         "steps, then the dominant step (the most multiply-adds): its index, kind, "
-        "output elements, multiply-adds and row count. The 1000-bitstring rows "
+        "output elements, multiply-adds and row count, and its chunk count when "
+        "it is a `pairs` step. `gathered rows / chunks` is "
+        "`execute_with_stats().gathered_rows` next to `execute_with_stats().chunks`: "
+        "the gathered-rows counter is what tells a `gather_free` (v1) row from a "
+        "`gather` one — a v1 row is only v1 when it reports zero gathered rows on "
+        "a workload v0 gathers. The 1000-bitstring rows "
         "and the `gather_free` (v1) rows are declared in "
         "`benchmarks/cpu/sampled_einsum.yaml` with a reason and are "
         "not collected: 1000 bitstrings is hours per run at the ported v0 "

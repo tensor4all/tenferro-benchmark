@@ -475,6 +475,11 @@ red by declaration, with no numbers. Neither needs a devcontainer; see
 BENCHMARK_TARGET_PROFILE=amd-cpu ./scripts/run_sampled_einsum.sh 1 16
 ```
 
+The suite declares those two widths; a thread count it does not declare records
+nothing (`run_sampled_einsum.sh 8` exits 1, `1 8` warns and records only t1),
+which is deliberate — see `docs/sampled-einsum-suite.md`, "Thread counts the
+suite does not declare".
+
 ## Local Linux Linalg AD Repro
 
 None. The `linux-cpu` linalg AD repro report is retired with its profile

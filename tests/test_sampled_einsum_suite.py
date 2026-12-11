@@ -10,11 +10,16 @@ measurement that never happened. The checks below pin the three things that
 would make such a claim false.
 """
 
+import functools
 import json
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -26,9 +31,130 @@ import validate_benchmark_suite as validator  # noqa: E402
 CPU_SUITE = ROOT / "benchmarks" / "cpu" / "sampled_einsum.yaml"
 GPU_SUITE = ROOT / "benchmarks" / "gpu" / "sampled_einsum.yaml"
 
+# The plan's live-temporary high-water mark at each bitstring count, in GiB for
+# c64 (8 B per element): 2^31 elements at 10 bitstrings, 3.2e9 from 100 up. The
+# `--plan-only` report states it as `peak_gib_planned`, so it is checked rather
+# than quoted (the issue's 21.89 GiB plan cache sits next to the 24 GiB bound).
+PLANNED_PEAK_GIB = {10: 16.0, 100: 24.0, 1000: 24.0}
+
 
 def load(path: Path) -> dict:
     return yaml.safe_load(path.read_text())
+
+
+def cargo() -> str | None:
+    """`cargo`, from PATH or from the default rustup location."""
+    found = shutil.which("cargo")
+    if found:
+        return found
+    fallback = Path.home() / ".cargo" / "bin" / "cargo"
+    return str(fallback) if fallback.exists() else None
+
+
+def target_dir() -> Path:
+    configured = os.environ.get("CARGO_TARGET_DIR")
+    return Path(configured) if configured else ROOT / "target"
+
+
+@functools.lru_cache(maxsize=None)
+def sampled_binary() -> Path:
+    """The planner binary, built when it is not there yet.
+
+    `--plan-only` is the only way to see the plan without spending the
+    execution, and it is what the declared geometry is checked against, so the
+    check runs wherever a Rust toolchain exists instead of only after a local
+    `cargo build --release`: CI's `cargo check` never produced the binary, which
+    left the "the declaration cannot drift" claim unverified where it was
+    asserted. A release binary is preferred; the dev profile is enough for the
+    plan (the geometry is a fact of the plan, not of the optimisation level) and
+    reuses the artifacts the same CI job's `cargo test` steps already built.
+    Only a machine without a toolchain skips: a build that fails is an error,
+    because the claim this test makes would otherwise go unchecked silently.
+    """
+    for profile in ("release", "debug"):
+        binary = target_dir() / profile / "benchmark_cpu_sampled_einsum"
+        if binary.exists():
+            return binary
+    toolchain = cargo()
+    if toolchain is None:
+        raise unittest.SkipTest("no Rust toolchain: cannot build benchmark_cpu_sampled_einsum")
+    try:
+        subprocess.run(
+            [toolchain, "build", "--bin", "benchmark_cpu_sampled_einsum"],
+            cwd=ROOT,
+            check=True,
+            timeout=1800,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise AssertionError(
+            "could not build benchmark_cpu_sampled_einsum, so the declared geometry stays "
+            "unchecked: run ./scripts/setup_extern_deps.sh first (the bin depends on "
+            "extern/tenferro-rs at the pin) and then this test again"
+        ) from exc
+    built = target_dir() / "debug" / "benchmark_cpu_sampled_einsum"
+    if not built.exists():
+        raise AssertionError(f"cargo did not produce {built}")
+    return built
+
+
+@functools.lru_cache(maxsize=None)
+def plan_report(case_id: str, samples: int) -> dict:
+    """The `--plan-only` report for one bitstring count.
+
+    `execution` is `gather` because that is the only path the binary runs, and
+    the plan (the geometry this checks) is the same on either path.
+    """
+    params = json.dumps(
+        {
+            "fixture": "data/instances/sampled_einsum/n30m14",
+            "bitstrings": samples,
+            "dtype": "c64",
+            "execution": "gather",
+            "qubits": 30,
+            "cycles": 14,
+            "threads": 1,
+        }
+    )
+    out = subprocess.run(
+        [str(sampled_binary()), "--case", case_id, "--threads", "1", "--plan-only", "--params", params],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=600,
+    ).stdout
+    return json.loads(out)
+
+
+def assert_declared_plan(case: unittest.TestCase, problem: dict, report: dict) -> None:
+    """Every geometry field a row declares against the plan the binary built."""
+    block = problem["sampled_einsum"]
+    geometry = block["geometry"]
+    case_id = problem["id"]
+    case.assertEqual(report["steps"], geometry["steps"], case_id)
+    case.assertEqual(report["pair_steps"], geometry["pair_steps"], case_id)
+    # The emitted dominant step has to be an instance of the schema's
+    # `geometry.dominant` (closed properties, enumerated `kind`), so a
+    # pair-dominant plan can be written down and matched: the binary states
+    # `kind: pairs` with the chunk count beside it.
+    errors = [error.message for error in dominant_validator().iter_errors(report["dominant_step"])]
+    case.assertEqual(errors, [], f"{case_id}: the emitted dominant step is not a geometry.dominant")
+    for key, declared in geometry["dominant"].items():
+        case.assertEqual(report["dominant_step"].get(key), declared, f"{case_id}: dominant.{key}")
+    case.assertAlmostEqual(
+        report["peak_gib_planned"],
+        PLANNED_PEAK_GIB[block["samples"]],
+        delta=0.01,
+        msg=f"{case_id}: peak_gib_planned",
+    )
+
+
+@functools.lru_cache(maxsize=None)
+def dominant_validator():
+    """The schema's `geometry.dominant` subschema, as a validator."""
+    schema = validator.load_json(validator.SUITE_SCHEMA)
+    dominant = schema["$defs"]["sampled_einsum"]["properties"]["geometry"]["properties"]["dominant"]
+    return validator.Draft202012Validator(dominant, format_checker=validator.FormatChecker())
 
 
 def recorded_at(suite: dict, threads: int) -> list[str]:
@@ -49,6 +175,40 @@ class SuiteValidationTest(unittest.TestCase):
     def test_both_suites_validate(self):
         for path in (CPU_SUITE, GPU_SUITE):
             self.assertTrue(validator.validate_suite(path), path.name)
+
+    def test_a_pair_dominant_geometry_can_be_declared(self):
+        # `geometry.dominant` is closed and enumerates `kind`, and the runner
+        # emits `kind: pairs` with the chunk count beside it (src/bin/
+        # benchmark_cpu_sampled_einsum.rs). A row whose dominant step is a pair
+        # step has to be writable, or a recorded pair-dominant run cannot be
+        # matched against its declaration.
+        suite = load(CPU_SUITE)
+        problem = json.loads(json.dumps(suite["problems"][0]))
+        problem["sampled_einsum"]["geometry"] = {
+            "steps": 223,
+            "pair_steps": 11,
+            "dominant": {
+                "step": 172,
+                "kind": "pairs",
+                "chunks": 4,
+                "rows_left": 4,
+                "rows_right": 4,
+                "rows": 16,
+                "out_elements": 1073741824,
+                "flops": 137438953472.0,
+            },
+        }
+        emitted = problem["sampled_einsum"]["geometry"]["dominant"]
+        errors = [error.message for error in dominant_validator().iter_errors(emitted)]
+        self.assertEqual(errors, [])
+        suite["problems"] = [problem]
+        suite_errors = [
+            error.message
+            for error in validator.Draft202012Validator(
+                validator.load_json(validator.SUITE_SCHEMA)
+            ).iter_errors(suite)
+        ]
+        self.assertEqual(suite_errors, [])
 
     def test_declared_rows_carry_a_reason(self):
         for path in (CPU_SUITE, GPU_SUITE):
@@ -115,38 +275,13 @@ class CpuSuiteTest(unittest.TestCase):
     def test_the_geometry_matches_the_plan_the_binary_prepares(self):
         # `benchmark_cpu_sampled_einsum --plan-only` is the only way a declared
         # geometry can be checked without spending the execution; the recorded
-        # rows repeat the same three numbers in their JSON.
-        binary = ROOT / "target" / "release" / "benchmark_cpu_sampled_einsum"
-        if not binary.exists():
-            self.skipTest("build benchmark_cpu_sampled_einsum to check the declared geometry")
-        fixture = "data/instances/sampled_einsum/n30m14"
+        # rows repeat the same numbers in their JSON. The check builds the
+        # binary when it is missing, so it runs in CI rather than only after a
+        # local release build (a machine without a toolchain is the only skip).
         for problem in self.suite["problems"]:
             block = problem["sampled_einsum"]
-            params = json.dumps(
-                {
-                    "fixture": fixture,
-                    "bitstrings": block["samples"],
-                    "dtype": block["storage_dtype"],
-                    "execution": "gather",
-                    "qubits": 30,
-                    "cycles": 14,
-                    "threads": 1,
-                }
-            )
-            out = subprocess.run(
-                [str(binary), "--case", problem["id"], "--threads", "1", "--plan-only", "--params", params],
-                cwd=ROOT,
-                check=True,
-                capture_output=True,
-                text=True,
-            ).stdout
-            report = json.loads(out)
-            geometry = block["geometry"]
-            self.assertEqual(report["steps"], geometry["steps"], problem["id"])
-            self.assertEqual(report["pair_steps"], geometry["pair_steps"], problem["id"])
-            self.assertEqual(report["dominant_step"]["step"], geometry["dominant"]["step"], problem["id"])
-            self.assertEqual(report["dominant_step"]["out_elements"], geometry["dominant"]["out_elements"], problem["id"])
-            self.assertEqual(report["dominant_step"]["flops"], geometry["dominant"]["flops"], problem["id"])
+            report = plan_report(problem["id"], block["samples"])
+            assert_declared_plan(self, problem, report)
 
 
 class GpuSuiteTest(unittest.TestCase):
@@ -162,6 +297,32 @@ class GpuSuiteTest(unittest.TestCase):
 
     def test_the_runner_would_collect_nothing(self):
         self.assertEqual(recorded_at(self.suite, 1), [])
+        self.assertEqual(recorded_at(self.suite, 16), [])
+
+    def test_the_declared_plan_and_working_set_match_the_planner(self):
+        # The device rows declare the same plan the host prepares (the fixture
+        # is the same, and the plan is prepared outside the clock as on the
+        # host), so `--plan-only` is also what their geometry and working set
+        # are checked against. The working set is the plan's live temporaries:
+        # 3.2e9 elements at 100 and 1000 bitstrings, not the 2^31 of the
+        # 10-bitstring plan the rows do not present.
+        for problem in self.suite["problems"]:
+            block = problem["sampled_einsum"]
+            report = plan_report(problem["id"], block["samples"])
+            assert_declared_plan(self, problem, report)
+            self.assertAlmostEqual(
+                problem["size_elements"],
+                report["peak_elements"],
+                delta=report["peak_elements"] * 0.01,
+                msg=f"{problem['id']}: size_elements is the plan's working set",
+            )
+
+    def test_no_device_row_declares_a_host_thread_count(self):
+        # `sampled_einsum.threads` selects a host thread count for a runner; no
+        # runner reads it for a device row, so a declared `[1]` would read as a
+        # measurement setting that does nothing (docs/sampled-einsum-suite.md).
+        for problem in self.suite["problems"]:
+            self.assertNotIn("threads", problem["sampled_einsum"], problem["id"])
 
     def test_the_suite_measures_only_and_says_why(self):
         verify = self.suite["defaults"]["verify"]
@@ -186,9 +347,7 @@ class GpuSuiteTest(unittest.TestCase):
 
 
 class FormatterTest(unittest.TestCase):
-    def test_the_formatter_renders_a_recorded_row(self):
-        import format_sampled_einsum_results as formatter
-
+    def row(self, **overrides) -> dict:
         row = {
             "case_id": "n30m14_b10_c64",
             "threads": 16,
@@ -201,6 +360,7 @@ class FormatterTest(unittest.TestCase):
             "dominant_step": {
                 "step": 172,
                 "kind": "pairs",
+                "chunks": 4,
                 "rows_left": 4,
                 "rows_right": 4,
                 "rows": 16,
@@ -210,16 +370,60 @@ class FormatterTest(unittest.TestCase):
             "median_seconds": 40.0,
             "peak_gib_planned": 16.0,
             "executed_peak_gib": 16.0,
+            "gathered_rows": 33554432,
+            "chunks": 4,
             "peak_rss_gib": 16.5,
             "fidelity": 0.9999999996,
         }
+        row.update(overrides)
+        return row
+
+    def test_the_formatter_renders_a_recorded_row(self):
+        import format_sampled_einsum_results as formatter
+
+        row = self.row()
         self.assertEqual(formatter.circuit_label(row), "30q × 14c")
         self.assertEqual(formatter.peak_label(row), "16.00 / 16.00")
         step = formatter.step_label(row)
         self.assertIn("223 (6 pair)", step)
         self.assertIn("#172", step)
         self.assertIn("1.07G out", step)
+        # A pair-dominant step states its kind and its chunk count separately,
+        # which is what the schema enumerates (`kind: pairs`, not `pairs/4_chunks`).
+        self.assertIn("pairs", step)
+        self.assertIn("4 chunks", step)
         json.dumps(row)  # the row is what the runner writes
+
+    def test_the_gather_counters_are_rendered(self):
+        import format_sampled_einsum_results as formatter
+
+        self.assertEqual(formatter.gather_label(self.row()), "33,554,432 / 4")
+        # The v1 criterion: a gather-free row is only v1 when it reports zero
+        # gathered rows on a workload v0 gathers.
+        gather_free = self.row(execution="gather_free", gathered_rows=0, chunks=0)
+        self.assertEqual(formatter.gather_label(gather_free), "0 / 0")
+        self.assertEqual(formatter.gather_label(self.row(gathered_rows=None)), "-")
+
+    def test_the_page_shows_the_gather_counters(self):
+        import format_sampled_einsum_results as formatter
+
+        with tempfile.TemporaryDirectory() as tmp:
+            row_path = Path(tmp) / "row.json"
+            row_path.write_text(json.dumps(self.row()))
+            output = Path(tmp) / "page.md"
+            with mock.patch.object(formatter, "collect_cpu_info", return_value={}), mock.patch.object(
+                formatter, "cpu_info_markdown", return_value=""
+            ):
+                argv = sys.argv
+                sys.argv = ["format_sampled_einsum_results.py", str(row_path), "--output", str(output)]
+                try:
+                    self.assertEqual(formatter.main(), 0)
+                finally:
+                    sys.argv = argv
+            page = output.read_text()
+        self.assertIn("gathered rows / chunks", page)
+        self.assertIn("33,554,432 / 4", page)
+        self.assertIn("execute_with_stats().gathered_rows", page)
 
 
 if __name__ == "__main__":
