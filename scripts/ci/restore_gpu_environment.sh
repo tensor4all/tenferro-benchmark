@@ -1,13 +1,32 @@
 #!/usr/bin/env bash
 # Restore at the identical absolute prefix used by the hosted preparation job.
+#
+# The archive is either copied from the network volume (same GPU_RUNTIME_SHA256)
+# or fetched from the hosted-runner artifacts; both paths end in the same
+# identity + digest verification before anything is extracted.
 set -euo pipefail
 started=$SECONDS
 runtime_root=/opt/tenferro-benchmark-ci
 source /etc/os-release
 [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]]
 [[ ! -e "$runtime_root" ]]
-python3 scripts/ci/gpu_environment.py assemble
-python3 scripts/ci/gpu_environment.py verify --backends "$GPU_BENCH_RUNTIME_BACKENDS" --sha256 "$GPU_RUNTIME_SHA256"
+cache_state=$(python3 scripts/ci/runtime_cache.py lookup --sha256 "$GPU_RUNTIME_SHA256")
+echo "Prepared-runtime source: ${cache_state}"
+if [[ "$cache_state" != hit ]]; then
+  python3 scripts/ci/gpu_environment.py assemble
+fi
+if ! python3 scripts/ci/gpu_environment.py verify --backends "$GPU_BENCH_RUNTIME_BACKENDS" --sha256 "$GPU_RUNTIME_SHA256"; then
+  if [[ "$cache_state" == hit ]]; then
+    echo "runtime cache: the cached archive for $GPU_RUNTIME_SHA256 did not verify;" \
+      "delete its directory under <network volume>/runtime/ and re-run" >&2
+  fi
+  exit 1
+fi
+if [[ "$cache_state" != hit ]]; then
+  # Only a verified archive is written back. A read-only or full volume is not
+  # a benchmark failure: the run continues and the next pod downloads again.
+  python3 scripts/ci/runtime_cache.py store --sha256 "$GPU_RUNTIME_SHA256" || true
+fi
 zstd -dc _gpu_environment/runtime.tar.zst | python3 scripts/ci/gpu_environment.py check-tar
 zstd -dc _gpu_environment/runtime.tar.zst | tar -xf - -C /opt
 export UV_PROJECT_ENVIRONMENT="$runtime_root/venv"

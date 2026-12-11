@@ -488,8 +488,22 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
+      - name: Probe the prepared-runtime cache on the network volume
+        # A hit skips the artifact transfer; the restore script still verifies
+        # the copied archive before extraction. An absent volume is not an error.
+        # Two stat calls and one JSON read, so one minute is the whole worst case;
+        # the transfer step's bound shrank by the same amount to keep the pod's
+        # total step budget below the watchdog.
+        id: runtime_cache
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/runtime_cache.py probe \
+            --sha256 "$GPU_RUNTIME_SHA256" --github-output "$GITHUB_OUTPUT"
+
       - name: Transfer prepared runtime from hosted runner
-        timeout-minutes: 10
+        if: steps.runtime_cache.outputs.hit != 'true'
+        timeout-minutes: 9
         uses: actions/download-artifact@v4
         with:
           pattern: gpu-runtime-${{ github.run_id }}-*

@@ -341,6 +341,81 @@ so these are hits, not inference from a stopwatch. Two honest limits:
   against ~6.7 s cold, which is why `first_call_ms` — not `compile_time_ms`
   alone — is the number to compare across weeks.
 
+## Prepared-runtime cache on the network volume
+
+The prepared GPU runtime (#403) is an immutable bundle identified by its archive
+digest, `GPU_RUNTIME_SHA256`. Before this cache, every pod received the same
+bytes again: the hosted job split a ~4.3 GiB archive into 1 GiB parts, uploaded
+one artifact per part, and the pod downloaded and re-assembled them. A pod that
+attaches the network volume can keep the bytes it already verified.
+
+```
+<mount>/runtime/<sha256>/runtime.tar.zst
+<mount>/runtime/<sha256>/runtime.json
+```
+
+`scripts/ci/runtime_cache.py` owns this layout. Its key is exactly the digest
+the preparation job publishes, so a re-lock of `uv.lock`, the CUDA runtime or
+any `gpu_environment.py` input starts a new generation, while a re-pin of
+nothing at all reuses the old one. Two generations are kept — the current digest
+plus the newest other one, so a rollback still has a runtime — which is about
+8.6 GiB of the 20 GiB volume.
+
+### Pod-side behavior
+
+Two steps share the state, because GitHub Actions cannot skip a download from
+inside a shell script:
+
+1. `Probe the prepared-runtime cache on the network volume` runs
+   `runtime_cache.py probe`, which writes `hit=true|false` to `$GITHUB_OUTPUT`
+   after checking that both files exist and that the recorded
+   `archive_sha256` equals `GPU_RUNTIME_SHA256`.
+2. `Transfer prepared runtime from hosted runner` is skipped when
+   `hit == 'true'`.
+
+`scripts/ci/restore_gpu_environment.sh` then always runs the same
+`gpu_environment.py verify`: with a hit it first copies the two cached files into
+`_gpu_environment`, otherwise it re-assembles the transfer parts as before. Only
+a bundle that verified is written back, and only on a miss.
+
+**The sha256 trust boundary does not move.** Reuse is not a shortcut around
+verification: the pod still checks the manifest identity against its own
+checkout, the recorded digest against `GPU_RUNTIME_SHA256`, and the SHA-256 of
+the bytes it is about to extract, and only then does `check-tar`/`tar` run. A
+volume entry that is truncated, tampered with or recorded under a different
+digest is a miss at probe time or a loud verification failure in the restore
+step, whose message names the directory to delete. The cache stores and returns
+bytes; it never decides that bytes are trustworthy.
+
+Every failure mode degrades to the pre-cache path: no volume attached, a mount
+that is absent or not writable, a full volume (the write is skipped after the
+old generation is pruned, and the run continues) or an unreadable entry (a miss)
+all just download again. The cache is never a reason to lose a night.
+
+### Cost: the pod is pinned to the volume's data center
+
+A RunPod network volume lives in one data center and a pod can only mount a
+volume from its own, so enabling this cache pins every GPU run to that location
+— the same constraint the JAX cache already documents. That is not theoretical:
+when A100 capacity left EU-RO-1 two runs were lost before a pod could be
+rented, which is why the volume and `RUNPOD_JAX_CACHE_VOLUME_ID` were removed on
+2026-11-08 and the JAX cache is currently cold. This cache reuses the very same
+volume, so it inherits the same trade:
+
+* With no volume configured, `runtime_cache.py` prints `runtime cache: disabled`,
+  the probe writes `hit=false`, and the runtime travels exactly as before.
+* With a volume, the saving is the hosted upload plus the pod download of the
+  archive; the `Runtime verification/extraction seconds` line in the pod log is
+the honest measure of what remains.
+
+Re-enabling is one variable away and must weigh the pinning cost against the
+owner of the run, not against a few seconds of pod time.
+
+`scripts/ci/tests/test_runtime_cache.py` pins the digest gate, the hit/miss
+semantics, the two-generation prune, the full-volume and disabled paths, and the
+wiring: the transfer is skipped exactly on a hit, and the restore verifies before
+it extracts.
+
 ## REST v2 integration
 
 All RunPod operational calls use `https://api.runpod.io/v2`. The migration follows
