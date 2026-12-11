@@ -45,13 +45,47 @@
 # colmat-benchmark's pinned.sh):
 #   - declared (default): pin each row with `taskset -pc <measured>` from
 #     benchmarks/cpu_pinning_rows.tsv.
-#   - allocated: keep Slurm's cgroup CPU allocation (requires SLURM_JOB_ID,
-#     never calls taskset, refuses BENCHMARK_CPU_AFFINITY). Records
-#     BENCHMARK_CPU_PINNING=slurm, BENCHMARK_CPU_PLACEMENT=allocated, and
-#     exports Cpus_allowed_list from /proc/self/status as
-#     BENCHMARK_MEASURED_CPUS so the idle gate watches the allocated CPUs.
+#   - allocated: keep Slurm's cgroup CPU allocation and refuse a narrower one
+#     than the whole node (requires SLURM_JOB_ID, never calls taskset, refuses
+#     BENCHMARK_CPU_AFFINITY). Records BENCHMARK_CPU_PINNING=slurm,
+#     BENCHMARK_CPU_PLACEMENT=allocated, exports Cpus_allowed_list from
+#     /proc/self/status as BENCHMARK_MEASURED_CPUS so the idle gate watches the
+#     allocated CPUs, and exports this thread row's mask as
+#     BENCHMARK_REQUESTED_MEASURED_CPUS: the allocated placement does not narrow
+#     the affinity, so the row mask is what the record asks for and the
+#     allocation is what it observes. BENCHMARK_ALLOCATED_MIN_CPUS overrides the
+#     minimum width (the node's CPU count by default); an allocation narrower
+#     than that fails closed instead of recording a silently smaller measured
+#     set.
 
 CPU_PINNING_ROWS="${CPU_PINNING_ROWS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/benchmarks/cpu_pinning_rows.tsv}"
+
+# Number of CPU ids in a taskset-style list such as `0-3,12-15`.
+_cpu_pinning_cpu_count() {
+    awk -F, '{
+        n = 0
+        for (i = 1; i <= NF; i++) {
+            part = $i
+            gsub(/[[:space:]]/, "", part)
+            if (part == "") continue
+            if (part ~ /^[0-9]+-[0-9]+$/) { split(part, range, "-"); n += range[2] - range[1] + 1 }
+            else if (part ~ /^[0-9]+$/) n += 1
+        }
+        print n
+    }' <<< "${1:-}"
+}
+
+# The node's CPU count: the width a whole-node Slurm allocation must cover.
+_cpu_pinning_node_cpu_count() {
+    local count=""
+    if command -v nproc >/dev/null 2>&1; then
+        count="$(nproc --all 2>/dev/null || true)"
+    fi
+    if [[ ! "$count" =~ ^[0-9]+$ ]] && command -v getconf >/dev/null 2>&1; then
+        count="$(getconf _NPROCESSORS_CONF 2>/dev/null || true)"
+    fi
+    printf '%s\n' "$count"
+}
 
 # Echo COLUMN (3 = measured, 4 = observer) of PROFILE's THREADS row, or nothing
 # when the profile has no rows. Return 1 for a missing table, 2 for a profile
@@ -135,7 +169,7 @@ apply_cpu_affinity() {
         fi
         return 1
     fi
-    unset BENCHMARK_CPU_PINNING BENCHMARK_CPU_PLACEMENT BENCHMARK_MEASURED_CPUS BENCHMARK_OBSERVER_CPUS BENCHMARK_CPU_AFFINITY_OVERRIDE
+    unset BENCHMARK_CPU_PINNING BENCHMARK_CPU_PLACEMENT BENCHMARK_MEASURED_CPUS BENCHMARK_OBSERVER_CPUS BENCHMARK_CPU_AFFINITY_OVERRIDE BENCHMARK_REQUESTED_MEASURED_CPUS
     [[ -n "$mask" ]] || return 0
     observer="$(cpu_pinning_observer_mask "$profile" "$threads")"
     case "$placement" in
@@ -184,9 +218,25 @@ apply_cpu_affinity() {
                 echo "ERROR: PINNED_PLACEMENT=allocated could not read Cpus_allowed_list from $proc_status." >&2
                 return 2
             fi
+            # allocated means the whole node is ours (see docs/zen5-cpu-runner.md):
+            # the pinning rows and the thread budget assume every CPU is in the
+            # allocation. A narrow allocation would silently record a smaller
+            # measured set under an `allocated` label, so refuse it.
+            local allowed_count min_cpus
+            allowed_count="$(_cpu_pinning_cpu_count "$allowed")"
+            min_cpus="${BENCHMARK_ALLOCATED_MIN_CPUS:-$(_cpu_pinning_node_cpu_count)}"
+            if [[ ! "$min_cpus" =~ ^[0-9]+$ ]] || (( min_cpus < 1 )); then
+                echo "ERROR: PINNED_PLACEMENT=allocated cannot determine the node CPU count (got '$min_cpus'); set BENCHMARK_ALLOCATED_MIN_CPUS." >&2
+                return 2
+            fi
+            if (( allowed_count < min_cpus )); then
+                echo "ERROR: PINNED_PLACEMENT=allocated: Cpus_allowed_list '$allowed' covers $allowed_count CPUs, fewer than the $min_cpus of the whole node; submit the whole node (--exclusive --cpus-per-task=$min_cpus)." >&2
+                return 2
+            fi
             export BENCHMARK_CPU_PINNING=slurm
             export BENCHMARK_CPU_PLACEMENT=allocated
             export BENCHMARK_MEASURED_CPUS="$allowed"
+            export BENCHMARK_REQUESTED_MEASURED_CPUS="$mask"
             export BENCHMARK_OBSERVER_CPUS=""
             ;;
         *)

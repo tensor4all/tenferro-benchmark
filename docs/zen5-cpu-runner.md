@@ -29,11 +29,33 @@ ssh evo2 "until sacct -j ${job_id} -X -n -o State | grep -Eq 'COMPLETED|FAILED|C
 after collection), builds `extern/tenferro-rs` at `pins/tenferro-rs.rev`
 inside the allocation, runs a `pinned.sh`-equivalent idle check across the
 allocated CPUs (exiting 75 if busy; `BENCHMARK_ALLOW_BUSY_HOST=1` is refused),
-and records the zen5 CPU suite set (`run_all.sh 1 4 8`, `run_cpu_public_api.sh
-4 8`, `run_perf_issues.sh 1 4 8`) with `PINNED_PLACEMENT=allocated`. Pass a
-mode argument (`main`, `public_api`, `perf_issues`, `fft`, `session_matrix`,
-`small_work`, `overhead_smoke`, `permutation`) to run one suite instead of
-`all`.
+and records the zen5 CPU suite set with `PINNED_PLACEMENT=allocated`:
+
+| command | suites |
+| --- | --- |
+| `run_all.sh 1 4 8` | `cpu/einsum`, `cpu/cpu_ops`, `cpu/linalg_jvp_vjp` per thread count, then `cpu/fft` (`RUN_FFT_SUITE` defaults to 1 on the multi-thread-count path), `cpu/small_work` + `cpu/session_matrix` and `cpu/overhead_smoke` (`RUN_SMALL_WORK_SUITE`/`RUN_OVERHEAD_SMOKE_SUITE` default to 1) |
+| `run_cpu_public_api.sh 4 8` | `cpu/public_api` |
+| `run_perf_issues.sh 1 4 8` | `cpu/perf_issues` (a recorded failed case is published; an unfinalized run fails the job) |
+
+The sbatch passes `RUN_FFT_SUITE=1 RUN_PUBLIC_API_SUITE=0 RUN_PERMUTATION_SUITE=0
+RUN_PERF_ISSUES_SUITE=0 RUN_SMALL_WORK_SUITE=1 RUN_OVERHEAD_SMOKE_SUITE=1`
+explicitly, because `run_all.sh`'s defaults differ between its single- and
+multi-thread-count paths and a default change must not silently add or drop a
+suite. `cpu/permutation` runs only when `RUN_PERMUTATION_SUITE=1` is exported in
+the submit environment (Slurm propagates it). The whole set is what
+`benchmark-weekly-zen5-cpu.yml` collects, so the `#SBATCH --time=12:00:00`
+walltime (the workflow's `timeout-minutes: 720`) is the same budget; it also
+has to cover the builds above and the post-collection rendering. Pass a mode
+argument (`main`, `public_api`, `perf_issues`, `fft`, `session_matrix`,
+`small_work`, `overhead_smoke`, `permutation`) to run one part instead of
+`all`: `main` is the `run_all.sh` row above without `public_api` and
+`perf_issues`. Splitting a run across modes is the way to stay inside the 12 h
+when a build is slow or a suite has to be repeated.
+
+Under `PINNED_PLACEMENT=allocated` the 1T/4T/8T rows are *not* narrowed to
+their declared masks (no per-row `srun --exact` is used): only the thread budget
+is, and `measured_cpus` is the whole allocation. The sbatch also fails the job
+after collection when an `cpu/einsum` run has no `julia_omeinsum_t*.log` arm.
 
 ## Why a self-hosted runner, and not the nightlies
 

@@ -103,5 +103,114 @@ class HostInfoMetadataTest(unittest.TestCase):
         validate.validator_for(validate.RUN_SCHEMA).validate(run)
 
 
+SYNTH_SYSFS = Path("sys/devices/system/cpu")
+
+
+def write_sysfs_tree(root: Path, *, whole_boost: str | None = None,
+                    per_cpu_boost: dict[int, str] | None = None,
+                    cpus: int = 4) -> Path:
+    """A synthetic Linux root that ``campaign_toolkit.hostinfo.collect`` can read."""
+    cpu_root = root / SYNTH_SYSFS
+    cpu_root.mkdir(parents=True)
+    (cpu_root / "online").write_text(f"0-{cpus - 1}\n")
+    if whole_boost is not None:
+        (cpu_root / "cpufreq").mkdir()
+        (cpu_root / "cpufreq/boost").write_text(f"{whole_boost}\n")
+    (cpu_root / "smt").mkdir()
+    (cpu_root / "smt/active").write_text("1\n")
+    (cpu_root / "smt/control").write_text("on\n")
+    for cpu in range(cpus):
+        cpufreq = cpu_root / f"cpu{cpu}/cpufreq"
+        cpufreq.mkdir(parents=True)
+        (cpufreq / "scaling_governor").write_text("performance\n")
+        (cpufreq / "scaling_max_freq").write_text("3000000\n")
+        if per_cpu_boost and cpu in per_cpu_boost:
+            (cpufreq / "boost").write_text(f"{per_cpu_boost[cpu]}\n")
+        topology = cpu_root / f"cpu{cpu}/topology"
+        topology.mkdir()
+        (topology / "thread_siblings_list").write_text(f"{cpu},{cpu + cpus}\n")
+    (root / "proc").mkdir()
+    (root / "proc/cpuinfo").write_text(
+        "processor\t: 0\nmodel name\t: AMD Ryzen AI MAX+ 395 w/ Radeon 8060S\n"
+    )
+    return root
+
+
+class PerCpuBoostFixtureTest(unittest.TestCase):
+    """`host.power.cpufreq_boost_per_cpu` / `boost_disabled` in a hostinfo-shaped record.
+
+    The fields come from the pinned `campaign_toolkit.hostinfo`, so a toolkit key
+    rename fails here instead of at collection time on the measurement host.
+    """
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+
+    def collect_run(self, host: dict) -> dict:
+        class FixtureHostinfo(FakeHostinfo):
+            def collect(self, root="/"):
+                return dict(host)
+
+        replacements = {
+            "campaign_hostinfo": FixtureHostinfo(),
+            "collect_python_backends": lambda: {},
+            "collect_julia_backend": lambda: {"available": False, "reason": "test"},
+        }
+        for name, value in replacements.items():
+            saved = getattr(meta, name)
+            setattr(meta, name, value)
+            self.addCleanup(setattr, meta, name, saved)
+        output = self.tmp / "run.yaml"
+        args = HostInfoMetadataTest.build_args(self)
+        meta.write_yaml(output, meta.build_metadata(args))
+        return yaml.safe_load(output.read_text())
+
+    def test_per_cpu_boost_block_is_recorded_and_validates(self):
+        from campaign_toolkit import hostinfo as toolkit_hostinfo
+
+        # evo2's amd-pstate-epp shape: whole-host boost reads 1, every online CPU
+        # exposes its own switch at 0.
+        root = write_sysfs_tree(
+            self.tmp / "sysfs",
+            whole_boost="1",
+            per_cpu_boost={0: "0", 1: "0", 2: "0", 3: "0"},
+        )
+        host = toolkit_hostinfo.collect(root=str(root))
+        power = host["power"]
+        self.assertEqual(power["cpufreq_boost_per_cpu"], {
+            "online": "0-3",
+            "values": {"0": "0", "1": "0", "2": "0", "3": "0"},
+            "were_all_zero": True,
+        })
+        self.assertIs(power["boost_disabled"], True)
+        self.assertEqual(toolkit_hostinfo.boost_decision(power)["decided_by"], "per_cpu")
+
+        run = self.collect_run(host)
+        self.assertEqual(run["host"]["power"]["cpufreq_boost_per_cpu"]["values"]["3"], "0")
+        self.assertIs(run["host"]["power"]["boost_disabled"], True)
+        validate.validator_for(validate.RUN_SCHEMA).validate(run)
+
+    def test_per_cpu_boost_on_is_recorded_as_not_disabled(self):
+        from campaign_toolkit import hostinfo as toolkit_hostinfo
+
+        root = write_sysfs_tree(
+            self.tmp / "sysfs",
+            whole_boost="0",
+            per_cpu_boost={0: "0", 1: "1", 2: "0", 3: "0"},
+        )
+        host = toolkit_hostinfo.collect(root=str(root))
+        power = host["power"]
+        per_cpu = power["cpufreq_boost_per_cpu"]
+        self.assertIs(per_cpu["were_all_zero"], False)
+        self.assertEqual(per_cpu["values"]["1"], "1")
+        self.assertIs(power["boost_disabled"], False)
+
+        run = self.collect_run(host)
+        validate.validator_for(validate.RUN_SCHEMA).validate(run)
+        self.assertIs(run["host"]["power"]["cpufreq_boost_per_cpu"]["were_all_zero"], False)
+
+
 if __name__ == "__main__":
     unittest.main()

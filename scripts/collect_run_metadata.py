@@ -212,12 +212,19 @@ def collect_affinity(sysfs: Path = SYSFS_CPU) -> dict[str, Any]:
     """CPU placement of the measured process: the facts a pinned row is judged by.
 
     ``measured_cpus`` is the affinity this process actually has (inherited from
-    the runner's ``taskset``); ``requested_*`` are what the runner asked for.
+    the runner's ``taskset`` or the Slurm cgroup allocation); ``requested_*`` are
+    what the runner asked for. Under ``PINNED_PLACEMENT=allocated`` the runner
+    asks for the pinning row but does not narrow the affinity, so
+    ``BENCHMARK_REQUESTED_MEASURED_CPUS`` carries the row mask and
+    ``BENCHMARK_MEASURED_CPUS`` the allocation the idle gate watches.
     Everything unavailable on the host (non-Linux, no sysfs) is ``None``.
     """
     affinity: dict[str, Any] = {
         "pinning": os.environ.get("BENCHMARK_CPU_PINNING") or "none",
-        "requested_measured_cpus": os.environ.get("BENCHMARK_MEASURED_CPUS"),
+        "requested_measured_cpus": (
+            os.environ.get("BENCHMARK_REQUESTED_MEASURED_CPUS")
+            or os.environ.get("BENCHMARK_MEASURED_CPUS")
+        ),
         "observer_cpus": os.environ.get("BENCHMARK_OBSERVER_CPUS"),
         "override_of": os.environ.get("BENCHMARK_CPU_AFFINITY_OVERRIDE"),
         "thread_budget": os.environ.get("RAYON_NUM_THREADS") or os.environ.get("OMP_NUM_THREADS"),
@@ -233,12 +240,17 @@ def collect_affinity(sysfs: Path = SYSFS_CPU) -> dict[str, Any]:
         affinity["measured_cpus"] = None
     affinity["l3_domains"] = collect_cache_domains(sysfs) or None
     # `cpufreq/boost` is 1 when frequency boost is allowed, 0 when disabled.
-    # Match campaign_toolkit.hostinfo.boost_decision: when every online CPU
-    # exposes its own `cpuN/cpufreq/boost`, those decide (on evo2's
+    # The per-CPU `cpuN/cpufreq/boost` files are the primary source (on evo2's
     # amd-pstate-epp, whole-host `cpufreq/boost` can read 1 while every online
-    # CPU reads 0).
+    # CPU reads 0). Every online CPU that exposes one is read, not only a
+    # complete set: falling back to the whole-host switch as soon as one CPU
+    # lacks the file would miss a per-CPU 1 whenever the whole-host file reads
+    # 0. The whole-host switch is consulted only for CPUs that expose no file of
+    # their own (and alone when no CPU does), so partial evidence cannot hide a
+    # boost-on CPU.
     boost = read_sysfs(sysfs / "cpufreq" / "boost")
-    per_cpu_boost: list[str] | None = None
+    per_cpu_boost: list[str] = []
+    missing_per_cpu = 0
     online_text = read_sysfs(sysfs / "online")
     if online_text:
         try:
@@ -248,12 +260,21 @@ def collect_affinity(sysfs: Path = SYSFS_CPU) -> dict[str, Any]:
             ]
         except ValueError:
             online_ids = []
-        if online_ids:
-            vals = [read_sysfs(sysfs / f"cpu{cpu}" / "cpufreq" / "boost") for cpu in online_ids]
-            if all(v is not None for v in vals):
-                per_cpu_boost = [v for v in vals if v is not None]
-    if per_cpu_boost is not None:
-        affinity["cpu_boost"] = "disabled" if all(v == "0" for v in per_cpu_boost) else "enabled"
+        for cpu in online_ids:
+            value = read_sysfs(sysfs / f"cpu{cpu}" / "cpufreq" / "boost")
+            if value is None:
+                missing_per_cpu += 1
+            else:
+                per_cpu_boost.append(value)
+    if per_cpu_boost:
+        if any(value != "0" for value in per_cpu_boost):
+            affinity["cpu_boost"] = "enabled"
+        elif missing_per_cpu == 0:
+            affinity["cpu_boost"] = "disabled"
+        else:
+            # No per-CPU switch for some CPUs: the whole-host file covers them,
+            # and its absence leaves the verdict unrecorded rather than "off".
+            affinity["cpu_boost"] = {"1": "enabled", "0": "disabled"}.get(boost or "", boost)
     else:
         affinity["cpu_boost"] = {"1": "enabled", "0": "disabled"}.get(boost or "", boost)
     first = measured[0] if measured else None

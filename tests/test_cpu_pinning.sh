@@ -109,15 +109,55 @@ if command -v taskset >/dev/null 2>&1 && [[ "$(nproc --all)" -ge 12 ]]; then
         expect "$status" "2" "PINNED_PLACEMENT=allocated refused outside Slurm"
 
         export SLURM_JOB_ID=999
+        # The whole-node assert compares the allocation width with the node's CPU
+        # count; this test process's own Cpus_allowed_list is the "allocation".
+        own_allowed="$(awk -F':[\t ]*' '/^Cpus_allowed_list:/ {print $2}' /proc/self/status)"
+        export BENCHMARK_ALLOCATED_MIN_CPUS="$(_cpu_pinning_cpu_count "$own_allowed")"
         before="$(taskset -pc $$ | sed 's/.*: //')"
         configure_cpu_thread_env 4
         expect "$(taskset -pc $$ | sed 's/.*: //')" "$before" "allocated placement does not call taskset"
         expect "$BENCHMARK_CPU_PINNING" "slurm" "allocated pinning kind"
         expect "$BENCHMARK_CPU_PLACEMENT" "allocated" "allocated placement label"
         expect "$BENCHMARK_OBSERVER_CPUS" "" "allocated observer is empty"
-        [[ -n "$BENCHMARK_MEASURED_CPUS" ]] || fail "allocated placement must export Cpus_allowed_list"
+        # Observed, not declared: the recorded mask is this process's own
+        # Cpus_allowed_list, never the row's declared mask.
+        expect "${BENCHMARK_MEASURED_CPUS:-}" "$own_allowed" "allocated placement records the observed Cpus_allowed_list"
+        expect "${BENCHMARK_REQUESTED_MEASURED_CPUS:-}" "$(cpu_pinning_measured_mask evo2-zen5-16c 4)" "allocated placement records the 4T row mask as requested"
     )
 fi
+
+# Allocated placement without the idle gate around it: a narrow allocation is
+# refused (only a whole-node allocation may be recorded as `allocated`), and an
+# unknown PINNED_PLACEMENT is an error rather than a silent fallback.
+status_fixture_dir="$(mktemp -d)"
+trap 'rm -rf "$status_fixture_dir"' EXIT
+printf 'Name:\tbash\nCpus_allowed_list:\t0-7\n' > "$status_fixture_dir/whole_node"
+printf 'Name:\tbash\nCpus_allowed_list:\t0-3\n' > "$status_fixture_dir/narrow"
+allocated_fixture() {
+    # allocated_fixture <proc-status> <min-cpus> <placement> <threads>
+    (
+        export BENCHMARK_TARGET_PROFILE=evo2-zen5-16c
+        export PINNED_PLACEMENT="$3"
+        export SLURM_JOB_ID=999
+        export BENCHMARK_PROC_STATUS="$1"
+        export BENCHMARK_ALLOCATED_MIN_CPUS="$2"
+        unset BENCHMARK_MEASURED_CPUS BENCHMARK_REQUESTED_MEASURED_CPUS BENCHMARK_OBSERVER_CPUS
+        source "$ROOT_DIR/scripts/thread_env.sh"
+        configure_cpu_thread_env "$4"
+    )
+}
+status=0
+allocated_fixture "$status_fixture_dir/whole_node" 8 allocated 4 2>/dev/null || status=$?
+expect "$status" "0" "whole-node allocation accepted"
+status=0
+allocated_fixture "$status_fixture_dir/narrow" 8 allocated 4 2>/dev/null || status=$?
+expect "$status" "2" "narrow allocation refused without --exclusive"
+status=0
+allocated_fixture "$status_fixture_dir/whole_node" not-a-number allocated 4 2>/dev/null || status=$?
+expect "$status" "2" "undeterminable node width refused"
+status=0
+allocated_fixture "$status_fixture_dir/whole_node" 8 bogus 4 2>/dev/null || status=$?
+expect "$status" "2" "unknown PINNED_PLACEMENT refused"
 
 # Run metadata records what the measured process actually had.
 OUT="$(cd "$ROOT_DIR/scripts" && BENCHMARK_CPU_PINNING=taskset BENCHMARK_MEASURED_CPUS=4-11 \
@@ -132,12 +172,13 @@ for key in ("measured_cpus", "l3_domains", "cpu_boost", "scaling_governor"):
     assert key in a, key
 PY
 OUT_ALLOC="$(cd "$ROOT_DIR/scripts" && BENCHMARK_CPU_PINNING=slurm BENCHMARK_CPU_PLACEMENT=allocated \
-    BENCHMARK_MEASURED_CPUS=0-31 BENCHMARK_OBSERVER_CPUS="" RAYON_NUM_THREADS=8 \
+    BENCHMARK_MEASURED_CPUS=0-31 BENCHMARK_REQUESTED_MEASURED_CPUS=0-7 BENCHMARK_OBSERVER_CPUS="" RAYON_NUM_THREADS=8 \
     uv run python -c 'import collect_run_metadata as c, json; print(json.dumps(c.collect_affinity()))')"
 uv run python - "$OUT_ALLOC" <<'PY'
 import json, sys
 a = json.loads(sys.argv[1])
 assert a["pinning"] == "slurm" and a["placement"] == "allocated", a
-assert a["requested_measured_cpus"] == "0-31" and a["thread_budget"] == "8", a
+# The pinning row is what the record asks for; the allocation is what it saw.
+assert a["requested_measured_cpus"] == "0-7" and a["thread_budget"] == "8", a
 PY
 echo "PASS: CPU pinning tables, per-row taskset, and affinity metadata"

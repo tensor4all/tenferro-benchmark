@@ -27,6 +27,11 @@
 #     `scaling_max_freq=3000000`, `scaling_governor=performance`) and CPU
 #     idleness (`pinned.sh`-equivalent retry loop, exit 75 if busy) are
 #     verified before timing. Recording uses `PINNED_PLACEMENT=allocated`.
+#   - `all`/`main` run exactly the suite set this file documents below
+#     (einsum, cpu_ops, linalg_jvp_vjp, fft, small_work, session_matrix,
+#     overhead_smoke) plus cpu/public_api and cpu/perf_issues, i.e. the weekly
+#     zen5 CPU set within the same 12 h budget. cpu/permutation stays opt-in
+#     (`RUN_PERMUTATION_SUITE=1`).
 #
 # Optional positional argument (default: `all`):
 #   all | main | public_api | perf_issues | permutation | fft |
@@ -97,7 +102,9 @@ verify_evo2_power_state() {
         online_raw="$(tr -d '[:space:]' < "$sysfs/online")"
         if [[ -n "$online_raw" ]]; then
             while IFS= read -r cpu; do
-                [[ -d "$sysfs/cpu$cpu" ]] && online_cpus+=("$cpu")
+                if [[ -d "$sysfs/cpu$cpu" ]]; then
+                    online_cpus+=("$cpu")
+                fi
             done < <(expand_cpu_list "$online_raw")
         fi
     fi
@@ -117,38 +124,39 @@ verify_evo2_power_state() {
         return 2
     fi
 
-    # Match campaign_toolkit.hostinfo.boost_decision: on evo2 (amd-pstate-epp,
-    # active), whole-host cpufreq/boost can read 1 while every online CPU's
-    # cpuN/cpufreq/boost reads 0. When every online CPU exposes its own boost
-    # file, those decide; otherwise fall back to whole-host cpufreq/boost.
-    local all_per_cpu_present=1
-    for cpu in "${online_cpus[@]}"; do
-        if [[ ! -r "$sysfs/cpu$cpu/cpufreq/boost" ]]; then
-            all_per_cpu_present=0
-            break
-        fi
-    done
-
+    # Per-CPU `cpuN/cpufreq/boost` is the primary source. On evo2 (amd-pstate-epp,
+    # active) whole-host cpufreq/boost can read 1 while every online CPU reads 0,
+    # so every online CPU that exposes its own file is checked and a per-CPU 1 is
+    # fatal whatever the whole-host file says. Whole-host `cpufreq/boost` only
+    # covers the CPUs that expose no file of their own (and is the only source
+    # when no online CPU exposes one); a partial per-CPU set can therefore not
+    # hide a boost-on CPU behind a whole-host 0, and an unreadable whole-host
+    # file for those CPUs fails closed.
     local whole_boost=""
     if [[ -r "$sysfs/cpufreq/boost" ]]; then
         whole_boost="$(tr -d '[:space:]' < "$sysfs/cpufreq/boost")"
     fi
 
+    local per_cpu_count=0 missing_per_cpu=0
+    for cpu in "${online_cpus[@]}"; do
+        f="$sysfs/cpu$cpu/cpufreq/boost"
+        if [[ ! -r "$f" ]]; then
+            missing_per_cpu=$((missing_per_cpu + 1))
+            continue
+        fi
+        per_cpu_count=$((per_cpu_count + 1))
+        val="$(tr -d '[:space:]' < "$f")"
+        if [[ "$val" != "0" ]]; then
+            echo "ERROR: $f is '$val', expected '0' (boost must be disabled on every online CPU)" >&2
+            return 2
+        fi
+    done
+
     local boost_summary
-    if (( all_per_cpu_present == 1 )); then
-        for cpu in "${online_cpus[@]}"; do
-            f="$sysfs/cpu$cpu/cpufreq/boost"
-            val="$(tr -d '[:space:]' < "$f")"
-            if [[ "$val" != "0" ]]; then
-                echo "ERROR: $f is '$val', expected '0' (boost must be disabled on every online CPU)" >&2
-                return 2
-            fi
-        done
-        boost_summary="boost=0 (per-cpu, ${#online_cpus[@]} CPUs; whole_host=${whole_boost:-n/a})"
-    else
+    if (( per_cpu_count == 0 )); then
         local boost_file="$sysfs/cpufreq/boost"
         if [[ -z "$whole_boost" ]]; then
-            echo "ERROR: unreadable $boost_file and incomplete per-CPU boost files; cannot verify boost=0" >&2
+            echo "ERROR: unreadable $boost_file and no per-CPU boost files; cannot verify boost=0" >&2
             return 2
         fi
         if [[ "$whole_boost" != "0" ]]; then
@@ -156,6 +164,20 @@ verify_evo2_power_state() {
             return 2
         fi
         boost_summary="boost=0 (whole-host)"
+    elif (( missing_per_cpu == 0 )); then
+        boost_summary="boost=0 (per-cpu, $per_cpu_count CPUs; whole_host=${whole_boost:-n/a})"
+    else
+        # The CPUs without their own switch are the only ones the whole-host
+        # read speaks for; without it they are unverified, so fail closed.
+        if [[ -z "$whole_boost" ]]; then
+            echo "ERROR: $missing_per_cpu of ${#online_cpus[@]} online CPUs expose no cpuN/cpufreq/boost and $sysfs/cpufreq/boost is unreadable; cannot verify boost=0 for them" >&2
+            return 2
+        fi
+        if [[ "$whole_boost" != "0" ]]; then
+            echo "ERROR: $sysfs/cpufreq/boost is '$whole_boost', expected '0' (boost must be disabled; per-CPU files of $missing_per_cpu online CPUs are missing, so the whole-host switch covers them)" >&2
+            return 2
+        fi
+        boost_summary="boost=0 (per-cpu, $per_cpu_count CPUs; whole_host=0 for the $missing_per_cpu CPUs without a per-CPU file)"
     fi
 
     for cpu in "${online_cpus[@]}"; do
@@ -347,18 +369,25 @@ main() {
     }
 
     case "$mode" in
-        all)
-            RUN_PUBLIC_API_SUITE=0 RUN_PERMUTATION_SUITE=0 RUN_PERF_ISSUES_SUITE=0 \
+        all|main)
+            # The suite set the docs and the weekly zen5 job collect, spelled out
+            # instead of relying on run_all.sh's per-path defaults (on the
+            # multi-thread-count path RUN_FFT_SUITE defaults to 1, on the
+            # single-count path to 0): einsum/cpu_ops/linalg_jvp_vjp per row,
+            # then fft, small_work + session_matrix and overhead_smoke.
+            # public_api and perf_issues run separately below (perf_issues
+            # tolerates recorded failed cases, run_all would abort on them), and
+            # permutation stays opt-in.
+            RUN_FFT_SUITE=1 RUN_PUBLIC_API_SUITE=0 RUN_PERMUTATION_SUITE=0 \
+            RUN_PERF_ISSUES_SUITE=0 RUN_SMALL_WORK_SUITE=1 RUN_OVERHEAD_SMOKE_SUITE=1 \
                 ./scripts/run_all.sh "${thread_list[@]}"
-            ./scripts/run_cpu_public_api.sh "${public_api_thread_list[@]}"
-            run_perf_issues_checked
-            if [[ "${RUN_PERMUTATION_SUITE:-0}" == "1" ]]; then
-                ./scripts/run_permutation.sh "${thread_list[@]}"
+            if [[ "$mode" == "all" ]]; then
+                ./scripts/run_cpu_public_api.sh "${public_api_thread_list[@]}"
+                run_perf_issues_checked
+                if [[ "${RUN_PERMUTATION_SUITE:-0}" == "1" ]]; then
+                    ./scripts/run_permutation.sh "${thread_list[@]}"
+                fi
             fi
-            ;;
-        main)
-            RUN_PUBLIC_API_SUITE=0 RUN_PERMUTATION_SUITE=0 RUN_PERF_ISSUES_SUITE=0 \
-                ./scripts/run_all.sh "${thread_list[@]}"
             ;;
         public_api)
             ./scripts/run_cpu_public_api.sh "${public_api_thread_list[@]}"
