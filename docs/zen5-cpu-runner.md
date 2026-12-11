@@ -8,12 +8,72 @@ rerunning the historical HX 470 profile.
 ## Collecting on evo2 via Slurm (`evo2-zen5-16c`)
 
 `evo2` (AMD Ryzen AI MAX+ 395, 16 physical / 32 logical threads, SMT2, profile
-`evo2-zen5-16c`) is a **Slurm-only measurement host** (single node, partition
-`bench`, one job owns the entire machine exclusively, cgroup CPU allocation).
+`evo2-zen5-16c`) is a **Slurm-only measurement host** (single node, partitions
+`bench` for the long cells and `perf` for the ones under 30 minutes, one job
+owns the entire machine exclusively, cgroup CPU allocation).
 Do **not** install a GitHub Actions runner, worker slot, or any resident
 process on `evo2`, and do **not** build outside a Slurm allocation: checkout
 sync and Cargo/Python/Julia builds happen inside the job before the idle gate
 and before any timing starts.
+
+### Per cell (default)
+
+The weekly set is split into *cells*, one Slurm job each: a cell is one suite
+with its thread counts, as `scripts/evo2/run.sbatch --list-cells` prints it
+(`cpu/einsum` in the 1T, 4T and 8T rows, then `fft`, `small_work`,
+`session_matrix`, `overhead_smoke`, `public_api`, `perf_issues`). Each cell
+carries a declared budget in minutes, and that budget decides its partition: at
+most `EVO2_PERF_MAX_MINUTES` (30) goes to `perf`, anything longer to `bench`.
+The 30-minute limit is enforced, not just respected: a cell whose budget does
+not fit is refused rather than submitted to `perf`, both by
+`submit_cells.sh` and by the worker itself (`--cell` fails when
+`SLURM_JOB_PARTITION=perf` and the cell declares more than 30 minutes).
+
+A worker on `evo` runs the three steps in order:
+
+```bash
+cd <evo2-repo-path>
+scripts/evo2/submit_cells.sh                       # submit; prints the run dir
+scripts/evo2/wait_cells.sh <run-dir>               # wait; one line per cell
+scripts/evo2/aggregate_cells.sh <run-dir>          # render the pages once
+```
+
+`submit_cells.sh` submits one `sbatch --parsable` per cell (`--exclusive`,
+`--nodes=1 --ntasks=1 --cpus-per-task=32`, `--chdir=<repo>`, the worker as
+`--cell <id>`), into a run dir `$HOME/evo2-runs/<UTC timestamp>` unless
+`--run-dir` is given. It writes `manifest.tsv` (cell, job id, partition, time
+limit, budget) and `cells.tsv` (the table the run used) and validates every
+cell before submitting anything, so a bad table never leaves a half-submitted
+run behind. Re-running it on the same run dir submits only the cells the
+manifest does not list yet. `--list` shows the partition and time limit per
+cell without submitting, `--dry-run` prints the `sbatch` commands,
+`--cells a,b` submits a subset.
+
+`wait_cells.sh` polls `sacct -j <ids> -X -n -o State,ExitCode` until every cell
+is in a terminal state and prints one line per cell in manifest order
+(`cell=… job=… state=… exit=… elapsed=… result=ok|fail|pending`). It exits
+non-zero when any cell failed or timed out, and re-running it prints the same
+table and the same verdict, so it is safe to call again after a disconnect.
+`--once` polls once, `--timeout SECONDS` bounds the wait, `--interval` sets the
+poll period.
+
+Each cell job records the run directories it produced in
+`<run-dir>/cells/<cell>.runs` instead of publishing: a page is the rendering of
+all the selected runs of a suite at once, so publishing from a single cell would
+replace the page with that cell's thread rows only. `submit_cells.sh` therefore
+passes `BENCHMARK_RAW_ONLY=1` (override with `BENCHMARK_RAW_ONLY=0` only when a
+cell really is the whole suite), and `aggregate_cells.sh` renders once from every
+cell's runs via `scripts/publish_suite_runs.py`. It refuses to publish while a
+cell has no run list, unless `--allow-partial` is given.
+
+A failed or timed-out cell is re-submitted on its own with `--cells <id>` into
+the same run dir; the other cells are already recorded there and are skipped.
+
+### One job for the whole suite (fallback)
+
+The single-job shape is still available: it is the right choice for a one-off
+full sweep and it is what the commands below assume when nothing is said about
+cells.
 
 A worker on `evo` submits the batch job and waits for completion with two
 commands:
@@ -43,9 +103,11 @@ explicitly, because `run_all.sh`'s defaults differ between its single- and
 multi-thread-count paths and a default change must not silently add or drop a
 suite. `cpu/permutation` runs only when `RUN_PERMUTATION_SUITE=1` is exported in
 the submit environment (Slurm propagates it). The whole set is what
-`benchmark-weekly-zen5-cpu.yml` collects, so the `#SBATCH --time=12:00:00`
+`benchmark-weekly-zen5-cpu.yml` collects, so its `#SBATCH --time=12:00:00`
 walltime (the workflow's `timeout-minutes: 720`) is the same budget; it also
-has to cover the builds above and the post-collection rendering. Pass a mode
+has to cover the builds above and the post-collection rendering. A cell
+submitted by `submit_cells.sh` gets its own `--time` instead (declared budget
+plus 10 minutes, capped at 30 on `perf`). Pass a mode
 argument (`main`, `public_api`, `perf_issues`, `fft`, `session_matrix`,
 `small_work`, `overhead_smoke`, `permutation`) to run one part instead of
 `all`: `main` is the `run_all.sh` row above without `public_api` and
