@@ -35,10 +35,12 @@ around the declared budget.
 
 Each cell job resolves its own placement: it reads `Cpus_allowed_list` from its
 own cgroup, runs the idle gate over those CPUs, and only then exports
-`PINNED_PLACEMENT=allocated` (the driver never passes or guesses it). The same
-job verifies `boost=0`, `scaling_max_freq=3000000` and
-`scaling_governor=performance` before and after collection, and exits non-zero
-without recording a run list when any check fails or the allocation is busy.
+`PINNED_PLACEMENT=allocated` (the driver never passes or guesses it). Each
+runner then re-checks the cgroup through `scripts/cpu_pinning.sh`, which refuses
+an `allocated` placement that is narrower than the whole node. The job verifies
+`boost=0`, `scaling_max_freq=3000000` and `scaling_governor=performance` before
+and after collection, and exits non-zero without recording a run list when any
+check fails or the allocation is busy.
 
 The declared budget is collection time. The first cell submitted into a run dir
 that has no cell recorded yet also pays the cold in-allocation build
