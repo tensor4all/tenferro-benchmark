@@ -217,6 +217,9 @@ class FakeClusterTest(unittest.TestCase):
             "FAKE_SACCT_STATES": str(self.tmp / "sacct.states"),
             "FAKE_SACCT_CALLS": str(self.tmp / "sacct.calls"),
             "FAKE_SACCT_COUNTER": str(self.tmp / "sacct.counter"),
+            # The cold-build allowance is exercised by its own test; keep the
+            # table-driven partition expectations below unaffected by it.
+            "EVO2_BUILD_ALLOWANCE_MINUTES": "0",
         }
         self.cells_file = self.tmp / "cells.tsv"
         self.cells_file.write_text(CELLS_TSV, encoding="utf-8")
@@ -284,7 +287,7 @@ class SubmitCellsTest(FakeClusterTest):
             self.assertIn(f"--chdir={ROOT}", argv)
             self.assertIn(f"--output={self.run_dir}/logs/{cell}.%j.log", argv)
             self.assertIn(
-                f"--export=ALL,BENCHMARK_RAW_ONLY=1,EVO2_RUN_DIR={self.run_dir}", argv
+                f"--export=ALL,BENCHMARK_RAW_ONLY=1,EVO2_RUN_DIR={self.run_dir},EVO2_REPO_DIR={ROOT}", argv
             )
             self.assertEqual(argv[-3:], [str(WORKER), "--cell", cell])
             self.assertIn(f"budget={budget}m", result.stdout)
@@ -351,7 +354,7 @@ class SubmitCellsTest(FakeClusterTest):
                                  extra_env={"BENCHMARK_RAW_ONLY": "0"})
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(
-            f"--export=ALL,BENCHMARK_RAW_ONLY=0,EVO2_RUN_DIR={self.run_dir}",
+            f"--export=ALL,BENCHMARK_RAW_ONLY=0,EVO2_RUN_DIR={self.run_dir},EVO2_REPO_DIR={ROOT}",
             self.submitted_argv()[0],
         )
 
@@ -362,6 +365,80 @@ class SubmitCellsTest(FakeClusterTest):
         # 30 declared minutes no longer fit a 20-minute perf partition: the cell
         # goes to bench instead of running on perf past its limit.
         self.assertIn("edge\tbench\t00:40:00\t30m\tcpu/fft", result.stdout)
+
+    def test_force_resubmits_a_recorded_cell_and_replaces_its_row(self):
+        first = self.run_script(SUBMIT, "--run-dir", str(self.run_dir),
+                                "--cells", "fast,edge")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual([row[0] for row in self.manifest_rows()], ["fast", "edge"])
+
+        stale_runs = self.run_dir / "cells/fast.runs"
+        stale_runs.write_text("/stale/run\n", encoding="utf-8")
+        retry = self.run_script(SUBMIT, "--run-dir", str(self.run_dir),
+                                "--cells", "fast", "--force")
+        self.assertEqual(retry.returncode, 0, retry.stderr)
+        self.assertEqual(len(self.submitted_argv()), 3)
+        # The retry is a real sbatch invocation, not a skip of the manifest row.
+        self.assertEqual(self.submitted_argv()[-1][-3:], [str(WORKER), "--cell", "fast"])
+        self.assertIn("resubmitted cell=fast job=10003", retry.stdout)
+        self.assertEqual(
+            [row[0] for row in self.manifest_rows()], ["fast", "edge"],
+        )
+        rows = {row[0]: row for row in self.manifest_rows()}
+        self.assertEqual(rows["fast"], ["fast", "10003", "perf", "00:15:00", "5"])
+        self.assertEqual(rows["edge"], ["edge", "10002", "perf", "00:30:00", "30"])
+        # A retry must not leave the previous attempt's run list for the aggregator.
+        self.assertFalse(stale_runs.exists())
+
+        # Without --force the manifest still wins.
+        again = self.run_script(SUBMIT, "--run-dir", str(self.run_dir), "--cells", "fast")
+        self.assertEqual(again.returncode, 0, again.stderr)
+        self.assertIn("skip cell=fast", again.stdout)
+        self.assertEqual(len(self.submitted_argv()), 3)
+
+    def test_force_requires_explicit_cells(self):
+        result = self.run_script(SUBMIT, "--run-dir", str(self.run_dir), "--force")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--force needs --cells", result.stderr)
+        self.assertEqual(self.submitted_argv(), [])
+
+    def test_the_production_table_path_submits_every_cell(self):
+        # Every other test feeds EVO2_CELLS; this runs the real
+        # `run.sbatch --list-cells` production path end to end.
+        result = self.run_script(SUBMIT, "--run-dir", str(self.run_dir),
+                                 extra_env={"EVO2_CELLS": ""})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        argv_list = self.submitted_argv()
+        rows = self.manifest_rows()
+        self.assertEqual(len(argv_list), len(worker_cells()))
+        self.assertEqual(len(rows), len(worker_cells()))
+        self.assertEqual(rows[0][0], "einsum-t1")
+        self.assertEqual((rows[0][2], rows[0][3]), ("bench", "00:55:00"))
+        self.assertEqual(rows[-1][0], "perf_issues")
+        self.assertIn("--partition=perf", argv_list[3])  # fft: the first perf cell
+        self.assertIn("--time=00:30:00", argv_list[3])
+
+    def test_the_first_cell_of_a_fresh_run_pays_the_cold_build(self):
+        result = self.run_script(
+            SUBMIT, "--run-dir", str(self.run_dir), "--cells", "fast",
+            extra_env={"EVO2_BUILD_ALLOWANCE_MINUTES": "20"},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        argv = self.submitted_argv()[0]
+        # 5 min collection + 10 min margin + 20 min cold build = 35 min, which
+        # no longer fits perf: the cell that warms the build goes to bench.
+        self.assertIn("--partition=bench", argv)
+        self.assertIn("--time=00:35:00", argv)
+        self.assertEqual(self.manifest_rows()[0][2:], ["bench", "00:35:00", "5"])
+
+        # The next cell reuses the warm build and keeps its perf routing.
+        second = self.run_script(
+            SUBMIT, "--run-dir", str(self.run_dir), "--cells", "edge",
+            extra_env={"EVO2_BUILD_ALLOWANCE_MINUTES": "20"},
+        )
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertIn("--partition=perf", self.submitted_argv()[1])
+        self.assertIn("--time=00:30:00", self.submitted_argv()[1])
 
 
 class WaitCellsTest(FakeClusterTest):
@@ -422,6 +499,29 @@ class WaitCellsTest(FakeClusterTest):
         self.assertEqual(result.returncode, 1)
         self.assertIn("state=CANCELLED", result.stdout)
         self.assertIn("result=fail", result.stdout)
+
+    def test_a_state_suffix_plus_is_terminal(self):
+        self.write_states([
+            "10001 COMPLETED+ 0:0 00:12:31",
+            "10002 COMPLETED+ 0:0 00:28:44",
+            "10003 COMPLETED+ 0:0 00:35:10",
+        ])
+        result = self.run_script(WAIT, str(self.run_dir), "--once")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("state=COMPLETED exit=0:0", result.stdout)
+
+    def test_a_job_that_vanishes_from_sacct_fails_after_n_polls(self):
+        # 10002 never gets a row: polling forever would hang the wait.
+        self.write_states([
+            "10001 COMPLETED 0:0 00:12:31",
+            "10003 COMPLETED 0:0 00:35:10",
+        ])
+        result = self.run_script(WAIT, str(self.run_dir), "--interval", "0",
+                                 extra_env={"EVO2_WAIT_MAX_MISSES": "2"})
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("cell=edge job=10002 state=MISSING", result.stdout)
+        self.assertIn("result=fail", result.stdout)
+        self.assertIn("no row for cell edge", result.stderr)
 
     def test_polls_until_every_cell_is_terminal(self):
         self.write_states([
@@ -581,6 +681,13 @@ class WorkerCellModeTest(FakeClusterTest):
         self._write_runner("run_all.sh", "cpu/einsum")
         self._write_runner("run_cpu_fft.sh", "cpu/fft")
         self._write_runner("run_overhead_smoke.sh", "cpu/overhead_smoke")
+        self._write_runner("run_small_work.sh", "cpu/small_work")
+        self._write_runner("run_cpu_session.sh", "cpu/session_matrix")
+        self._write_runner("run_cpu_public_api.sh", "cpu/public_api")
+        self._write_runner("run_perf_issues.sh", "cpu/perf_issues")
+        (self.repo / "scripts/run_cpu_followup.sh").write_text(
+            "#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
+        (self.repo / "scripts/run_cpu_followup.sh").chmod(0o755)
         (self.repo / "scripts/setup_extern_deps.sh").write_text(
             "#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
         (self.repo / "scripts/setup_extern_deps.sh").chmod(0o755)
@@ -626,6 +733,7 @@ class WorkerCellModeTest(FakeClusterTest):
             "TENFERRO_REF": pinned,
             "SLURM_JOB_ID": "4242",
             "SLURM_JOB_PARTITION": "perf",
+            "SLURM_JOB_TIME_LIMIT": "00:30:00",
             "SLURM_CPUS_PER_TASK": "32",
             "SLURM_SUBMIT_DIR": str(self.repo),
             "BENCHMARK_RAW_ONLY": "1",
@@ -705,6 +813,89 @@ sleep 0.01
         self.assertEqual(result.returncode, 2)
         self.assertIn("scaling_governor", result.stderr)
         self.assertFalse((self.worker_run_dir / "cells/overhead_smoke.runs").exists())
+
+    def test_a_resubmitted_cell_replaces_its_run_list(self):
+        cells_dir = self.worker_run_dir / "cells"
+        cells_dir.mkdir()
+        run_list = cells_dir / "overhead_smoke.runs"
+        run_list.write_text("/stale/run\n", encoding="utf-8")
+        result = self.run_worker("--cell", "overhead_smoke")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = run_list.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(lines), 1)
+        self.assertNotIn("/stale/run", lines)
+        self.assertIn("/cpu/overhead_smoke/", lines[0])
+
+    def test_a_perf_allocation_longer_than_the_ceiling_is_refused(self):
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"SLURM_JOB_TIME_LIMIT": "01:00:00"},
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("above the 30-minute ceiling", result.stderr)
+        self.assertFalse(self.runs_log.exists())
+
+    def test_a_perf_allocation_without_a_time_limit_fails_closed(self):
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"SLURM_JOB_TIME_LIMIT": ""},
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("SLURM_JOB_TIME_LIMIT is unset", result.stderr)
+
+    def test_a_cell_is_raw_only_by_default(self):
+        result = self.run_worker(
+            "--cell", "overhead_smoke", extra_env={"BENCHMARK_RAW_ONLY": ""},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tools = self.tools_log.read_text(encoding="utf-8")
+        self.assertNotIn("publish_suite_runs.py", tools)
+
+    def test_a_cell_can_publish_only_its_own_runs(self):
+        result = self.run_worker(
+            "--cell", "overhead_smoke", extra_env={"BENCHMARK_RAW_ONLY": "0"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        published = [
+            line for line in self.tools_log.read_text(encoding="utf-8").splitlines()
+            if "publish_suite_runs.py" in line
+        ]
+        self.assertEqual(len(published), 1, published)
+        self.assertIn("cpu/overhead_smoke/", published[0])
+        self.assertNotIn("cpu/fft/", published[0])
+
+    def test_per_cell_thread_rows_match_the_single_job_fallback(self):
+        # The fallback is the baseline the docs compare against. Run it and
+        # compare each runner's thread arguments with the union of the cells
+        # that use that runner; `cpu/fft` must stay at 1T/4T, not gain an 8T row.
+        result = self.run_worker(
+            extra_env={"SLURM_JOB_PARTITION": "bench", "SLURM_JOB_TIME_LIMIT": "12:00:00"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        fallback = {}
+        for line in self.runs_log.read_text(encoding="utf-8").splitlines():
+            parts = line.split(" ", 1)
+            fallback[parts[0]] = parts[1].strip() if len(parts) > 1 else ""
+
+        runner_of_group = {
+            "einsum": "run_all.sh",
+            "fft": "run_cpu_fft.sh",
+            "small_work": "run_small_work.sh",
+            "session_matrix": "run_cpu_session.sh",
+            "overhead_smoke": "run_overhead_smoke.sh",
+            "public_api": "run_cpu_public_api.sh",
+            "perf_issues": "run_perf_issues.sh",
+        }
+        cells = {}
+        for _cell, group, threads, _suites, _budget in worker_cells():
+            runner = runner_of_group[group]
+            cells.setdefault(runner, set()).update(threads.split())
+
+        self.assertEqual(set(fallback), set(runner_of_group.values()))
+        for runner, args in fallback.items():
+            self.assertIn(runner, cells, runner)
+            self.assertEqual(cells[runner], set(args.split()), runner)
+        self.assertEqual(fallback["run_cpu_fft.sh"], "1 4")
 
 
 def _hhmmss(value: str) -> int:

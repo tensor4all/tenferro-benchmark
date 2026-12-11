@@ -12,7 +12,9 @@
 # It prints the per-cell lines in manifest order on stdout (so a re-run prints
 # the same table again) and progress on stderr, and exits 1 when any cell did
 # not complete, 2 when it cannot read a manifest or `sacct`. `--once` polls a
-# single time instead of waiting, `--timeout` bounds the wait.
+# single time instead of waiting, `--timeout` bounds the wait, and a pending job
+# that disappears from `sacct` (or never shows up) fails after
+# EVO2_WAIT_MAX_MISSES consecutive polls instead of hanging forever.
 #
 # Usage:
 #   scripts/evo2/wait_cells.sh [--interval SECONDS] [--timeout SECONDS] [--once]
@@ -24,10 +26,17 @@
 #   --interval SEC     seconds between polls (default: $EVO2_WAIT_INTERVAL, 60)
 #   --timeout SEC      give up after this long and fail (default: no limit)
 #   --once             poll once, report, and exit
+#
+# Environment:
+#   EVO2_SACCT              sacct executable (default: sacct)
+#   EVO2_WAIT_INTERVAL      seconds between polls (default: 60)
+#   EVO2_WAIT_MAX_MISSES    consecutive polls with no sacct row before a
+#                           pending job is treated as lost (default: 3)
 set -euo pipefail
 
 SACCT="${EVO2_SACCT:-sacct}"
 INTERVAL="${EVO2_WAIT_INTERVAL:-60}"
+MAX_MISSES="${EVO2_WAIT_MAX_MISSES:-3}"
 TIMEOUT=0
 ONCE=0
 MANIFEST=""
@@ -46,6 +55,9 @@ usage: scripts/evo2/wait_cells.sh [--interval SECONDS] [--timeout SECONDS]
 Prints "cell=<id> job=<id> state=<STATE> exit=<code> elapsed=<time> result=<ok|fail|pending>"
 per cell in manifest order. Exit 0 when every cell completed, 1 otherwise,
 2 when the manifest is missing or sacct cannot be read.
+
+EVO2_WAIT_MAX_MISSES (default: 3) consecutive polls without a sacct row for a
+pending job fail that cell instead of polling forever.
 EOF
 }
 
@@ -60,7 +72,7 @@ is_terminal_ok() {
 
 is_terminal_failure() {
     case "$1" in
-        FAILED|TIMEOUT|CANCELLED|OUT_OF_MEMORY|NODE_FAIL|PREEMPTED|BOOT_FAIL|DEADLINE|REVOKED|SPECIAL_EXIT) return 0 ;;
+        FAILED|TIMEOUT|CANCELLED|OUT_OF_MEMORY|NODE_FAIL|PREEMPTED|BOOT_FAIL|DEADLINE|REVOKED|SPECIAL_EXIT|MISSING) return 0 ;;
         *) return 1 ;;
     esac
 }
@@ -84,6 +96,8 @@ main() {
 
     [[ "$INTERVAL" =~ ^[0-9]+$ ]] || die "--interval must be a whole number of seconds ('$INTERVAL')"
     [[ "$TIMEOUT" =~ ^[0-9]+$ ]] || die "--timeout must be a whole number of seconds ('$TIMEOUT')"
+    [[ "$MAX_MISSES" =~ ^[0-9]+$ ]] && (( MAX_MISSES > 0 )) \
+        || die "EVO2_WAIT_MAX_MISSES must be a positive whole number ('$MAX_MISSES')"
 
     if [[ -z "$MANIFEST" ]]; then
         [[ -n "$run_dir" ]] || die "give a run dir or --manifest FILE"
@@ -108,10 +122,12 @@ main() {
     done
 
     local -A state_of_cell=() exit_of_cell=() elapsed_of_cell=() last_state_of_cell=()
+    local -A misses=() seen=()
     local -a job_list=()
     local start_s
     start_s="$(date +%s)"
     local timed_out=0
+    local why=""
 
     while :; do
         job_list=()
@@ -128,15 +144,19 @@ main() {
                 die "sacct failed for jobs ${job_list[*]}: $listing"
             fi
             local jid state exit_code elapsed
+            seen=()
             while IFS='|' read -r jid state exit_code elapsed; do
                 [[ -n "$jid" ]] || continue
                 jid="${jid%%[._]*}"
                 [[ -n "${cell_of_job[$jid]:-}" ]] || continue
                 cell="${cell_of_job[$jid]}"
+                seen["$jid"]=1
+                misses["$jid"]=0
                 [[ -n "$state" ]] || continue
                 # "CANCELLED by 12345" and "TIMEOUT" alike: the first token is
-                # the state slurm names.
+                # the state slurm names. Some wrappers append '+' to a state.
                 state="${state%% *}"
+                state="${state%+}"
                 state="${state^^}"
                 last_state_of_cell["$cell"]="$state"
                 if is_terminal_ok "$state" || is_terminal_failure "$state"; then
@@ -145,6 +165,22 @@ main() {
                     elapsed_of_cell["$cell"]="${elapsed:-?}"
                 fi
             done <<< "$listing"
+
+            # A pending job can vanish from sacct (or never appear): fail it after
+            # a few polls rather than waiting for a row that will never come.
+            for jid in "${job_list[@]}"; do
+                [[ -z "${seen[$jid]:-}" ]] || continue
+                misses["$jid"]=$(( ${misses[$jid]:-0} + 1 ))
+                if (( misses[$jid] >= MAX_MISSES )); then
+                    cell="${cell_of_job[$jid]}"
+                    state_of_cell["$cell"]="MISSING"
+                    exit_of_cell["$cell"]="?"
+                    elapsed_of_cell["$cell"]="?"
+                    last_state_of_cell["$cell"]="MISSING"
+                    printf 'ERROR: sacct returned no row for cell %s (job %s) for %d consecutive poll(s); treating it as lost\n' \
+                        "$cell" "$jid" "$MAX_MISSES" >&2
+                fi
+            done
         fi
 
         local pending_count=0

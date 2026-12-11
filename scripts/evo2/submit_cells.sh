@@ -13,21 +13,36 @@
 #     budget is refused rather than guessed.
 #   - one `sbatch --parsable --chdir=<repo> scripts/evo2/run.sbatch --cell <id>`
 #     per cell, with `--exclusive`, one node, one task and 32 CPUs so the
-#     allocation is the whole node whichever partition the cell lands on.
+#     allocation is the whole node whichever partition the cell lands on. The
+#     job is given EVO2_RUN_DIR and EVO2_REPO_DIR, so it records into this run
+#     dir and uses this checkout even when the driver runs elsewhere.
 #   - `manifest.tsv` in the run dir records cell -> job id, partition, time limit
 #     and budget. `cells.tsv` is the table the run used. Re-running the same run
-#     dir submits only the cells the manifest does not list yet.
+#     dir submits only the cells the manifest does not list yet; `--force
+#     --cells <id>` re-submits a named cell (replacing its manifest row and
+#     deleting its stale `cells/<id>.runs`).
+#
+#   The declared budget is collection time. The first cell submitted into a run
+#   dir that has no cell yet also pays the cold in-allocation build, so its
+#   time limit gets EVO2_BUILD_ALLOWANCE_MINUTES on top; if that no longer fits
+#   the perf ceiling the first cell goes to bench. Later cells reuse the warm
+#   build, which the 10-minute margin covers.
+#
+# The run dir must be on a filesystem the compute node sees: the job writes
+# `cells/<id>.runs` there for aggregate_cells.sh.
 #
 # It never runs a measurement, never touches data/ or result/, and does not
 # need to run on evo2 itself: `sbatch` has to be the cluster's.
 #
 # Usage:
 #   scripts/evo2/submit_cells.sh [--run-dir DIR] [--cells id[,id...]] [--list]
-#                                [--dry-run]
+#                                [--dry-run] [--force]
 #
 #   --run-dir DIR   run directory (default: $EVO2_RUN_ROOT/<UTC timestamp>,
 #                   EVO2_RUN_ROOT defaults to $HOME/evo2-runs)
 #   --cells LIST    submit only these cells, in the given order (default: all)
+#   --force         re-submit the named cells even when the manifest already
+#                   lists them (requires --cells); replaces their manifest row
 #   --list          print the cell table with its partition and time limit
 #   --dry-run       print the sbatch command of each cell without submitting
 #
@@ -38,6 +53,9 @@
 #                            the worker (tests and experiments only)
 #   EVO2_PERF_MAX_MINUTES    perf partition limit (default: 30)
 #   EVO2_TIME_MARGIN_MINUTES margin added to the declared budget (default: 10)
+#   EVO2_BUILD_ALLOWANCE_MINUTES
+#                            extra minutes for the first cell's cold build
+#                            (default: 20); 0 disables the allowance
 #   BENCHMARK_RAW_ONLY       passed through (default: 1: a cell records its runs
 #                            and aggregate_cells.sh renders the pages once every
 #                            cell is in, so no cell publishes a partial page)
@@ -49,21 +67,31 @@ WORKER="$SCRIPT_DIR/run.sbatch"
 RUN_ROOT="${EVO2_RUN_ROOT:-$HOME/evo2-runs}"
 PERF_MAX_MINUTES="${EVO2_PERF_MAX_MINUTES:-30}"
 TIME_MARGIN_MINUTES="${EVO2_TIME_MARGIN_MINUTES:-10}"
+BUILD_ALLOWANCE_MINUTES="${EVO2_BUILD_ALLOWANCE_MINUTES:-20}"
 RAW_ONLY="${BENCHMARK_RAW_ONLY:-1}"
+
+for value_name in PERF_MAX_MINUTES TIME_MARGIN_MINUTES BUILD_ALLOWANCE_MINUTES; do
+    value="${!value_name}"
+    [[ "$value" =~ ^[0-9]+$ ]] || { echo "ERROR: $value_name must be a whole number of minutes ('$value')" >&2; exit 2; }
+done
+unset value value_name
 
 usage() {
     cat <<'EOF'
 usage: scripts/evo2/submit_cells.sh [--run-dir DIR] [--cells id[,id...]]
-                                     [--list] [--dry-run]
+                                     [--list] [--dry-run] [--force]
 
   --run-dir DIR   run directory (default: $EVO2_RUN_ROOT/<UTC timestamp>,
                   EVO2_RUN_ROOT defaults to $HOME/evo2-runs)
   --cells LIST    submit only these cells, in the given order (default: all)
+  --force         re-submit the named cells even when the manifest already
+                  lists them (requires --cells); replaces their manifest row
   --list          print the cell table with partition, time limit and suites
   --dry-run       print the sbatch command of each cell without submitting
 
 Environment: EVO2_REPO_DIR, EVO2_RUN_ROOT, EVO2_CELLS, EVO2_PERF_MAX_MINUTES,
-EVO2_TIME_MARGIN_MINUTES, BENCHMARK_RAW_ONLY (see the file header).
+EVO2_TIME_MARGIN_MINUTES, EVO2_BUILD_ALLOWANCE_MINUTES, BENCHMARK_RAW_ONLY
+(see the file header).
 EOF
 }
 
@@ -102,20 +130,56 @@ partition_for_budget() {   # <budget minutes>
     fi
 }
 
-time_limit_for() {   # <partition> <budget minutes>
-    local partition="$1" budget="$2" minutes
+plan_cell() {   # <budget minutes> <first cold build: 0|1> -> "partition<TAB>limit"
+    local budget="$1" first="$2" partition minutes
+    partition="$(partition_for_budget "$budget")"
     minutes=$(( budget + TIME_MARGIN_MINUTES ))
+    if [[ "$first" == "1" ]] && (( BUILD_ALLOWANCE_MINUTES > 0 )); then
+        minutes=$(( minutes + BUILD_ALLOWANCE_MINUTES ))
+        if [[ "$partition" == "perf" ]] && (( minutes > PERF_MAX_MINUTES )); then
+            # The cold build does not fit the perf ceiling, so the cell that
+            # pays it has to warm the build on bench.
+            partition="bench"
+        fi
+    fi
     if [[ "$partition" == "perf" ]] && (( minutes > PERF_MAX_MINUTES )); then
         minutes="$PERF_MAX_MINUTES"
     fi
     if (( minutes < budget )); then
         die "time limit ${minutes}m is below the declared budget ${budget}m (check EVO2_TIME_MARGIN_MINUTES)"
     fi
-    printf '%02d:%02d:00\n' $(( minutes / 60 )) $(( minutes % 60 ))
+    printf '%s\t%02d:%02d:00\n' "$partition" $(( minutes / 60 )) $(( minutes % 60 ))
+}
+
+record_manifest_row() {   # <cell> <manifest line>  (manifest from the caller)
+    local cell="$1" line="$2" tmp="$manifest.tmp.$$" found=0 entry
+    local -a lines=()
+    if [[ -f "$manifest" ]]; then
+        while IFS= read -r entry; do
+            [[ -n "$entry" ]] || continue
+            if [[ "$entry" == '#'* ]]; then
+                lines+=("$entry")
+            elif [[ "$(cut -f1 <<< "$entry")" == "$cell" ]]; then
+                if (( found == 0 )); then
+                    lines+=("$line")
+                    found=1
+                fi
+            else
+                lines+=("$entry")
+            fi
+        done < "$manifest"
+    fi
+    if (( found == 0 )); then
+        (( ${#lines[@]} > 0 )) \
+            || lines+=("$(printf '# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes')")
+        lines+=("$line")
+    fi
+    printf '%s\n' "${lines[@]}" > "$tmp"
+    mv "$tmp" "$manifest"
 }
 
 main() {
-    local run_dir="" cell_list="" list_only=0 dry_run=0
+    local run_dir="" cell_list="" list_only=0 dry_run=0 force=0
     local -a selected=()
 
     while (( $# > 0 )); do
@@ -126,10 +190,14 @@ main() {
             --cells=*) cell_list="${1#*=}"; shift ;;
             --list) list_only=1; shift ;;
             --dry-run) dry_run=1; shift ;;
+            --force|--resubmit) force=1; shift ;;
             -h|--help) usage; return 0 ;;
             *) die "unknown argument '$1' (try --help)" ;;
         esac
     done
+    if (( force == 1 )) && [[ -z "$cell_list" ]]; then
+        die "--force needs --cells <id[,id...]>; it never re-submits the whole table"
+    fi
 
     [[ -n "$REPO_DIR" ]] || die "empty EVO2_REPO_DIR"
     [[ "${RUN_ROOT:0:1}" == "/" ]] || die "EVO2_RUN_ROOT must be an absolute path ($RUN_ROOT)"
@@ -156,7 +224,7 @@ main() {
         [[ "$budget" =~ ^[0-9]+$ ]] && (( budget > 0 )) \
             || die "cell '$cell' has no usable declared budget ('$budget'); refusing to guess a partition"
         partition="$(partition_for_budget "$budget")"
-        limit="$(time_limit_for "$partition" "$budget")"
+        limit="$(plan_cell "$budget" 0 | cut -f2)"
         if [[ "$list_only" == "1" ]]; then
             printf '%s\t%s\t%s\t%s\t%s\n' "$cell" "$partition" "$limit" "${budget}m" "$suites"
         fi
@@ -186,8 +254,12 @@ main() {
     fi
 
     # Job ids already recorded in this run dir: re-running submit_cells.sh
-    # retries only what was never submitted.
+    # retries only what was never submitted, unless --force names the cell.
     local manifest="$run_dir/manifest.tsv"
+    local cold=1
+    if [[ -f "$manifest" ]] && grep -q '^[^#]' "$manifest"; then
+        cold=0
+    fi
     local -A submitted=()
     if [[ "$dry_run" != "1" && -f "$manifest" ]]; then
         while IFS=$'\t' read -r cell _; do
@@ -196,7 +268,7 @@ main() {
     fi
 
     local -a argv
-    local job_id
+    local job_id first_submission=1 first=0 action
     local submitted_count=0 skipped_count=0
     for row in "${table[@]}"; do
         cell="$(cut -f1 <<< "$row")"
@@ -204,13 +276,23 @@ main() {
         threads="$(cut -f3 <<< "$row")"
         suites="$(cut -f4 <<< "$row")"
         budget="$(cut -f5 <<< "$row")"
-        partition="$(partition_for_budget "$budget")"
-        limit="$(time_limit_for "$partition" "$budget")"
+        first=0
+        if [[ "$cold" == "1" && "$first_submission" == "1" ]]; then
+            first=1
+        fi
+        IFS=$'\t' read -r partition limit < <(plan_cell "$budget" "$first")
 
-        if [[ -n "${submitted[$cell]:-}" ]]; then
-            echo "skip cell=$cell (already in $manifest)"
+        if [[ -n "${submitted[$cell]:-}" && "$force" != "1" ]]; then
+            echo "skip cell=$cell (already in $manifest; --force --cells $cell re-submits it)"
             skipped_count=$((skipped_count + 1))
             continue
+        fi
+        action="submitted"
+        [[ -n "${submitted[$cell]:-}" ]] && action="resubmitted"
+        if [[ "$dry_run" != "1" && "$force" == "1" ]]; then
+            # A retry must not leave the previous attempt's run list behind for
+            # aggregate_cells.sh; the worker truncates it again when it records.
+            rm -f "$run_dir/cells/$cell.runs"
         fi
 
         argv=(sbatch --parsable
@@ -223,13 +305,14 @@ main() {
             --job-name="tenferro-evo2-$cell"
             --chdir="$REPO_DIR"
             --output="$run_dir/logs/$cell.%j.log"
-            --export="ALL,BENCHMARK_RAW_ONLY=$RAW_ONLY,EVO2_RUN_DIR=$run_dir"
+            --export="ALL,BENCHMARK_RAW_ONLY=$RAW_ONLY,EVO2_RUN_DIR=$run_dir,EVO2_REPO_DIR=$REPO_DIR"
             "$WORKER" --cell "$cell")
 
         if [[ "$dry_run" == "1" ]]; then
             printf 'dry_run:'
             printf ' %q' "${argv[@]}"
             printf '\n'
+            first_submission=0
             continue
         fi
 
@@ -237,13 +320,12 @@ main() {
         job_id="${job_id%%;*}"
         [[ "$job_id" =~ ^[0-9]+$ ]] || die "sbatch returned no parsable job id for cell '$cell': '$job_id'"
 
-        if [[ ! -s "$manifest" || "$(head -n1 "$manifest")" != "# cell"* ]]; then
-            printf '# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n' >> "$manifest"
-        fi
-        printf '%s\t%s\t%s\t%s\t%s\n' "$cell" "$job_id" "$partition" "$limit" "$budget" >> "$manifest"
+        record_manifest_row "$cell" "$(printf '%s\t%s\t%s\t%s\t%s' \
+            "$cell" "$job_id" "$partition" "$limit" "$budget")"
         submitted["$cell"]=1
         submitted_count=$((submitted_count + 1))
-        echo "submitted cell=$cell job=$job_id partition=$partition time=$limit budget=${budget}m suites=$suites"
+        first_submission=0
+        echo "$action cell=$cell job=$job_id partition=$partition time=$limit budget=${budget}m suites=$suites"
     done
 
     if [[ "$dry_run" == "1" ]]; then

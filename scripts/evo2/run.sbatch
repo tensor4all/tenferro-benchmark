@@ -49,11 +49,15 @@
 #   runner (its `group`), the thread counts that runner gets, the run suites
 #   the job must record, and a declared budget in minutes. The budget is what
 #   routes a cell to the `perf` partition (<= 30 min) or to `bench`, so a cell
-#   declaring more than 30 min is refused on `perf`. The budgets are declared
-#   estimates of the cell's wall time; refine them from the elapsed times in a
-#   completed run's manifest. `--cell` runs only that cell's runner and
-#   publishes only the run directories it produced; with no mode argument at
-#   all the single-job behaviour above still runs the whole set.
+#   declaring more than 30 min is refused on `perf`; a `perf` allocation whose
+#   `SLURM_JOB_TIME_LIMIT` is above 30 min is refused too, whatever the budget
+#   says. The budget is collection wall time: the first cell submitted into a
+#   fresh run dir also pays the cold in-allocation build inside its time limit
+#   (`submit_cells.sh` adds `EVO2_BUILD_ALLOWANCE_MINUTES` to it). The budgets
+#   are declared estimates; refine them from the elapsed times in a completed
+#   run's manifest. `--cell` runs only that cell's runner and records only the
+#   run directories it produced (raw only by default); with no mode argument
+#   at all the single-job behaviour above still runs the whole set.
 #
 # Optional environment overrides:
 #   EVO2_PERF_MAX_MINUTES      perf partition limit in minutes (default: 30)
@@ -67,12 +71,18 @@
 #   RUN_PERMUTATION_SUITE      1 to include cpu/permutation in `all` (default: 0)
 #   TENFERRO_REF               override pins/tenferro-rs.rev
 #   PUBLICATION_GATE_PROFILE   full|quick (default: full)
-#   BENCHMARK_RAW_ONLY         1 to stop after raw run records without publishing
+#   BENCHMARK_RAW_ONLY         1 to stop after raw run records without
+#                              publishing; default 1 for a cell (a page needs
+#                              every cell's rows) and 0 for the single-job
+#                              fallback
 #   PINNED_IDLE_SECONDS        idle check window in seconds (default: 3)
 #   PINNED_MAX_BUSY            max busy fraction per core (default: 0.05)
 #   PINNED_RETRIES             idle check retry count (default: 3)
 #   PINNED_WAIT                seconds between idle retries (default: 30)
-#   EVO2_BUILD_TIMEOUT_SECONDS cap on `cargo build` wall time (default: 7200)
+#   EVO2_BUILD_TIMEOUT_SECONDS cap on `cargo build` wall time (default: the
+#                              allocation's `SLURM_JOB_TIME_LIMIT` minus 5 min,
+#                              so it fires before Slurm's TIMEOUT; 3600 when
+#                              the limit is unknown)
 set -euo pipefail
 
 EVO2_PERF_MAX_MINUTES="${EVO2_PERF_MAX_MINUTES:-30}"
@@ -277,15 +287,17 @@ wait_for_idle_allocation() {
 # suites the job must record (comma separated), and the cell's declared budget
 # in minutes. The thread counts are the rows campaign_toolkit's
 # `evo2-zen5-16c` profile declares (1T/4T/8T); the 16T row needs SMT off and is
-# not part of the weekly set. The suite set is the weekly zen5 CPU set, so the
-# cells together collect exactly what the single-job `all` mode collects.
+# not part of the weekly set. `cpu/fft` uses 1T/4T only, which is what the
+# single-job `all` mode passes to `run_cpu_fft.sh`; the other suites use the
+# 1T/4T/8T rows. The suite set is the weekly zen5 CPU set, so the cells
+# together collect exactly what the single-job `all` mode collects.
 #
 evo2_cells_tsv() {
     printf '%s\t%s\t%s\t%s\t%s\n' \
         "einsum-t1" "einsum" "1" "cpu/einsum" "45" \
         "einsum-t4" "einsum" "4" "cpu/einsum" "40" \
         "einsum-t8" "einsum" "8" "cpu/einsum" "40" \
-        "fft" "fft" "1 4 8" "cpu/fft" "25" \
+        "fft" "fft" "1 4" "cpu/fft" "25" \
         "small_work" "small_work" "1 4 8" "cpu/small_work" "20" \
         "session_matrix" "session_matrix" "1 4 8" "cpu/session_matrix" "20" \
         "overhead_smoke" "overhead_smoke" "" "cpu/overhead_smoke" "10" \
@@ -299,6 +311,23 @@ evo2_cell_row() {   # <cell> -> that cell's table row; exits 1 when unknown
         END { if (!found) exit 1 }'
 }
 
+time_limit_seconds() {   # <HH:MM:SS | MM:SS | MM | D-HH:MM:SS> -> seconds
+    local value="$1" days=0 hours=0 minutes=0 seconds=0
+    if [[ "$value" =~ ^([0-9]+)-([0-9]{1,2}):([0-9]{2}):([0-9]{2})$ ]]; then
+        days=$((10#${BASH_REMATCH[1]})) hours=$((10#${BASH_REMATCH[2]}))
+        minutes=$((10#${BASH_REMATCH[3]})) seconds=$((10#${BASH_REMATCH[4]}))
+    elif [[ "$value" =~ ^([0-9]{1,3}):([0-9]{2}):([0-9]{2})$ ]]; then
+        hours=$((10#${BASH_REMATCH[1]})) minutes=$((10#${BASH_REMATCH[2]})) seconds=$((10#${BASH_REMATCH[3]}))
+    elif [[ "$value" =~ ^([0-9]{1,3}):([0-9]{2})$ ]]; then
+        minutes=$((10#${BASH_REMATCH[1]})) seconds=$((10#${BASH_REMATCH[2]}))
+    elif [[ "$value" =~ ^([0-9]+)$ ]]; then
+        minutes=$((10#${BASH_REMATCH[1]}))
+    else
+        return 1
+    fi
+    printf '%s\n' "$(( days * 86400 + hours * 3600 + minutes * 60 + seconds ))"
+}
+
 assert_cell_partition() {   # <partition> <cell> <budget minutes>
     local partition="$1" cell="$2" budget="$3"
     if [[ ! "$budget" =~ ^[0-9]+$ ]] || (( budget <= 0 )); then
@@ -307,6 +336,25 @@ assert_cell_partition() {   # <partition> <cell> <budget minutes>
     fi
     if [[ "$partition" == "perf" ]] && (( budget > EVO2_PERF_MAX_MINUTES )); then
         echo "ERROR: cell '$cell' declares ${budget} min, above the ${EVO2_PERF_MAX_MINUTES}-min perf partition limit; submit it on bench" >&2
+        return 2
+    fi
+    return 0
+}
+
+assert_perf_allocation_time() {   # <partition>
+    local partition="$1" limit seconds
+    [[ "$partition" == "perf" ]] || return 0
+    limit="${SLURM_JOB_TIME_LIMIT:-}"
+    if [[ -z "$limit" ]]; then
+        echo "ERROR: SLURM_JOB_TIME_LIMIT is unset on partition perf; cannot verify the ${EVO2_PERF_MAX_MINUTES}-minute ceiling" >&2
+        return 2
+    fi
+    if ! seconds="$(time_limit_seconds "$limit")"; then
+        echo "ERROR: cannot parse SLURM_JOB_TIME_LIMIT='$limit' on partition perf" >&2
+        return 2
+    fi
+    if (( seconds > EVO2_PERF_MAX_MINUTES * 60 )); then
+        echo "ERROR: perf allocation asks for $limit, above the ${EVO2_PERF_MAX_MINUTES}-minute ceiling; submit it on bench" >&2
         return 2
     fi
     return 0
@@ -457,6 +505,10 @@ main() {
         echo "ERROR: BENCHMARK_ALLOW_BUSY_HOST=1 is forbidden in evo2 Slurm runs" >&2
         exit 2
     fi
+    # A cell budget below 30 min is not enough if the allocation itself is
+    # longer: `sbatch --partition=perf --time=02:00:00 run.sbatch --cell fft`
+    # must fail, so the ceiling is checked against Slurm's own time limit too.
+    assert_perf_allocation_time "${SLURM_JOB_PARTITION:-unknown}" || exit 2
 
     # Non-login Slurm shells may omit user-local Rust/Julia/uv bin directories.
     local dir
@@ -505,8 +557,20 @@ main() {
     # Build everything inside this Slurm allocation before idle checks and timing.
     export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-$(nproc)}"
     export RUSTC_WRAPPER=""
-    local build_timeout="${EVO2_BUILD_TIMEOUT_SECONDS:-7200}"
-    echo "build: tenferro_ref=$tenferro_ref CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS start=$(date -u -Is)"
+    # The cap must be able to fire before Slurm does: a cell allocation is
+    # shorter than the old 7200 s default, so derive it from the allocation
+    # (minus a 5-minute reserve) unless the caller set one explicitly.
+    local build_timeout="${EVO2_BUILD_TIMEOUT_SECONDS:-}"
+    if [[ -z "$build_timeout" ]]; then
+        local allocation_seconds
+        if allocation_seconds="$(time_limit_seconds "${SLURM_JOB_TIME_LIMIT:-}")" \
+            && (( allocation_seconds > 300 )); then
+            build_timeout=$(( allocation_seconds - 300 ))
+        else
+            build_timeout=3600
+        fi
+    fi
+    echo "build: tenferro_ref=$tenferro_ref CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS timeout=${build_timeout}s start=$(date -u -Is)"
     local tb
     tb="$(date +%s)"
     TENFERRO_UPDATE=1 TENFERRO_REF="$tenferro_ref" ./scripts/setup_extern_deps.sh
@@ -567,16 +631,24 @@ main() {
             all|main)
                 # The suite set the docs and the weekly zen5 job collect,
                 # spelled out instead of relying on run_all.sh's per-path
-                # defaults (on the multi-thread-count path RUN_FFT_SUITE
-                # defaults to 1, on the single-count path to 0):
-                # einsum/cpu_ops/linalg_jvp_vjp per row, then fft, small_work +
-                # session_matrix and overhead_smoke. public_api and perf_issues
-                # run separately below (perf_issues tolerates recorded failed
-                # cases, run_all would abort on them), and permutation stays
-                # opt-in.
-                RUN_FFT_SUITE=1 RUN_PUBLIC_API_SUITE=0 RUN_PERMUTATION_SUITE=0 \
-                RUN_PERF_ISSUES_SUITE=0 RUN_SMALL_WORK_SUITE=1 RUN_OVERHEAD_SMOKE_SUITE=1 \
+                # defaults (on the multi-thread-count path RUN_FFT_SUITE and
+                # the other follow-up flags default to 1, on the single-count
+                # path to 0): einsum/cpu_ops/linalg_jvp_vjp per row, then fft,
+                # small_work + session_matrix and overhead_smoke. public_api
+                # and perf_issues run separately below (perf_issues tolerates
+                # recorded failed cases, run_all would abort on them), and
+                # permutation stays opt-in. Each follow-up is invoked here with
+                # the same runner and thread set as its cell, so the fallback
+                # and the per-cell path cannot measure different sets: in
+                # particular cpu/fft runs 1T/4T, as run_all.sh's single-count
+                # path does, not the 1T/4T/8T of its multi-count path.
+                RUN_FFT_SUITE=0 RUN_PUBLIC_API_SUITE=0 RUN_PERMUTATION_SUITE=0 \
+                RUN_PERF_ISSUES_SUITE=0 RUN_SMALL_WORK_SUITE=0 RUN_OVERHEAD_SMOKE_SUITE=0 \
                     ./scripts/run_all.sh "${thread_list[@]}"
+                ./scripts/run_cpu_fft.sh 1 4
+                ./scripts/run_small_work.sh "${thread_list[@]}"
+                ./scripts/run_cpu_session.sh "${thread_list[@]}"
+                ./scripts/run_overhead_smoke.sh
                 if [[ "$mode" == "all" ]]; then
                     ./scripts/run_cpu_public_api.sh "${public_api_thread_list[@]}"
                     run_perf_issues_checked "$marker" "${thread_list[@]}"
@@ -661,7 +733,13 @@ main() {
         fi
     fi
 
-    if [[ "${BENCHMARK_RAW_ONLY:-0}" != "1" ]]; then
+    # A cell records its runs for aggregate_cells.sh; publishing from one cell
+    # would replace a page with that cell's rows only. Raw-only is therefore the
+    # safe default for a cell, and BENCHMARK_RAW_ONLY=0 is the explicit opt-in
+    # (only correct when the cell really is the whole suite).
+    local raw_only_default=0
+    [[ -n "$cell" ]] && raw_only_default=1
+    if [[ "${BENCHMARK_RAW_ONLY:-$raw_only_default}" != "1" ]]; then
         uv run python scripts/publish_suite_runs.py "${runs[@]}"
     fi
 
