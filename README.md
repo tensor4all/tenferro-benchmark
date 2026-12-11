@@ -9,16 +9,20 @@ reference backends on CPU and GPU workloads.
 
 ## Latest Results
 
-The published CPU and GPU profiles are **`ryzen-9955hx-cpu`** (AMD Ryzen 9
-9955HX with pinned 1/4/8-thread rows) and **`nvidia-gpu`** (NVIDIA A100).
-The CPU suite list links the measurements recorded so far on the 9955HX.
-Earlier hardware profiles remain in `result/` and git history.
+The published CPU and GPU profiles are **`evo2-zen5-16c`** (AMD Ryzen AI MAX+
+395 on the Slurm-managed `evo2` host, `PINNED_PLACEMENT=allocated`; see
+[docs/zen5-cpu-runner.md](docs/zen5-cpu-runner.md)) and **`nvidia-gpu`**
+(NVIDIA A100). **`ryzen-9955hx-cpu`** (AMD Ryzen 9 9955HX, pinned 1/4/8-thread
+rows; [docs/9955hx-cpu.md](docs/9955hx-cpu.md)) is kept under
+[`result/ryzen-9955hx-cpu/`](result/ryzen-9955hx-cpu/) as a manual reference
+profile, and earlier hardware profiles (`zen5-cpu`, `amd-cpu`, `mac-cpu`,
+`mac-gpu`) remain in `result/` and git history.
 
 - Live pages, generated in CI on every deploy: <https://tensor4all.org/tenferro-benchmark/>
   (landing page, per-suite pages, and a per-commit
   [history](https://tensor4all.org/tenferro-benchmark/history.html)).
 - Source of truth (never duplicated into this README): the tracked reports under
-  [`result/ryzen-9955hx-cpu/`](result/ryzen-9955hx-cpu/) and [`result/nvidia-gpu/`](result/nvidia-gpu/).
+  [`result/evo2-zen5-16c/`](result/evo2-zen5-16c/) and [`result/nvidia-gpu/`](result/nvidia-gpu/).
   Each file is the latest report for one `target_profile` x `suite_id` pair;
   the table below is generated from them
   (`scripts/generate_readme_results.py`, checked by CI).
@@ -38,9 +42,6 @@ first:
 <!-- results:begin -->
 | Target profile | Suite | Report |
 |---|---|---|
-| `ryzen-9955hx-cpu` | `cpu/fft` | [result/ryzen-9955hx-cpu/cpu/fft.md](result/ryzen-9955hx-cpu/cpu/fft.md) |
-| `ryzen-9955hx-cpu` | `cpu/overhead_smoke` | [result/ryzen-9955hx-cpu/cpu/overhead_smoke.md](result/ryzen-9955hx-cpu/cpu/overhead_smoke.md) |
-| `ryzen-9955hx-cpu` | `cpu/session_matrix` | [result/ryzen-9955hx-cpu/cpu/session_matrix.md](result/ryzen-9955hx-cpu/cpu/session_matrix.md) |
 | `nvidia-gpu` | `gpu/dense` | [result/nvidia-gpu/gpu/dense.md](result/nvidia-gpu/gpu/dense.md) |
 | `nvidia-gpu` | `gpu/dense_throughput` | [result/nvidia-gpu/gpu/dense_throughput.md](result/nvidia-gpu/gpu/dense_throughput.md) |
 | `nvidia-gpu` | `gpu/einsum` | [result/nvidia-gpu/gpu/einsum.md](result/nvidia-gpu/gpu/einsum.md) |
@@ -86,7 +87,7 @@ A live dashboard is published to GitHub Pages at
 <https://tensor4all.org/tenferro-benchmark/> (`scripts/generate_dashboard.py`).
 It reads machine-readable `result/<profile>/<suite>.summary.json` sidecars
 written next to each maintained report (schema `summary-schema-v1`), shows the
-latest-generation profiles only (`ryzen-9955hx-cpu`, `nvidia-gpu`), and flags per-case anomalies. A CPU
+latest-generation profiles only (`evo2-zen5-16c`, `nvidia-gpu`), and flags per-case anomalies. A CPU
 sidecar is written by `scripts/regenerate_report_summaries.py --publish`, which
 derives both the page and its summary from explicitly selected run directories;
 `--check` re-derives every maintained page from the runs its summary records and
@@ -125,8 +126,10 @@ built with the container's wheels (see the GPU note below).
 
 Profile-specific:
 
-- `ryzen-9955hx-cpu`: manual 1/4/8-thread collection in the CPU devcontainer.
-  See [9955HX collection](docs/9955hx-cpu.md).
+- `evo2-zen5-16c`: maintained Slurm-managed CPU profile on `evo2` (AMD Ryzen AI
+  MAX+ 395, 1 cell = 1 exclusive Slurm job). See [evo2 Slurm workflow](docs/zen5-cpu-runner.md).
+- `ryzen-9955hx-cpu`: optional manual reference 1/4/8-thread collection in the
+  CPU devcontainer. See [9955HX manual reference](docs/9955hx-cpu.md).
 - `mac-cpu`: runs natively (no Docker).
 - `amd-cpu`: the [devcontainer CLI](https://github.com/devcontainers/cli)
   and Docker; tenferro uses its own faer-based kernels and PyTorch uses its

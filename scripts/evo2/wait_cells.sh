@@ -2,18 +2,25 @@
 # Wait for the cells of an evo2 run and report one line per cell.
 #
 # Reads the manifest `submit_cells.sh` wrote (cell -> job id, partition, time
-# limit, budget) and polls `sacct` until every cell is in a terminal state:
+# limit, budget) and polls Slurm without `sacct` (not installed on evo2):
 #
-#   COMPLETED                      success
+#   1. `squeue -h -j <ids> -o %i,%T,%M` for active jobs in the queue;
+#   2. `scontrol show job -o <id>` once a job leaves `squeue` (retained 24 h on
+#      evo2) to collect authoritative JobState, ExitCode, and RunTime;
+#   3. `/var/log/slurm/jobcomp.log` (`EVO2_JOBCOMP_LOG`) if a job has aged out
+#      of `scontrol` (`Invalid job id specified`).
+#
+# Terminal states:
+#   COMPLETED                      success (requires ExitCode=0:0 when reported)
 #   FAILED TIMEOUT CANCELLED ...   failure (non-zero exit, and the reason is
 #   OUT_OF_MEMORY NODE_FAIL        in the state column)
 #   PENDING RUNNING ...            not terminal yet; keep polling
 #
 # It prints the per-cell lines in manifest order on stdout (so a re-run prints
 # the same table again) and progress on stderr, and exits 1 when any cell did
-# not complete, 2 when it cannot read a manifest or `sacct`. `--once` polls a
-# single time instead of waiting, `--timeout` bounds the wait, and a pending job
-# that disappears from `sacct` (or never shows up) fails after
+# not complete, 2 when it cannot read a manifest or Slurm/SSH fails. `--once`
+# polls a single time instead of waiting, `--timeout` bounds the wait, and a
+# pending job absent from squeue, scontrol, and jobcomp.log fails after
 # EVO2_WAIT_MAX_MISSES consecutive polls instead of hanging forever.
 #
 # Usage:
@@ -28,21 +35,46 @@
 #   --once             poll once, report, and exit
 #
 # Environment:
-#   EVO2_SACCT              sacct executable/command (default: sacct)
-#   EVO2_SSH                ssh target of the cluster (e.g. evo2); when set,
-#                           sacct runs as `ssh $EVO2_SSH sacct`, so the wait
-#                           loop stays on the submitting host
-#   EVO2_WAIT_INTERVAL      seconds between polls (default: 60)
-#   EVO2_WAIT_MAX_MISSES    consecutive polls with no sacct row before a
-#                           pending job is treated as lost (default: 3)
+#   EVO2_SQUEUE              squeue executable/command (default: squeue)
+#   EVO2_SCONTROL            scontrol executable/command (default: scontrol)
+#   EVO2_JOBCOMP_LOG         Slurm job completion log fallback (default:
+#                            /var/log/slurm/jobcomp.log)
+#   EVO2_SSH                 ssh target of the cluster (e.g. evo2); when set,
+#                            queries run over ssh with BatchMode=yes and
+#                            ConnectTimeout so the wait loop stays on the
+#                            submitting host
+#   EVO2_SSH_CONNECT_TIMEOUT ssh ConnectTimeout in seconds (default: 10)
+#   EVO2_SSH_OPTS            optional extra ssh flags (space-separated)
+#   EVO2_WAIT_INTERVAL       seconds between polls (default: 60)
+#   EVO2_WAIT_MAX_MISSES     consecutive polls with no job record before a
+#                            pending job is treated as lost (default: 3)
 set -euo pipefail
 
-SACCT="${EVO2_SACCT:-sacct}"
-read -r -a SACCT_CMD <<< "$SACCT"
-(( ${#SACCT_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SACCT is empty" >&2; exit 2; }
+read -r -a RAW_SQUEUE_CMD <<< "${EVO2_SQUEUE:-squeue}"
+(( ${#RAW_SQUEUE_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SQUEUE is empty" >&2; exit 2; }
+read -r -a RAW_SCONTROL_CMD <<< "${EVO2_SCONTROL:-scontrol}"
+(( ${#RAW_SCONTROL_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SCONTROL is empty" >&2; exit 2; }
+
+JOBCOMP_LOG="${EVO2_JOBCOMP_LOG:-/var/log/slurm/jobcomp.log}"
+SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
+[[ "$SSH_CONNECT_TIMEOUT" =~ ^[0-9]+$ ]] && (( SSH_CONNECT_TIMEOUT > 0 )) \
+    || { echo "ERROR: EVO2_SSH_CONNECT_TIMEOUT must be a positive whole number ('$SSH_CONNECT_TIMEOUT')" >&2; exit 2; }
+
+SSH_CMD=()
+SQUEUE_CMD=("${RAW_SQUEUE_CMD[@]}")
+SCONTROL_CMD=("${RAW_SCONTROL_CMD[@]}")
 if [[ -n "${EVO2_SSH:-}" ]]; then
-    SACCT_CMD=(ssh "$EVO2_SSH" "${SACCT_CMD[@]}")
+    SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+    if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
+        read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
+        SSH_CMD+=("${extra_ssh_opts[@]}")
+        unset extra_ssh_opts
+    fi
+    SSH_CMD+=("$EVO2_SSH")
+    SQUEUE_CMD=("${SSH_CMD[@]}" "${RAW_SQUEUE_CMD[@]}")
+    SCONTROL_CMD=("${SSH_CMD[@]}" "${RAW_SCONTROL_CMD[@]}")
 fi
+
 INTERVAL="${EVO2_WAIT_INTERVAL:-60}"
 MAX_MISSES="${EVO2_WAIT_MAX_MISSES:-3}"
 TIMEOUT=0
@@ -62,16 +94,24 @@ usage: scripts/evo2/wait_cells.sh [--interval SECONDS] [--timeout SECONDS]
 
 Prints "cell=<id> job=<id> state=<STATE> exit=<code> elapsed=<time> result=<ok|fail|pending>"
 per cell in manifest order. Exit 0 when every cell completed, 1 otherwise,
-2 when the manifest is missing or sacct cannot be read.
+2 when the manifest is missing or Slurm/SSH queries cannot be read.
 
-EVO2_WAIT_MAX_MISSES (default: 3) consecutive polls without a sacct row for a
-pending job fail that cell instead of polling forever.
+Tracks jobs via squeue -> scontrol show job -> /var/log/slurm/jobcomp.log (no
+sacct required). EVO2_WAIT_MAX_MISSES (default: 3) consecutive polls without a
+record for a pending job fail that cell instead of polling forever.
 EOF
 }
 
 die() {
     echo "ERROR: $*" >&2
     exit 2
+}
+
+normalize_state() {
+    local raw="$1"
+    raw="${raw%% *}"
+    raw="${raw%+}"
+    printf '%s\n' "${raw^^}"
 }
 
 is_terminal_ok() {
@@ -85,8 +125,90 @@ is_terminal_failure() {
     esac
 }
 
+is_invalid_job_error() {
+    [[ "$1" == *"Invalid job id specified"* ]]
+}
+
+extract_kv_field() {   # <key> <text> -> value or empty
+    local key="$1" text="$2" token
+    for token in $text; do
+        if [[ "$token" == "${key}="* ]]; then
+            printf '%s\n' "${token#*=}"
+            return 0
+        fi
+    done
+    return 0
+}
+
+compute_elapsed() {   # <StartTime> <EndTime> -> HH:MM:SS or ?
+    local start="$1" end="$2" s e diff h m sec
+    if [[ -z "$start" || -z "$end" || "$start" == "Unknown" || "$end" == "Unknown" ]]; then
+        printf '?\n'
+        return 0
+    fi
+    s="$(date -u -d "$start" +%s 2>/dev/null)" || { printf '?\n'; return 0; }
+    e="$(date -u -d "$end" +%s 2>/dev/null)" || { printf '?\n'; return 0; }
+    diff=$(( e - s ))
+    if (( diff < 0 )); then
+        printf '?\n'
+        return 0
+    fi
+    h=$(( diff / 3600 ))
+    m=$(( (diff % 3600) / 60 ))
+    sec=$(( diff % 60 ))
+    printf '%02d:%02d:%02d\n' "$h" "$m" "$sec"
+}
+
+lookup_jobcomp_line() {   # <job_id> -> prints last matching line; rc 0=found, 1=not found, 2=transport error
+    local jid="$1" out="" rc=0 line matched=""
+    if (( ${#SSH_CMD[@]} > 0 )); then
+        out="$("${SSH_CMD[@]}" grep -w "JobId=${jid}" "$JOBCOMP_LOG" 2>&1)" || rc=$?
+    else
+        if [[ ! -r "$JOBCOMP_LOG" ]]; then
+            return 1
+        fi
+        out="$(grep -w "JobId=${jid}" "$JOBCOMP_LOG" 2>&1)" || rc=$?
+    fi
+    if (( rc == 0 )); then
+        while IFS= read -r line; do
+            [[ -n "$line" ]] || continue
+            if [[ " $line " == *" JobId=${jid} "* ]]; then
+                matched="$line"
+            fi
+        done <<< "$out"
+        if [[ -n "$matched" ]]; then
+            printf '%s\n' "$matched"
+            return 0
+        fi
+        return 1
+    elif (( rc == 1 || rc == 2 )); then
+        # grep exit 1 = no match, exit 2 = missing/unreadable log file.
+        return 1
+    else
+        printf '%s\n' "$out" >&2
+        return 2
+    fi
+}
+
+preflight_slurm_tools() {
+    if (( ${#SSH_CMD[@]} > 0 )); then
+        command -v ssh >/dev/null 2>&1 || die "ssh is not on PATH"
+        local tool out
+        for tool in "${RAW_SQUEUE_CMD[0]}" "${RAW_SCONTROL_CMD[0]}"; do
+            if ! out="$("${SSH_CMD[@]}" command -v "$tool" 2>&1)"; then
+                die "remote pre-flight failed on $EVO2_SSH ('$tool' unavailable or ssh failed): $out"
+            fi
+        done
+    else
+        command -v "${RAW_SQUEUE_CMD[0]}" >/dev/null 2>&1 \
+            || die "${RAW_SQUEUE_CMD[0]} is not on PATH (set EVO2_SQUEUE or EVO2_SSH)"
+        command -v "${RAW_SCONTROL_CMD[0]}" >/dev/null 2>&1 \
+            || die "${RAW_SCONTROL_CMD[0]} is not on PATH (set EVO2_SCONTROL or EVO2_SSH)"
+    fi
+}
+
 main() {
-    local run_dir="" arg
+    local run_dir=""
     while (( $# > 0 )); do
         case "$1" in
             --interval) [[ $# -ge 2 && -n "$2" ]] || die "--interval needs seconds"; INTERVAL="$2"; shift 2 ;;
@@ -123,6 +245,8 @@ main() {
     done < "$MANIFEST"
     (( ${#cells[@]} > 0 )) || die "$MANIFEST lists no cells"
 
+    preflight_slurm_tools
+
     local -A cell_of_job=()
     local i
     for i in "${!cells[@]}"; do
@@ -146,36 +270,98 @@ main() {
         done
 
         if (( ${#job_list[@]} > 0 )); then
-            local listing
-            if ! listing="$("${SACCT_CMD[@]}" -j "$(IFS=,; printf '%s' "${job_list[*]}")" -X -n -P \
-                    -o JobID,State,ExitCode,Elapsed 2>&1)"; then
-                die "sacct failed for jobs ${job_list[*]}: $listing"
+            local ids_csv sq_out="" sq_rc=0
+            ids_csv="$(IFS=,; printf '%s' "${job_list[*]}")"
+            sq_out="$("${SQUEUE_CMD[@]}" -h -j "$ids_csv" -o '%i,%T,%M' 2>&1)" || sq_rc=$?
+            if (( sq_rc != 0 )) && ! is_invalid_job_error "$sq_out"; then
+                die "squeue failed for jobs ${job_list[*]}: $sq_out"
             fi
+
             local jid state exit_code elapsed
             seen=()
-            while IFS='|' read -r jid state exit_code elapsed; do
-                [[ -n "$jid" ]] || continue
-                jid="${jid%%[._]*}"
-                [[ -n "${cell_of_job[$jid]:-}" ]] || continue
-                cell="${cell_of_job[$jid]}"
-                seen["$jid"]=1
-                misses["$jid"]=0
-                [[ -n "$state" ]] || continue
-                # "CANCELLED by 12345" and "TIMEOUT" alike: the first token is
-                # the state slurm names. Some wrappers append '+' to a state.
-                state="${state%% *}"
-                state="${state%+}"
-                state="${state^^}"
-                last_state_of_cell["$cell"]="$state"
-                if is_terminal_ok "$state" || is_terminal_failure "$state"; then
-                    state_of_cell["$cell"]="$state"
-                    exit_of_cell["$cell"]="${exit_code:-?}"
-                    elapsed_of_cell["$cell"]="${elapsed:-?}"
-                fi
-            done <<< "$listing"
+            if (( sq_rc == 0 )) && [[ -n "$sq_out" ]]; then
+                while IFS=',' read -r jid state elapsed; do
+                    [[ -n "$jid" ]] || continue
+                    jid="${jid%%[._]*}"
+                    [[ -n "${cell_of_job[$jid]:-}" ]] || continue
+                    cell="${cell_of_job[$jid]}"
+                    [[ -n "$state" ]] || continue
+                    state="$(normalize_state "$state")"
+                    last_state_of_cell["$cell"]="$state"
+                    # Active jobs stay tracked via squeue; terminal states fall
+                    # through to scontrol so we record authoritative ExitCode
+                    # and RunTime.
+                    if ! is_terminal_ok "$state" && ! is_terminal_failure "$state"; then
+                        seen["$jid"]=1
+                        misses["$jid"]=0
+                    fi
+                done <<< "$sq_out"
+            fi
 
-            # A pending job can vanish from sacct (or never appear): fail it after
-            # a few polls rather than waiting for a row that will never come.
+            for jid in "${job_list[@]}"; do
+                [[ -z "${seen[$jid]:-}" ]] || continue
+                cell="${cell_of_job[$jid]}"
+                local sc_out="" sc_rc=0
+                sc_out="$("${SCONTROL_CMD[@]}" show job -o "$jid" 2>&1)" || sc_rc=$?
+                if (( sc_rc == 0 )); then
+                    state="$(extract_kv_field "JobState" "$sc_out")"
+                    exit_code="$(extract_kv_field "ExitCode" "$sc_out")"
+                    elapsed="$(extract_kv_field "RunTime" "$sc_out")"
+                    if [[ -n "$state" ]]; then
+                        state="$(normalize_state "$state")"
+                        seen["$jid"]=1
+                        misses["$jid"]=0
+                        last_state_of_cell["$cell"]="$state"
+                        if is_terminal_ok "$state" || is_terminal_failure "$state"; then
+                            state_of_cell["$cell"]="$state"
+                            exit_of_cell["$cell"]="${exit_code:-?}"
+                            elapsed_of_cell["$cell"]="${elapsed:-?}"
+                        fi
+                    fi
+                    continue
+                fi
+                if ! is_invalid_job_error "$sc_out"; then
+                    die "scontrol failed for job $jid: $sc_out"
+                fi
+
+                # Aged out of scontrol: fall back to jobcomp.log.
+                local jc_line="" jc_rc=0
+                jc_line="$(lookup_jobcomp_line "$jid")" || jc_rc=$?
+                if (( jc_rc == 2 )); then
+                    die "jobcomp.log lookup failed for job $jid"
+                elif (( jc_rc == 0 )) && [[ -n "$jc_line" ]]; then
+                    state="$(extract_kv_field "JobState" "$jc_line")"
+                    exit_code="$(extract_kv_field "ExitCode" "$jc_line")"
+                    elapsed="$(extract_kv_field "RunTime" "$jc_line")"
+                    if [[ -z "$elapsed" ]]; then
+                        local start_t end_t
+                        start_t="$(extract_kv_field "StartTime" "$jc_line")"
+                        end_t="$(extract_kv_field "EndTime" "$jc_line")"
+                        elapsed="$(compute_elapsed "$start_t" "$end_t")"
+                    fi
+                    if [[ -n "$state" ]]; then
+                        state="$(normalize_state "$state")"
+                        seen["$jid"]=1
+                        misses["$jid"]=0
+                        last_state_of_cell["$cell"]="$state"
+                        if [[ -z "$exit_code" ]] && is_terminal_ok "$state"; then
+                            # Slurm jobcomp/filetxt omits ExitCode in some
+                            # configurations; Slurm only sets JobState=COMPLETED
+                            # for exit 0:0.
+                            exit_code="0:0"
+                        fi
+                        if is_terminal_ok "$state" || is_terminal_failure "$state"; then
+                            state_of_cell["$cell"]="$state"
+                            exit_of_cell["$cell"]="${exit_code:-?}"
+                            elapsed_of_cell["$cell"]="${elapsed:-?}"
+                        fi
+                    fi
+                fi
+            done
+
+            # A pending job can vanish from squeue, scontrol, and jobcomp.log
+            # (or never appear): fail it after a few polls rather than waiting
+            # forever.
             for jid in "${job_list[@]}"; do
                 [[ -z "${seen[$jid]:-}" ]] || continue
                 misses["$jid"]=$(( ${misses[$jid]:-0} + 1 ))
@@ -185,7 +371,7 @@ main() {
                     exit_of_cell["$cell"]="?"
                     elapsed_of_cell["$cell"]="?"
                     last_state_of_cell["$cell"]="MISSING"
-                    printf 'ERROR: sacct returned no row for cell %s (job %s) for %d consecutive poll(s); treating it as lost\n' \
+                    printf 'ERROR: no Slurm record for cell %s (job %s) for %d consecutive poll(s); treating it as lost\n' \
                         "$cell" "$jid" "$MAX_MISSES" >&2
                 fi
             done

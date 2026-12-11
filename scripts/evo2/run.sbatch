@@ -2,27 +2,30 @@
 #SBATCH --partition=bench
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=32
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=29000M
 #SBATCH --exclusive
 #SBATCH --time=12:00:00
 #SBATCH --job-name=tenferro-evo2-cpu
 #SBATCH --output=tenferro-evo2-cpu.%j.log
 #
 # Slurm batch collector for tenferro-benchmark CPU suites on evo2
-# (AMD Ryzen AI MAX+ 395, 16 physical / 32 logical threads, SMT2, profile
-# `evo2-zen5-16c`).
+# (AMD Ryzen AI MAX+ 395, 16 physical cores; owner-configured with SMT off,
+# boost off, and 3.0 GHz cap, profile `evo2-zen5-16c`).
 #
 # Modelled on colmat-benchmark's scripts/ohtaka-fat/run.sbatch:
 #   - One job reserves the whole evo2 node exclusively on partition `bench`
-#     with Slurm cgroup CPU allocation. The header directives below are the
-#     single-job fallback; `submit_cells.sh` overrides `--partition`,
-#     `--time`, `--job-name` and `--output` on the sbatch command line for each
-#     cell (a cell of at most 30 declared minutes goes to `perf`).
+#     (16 CPUs / 29000 MB) with Slurm cgroup CPU allocation. The header
+#     directives below are the single-job fallback; `submit_cells.sh` overrides
+#     `--partition`, `--time`, `--job-name` and `--output` on the sbatch
+#     command line for each cell (a cell of at most 30 declared minutes goes to
+#     `perf`).
 #   - No worker or resident daemon runs on evo2. A worker on `evo` submits
-#     the job and waits for completion in two commands:
+#     the job and waits for completion via squeue/scontrol (sacct is absent on
+#     evo2):
 #
-#       job_id=$(ssh evo2 "sbatch --parsable --chdir=/path/to/tenferro-benchmark scripts/evo2/run.sbatch")
-#       ssh evo2 "until sacct -j ${job_id} -X -n -o State | grep -Eq 'COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL'; do sleep 60; done; sacct -j ${job_id} --format=JobID,JobName,Partition,AllocCPUS,State,ExitCode,Elapsed -X"
+#       job_id=$(ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 "sbatch --parsable --chdir=/path/to/tenferro-benchmark scripts/evo2/run.sbatch")
+#       ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 "until scontrol show job -o ${job_id} | grep -Eq 'JobState=(COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL)'; do sleep 60; done; scontrol show job -o ${job_id}"
 #
 #   - All checkout sync and Cargo/Python/Julia builds run inside this Slurm
 #     allocation, before the idle check and before any timing starts.

@@ -7,9 +7,12 @@ table; this file says in which order to read them. The order follows each suite'
 own `regime` declaration in `benchmarks/`, so it is not a judgement about the
 pages.
 
-CPU pages are pinned-thread reports; GPU pages are per-backend tables. A page
-covers one suite only. Do not compare a number from a page in one group with a
-number from another group.
+CPU pages are pinned-thread or whole-node Slurm-allocated reports; GPU pages are
+per-backend tables. The maintained published CPU profile is `evo2-zen5-16c`
+(AMD Ryzen AI MAX+ 395 via Slurm; `result/evo2-zen5-16c/`). `ryzen-9955hx-cpu`
+(`result/ryzen-9955hx-cpu/`) is kept as an optional manual reference profile,
+and `zen5-cpu` (`result/zen5-cpu/`) is historical. A page covers one suite only.
+Do not compare a number from a page in one group with a number from another group.
 
 ## Read these first: throughput and large-matrix pages
 
@@ -36,7 +39,11 @@ fast an operation is.
 - [structural](nvidia-gpu/gpu/structural.md) — CUDA public structural APIs
 - [tensornetwork](nvidia-gpu/gpu/tensornetwork.md) — GPU Tensor Network Benchmarks
 
-`zen5-cpu` (AMD Ryzen AI 9 HX 470):
+`ryzen-9955hx-cpu` (AMD Ryzen 9 9955HX — manual reference profile):
+
+- [fft](ryzen-9955hx-cpu/cpu/fft.md) — CPU FFT Benchmarks
+
+`zen5-cpu` (AMD Ryzen AI 9 HX 470 — historical):
 
 - [cpu_ops](zen5-cpu/cpu/cpu_ops.md) — CPU Eager and Prepared Operation Comparisons
 - [einsum](zen5-cpu/cpu/einsum.md) — CPU Einsum Benchmarks
@@ -58,7 +65,12 @@ together with, the throughput rows above.
 - [linalg_public_api_latency](nvidia-gpu/gpu/linalg_public_api_latency.md) — CUDA public linalg APIs, per-call latency and launch overhead
 - [perf_issues](nvidia-gpu/gpu/perf_issues.md) — Workloads of open and resolved tenferro-rs performance issues (GPU)
 
-`zen5-cpu` (AMD Ryzen AI 9 HX 470):
+`ryzen-9955hx-cpu` (AMD Ryzen 9 9955HX — manual reference profile):
+
+- [overhead_smoke](ryzen-9955hx-cpu/cpu/overhead_smoke.md) — CPU overhead smoke: ns/op and allocs/op trend (tenferro-rs #2178)
+- [session_matrix](ryzen-9955hx-cpu/cpu/session_matrix.md) — Many small matrices and one-operation batched routes in one CPU session
+
+`zen5-cpu` (AMD Ryzen AI 9 HX 470 — historical):
 
 - [overhead_smoke](zen5-cpu/cpu/overhead_smoke.md) — CPU overhead smoke: ns/op and allocs/op trend (tenferro-rs #2178)
 - [session_matrix](zen5-cpu/cpu/session_matrix.md) — Many small matrices and one-operation batched routes in one CPU session

@@ -75,13 +75,22 @@ _cpu_pinning_cpu_count() {
     }' <<< "${1:-}"
 }
 
-# The node's CPU count: the width a whole-node Slurm allocation must cover.
+# The node's online CPU count: the width a whole-node Slurm allocation must cover.
+# Counting online CPUs (rather than configured/possible CPUs) still refuses any
+# allocation narrower than the whole online node while accepting whole-node
+# allocations when SMT is disabled at runtime (online=0-15, possible=0-31).
 _cpu_pinning_node_cpu_count() {
-    local count=""
-    if command -v nproc >/dev/null 2>&1; then
+    local count="" online_file="${BENCHMARK_SYSFS_CPU:-/sys/devices/system/cpu}/online"
+    if [[ -r "$online_file" ]]; then
+        count="$(_cpu_pinning_cpu_count "$(tr -d '[:space:]' < "$online_file")")"
+    fi
+    if [[ ! "$count" =~ ^[0-9]+$ || "$count" -lt 1 ]] && command -v getconf >/dev/null 2>&1; then
+        count="$(getconf _NPROCESSORS_ONLN 2>/dev/null || true)"
+    fi
+    if [[ ! "$count" =~ ^[0-9]+$ || "$count" -lt 1 ]] && command -v nproc >/dev/null 2>&1; then
         count="$(nproc --all 2>/dev/null || true)"
     fi
-    if [[ ! "$count" =~ ^[0-9]+$ ]] && command -v getconf >/dev/null 2>&1; then
+    if [[ ! "$count" =~ ^[0-9]+$ || "$count" -lt 1 ]] && command -v getconf >/dev/null 2>&1; then
         count="$(getconf _NPROCESSORS_CONF 2>/dev/null || true)"
     fi
     printf '%s\n' "$count"
