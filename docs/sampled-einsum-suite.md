@@ -43,8 +43,8 @@ the plan built (index, kind, row counts, output elements, flops), plus
 `gathered_rows` and `chunks`.
 
 The geometry is measured, not quoted: `benchmark_cpu_sampled_einsum --plan-only`
-prepares the plan and prints its report without executing anything (the plan is
-seconds, the execution is hours at 1000 bitstrings), and `tests/test_sampled_einsum_suite.py`
+prepares the plan and prints its report without executing anything (planning
+takes milliseconds, whereas execution is hours at 1000 bitstrings), and `tests/test_sampled_einsum_suite.py`
 checks every declared row of both suites against it. That check needs the binary,
 so the test builds the planner when it is missing (`cargo build --bin
 benchmark_cpu_sampled_einsum`; the dev profile is enough because it is the plan
@@ -123,16 +123,17 @@ node `n_inputs + k`), so the runner maps it onto the positions
 Because the suite file is the only source of truth, a thread count it does not
 declare records nothing, and that is deliberate:
 
-- `./scripts/run_sampled_einsum.sh 8` runs nothing. The run produced no record,
-  so it exits 1 with `ERROR: cpu/sampled_einsum declares no recorded row at 8
-  threads` — the same failure as any other run that collected nothing. Before
-  #602 the same command ran `n30m14_b10_c64` at 8 threads, which was a
-  measurement the declaration did not name.
-- `./scripts/run_sampled_einsum.sh 1 8` records the t1 rows, prints
-  `No recorded row is declared at 8 threads; nothing to run.` as a warning (and
-  the case list says which thread counts the recorded rows do declare), and
-  finishes: one requested width without a row is a skip, and only a run with no
-  row at all is an error.
+- `./scripts/run_sampled_einsum.sh 8` still builds the release binary and writes
+  `run.yaml` and `run_t8.yaml`, then executes no benchmark cases. Because the
+  run produced no record, it exits 1 with `ERROR: cpu/sampled_einsum declares no
+  recorded row at 8 threads` — the same failure as any other run that collected
+  nothing. Before #602 the same command ran `n30m14_b10_c64` at 8 threads, which
+  was a measurement the declaration did not name.
+- `./scripts/run_sampled_einsum.sh 1 8` records the t1 rows, writes
+  `run_t8.yaml`, prints `No recorded row is declared at 8 threads; nothing to
+  run.` as a warning (after `suite_cases`'s `declared:` line on stderr names the
+  thread counts the recorded rows do declare), and finishes: one requested width
+  without a row is a skip, and only a run with no row at all is an error.
 
 The documented usage is `1 16`, the two widths the suite declares.
 
