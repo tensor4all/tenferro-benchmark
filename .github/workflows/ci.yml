@@ -152,6 +152,26 @@ jobs:
         # record at the pin, or keep the pin at the last measured revision (campaign-toolkit#62).
         run: uv run campaign-check-pin-recorded --pin pins/tenferro-rs.rev --evidence 'result/*/*/*.summary.json' --commit-field tenferro_commit
 
+      - name: Build the sampled-einsum planner for the declaration cross-check
+        # tests/test_sampled_einsum_suite.py checks the declared geometry, the
+        # planned peak and the working set against `benchmark_cpu_sampled_einsum
+        # --plan-only`, so the claim that the declaration cannot drift holds
+        # where it is asserted. `cargo check` above never produces a binary; this
+        # build does, in the dev profile the `cargo test` steps already populated
+        # (the plan is what is checked, not the speed, and `--plan-only` runs in
+        # milliseconds), which is why it costs seconds here instead of a
+        # multi-minute release build.
+        run: cargo build --locked --bin benchmark_cpu_sampled_einsum
+
+      - name: Check the sampled-einsum dominant step fits the suite schema
+        # The emitter has to write `kind: pairs` with the chunk count beside it,
+        # because `geometry.dominant` is closed and enumerates `kind`. A filter
+        # that matches no test still exits 0 with `0 passed`, so require at least
+        # one passing test.
+        run: |
+          cargo test --locked --bin benchmark_cpu_sampled_einsum dominant_step_tests 2>&1 | tee /tmp/sampled-dominant.log
+          grep -qE 'test result: ok\. [1-9][0-9]* passed' /tmp/sampled-dominant.log
+
       - name: Validate results dashboard
         run: uv run python -m unittest tests.test_generate_dashboard tests.test_generate_history tests.test_result_pipeline tests.test_cpu_thread_reports tests.test_publish_runs tests.test_publish_gpu_page tests.test_report_summary_reasons tests.test_regime_policy tests.test_sampled_einsum_suite tests.test_source_contract tests.test_verification_mode_contract tests.test_cpu_suite_arms_doc tests.test_cpu_ops_backend_rename tests.test_cell_corrections
 

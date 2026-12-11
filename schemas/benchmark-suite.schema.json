@@ -1302,7 +1302,7 @@
           }
         },
         "geometry": {
-          "description": "The step geometry of the planned contraction: how many steps the path has, how many of them are pair steps, and the dominant step. The dominant step is the one with the most multiply-adds, as `report().steps` orders and ranks them (`kind` is the step kind the plan built: dense, one_sided, full_product, outer_select, or pairs); `m`, `k`, `n` and `pairs` describe it as a job shape when it is stated in that form (tenferro-rs#2756's per-step histogram, which is stated at the 1000-bitstring point). A row records the geometry the plan actually built, so this is the declaration a run is checked against.",
+          "description": "The step geometry of the planned contraction: how many steps the path has, how many of them are pair steps, and the dominant step. The dominant step is the one with the most multiply-adds, as `report().steps` orders and ranks them (`kind` is the step kind the plan built: dense, one_sided, full_product, outer_select, or pairs — a pair step states its chunk count in `chunks`, not in `kind`); `rows_left`, `rows_right` and `rows` are its configuration row counts as the runner emits them, and `m`, `k`, `n` and `pairs` describe it as a job shape when it is stated in that form (tenferro-rs#2756's per-step histogram, which is stated at the 1000-bitstring point). A row records the geometry the plan actually built — the emitted `dominant` object is an instance of this subschema — so this is the declaration a run is checked against.",
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -1330,6 +1330,7 @@
                   "minimum": 0
                 },
                 "kind": {
+                  "description": "The step kind the plan built. A pair step is `pairs`, with its chunk count in `chunks`; the runner emits the kind alone so this enum is what a declaration and a recorded row both name.",
                   "enum": [
                     "dense",
                     "one_sided",
@@ -1337,6 +1338,26 @@
                     "outer_select",
                     "pairs"
                   ]
+                },
+                "chunks": {
+                  "description": "How many chunks a `pairs` step splits its pairs into (`SampledStepKind::Pairs { chunks }`). Present only when `kind` is `pairs`.",
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rows_left": {
+                  "description": "Configuration rows of the step's left child (1 when it has no configuration axis), as the runner emits it from `report().steps`.",
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rows_right": {
+                  "description": "Configuration rows of the step's right child (1 when it has no configuration axis).",
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rows": {
+                  "description": "Configuration rows of the step's result, `|P_v|` (1 when it has no configuration axis).",
+                  "type": "integer",
+                  "minimum": 1
                 },
                 "out_elements": {
                   "type": "integer",
@@ -1367,7 +1388,7 @@
           }
         },
         "threads": {
-          "description": "The thread counts this row is declared at. The runner collects the row at each requested thread count this list contains, and skips it at the others.",
+          "description": "The host thread counts this row is declared at, for a suite whose runner selects one (cpu/sampled_einsum): the runner collects the row at each requested thread count this list contains, and skips it at the others. A device row does not declare `threads` — no runner selects a host thread count for it, so the key would be a no-op that reads like a measurement setting.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,

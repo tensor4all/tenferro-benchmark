@@ -45,15 +45,28 @@ the plan built (index, kind, row counts, output elements, flops), plus
 The geometry is measured, not quoted: `benchmark_cpu_sampled_einsum --plan-only`
 prepares the plan and prints its report without executing anything (the plan is
 seconds, the execution is hours at 1000 bitstrings), and `tests/test_sampled_einsum_suite.py`
-checks every declared row against it when the binary is built:
+checks every declared row of both suites against it. That check needs the binary,
+so the test builds the planner when it is missing (`cargo build --bin
+benchmark_cpu_sampled_einsum`; the dev profile is enough because it is the plan
+that is checked, not the speed, and `--plan-only` takes milliseconds), and CI
+builds the same binary before the unittest step. Only a machine without a Rust
+toolchain skips the check, which is why "the declaration cannot drift" holds
+where it is asserted rather than only after a local `cargo build --release`:
 
 - 223 steps at every bitstring count (the path is fixed);
 - **11** of them are pair steps at 10 bitstrings, **6** from 100 up;
 - the dominant step by multiply-adds is the same dense step **123** (2^30 output
-elements, 1.37e11 multiply-adds) at every count, because its cost does not
-depend on the sample axis;
-- the memory the plan holds is 16.0 GiB at 10 bitstrings and **24.0 GiB** at 100
-  and 1000 — the 21.89 GiB plan cache next to the 24 GiB bound the issue reports.
+  elements, 1.37e11 multiply-adds) at every count, because its cost does not
+  depend on the sample axis. A dominant step that is a pair step is written as
+  `kind: pairs` with its chunk count beside it in `chunks`, which is what
+  `schemas/benchmark-suite.schema.json` enumerates, so a recorded pair-dominant
+  plan can be matched against its declaration;
+- the memory the plan holds is `peak_gib_planned`: 16.0 GiB at 10 bitstrings and
+  **24.0 GiB** at 100 and 1000 — the 21.89 GiB plan cache next to the 24 GiB
+  bound the issue reports. The check compares that value too, and the GPU rows'
+  `size_elements` against the plan's `peak_elements` (3.2e9 elements at 100 and
+  1000, so the 2^31 of the 10-bitstring plan cannot be passed off as their
+  working set).
 
 The **gathered** side is tenferro-rs#2756's histogram at the 1000-bitstring
 point, quoted as such: pair step **172** gathers **3.4e7 elements per pair over
@@ -103,6 +116,24 @@ more than text notation can name. The exporter's path is SSA (step `k` produces
 node `n_inputs + k`), so the runner maps it onto the positions
 `EinsumOptimize::Path` takes.
 
+### Thread counts the suite does not declare
+
+Because the suite file is the only source of truth, a thread count it does not
+declare records nothing, and that is deliberate:
+
+- `./scripts/run_sampled_einsum.sh 8` runs nothing. The run produced no record,
+  so it exits 1 with `ERROR: cpu/sampled_einsum declares no recorded row at 8
+  threads` — the same failure as any other run that collected nothing. Before
+  #602 the same command ran `n30m14_b10_c64` at 8 threads, which was a
+  measurement the declaration did not name.
+- `./scripts/run_sampled_einsum.sh 1 8` records the t1 rows, prints
+  `No recorded row is declared at 8 threads; nothing to run.` as a warning (and
+  the case list says which thread counts the recorded rows do declare), and
+  finishes: one requested width without a row is a skip, and only a run with no
+  row at all is an error.
+
+The documented usage is `1 16`, the two widths the suite declares.
+
 ## Columns
 
 | column | meaning |
@@ -111,8 +142,9 @@ node `n_inputs + k`), so the runner maps it onto the positions
 | circuit | qubits × cycles |
 | seconds | median of the timed executions |
 | s/sample | seconds divided by the bitstring count |
-| steps | planned step count, its pair steps, and the dominant step (most multiply-adds) with its row counts |
+| steps | planned step count, its pair steps, and the dominant step (most multiply-adds) with its row counts, its chunk count when it is a `pairs` step, its output elements and its multiply-adds |
 | planned/executed peak | the plan's live-temporary high-water mark (`report().peak_elements`) next to what the executor held (`execute_with_stats().peak_elements`) |
+| gathered rows / chunks | `execute_with_stats().gathered_rows` next to `execute_with_stats().chunks`: zero gathered rows is what makes a `gather_free` row really v1, and a v1 page that never showed the counter could not show that |
 | RSS | the process high-water mark (`VmHWM`) |
 | fidelity | `|⟨ref|Y⟩|² / (‖ref‖²‖Y‖²)` against the export's reference |
 
@@ -125,13 +157,20 @@ rather than a sentence in a note.
 `benchmarks/gpu/sampled_einsum.yaml` declares the same circuit on a device: 100
 and 1000 bitstrings on both paths, `steady_state_host_api_plus_device_sync`,
 one warmup and three runs, the plan prepared outside the clock exactly as on the
-host. **No row has been run on a device yet** — tenferro-rs#2675's worklog lists
-CUDA as open (the executor is engine-generic and uploads gather indices, but no
-GPU run happened) — so every row is `declared` with `not run on a device yet` as
-its reason, and the suite declares `verify: {mode: measure_only, reason: …}`
-instead of inventing a tolerance. The first device run turns them into a
-correctness-and-speed pair: the fidelity against the export's `artensor`
-amplitudes next to the time, which is what the issue asks for.
+host. Each row declares the plan's working set as its `size_elements`: 3.2e9
+elements (24 GiB in c64) at 100 and 1000 bitstrings, the figure the host plan
+holds there, which `tests/test_sampled_einsum_suite.py` re-checks against
+`--plan-only` to within 1 %. The rows declare no `threads`: `sampled_einsum.threads`
+is the host thread count a runner selects, and no runner reads it for a device
+row, so a `[1]` there would read as a measurement setting that does nothing (the
+schema says so on the key itself). **No row has been run on a device yet** —
+tenferro-rs#2675's worklog lists CUDA as open (the executor is engine-generic and
+uploads gather indices, but no GPU run happened) — so every row is `declared`
+with `not run on a device yet` as its reason, and the suite declares
+`verify: {mode: measure_only, reason: …}` instead of inventing a tolerance. The
+first device run turns them into a correctness-and-speed pair: the fidelity
+against the export's `artensor` amplitudes next to the time, which is what the
+issue asks for.
 
 The declaration is validated like every other GPU suite
 (`scripts/validate_benchmark_suite.py`, and CI's suite-validation step), so it

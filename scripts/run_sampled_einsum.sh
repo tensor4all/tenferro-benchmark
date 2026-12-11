@@ -26,6 +26,12 @@ set -euo pipefail
 #   e.g. ./scripts/run_sampled_einsum.sh 1 16
 #        ./scripts/run_sampled_einsum.sh 16
 #
+# A thread count the suite does not declare a recorded row at records nothing:
+# `8` alone therefore exits 1 (no row at all, the same as any run that produced
+# no record), while `1 8` records the t1 rows, warns that 8 has nothing to run
+# and finishes. The declaration, not the command line, decides (see
+# docs/sampled-einsum-suite.md, "Thread counts the suite does not declare").
+#
 # Each thread count runs as a fresh Rust process and the counts are looped over
 # sequentially inside one run directory, per AGENTS.md timing discipline. One
 # JSON per (case, thread count) plus the usual run metadata (run.yaml,
@@ -126,43 +132,69 @@ write_run_metadata() {
 # line per problem that is `recorded` (not `declared`) at this thread count, and
 # one `skipped: ...` line on stderr for every declared row, so a declaration
 # that is not collected is visible in the run log instead of silently absent.
+# The case lines are written by the Python below into a temporary file that this
+# function then reads: the caller iterates them with `while read`, so nothing
+# else may reach its stdout — `uv run` prints its own setup lines on a first run
+# in a fresh checkout, and those are not case lines. (The inline Python near the
+# top of this script needs only the standard library and so calls python3
+# directly; this one needs PyYAML from the uv venv.)
 suite_cases() {
     local threads="$1"
-    "${PYTHON[@]}" - "$SUITE_FILE" "$threads" <<'PY'
+    local cases
+    cases="$(mktemp "${TMPDIR:-/tmp}/sampled_einsum_cases.XXXXXX")"
+    "${PYTHON[@]}" - "$SUITE_FILE" "$threads" "$cases" <<'PY'
 import json
 import sys
 
 import yaml
 
-path, threads = sys.argv[1], int(sys.argv[2])
+path, threads, cases_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 with open(path) as fh:
     suite = yaml.safe_load(fh)
-defaults = suite.get("defaults") or {}
-for problem in suite.get("problems") or []:
-    block = problem.get("sampled_einsum") or {}
-    status = block.get("status", "recorded")
-    if status != "recorded":
-        reason = " ".join(str(block.get("not_run_reason", "")).split())
-        print(f"skipped: {problem['id']} ({status}): {reason}", file=sys.stderr)
-        continue
-    declared_threads = block.get("threads")
-    if declared_threads and threads not in declared_threads:
-        continue
-    run = problem.get("run") or defaults.get("run") or {}
-    circuit = block.get("circuit") or {}
-    params = {
-        "fixture": block.get("fixture"),
-        "bitstrings": block["samples"],
-        "dtype": block.get("storage_dtype", "c64"),
-        "execution": block.get("execution", "gather"),
-        "qubits": circuit.get("qubits"),
-        "cycles": circuit.get("cycles"),
-        "threads": threads,
-        "warmups": run.get("warmups", 1),
-        "runs": run.get("runs", 1),
-    }
-    print(f"{problem['id']}\t{json.dumps(params, sort_keys=True)}")
+with open(cases_path, "w") as cases:
+    defaults = suite.get("defaults") or {}
+    declared_thread_counts = set()
+    emitted = 0
+    for problem in suite.get("problems") or []:
+        block = problem.get("sampled_einsum") or {}
+        status = block.get("status", "recorded")
+        if status != "recorded":
+            reason = " ".join(str(block.get("not_run_reason", "")).split())
+            print(f"skipped: {problem['id']} ({status}): {reason}", file=sys.stderr)
+            continue
+        declared_threads = block.get("threads")
+        declared_thread_counts.update(declared_threads or ())
+        if declared_threads and threads not in declared_threads:
+            continue
+        run = problem.get("run") or defaults.get("run") or {}
+        circuit = block.get("circuit") or {}
+        params = {
+            "fixture": block.get("fixture"),
+            "bitstrings": block["samples"],
+            "dtype": block.get("storage_dtype", "c64"),
+            "execution": block.get("execution", "gather"),
+            "qubits": circuit.get("qubits"),
+            "cycles": circuit.get("cycles"),
+            "threads": threads,
+            "warmups": run.get("warmups", 1),
+            "runs": run.get("runs", 1),
+        }
+        print(f"{problem['id']}\t{json.dumps(params, sort_keys=True)}", file=cases)
+        emitted += 1
+    if emitted == 0:
+        # Deliberate, and the reason the caller then has nothing to do at this
+        # width: the declaration decides, so an undeclared thread count records
+        # no row rather than running an unmeasured one
+        # (docs/sampled-einsum-suite.md, "Thread counts the suite does not declare").
+        counts = " ".join(str(count) for count in sorted(declared_thread_counts)) or "none"
+        print(
+            f"declared: no recorded row in {path} declares {threads} threads "
+            f"(recorded rows declare: {counts})",
+            file=sys.stderr,
+        )
 PY
+    cat "$cases"
+    rm -f "$cases"
 }
 
 write_run_metadata "$RUN_YAML"
