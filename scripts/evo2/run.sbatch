@@ -68,64 +68,123 @@ verify_evo2_host() {
     echo "host_cpu: $model"
 }
 
+expand_cpu_list() {
+    local list="$1"
+    local part lo hi cpu
+    local IFS=','
+    for part in $list; do
+        part="${part//[[:space:]]/}"
+        [[ -n "$part" ]] || continue
+        if [[ "$part" == *-* ]]; then
+            lo="${part%-*}"
+            hi="${part#*-}"
+            for (( cpu = lo; cpu <= hi; cpu++ )); do
+                printf '%s\n' "$cpu"
+            done
+        else
+            printf '%s\n' "$part"
+        fi
+    done
+}
+
 verify_evo2_power_state() {
     local sysfs="$EVO2_SYSFS_CPU"
-    local boost_file="$sysfs/cpufreq/boost"
-    if [[ ! -r "$boost_file" ]]; then
-        echo "ERROR: unreadable $boost_file; cannot verify boost=0" >&2
-        return 2
+    local -a online_cpus=()
+    local cpu f val
+
+    if [[ -r "$sysfs/online" ]]; then
+        local online_raw
+        online_raw="$(tr -d '[:space:]' < "$sysfs/online")"
+        if [[ -n "$online_raw" ]]; then
+            while IFS= read -r cpu; do
+                [[ -d "$sysfs/cpu$cpu" ]] && online_cpus+=("$cpu")
+            done < <(expand_cpu_list "$online_raw")
+        fi
     fi
-    local boost
-    boost="$(tr -d '[:space:]' < "$boost_file")"
-    if [[ "$boost" != "0" ]]; then
-        echo "ERROR: $boost_file is '$boost', expected '0' (boost must be disabled)" >&2
+
+    shopt -s nullglob
+    if (( ${#online_cpus[@]} == 0 )); then
+        for f in "$sysfs"/cpu[0-9]*/cpufreq; do
+            cpu="${f#"$sysfs/cpu"}"
+            cpu="${cpu%/cpufreq}"
+            online_cpus+=("$cpu")
+        done
+    fi
+    shopt -u nullglob
+
+    if (( ${#online_cpus[@]} == 0 )); then
+        echo "ERROR: no online CPUs found under $sysfs" >&2
         return 2
     fi
 
-    # Also check per-CPU boost files when the kernel exposes them (amd-pstate).
-    local per_cpu_boost f val
-    shopt -s nullglob
-    for f in "$sysfs"/cpu[0-9]*/cpufreq/boost; do
-        per_cpu_boost="$(tr -d '[:space:]' < "$f")"
-        if [[ "$per_cpu_boost" != "0" ]]; then
-            echo "ERROR: $f is '$per_cpu_boost', expected '0' (boost must be disabled on every CPU)" >&2
-            shopt -u nullglob
-            return 2
+    # Match campaign_toolkit.hostinfo.boost_decision: on evo2 (amd-pstate-epp,
+    # active), whole-host cpufreq/boost can read 1 while every online CPU's
+    # cpuN/cpufreq/boost reads 0. When every online CPU exposes its own boost
+    # file, those decide; otherwise fall back to whole-host cpufreq/boost.
+    local all_per_cpu_present=1
+    for cpu in "${online_cpus[@]}"; do
+        if [[ ! -r "$sysfs/cpu$cpu/cpufreq/boost" ]]; then
+            all_per_cpu_present=0
+            break
         fi
     done
 
-    local freq_files=("$sysfs"/cpu[0-9]*/cpufreq/scaling_max_freq)
-    if (( ${#freq_files[@]} == 0 )); then
-        echo "ERROR: no $sysfs/cpu*/cpufreq/scaling_max_freq files found" >&2
-        shopt -u nullglob
-        return 2
+    local whole_boost=""
+    if [[ -r "$sysfs/cpufreq/boost" ]]; then
+        whole_boost="$(tr -d '[:space:]' < "$sysfs/cpufreq/boost")"
     fi
-    for f in "${freq_files[@]}"; do
+
+    local boost_summary
+    if (( all_per_cpu_present == 1 )); then
+        for cpu in "${online_cpus[@]}"; do
+            f="$sysfs/cpu$cpu/cpufreq/boost"
+            val="$(tr -d '[:space:]' < "$f")"
+            if [[ "$val" != "0" ]]; then
+                echo "ERROR: $f is '$val', expected '0' (boost must be disabled on every online CPU)" >&2
+                return 2
+            fi
+        done
+        boost_summary="boost=0 (per-cpu, ${#online_cpus[@]} CPUs; whole_host=${whole_boost:-n/a})"
+    else
+        local boost_file="$sysfs/cpufreq/boost"
+        if [[ -z "$whole_boost" ]]; then
+            echo "ERROR: unreadable $boost_file and incomplete per-CPU boost files; cannot verify boost=0" >&2
+            return 2
+        fi
+        if [[ "$whole_boost" != "0" ]]; then
+            echo "ERROR: $boost_file is '$whole_boost', expected '0' (boost must be disabled)" >&2
+            return 2
+        fi
+        boost_summary="boost=0 (whole-host)"
+    fi
+
+    for cpu in "${online_cpus[@]}"; do
+        f="$sysfs/cpu$cpu/cpufreq/scaling_max_freq"
+        if [[ ! -r "$f" ]]; then
+            echo "ERROR: unreadable $f; cannot verify scaling_max_freq=$EXPECTED_SCALING_MAX_FREQ" >&2
+            return 2
+        fi
         val="$(tr -d '[:space:]' < "$f")"
         if [[ "$val" != "$EXPECTED_SCALING_MAX_FREQ" ]]; then
             echo "ERROR: $f is '$val', expected '$EXPECTED_SCALING_MAX_FREQ'" >&2
-            shopt -u nullglob
             return 2
         fi
     done
 
-    local gov_files=("$sysfs"/cpu[0-9]*/cpufreq/scaling_governor)
-    if (( ${#gov_files[@]} == 0 )); then
-        echo "ERROR: no $sysfs/cpu*/cpufreq/scaling_governor files found" >&2
-        shopt -u nullglob
-        return 2
-    fi
-    for f in "${gov_files[@]}"; do
+    for cpu in "${online_cpus[@]}"; do
+        f="$sysfs/cpu$cpu/cpufreq/scaling_governor"
+        if [[ ! -r "$f" ]]; then
+            echo "ERROR: unreadable $f; cannot verify scaling_governor=$EXPECTED_GOVERNOR" >&2
+            return 2
+        fi
         val="$(tr -d '[:space:]' < "$f")"
         if [[ "$val" != "$EXPECTED_GOVERNOR" ]]; then
             echo "ERROR: $f is '$val', expected '$EXPECTED_GOVERNOR'" >&2
-            shopt -u nullglob
             return 2
         fi
     done
-    shopt -u nullglob
 
-    echo "power: boost=0 scaling_max_freq=$EXPECTED_SCALING_MAX_FREQ (${#freq_files[@]} CPUs) governor=$EXPECTED_GOVERNOR (${#gov_files[@]} CPUs)"
+    echo "power: $boost_summary scaling_max_freq=$EXPECTED_SCALING_MAX_FREQ (${#online_cpus[@]} CPUs) governor=$EXPECTED_GOVERNOR (${#online_cpus[@]} CPUs)"
 }
 
 wait_for_idle_allocation() {
@@ -236,6 +295,9 @@ main() {
         exit 2
     fi
     timeout "$build_timeout" cargo build --release --no-default-features --features native --bins
+    if [[ "$mode" == "all" || "$mode" == "perf_issues" ]]; then
+        timeout "$build_timeout" ./scripts/run_cpu_followup.sh --prepare-mwe
+    fi
     uv sync --frozen || uv sync
     julia --project=. -e 'import Pkg; Pkg.instantiate(); using OMEinsum'
     echo "build: done wall=$(( $(date +%s) - tb ))s"
