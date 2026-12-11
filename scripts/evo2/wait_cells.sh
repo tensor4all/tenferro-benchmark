@@ -28,13 +28,21 @@
 #   --once             poll once, report, and exit
 #
 # Environment:
-#   EVO2_SACCT              sacct executable (default: sacct)
+#   EVO2_SACCT              sacct executable/command (default: sacct)
+#   EVO2_SSH                ssh target of the cluster (e.g. evo2); when set,
+#                           sacct runs as `ssh $EVO2_SSH sacct`, so the wait
+#                           loop stays on the submitting host
 #   EVO2_WAIT_INTERVAL      seconds between polls (default: 60)
 #   EVO2_WAIT_MAX_MISSES    consecutive polls with no sacct row before a
 #                           pending job is treated as lost (default: 3)
 set -euo pipefail
 
 SACCT="${EVO2_SACCT:-sacct}"
+read -r -a SACCT_CMD <<< "$SACCT"
+(( ${#SACCT_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SACCT is empty" >&2; exit 2; }
+if [[ -n "${EVO2_SSH:-}" ]]; then
+    SACCT_CMD=(ssh "$EVO2_SSH" "${SACCT_CMD[@]}")
+fi
 INTERVAL="${EVO2_WAIT_INTERVAL:-60}"
 MAX_MISSES="${EVO2_WAIT_MAX_MISSES:-3}"
 TIMEOUT=0
@@ -139,7 +147,7 @@ main() {
 
         if (( ${#job_list[@]} > 0 )); then
             local listing
-            if ! listing="$("$SACCT" -j "$(IFS=,; printf '%s' "${job_list[*]}")" -X -n -P \
+            if ! listing="$("${SACCT_CMD[@]}" -j "$(IFS=,; printf '%s' "${job_list[*]}")" -X -n -P \
                     -o JobID,State,ExitCode,Elapsed 2>&1)"; then
                 die "sacct failed for jobs ${job_list[*]}: $listing"
             fi

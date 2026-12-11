@@ -14,7 +14,8 @@ owns the entire machine exclusively, cgroup CPU allocation).
 Do **not** install a GitHub Actions runner, worker slot, or any resident
 process on `evo2`, and do **not** build outside a Slurm allocation: checkout
 sync and Cargo/Python/Julia builds happen inside the job before the idle gate
-and before any timing starts.
+and before any timing starts. Do not submit anything until Slurm is installed
+on `evo2`; until then this directory is preparation and offline tests only.
 
 ### Per cell (default)
 
@@ -32,6 +33,13 @@ worker also fails a `perf` allocation whose `SLURM_JOB_TIME_LIMIT` is above 30
 minutes, so a hand-written `sbatch --partition=perf --time=02:00:00` cannot get
 around the declared budget.
 
+Each cell job resolves its own placement: it reads `Cpus_allowed_list` from its
+own cgroup, runs the idle gate over those CPUs, and only then exports
+`PINNED_PLACEMENT=allocated` (the driver never passes or guesses it). The same
+job verifies `boost=0`, `scaling_max_freq=3000000` and
+`scaling_governor=performance` before and after collection, and exits non-zero
+without recording a run list when any check fails or the allocation is busy.
+
 The declared budget is collection time. The first cell submitted into a run dir
 that has no cell recorded yet also pays the cold in-allocation build
 (`setup_extern_deps`, `cargo build --release`, `uv sync`, julia instantiate);
@@ -43,20 +51,30 @@ the `perf` cap can reduce it, as it does for `fft` at 25 + 10 > 30). The default
 starts with `cpu/einsum` at 1T, so the default run pays the cold build on
 `bench`; a subset that starts with a `perf` cell is paid for the same way.
 
-A worker on `evo` runs the three steps in order:
+A worker on `evo` (the submitting host) runs the three steps in order; the
+jobs run on `evo2` over ssh, so nothing stays resident there:
 
 ```bash
-cd <evo2-repo-path>
+export EVO2_SSH=evo2                                # sbatch/sacct go over ssh
+export EVO2_REPO_DIR=/path/on/evo2/tenferro-benchmark
 scripts/evo2/submit_cells.sh                       # submit; prints the run dir
 scripts/evo2/wait_cells.sh <run-dir>               # wait; one line per cell
 scripts/evo2/aggregate_cells.sh <run-dir>          # render the pages once
 ```
 
+The driver reads the cell table from the local `EVO2_WORKER` and submits
+`EVO2_REMOTE_WORKER` (default: the same path). Set `EVO2_REMOTE_WORKER` when
+the checkout is not at the same path on both hosts. The run dir must be on a
+filesystem both the driver and the compute node see, because each job writes
+its run list there. `EVO2_WORKER`, `EVO2_REMOTE_WORKER` and `EVO2_JOB_PREFIX`
+are also what makes the driver runner-independent: a zen5 batch file that
+prints the same five-column `--list-cells` table uses the same driver,
+manifest and skip logic, with no evo2-specific branch in the driver.
+
 `submit_cells.sh` submits one `sbatch --parsable` per cell (`--exclusive`,
 `--nodes=1 --ntasks=1 --cpus-per-task=32`, `--chdir=<repo>`, the worker as
 `--cell <id>`), into a run dir `$HOME/evo2-runs/<UTC timestamp>` unless
-`--run-dir` is given. The run dir must be on a filesystem the compute node
-sees, because each job writes its run list there. The driver passes
+`--run-dir` is given. The driver passes
 `EVO2_RUN_DIR` and `EVO2_REPO_DIR`, so the job uses this checkout even when the
 driver runs from another directory. It writes `manifest.tsv` (cell, job id,
 partition, time limit, budget) and `cells.tsv` (the table the run used) and

@@ -32,8 +32,17 @@
 # The run dir must be on a filesystem the compute node sees: the job writes
 # `cells/<id>.runs` there for aggregate_cells.sh.
 #
-# It never runs a measurement, never touches data/ or result/, and does not
-# need to run on evo2 itself: `sbatch` has to be the cluster's.
+# It never runs a measurement, never touches data/ or result/. The driver can
+# run on the submitting host: with EVO2_SSH=evo2 it calls
+# `ssh evo2 sbatch ...` (and wait_cells.sh calls `ssh evo2 sacct ...`), so the
+# measurement host only runs the jobs. The repo path and run dir must be
+# visible on the cluster; set EVO2_REPO_DIR/EVO2_REMOTE_WORKER to the cluster's
+# paths if they differ from the driver's.
+#
+# The table is read from the local worker (`--list-cells`); EVO2_REMOTE_WORKER
+# is the path submitted to the cluster (default: the same path). The format
+# does not depend on the runner: a zen5 batch file with the same `--list-cells`
+# table can be used with EVO2_WORKER/EVO2_REMOTE_WORKER/EVO2_JOB_PREFIX.
 #
 # Usage:
 #   scripts/evo2/submit_cells.sh [--run-dir DIR] [--cells id[,id...]] [--list]
@@ -49,6 +58,15 @@
 #
 # Environment:
 #   EVO2_REPO_DIR            repo checkout to submit from (default: this clone)
+#   EVO2_WORKER              local worker whose --list-cells defines the table
+#                            (default: <this dir>/run.sbatch)
+#   EVO2_REMOTE_WORKER       worker path submitted to the cluster (default:
+#                            EVO2_WORKER; set when the driver and the cluster
+#                            see the checkout at different paths)
+#   EVO2_JOB_PREFIX          Slurm job-name prefix (default: tenferro-evo2-)
+#   EVO2_SSH                 ssh target of the cluster (e.g. evo2); when set,
+#                            sbatch runs as `ssh $EVO2_SSH sbatch`
+#   EVO2_SBATCH              sbatch executable/command (default: sbatch)
 #   EVO2_RUN_ROOT            parent of the default run dir (default: $HOME/evo2-runs)
 #   EVO2_CELLS               read the cell table from this TSV file instead of
 #                            the worker (tests and experiments only)
@@ -64,12 +82,19 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="${EVO2_REPO_DIR:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
-WORKER="$SCRIPT_DIR/run.sbatch"
+WORKER="${EVO2_WORKER:-$SCRIPT_DIR/run.sbatch}"
+REMOTE_WORKER="${EVO2_REMOTE_WORKER:-$WORKER}"
+JOB_PREFIX="${EVO2_JOB_PREFIX:-tenferro-evo2-}"
 RUN_ROOT="${EVO2_RUN_ROOT:-$HOME/evo2-runs}"
 PERF_MAX_MINUTES="${EVO2_PERF_MAX_MINUTES:-30}"
 TIME_MARGIN_MINUTES="${EVO2_TIME_MARGIN_MINUTES:-10}"
 BUILD_ALLOWANCE_MINUTES="${EVO2_BUILD_ALLOWANCE_MINUTES:-20}"
 RAW_ONLY="${BENCHMARK_RAW_ONLY:-1}"
+read -r -a SBATCH_CMD <<< "${EVO2_SBATCH:-sbatch}"
+(( ${#SBATCH_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SBATCH is empty" >&2; exit 2; }
+if [[ -n "${EVO2_SSH:-}" ]]; then
+    SBATCH_CMD=(ssh "$EVO2_SSH" "${SBATCH_CMD[@]}")
+fi
 
 for value_name in PERF_MAX_MINUTES TIME_MARGIN_MINUTES BUILD_ALLOWANCE_MINUTES; do
     value="${!value_name}"
@@ -235,7 +260,8 @@ main() {
     fi
 
     if [[ "$dry_run" != "1" ]]; then
-        command -v sbatch >/dev/null 2>&1 || die "sbatch is not on PATH"
+        command -v "${SBATCH_CMD[0]}" >/dev/null 2>&1 \
+            || die "${SBATCH_CMD[0]} is not on PATH (set EVO2_SBATCH or EVO2_SSH)"
     fi
 
     if [[ -z "$run_dir" ]]; then
@@ -296,18 +322,18 @@ main() {
             rm -f "$run_dir/cells/$cell.runs"
         fi
 
-        argv=(sbatch --parsable
+        argv=("${SBATCH_CMD[@]}" --parsable
             --partition="$partition"
             --nodes=1
             --ntasks=1
             --cpus-per-task=32
             --exclusive
             --time="$limit"
-            --job-name="tenferro-evo2-$cell"
+            --job-name="$JOB_PREFIX$cell"
             --chdir="$REPO_DIR"
             --output="$run_dir/logs/$cell.%j.log"
             --export="ALL,BENCHMARK_RAW_ONLY=$RAW_ONLY,EVO2_RUN_DIR=$run_dir,EVO2_REPO_DIR=$REPO_DIR"
-            "$WORKER" --cell "$cell")
+            "$REMOTE_WORKER" --cell "$cell")
 
         if [[ "$dry_run" == "1" ]]; then
             printf 'dry_run:'

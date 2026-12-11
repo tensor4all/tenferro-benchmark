@@ -440,6 +440,50 @@ class SubmitCellsTest(FakeClusterTest):
         self.assertIn("--partition=perf", self.submitted_argv()[1])
         self.assertIn("--time=00:30:00", self.submitted_argv()[1])
 
+    def test_the_driver_can_send_sbatch_and_sacct_over_ssh(self):
+        ssh_calls = self.tmp / "ssh.calls"
+        write_executable(self.bin / "ssh", r"""#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$FAKE_SSH_CALLS"
+host="$1"
+shift
+exec "$@"
+""")
+        extra = {"EVO2_SSH": "evo2", "FAKE_SSH_CALLS": str(ssh_calls)}
+        result = self.run_script(SUBMIT, "--run-dir", str(self.run_dir),
+                                 "--cells", "fast", extra_env=extra)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.manifest_rows()[0][:2], ["fast", "10001"])
+        calls = ssh_calls.read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(call.startswith("evo2 sbatch --parsable") for call in calls), calls)
+
+        self.write_states(["10001 COMPLETED 0:0 00:12:31"])
+        result = self.run_script(WAIT, str(self.run_dir), "--once", extra_env=extra)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = ssh_calls.read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(call.startswith("evo2 sacct -j 10001") for call in calls), calls)
+
+    def test_the_table_worker_and_job_prefix_can_come_from_the_environment(self):
+        worker = self.tmp / "zen5.sbatch"
+        write_executable(
+            worker,
+            '#!/usr/bin/env bash\nprintf "zen5cell\\tfft\\t1 4\\tcpu/fft\\t5\\n"\n',
+        )
+        result = self.run_script(
+            SUBMIT, "--run-dir", str(self.run_dir), "--dry-run", "--cells", "zen5cell",
+            extra_env={
+                "EVO2_CELLS": "",
+                "EVO2_WORKER": str(worker),
+                "EVO2_REMOTE_WORKER": "/cluster/scripts/zen5/run.sbatch",
+                "EVO2_JOB_PREFIX": "tenferro-zen5-",
+            },
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--job-name=tenferro-zen5-zen5cell", result.stdout)
+        self.assertIn("/cluster/scripts/zen5/run.sbatch", result.stdout)
+        self.assertIn("--cell zen5cell", result.stdout)
+        self.assertEqual(self.submitted_argv(), [])
+
 
 class WaitCellsTest(FakeClusterTest):
     MANIFEST = "\n".join(
