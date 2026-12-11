@@ -19,7 +19,8 @@ use num_complex::{Complex32, Complex64};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use tenferro_einsum::{
-    EinsumOptimize, EinsumOptions, EinsumSubscripts, SampleOptions, SampledEinsumPlan, Samples,
+    EinsumOptimize, EinsumOptions, EinsumSubscripts, SampleOptions, SampledEinsumPlan,
+    SampledStepKind, Samples,
 };
 use tenferro_tensor::Tensor;
 
@@ -45,6 +46,10 @@ fn arg(name: &str) -> Option<String> {
     args.iter()
         .position(|a| a == name)
         .and_then(|i| args.get(i + 1).cloned())
+}
+
+fn flag(name: &str) -> bool {
+    std::env::args().any(|a| a == name)
 }
 
 fn param_usize(params: &Value, key: &str) -> Option<usize> {
@@ -130,8 +135,33 @@ fn main() -> Result<()> {
     if !matches!(dtype, "c64" | "c128") {
         return Err(format!("dtype must be c64 or c128, not {dtype}").into());
     }
+    // The executor path the row measures. Only v0 (the gathering composition) is
+    // selectable at this tenferro-rs pin: the gather-free v1 of #2675 shipped its
+    // plan (`sampled/jobs.rs`) but not a public selector, so the suite declares
+    // those rows and never reaches this binary with them. Refusing here keeps a
+    // gather-free row from being silently measured as a gather row.
+    let execution = params
+        .get("execution")
+        .and_then(Value::as_str)
+        .unwrap_or("gather");
+    if execution != "gather" {
+        return Err(format!(
+            "execution {execution} is not selectable at this tenferro-rs pin: \
+             SampledEinsumPlan exposes only the gathering v0 executor (tenferro-rs#2675 v1 \
+             has a plan, not a public path)"
+        )
+        .into());
+    }
+    let qubits = param_usize(&params, "qubits");
+    let cycles = param_usize(&params, "cycles");
     let warmups = param_usize(&params, "warmups").unwrap_or(1);
     let runs = param_usize(&params, "runs").unwrap_or(3).max(1);
+    // `--plan-only` prints what the plan is and exits before running it. The
+    // suite's declared geometry is a statement about the plan, and this is how
+    // it is obtained and re-checked without spending the execution (the
+    // 1000-bitstring plan is the case that matters: at v0's rate the execution
+    // is hours, the plan is seconds).
+    let plan_only = flag("--plan-only");
 
     let export: Export =
         serde_json::from_str(&std::fs::read_to_string(format!("{fixture}/network.json"))?)?;
@@ -180,6 +210,15 @@ fn main() -> Result<()> {
         .unwrap_or(export.bitstrings.len())
         .min(export.bitstrings.len());
     let labels = export.output.clone();
+    if let Some(qubits) = qubits {
+        if qubits != labels.len() {
+            return Err(format!(
+                "qubits {qubits} does not match the export's {} output labels",
+                labels.len()
+            )
+            .into());
+        }
+    }
     let mut values = vec![0usize; n * labels.len()];
     for (s, bits) in export.bitstrings.iter().take(n).enumerate() {
         for (j, c) in bits.chars().enumerate() {
@@ -205,6 +244,76 @@ fn main() -> Result<()> {
     let started = Instant::now();
     let plan = SampledEinsumPlan::prepare(&refs, &subscripts, &samples, &options)?;
     let plan_seconds = started.elapsed().as_secs_f64();
+
+    // The plan's own report: the step geometry the suite declares and the
+    // planned peak. It is a function of the samples, known before anything runs.
+    let report = plan.report();
+    let elem_bytes = if dtype == "c64" { 8.0 } else { 16.0 };
+    let peak_gib_planned = report.peak_elements as f64 * elem_bytes / (1u64 << 30) as f64;
+    let pair_steps = report
+        .steps
+        .iter()
+        .filter(|step| matches!(step.kind, SampledStepKind::Pairs { .. }))
+        .count();
+    // The dominant step is the one with the most multiply-adds; its geometry is
+    // what the suite declares (tenferro-rs#2756's histogram).
+    let dominant = report
+        .steps
+        .iter()
+        .enumerate()
+        .max_by(|(_, a), (_, b)| {
+            a.flops
+                .partial_cmp(&b.flops)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        })
+        .map(|(index, step)| {
+            json!({
+                "step": index,
+                "kind": match step.kind {
+                    SampledStepKind::Dense => "dense".to_string(),
+                    SampledStepKind::OneSided => "one_sided".to_string(),
+                    SampledStepKind::FullProduct => "full_product".to_string(),
+                    SampledStepKind::OuterSelect => "outer_select".to_string(),
+                    SampledStepKind::Pairs { chunks } => format!("pairs/{chunks}_chunks"),
+                    _ => "unknown".to_string(),
+                },
+                "rows_left": step.rows_left,
+                "rows_right": step.rows_right,
+                "rows": step.rows,
+                "out_elements": step.out_elements,
+                "flops": step.flops,
+            })
+        });
+
+    if plan_only {
+        println!(
+            "{}",
+            json!({
+                "case_id": case_id,
+                "fixture": fixture,
+                "execution": execution,
+                "qubits": qubits,
+                "cycles": cycles,
+                "threads": threads,
+                "bitstrings": n,
+                "dtype": dtype,
+                "operands": operands.len(),
+                "labels": export.output.len(),
+                "path_pairs": report.pairs.len(),
+                "steps": report.steps.len(),
+                "pair_steps": pair_steps,
+                "dominant_step": dominant,
+                "plan_seconds": plan_seconds,
+                "total_flops": report.total_flops,
+                "peak_elements": report.peak_elements,
+                "peak_gib_planned": peak_gib_planned,
+                "peak_rss_gib": peak_rss_gib(),
+                "tree_complexity": export.tree_complexity,
+                "plan_only": true,
+            })
+        );
+        return Ok(());
+    }
 
     // Correctness (untimed): the amplitudes against the exporter's reference.
     let amplitude_values = |y: &Tensor| -> Result<Vec<Complex64>> {
@@ -234,23 +343,26 @@ fn main() -> Result<()> {
     }
 
     // Timed: the declared operation, outputs retained until after the clock.
+    // `execute_with_stats` reports the peak the executor actually held and the
+    // rows it gathered, which is the counter that tells v0 from v1.
     for _ in 0..warmups {
         black_box(plan.execute(&refs, &mut engine)?);
     }
     let mut seconds = Vec::with_capacity(runs);
     let mut kept = Vec::with_capacity(runs);
+    let mut stats = None;
     for _ in 0..runs {
         let started = Instant::now();
-        let y = plan.execute(&refs, &mut engine)?;
+        let (y, run_stats) = plan.execute_with_stats(&refs, &mut engine)?;
         let elapsed = started.elapsed().as_secs_f64();
         kept.push(y);
         seconds.push(elapsed);
+        stats = Some(run_stats);
     }
     black_box(&kept);
 
-    let report = plan.report();
-    let elem_bytes = if dtype == "c64" { 8.0 } else { 16.0 };
-    let peak_gib_planned = report.peak_elements as f64 * elem_bytes / (1u64 << 30) as f64;
+    let stats = stats.unwrap_or_default();
+    let peak_gib_executed = stats.peak_elements as f64 * elem_bytes / (1u64 << 30) as f64;
     let mut sorted = seconds.clone();
     sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
     let median = sorted[sorted.len() / 2];
@@ -260,18 +372,28 @@ fn main() -> Result<()> {
         json!({
             "case_id": case_id,
             "fixture": fixture,
+            "execution": execution,
+            "qubits": qubits,
+            "cycles": cycles,
             "threads": threads,
             "bitstrings": n,
             "dtype": dtype,
             "operands": operands.len(),
             "labels": export.output.len(),
             "path_pairs": report.pairs.len(),
+            "steps": report.steps.len(),
+            "pair_steps": pair_steps,
+            "dominant_step": dominant,
             "plan_seconds": plan_seconds,
             "seconds": seconds,
             "median_seconds": median,
             "total_flops": report.total_flops,
             "peak_elements": report.peak_elements,
             "peak_gib_planned": peak_gib_planned,
+            "executed_peak_elements": stats.peak_elements,
+            "executed_peak_gib": peak_gib_executed,
+            "gathered_rows": stats.gathered_rows,
+            "chunks": stats.chunks,
             "peak_rss_gib": peak_rss_gib(),
             "fidelity": fidelity,
             "max_rel_diff": max_rel_diff,

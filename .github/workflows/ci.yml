@@ -87,6 +87,8 @@ jobs:
             benchmarks/cpu/overhead_smoke.yaml \
             benchmarks/cpu/perf_issues.yaml \
             benchmarks/cpu/libtorch_reference.yaml \
+            benchmarks/cpu/sampled_einsum.yaml \
+            benchmarks/gpu/sampled_einsum.yaml \
             benchmarks/gpu/dense.yaml \
             benchmarks/gpu/dense_throughput.yaml \
             benchmarks/gpu/einsum.yaml \
@@ -151,7 +153,7 @@ jobs:
         run: uv run campaign-check-pin-recorded --pin pins/tenferro-rs.rev --evidence 'result/*/*/*.summary.json' --commit-field tenferro_commit
 
       - name: Validate results dashboard
-        run: uv run python -m unittest tests.test_generate_dashboard tests.test_generate_history tests.test_result_pipeline tests.test_cpu_thread_reports tests.test_publish_runs tests.test_publish_gpu_page tests.test_report_summary_reasons tests.test_regime_policy tests.test_source_contract tests.test_verification_mode_contract tests.test_cpu_suite_arms_doc tests.test_cpu_ops_backend_rename tests.test_cell_corrections
+        run: uv run python -m unittest tests.test_generate_dashboard tests.test_generate_history tests.test_result_pipeline tests.test_cpu_thread_reports tests.test_publish_runs tests.test_publish_gpu_page tests.test_report_summary_reasons tests.test_regime_policy tests.test_sampled_einsum_suite tests.test_source_contract tests.test_verification_mode_contract tests.test_cpu_suite_arms_doc tests.test_cpu_ops_backend_rename tests.test_cell_corrections
 
       - name: Validate the linalg AD verification modes
         run: uv run python -m unittest tests.test_linalg_ad_verify_modes
