@@ -232,6 +232,18 @@ class CliTest(unittest.TestCase):
         with mock.patch('sys.stderr'):
             self.assertEqual(runtime_cache.main(['status', '--sha256', 'nope']), 1)
 
+    def test_a_malformed_digest_is_fatal_for_the_probe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'output'
+            output.write_text('')
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                code = runtime_cache.main(
+                    ['probe', '--sha256', 'not-a-digest', '--github-output', str(output)])
+            self.assertEqual(code, 1)
+            self.assertIn('not a sha256 digest', stderr.getvalue())
+            self.assertEqual(output.read_text(), '')
+
     def test_lookup_prints_bare_state_on_stdout_and_human_line_on_stderr(self):
         with tempfile.TemporaryDirectory() as directory:
             mount = Path(directory) / 'volume'
@@ -274,19 +286,56 @@ class RestoreWiringTest(unittest.TestCase):
         self.assertIn('!= hit', assemble)
         self.assertIn('runtime_cache.py store --sha256 "$GPU_RUNTIME_SHA256" || true', script)
 
-    def test_the_runtime_transfer_is_skipped_exactly_on_a_cache_hit(self):
+    def test_the_probe_step_executes_and_writes_the_output_the_transfer_reads(self):
         workflow = yaml.safe_load(
             (ROOT / '.github/workflows/benchmark-runpod-gpu.yml').read_text())
         steps = workflow['jobs']['run-gpu-benchmark']['steps']
         probe = next(step for step in steps if step.get('id') == 'runtime_cache')
-        self.assertIn('runtime_cache.py probe', probe['run'])
-        self.assertIn('$GITHUB_OUTPUT', probe['run'])
         transfer = next(step for step in steps
                         if step.get('name') == 'Transfer prepared runtime from hosted runner')
-        self.assertEqual(transfer['if'], "steps.runtime_cache.outputs.hit != 'true'")
         restore = next(step for step in steps
                        if step.get('name') == 'Verify and extract prepared runtime')
+        self.assertEqual(transfer['if'], "steps.runtime_cache.outputs.hit != 'true'")
         self.assertEqual(restore['run'], 'bash scripts/ci/restore_gpu_environment.sh')
+
+        # Execute the workflow's own probe shell, with a python3 shim that only
+        # pins --mount to a temporary volume. The step still writes the output
+        # that the transfer condition above reads, so a reworded step that stops
+        # writing hit= fails here rather than only in a YAML string check.
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory) / 'work'
+            bin_dir = workdir / 'bin'
+            bin_dir.mkdir(parents=True)
+            shim = bin_dir / 'python3'
+            shim.write_text(
+                f'#!{sys.executable}\n'
+                'import os, runpy, sys\n'
+                'script, rest = sys.argv[1], sys.argv[2:]\n'
+                'sys.argv = [script, *rest, "--mount", os.environ["STUB_CACHE_MOUNT"]]\n'
+                'runpy.run_path(script, run_name="__main__")\n',
+                encoding='utf-8',
+            )
+            shim.chmod(0o755)
+            for state in ('hit', 'miss'):
+                with self.subTest(state=state):
+                    mount = Path(directory) / state
+                    mount.mkdir()
+                    if state == 'hit':
+                        write_bundle(mount / 'runtime' / SHA_A)
+                    output = Path(directory) / f'output-{state}'
+                    output.write_text('')
+                    env = os.environ.copy()
+                    env['GPU_RUNTIME_SHA256'] = SHA_A
+                    env['GITHUB_OUTPUT'] = str(output)
+                    env['STUB_CACHE_MOUNT'] = str(mount)
+                    env['PATH'] = f'{bin_dir}:{env.get("PATH", "")}'
+                    result = subprocess.run(
+                        ['bash', '-c', probe['run']], cwd=ROOT, env=env,
+                        text=True, capture_output=True, check=False)
+                    self.assertEqual(result.returncode, 0, msg=result.stderr)
+                    self.assertEqual(output.read_text(),
+                                     f'hit={"true" if state == "hit" else "false"}\n'
+                                     f'status={state}\n')
 
 
 class RestoreExecutionTest(unittest.TestCase):

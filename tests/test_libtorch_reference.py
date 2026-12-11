@@ -106,6 +106,50 @@ class LibTorchReferencePlanTest(unittest.TestCase):
         for gate in gates.values():
             self.assertFalse(gate["blocking"])
 
+    def test_collect_carries_the_validation_kind_into_the_rows(self):
+        case = {
+            "id": "empty_alloc_f64_n4",
+            "op": "empty_alloc",
+            "libtorch_op": "empty",
+            "at_op": "empty",
+            "n": 4,
+            "arms": ["libtorch-cpp"],
+        }
+        document = {
+            "correctness_status": "passed",
+            "validation_kind": "metadata",
+            "max_rel_error": 0.0,
+            "samples": [{"elapsed_ns": 1000, "iterations": 10}],
+        }
+        with mock.patch.object(self.module, "run_one", return_value=document), \
+                mock.patch.object(self.module, "print"):
+            records = self.module.collect(
+                [case], Path("rust"), Path("cpp"), {},
+                cpu=None, rounds=1, warmups=0, samples=1, target_ns=1000,
+            )
+        self.assertEqual(records[0]["validation_kind"], "metadata")
+        rows = self.module.aggregate(records)
+        self.assertEqual(rows[0]["validation_kind"], "metadata")
+        ratio = self.module.ratio_rows(rows)
+        self.assertEqual(ratio[0]["validation_kind"], "metadata")
+
+    def test_a_blocking_gate_above_target_is_a_failure(self):
+        row = {"case_id": "dot_general_into_f64_n4", "ratio": 2.0}
+        self.assertEqual(self.module.blocking_gate_failures(self.module.gate_rows([row])), [])
+        blocking_gate = {
+            "case_id": "dot_general_into_f64_n4",
+            "op": "dot_general_into",
+            "n": 4,
+            "max_ratio": 1.5,
+            "blocking": True,
+        }
+        with mock.patch.object(self.module, "REPORT_ONLY_GATES", (blocking_gate,)):
+            gates = self.module.gate_rows([row])
+        self.assertEqual(gates[0]["note"], self.module.GATE_BLOCKING_NOTE)
+        failures = self.module.blocking_gate_failures(gates)
+        self.assertEqual([gate["case_id"] for gate in failures],
+                         ["dot_general_into_f64_n4"])
+
     def test_ratio_is_tenferro_over_libtorch(self):
         rows = [
             {
@@ -150,6 +194,7 @@ class LibTorchReferencePlanTest(unittest.TestCase):
         report = self.module.render_report(ratio, gates, host, metadata, ROOT / "run")
         self.assertIn("| 4 | 1500.0 | 750.0 | 2.00× | 18 |", report)
         self.assertIn("report-only", report)
+        self.assertIn("tenferro-rs is column-major and ATen is row-major", report)
 
     def test_reference_only_row_has_no_ratio(self):
         rows = [
@@ -162,6 +207,7 @@ class LibTorchReferencePlanTest(unittest.TestCase):
                 "n": 4,
                 "samples": 18,
                 "median_ns": 900.0,
+                "validation_kind": "metadata",
             }
         ]
         ratio = self.module.ratio_rows(rows)
@@ -169,6 +215,38 @@ class LibTorchReferencePlanTest(unittest.TestCase):
         self.assertIsNone(ratio[0]["tenferro_ns"])
         self.assertIsNone(ratio[0]["ratio"])
         self.assertEqual(ratio[0]["libtorch_ns"], 900.0)
+        self.assertEqual(ratio[0]["validation_kind"], "metadata")
+        host = {
+            "hostname": "h",
+            "cpu_model": "cpu",
+            "scaling_governors": ["powersave"],
+            "scaling_drivers": ["intel_pstate"],
+            "boost": "disabled",
+        }
+        metadata = {
+            "cpu": 0,
+            "tenferro_commit": "a",
+            "torch_version": "b",
+            "samples_per_process": 9,
+            "rounds": 2,
+        }
+        report = self.module.render_report(
+            ratio, self.module.gate_rows(ratio), host, metadata, ROOT / "run")
+        self.assertIn("| LibTorch validation |", report)
+        self.assertIn("| metadata |", report)
+
+
+class CmakeDiscoveryTest(unittest.TestCase):
+    def test_missing_cmake_is_a_run_error_not_an_omission(self):
+        import tempfile
+
+        module = load_script()
+        with tempfile.TemporaryDirectory() as directory:
+            with mock.patch.object(module.shutil, "which", return_value=None), \
+                    mock.patch.object(module, "ROOT", Path(directory)):
+                with self.assertRaises(module.RunError) as caught:
+                    module.find_cmake()
+        self.assertNotIsInstance(caught.exception, module.LibTorchUnavailable)
 
 
 class TorchDirPrecedenceTest(unittest.TestCase):
