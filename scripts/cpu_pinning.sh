@@ -40,6 +40,16 @@
 #
 # BENCHMARK_CPU_AFFINITY overrides the measured mask for diagnostics only; the
 # override is recorded, and a run that sets it is not a publication run.
+#
+# PINNED_PLACEMENT selects who assigns the measured CPU set (matching
+# colmat-benchmark's pinned.sh):
+#   - declared (default): pin each row with `taskset -pc <measured>` from
+#     benchmarks/cpu_pinning_rows.tsv.
+#   - allocated: keep Slurm's cgroup CPU allocation (requires SLURM_JOB_ID,
+#     never calls taskset, refuses BENCHMARK_CPU_AFFINITY). Records
+#     BENCHMARK_CPU_PINNING=slurm, BENCHMARK_CPU_PLACEMENT=allocated, and
+#     exports Cpus_allowed_list from /proc/self/status as
+#     BENCHMARK_MEASURED_CPUS so the idle gate watches the allocated CPUs.
 
 CPU_PINNING_ROWS="${CPU_PINNING_ROWS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/benchmarks/cpu_pinning_rows.tsv}"
 
@@ -116,6 +126,7 @@ apply_cpu_affinity() {
     local threads="${1:?threads required}"
     local profile="${BENCHMARK_TARGET_PROFILE:-}"
     local mask observer status=0
+    local placement="${PINNED_PLACEMENT:-declared}"
     [[ -n "$profile" ]] || return 0
     mask="$(cpu_pinning_measured_mask "$profile" "$threads")" || status=$?
     if (( status != 0 )); then
@@ -124,33 +135,63 @@ apply_cpu_affinity() {
         fi
         return 1
     fi
-    unset BENCHMARK_CPU_PINNING BENCHMARK_MEASURED_CPUS BENCHMARK_OBSERVER_CPUS BENCHMARK_CPU_AFFINITY_OVERRIDE
+    unset BENCHMARK_CPU_PINNING BENCHMARK_CPU_PLACEMENT BENCHMARK_MEASURED_CPUS BENCHMARK_OBSERVER_CPUS BENCHMARK_CPU_AFFINITY_OVERRIDE
     [[ -n "$mask" ]] || return 0
     observer="$(cpu_pinning_observer_mask "$profile" "$threads")"
-    if [[ -n "${BENCHMARK_CPU_AFFINITY:-}" ]]; then
-        export BENCHMARK_CPU_AFFINITY_OVERRIDE="$mask"
-        mask="$BENCHMARK_CPU_AFFINITY"
-        echo "WARNING: BENCHMARK_CPU_AFFINITY=$mask overrides the $profile row for $threads threads; diagnostics only." >&2
-    fi
-    if ! command -v taskset >/dev/null 2>&1; then
-        echo "ERROR: taskset is required to pin $profile rows (util-linux)." >&2
-        return 1
-    fi
-    taskset -pc "$mask" "$$" >/dev/null || {
-        echo "ERROR: could not pin the runner to CPUs $mask (cgroup/cpuset too narrow?)." >&2
-        return 1
-    }
-    if [[ -n "$observer" ]]; then
-        if [[ "${BENCHMARK_OBSERVER_FOLLOW:-0}" == "1" ]]; then
-            cpu_pinning_move_ancestors "$observer"
-        fi
-        if [[ -n "${BENCHMARK_OBSERVER_HANDSHAKE:-}" ]]; then
-            cpu_pinning_handshake "$BENCHMARK_OBSERVER_HANDSHAKE" "$observer" || return 1
-        fi
-    elif [[ "${BENCHMARK_OBSERVER_FOLLOW:-0}" == "1" || -n "${BENCHMARK_OBSERVER_HANDSHAKE:-}" ]]; then
-        echo "WARNING: $profile $threads threads declares no observer CPUs; nothing to move." >&2
-    fi
-    export BENCHMARK_CPU_PINNING=taskset
-    export BENCHMARK_MEASURED_CPUS="$mask"
-    export BENCHMARK_OBSERVER_CPUS="$observer"
+    case "$placement" in
+        declared)
+            if [[ -n "${BENCHMARK_CPU_AFFINITY:-}" ]]; then
+                export BENCHMARK_CPU_AFFINITY_OVERRIDE="$mask"
+                mask="$BENCHMARK_CPU_AFFINITY"
+                echo "WARNING: BENCHMARK_CPU_AFFINITY=$mask overrides the $profile row for $threads threads; diagnostics only." >&2
+            fi
+            if ! command -v taskset >/dev/null 2>&1; then
+                echo "ERROR: taskset is required to pin $profile rows (util-linux)." >&2
+                return 1
+            fi
+            taskset -pc "$mask" "$$" >/dev/null || {
+                echo "ERROR: could not pin the runner to CPUs $mask (cgroup/cpuset too narrow?)." >&2
+                return 1
+            }
+            if [[ -n "$observer" ]]; then
+                if [[ "${BENCHMARK_OBSERVER_FOLLOW:-0}" == "1" ]]; then
+                    cpu_pinning_move_ancestors "$observer"
+                fi
+                if [[ -n "${BENCHMARK_OBSERVER_HANDSHAKE:-}" ]]; then
+                    cpu_pinning_handshake "$BENCHMARK_OBSERVER_HANDSHAKE" "$observer" || return 1
+                fi
+            elif [[ "${BENCHMARK_OBSERVER_FOLLOW:-0}" == "1" || -n "${BENCHMARK_OBSERVER_HANDSHAKE:-}" ]]; then
+                echo "WARNING: $profile $threads threads declares no observer CPUs; nothing to move." >&2
+            fi
+            export BENCHMARK_CPU_PINNING=taskset
+            export BENCHMARK_CPU_PLACEMENT=declared
+            export BENCHMARK_MEASURED_CPUS="$mask"
+            export BENCHMARK_OBSERVER_CPUS="$observer"
+            ;;
+        allocated)
+            if [[ -z "${SLURM_JOB_ID:-}" ]]; then
+                echo "ERROR: PINNED_PLACEMENT=allocated requires a Slurm job (SLURM_JOB_ID unset); refusing to run." >&2
+                return 2
+            fi
+            if [[ -n "${BENCHMARK_CPU_AFFINITY:-}" ]]; then
+                echo "ERROR: PINNED_PLACEMENT=allocated cannot be combined with BENCHMARK_CPU_AFFINITY." >&2
+                return 2
+            fi
+            local proc_status="${BENCHMARK_PROC_STATUS:-/proc/self/status}"
+            local allowed
+            allowed="$(awk -F':[\t ]*' '/^Cpus_allowed_list:/ {print $2}' "$proc_status" 2>/dev/null || true)"
+            if [[ -z "$allowed" ]]; then
+                echo "ERROR: PINNED_PLACEMENT=allocated could not read Cpus_allowed_list from $proc_status." >&2
+                return 2
+            fi
+            export BENCHMARK_CPU_PINNING=slurm
+            export BENCHMARK_CPU_PLACEMENT=allocated
+            export BENCHMARK_MEASURED_CPUS="$allowed"
+            export BENCHMARK_OBSERVER_CPUS=""
+            ;;
+        *)
+            echo "ERROR: PINNED_PLACEMENT=$placement is neither 'declared' nor 'allocated'." >&2
+            return 2
+            ;;
+    esac
 }

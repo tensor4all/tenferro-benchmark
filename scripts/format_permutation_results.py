@@ -192,6 +192,20 @@ def pinning_section(run_metadata: dict[str, Any] | None) -> list[str]:
             "the run's `run_t<N>.yaml`: " + "; ".join(details) + ".",
             "",
         ]
+    if pinning == "slurm":
+        details = [
+            f"allocated CPUs `{affinity.get('measured_cpus') or affinity.get('requested_measured_cpus') or 'unrecorded'}`",
+            f"placement `{affinity.get('placement') or 'allocated'}`",
+        ]
+        if affinity.get("l3_domains"):
+            details.append("L3 domains " + ", ".join(f"`{domain}`" for domain in affinity["l3_domains"]))
+        if affinity.get("thread_budget"):
+            details.append(f"thread budget `{affinity['thread_budget']}`")
+        return [
+            "CPU placement came from the Slurm job's cgroup allocation (`PINNED_PLACEMENT=allocated`), "
+            "recorded in the run's `run_t<N>.yaml`: " + "; ".join(details) + ".",
+            "",
+        ]
     if pinning == "none":
         return [
             "Thread counts are controlled via `RAYON_NUM_THREADS` / `OMP_NUM_THREADS` / "

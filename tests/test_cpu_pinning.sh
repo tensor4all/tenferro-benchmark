@@ -28,6 +28,14 @@ expect "$(cpu_pinning_measured_mask ryzen-9955hx-cpu 8)" "0-7" "9955HX 8T measur
 for threads in 1 4 8; do
     expect "$(cpu_pinning_observer_mask ryzen-9955hx-cpu "$threads")" "8-15,24-31" "9955HX ${threads}T observer"
 done
+expect "$(cpu_pinning_measured_mask evo2-zen5-16c 1)" "0" "evo2 1T measured"
+expect "$(cpu_pinning_measured_mask evo2-zen5-16c 4)" "0-3" "evo2 4T measured"
+expect "$(cpu_pinning_measured_mask evo2-zen5-16c 8)" "0-7" "evo2 8T measured"
+expect "$(cpu_pinning_measured_mask evo2-zen5-16c 16)" "0-15" "evo2 16T measured"
+expect "$(cpu_pinning_observer_mask evo2-zen5-16c 1)" "1-15,17-31" "evo2 1T observer"
+expect "$(cpu_pinning_observer_mask evo2-zen5-16c 4)" "4-15,20-31" "evo2 4T observer"
+expect "$(cpu_pinning_observer_mask evo2-zen5-16c 8)" "8-15,24-31" "evo2 8T observer"
+expect "$(cpu_pinning_observer_mask evo2-zen5-16c 16)" "" "evo2 16T observer"
 expect "$(cpu_pinning_measured_mask amd-cpu 4)" "" "amd-cpu is unpinned"
 expect "$(cpu_pinning_measured_mask mac-cpu 1)" "" "mac-cpu is unpinned"
 status=0
@@ -36,6 +44,9 @@ expect "$status" "2" "unknown zen5-cpu row"
 status=0
 cpu_pinning_measured_mask zen2-cpu 16 >/dev/null || status=$?
 expect "$status" "2" "unknown zen2-cpu row"
+status=0
+cpu_pinning_measured_mask evo2-zen5-16c 2 >/dev/null || status=$?
+expect "$status" "2" "unknown evo2-zen5-16c row"
 
 # The mask set for a row is disjoint from its observer and never shares an SMT sibling.
 disjoint() {
@@ -61,6 +72,10 @@ for threads in 1 4 8 64; do
     disjoint "$(cpu_pinning_measured_mask zen2-cpu "$threads")" "$(cpu_pinning_observer_mask zen2-cpu "$threads")" 64 \
         || fail "zen2 $threads-thread masks overlap"
 done
+for threads in 1 4 8 16; do
+    disjoint "$(cpu_pinning_measured_mask evo2-zen5-16c "$threads")" "$(cpu_pinning_observer_mask evo2-zen5-16c "$threads")" 16 \
+        || fail "evo2 $threads-thread masks overlap"
+done
 
 if command -v taskset >/dev/null 2>&1 && [[ "$(nproc --all)" -ge 12 ]]; then
     (
@@ -84,6 +99,24 @@ if command -v taskset >/dev/null 2>&1 && [[ "$(nproc --all)" -ge 12 ]]; then
         expect "$(taskset -pc $$ | sed 's/.*: //')" "$before" "amd-cpu affinity must not change"
         expect "${BENCHMARK_MEASURED_CPUS:-}" "" "amd-cpu records no pinning"
     )
+    (
+        export BENCHMARK_TARGET_PROFILE=evo2-zen5-16c
+        export PINNED_PLACEMENT=allocated
+        unset SLURM_JOB_ID
+        source "$ROOT_DIR/scripts/thread_env.sh"
+        status=0
+        configure_cpu_thread_env 4 2>/dev/null || status=$?
+        expect "$status" "2" "PINNED_PLACEMENT=allocated refused outside Slurm"
+
+        export SLURM_JOB_ID=999
+        before="$(taskset -pc $$ | sed 's/.*: //')"
+        configure_cpu_thread_env 4
+        expect "$(taskset -pc $$ | sed 's/.*: //')" "$before" "allocated placement does not call taskset"
+        expect "$BENCHMARK_CPU_PINNING" "slurm" "allocated pinning kind"
+        expect "$BENCHMARK_CPU_PLACEMENT" "allocated" "allocated placement label"
+        expect "$BENCHMARK_OBSERVER_CPUS" "" "allocated observer is empty"
+        [[ -n "$BENCHMARK_MEASURED_CPUS" ]] || fail "allocated placement must export Cpus_allowed_list"
+    )
 fi
 
 # Run metadata records what the measured process actually had.
@@ -97,5 +130,14 @@ assert a["pinning"] == "taskset" and a["requested_measured_cpus"] == "4-11", a
 assert a["observer_cpus"] == "0-3,12-15" and a["thread_budget"] == "8", a
 for key in ("measured_cpus", "l3_domains", "cpu_boost", "scaling_governor"):
     assert key in a, key
+PY
+OUT_ALLOC="$(cd "$ROOT_DIR/scripts" && BENCHMARK_CPU_PINNING=slurm BENCHMARK_CPU_PLACEMENT=allocated \
+    BENCHMARK_MEASURED_CPUS=0-31 BENCHMARK_OBSERVER_CPUS="" RAYON_NUM_THREADS=8 \
+    uv run python -c 'import collect_run_metadata as c, json; print(json.dumps(c.collect_affinity()))')"
+uv run python - "$OUT_ALLOC" <<'PY'
+import json, sys
+a = json.loads(sys.argv[1])
+assert a["pinning"] == "slurm" and a["placement"] == "allocated", a
+assert a["requested_measured_cpus"] == "0-31" and a["thread_budget"] == "8", a
 PY
 echo "PASS: CPU pinning tables, per-row taskset, and affinity metadata"

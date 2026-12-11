@@ -107,7 +107,15 @@ MAINTAINED: set[tuple[str, str]] = {
     ("nvidia-gpu", "gpu/structural"),
 }
 
-PROFILE_ORDER = ["nvidia-gpu", "ryzen-9955hx-cpu", "zen5-cpu", "zen2-cpu", "mac-cpu", "amd-cpu"]
+PROFILE_ORDER = [
+    "nvidia-gpu",
+    "ryzen-9955hx-cpu",
+    "evo2-zen5-16c",
+    "zen5-cpu",
+    "zen2-cpu",
+    "mac-cpu",
+    "amd-cpu",
+]
 
 # Retired profiles keep their files under result/ and in git history, but are
 # never discovered, generated or linked, not even with --all-profiles.
@@ -148,6 +156,7 @@ PROFILE_FAMILY = {
     "mac-cpu": "cpu",
     "amd-cpu": "cpu",
     "zen5-cpu": "cpu",
+    "evo2-zen5-16c": "cpu",
 }
 # Hardware labels for the GPU and legacy profiles, which have no toolkit profile.
 LOCAL_PROFILE_LABEL = {

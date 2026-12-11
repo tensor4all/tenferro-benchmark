@@ -64,6 +64,11 @@ ENV_KEYS = (
     "BENCH_RUNS",
     "BENCH_WARMUPS",
     "USE_CUDA",
+    "PINNED_PLACEMENT",
+    "SLURM_JOB_ID",
+    "SLURM_JOB_PARTITION",
+    "SLURM_CPUS_PER_TASK",
+    "SLURM_JOB_CPUS_PER_NODE",
 )
 
 
@@ -152,6 +157,21 @@ def non_empty_or_none(value: str | None) -> str | None:
 SYSFS_CPU = Path("/sys/devices/system/cpu")
 
 
+def parse_cpu_list(text: str) -> list[int]:
+    """Parse a taskset-style CPU list such as ``0-3,12-15`` into CPU ids."""
+    cpus: list[int] = []
+    for part in text.strip().split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            lo, hi = part.split("-", 1)
+            cpus.extend(range(int(lo), int(hi) + 1))
+        else:
+            cpus.append(int(part))
+    return cpus
+
+
 def format_cpu_list(cpus: Iterable[int]) -> str:
     """Format CPU ids as a taskset-style list: ``0-3,12-15``."""
     ordered = sorted(set(cpus))
@@ -202,6 +222,9 @@ def collect_affinity(sysfs: Path = SYSFS_CPU) -> dict[str, Any]:
         "override_of": os.environ.get("BENCHMARK_CPU_AFFINITY_OVERRIDE"),
         "thread_budget": os.environ.get("RAYON_NUM_THREADS") or os.environ.get("OMP_NUM_THREADS"),
     }
+    placement = os.environ.get("BENCHMARK_CPU_PLACEMENT") or os.environ.get("PINNED_PLACEMENT")
+    if placement in ("declared", "allocated"):
+        affinity["placement"] = placement
     measured: list[int] | None = None
     if hasattr(os, "sched_getaffinity"):
         measured = sorted(os.sched_getaffinity(0))
@@ -210,8 +233,29 @@ def collect_affinity(sysfs: Path = SYSFS_CPU) -> dict[str, Any]:
         affinity["measured_cpus"] = None
     affinity["l3_domains"] = collect_cache_domains(sysfs) or None
     # `cpufreq/boost` is 1 when frequency boost is allowed, 0 when disabled.
+    # Match campaign_toolkit.hostinfo.boost_decision: when every online CPU
+    # exposes its own `cpuN/cpufreq/boost`, those decide (on evo2's
+    # amd-pstate-epp, whole-host `cpufreq/boost` can read 1 while every online
+    # CPU reads 0).
     boost = read_sysfs(sysfs / "cpufreq" / "boost")
-    affinity["cpu_boost"] = {"1": "enabled", "0": "disabled"}.get(boost or "", boost)
+    per_cpu_boost: list[str] | None = None
+    online_text = read_sysfs(sysfs / "online")
+    if online_text:
+        try:
+            online_ids = [
+                cpu for cpu in parse_cpu_list(online_text)
+                if (sysfs / f"cpu{cpu}").is_dir()
+            ]
+        except ValueError:
+            online_ids = []
+        if online_ids:
+            vals = [read_sysfs(sysfs / f"cpu{cpu}" / "cpufreq" / "boost") for cpu in online_ids]
+            if all(v is not None for v in vals):
+                per_cpu_boost = [v for v in vals if v is not None]
+    if per_cpu_boost is not None:
+        affinity["cpu_boost"] = "disabled" if all(v == "0" for v in per_cpu_boost) else "enabled"
+    else:
+        affinity["cpu_boost"] = {"1": "enabled", "0": "disabled"}.get(boost or "", boost)
     first = measured[0] if measured else None
     affinity["scaling_governor"] = (
         read_sysfs(sysfs / f"cpu{first}" / "cpufreq" / "scaling_governor") if first is not None else None

@@ -265,6 +265,7 @@ class DashboardTests(unittest.TestCase):
     def test_library_profile_supplies_labels_and_latest_profiles(self):
         self.assertEqual(dashboard.LATEST_PROFILES, ("ryzen-9955hx-cpu", "nvidia-gpu"))
         self.assertEqual(dashboard.profile_label("ryzen-9955hx-cpu"), "AMD Ryzen 9 9955HX")
+        self.assertEqual(dashboard.profile_label("evo2-zen5-16c"), "AMD Ryzen AI MAX+ 395")
         self.assertEqual(dashboard.profile_label("zen5-cpu"), "AMD Ryzen AI 9 HX 470")
         self.assertEqual(dashboard.profile_label("zen2-cpu"), "AMD EPYC 7702P")
         # GPU and legacy labels stay local.

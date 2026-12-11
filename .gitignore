@@ -220,6 +220,7 @@ data/results/*
 !data/results/zen5-cpu/
 !data/results/zen2-cpu/
 !data/results/ryzen-9955hx-cpu/
+!data/results/evo2-zen5-16c/
 !data/results/**/*.log
 data/results/**/build*.log
 data/results/**/cargo*.log

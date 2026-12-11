@@ -138,6 +138,7 @@ nightly CPU workflows). It never gates. Its rows reuse the `cpu/perf_issues`
 Use target profiles to keep latest reports for multiple hardware classes:
 
 - `ryzen-9955hx-cpu` (latest CPU profile: AMD Ryzen 9 9955HX, manually collected pinned rows)
+- `evo2-zen5-16c` (optional AMD Ryzen AI MAX+ 395 Slurm measurement host; `scripts/evo2/run.sbatch`, `docs/zen5-cpu-runner.md`)
 - `zen5-cpu` (historical AMD Ryzen AI 9 HX 470 workstation, pinned rows)
 - `nvidia-gpu` (latest GPU generation: A100)
 - `mac-cpu`, `amd-cpu` (EPYC 7713P), `mac-gpu`: older generations, kept
@@ -219,7 +220,8 @@ data/results/<target_profile>/<suite_id>/<timestamp>/
 
 A run directory is the record of a measurement. It is tracked in git for the
 maintained and optional profiles (`data/results/ryzen-9955hx-cpu/`,
-`data/results/zen5-cpu/`, `data/results/zen2-cpu/`, without build noise) and local-only for every other
+`data/results/evo2-zen5-16c/`, `data/results/zen5-cpu/`,
+`data/results/zen2-cpu/`, without build noise) and local-only for every other
 profile, so each published page can be traced to the record it names.
 `scripts/regenerate_report_summaries.py --publish <run dir>...` renders the
 selected runs and writes `result/<profile>/cpu/<suite>.{md,summary.json}`;
@@ -348,6 +350,17 @@ Use `ryzen-9955hx-cpu` with the Linux CPU devcontainer and the current
 campaign pin. The 1T, 4T and 8T measured masks are `0`, `0-3` and `0-7`;
 the observer stays on CPUs `8-15,24-31`. Record the host power settings
 before and after sequential collection. See [the manual procedure](docs/9955hx-cpu.md).
+
+## evo2 Slurm workflow (`evo2-zen5-16c`)
+
+`evo2` (AMD Ryzen AI MAX+ 395, 16 physical / 32 logical threads, SMT2) is a
+Slurm-only measurement host (`partition=bench`, whole-node exclusive, cgroup
+CPU allocation). Keep no worker, GitHub runner, or resident daemon on `evo2`,
+and run all builds inside the Slurm allocation. A worker on `evo` submits
+`scripts/evo2/run.sbatch` over SSH (`sbatch --parsable`) and waits via
+`sacct`; the job checks `boost=0`, `scaling_max_freq=3000000`,
+`scaling_governor=performance`, and CPU idleness, then records with
+`PINNED_PLACEMENT=allocated`. See [docs/zen5-cpu-runner.md](docs/zen5-cpu-runner.md).
 
 ## Historical zen5-cpu workflow (pinned HX 470 rows)
 

@@ -10,5 +10,10 @@
 maintained:
   - ryzen-9955hx-cpu
 optional:
+  # AMD Ryzen AI MAX+ 395 (evo2, 16 physical / 32 logical threads, SMT2,
+  # sibling offset 16; CPU label and thread rows from
+  # campaign_toolkit/profiles/evo2-zen5-16c.yaml). Submitted via Slurm
+  # (partition `bench`, exclusive node, scripts/evo2/run.sbatch).
+  - evo2-zen5-16c
   - zen2-cpu
   - zen5-cpu

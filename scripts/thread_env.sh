@@ -6,7 +6,7 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/cpu_pinning.sh"
 configure_cpu_thread_env() {
     local threads="${1:?threads required}"
     # Pinned profiles (zen5-cpu) run each thread row under its taskset mask.
-    apply_cpu_affinity "$threads" || return 1
+    apply_cpu_affinity "$threads" || return $?
     local xla_multi_thread="false"
     if [[ "$threads" =~ ^[0-9]+$ ]] && (( threads > 1 )); then
         xla_multi_thread="true"
@@ -49,7 +49,9 @@ print_cpu_thread_env() {
         PJRT_NPROC \
         XLA_FLAGS \
         JULIA_NUM_THREADS \
+        PINNED_PLACEMENT \
         BENCHMARK_CPU_PINNING \
+        BENCHMARK_CPU_PLACEMENT \
         BENCHMARK_MEASURED_CPUS \
         BENCHMARK_OBSERVER_CPUS; do
         printf '  %s=%s\n' "$key" "${!key:-}"

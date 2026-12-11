@@ -87,9 +87,11 @@ class HostInfoMetadataTest(unittest.TestCase):
         validator = validate.validator_for(validate.RUN_SCHEMA)
         validator.validate(run)
 
-        # The second collection profile is accepted by the schema; run_all.sh
-        # names it in the profile case that guards collection.
+        # The optional collection profiles are accepted by the schema; run_all.sh
+        # names them in the profile case that guards collection.
         run["target_profile"] = "zen2-cpu"
+        validator.validate(run)
+        run["target_profile"] = "evo2-zen5-16c"
         validator.validate(run)
 
     def test_old_manifest_without_host_still_validates(self):
