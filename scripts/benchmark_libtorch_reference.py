@@ -11,7 +11,15 @@ caller-owned output.
 
 The run directory keeps the original per-process samples, the host power state
 and both toolchains. The table is a same-host ratio only: it is not a cross-host
-comparison and it does not gate.
+comparison and it does not gate. Two rows (``dot_general_into`` n=4 and ``add``
+n=4) name the tenferro-rs#2769 acceptance targets as **report-only** rows: they
+are printed with their distance to the target and never fail the run.
+
+When the LibTorch C++ toolchain is absent the runner does not fail: it writes a
+run directory whose ``omissions.json`` declares one ``skipped`` row for the
+reference arm, with the reason, and exits 0. Nothing is measured or guessed.
+The C++ arm is optional in the build too (``BUILD_LIBTORCH_REFERENCE_BENCHMARK``
+defaults to ``OFF``).
 """
 
 from __future__ import annotations
@@ -40,6 +48,31 @@ RETENTION_BUDGET_BYTES = 512 << 20
 
 class RunError(RuntimeError):
     pass
+
+
+class LibTorchUnavailable(RunError):
+    """The reference toolchain is absent; the run is declared, not failed."""
+
+
+# tenferro-rs#2769 acceptance rows. They are *report-only* until the upstream
+# issue's targets are met: a ratio above the target is printed with its distance
+# and does not fail the run, because a regression on this host has no baseline
+# comparison until then. The threshold is published in the report and in
+# ``gates.json``; nothing here is a measured value.
+REPORT_ONLY_GATES = (
+    {"case_id": "dot_general_into_f64_n4", "op": "dot_general_into", "n": 4, "max_ratio": 1.5},
+    {"case_id": "add_f64_n4", "op": "add", "n": 4, "max_ratio": 1.5},
+)
+GATE_NOTE = (
+    "report-only (non-blocking): the tenferro-rs#2769 target is published, not "
+    "enforced; a row above it is reported with its distance and does not fail the run"
+)
+BOTH_ARMS = ("tenferro-rs", "libtorch-cpp")
+
+
+def arms_for(case: dict[str, Any]) -> tuple[str, ...]:
+    """The arms one case runs. A reference-only case measures allocation only."""
+    return tuple(case.get("arms") or BOTH_ARMS)
 
 
 def load_plan() -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -74,7 +107,7 @@ def torch_dir(explicit: str | None) -> Path:
     try:
         import torch
     except ImportError as exc:
-        raise RunError(
+        raise LibTorchUnavailable(
             "torch is not importable; install the locked Python environment "
             f"or pass --torch-dir (or set {TORCH_DIR_ENV}) pointing at "
             "share/cmake/Torch"
@@ -94,6 +127,23 @@ def torch_library_dir() -> Path | None:
     return candidate if candidate.is_dir() else None
 
 
+def torch_version(torch: Path) -> str:
+    """The version of the torch package the resolved CMake dir belongs to.
+
+    ``--torch-dir`` may point at a distribution the Python ``torch`` package in
+    this environment does not own (for example a CPU wheel in another venv), so
+    the imported package's version is only recorded when its prefix matches.
+    """
+    try:
+        import torch as package
+    except ImportError:
+        return "unrecorded (torch Python package not importable)"
+    prefix = Path(package.__file__).resolve().parent
+    if not torch.is_relative_to(prefix):
+        return "unrecorded (--torch-dir build)"
+    return str(package.__version__)
+
+
 def find_cmake() -> str:
     explicit = shutil.which("cmake")
     if explicit:
@@ -101,7 +151,7 @@ def find_cmake() -> str:
     local = ROOT / ".venv" / "bin" / "cmake"
     if local.is_file() and os.access(local, os.X_OK):
         return str(local)
-    raise RunError("cmake is required; install it or put it on PATH")
+    raise LibTorchUnavailable("cmake is required; install it or put it on PATH")
 
 
 def find_cargo() -> str:
@@ -317,7 +367,8 @@ def collect(
     for round_index in range(rounds):
         ordered = cases if round_index % 2 == 0 else list(reversed(cases))
         for case in ordered:
-            arms = ("tenferro", "libtorch") if round_index % 2 == 0 else ("libtorch", "tenferro")
+            available = arms_for(case)
+            arms = available if round_index % 2 == 0 else tuple(reversed(available))
             for arm in arms:
                 common = [
                     "--threads",
@@ -329,7 +380,7 @@ def collect(
                     "--target-ns",
                     str(target_ns),
                 ]
-                if arm == "tenferro":
+                if arm == "tenferro-rs":
                     command = prefix + [
                         str(rust_binary),
                         "--case",
@@ -338,24 +389,24 @@ def collect(
                         json.dumps(case["params"], separators=(",", ":")),
                         *common,
                     ]
-                    backend = "tenferro-rs"
                 else:
                     command = prefix + [
                         str(cpp_binary),
                         "--op",
                         case["libtorch_op"],
+                        "--case-id",
+                        case["id"],
                         "--n",
                         str(case["n"]),
                         *common,
                     ]
-                    backend = "libtorch-cpp"
                 document = run_one(command, environment)
                 values = normalize_samples(document)
                 records.append(
                     {
                         "suite_id": SUITE_ID,
                         "case_id": case["id"],
-                        "backend": backend,
+                        "backend": arm,
                         "op": case["op"],
                         "libtorch_op": case["libtorch_op"],
                         "at_op": case["at_op"],
@@ -371,7 +422,7 @@ def collect(
                         "samples_ns": values,
                     }
                 )
-                print(f"round {round_index} {case['id']} {backend}: {statistics.median(values):.1f} ns/op")
+                print(f"round {round_index} {case['id']} {arm}: {statistics.median(values):.1f} ns/op")
     return records
 
 
@@ -415,37 +466,89 @@ def ratio_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for case_id in cases:
         tenferro = index.get((case_id, "tenferro-rs"))
         reference = index.get((case_id, "libtorch-cpp"))
-        if tenferro is None or reference is None:
+        if reference is None:
             continue
+        # A reference-only case (the allocation floor) has no tenferro arm, so
+        # the ratio stays null rather than being borrowed from another row.
+        anchor = tenferro if tenferro is not None else reference
         result.append(
             {
                 "case_id": case_id,
-                "op": tenferro["op"],
-                "libtorch_op": tenferro["libtorch_op"],
-                "at_op": tenferro["at_op"],
-                "n": tenferro["n"],
-                "tenferro_ns": tenferro["median_ns"],
+                "op": anchor["op"],
+                "libtorch_op": anchor["libtorch_op"],
+                "at_op": anchor["at_op"],
+                "n": anchor["n"],
+                "tenferro_ns": None if tenferro is None else tenferro["median_ns"],
                 "libtorch_ns": reference["median_ns"],
-                "ratio": tenferro["median_ns"] / reference["median_ns"],
-                "samples": min(tenferro["samples"], reference["samples"]),
+                "ratio": (
+                    None
+                    if tenferro is None
+                    else tenferro["median_ns"] / reference["median_ns"]
+                ),
+                "samples": (
+                    reference["samples"]
+                    if tenferro is None
+                    else min(tenferro["samples"], reference["samples"])
+                ),
             }
         )
     return sorted(result, key=lambda row: (row["op"], row["n"]))
 
 
+def gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The published targets and, when measured, each row's distance to it."""
+    index = {row["case_id"]: row for row in ratio}
+    result = []
+    for gate in REPORT_ONLY_GATES:
+        row = index.get(gate["case_id"])
+        measured = None if row is None else row["ratio"]
+        result.append(
+            {
+                "case_id": gate["case_id"],
+                "op": gate["op"],
+                "n": gate["n"],
+                "max_ratio": gate["max_ratio"],
+                "source": "tenferro-rs#2769",
+                "blocking": False,
+                "measured_ratio": measured,
+                "status": (
+                    "not_measured"
+                    if measured is None
+                    else ("met" if measured <= gate["max_ratio"] else "above_target")
+                ),
+                "note": GATE_NOTE,
+            }
+        )
+    return result
+
+
 def render_report(
     ratio: list[dict[str, Any]],
+    gates: list[dict[str, Any]],
     host: dict[str, Any],
     metadata: dict[str, Any],
     run_dir: Path,
 ) -> str:
+    def tenferro_text(row: dict[str, Any]) -> str:
+        value = row["tenferro_ns"]
+        return "— (no tenferro arm)" if value is None else f"{value:.1f}"
+
+    def ratio_text(row: dict[str, Any]) -> str:
+        value = row["ratio"]
+        return "—" if value is None else f"{value:.2f}×"
+
+    pin = (
+        "no `taskset` pin (`--cpu` not given)"
+        if metadata["cpu"] is None
+        else f"pinned with `taskset -c {metadata['cpu']}`"
+    )
+
     lines = [
         "# CPU latency: tenferro-rs vs LibTorch C++ reference",
         "",
         f"- Suite: `{SUITE_ID}`",
         f"- Host: `{host['hostname']}` — {host['cpu_model']}",
-        f"- Threads: 1 (both arms); pinned with `taskset -c {metadata['cpu']}`",
-        f"- Governor: `{', '.join(host['scaling_governors']) or 'unrecorded'}` "
+        f"- Threads: 1 (both arms); {pin}",        f"- Governor: `{', '.join(host['scaling_governors']) or 'unrecorded'}` "
         f"(`{', '.join(host['scaling_drivers']) or 'unknown'}`); "
         f"boost: **{host['boost']}** (recorded, not changed)",
         f"- tenferro-rs: `{metadata['tenferro_commit']}`",
@@ -456,7 +559,8 @@ def render_report(
         "the timed batches retain every allocating result until the clock stops and reuse "
         "the caller-owned output for `_into`. The statistic is the median of all normalized "
         "batch samples over the balanced rounds, not a per-call timer. **Ratios are only "
-        "meaningful within this host and run.**",
+        "meaningful within this host and run.** The headline table above is the n = 4 grid "
+        "(the tenferro-rs#2769 comparison size); the size sweep below is complete.",
         "",
         "| operation | n | tenferro-rs ns/op | LibTorch C++ ns/op | tenferro / LibTorch | samples/arm |",
         "|---|---:|---:|---:|---:|---:|",
@@ -466,14 +570,36 @@ def render_report(
             continue
         lines.append(
             f"| `{row['op']}` vs `at::{row['at_op']}` | {row['n']} | "
-            f"{row['tenferro_ns']:.1f} | {row['libtorch_ns']:.1f} | "
-            f"{row['ratio']:.2f}× | {row['samples']} |"
+            f"{tenferro_text(row)} | "
+            f"{row['libtorch_ns']:.1f} | "
+            f"{ratio_text(row)} | {row['samples']} |"
         )
     lines += [
         "",
         "A ratio above 1 means tenferro-rs is slower than the LibTorch C++ call on this host. "
         "The `add` row compares allocating calls (`Tensor::add` vs `at::add`); `dot_general_into` "
-        "compares caller-owned outputs (`dot_general_read_into` vs `at::mm_out`).",
+        "compares caller-owned outputs (`dot_general_read_into` vs `at::mm_out`). The "
+        "`empty_alloc` row has no tenferro arm: it prices LibTorch's `at::empty` allocation "
+        "floor and its ratio is left blank rather than borrowed from another row.",
+        "",
+        "## tenferro-rs#2769 acceptance rows (report-only)",
+        "",
+        f"**{GATE_NOTE}.** `max_ratio` is tenferro-rs ns/op divided by LibTorch C++ ns/op.",
+        "",
+        "| case | max ratio | measured ratio | status |",
+        "|---|---:|---:|---|",
+    ]
+    for gate in gates:
+        measured = gate["measured_ratio"]
+        lines.append(
+            f"| `{gate['case_id']}` | {gate['max_ratio']:.2f}× | "
+            f"{'— (not measured)' if measured is None else f'{measured:.2f}×'} | "
+            f"`{gate['status']}` |"
+        )
+    lines += [
+        "",
+        "These two rows are the only ones that name a threshold. They do not fail the run "
+        "and no other row has a gate.",
         "",
         "## Size sweep",
         "",
@@ -483,7 +609,7 @@ def render_report(
     for row in ratio:
         lines.append(
             f"| `{row['op']}` vs `at::{row['at_op']}` | {row['n']} | "
-            f"{row['tenferro_ns']:.1f} | {row['libtorch_ns']:.1f} | {row['ratio']:.2f}× |"
+            f"{tenferro_text(row)} | {row['libtorch_ns']:.1f} | {ratio_text(row)} |"
         )
     lines += [
         "",
@@ -506,6 +632,7 @@ def write_outputs(
     records: list[dict[str, Any]],
     rows: list[dict[str, Any]],
     ratio: list[dict[str, Any]],
+    gates: list[dict[str, Any]],
     run_metadata: dict[str, Any],
     host: dict[str, Any],
 ) -> None:
@@ -527,7 +654,58 @@ def write_outputs(
     (run_dir / "run.yaml").write_text(yaml.safe_dump(run_metadata, sort_keys=False))
     (run_dir / "host.yaml").write_text(yaml.safe_dump(host, sort_keys=False))
     (run_dir / "ratio.json").write_text(json.dumps(ratio, indent=2) + "\n")
-    (run_dir / "report.md").write_text(render_report(ratio, host, run_metadata, run_dir))
+    (run_dir / "gates.json").write_text(json.dumps(gates, indent=2) + "\n")
+    (run_dir / "report.md").write_text(render_report(ratio, gates, host, run_metadata, run_dir))
+
+
+def write_omission(
+    run_dir: Path,
+    cases: list[dict[str, Any]],
+    reason: str,
+    host: dict[str, Any],
+) -> dict[str, Any]:
+    """Declare the missing reference arm as one ``skipped`` row and exit.
+
+    ``status``/``reason`` follow the repository convention for an unavailable
+    runtime (``scripts/case_status.py``, ``docs/results.md``): the row is
+    neutral, carries a non-empty reason and is never counted as coverage.
+    """
+    run_dir.mkdir(parents=True, exist_ok=True)
+    timestamp = run_dir.name
+    omission = {
+        "suite_id": SUITE_ID,
+        "timestamp": timestamp,
+        "backend": "libtorch-cpp",
+        "status": "skipped",
+        "reason": reason,
+        "declared": True,
+        "counts_as_coverage": False,
+        "cases": [case["id"] for case in cases],
+        "documented_in": "docs/libtorch-reference-arm.md",
+        "build_is_optional": (
+            "cpp/CMakeLists.txt keeps BUILD_LIBTORCH_REFERENCE_BENCHMARK OFF by "
+            f"default; {TORCH_DIR_ENV} or --torch-dir selects a Torch install"
+        ),
+        "host": host,
+        "note": "no sample is recorded and no ratio is estimated for the missing arm",
+    }
+    (run_dir / "omissions.json").write_text(json.dumps(omission, indent=2) + "\n")
+    (run_dir / "host.yaml").write_text(yaml.safe_dump(host, sort_keys=False))
+    (run_dir / "report.md").write_text(
+        "\n".join(
+            [
+                "# CPU latency: tenferro-rs vs LibTorch C++ reference",
+                "",
+                f"- Suite: `{SUITE_ID}`",
+                "- Status: the reference arm was **not measured on this run**.",
+                f"- Declared omission: `skipped` — {reason}",
+                "- No sample is recorded and no ratio is estimated for the missing arm.",
+                f"- Cases left unmeasured: {', '.join(case['id'] for case in cases)}",
+                "",
+            ]
+        )
+    )
+    return omission
 
 
 # ---------------------------------------------------------------------------
@@ -535,7 +713,7 @@ def write_outputs(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ops", default="dot_general_into,add,scale_real,reduce_sum_all")
+    parser.add_argument("--ops", default="dot_general_into,add,scale_real,reduce_sum_all,matmul_alloc,owned_add_into_sweep,exp,reduce_sum_axis,transpose_contiguous,empty_alloc")
     parser.add_argument("--sizes", default="2,4,8,16")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--warmups", type=int, default=5)
@@ -548,6 +726,11 @@ def main() -> int:
     parser.add_argument("--build-dir", type=Path, default=ROOT / "target" / "libtorch-reference")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--skip-build", action="store_true")
+    parser.add_argument(
+        "--require-libtorch",
+        action="store_true",
+        help="fail when the LibTorch C++ toolchain is absent instead of declaring an omission",
+    )
     parser.add_argument("--rust-binary", type=Path)
     parser.add_argument("--cpp-binary", type=Path)
     args = parser.parse_args()
@@ -567,6 +750,14 @@ def main() -> int:
     ]
     if not cases:
         raise SystemExit("no cases selected")
+
+    host = host_metadata()
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_dir = (
+        args.output_dir
+        if args.output_dir is not None
+        else ROOT / "data" / "results" / "libtorch-cpp-reference" / timestamp
+    )
 
     try:
         torch = torch_dir(args.torch_dir)
@@ -615,6 +806,7 @@ def main() -> int:
         )
         rows = aggregate(records)
         ratio = ratio_rows(rows)
+        gates = gate_rows(ratio)
 
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         run_dir = (
@@ -645,7 +837,7 @@ def main() -> int:
                 text=True,
                 capture_output=True,
             ).stdout.strip(),
-            "torch_version": str(__import__("torch").__version__),
+            "torch_version": torch_version(torch),
             "torch_dir": str(torch),
             "rust_binary": str(rust_binary),
             "cpp_binary": str(cpp_binary),
@@ -656,11 +848,32 @@ def main() -> int:
             "ops": sorted(wanted_ops),
             "sizes": sorted(wanted_sizes),
             "suite_title": suite["title"],
-            "note": "same-host ratio only; no cross-host comparison and no gate",
+            "note": (
+                "same-host ratio only; no cross-host comparison and no gate; "
+                "tenferro-rs#2769 rows are report-only"
+            ),
+            "report_only_gates": [gate["case_id"] for gate in gates],
         }
-        write_outputs(run_dir, records, rows, ratio, metadata, host)
-        print(render_report(ratio, host, metadata, run_dir))
+        write_outputs(run_dir, records, rows, ratio, gates, metadata, host)
+        print(render_report(ratio, gates, host, metadata, run_dir))
         print(f"\nraw run: {run_dir}")
+        return 0
+    except LibTorchUnavailable as error:
+        if args.require_libtorch:
+            print(f"benchmark_libtorch_reference: {error}", file=sys.stderr)
+            return 1
+        omission = write_omission(run_dir, cases, str(error), host)
+        print(
+            f"benchmark_libtorch_reference: LibTorch C++ reference arm not built: {error}",
+            file=sys.stderr,
+        )
+        print(
+            "declared omission (skipped; not counted as coverage): "
+            f"{run_dir / 'omissions.json'}",
+            file=sys.stderr,
+        )
+        for case in omission["cases"]:
+            print(f"  skipped {case}: {omission['reason']}")
         return 0
     except (RunError, OSError, subprocess.CalledProcessError) as error:
         print(f"benchmark_libtorch_reference: {error}", file=sys.stderr)

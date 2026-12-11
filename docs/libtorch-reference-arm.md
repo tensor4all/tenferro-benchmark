@@ -10,8 +10,21 @@ ATen call itself costs.
 |---|---|---|
 | `dot_general_read_into` | `at::mm_out` | caller-owned output, owned n x n operands |
 | `add` | `at::add` | allocating result |
+| `add_read_into` | `at::add_out` | caller-owned output, owned n x n operands (the #2769 owned-add floor) |
 | `scale_real` | `at::mul(a, 2.0)` | allocating result, scalar rhs |
+| `exp` | `at::exp(a)` | allocating result |
 | `reduce_sum(None)` | `at::sum(a)` | allocating full reduction |
+| `reduce_sum(Some(&[1]))` | `at::sum(a, 1)` | allocating single-axis reduction |
+| `transpose(&[1, 0])` | `at::transpose(0, 1).contiguous()` | allocating materialised transpose |
+| — | `at::empty({n, n})` | allocation floor: no tenferro arm, no ratio |
+
+`matmul_alloc` is the allocating counterpart of `dot_general_into`
+(`Tensor::matmul` vs `at::mm`); the `_into`/`_out` pair stays caller-owned.
+The three one-axis/transpose rows read the same flat f64 values as their
+partner, but the two layouts differ: tenferro-rs is column-major and ATen is
+row-major, so `sum(a, 1)` and `t().contiguous()` touch a different axis than
+the tenferro-rs row. Each arm is checked against its own host loop; the compare
+is of one public call, not of identical element order.
 
 Each size `n = 2, 4, 8, 16` is a separate case in
 `data/instances/libtorch_reference.json`. The tenferro side runs
@@ -32,8 +45,13 @@ Each size `n = 2, 4, 8, 16` is a separate case in
 - Governor and boost state are **recorded, not changed**. On a host without a
   usable frequency-control path the run is still valid, but the page says which
   state it measured under.
-- The report is a same-host ratio. It is not a cross-host comparison and it does
-  not gate.
+- The report is a same-host ratio. It is not a cross-host comparison. The only
+  rows that name a threshold are the two tenferro-rs#2769 acceptance rows
+  (`dot_general_into` n=4 and `add` n=4, 1.5x tenferro/libtorch), and they are
+  **report-only**: the distance is printed and the run never fails. The owned-add
+  counterpart `owned_add_into_f64_n4` is measured in the same table and is the
+  exact #2769 owned-operand case; promote either row to blocking only when the
+  upstream targets are met (see `REPORT_ONLY_GATES` in the runner).
 
 ## Build
 
@@ -57,7 +75,19 @@ commands above install it into `.venv`, which replaces that environment's
 PyTorch Python arm, and do not use this wheel for that arm.
 
 The default CMake build stays torch-free; `BUILD_LIBTORCH_REFERENCE_BENCHMARK`
-is off unless requested.
+is off unless requested. The arm is therefore optional for every consumer:
+the flag turns it on, and no other target depends on it.
+
+### When LibTorch is absent
+
+The runner does not fail. It writes the run directory with `omissions.json`
+holding one declared row — `status: skipped`, a non-empty `reason`, the list of
+unmeasured case ids, `counts_as_coverage: false` — prints the same to stderr and
+exits 0. No sample is recorded and no ratio is estimated. That matches the
+repository's convention for an unavailable runtime (`skipped`/`unsupported` rows
+are neutral and are never coverage; see `scripts/case_status.py` and
+`docs/results.md`). Pass `--require-libtorch` to turn the omission back into a
+failure.
 
 ### Torch directory
 
@@ -75,7 +105,7 @@ shell setting cannot redirect the build.
 
 The script builds both arms unless `--skip-build` is given, runs the cases in
 balanced forward/reverse rounds, and writes the raw per-process samples plus
-`report.md`, `ratio.json`, `rows.jsonl` and `run.yaml` under
+`report.md`, `ratio.json`, `gates.json`, `rows.jsonl` and `run.yaml` under
 `data/results/libtorch-cpp-reference/<timestamp>/` by default. That directory is
 deliberately outside the `result/<target_profile>/...` tree because it is an
 ad-hoc same-host ratio, not a published target-profile result.

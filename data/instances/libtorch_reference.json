@@ -430,5 +430,633 @@
   "note": "allocating full reduce_sum, owned n x n operand",
   "timing_scope": "steady_state_host_api",
   "at_op": "sum"
+ },
+ {
+  "id": "matmul_alloc_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "matmul_alloc",
+  "libtorch_op": "mm",
+  "fixture": "matmul_alloc_f64_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "matmul_alloc",
+   "fixture": "matmul_alloc_f64_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating matmul, owned n x n operands (at::mm)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm"
+ },
+ {
+  "id": "matmul_alloc_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "matmul_alloc",
+  "libtorch_op": "mm",
+  "fixture": "matmul_alloc_f64_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "matmul_alloc",
+   "fixture": "matmul_alloc_f64_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating matmul, owned n x n operands (at::mm)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm"
+ },
+ {
+  "id": "matmul_alloc_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "matmul_alloc",
+  "libtorch_op": "mm",
+  "fixture": "matmul_alloc_f64_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "matmul_alloc",
+   "fixture": "matmul_alloc_f64_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating matmul, owned n x n operands (at::mm)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm"
+ },
+ {
+  "id": "matmul_alloc_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "matmul_alloc",
+  "libtorch_op": "mm",
+  "fixture": "matmul_alloc_f64_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "matmul_alloc",
+   "fixture": "matmul_alloc_f64_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating matmul, owned n x n operands (at::mm)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "mm"
+ },
+ {
+  "id": "owned_add_into_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "owned_add_into",
+  "libtorch_op": "add_out",
+  "fixture": "owned_add_into_f64_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_into_sweep",
+   "fixture": "owned_add_into_f64_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "add_read_into, owned n x n operands, caller-owned output (at::add_out)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add_out"
+ },
+ {
+  "id": "owned_add_into_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "owned_add_into",
+  "libtorch_op": "add_out",
+  "fixture": "owned_add_into_f64_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_into_sweep",
+   "fixture": "owned_add_into_f64_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "add_read_into, owned n x n operands, caller-owned output (at::add_out)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add_out"
+ },
+ {
+  "id": "owned_add_into_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "owned_add_into",
+  "libtorch_op": "add_out",
+  "fixture": "owned_add_into_f64_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_into_sweep",
+   "fixture": "owned_add_into_f64_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "add_read_into, owned n x n operands, caller-owned output (at::add_out)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add_out"
+ },
+ {
+  "id": "owned_add_into_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "owned_add_into",
+  "libtorch_op": "add_out",
+  "fixture": "owned_add_into_f64_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "owned_add_into_sweep",
+   "fixture": "owned_add_into_f64_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "add_read_into, owned n x n operands, caller-owned output (at::add_out)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "add_out"
+ },
+ {
+  "id": "exp_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "exp",
+  "libtorch_op": "exp",
+  "fixture": "exp_f64_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "exp",
+   "fixture": "exp_f64_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating elementwise exp, owned n x n operand (at::exp)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "exp"
+ },
+ {
+  "id": "exp_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "exp",
+  "libtorch_op": "exp",
+  "fixture": "exp_f64_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "exp",
+   "fixture": "exp_f64_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating elementwise exp, owned n x n operand (at::exp)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "exp"
+ },
+ {
+  "id": "exp_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "exp",
+  "libtorch_op": "exp",
+  "fixture": "exp_f64_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "exp",
+   "fixture": "exp_f64_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating elementwise exp, owned n x n operand (at::exp)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "exp"
+ },
+ {
+  "id": "exp_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "exp",
+  "libtorch_op": "exp",
+  "fixture": "exp_f64_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "exp",
+   "fixture": "exp_f64_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating elementwise exp, owned n x n operand (at::exp)",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "exp"
+ },
+ {
+  "id": "reduce_sum_axis_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "reduce_sum_axis",
+  "libtorch_op": "sum_axis",
+  "fixture": "reduce_sum_axis1_f64_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_axis",
+   "fixture": "reduce_sum_axis1_f64_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating per-axis reduce_sum (axis 1 of a column-major [n, n] tensor) versus at::sum(a, 1) on the row-major tensor; each arm is checked against its own host loop",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum(a, 1)"
+ },
+ {
+  "id": "reduce_sum_axis_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "reduce_sum_axis",
+  "libtorch_op": "sum_axis",
+  "fixture": "reduce_sum_axis1_f64_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_axis",
+   "fixture": "reduce_sum_axis1_f64_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating per-axis reduce_sum (axis 1 of a column-major [n, n] tensor) versus at::sum(a, 1) on the row-major tensor; each arm is checked against its own host loop",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum(a, 1)"
+ },
+ {
+  "id": "reduce_sum_axis_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "reduce_sum_axis",
+  "libtorch_op": "sum_axis",
+  "fixture": "reduce_sum_axis1_f64_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_axis",
+   "fixture": "reduce_sum_axis1_f64_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating per-axis reduce_sum (axis 1 of a column-major [n, n] tensor) versus at::sum(a, 1) on the row-major tensor; each arm is checked against its own host loop",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum(a, 1)"
+ },
+ {
+  "id": "reduce_sum_axis_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "reduce_sum_axis",
+  "libtorch_op": "sum_axis",
+  "fixture": "reduce_sum_axis1_f64_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "reduce_sum_axis",
+   "fixture": "reduce_sum_axis1_f64_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating per-axis reduce_sum (axis 1 of a column-major [n, n] tensor) versus at::sum(a, 1) on the row-major tensor; each arm is checked against its own host loop",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "sum(a, 1)"
+ },
+ {
+  "id": "transpose_contiguous_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 2,
+  "op": "transpose_contiguous",
+  "libtorch_op": "t_contiguous",
+  "fixture": "transpose_contiguous_f64_n2",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "transpose_contiguous",
+   "fixture": "transpose_contiguous_f64_n2",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating transpose of a column-major [n, n] tensor versus at::transpose(0, 1).contiguous() on the row-major tensor",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "t().contiguous()"
+ },
+ {
+  "id": "transpose_contiguous_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 4,
+  "op": "transpose_contiguous",
+  "libtorch_op": "t_contiguous",
+  "fixture": "transpose_contiguous_f64_n4",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "transpose_contiguous",
+   "fixture": "transpose_contiguous_f64_n4",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating transpose of a column-major [n, n] tensor versus at::transpose(0, 1).contiguous() on the row-major tensor",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "t().contiguous()"
+ },
+ {
+  "id": "transpose_contiguous_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 8,
+  "op": "transpose_contiguous",
+  "libtorch_op": "t_contiguous",
+  "fixture": "transpose_contiguous_f64_n8",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "transpose_contiguous",
+   "fixture": "transpose_contiguous_f64_n8",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating transpose of a column-major [n, n] tensor versus at::transpose(0, 1).contiguous() on the row-major tensor",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "t().contiguous()"
+ },
+ {
+  "id": "transpose_contiguous_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "n": 16,
+  "op": "transpose_contiguous",
+  "libtorch_op": "t_contiguous",
+  "fixture": "transpose_contiguous_f64_n16",
+  "backend_thread_budget": 1,
+  "params": {
+   "kind": "umbrella_alloc_counter",
+   "arm": "tenferro",
+   "dtype": "f64",
+   "op": "transpose_contiguous",
+   "fixture": "transpose_contiguous_f64_n16",
+   "timed": true,
+   "timing_scope": "steady_state_host_api"
+  },
+  "note": "allocating transpose of a column-major [n, n] tensor versus at::transpose(0, 1).contiguous() on the row-major tensor",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "t().contiguous()"
+ },
+ {
+  "id": "empty_alloc_f64_n2",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "libtorch-cpp",
+  "arms": [
+   "libtorch-cpp"
+  ],
+  "dtype": "f64",
+  "n": 2,
+  "op": "empty_alloc",
+  "libtorch_op": "empty",
+  "fixture": null,
+  "backend_thread_budget": 1,
+  "params": null,
+  "note": "LibTorch allocation floor (at::empty, one thread, InferenceMode); no tenferro-rs arm, so the row has no ratio",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "empty"
+ },
+ {
+  "id": "empty_alloc_f64_n4",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "libtorch-cpp",
+  "arms": [
+   "libtorch-cpp"
+  ],
+  "dtype": "f64",
+  "n": 4,
+  "op": "empty_alloc",
+  "libtorch_op": "empty",
+  "fixture": null,
+  "backend_thread_budget": 1,
+  "params": null,
+  "note": "LibTorch allocation floor (at::empty, one thread, InferenceMode); no tenferro-rs arm, so the row has no ratio",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "empty"
+ },
+ {
+  "id": "empty_alloc_f64_n8",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "libtorch-cpp",
+  "arms": [
+   "libtorch-cpp"
+  ],
+  "dtype": "f64",
+  "n": 8,
+  "op": "empty_alloc",
+  "libtorch_op": "empty",
+  "fixture": null,
+  "backend_thread_budget": 1,
+  "params": null,
+  "note": "LibTorch allocation floor (at::empty, one thread, InferenceMode); no tenferro-rs arm, so the row has no ratio",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "empty"
+ },
+ {
+  "id": "empty_alloc_f64_n16",
+  "refs": [
+   "tenferro-rs#2769",
+   "tenferro-benchmark#548"
+  ],
+  "kind": "umbrella_alloc_counter",
+  "backend": "libtorch-cpp",
+  "arms": [
+   "libtorch-cpp"
+  ],
+  "dtype": "f64",
+  "n": 16,
+  "op": "empty_alloc",
+  "libtorch_op": "empty",
+  "fixture": null,
+  "backend_thread_budget": 1,
+  "params": null,
+  "note": "LibTorch allocation floor (at::empty, one thread, InferenceMode); no tenferro-rs arm, so the row has no ratio",
+  "timing_scope": "steady_state_host_api",
+  "at_op": "empty"
  }
 ]

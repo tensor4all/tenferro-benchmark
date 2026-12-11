@@ -3,9 +3,15 @@ schema_version: 1
 suite_id: cpu/libtorch_reference
 title: 'CPU latency LibTorch C++ reference: tenferro-rs versus at:: calls'
 description: 'One thread, one host, same-host ratio only. Each row pairs a public tenferro-rs call with
-  the matching LibTorch C++ ATen operator at n = 2, 4, 8 and 16 in f64. Inputs, caller-owned outputs and
-  validation are outside the clock; allocating results are retained until the clock stops. The runner
-  scripts/benchmark_libtorch_reference.py records governor/boost and emits the ratio table. No row gates.'
+  the matching LibTorch C++ ATen operator at n = 2, 4, 8 and 16 in f64: matmul (at::mm), add (at::add),
+  owned add (at::add_out), scale_real (at::mul), exp (at::exp), reduce_sum over all axes (at::sum) and over
+  one axis (at::sum(a, 1)), transpose-and-materialise (t().contiguous()), plus the at::empty allocation
+  floor, which has no tenferro-rs arm and therefore no ratio. Inputs, caller-owned outputs and validation
+  are outside the clock; allocating results are retained until the clock stops. The runner
+  scripts/benchmark_libtorch_reference.py records governor/boost, emits the ratio table and writes the two
+  tenferro-rs#2769 acceptance rows as report-only: dot_general_into n=4 and add n=4 name a 1.5x tenferro/libtorch
+  target, are printed with their distance and never fail the run. No other row has a gate. When the LibTorch
+  toolchain is absent the runner records a declared skipped row instead of failing.'
 defaults:
   device:
     kind: cpu
@@ -41,3 +47,27 @@ problems:
   - reduce_sum_all_f64_n4
   - reduce_sum_all_f64_n8
   - reduce_sum_all_f64_n16
+  - matmul_alloc_f64_n2
+  - matmul_alloc_f64_n4
+  - matmul_alloc_f64_n8
+  - matmul_alloc_f64_n16
+  - owned_add_into_f64_n2
+  - owned_add_into_f64_n4
+  - owned_add_into_f64_n8
+  - owned_add_into_f64_n16
+  - exp_f64_n2
+  - exp_f64_n4
+  - exp_f64_n8
+  - exp_f64_n16
+  - reduce_sum_axis_f64_n2
+  - reduce_sum_axis_f64_n4
+  - reduce_sum_axis_f64_n8
+  - reduce_sum_axis_f64_n16
+  - transpose_contiguous_f64_n2
+  - transpose_contiguous_f64_n4
+  - transpose_contiguous_f64_n8
+  - transpose_contiguous_f64_n16
+  - empty_alloc_f64_n2
+  - empty_alloc_f64_n4
+  - empty_alloc_f64_n8
+  - empty_alloc_f64_n16
