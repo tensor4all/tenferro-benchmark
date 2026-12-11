@@ -392,10 +392,13 @@ that is absent or not writable, a full volume (the write is skipped after the
 old generation is pruned, and the run continues) or an unreadable entry (a miss)
 all just download again. The cache is never a reason to lose a night.
 
-A malformed `GPU_RUNTIME_SHA256` is the one deliberate exception: the probe
-exits non-zero before it writes `$GITHUB_OUTPUT`, because a value that is not 64
-lowercase hex characters cannot name an entry and every later step would fail.
-It means the preparation job is broken, not that the cache missed.
+A missing, empty, or malformed `GPU_RUNTIME_SHA256` is the one deliberate
+exception: it does not degrade to the pre-cache path, and the probe exits
+non-zero before it writes `$GITHUB_OUTPUT`. `_expect_sha` strips surrounding
+whitespace and lowercases the value (so a 64-character uppercase hex digest is
+accepted), then rejects anything that is not 64 hex characters, because such a
+value cannot name an entry and every later step would fail. It means the
+preparation job is broken, not that the cache missed.
 
 ### Cost: the pod is pinned to the volume's data center
 

@@ -61,8 +61,8 @@ class LibTorchUnavailable(RunError):
 # ``gates.json``; nothing here is a measured value.
 #
 # Promotion to blocking is explicit: set ``blocking`` to True on the row and
-# ``main()`` will exit non-zero when that row is above target. Every row is
-# False today, so the gate remains report-only.
+# ``main()`` will exit non-zero when that row is above target or not measured.
+# Every row is False today, so the gate remains report-only.
 REPORT_ONLY_GATES = (
     {
         "case_id": "dot_general_into_f64_n4",
@@ -84,7 +84,8 @@ GATE_NOTE = (
     "enforced; a row above it is reported with its distance and does not fail the run"
 )
 GATE_BLOCKING_NOTE = (
-    "blocking: the tenferro-rs#2769 target is enforced; a row above it fails the run"
+    "blocking: the tenferro-rs#2769 target is enforced; a row above it or not "
+    "measured fails the run"
 )
 BOTH_ARMS = ("tenferro-rs", "libtorch-cpp")
 
@@ -524,7 +525,7 @@ def gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for gate in REPORT_ONLY_GATES:
         row = index.get(gate["case_id"])
         measured = None if row is None else row["ratio"]
-        blocking = bool(gate["blocking"])
+        blocking = bool(gate.get("blocking", False))
         result.append(
             {
                 "case_id": gate["case_id"],
@@ -546,12 +547,45 @@ def gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def blocking_gate_failures(gates: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The blocking gates that are above target; empty while every gate is report-only."""
+    """The blocking gates that did not meet target (above target or not measured)."""
     return [
         gate
         for gate in gates
-        if gate["blocking"] and gate["status"] == "above_target"
+        if gate.get("blocking", False) and gate.get("status") != "met"
     ]
+
+
+def gate_run_metadata(gates: list[dict[str, Any]]) -> dict[str, Any]:
+    """Derive ``run.yaml`` gate note and lists from the dynamic ``gates`` rows."""
+    report_only = [
+        gate["case_id"] for gate in gates if not gate.get("blocking", False)
+    ]
+    blocking = [gate["case_id"] for gate in gates if gate.get("blocking", False)]
+    total = len(gates)
+    if total == 0:
+        gate_clause = "no gates configured"
+    elif not blocking:
+        row_word = "row" if len(report_only) == 1 else "rows"
+        gate_clause = (
+            f"the only gates are {len(report_only)} report-only "
+            f"tenferro-rs#2769 {row_word}"
+        )
+    elif not report_only:
+        row_word = "row" if len(blocking) == 1 else "rows"
+        gate_clause = (
+            f"the only gates are {len(blocking)} blocking "
+            f"tenferro-rs#2769 {row_word}"
+        )
+    else:
+        gate_clause = (
+            f"the only gates are {total} tenferro-rs#2769 rows "
+            f"({len(blocking)} blocking, {len(report_only)} report-only)"
+        )
+    return {
+        "note": f"same-host ratio only; no cross-host comparison; {gate_clause}",
+        "report_only_gates": report_only,
+        "blocking_gates": blocking,
+    }
 
 
 def render_report(
@@ -574,20 +608,32 @@ def render_report(
         if metadata["cpu"] is None
         else f"pinned with `taskset -c {metadata['cpu']}`"
     )
-    blocking = any(gate["blocking"] for gate in gates)
+    blocking = any(gate.get("blocking", False) for gate in gates)
     gate_heading = "## tenferro-rs#2769 acceptance rows" + (
         "" if blocking else " (report-only)"
     )
     gate_intro = (
         f"**{GATE_BLOCKING_NOTE}.**" if blocking else f"**{GATE_NOTE}.**"
     ) + " `max_ratio` is tenferro-rs ns/op divided by LibTorch C++ ns/op."
-    gate_summary = (
-        "These two rows are the only ones that name a threshold; a blocking row above "
-        "target fails the run."
-        if blocking
-        else "These two rows are the only ones that name a threshold. They do not fail "
-        "the run and no other row has a gate."
-    )
+    gate_count = len(gates)
+    if gate_count == 0:
+        gate_summary = "No rows name a threshold."
+    elif gate_count == 1:
+        gate_summary = (
+            "This 1 row is the only one that names a threshold; a blocking row above "
+            "target or not measured fails the run."
+            if blocking
+            else "This 1 row is the only one that names a threshold. It does not fail "
+            "the run and no other row has a gate."
+        )
+    else:
+        gate_summary = (
+            f"These {gate_count} rows are the only ones that name a threshold; a "
+            "blocking row above target or not measured fails the run."
+            if blocking
+            else f"These {gate_count} rows are the only ones that name a threshold. "
+            "They do not fail the run and no other row has a gate."
+        )
 
     lines = [
         "# CPU latency: tenferro-rs vs LibTorch C++ reference",
@@ -894,22 +940,31 @@ def main() -> int:
             "ops": sorted(wanted_ops),
             "sizes": sorted(wanted_sizes),
             "suite_title": suite["title"],
-            "note": (
-                "same-host ratio only; no cross-host comparison; the only gates are "
-                "the two report-only tenferro-rs#2769 rows"
-            ),
-            "report_only_gates": [gate["case_id"] for gate in gates],
+            **gate_run_metadata(gates),
         }
         write_outputs(run_dir, records, rows, ratio, gates, metadata, host)
         print(render_report(ratio, gates, host, metadata, run_dir))
         print(f"\nraw run: {run_dir}")
         failures = blocking_gate_failures(gates)
         for gate in failures:
-            print(
-                f"benchmark_libtorch_reference: blocking gate {gate['case_id']} is "
-                f"above target ({gate['measured_ratio']:.2f}x > {gate['max_ratio']:.2f}x)",
-                file=sys.stderr,
-            )
+            if gate["status"] == "not_measured":
+                print(
+                    f"benchmark_libtorch_reference: blocking gate {gate['case_id']} was "
+                    "not measured (check --ops/--sizes filters)",
+                    file=sys.stderr,
+                )
+            elif gate["status"] == "above_target":
+                print(
+                    f"benchmark_libtorch_reference: blocking gate {gate['case_id']} is "
+                    f"above target ({gate['measured_ratio']:.2f}x > {gate['max_ratio']:.2f}x)",
+                    file=sys.stderr,
+                )
+            else:
+                print(
+                    f"benchmark_libtorch_reference: blocking gate {gate['case_id']} did "
+                    f"not meet target (status={gate['status']})",
+                    file=sys.stderr,
+                )
         return 1 if failures else 0
     except LibTorchUnavailable as error:
         if args.require_libtorch:
