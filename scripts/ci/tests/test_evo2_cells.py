@@ -1272,13 +1272,29 @@ sleep 0.01
 
     def test_worker_discovers_julia_in_home_opt(self):
         (self.bin / "julia").unlink()
+        # Exclude any host-installed julia in /usr/bin or /bin (e.g. GitHub runners)
+        # so the fallback to $HOME/opt/julia-*/bin is actually exercised.
+        filtered_sys = self.tmp / "sysbin"
+        filtered_sys.mkdir()
+        for sys_dir in ("/usr/bin", "/bin"):
+            if not os.path.isdir(sys_dir):
+                continue
+            for name in os.listdir(sys_dir):
+                if name == "julia":
+                    continue
+                target = filtered_sys / name
+                if not target.exists() and not target.is_symlink():
+                    target.symlink_to(Path(sys_dir) / name)
         opt_julia_bin = self.tmp / "home/opt/julia-1.13.4/bin"
         opt_julia_bin.mkdir(parents=True)
         write_executable(
             opt_julia_bin / "julia",
             '#!/usr/bin/env bash\nprintf \'opt-julia %s\\n\' "$*" >> "$TOOLS_LOG"\nexit 0\n',
         )
-        result = self.run_worker("--cell", "overhead_smoke")
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"PATH": f"{self.bin}:{filtered_sys}"},
+        )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("opt-julia", self.tools_log.read_text(encoding="utf-8"))
 
