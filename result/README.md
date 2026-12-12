@@ -39,6 +39,14 @@ fast an operation is.
 - [structural](nvidia-gpu/gpu/structural.md) — CUDA public structural APIs
 - [tensornetwork](nvidia-gpu/gpu/tensornetwork.md) — GPU Tensor Network Benchmarks
 
+`evo2-zen5-16c` (AMD Ryzen AI MAX+ 395 — maintained profile):
+
+- [cpu_ops](evo2-zen5-16c/cpu/cpu_ops.md) — CPU Benchmark Results
+- [einsum](evo2-zen5-16c/cpu/einsum.md) — CPU Einsum Benchmark Results
+- [fft](evo2-zen5-16c/cpu/fft.md) — CPU FFT Benchmark Results
+- [linalg_jvp_vjp](evo2-zen5-16c/cpu/linalg_jvp_vjp.md) — CPU Linalg JVP/VJP Benchmark Results
+- [public_api](evo2-zen5-16c/cpu/public_api.md) — CPU Public API Benchmark Results
+
 `ryzen-9955hx-cpu` (AMD Ryzen 9 9955HX — manual reference profile):
 
 - [fft](ryzen-9955hx-cpu/cpu/fft.md) — CPU FFT Benchmarks
@@ -64,6 +72,13 @@ together with, the throughput rows above.
 - [linalg_ad_latency](nvidia-gpu/gpu/linalg_ad_latency.md) — GPU Linalg AD Single-Call Latency Benchmarks
 - [linalg_public_api_latency](nvidia-gpu/gpu/linalg_public_api_latency.md) — CUDA public linalg APIs, per-call latency and launch overhead
 - [perf_issues](nvidia-gpu/gpu/perf_issues.md) — Workloads of open and resolved tenferro-rs performance issues (GPU)
+
+`evo2-zen5-16c` (AMD Ryzen AI MAX+ 395 — maintained profile):
+
+- [overhead_smoke](evo2-zen5-16c/cpu/overhead_smoke.md) — CPU Overhead Smoke (ns/op and allocs/op)
+- [perf_issues](evo2-zen5-16c/cpu/perf_issues.md) — CPU Performance-Issue Workloads
+- [session_matrix](evo2-zen5-16c/cpu/session_matrix.md) — CPU shared-session matrix results
+- [small_work](evo2-zen5-16c/cpu/small_work.md) — CPU Small-Work Benchmark Results
 
 `ryzen-9955hx-cpu` (AMD Ryzen 9 9955HX — manual reference profile):
 

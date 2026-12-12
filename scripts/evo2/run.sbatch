@@ -459,13 +459,57 @@ run_cell() {   # <cell> <group> <marker> [thread counts...]
     esac
 }
 
+prepend_user_tool_bins() {
+    # Non-login Slurm shells may omit user-local Rust/Julia/uv bin directories.
+    local dir
+    for dir in "$HOME/.cargo/bin" "$HOME/.juliaup/bin" "$HOME/.local/bin"; do
+        if [[ -d "$dir" && ":$PATH:" != *":$dir:"* ]]; then
+            export PATH="$dir:$PATH"
+        fi
+    done
+}
+
+julia_bin_dir() {
+    # The directory a julia installation lives in: whatever PATH already
+    # resolves, else the newest `$HOME/opt/julia-*/bin` tarball install. The
+    # lookup only reads PATH and the filesystem and never starts julia, so
+    # `--discover-tools` can exercise it offline without a Julia/Pkg compile.
+    local -a opt_julias=()
+    if command -v julia >/dev/null 2>&1; then
+        dirname "$(command -v julia)"
+        return 0
+    fi
+    shopt -s nullglob
+    opt_julias=("$HOME"/opt/julia-*/bin)
+    shopt -u nullglob
+    (( ${#opt_julias[@]} > 0 )) || return 1
+    printf '%s\n' "${opt_julias[@]}" | sort -V | tail -n 1
+}
+
+discover_julia_bin() {
+    # Prepend `julia_bin_dir` when PATH does not reach julia yet, so the
+    # required-tool check below and the build step agree on one julia, and
+    # print the julia that is now on PATH. Never starts julia.
+    local dir
+    dir="$(julia_bin_dir || true)"
+    [[ -n "$dir" ]] || return 1
+    if [[ ":$PATH:" != *":$dir:"* ]]; then
+        export PATH="$dir:$PATH"
+    fi
+    command -v julia
+}
+
 usage() {
     cat <<'EOF'
-usage: scripts/evo2/run.sbatch [--cell <cell>] [--list-cells] [<mode>]
+usage: scripts/evo2/run.sbatch [--cell <cell>] [--list-cells] [--discover-tools] [<mode>]
 
   --cell <cell>   run one cell of the weekly evo2-zen5-16c set (one Slurm job)
   --list-cells    print the cell table (id, group, threads, suites, budget
                   minutes) and exit; works outside Slurm
+  --discover-tools
+                  resolve the user tool directories and the julia installation
+                  (`julia_bin=`, `julia=`), then exit; works outside Slurm and
+                  never starts julia
   <mode>          the single-job fallback: all|main|public_api|perf_issues|
                   permutation|fft|session_matrix|small_work|overhead_smoke
                   (default: all)
@@ -478,6 +522,7 @@ EOF
 
 main() {
     local cell="" mode="" arg
+    local discover_tools=0
     local -a positional=()
 
     while (( $# > 0 )); do
@@ -492,6 +537,7 @@ main() {
                 ;;
             --cell=*) cell="${1#*=}"; shift ;;
             --list-cells) evo2_cells_tsv; return 0 ;;
+            --discover-tools) discover_tools=1; shift ;;
             -h|--help) usage; return 0 ;;
             --) shift; positional+=("$@"); break ;;
             -*) echo "ERROR: unknown option '$1' (try --help)" >&2; exit 2 ;;
@@ -506,6 +552,20 @@ main() {
     if [[ -n "$cell" && -n "$mode" ]]; then
         echo "ERROR: pass either --cell <cell> or a mode, not both" >&2
         exit 2
+    fi
+    if (( discover_tools )); then
+        # Discovery only: report where the user tool directories and julia are
+        # without a Slurm allocation, a build or a `julia` process. The offline
+        # evo2 test drives the discovery through this path, so a julia that a
+        # host happens to expose is never started (no Pkg instantiate or
+        # precompile, no network).
+        local found_julia_bin="" found_julia=""
+        prepend_user_tool_bins
+        found_julia_bin="$(julia_bin_dir || true)"
+        found_julia="$(discover_julia_bin || true)"
+        printf 'julia_bin=%s\n' "$found_julia_bin"
+        printf 'julia=%s\n' "$found_julia"
+        return 0
     fi
 
     # Resolve the cell before touching the host: an unknown name fails cheaply,
@@ -538,24 +598,8 @@ main() {
     # must fail, so the ceiling is checked against Slurm's own time limit too.
     assert_perf_allocation_time "${SLURM_JOB_PARTITION:-unknown}" || exit 2
 
-    # Non-login Slurm shells may omit user-local Rust/Julia/uv bin directories.
-    local dir
-    for dir in "$HOME/.cargo/bin" "$HOME/.juliaup/bin" "$HOME/.local/bin"; do
-        if [[ -d "$dir" && ":$PATH:" != *":$dir:"* ]]; then
-            export PATH="$dir:$PATH"
-        fi
-    done
-    if ! command -v julia >/dev/null 2>&1; then
-        shopt -s nullglob
-        local -a opt_julias=("$HOME"/opt/julia-*/bin)
-        shopt -u nullglob
-        if (( ${#opt_julias[@]} > 0 )); then
-            dir="$(printf '%s\n' "${opt_julias[@]}" | sort -V | tail -n 1)"
-            if [[ ":$PATH:" != *":$dir:"* ]]; then
-                export PATH="$dir:$PATH"
-            fi
-        fi
-    fi
+    prepend_user_tool_bins
+    discover_julia_bin >/dev/null || true
 
     local project_dir="${EVO2_REPO_DIR:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
     cd "$project_dir"

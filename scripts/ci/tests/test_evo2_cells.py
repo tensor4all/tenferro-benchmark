@@ -734,9 +734,9 @@ class WaitCellsTest(FakeClusterTest):
             "10003 PURGED 0:0 00:00:00",
         ])
         self.jobcomp_log.write_text(
-            "JobId=10002 UserId=shinaoka(1000) Name=tenferro-evo2-edge JobState=COMPLETED "
+            "JobId=10002 UserId=benchuser(60001) Name=tenferro-evo2-edge JobState=COMPLETED "
             "Partition=perf StartTime=2026-12-12T06:00:00 EndTime=2026-12-12T06:15:30\n"
-            "JobId=10003 UserId=shinaoka(1000) Name=tenferro-evo2-over JobState=FAILED "
+            "JobId=10003 UserId=benchuser(60001) Name=tenferro-evo2-over JobState=FAILED "
             "Partition=bench StartTime=2026-12-12T06:20:00 EndTime=2026-12-12T06:25:05 ExitCode=1:0\n",
             encoding="utf-8",
         )
@@ -1270,33 +1270,71 @@ sleep 0.01
         self.assertFalse((self.repo / "data/results/evo2-zen5-16c").exists())
         self.assertFalse((self.repo / "data/results/evo2-zen5-16c").is_symlink())
 
+    def path_without_julia(self) -> str:
+        """A PATH with the shell's coreutils but no julia anywhere on it.
+
+        The worker and the shell need the host's `/usr/bin`/`/bin` tools, so this
+        symlinks them into a scratch directory, dropping every `julia*` entry. A
+        host-installed julia (GitHub runners install one) is therefore not
+        reachable through PATH and the `$HOME/opt/julia-*/bin` fallback is the
+        only candidate left.
+        """
+        filtered = getattr(self, "_filtered_sys", None)
+        if filtered is None:
+            filtered = self.tmp / "sysbin"
+            filtered.mkdir()
+            for sys_dir in ("/usr/bin", "/bin"):
+                if not os.path.isdir(sys_dir):
+                    continue
+                for name in os.listdir(sys_dir):
+                    if name.startswith("julia"):
+                        continue
+                    target = filtered / name
+                    if not target.exists() and not target.is_symlink():
+                        target.symlink_to(Path(sys_dir) / name)
+            self._filtered_sys = filtered
+        return f"{self.bin}:{filtered}"
+
     def test_worker_discovers_julia_in_home_opt(self):
         (self.bin / "julia").unlink()
-        # Exclude any host-installed julia in /usr/bin or /bin (e.g. GitHub runners)
-        # so the fallback to $HOME/opt/julia-*/bin is actually exercised.
-        filtered_sys = self.tmp / "sysbin"
-        filtered_sys.mkdir()
-        for sys_dir in ("/usr/bin", "/bin"):
-            if not os.path.isdir(sys_dir):
-                continue
-            for name in os.listdir(sys_dir):
-                if name == "julia":
-                    continue
-                target = filtered_sys / name
-                if not target.exists() and not target.is_symlink():
-                    target.symlink_to(Path(sys_dir) / name)
+        # `--discover-tools` resolves PATH and $HOME/opt and exits before the
+        # checkout build, `uv sync`, or `julia --project=. -e 'import Pkg;
+        # Pkg.instantiate()'`: discovery reads the filesystem and never starts
+        # julia, so no julia a CI host exposes can compile here.
         opt_julia_bin = self.tmp / "home/opt/julia-1.13.4/bin"
         opt_julia_bin.mkdir(parents=True)
         write_executable(
             opt_julia_bin / "julia",
             '#!/usr/bin/env bash\nprintf \'opt-julia %s\\n\' "$*" >> "$TOOLS_LOG"\nexit 0\n',
         )
-        result = self.run_worker(
-            "--cell", "overhead_smoke",
-            extra_env={"PATH": f"{self.bin}:{filtered_sys}"},
-        )
+        # A second, older tarball install: `sort -V` must pick the newest one.
+        older_julia_bin = self.tmp / "home/opt/julia-1.9.4/bin"
+        older_julia_bin.mkdir(parents=True)
+        write_executable(older_julia_bin / "julia", "#!/usr/bin/env bash\nexit 0\n")
+        result = self.run_worker("--discover-tools", extra_env={"PATH": self.path_without_julia()})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("opt-julia", self.tools_log.read_text(encoding="utf-8"))
+        lines = result.stdout.splitlines()
+        self.assertIn(f"julia_bin={opt_julia_bin}", lines)
+        self.assertIn(f"julia={opt_julia_bin / 'julia'}", lines)
+        # The fake julia was found, not run: discovery has no side effects.
+        self.assertFalse(self.tools_log.exists())
+
+    def test_worker_keeps_a_julia_already_on_path(self):
+        # A julia on PATH wins over the $HOME/opt tarball installs.
+        opt_julia_bin = self.tmp / "home/opt/julia-1.13.4/bin"
+        opt_julia_bin.mkdir(parents=True)
+        write_executable(opt_julia_bin / "julia", "#!/usr/bin/env bash\nexit 0\n")
+        result = self.run_worker("--discover-tools")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(f"julia_bin={self.bin}", result.stdout.splitlines())
+        # Even a julia that PATH does reach is only reported, never executed.
+        self.assertFalse(self.tools_log.exists())
+
+    def test_worker_reports_a_missing_julia_without_failing_discovery(self):
+        (self.bin / "julia").unlink()
+        result = self.run_worker("--discover-tools", extra_env={"PATH": self.path_without_julia()})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ["julia_bin=", "julia="])
 
 
 def _hhmmss(value: str) -> int:
