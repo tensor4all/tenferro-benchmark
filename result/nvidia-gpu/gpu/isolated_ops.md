@@ -2,9 +2,9 @@
 
 Measured cells: **130**. Unsupported cells: **2**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
 
-Logical traffic: this run measured a plain device copy of 67108864 bytes at **1481.5 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
+Logical traffic: this run measured a plain device copy of 67108864 bytes at **1449.9 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
-Raw run: `data/results/nvidia-gpu/gpu/isolated_ops/20261205_082855/`.
+Raw run: `data/results/nvidia-gpu/gpu/isolated_ops/20261212_082447/`.
 
 Isolated public APIs and explicit unsupported timing contracts. Issue 155.
 
@@ -20,39 +20,39 @@ All measured output elements are checked against independently generated NumPy/S
 
 | Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
 | --- | ---: | ---: | ---: |
-| add_f64_n1048576 | 13.042 (0.471) | 12.009 (0.209) | 31.278 (0.765) |
-| sub_f64_n1048576 | 13.657 (0.796) | 12.251 (0.186) | 35.511 (1.267) |
-| mul_f64_n1048576 | 13.336 (0.566) | 12.139 (0.100) | 40.229 (1.736) |
-| div_f64_n1048576 | 13.053 (0.843) | 13.390 (0.093) | 38.328 (1.478) |
-| rem_f64_n1048576 | 12.438 (0.048) | 12.265 (0.105) | 38.250 (1.224) |
-| pow_f64_n1048576 | 25.697 (0.037) | 29.135 (0.036) | 36.565 (1.355) |
-| maximum_f64_n1048576 | 12.390 (0.062) | 12.307 (0.122) | 36.245 (1.404) |
-| minimum_f64_n1048576 | 12.411 (0.065) | 12.370 (0.089) | 38.663 (2.108) |
-| neg_f64_n1048576 | 8.721 (0.032) | 7.727 (0.051) | 35.149 (0.563) |
-| abs_f64_n1048576 | 8.761 (0.018) | 7.861 (0.077) | 31.819 (0.707) |
-| sign_f64_n1048576 | 8.932 (0.033) | 7.726 (0.057) | 36.587 (1.067) |
-| conj_c64_n1048576 | 23.896 (0.119) | 23.898 (0.121) | 33.383 (1.222) |
-| exp_f64_n1048576 | 9.389 (0.016) | 8.139 (0.048) | 29.995 (1.445) |
-| expm1_f64_n1048576 | 10.306 (0.019) | 9.833 (0.045) | 34.701 (1.217) |
-| log_f64_n1048576 | 12.152 (0.017) | 12.520 (0.059) | 31.966 (0.761) |
-| log1p_f64_n1048576 | 12.142 (0.032) | 13.038 (0.037) | 32.758 (1.288) |
-| erf_f64_n1048576 | 14.074 (0.028) | 14.335 (0.046) | 44.615 (2.036) |
-| sin_f64_n1048576 | 10.729 (0.029) | 11.087 (0.074) | 37.869 (1.473) |
-| cos_f64_n1048576 | 10.876 (0.042) | 11.122 (0.032) | 36.583 (1.851) |
-| tanh_f64_n1048576 | 9.403 (0.042) | 8.187 (0.065) | 37.052 (0.933) |
-| sqrt_f64_n1048576 | 9.177 (0.024) | 7.782 (0.048) | 34.892 (0.898) |
-| rsqrt_f64_n1048576 | 9.078 (0.043) | 7.898 (0.058) | 39.236 (1.425) |
-| compare_f64_n1048576 † | 7.473 (0.011) | 7.025 (0.024) | 33.154 (0.763) |
-| where_select_f64_n1048576 | 13.553 (0.038) | 13.901 (0.084) | 40.845 (2.602) |
-| clamp_f64_n1048576 | 31.553 (0.099) | 10.235 (0.034) | 35.936 (1.698) |
-| reduce_sum_f64_n1048576 † | 14.676 (0.013) | 7.147 (0.015) | 72.003 (1.004) |
-| reduce_prod_f64_n1048576 † | 14.657 (0.008) | 7.195 (0.006) | 68.699 (1.948) |
-| reduce_max_f64_n1048576 † | 15.459 (0.004) | 7.263 (0.005) | 67.667 (5.845) |
-| reduce_min_f64_n1048576 † | 15.462 (0.015) | 7.221 (0.003) | 67.965 (1.686) |
-| reduce_sum_squares_f64_n1048576 | 14.518 (0.021) | unsupported | unsupported |
-| reduce_mean_f64_n1048576 † | 20.497 (0.021) | 7.122 (0.006) | 68.431 (1.449) |
-| scale_real_f64_n1048576 | 12.669 (0.034) | 9.454 (0.037) | 40.282 (1.325) |
-| scale_complex_c64_n1048576 | 25.365 (0.143) | 24.335 (0.130) | 38.782 (2.000) |
+| add_f64_n1048576 | 13.927 (1.053) | 12.040 (0.125) | 49.171 (1.652) |
+| sub_f64_n1048576 | 14.249 (0.222) | 12.289 (0.291) | 48.792 (1.765) |
+| mul_f64_n1048576 | 13.991 (0.505) | 12.382 (0.174) | 47.675 (1.195) |
+| div_f64_n1048576 | 13.821 (0.707) | 13.206 (0.212) | 45.164 (1.705) |
+| rem_f64_n1048576 | 12.684 (0.078) | 12.077 (0.164) | 44.799 (0.824) |
+| pow_f64_n1048576 | 25.856 (0.050) | 29.289 (0.275) | 47.516 (1.939) |
+| maximum_f64_n1048576 | 12.629 (0.061) | 12.255 (0.141) | 48.500 (1.750) |
+| minimum_f64_n1048576 | 12.621 (0.092) | 12.144 (0.268) | 48.590 (1.833) |
+| neg_f64_n1048576 | 8.809 (0.052) | 7.924 (0.087) | 46.543 (1.167) |
+| abs_f64_n1048576 | 8.867 (0.028) | 7.990 (0.077) | 44.014 (1.317) |
+| sign_f64_n1048576 | 9.013 (0.060) | 7.869 (0.095) | 43.529 (1.219) |
+| conj_c64_n1048576 | 23.963 (0.148) | 24.077 (0.157) | 42.951 (2.390) |
+| exp_f64_n1048576 | 9.475 (0.016) | 8.204 (0.129) | 44.093 (1.803) |
+| expm1_f64_n1048576 | 10.346 (0.048) | 9.880 (0.149) | 44.556 (0.638) |
+| log_f64_n1048576 | 12.193 (0.024) | 12.555 (0.138) | 42.993 (1.229) |
+| log1p_f64_n1048576 | 12.191 (0.036) | 13.150 (0.158) | 39.864 (1.354) |
+| erf_f64_n1048576 | 14.175 (0.014) | 14.438 (0.178) | 51.913 (2.210) |
+| sin_f64_n1048576 | 10.821 (0.041) | 11.281 (0.144) | 40.628 (1.443) |
+| cos_f64_n1048576 | 10.941 (0.038) | 11.290 (0.113) | 40.725 (1.793) |
+| tanh_f64_n1048576 | 9.465 (0.039) | 8.232 (0.065) | 41.368 (1.029) |
+| sqrt_f64_n1048576 | 9.227 (0.037) | 7.897 (0.023) | 43.730 (1.689) |
+| rsqrt_f64_n1048576 | 9.127 (0.034) | 7.930 (0.048) | 54.674 (2.190) |
+| compare_f64_n1048576 † | 7.467 (0.006) | 6.893 (0.019) | 42.463 (0.996) |
+| where_select_f64_n1048576 | 13.804 (0.066) | 13.920 (0.115) | 46.559 (1.761) |
+| clamp_f64_n1048576 | 31.919 (0.054) | 10.279 (0.019) | 42.761 (1.346) |
+| reduce_sum_f64_n1048576 † | 14.705 (0.010) | 7.092 (0.003) | 75.960 (1.141) |
+| reduce_prod_f64_n1048576 † | 14.675 (0.021) | 7.173 (0.015) | 43.792 (0.837) |
+| reduce_max_f64_n1048576 † | 15.630 (0.017) | 7.301 (0.010) | 72.734 (2.290) |
+| reduce_min_f64_n1048576 † | 15.681 (0.019) | 7.218 (0.015) | 76.168 (4.853) |
+| reduce_sum_squares_f64_n1048576 | 14.691 (0.006) | unsupported | unsupported |
+| reduce_mean_f64_n1048576 † | 20.595 (0.011) | 7.080 (0.019) | 76.979 (14.570) |
+| scale_real_f64_n1048576 | 12.758 (0.029) | 9.577 (0.110) | 47.089 (1.687) |
+| scale_complex_c64_n1048576 | 25.511 (0.109) | 24.433 (0.350) | 48.413 (1.791) |
 
 ## API-inclusive eager results
 
@@ -60,176 +60,176 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 
 | Case | tenferro-cuda-eager |
 | --- | ---: |
-| add_f64_n1048576 | 13.648 (0.376) |
-| sub_f64_n1048576 | 12.897 (0.253) |
-| mul_f64_n1048576 | 13.148 (0.350) |
-| div_f64_n1048576 | 12.930 (0.186) |
-| rem_f64_n1048576 | 12.455 (0.032) |
-| pow_f64_n1048576 | 25.657 (0.026) |
-| maximum_f64_n1048576 | 12.355 (0.033) |
-| minimum_f64_n1048576 | 12.360 (0.068) |
-| neg_f64_n1048576 | 8.678 (0.027) |
-| abs_f64_n1048576 | 8.720 (0.048) |
-| sign_f64_n1048576 | 8.905 (0.046) |
-| conj_c64_n1048576 | 23.939 (0.132) |
-| exp_f64_n1048576 | 9.334 (0.029) |
-| expm1_f64_n1048576 | 10.227 (0.044) |
-| log_f64_n1048576 | 12.095 (0.019) |
-| log1p_f64_n1048576 | 12.080 (0.021) |
-| erf_f64_n1048576 | 14.051 (0.050) |
-| sin_f64_n1048576 | 10.676 (0.033) |
-| cos_f64_n1048576 | 10.833 (0.035) |
-| tanh_f64_n1048576 | 9.394 (0.028) |
-| sqrt_f64_n1048576 | 9.158 (0.044) |
-| rsqrt_f64_n1048576 | 9.064 (0.022) |
-| compare_f64_n1048576 † | 7.412 (0.015) |
-| where_select_f64_n1048576 | 13.579 (0.058) |
-| clamp_f64_n1048576 | 44.805 (0.151) |
-| reduce_sum_f64_n1048576 † | 14.619 (0.010) |
-| reduce_prod_f64_n1048576 † | 14.558 (0.015) |
-| reduce_max_f64_n1048576 † | 15.317 (0.005) |
-| reduce_min_f64_n1048576 † | 15.320 (0.011) |
-| reduce_sum_squares_f64_n1048576 | 14.453 (0.004) |
-| reduce_mean_f64_n1048576 † | 20.343 (0.021) |
-| scale_real_f64_n1048576 | 12.678 (0.037) |
-| scale_complex_c64_n1048576 | 25.200 (0.130) |
+| add_f64_n1048576 | 13.539 (0.498) |
+| sub_f64_n1048576 | 13.408 (0.542) |
+| mul_f64_n1048576 | 13.752 (0.823) |
+| div_f64_n1048576 | 13.129 (0.277) |
+| rem_f64_n1048576 | 12.728 (0.080) |
+| pow_f64_n1048576 | 25.891 (0.035) |
+| maximum_f64_n1048576 | 12.651 (0.063) |
+| minimum_f64_n1048576 | 12.698 (0.048) |
+| neg_f64_n1048576 | 8.849 (0.045) |
+| abs_f64_n1048576 | 8.916 (0.062) |
+| sign_f64_n1048576 | 9.050 (0.029) |
+| conj_c64_n1048576 | 23.952 (0.148) |
+| exp_f64_n1048576 | 9.465 (0.037) |
+| expm1_f64_n1048576 | 10.352 (0.035) |
+| log_f64_n1048576 | 12.195 (0.021) |
+| log1p_f64_n1048576 | 12.178 (0.030) |
+| erf_f64_n1048576 | 14.174 (0.035) |
+| sin_f64_n1048576 | 10.827 (0.028) |
+| cos_f64_n1048576 | 10.934 (0.040) |
+| tanh_f64_n1048576 | 9.515 (0.034) |
+| sqrt_f64_n1048576 | 9.267 (0.025) |
+| rsqrt_f64_n1048576 | 9.213 (0.043) |
+| compare_f64_n1048576 † | 7.481 (0.018) |
+| where_select_f64_n1048576 | 13.856 (0.060) |
+| clamp_f64_n1048576 | 45.490 (0.130) |
+| reduce_sum_f64_n1048576 † | 14.916 (0.022) |
+| reduce_prod_f64_n1048576 † | 14.833 (0.010) |
+| reduce_max_f64_n1048576 † | 15.780 (0.023) |
+| reduce_min_f64_n1048576 † | 15.809 (0.017) |
+| reduce_sum_squares_f64_n1048576 | 14.897 (0.014) |
+| reduce_mean_f64_n1048576 † | 20.689 (0.017) |
+| scale_real_f64_n1048576 | 12.818 (0.028) |
+| scale_complex_c64_n1048576 | 25.372 (0.168) |
 
 ## Sampling
 
 | Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| abs_f64_n1048576 | jax-cuda | 32 | 15 | 1.018 | 16777216 | 0.356 | 0 |
-| abs_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.252 | 16777216 | 1.441 | 0 |
-| abs_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.280 | 16777216 | 1.293 | 0 |
-| abs_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.279 | 16777216 | 1.299 | 0 |
-| add_f64_n1048576 | jax-cuda | 32 | 15 | 1.001 | 25165824 | 0.543 | 0 |
-| add_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.384 | 25165824 | 1.415 | 0 |
-| add_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.417 | 25165824 | 1.302 | 0 |
-| add_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.437 | 25165824 | 1.245 | 0 |
-| clamp_f64_n1048576 | jax-cuda | 32 | 15 | 1.150 | 16777232 | 0.315 | 0 |
-| clamp_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.328 | 16777232 | 1.107 | 0 |
-| clamp_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.010 | 16777232 | 0.359 | 0 |
-| clamp_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.434 | 16777232 | 0.253 | 0 |
-| compare_f64_n1048576 | jax-cuda | 64 | 15 | 2.122 | 17825792 | 0.363 | 0 |
-| compare_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.450 | 17825792 | 1.713 | 0 |
-| compare_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 1.913 | 17825792 | 1.610 | 0 |
-| compare_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 1.897 | 17825792 | 1.623 | 0 |
-| conj_c64_n1048576 | jax-cuda | 16 | 15 | 0.534 | 33554432 | 0.678 | 0 |
-| conj_c64_n1048576 | pytorch-cuda | 16 | 15 | 0.382 | 33554432 | 0.948 | 0 |
-| conj_c64_n1048576 | tenferro-cuda-direct | 16 | 15 | 0.382 | 33554432 | 0.948 | 0 |
-| conj_c64_n1048576 | tenferro-cuda-eager | 16 | 15 | 0.383 | 33554432 | 0.946 | 0 |
-| cos_f64_n1048576 | jax-cuda | 32 | 15 | 1.171 | 16777216 | 0.310 | 5.905e-08 |
-| cos_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.356 | 16777216 | 1.018 | 5.905e-08 |
-| cos_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.348 | 16777216 | 1.041 | 5.905e-08 |
-| cos_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.347 | 16777216 | 1.045 | 5.905e-08 |
-| div_f64_n1048576 | jax-cuda | 32 | 15 | 1.227 | 25165824 | 0.443 | 0 |
-| div_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.428 | 25165824 | 1.269 | 0 |
-| div_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.418 | 25165824 | 1.301 | 0 |
-| div_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.414 | 25165824 | 1.314 | 0 |
-| erf_f64_n1048576 | jax-cuda | 32 | 15 | 1.428 | 16777216 | 0.254 | 8.536e-08 |
-| erf_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.459 | 16777216 | 0.790 | 8.536e-08 |
-| erf_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.450 | 16777216 | 0.805 | 8.536e-08 |
-| erf_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.450 | 16777216 | 0.806 | 8.536e-08 |
-| exp_f64_n1048576 | jax-cuda | 32 | 15 | 0.960 | 16777216 | 0.378 | 1.093e-07 |
-| exp_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.260 | 16777216 | 1.391 | 1.093e-07 |
-| exp_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.300 | 16777216 | 1.206 | 1.093e-07 |
-| exp_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.299 | 16777216 | 1.213 | 1.093e-07 |
-| expm1_f64_n1048576 | jax-cuda | 32 | 15 | 1.110 | 16777216 | 0.326 | 7.39e-08 |
-| expm1_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.315 | 16777216 | 1.152 | 7.39e-08 |
-| expm1_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.330 | 16777216 | 1.099 | 7.39e-08 |
-| expm1_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.327 | 16777216 | 1.107 | 7.39e-08 |
-| log1p_f64_n1048576 | jax-cuda | 32 | 15 | 1.048 | 16777216 | 0.346 | 1.106e-07 |
-| log1p_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.417 | 16777216 | 0.869 | 1.106e-07 |
-| log1p_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.389 | 16777216 | 0.933 | 1.106e-07 |
-| log1p_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.387 | 16777216 | 0.937 | 1.106e-07 |
-| log_f64_n1048576 | jax-cuda | 32 | 15 | 1.023 | 16777216 | 0.354 | 4.308e-08 |
-| log_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.401 | 16777216 | 0.905 | 4.308e-08 |
-| log_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.389 | 16777216 | 0.932 | 4.308e-08 |
-| log_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.387 | 16777216 | 0.936 | 4.308e-08 |
-| maximum_f64_n1048576 | jax-cuda | 32 | 15 | 1.160 | 25165824 | 0.469 | 0 |
-| maximum_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.394 | 25165824 | 1.380 | 0 |
-| maximum_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.396 | 25165824 | 1.371 | 0 |
-| maximum_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.395 | 25165824 | 1.375 | 0 |
-| minimum_f64_n1048576 | jax-cuda | 32 | 15 | 1.237 | 25165824 | 0.439 | 0 |
-| minimum_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.396 | 25165824 | 1.373 | 0 |
-| minimum_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.397 | 25165824 | 1.369 | 0 |
-| minimum_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.396 | 25165824 | 1.374 | 0 |
-| mul_f64_n1048576 | jax-cuda | 32 | 15 | 1.287 | 25165824 | 0.422 | 0 |
-| mul_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.388 | 25165824 | 1.399 | 0 |
-| mul_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.427 | 25165824 | 1.274 | 0 |
-| mul_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.421 | 25165824 | 1.292 | 0 |
-| neg_f64_n1048576 | jax-cuda | 32 | 15 | 1.125 | 16777216 | 0.322 | 0 |
-| neg_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.247 | 16777216 | 1.466 | 0 |
-| neg_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.279 | 16777216 | 1.299 | 0 |
-| neg_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.278 | 16777216 | 1.305 | 0 |
-| pow_f64_n1048576 | jax-cuda | 32 | 15 | 1.170 | 25165824 | 0.465 | 1.48e-07 |
-| pow_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.932 | 25165824 | 0.583 | 1.48e-07 |
-| pow_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.822 | 25165824 | 0.661 | 1.48e-07 |
-| pow_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.821 | 25165824 | 0.662 | 1.48e-07 |
-| reduce_max_f64_n1048576 | jax-cuda | 64 | 15 | 4.331 | 8396800 | 0.084 | 0 |
-| reduce_max_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.719 | 8396800 | 0.780 | 0 |
-| reduce_max_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.958 | 8396800 | 0.367 | 0 |
-| reduce_max_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.921 | 8396800 | 0.370 | 0 |
-| reduce_mean_f64_n1048576 | jax-cuda | 32 | 15 | 2.190 | 8396800 | 0.083 | 6.5e-09 |
-| reduce_mean_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.646 | 8396800 | 0.796 | 3.9e-09 |
-| reduce_mean_f64_n1048576 | tenferro-cuda-direct | 128 | 15 | 2.624 | 8396800 | 0.277 | 3.894e-09 |
-| reduce_mean_f64_n1048576 | tenferro-cuda-eager | 128 | 15 | 2.604 | 8396800 | 0.279 | 3.894e-09 |
-| reduce_min_f64_n1048576 | jax-cuda | 32 | 15 | 2.175 | 8396800 | 0.083 | 0 |
-| reduce_min_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.697 | 8396800 | 0.785 | 0 |
-| reduce_min_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.958 | 8396800 | 0.367 | 0 |
-| reduce_min_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.922 | 8396800 | 0.370 | 0 |
-| reduce_prod_f64_n1048576 | jax-cuda | 32 | 15 | 2.198 | 8396800 | 0.083 | 4.436e-06 |
-| reduce_prod_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.684 | 8396800 | 0.788 | 4.216e-06 |
-| reduce_prod_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.752 | 8396800 | 0.387 | 4.438e-06 |
-| reduce_prod_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.727 | 8396800 | 0.389 | 4.438e-06 |
-| reduce_sum_f64_n1048576 | jax-cuda | 32 | 15 | 2.304 | 8396800 | 0.079 | 4.449e-06 |
-| reduce_sum_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.659 | 8396800 | 0.793 | 2.961e-06 |
-| reduce_sum_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.757 | 8396800 | 0.386 | 3.305e-06 |
-| reduce_sum_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.743 | 8396800 | 0.388 | 3.305e-06 |
+| abs_f64_n1048576 | jax-cuda | 32 | 15 | 1.408 | 16777216 | 0.263 | 0 |
+| abs_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.256 | 16777216 | 1.448 | 0 |
+| abs_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.284 | 16777216 | 1.305 | 0 |
+| abs_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.285 | 16777216 | 1.298 | 0 |
+| add_f64_n1048576 | jax-cuda | 32 | 15 | 1.573 | 25165824 | 0.353 | 0 |
+| add_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.385 | 25165824 | 1.442 | 0 |
+| add_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.446 | 25165824 | 1.246 | 0 |
+| add_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.433 | 25165824 | 1.282 | 0 |
+| clamp_f64_n1048576 | jax-cuda | 32 | 15 | 1.368 | 16777232 | 0.271 | 0 |
+| clamp_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.329 | 16777232 | 1.126 | 0 |
+| clamp_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.021 | 16777232 | 0.363 | 0 |
+| clamp_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.456 | 16777232 | 0.254 | 0 |
+| compare_f64_n1048576 | jax-cuda | 64 | 15 | 2.718 | 17825792 | 0.290 | 0 |
+| compare_f64_n1048576 | pytorch-cuda | 64 | 15 | 0.441 | 17825792 | 1.784 | 0 |
+| compare_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 1.911 | 17825792 | 1.647 | 0 |
+| compare_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 1.915 | 17825792 | 1.643 | 0 |
+| conj_c64_n1048576 | jax-cuda | 16 | 15 | 0.687 | 33554432 | 0.539 | 0 |
+| conj_c64_n1048576 | pytorch-cuda | 16 | 15 | 0.385 | 33554432 | 0.961 | 0 |
+| conj_c64_n1048576 | tenferro-cuda-direct | 16 | 15 | 0.383 | 33554432 | 0.966 | 0 |
+| conj_c64_n1048576 | tenferro-cuda-eager | 16 | 15 | 0.383 | 33554432 | 0.966 | 0 |
+| cos_f64_n1048576 | jax-cuda | 32 | 15 | 1.303 | 16777216 | 0.284 | 5.905e-08 |
+| cos_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.361 | 16777216 | 1.025 | 5.905e-08 |
+| cos_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.350 | 16777216 | 1.058 | 5.905e-08 |
+| cos_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.350 | 16777216 | 1.058 | 5.905e-08 |
+| div_f64_n1048576 | jax-cuda | 32 | 15 | 1.445 | 25165824 | 0.384 | 0 |
+| div_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.423 | 25165824 | 1.314 | 0 |
+| div_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.442 | 25165824 | 1.256 | 0 |
+| div_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.420 | 25165824 | 1.322 | 0 |
+| erf_f64_n1048576 | jax-cuda | 32 | 15 | 1.661 | 16777216 | 0.223 | 8.536e-08 |
+| erf_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.462 | 16777216 | 0.801 | 8.536e-08 |
+| erf_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.454 | 16777216 | 0.816 | 8.536e-08 |
+| erf_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.454 | 16777216 | 0.816 | 8.536e-08 |
+| exp_f64_n1048576 | jax-cuda | 32 | 15 | 1.411 | 16777216 | 0.262 | 1.093e-07 |
+| exp_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.263 | 16777216 | 1.411 | 1.093e-07 |
+| exp_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.303 | 16777216 | 1.221 | 1.093e-07 |
+| exp_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.303 | 16777216 | 1.223 | 1.093e-07 |
+| expm1_f64_n1048576 | jax-cuda | 32 | 15 | 1.426 | 16777216 | 0.260 | 7.39e-08 |
+| expm1_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.316 | 16777216 | 1.171 | 7.39e-08 |
+| expm1_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.331 | 16777216 | 1.118 | 7.39e-08 |
+| expm1_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.331 | 16777216 | 1.118 | 7.39e-08 |
+| log1p_f64_n1048576 | jax-cuda | 32 | 15 | 1.276 | 16777216 | 0.290 | 1.106e-07 |
+| log1p_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.421 | 16777216 | 0.880 | 1.106e-07 |
+| log1p_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.390 | 16777216 | 0.949 | 1.106e-07 |
+| log1p_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.390 | 16777216 | 0.950 | 1.106e-07 |
+| log_f64_n1048576 | jax-cuda | 32 | 15 | 1.376 | 16777216 | 0.269 | 4.308e-08 |
+| log_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.402 | 16777216 | 0.922 | 4.308e-08 |
+| log_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.390 | 16777216 | 0.949 | 4.308e-08 |
+| log_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.390 | 16777216 | 0.949 | 4.308e-08 |
+| maximum_f64_n1048576 | jax-cuda | 32 | 15 | 1.552 | 25165824 | 0.358 | 0 |
+| maximum_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.392 | 25165824 | 1.416 | 0 |
+| maximum_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.404 | 25165824 | 1.374 | 0 |
+| maximum_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.405 | 25165824 | 1.372 | 0 |
+| minimum_f64_n1048576 | jax-cuda | 32 | 15 | 1.555 | 25165824 | 0.357 | 0 |
+| minimum_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.389 | 25165824 | 1.429 | 0 |
+| minimum_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.404 | 25165824 | 1.375 | 0 |
+| minimum_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.406 | 25165824 | 1.367 | 0 |
+| mul_f64_n1048576 | jax-cuda | 32 | 15 | 1.526 | 25165824 | 0.364 | 0 |
+| mul_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.396 | 25165824 | 1.402 | 0 |
+| mul_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.448 | 25165824 | 1.241 | 0 |
+| mul_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.440 | 25165824 | 1.262 | 0 |
+| neg_f64_n1048576 | jax-cuda | 32 | 15 | 1.489 | 16777216 | 0.249 | 0 |
+| neg_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.254 | 16777216 | 1.460 | 0 |
+| neg_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.282 | 16777216 | 1.314 | 0 |
+| neg_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.283 | 16777216 | 1.308 | 0 |
+| pow_f64_n1048576 | jax-cuda | 32 | 15 | 1.521 | 25165824 | 0.365 | 1.48e-07 |
+| pow_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.937 | 25165824 | 0.593 | 1.48e-07 |
+| pow_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.827 | 25165824 | 0.671 | 1.48e-07 |
+| pow_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.829 | 25165824 | 0.670 | 1.48e-07 |
+| reduce_max_f64_n1048576 | jax-cuda | 32 | 15 | 2.327 | 8396800 | 0.080 | 0 |
+| reduce_max_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.738 | 8396800 | 0.793 | 0 |
+| reduce_max_f64_n1048576 | tenferro-cuda-direct | 128 | 15 | 2.001 | 8396800 | 0.371 | 0 |
+| reduce_max_f64_n1048576 | tenferro-cuda-eager | 128 | 15 | 2.020 | 8396800 | 0.367 | 0 |
+| reduce_mean_f64_n1048576 | jax-cuda | 32 | 15 | 2.463 | 8396800 | 0.075 | 6.5e-09 |
+| reduce_mean_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.625 | 8396800 | 0.818 | 3.9e-09 |
+| reduce_mean_f64_n1048576 | tenferro-cuda-direct | 128 | 15 | 2.636 | 8396800 | 0.281 | 3.894e-09 |
+| reduce_mean_f64_n1048576 | tenferro-cuda-eager | 128 | 15 | 2.648 | 8396800 | 0.280 | 3.894e-09 |
+| reduce_min_f64_n1048576 | jax-cuda | 32 | 15 | 2.437 | 8396800 | 0.076 | 0 |
+| reduce_min_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.695 | 8396800 | 0.802 | 0 |
+| reduce_min_f64_n1048576 | tenferro-cuda-direct | 128 | 15 | 2.007 | 8396800 | 0.369 | 0 |
+| reduce_min_f64_n1048576 | tenferro-cuda-eager | 128 | 15 | 2.024 | 8396800 | 0.366 | 0 |
+| reduce_prod_f64_n1048576 | jax-cuda | 64 | 15 | 2.803 | 8396800 | 0.132 | 4.436e-06 |
+| reduce_prod_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.673 | 8396800 | 0.807 | 4.216e-06 |
+| reduce_prod_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.757 | 8396800 | 0.395 | 4.438e-06 |
+| reduce_prod_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.797 | 8396800 | 0.390 | 4.438e-06 |
+| reduce_sum_f64_n1048576 | jax-cuda | 32 | 15 | 2.431 | 8396800 | 0.076 | 4.449e-06 |
+| reduce_sum_f64_n1048576 | pytorch-cuda | 512 | 15 | 3.631 | 8396800 | 0.817 | 2.961e-06 |
+| reduce_sum_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.764 | 8396800 | 0.394 | 3.305e-06 |
+| reduce_sum_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.819 | 8396800 | 0.388 | 3.305e-06 |
 | reduce_sum_squares_f64_n1048576 | jax-cuda | — | — | — | 8396800 | unavailable | No equivalent single axis-wise sum-of-squares API; multiplying then reducing is not used as a synthetic reference arm. |
 | reduce_sum_squares_f64_n1048576 | pytorch-cuda | — | — | — | 8396800 | unavailable | No equivalent single axis-wise sum-of-squares API; multiplying then reducing is not used as a synthetic reference arm. |
-| reduce_sum_squares_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.717 | 8396800 | 0.390 | 4.939e-07 |
-| reduce_sum_squares_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.700 | 8396800 | 0.392 | 4.939e-07 |
-| rem_f64_n1048576 | jax-cuda | 32 | 15 | 1.224 | 25165824 | 0.444 | 0 |
-| rem_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.392 | 25165824 | 1.385 | 0 |
-| rem_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.398 | 25165824 | 1.366 | 0 |
-| rem_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.399 | 25165824 | 1.364 | 0 |
-| rsqrt_f64_n1048576 | jax-cuda | 32 | 15 | 1.256 | 16777216 | 0.289 | 6.504e-08 |
-| rsqrt_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.253 | 16777216 | 1.434 | 6.504e-08 |
-| rsqrt_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.291 | 16777216 | 1.247 | 6.504e-08 |
-| rsqrt_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.290 | 16777216 | 1.249 | 6.504e-08 |
-| scale_complex_c64_n1048576 | jax-cuda | 16 | 15 | 0.621 | 33554448 | 0.584 | 4.129e-08 |
-| scale_complex_c64_n1048576 | pytorch-cuda | 16 | 15 | 0.389 | 33554448 | 0.931 | 0 |
-| scale_complex_c64_n1048576 | tenferro-cuda-direct | 16 | 15 | 0.406 | 33554448 | 0.893 | 4.129e-08 |
-| scale_complex_c64_n1048576 | tenferro-cuda-eager | 16 | 15 | 0.403 | 33554448 | 0.899 | 4.129e-08 |
-| scale_real_f64_n1048576 | jax-cuda | 32 | 15 | 1.289 | 16777224 | 0.281 | 0 |
-| scale_real_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.303 | 16777224 | 1.198 | 0 |
-| scale_real_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.405 | 16777224 | 0.894 | 0 |
-| scale_real_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.406 | 16777224 | 0.893 | 0 |
-| sign_f64_n1048576 | jax-cuda | 32 | 15 | 1.171 | 16777216 | 0.310 | 0 |
-| sign_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.247 | 16777216 | 1.466 | 0 |
-| sign_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.286 | 16777216 | 1.268 | 0 |
-| sign_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.285 | 16777216 | 1.272 | 0 |
-| sin_f64_n1048576 | jax-cuda | 32 | 15 | 1.212 | 16777216 | 0.299 | 4.153e-08 |
-| sin_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.355 | 16777216 | 1.021 | 4.153e-08 |
-| sin_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.343 | 16777216 | 1.056 | 4.153e-08 |
-| sin_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.342 | 16777216 | 1.061 | 4.153e-08 |
-| sqrt_f64_n1048576 | jax-cuda | 32 | 15 | 1.117 | 16777216 | 0.325 | 0 |
-| sqrt_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.249 | 16777216 | 1.455 | 0 |
-| sqrt_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.294 | 16777216 | 1.234 | 0 |
-| sqrt_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.293 | 16777216 | 1.237 | 0 |
-| sub_f64_n1048576 | jax-cuda | 32 | 15 | 1.136 | 25165824 | 0.478 | 0 |
-| sub_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.392 | 25165824 | 1.387 | 0 |
-| sub_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.437 | 25165824 | 1.244 | 0 |
-| sub_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.413 | 25165824 | 1.317 | 0 |
-| tanh_f64_n1048576 | jax-cuda | 32 | 15 | 1.186 | 16777216 | 0.306 | 4.437e-08 |
-| tanh_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.262 | 16777216 | 1.383 | 4.437e-08 |
-| tanh_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.301 | 16777216 | 1.204 | 4.437e-08 |
-| tanh_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.301 | 16777216 | 1.205 | 4.437e-08 |
-| where_select_f64_n1048576 | jax-cuda | 32 | 15 | 1.307 | 26214400 | 0.433 | 0 |
-| where_select_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.445 | 26214400 | 1.273 | 0 |
-| where_select_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.434 | 26214400 | 1.306 | 0 |
-| where_select_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.435 | 26214400 | 1.303 | 0 |
+| reduce_sum_squares_f64_n1048576 | tenferro-cuda-direct | 256 | 15 | 3.761 | 8396800 | 0.394 | 4.939e-07 |
+| reduce_sum_squares_f64_n1048576 | tenferro-cuda-eager | 256 | 15 | 3.814 | 8396800 | 0.389 | 4.939e-07 |
+| rem_f64_n1048576 | jax-cuda | 32 | 15 | 1.434 | 25165824 | 0.387 | 0 |
+| rem_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.386 | 25165824 | 1.437 | 0 |
+| rem_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.406 | 25165824 | 1.368 | 0 |
+| rem_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.407 | 25165824 | 1.364 | 0 |
+| rsqrt_f64_n1048576 | jax-cuda | 32 | 15 | 1.750 | 16777216 | 0.212 | 6.504e-08 |
+| rsqrt_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.254 | 16777216 | 1.459 | 6.504e-08 |
+| rsqrt_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.292 | 16777216 | 1.268 | 6.504e-08 |
+| rsqrt_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.295 | 16777216 | 1.256 | 6.504e-08 |
+| scale_complex_c64_n1048576 | jax-cuda | 16 | 15 | 0.775 | 33554448 | 0.478 | 4.129e-08 |
+| scale_complex_c64_n1048576 | pytorch-cuda | 16 | 15 | 0.391 | 33554448 | 0.947 | 0 |
+| scale_complex_c64_n1048576 | tenferro-cuda-direct | 16 | 15 | 0.408 | 33554448 | 0.907 | 4.129e-08 |
+| scale_complex_c64_n1048576 | tenferro-cuda-eager | 16 | 15 | 0.406 | 33554448 | 0.912 | 4.129e-08 |
+| scale_real_f64_n1048576 | jax-cuda | 32 | 15 | 1.507 | 16777224 | 0.246 | 0 |
+| scale_real_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.306 | 16777224 | 1.208 | 0 |
+| scale_real_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.408 | 16777224 | 0.907 | 0 |
+| scale_real_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.410 | 16777224 | 0.903 | 0 |
+| sign_f64_n1048576 | jax-cuda | 32 | 15 | 1.393 | 16777216 | 0.266 | 0 |
+| sign_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.252 | 16777216 | 1.470 | 0 |
+| sign_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.288 | 16777216 | 1.284 | 0 |
+| sign_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.290 | 16777216 | 1.279 | 0 |
+| sin_f64_n1048576 | jax-cuda | 32 | 15 | 1.300 | 16777216 | 0.285 | 4.153e-08 |
+| sin_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.361 | 16777216 | 1.026 | 4.153e-08 |
+| sin_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.346 | 16777216 | 1.069 | 4.153e-08 |
+| sin_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.346 | 16777216 | 1.069 | 4.153e-08 |
+| sqrt_f64_n1048576 | jax-cuda | 32 | 15 | 1.399 | 16777216 | 0.265 | 0 |
+| sqrt_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.253 | 16777216 | 1.465 | 0 |
+| sqrt_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.295 | 16777216 | 1.254 | 0 |
+| sqrt_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.297 | 16777216 | 1.249 | 0 |
+| sub_f64_n1048576 | jax-cuda | 32 | 15 | 1.561 | 25165824 | 0.356 | 0 |
+| sub_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.393 | 25165824 | 1.412 | 0 |
+| sub_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.456 | 25165824 | 1.218 | 0 |
+| sub_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.429 | 25165824 | 1.295 | 0 |
+| tanh_f64_n1048576 | jax-cuda | 32 | 15 | 1.324 | 16777216 | 0.280 | 4.437e-08 |
+| tanh_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.263 | 16777216 | 1.406 | 4.437e-08 |
+| tanh_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.303 | 16777216 | 1.223 | 4.437e-08 |
+| tanh_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.304 | 16777216 | 1.216 | 4.437e-08 |
+| where_select_f64_n1048576 | jax-cuda | 32 | 15 | 1.490 | 26214400 | 0.388 | 0 |
+| where_select_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.445 | 26214400 | 1.299 | 0 |
+| where_select_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.442 | 26214400 | 1.310 | 0 |
+| where_select_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.443 | 26214400 | 1.305 | 0 |
 
 ## Run metadata
 
@@ -237,8 +237,8 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 schema_version: 1
 target_profile: nvidia-gpu
 suite_id: gpu/isolated_ops
-suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261205_082855/gpu_isolated_ops.yaml
-timestamp: '2026-12-05T08:28:55+00:00'
+suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261212_082447/gpu_isolated_ops.yaml
+timestamp: '2026-12-12T08:24:47+00:00'
 tenferro_rs:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
   commit: d87a554ba64117525dd5c2415b373f8ebd09891c
@@ -248,7 +248,7 @@ tenferro_rs:
   resolved_path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark
-  commit: a06aae31dd2072902dd4f8fa6c110acbec87b6ae
+  commit: 28607cc2770db1f0a48a5a739e9d03b74038b08e
   dirty: false
 resolved_deps:
   strided-perm:
@@ -261,102 +261,134 @@ resolved_deps:
   - 0.1.0
   - 0.6.1
 host:
-  cpu: AMD EPYC 9374F 32-Core Processor
-  logical_cpus: 128
+  cpu: AMD EPYC 9454 48-Core Processor
+  logical_cpus: 192
   power:
     cpufreq_boost: '1'
     governor: schedutil
-    scaling_max_freq_khz: '3850000'
+    scaling_max_freq_khz: '2750000'
     smt:
       active: '1'
       control: 'on'
   numa:
     nodes: 2
     cpulists:
-      '0': 0-31,64-95
-      '1': 32-63,96-127
+      '0': 0-47,96-143
+      '1': 48-95,144-191
   smt_siblings:
-  - 0,64
-  - 1,65
-  - 2,66
-  - 3,67
-  - 4,68
-  - 5,69
-  - 6,70
-  - 7,71
-  - 8,72
-  - 9,73
-  - 10,74
-  - 11,75
-  - 12,76
-  - 13,77
-  - 14,78
-  - 15,79
-  - 16,80
-  - 17,81
-  - 18,82
-  - 19,83
-  - 20,84
-  - 21,85
-  - 22,86
-  - 23,87
-  - 24,88
-  - 25,89
-  - 26,90
-  - 27,91
-  - 28,92
-  - 29,93
-  - 30,94
-  - 31,95
-  - 32,96
-  - 33,97
-  - 34,98
-  - 35,99
-  - 36,100
-  - 37,101
-  - 38,102
-  - 39,103
-  - 40,104
-  - 41,105
-  - 42,106
-  - 43,107
-  - 44,108
-  - 45,109
-  - 46,110
-  - 47,111
-  - 48,112
-  - 49,113
-  - 50,114
-  - 51,115
-  - 52,116
-  - 53,117
-  - 54,118
-  - 55,119
-  - 56,120
-  - 57,121
-  - 58,122
-  - 59,123
-  - 60,124
-  - 61,125
-  - 62,126
-  - 63,127
+  - 0,96
+  - 1,97
+  - 2,98
+  - 3,99
+  - 4,100
+  - 5,101
+  - 6,102
+  - 7,103
+  - 8,104
+  - 9,105
+  - 10,106
+  - 11,107
+  - 12,108
+  - 13,109
+  - 14,110
+  - 15,111
+  - 16,112
+  - 17,113
+  - 18,114
+  - 19,115
+  - 20,116
+  - 21,117
+  - 22,118
+  - 23,119
+  - 24,120
+  - 25,121
+  - 26,122
+  - 27,123
+  - 28,124
+  - 29,125
+  - 30,126
+  - 31,127
+  - 32,128
+  - 33,129
+  - 34,130
+  - 35,131
+  - 36,132
+  - 37,133
+  - 38,134
+  - 39,135
+  - 40,136
+  - 41,137
+  - 42,138
+  - 43,139
+  - 44,140
+  - 45,141
+  - 46,142
+  - 47,143
+  - 48,144
+  - 49,145
+  - 50,146
+  - 51,147
+  - 52,148
+  - 53,149
+  - 54,150
+  - 55,151
+  - 56,152
+  - 57,153
+  - 58,154
+  - 59,155
+  - 60,156
+  - 61,157
+  - 62,158
+  - 63,159
+  - 64,160
+  - 65,161
+  - 66,162
+  - 67,163
+  - 68,164
+  - 69,165
+  - 70,166
+  - 71,167
+  - 72,168
+  - 73,169
+  - 74,170
+  - 75,171
+  - 76,172
+  - 77,173
+  - 78,174
+  - 79,175
+  - 80,176
+  - 81,177
+  - 82,178
+  - 83,179
+  - 84,180
+  - 85,181
+  - 86,182
+  - 87,183
+  - 88,184
+  - 89,185
+  - 90,186
+  - 91,187
+  - 92,188
+  - 93,189
+  - 94,190
+  - 95,191
   l3_domains:
-  - 0-3,64-67
-  - 4-7,68-71
-  - 8-11,72-75
-  - 12-15,76-79
-  - 16-19,80-83
-  - 20-23,84-87
-  - 24-27,88-91
-  - 28-31,92-95
-  - 32-35,96-99
-  - 36-39,100-103
-  - 40-43,104-107
-  - 44-47,108-111
-  - 48-51,112-115
-  - 52-55,116-119
-  - 56-59,120-123
-  - 60-63,124-127
+  - 0-5,96-101
+  - 6-11,102-107
+  - 12-17,108-113
+  - 18-23,114-119
+  - 24-29,120-125
+  - 30-35,126-131
+  - 36-41,132-137
+  - 42-47,138-143
+  - 48-53,144-149
+  - 54-59,150-155
+  - 60-65,156-161
+  - 66-71,162-167
+  - 72-77,168-173
+  - 78-83,174-179
+  - 84-89,180-185
+  - 90-95,186-191
 build:
   toolchain:
     rustc: null
@@ -365,8 +397,8 @@ build:
     target_cpu: null
 environment:
   container: devcontainer
-  hostname: 6249bcc348aa
-  os: Linux-6.8.0-138-generic-x86_64-with-glibc2.39
+  hostname: 0f5bbb0879dd
+  os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
   arch: x86_64
   cpu: x86_64
   affinity:
@@ -375,24 +407,24 @@ environment:
     observer_cpus: null
     override_of: null
     thread_budget: '1'
-    measured_cpus: 0-127
+    measured_cpus: 0-191
     l3_domains:
-    - 0-3,64-67
-    - 4-7,68-71
-    - 8-11,72-75
-    - 12-15,76-79
-    - 16-19,80-83
-    - 20-23,84-87
-    - 24-27,88-91
-    - 28-31,92-95
-    - 32-35,96-99
-    - 36-39,100-103
-    - 40-43,104-107
-    - 44-47,108-111
-    - 48-51,112-115
-    - 52-55,116-119
-    - 56-59,120-123
-    - 60-63,124-127
+    - 0-5,96-101
+    - 6-11,102-107
+    - 12-17,108-113
+    - 18-23,114-119
+    - 24-29,120-125
+    - 30-35,126-131
+    - 36-41,132-137
+    - 42-47,138-143
+    - 48-53,144-149
+    - 54-59,150-155
+    - 60-65,156-161
+    - 66-71,162-167
+    - 72-77,168-173
+    - 78-83,174-179
+    - 84-89,180-185
+    - 90-95,186-191
     cpu_boost: enabled
     scaling_governor: schedutil
     scaling_driver: acpi-cpufreq
@@ -405,7 +437,7 @@ environment:
     CUDA_HOME: /opt/tenferro-benchmark-ci/cuda
     CUDA_PATH: /opt/tenferro-benchmark-ci/cuda
     TENFERRO_CUTENSOR_PATH: /opt/tenferro-benchmark-ci/cutensor/lib/libcutensor.so.2
-    GPU_RUNTIME_SHA256: b55777dcb9412c9001364a87494a1beeb7eb5ffba8244152a467d6fcdbfa729b
+    GPU_RUNTIME_SHA256: a076d20e449693ab3f256ae66b33fd0ef6f7a2acf903b9e678dc696e5701707e
     UV_PROJECT_ENVIRONMENT: /opt/tenferro-benchmark-ci/venv
     BENCH_RUNS: '15'
     BENCH_WARMUPS: '3'
@@ -472,9 +504,9 @@ julia:
 cuda:
   device_ordinal: 0
   device_name: NVIDIA A100 80GB PCIe
-  device_uuid: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
+  device_uuid: GPU-6cfa2eb8-9f83-18aa-19dd-6183af19eaf7
   device_memory_bytes: 85899345920
-  driver_version: 595.112.07
+  driver_version: 595.112.13
   runtime_version: '12.8'
   cuda_version: '13.2'
   toolkit_version: null
@@ -496,31 +528,31 @@ gpu_memory_calibration:
   traffic_model: one read plus one write of buffer_bytes per copy
   warmups: 3
   sample_ms:
-  - 0.090617
-  - 0.091799
-  - 0.090266
-  - 0.090927
-  - 0.091959
-  - 0.09253
-  - 0.090277
-  - 0.09222
-  - 0.090597
-  - 0.090546
-  - 0.091689
-  - 0.090006
-  - 0.090036
-  - 0.090017
-  - 0.090487
-  median_ms: 0.090597
-  bytes_per_second: 1481480932039.6924
+  - 0.091702
+  - 0.093341
+  - 0.092622
+  - 0.091991
+  - 0.091982
+  - 0.095091
+  - 0.092942
+  - 0.093111
+  - 0.092172
+  - 0.092571
+  - 0.092401
+  - 0.092962
+  - 0.091401
+  - 0.092702
+  - 0.091461
+  median_ms: 0.092571
+  bytes_per_second: 1449889576649.2744
   torch_version: 2.11.0+cu128
   cuda_version: '12.8'
-  timestamp: '2026-12-05T08:40:22.300753+00:00'
+  timestamp: '2026-12-12T08:35:49.661599+00:00'
 gpu_assignment:
   role: benchmark
   physical_device_index: 0
-  device_uuid: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
-  cuda_visible_devices: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
+  device_uuid: GPU-6cfa2eb8-9f83-18aa-19dd-6183af19eaf7
+  cuda_visible_devices: GPU-6cfa2eb8-9f83-18aa-19dd-6183af19eaf7
   process_device_ordinal: 0
   verification_only: false
 collection:
@@ -545,8 +577,8 @@ collection:
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/benchmark_gpu_public_api.py: d1ff68f86496d991bcbc730138fe6e3076001b3f23cc1a94c44b96f6857cb8ed
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/gpu_public_api_ops.py: e88823db3f4a1fe43dc13c4743c9d78ece6af76a968724091af318dd8d7f2528
     scripts/run_gpu_public_api.sh: 7995bcf409258185e07210969a738896f64860b67df251fcd1100d11128a5431
-    data/results/nvidia-gpu/gpu/isolated_ops/20261205_082855/fixtures/manifest.json: 2fac9150044c06526d293df21bf67d626eeab8bffea134d443f55bee346f38dd
-    target/release/benchmark_gpu_public_api: 4cf015533d68708ba7f0928eb49a6d8968875a5e9e2f7cea1e5ee3a50840fca2
+    data/results/nvidia-gpu/gpu/isolated_ops/20261212_082447/fixtures/manifest.json: 2fac9150044c06526d293df21bf67d626eeab8bffea134d443f55bee346f38dd
+    target/release/benchmark_gpu_public_api: 93d2fb1f80fdbb50937da7db3dfb1697fb26fb61749b5c467b4bc964743d543a
   reference_numpy_version: 2.4.2
   measurement_cpu:
     policy: 'disabled (GPU_BENCH_CPU_SELECT unset): arms run on the allocation unpinned'
@@ -556,27 +588,27 @@ collection:
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:40:51Z'
+        finished_at: '2026-12-12T08:36:07Z'
       pytorch-cuda:
         arm: pytorch-cuda
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:40:38Z'
+        finished_at: '2026-12-12T08:36:01Z'
       tenferro-cuda-direct:
         arm: tenferro-cuda-direct
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:40:28Z'
+        finished_at: '2026-12-12T08:35:54Z'
       tenferro-cuda-eager:
         arm: tenferro-cuda-eager
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:40:31Z'
+        finished_at: '2026-12-12T08:35:57Z'
   compile:
-    case_wall_seconds: 21.115
+    case_wall_seconds: 11.393
     compiling_processes: 0
     modules_compiled: 0
     compile_time_ms: null
@@ -591,133 +623,133 @@ Each row records the wall clock it spent outside its timed region. These cases s
 
 | Case | Backend | Warning |
 | --- | --- | --- |
-| add_f64_n1048576 | tenferro-cuda-direct | add_f64_n1048576 untimed 132.1 ms is 2087% of the 6.3 ms timed region (budget 20%) |
-| sub_f64_n1048576 | tenferro-cuda-direct | sub_f64_n1048576 untimed 68.2 ms is 1054% of the 6.5 ms timed region (budget 20%) |
-| mul_f64_n1048576 | tenferro-cuda-direct | mul_f64_n1048576 untimed 76.2 ms is 1192% of the 6.4 ms timed region (budget 20%) |
-| div_f64_n1048576 | tenferro-cuda-direct | div_f64_n1048576 untimed 76.7 ms is 1203% of the 6.4 ms timed region (budget 20%) |
-| rem_f64_n1048576 | tenferro-cuda-direct | rem_f64_n1048576 untimed 78.3 ms is 1311% of the 6.0 ms timed region (budget 20%) |
-| pow_f64_n1048576 | tenferro-cuda-direct | pow_f64_n1048576 untimed 64.6 ms is 524% of the 12.3 ms timed region (budget 20%) |
-| maximum_f64_n1048576 | tenferro-cuda-direct | maximum_f64_n1048576 untimed 72.9 ms is 1227% of the 5.9 ms timed region (budget 20%) |
-| minimum_f64_n1048576 | tenferro-cuda-direct | minimum_f64_n1048576 untimed 72.8 ms is 1223% of the 6.0 ms timed region (budget 20%) |
-| neg_f64_n1048576 | tenferro-cuda-direct | neg_f64_n1048576 untimed 65.6 ms is 1565% of the 4.2 ms timed region (budget 20%) |
-| abs_f64_n1048576 | tenferro-cuda-direct | abs_f64_n1048576 untimed 63.9 ms is 1517% of the 4.2 ms timed region (budget 20%) |
-| sign_f64_n1048576 | tenferro-cuda-direct | sign_f64_n1048576 untimed 57.6 ms is 1342% of the 4.3 ms timed region (budget 20%) |
-| conj_c64_n1048576 | tenferro-cuda-direct | conj_c64_n1048576 untimed 83.4 ms is 1455% of the 5.7 ms timed region (budget 20%) |
-| exp_f64_n1048576 | tenferro-cuda-direct | exp_f64_n1048576 untimed 66.8 ms is 1481% of the 4.5 ms timed region (budget 20%) |
-| expm1_f64_n1048576 | tenferro-cuda-direct | expm1_f64_n1048576 untimed 56.8 ms is 1149% of the 4.9 ms timed region (budget 20%) |
-| log_f64_n1048576 | tenferro-cuda-direct | log_f64_n1048576 untimed 56.3 ms is 966% of the 5.8 ms timed region (budget 20%) |
-| log1p_f64_n1048576 | tenferro-cuda-direct | log1p_f64_n1048576 untimed 59.8 ms is 1026% of the 5.8 ms timed region (budget 20%) |
-| erf_f64_n1048576 | tenferro-cuda-direct | erf_f64_n1048576 untimed 65.3 ms is 966% of the 6.8 ms timed region (budget 20%) |
-| sin_f64_n1048576 | tenferro-cuda-direct | sin_f64_n1048576 untimed 56.0 ms is 1088% of the 5.1 ms timed region (budget 20%) |
-| cos_f64_n1048576 | tenferro-cuda-direct | cos_f64_n1048576 untimed 56.3 ms is 1078% of the 5.2 ms timed region (budget 20%) |
-| tanh_f64_n1048576 | tenferro-cuda-direct | tanh_f64_n1048576 untimed 59.0 ms is 1308% of the 4.5 ms timed region (budget 20%) |
-| sqrt_f64_n1048576 | tenferro-cuda-direct | sqrt_f64_n1048576 untimed 55.8 ms is 1267% of the 4.4 ms timed region (budget 20%) |
-| rsqrt_f64_n1048576 | tenferro-cuda-direct | rsqrt_f64_n1048576 untimed 61.3 ms is 1407% of the 4.4 ms timed region (budget 20%) |
-| compare_f64_n1048576 | tenferro-cuda-direct | compare_f64_n1048576 untimed 41.6 ms is 145% of the 28.7 ms timed region (budget 20%) |
-| where_select_f64_n1048576 | tenferro-cuda-direct | where_select_f64_n1048576 untimed 67.1 ms is 1032% of the 6.5 ms timed region (budget 20%) |
-| clamp_f64_n1048576 | tenferro-cuda-direct | clamp_f64_n1048576 untimed 74.0 ms is 489% of the 15.1 ms timed region (budget 20%) |
-| reduce_sum_f64_n1048576 | tenferro-cuda-direct | reduce_sum_f64_n1048576 untimed 12.7 ms is 23% of the 56.4 ms timed region (budget 20%) |
-| reduce_prod_f64_n1048576 | tenferro-cuda-direct | reduce_prod_f64_n1048576 untimed 12.4 ms is 22% of the 56.3 ms timed region (budget 20%) |
-| reduce_max_f64_n1048576 | tenferro-cuda-direct | reduce_max_f64_n1048576 untimed 12.0 ms is 20% of the 59.4 ms timed region (budget 20%) |
-| reduce_min_f64_n1048576 | tenferro-cuda-direct | reduce_min_f64_n1048576 untimed 12.1 ms is 20% of the 59.4 ms timed region (budget 20%) |
-| reduce_sum_squares_f64_n1048576 | tenferro-cuda-direct | reduce_sum_squares_f64_n1048576 untimed 11.6 ms is 21% of the 55.7 ms timed region (budget 20%) |
-| reduce_mean_f64_n1048576 | tenferro-cuda-direct | reduce_mean_f64_n1048576 untimed 8.4 ms is 21% of the 39.4 ms timed region (budget 20%) |
-| scale_real_f64_n1048576 | tenferro-cuda-direct | scale_real_f64_n1048576 untimed 61.1 ms is 1005% of the 6.1 ms timed region (budget 20%) |
-| scale_complex_c64_n1048576 | tenferro-cuda-direct | scale_complex_c64_n1048576 untimed 90.0 ms is 1479% of the 6.1 ms timed region (budget 20%) |
-| add_f64_n1048576 | tenferro-cuda-eager | add_f64_n1048576 untimed 125.2 ms is 1917% of the 6.5 ms timed region (budget 20%) |
-| sub_f64_n1048576 | tenferro-cuda-eager | sub_f64_n1048576 untimed 67.5 ms is 1081% of the 6.2 ms timed region (budget 20%) |
-| mul_f64_n1048576 | tenferro-cuda-eager | mul_f64_n1048576 untimed 58.5 ms is 928% of the 6.3 ms timed region (budget 20%) |
-| div_f64_n1048576 | tenferro-cuda-eager | div_f64_n1048576 untimed 61.2 ms is 980% of the 6.2 ms timed region (budget 20%) |
-| rem_f64_n1048576 | tenferro-cuda-eager | rem_f64_n1048576 untimed 68.4 ms is 1144% of the 6.0 ms timed region (budget 20%) |
-| pow_f64_n1048576 | tenferro-cuda-eager | pow_f64_n1048576 untimed 66.6 ms is 540% of the 12.3 ms timed region (budget 20%) |
-| maximum_f64_n1048576 | tenferro-cuda-eager | maximum_f64_n1048576 untimed 58.7 ms is 990% of the 5.9 ms timed region (budget 20%) |
-| minimum_f64_n1048576 | tenferro-cuda-eager | minimum_f64_n1048576 untimed 60.7 ms is 1021% of the 5.9 ms timed region (budget 20%) |
-| neg_f64_n1048576 | tenferro-cuda-eager | neg_f64_n1048576 untimed 54.7 ms is 1312% of the 4.2 ms timed region (budget 20%) |
-| abs_f64_n1048576 | tenferro-cuda-eager | abs_f64_n1048576 untimed 56.9 ms is 1357% of the 4.2 ms timed region (budget 20%) |
-| sign_f64_n1048576 | tenferro-cuda-eager | sign_f64_n1048576 untimed 66.4 ms is 1553% of the 4.3 ms timed region (budget 20%) |
-| conj_c64_n1048576 | tenferro-cuda-eager | conj_c64_n1048576 untimed 90.2 ms is 1570% of the 5.7 ms timed region (budget 20%) |
-| exp_f64_n1048576 | tenferro-cuda-eager | exp_f64_n1048576 untimed 65.1 ms is 1454% of the 4.5 ms timed region (budget 20%) |
-| expm1_f64_n1048576 | tenferro-cuda-eager | expm1_f64_n1048576 untimed 58.3 ms is 1188% of the 4.9 ms timed region (budget 20%) |
-| log_f64_n1048576 | tenferro-cuda-eager | log_f64_n1048576 untimed 57.5 ms is 990% of the 5.8 ms timed region (budget 20%) |
-| log1p_f64_n1048576 | tenferro-cuda-eager | log1p_f64_n1048576 untimed 60.3 ms is 1038% of the 5.8 ms timed region (budget 20%) |
-| erf_f64_n1048576 | tenferro-cuda-eager | erf_f64_n1048576 untimed 66.2 ms is 982% of the 6.7 ms timed region (budget 20%) |
-| sin_f64_n1048576 | tenferro-cuda-eager | sin_f64_n1048576 untimed 57.3 ms is 1118% of the 5.1 ms timed region (budget 20%) |
-| cos_f64_n1048576 | tenferro-cuda-eager | cos_f64_n1048576 untimed 57.3 ms is 1100% of the 5.2 ms timed region (budget 20%) |
-| tanh_f64_n1048576 | tenferro-cuda-eager | tanh_f64_n1048576 untimed 60.2 ms is 1335% of the 4.5 ms timed region (budget 20%) |
-| sqrt_f64_n1048576 | tenferro-cuda-eager | sqrt_f64_n1048576 untimed 56.7 ms is 1291% of the 4.4 ms timed region (budget 20%) |
-| rsqrt_f64_n1048576 | tenferro-cuda-eager | rsqrt_f64_n1048576 untimed 62.5 ms is 1437% of the 4.3 ms timed region (budget 20%) |
-| compare_f64_n1048576 | tenferro-cuda-eager | compare_f64_n1048576 untimed 42.4 ms is 149% of the 28.4 ms timed region (budget 20%) |
-| where_select_f64_n1048576 | tenferro-cuda-eager | where_select_f64_n1048576 untimed 68.5 ms is 1049% of the 6.5 ms timed region (budget 20%) |
-| clamp_f64_n1048576 | tenferro-cuda-eager | clamp_f64_n1048576 untimed 57.5 ms is 267% of the 21.5 ms timed region (budget 20%) |
-| reduce_sum_f64_n1048576 | tenferro-cuda-eager | reduce_sum_f64_n1048576 untimed 13.1 ms is 23% of the 56.1 ms timed region (budget 20%) |
-| reduce_prod_f64_n1048576 | tenferro-cuda-eager | reduce_prod_f64_n1048576 untimed 12.7 ms is 23% of the 55.9 ms timed region (budget 20%) |
-| reduce_max_f64_n1048576 | tenferro-cuda-eager | reduce_max_f64_n1048576 untimed 12.5 ms is 21% of the 58.8 ms timed region (budget 20%) |
-| reduce_min_f64_n1048576 | tenferro-cuda-eager | reduce_min_f64_n1048576 untimed 12.4 ms is 21% of the 58.8 ms timed region (budget 20%) |
-| reduce_sum_squares_f64_n1048576 | tenferro-cuda-eager | reduce_sum_squares_f64_n1048576 untimed 12.0 ms is 22% of the 55.5 ms timed region (budget 20%) |
-| reduce_mean_f64_n1048576 | tenferro-cuda-eager | reduce_mean_f64_n1048576 untimed 8.7 ms is 22% of the 39.1 ms timed region (budget 20%) |
-| scale_real_f64_n1048576 | tenferro-cuda-eager | scale_real_f64_n1048576 untimed 56.8 ms is 934% of the 6.1 ms timed region (budget 20%) |
-| scale_complex_c64_n1048576 | tenferro-cuda-eager | scale_complex_c64_n1048576 untimed 90.0 ms is 1488% of the 6.0 ms timed region (budget 20%) |
-| add_f64_n1048576 | pytorch-cuda | add_f64_n1048576 untimed 852.4 ms is 14784% of the 5.8 ms timed region (budget 20%) |
-| sub_f64_n1048576 | pytorch-cuda | sub_f64_n1048576 untimed 707.2 ms is 12032% of the 5.9 ms timed region (budget 20%) |
-| mul_f64_n1048576 | pytorch-cuda | mul_f64_n1048576 untimed 665.3 ms is 11406% of the 5.8 ms timed region (budget 20%) |
-| div_f64_n1048576 | pytorch-cuda | div_f64_n1048576 untimed 668.3 ms is 10397% of the 6.4 ms timed region (budget 20%) |
-| rem_f64_n1048576 | pytorch-cuda | rem_f64_n1048576 untimed 224.6 ms is 3802% of the 5.9 ms timed region (budget 20%) |
-| pow_f64_n1048576 | pytorch-cuda | pow_f64_n1048576 untimed 73.9 ms is 529% of the 14.0 ms timed region (budget 20%) |
-| maximum_f64_n1048576 | pytorch-cuda | maximum_f64_n1048576 untimed 57.3 ms is 970% of the 5.9 ms timed region (budget 20%) |
-| minimum_f64_n1048576 | pytorch-cuda | minimum_f64_n1048576 untimed 39.1 ms is 659% of the 5.9 ms timed region (budget 20%) |
-| neg_f64_n1048576 | pytorch-cuda | neg_f64_n1048576 untimed 45.9 ms is 1238% of the 3.7 ms timed region (budget 20%) |
-| abs_f64_n1048576 | pytorch-cuda | abs_f64_n1048576 untimed 51.2 ms is 1355% of the 3.8 ms timed region (budget 20%) |
-| sign_f64_n1048576 | pytorch-cuda | sign_f64_n1048576 untimed 48.4 ms is 1304% of the 3.7 ms timed region (budget 20%) |
-| conj_c64_n1048576 | pytorch-cuda | conj_c64_n1048576 untimed 66.6 ms is 1161% of the 5.7 ms timed region (budget 20%) |
-| exp_f64_n1048576 | pytorch-cuda | exp_f64_n1048576 untimed 47.3 ms is 1208% of the 3.9 ms timed region (budget 20%) |
-| expm1_f64_n1048576 | pytorch-cuda | expm1_f64_n1048576 untimed 50.3 ms is 1066% of the 4.7 ms timed region (budget 20%) |
-| log_f64_n1048576 | pytorch-cuda | log_f64_n1048576 untimed 51.8 ms is 861% of the 6.0 ms timed region (budget 20%) |
-| log1p_f64_n1048576 | pytorch-cuda | log1p_f64_n1048576 untimed 49.1 ms is 784% of the 6.3 ms timed region (budget 20%) |
-| erf_f64_n1048576 | pytorch-cuda | erf_f64_n1048576 untimed 54.2 ms is 788% of the 6.9 ms timed region (budget 20%) |
-| sin_f64_n1048576 | pytorch-cuda | sin_f64_n1048576 untimed 50.8 ms is 954% of the 5.3 ms timed region (budget 20%) |
-| cos_f64_n1048576 | pytorch-cuda | cos_f64_n1048576 untimed 51.4 ms is 963% of the 5.3 ms timed region (budget 20%) |
-| tanh_f64_n1048576 | pytorch-cuda | tanh_f64_n1048576 untimed 43.4 ms is 1103% of the 3.9 ms timed region (budget 20%) |
-| sqrt_f64_n1048576 | pytorch-cuda | sqrt_f64_n1048576 untimed 44.9 ms is 1202% of the 3.7 ms timed region (budget 20%) |
-| rsqrt_f64_n1048576 | pytorch-cuda | rsqrt_f64_n1048576 untimed 48.2 ms is 1270% of the 3.8 ms timed region (budget 20%) |
-| compare_f64_n1048576 | pytorch-cuda | compare_f64_n1048576 untimed 45.7 ms is 677% of the 6.7 ms timed region (budget 20%) |
-| where_select_f64_n1048576 | pytorch-cuda | where_select_f64_n1048576 untimed 64.6 ms is 969% of the 6.7 ms timed region (budget 20%) |
-| clamp_f64_n1048576 | pytorch-cuda | clamp_f64_n1048576 untimed 44.2 ms is 900% of the 4.9 ms timed region (budget 20%) |
-| reduce_sum_f64_n1048576 | pytorch-cuda | reduce_sum_f64_n1048576 untimed 27.6 ms is 50% of the 54.9 ms timed region (budget 20%) |
-| reduce_prod_f64_n1048576 | pytorch-cuda | reduce_prod_f64_n1048576 untimed 19.6 ms is 36% of the 55.2 ms timed region (budget 20%) |
-| reduce_max_f64_n1048576 | pytorch-cuda | reduce_max_f64_n1048576 untimed 20.5 ms is 37% of the 55.8 ms timed region (budget 20%) |
-| reduce_min_f64_n1048576 | pytorch-cuda | reduce_min_f64_n1048576 untimed 20.9 ms is 38% of the 55.5 ms timed region (budget 20%) |
-| reduce_mean_f64_n1048576 | pytorch-cuda | reduce_mean_f64_n1048576 untimed 21.8 ms is 40% of the 54.7 ms timed region (budget 20%) |
-| scale_real_f64_n1048576 | pytorch-cuda | scale_real_f64_n1048576 untimed 49.8 ms is 1098% of the 4.5 ms timed region (budget 20%) |
-| scale_complex_c64_n1048576 | pytorch-cuda | scale_complex_c64_n1048576 untimed 85.2 ms is 1458% of the 5.8 ms timed region (budget 20%) |
-| add_f64_n1048576 | jax-cuda | add_f64_n1048576 untimed 1109.2 ms is 7403% of the 15.0 ms timed region (budget 20%) |
-| sub_f64_n1048576 | jax-cuda | sub_f64_n1048576 untimed 834.1 ms is 4834% of the 17.3 ms timed region (budget 20%) |
-| mul_f64_n1048576 | jax-cuda | mul_f64_n1048576 untimed 231.1 ms is 1201% of the 19.2 ms timed region (budget 20%) |
-| div_f64_n1048576 | jax-cuda | div_f64_n1048576 untimed 659.2 ms is 3579% of the 18.4 ms timed region (budget 20%) |
-| rem_f64_n1048576 | jax-cuda | rem_f64_n1048576 untimed 781.1 ms is 4272% of the 18.3 ms timed region (budget 20%) |
-| pow_f64_n1048576 | jax-cuda | pow_f64_n1048576 untimed 125.5 ms is 720% of the 17.4 ms timed region (budget 20%) |
-| maximum_f64_n1048576 | jax-cuda | maximum_f64_n1048576 untimed 605.3 ms is 3485% of the 17.4 ms timed region (budget 20%) |
-| minimum_f64_n1048576 | jax-cuda | minimum_f64_n1048576 untimed 219.2 ms is 1184% of the 18.5 ms timed region (budget 20%) |
-| neg_f64_n1048576 | jax-cuda | neg_f64_n1048576 untimed 544.7 ms is 3229% of the 16.9 ms timed region (budget 20%) |
-| abs_f64_n1048576 | jax-cuda | abs_f64_n1048576 untimed 634.0 ms is 4161% of the 15.2 ms timed region (budget 20%) |
-| sign_f64_n1048576 | jax-cuda | sign_f64_n1048576 untimed 655.8 ms is 3724% of the 17.6 ms timed region (budget 20%) |
-| conj_c64_n1048576 | jax-cuda | conj_c64_n1048576 untimed 562.9 ms is 7022% of the 8.0 ms timed region (budget 20%) |
-| exp_f64_n1048576 | jax-cuda | exp_f64_n1048576 untimed 114.0 ms is 795% of the 14.3 ms timed region (budget 20%) |
-| expm1_f64_n1048576 | jax-cuda | expm1_f64_n1048576 untimed 118.6 ms is 708% of the 16.8 ms timed region (budget 20%) |
-| log_f64_n1048576 | jax-cuda | log_f64_n1048576 untimed 122.5 ms is 797% of the 15.4 ms timed region (budget 20%) |
-| log1p_f64_n1048576 | jax-cuda | log1p_f64_n1048576 untimed 129.5 ms is 818% of the 15.8 ms timed region (budget 20%) |
-| erf_f64_n1048576 | jax-cuda | erf_f64_n1048576 untimed 117.4 ms is 545% of the 21.6 ms timed region (budget 20%) |
-| sin_f64_n1048576 | jax-cuda | sin_f64_n1048576 untimed 148.3 ms is 819% of the 18.1 ms timed region (budget 20%) |
-| cos_f64_n1048576 | jax-cuda | cos_f64_n1048576 untimed 145.2 ms is 825% of the 17.6 ms timed region (budget 20%) |
-| tanh_f64_n1048576 | jax-cuda | tanh_f64_n1048576 untimed 112.0 ms is 628% of the 17.8 ms timed region (budget 20%) |
-| sqrt_f64_n1048576 | jax-cuda | sqrt_f64_n1048576 untimed 109.7 ms is 658% of the 16.7 ms timed region (budget 20%) |
-| rsqrt_f64_n1048576 | jax-cuda | rsqrt_f64_n1048576 untimed 101.4 ms is 535% of the 19.0 ms timed region (budget 20%) |
-| compare_f64_n1048576 | jax-cuda | compare_f64_n1048576 untimed 92.3 ms is 292% of the 31.6 ms timed region (budget 20%) |
-| where_select_f64_n1048576 | jax-cuda | where_select_f64_n1048576 untimed 105.4 ms is 489% of the 21.6 ms timed region (budget 20%) |
-| clamp_f64_n1048576 | jax-cuda | clamp_f64_n1048576 untimed 83.2 ms is 480% of the 17.3 ms timed region (budget 20%) |
-| reduce_sum_f64_n1048576 | jax-cuda | reduce_sum_f64_n1048576 untimed 163.6 ms is 472% of the 34.7 ms timed region (budget 20%) |
-| reduce_prod_f64_n1048576 | jax-cuda | reduce_prod_f64_n1048576 untimed 172.0 ms is 520% of the 33.1 ms timed region (budget 20%) |
-| reduce_max_f64_n1048576 | jax-cuda | reduce_max_f64_n1048576 untimed 229.7 ms is 376% of the 61.2 ms timed region (budget 20%) |
-| reduce_min_f64_n1048576 | jax-cuda | reduce_min_f64_n1048576 untimed 87.5 ms is 266% of the 32.9 ms timed region (budget 20%) |
-| reduce_mean_f64_n1048576 | jax-cuda | reduce_mean_f64_n1048576 untimed 83.5 ms is 267% of the 31.3 ms timed region (budget 20%) |
-| scale_real_f64_n1048576 | jax-cuda | scale_real_f64_n1048576 untimed 757.2 ms is 3928% of the 19.3 ms timed region (budget 20%) |
-| scale_complex_c64_n1048576 | jax-cuda | scale_complex_c64_n1048576 untimed 911.8 ms is 9840% of the 9.3 ms timed region (budget 20%) |
+| add_f64_n1048576 | tenferro-cuda-direct | add_f64_n1048576 untimed 120.3 ms is 1815% of the 6.6 ms timed region (budget 20%) |
+| sub_f64_n1048576 | tenferro-cuda-direct | sub_f64_n1048576 untimed 66.0 ms is 966% of the 6.8 ms timed region (budget 20%) |
+| mul_f64_n1048576 | tenferro-cuda-direct | mul_f64_n1048576 untimed 73.3 ms is 1100% of the 6.7 ms timed region (budget 20%) |
+| div_f64_n1048576 | tenferro-cuda-direct | div_f64_n1048576 untimed 73.9 ms is 1127% of the 6.6 ms timed region (budget 20%) |
+| rem_f64_n1048576 | tenferro-cuda-direct | rem_f64_n1048576 untimed 76.2 ms is 1250% of the 6.1 ms timed region (budget 20%) |
+| pow_f64_n1048576 | tenferro-cuda-direct | pow_f64_n1048576 untimed 64.1 ms is 516% of the 12.4 ms timed region (budget 20%) |
+| maximum_f64_n1048576 | tenferro-cuda-direct | maximum_f64_n1048576 untimed 71.3 ms is 1175% of the 6.1 ms timed region (budget 20%) |
+| minimum_f64_n1048576 | tenferro-cuda-direct | minimum_f64_n1048576 untimed 71.4 ms is 1177% of the 6.1 ms timed region (budget 20%) |
+| neg_f64_n1048576 | tenferro-cuda-direct | neg_f64_n1048576 untimed 75.7 ms is 1783% of the 4.2 ms timed region (budget 20%) |
+| abs_f64_n1048576 | tenferro-cuda-direct | abs_f64_n1048576 untimed 56.6 ms is 1330% of the 4.3 ms timed region (budget 20%) |
+| sign_f64_n1048576 | tenferro-cuda-direct | sign_f64_n1048576 untimed 56.8 ms is 1311% of the 4.3 ms timed region (budget 20%) |
+| conj_c64_n1048576 | tenferro-cuda-direct | conj_c64_n1048576 untimed 85.0 ms is 1476% of the 5.8 ms timed region (budget 20%) |
+| exp_f64_n1048576 | tenferro-cuda-direct | exp_f64_n1048576 untimed 68.1 ms is 1498% of the 4.5 ms timed region (budget 20%) |
+| expm1_f64_n1048576 | tenferro-cuda-direct | expm1_f64_n1048576 untimed 58.6 ms is 1179% of the 5.0 ms timed region (budget 20%) |
+| log_f64_n1048576 | tenferro-cuda-direct | log_f64_n1048576 untimed 57.8 ms is 987% of the 5.9 ms timed region (budget 20%) |
+| log1p_f64_n1048576 | tenferro-cuda-direct | log1p_f64_n1048576 untimed 61.1 ms is 1045% of the 5.8 ms timed region (budget 20%) |
+| erf_f64_n1048576 | tenferro-cuda-direct | erf_f64_n1048576 untimed 67.9 ms is 997% of the 6.8 ms timed region (budget 20%) |
+| sin_f64_n1048576 | tenferro-cuda-direct | sin_f64_n1048576 untimed 57.4 ms is 1104% of the 5.2 ms timed region (budget 20%) |
+| cos_f64_n1048576 | tenferro-cuda-direct | cos_f64_n1048576 untimed 58.2 ms is 1107% of the 5.3 ms timed region (budget 20%) |
+| tanh_f64_n1048576 | tenferro-cuda-direct | tanh_f64_n1048576 untimed 60.9 ms is 1338% of the 4.6 ms timed region (budget 20%) |
+| sqrt_f64_n1048576 | tenferro-cuda-direct | sqrt_f64_n1048576 untimed 57.5 ms is 1298% of the 4.4 ms timed region (budget 20%) |
+| rsqrt_f64_n1048576 | tenferro-cuda-direct | rsqrt_f64_n1048576 untimed 63.1 ms is 1437% of the 4.4 ms timed region (budget 20%) |
+| compare_f64_n1048576 | tenferro-cuda-direct | compare_f64_n1048576 untimed 42.6 ms is 149% of the 28.7 ms timed region (budget 20%) |
+| where_select_f64_n1048576 | tenferro-cuda-direct | where_select_f64_n1048576 untimed 67.0 ms is 1012% of the 6.6 ms timed region (budget 20%) |
+| clamp_f64_n1048576 | tenferro-cuda-direct | clamp_f64_n1048576 untimed 74.1 ms is 483% of the 15.3 ms timed region (budget 20%) |
+| reduce_sum_f64_n1048576 | tenferro-cuda-direct | reduce_sum_f64_n1048576 untimed 13.1 ms is 23% of the 56.5 ms timed region (budget 20%) |
+| reduce_prod_f64_n1048576 | tenferro-cuda-direct | reduce_prod_f64_n1048576 untimed 12.8 ms is 23% of the 56.4 ms timed region (budget 20%) |
+| reduce_max_f64_n1048576 | tenferro-cuda-direct | reduce_max_f64_n1048576 untimed 7.4 ms is 25% of the 30.0 ms timed region (budget 20%) |
+| reduce_min_f64_n1048576 | tenferro-cuda-direct | reduce_min_f64_n1048576 untimed 7.4 ms is 24% of the 30.1 ms timed region (budget 20%) |
+| reduce_sum_squares_f64_n1048576 | tenferro-cuda-direct | reduce_sum_squares_f64_n1048576 untimed 12.0 ms is 21% of the 56.4 ms timed region (budget 20%) |
+| reduce_mean_f64_n1048576 | tenferro-cuda-direct | reduce_mean_f64_n1048576 untimed 8.8 ms is 22% of the 39.6 ms timed region (budget 20%) |
+| scale_real_f64_n1048576 | tenferro-cuda-direct | scale_real_f64_n1048576 untimed 73.3 ms is 1196% of the 6.1 ms timed region (budget 20%) |
+| scale_complex_c64_n1048576 | tenferro-cuda-direct | scale_complex_c64_n1048576 untimed 99.2 ms is 1622% of the 6.1 ms timed region (budget 20%) |
+| add_f64_n1048576 | tenferro-cuda-eager | add_f64_n1048576 untimed 120.6 ms is 1852% of the 6.5 ms timed region (budget 20%) |
+| sub_f64_n1048576 | tenferro-cuda-eager | sub_f64_n1048576 untimed 61.9 ms is 950% of the 6.5 ms timed region (budget 20%) |
+| mul_f64_n1048576 | tenferro-cuda-eager | mul_f64_n1048576 untimed 56.6 ms is 862% of the 6.6 ms timed region (budget 20%) |
+| div_f64_n1048576 | tenferro-cuda-eager | div_f64_n1048576 untimed 56.6 ms is 890% of the 6.4 ms timed region (budget 20%) |
+| rem_f64_n1048576 | tenferro-cuda-eager | rem_f64_n1048576 untimed 64.9 ms is 1062% of the 6.1 ms timed region (budget 20%) |
+| pow_f64_n1048576 | tenferro-cuda-eager | pow_f64_n1048576 untimed 62.0 ms is 499% of the 12.4 ms timed region (budget 20%) |
+| maximum_f64_n1048576 | tenferro-cuda-eager | maximum_f64_n1048576 untimed 56.6 ms is 931% of the 6.1 ms timed region (budget 20%) |
+| minimum_f64_n1048576 | tenferro-cuda-eager | minimum_f64_n1048576 untimed 56.6 ms is 929% of the 6.1 ms timed region (budget 20%) |
+| neg_f64_n1048576 | tenferro-cuda-eager | neg_f64_n1048576 untimed 51.7 ms is 1217% of the 4.2 ms timed region (budget 20%) |
+| abs_f64_n1048576 | tenferro-cuda-eager | abs_f64_n1048576 untimed 61.0 ms is 1423% of the 4.3 ms timed region (budget 20%) |
+| sign_f64_n1048576 | tenferro-cuda-eager | sign_f64_n1048576 untimed 64.6 ms is 1486% of the 4.3 ms timed region (budget 20%) |
+| conj_c64_n1048576 | tenferro-cuda-eager | conj_c64_n1048576 untimed 86.3 ms is 1501% of the 5.7 ms timed region (budget 20%) |
+| exp_f64_n1048576 | tenferro-cuda-eager | exp_f64_n1048576 untimed 61.4 ms is 1349% of the 4.5 ms timed region (budget 20%) |
+| expm1_f64_n1048576 | tenferro-cuda-eager | expm1_f64_n1048576 untimed 55.9 ms is 1126% of the 5.0 ms timed region (budget 20%) |
+| log_f64_n1048576 | tenferro-cuda-eager | log_f64_n1048576 untimed 55.1 ms is 940% of the 5.9 ms timed region (budget 20%) |
+| log1p_f64_n1048576 | tenferro-cuda-eager | log1p_f64_n1048576 untimed 58.8 ms is 1004% of the 5.9 ms timed region (budget 20%) |
+| erf_f64_n1048576 | tenferro-cuda-eager | erf_f64_n1048576 untimed 65.2 ms is 957% of the 6.8 ms timed region (budget 20%) |
+| sin_f64_n1048576 | tenferro-cuda-eager | sin_f64_n1048576 untimed 62.4 ms is 1202% of the 5.2 ms timed region (budget 20%) |
+| cos_f64_n1048576 | tenferro-cuda-eager | cos_f64_n1048576 untimed 58.1 ms is 1107% of the 5.2 ms timed region (budget 20%) |
+| tanh_f64_n1048576 | tenferro-cuda-eager | tanh_f64_n1048576 untimed 60.0 ms is 1307% of the 4.6 ms timed region (budget 20%) |
+| sqrt_f64_n1048576 | tenferro-cuda-eager | sqrt_f64_n1048576 untimed 56.2 ms is 1263% of the 4.4 ms timed region (budget 20%) |
+| rsqrt_f64_n1048576 | tenferro-cuda-eager | rsqrt_f64_n1048576 untimed 62.5 ms is 1415% of the 4.4 ms timed region (budget 20%) |
+| compare_f64_n1048576 | tenferro-cuda-eager | compare_f64_n1048576 untimed 43.5 ms is 151% of the 28.7 ms timed region (budget 20%) |
+| where_select_f64_n1048576 | tenferro-cuda-eager | where_select_f64_n1048576 untimed 63.0 ms is 947% of the 6.7 ms timed region (budget 20%) |
+| clamp_f64_n1048576 | tenferro-cuda-eager | clamp_f64_n1048576 untimed 56.8 ms is 260% of the 21.9 ms timed region (budget 20%) |
+| reduce_sum_f64_n1048576 | tenferro-cuda-eager | reduce_sum_f64_n1048576 untimed 14.0 ms is 24% of the 57.3 ms timed region (budget 20%) |
+| reduce_prod_f64_n1048576 | tenferro-cuda-eager | reduce_prod_f64_n1048576 untimed 13.4 ms is 24% of the 57.0 ms timed region (budget 20%) |
+| reduce_max_f64_n1048576 | tenferro-cuda-eager | reduce_max_f64_n1048576 untimed 7.8 ms is 26% of the 30.3 ms timed region (budget 20%) |
+| reduce_min_f64_n1048576 | tenferro-cuda-eager | reduce_min_f64_n1048576 untimed 7.6 ms is 25% of the 30.4 ms timed region (budget 20%) |
+| reduce_sum_squares_f64_n1048576 | tenferro-cuda-eager | reduce_sum_squares_f64_n1048576 untimed 12.6 ms is 22% of the 57.2 ms timed region (budget 20%) |
+| reduce_mean_f64_n1048576 | tenferro-cuda-eager | reduce_mean_f64_n1048576 untimed 9.3 ms is 23% of the 39.7 ms timed region (budget 20%) |
+| scale_real_f64_n1048576 | tenferro-cuda-eager | scale_real_f64_n1048576 untimed 56.6 ms is 919% of the 6.2 ms timed region (budget 20%) |
+| scale_complex_c64_n1048576 | tenferro-cuda-eager | scale_complex_c64_n1048576 untimed 92.6 ms is 1520% of the 6.1 ms timed region (budget 20%) |
+| add_f64_n1048576 | pytorch-cuda | add_f64_n1048576 untimed 150.8 ms is 2616% of the 5.8 ms timed region (budget 20%) |
+| sub_f64_n1048576 | pytorch-cuda | sub_f64_n1048576 untimed 55.5 ms is 938% of the 5.9 ms timed region (budget 20%) |
+| mul_f64_n1048576 | pytorch-cuda | mul_f64_n1048576 untimed 51.7 ms is 869% of the 5.9 ms timed region (budget 20%) |
+| div_f64_n1048576 | pytorch-cuda | div_f64_n1048576 untimed 56.0 ms is 882% of the 6.4 ms timed region (budget 20%) |
+| rem_f64_n1048576 | pytorch-cuda | rem_f64_n1048576 untimed 66.9 ms is 1148% of the 5.8 ms timed region (budget 20%) |
+| pow_f64_n1048576 | pytorch-cuda | pow_f64_n1048576 untimed 74.5 ms is 528% of the 14.1 ms timed region (budget 20%) |
+| maximum_f64_n1048576 | pytorch-cuda | maximum_f64_n1048576 untimed 62.5 ms is 1062% of the 5.9 ms timed region (budget 20%) |
+| minimum_f64_n1048576 | pytorch-cuda | minimum_f64_n1048576 untimed 50.3 ms is 861% of the 5.8 ms timed region (budget 20%) |
+| neg_f64_n1048576 | pytorch-cuda | neg_f64_n1048576 untimed 56.6 ms is 1484% of the 3.8 ms timed region (budget 20%) |
+| abs_f64_n1048576 | pytorch-cuda | abs_f64_n1048576 untimed 53.2 ms is 1384% of the 3.8 ms timed region (budget 20%) |
+| sign_f64_n1048576 | pytorch-cuda | sign_f64_n1048576 untimed 50.7 ms is 1334% of the 3.8 ms timed region (budget 20%) |
+| conj_c64_n1048576 | pytorch-cuda | conj_c64_n1048576 untimed 78.2 ms is 1350% of the 5.8 ms timed region (budget 20%) |
+| exp_f64_n1048576 | pytorch-cuda | exp_f64_n1048576 untimed 51.0 ms is 1286% of the 4.0 ms timed region (budget 20%) |
+| expm1_f64_n1048576 | pytorch-cuda | expm1_f64_n1048576 untimed 51.2 ms is 1074% of the 4.8 ms timed region (budget 20%) |
+| log_f64_n1048576 | pytorch-cuda | log_f64_n1048576 untimed 55.7 ms is 922% of the 6.0 ms timed region (budget 20%) |
+| log1p_f64_n1048576 | pytorch-cuda | log1p_f64_n1048576 untimed 49.3 ms is 780% of the 6.3 ms timed region (budget 20%) |
+| erf_f64_n1048576 | pytorch-cuda | erf_f64_n1048576 untimed 54.5 ms is 782% of the 7.0 ms timed region (budget 20%) |
+| sin_f64_n1048576 | pytorch-cuda | sin_f64_n1048576 untimed 54.1 ms is 995% of the 5.4 ms timed region (budget 20%) |
+| cos_f64_n1048576 | pytorch-cuda | cos_f64_n1048576 untimed 55.4 ms is 1019% of the 5.4 ms timed region (budget 20%) |
+| tanh_f64_n1048576 | pytorch-cuda | tanh_f64_n1048576 untimed 55.0 ms is 1393% of the 3.9 ms timed region (budget 20%) |
+| sqrt_f64_n1048576 | pytorch-cuda | sqrt_f64_n1048576 untimed 49.1 ms is 1295% of the 3.8 ms timed region (budget 20%) |
+| rsqrt_f64_n1048576 | pytorch-cuda | rsqrt_f64_n1048576 untimed 52.4 ms is 1372% of the 3.8 ms timed region (budget 20%) |
+| compare_f64_n1048576 | pytorch-cuda | compare_f64_n1048576 untimed 48.0 ms is 725% of the 6.6 ms timed region (budget 20%) |
+| where_select_f64_n1048576 | pytorch-cuda | where_select_f64_n1048576 untimed 64.4 ms is 966% of the 6.7 ms timed region (budget 20%) |
+| clamp_f64_n1048576 | pytorch-cuda | clamp_f64_n1048576 untimed 44.1 ms is 894% of the 4.9 ms timed region (budget 20%) |
+| reduce_sum_f64_n1048576 | pytorch-cuda | reduce_sum_f64_n1048576 untimed 28.3 ms is 52% of the 54.5 ms timed region (budget 20%) |
+| reduce_prod_f64_n1048576 | pytorch-cuda | reduce_prod_f64_n1048576 untimed 21.5 ms is 37% of the 58.6 ms timed region (budget 20%) |
+| reduce_max_f64_n1048576 | pytorch-cuda | reduce_max_f64_n1048576 untimed 23.0 ms is 41% of the 56.1 ms timed region (budget 20%) |
+| reduce_min_f64_n1048576 | pytorch-cuda | reduce_min_f64_n1048576 untimed 23.5 ms is 42% of the 55.4 ms timed region (budget 20%) |
+| reduce_mean_f64_n1048576 | pytorch-cuda | reduce_mean_f64_n1048576 untimed 24.1 ms is 44% of the 54.3 ms timed region (budget 20%) |
+| scale_real_f64_n1048576 | pytorch-cuda | scale_real_f64_n1048576 untimed 54.2 ms is 1170% of the 4.6 ms timed region (budget 20%) |
+| scale_complex_c64_n1048576 | pytorch-cuda | scale_complex_c64_n1048576 untimed 91.0 ms is 1544% of the 5.9 ms timed region (budget 20%) |
+| add_f64_n1048576 | jax-cuda | add_f64_n1048576 untimed 264.4 ms is 1104% of the 24.0 ms timed region (budget 20%) |
+| sub_f64_n1048576 | jax-cuda | sub_f64_n1048576 untimed 98.9 ms is 427% of the 23.2 ms timed region (budget 20%) |
+| mul_f64_n1048576 | jax-cuda | mul_f64_n1048576 untimed 80.3 ms is 351% of the 22.9 ms timed region (budget 20%) |
+| div_f64_n1048576 | jax-cuda | div_f64_n1048576 untimed 100.8 ms is 464% of the 21.7 ms timed region (budget 20%) |
+| rem_f64_n1048576 | jax-cuda | rem_f64_n1048576 untimed 144.8 ms is 674% of the 21.5 ms timed region (budget 20%) |
+| pow_f64_n1048576 | jax-cuda | pow_f64_n1048576 untimed 120.3 ms is 525% of the 22.9 ms timed region (budget 20%) |
+| maximum_f64_n1048576 | jax-cuda | maximum_f64_n1048576 untimed 95.3 ms is 410% of the 23.2 ms timed region (budget 20%) |
+| minimum_f64_n1048576 | jax-cuda | minimum_f64_n1048576 untimed 82.1 ms is 351% of the 23.4 ms timed region (budget 20%) |
+| neg_f64_n1048576 | jax-cuda | neg_f64_n1048576 untimed 88.5 ms is 396% of the 22.4 ms timed region (budget 20%) |
+| abs_f64_n1048576 | jax-cuda | abs_f64_n1048576 untimed 94.1 ms is 444% of the 21.2 ms timed region (budget 20%) |
+| sign_f64_n1048576 | jax-cuda | sign_f64_n1048576 untimed 95.9 ms is 459% of the 20.9 ms timed region (budget 20%) |
+| conj_c64_n1048576 | jax-cuda | conj_c64_n1048576 untimed 129.0 ms is 1249% of the 10.3 ms timed region (budget 20%) |
+| exp_f64_n1048576 | jax-cuda | exp_f64_n1048576 untimed 106.9 ms is 502% of the 21.3 ms timed region (budget 20%) |
+| expm1_f64_n1048576 | jax-cuda | expm1_f64_n1048576 untimed 108.6 ms is 508% of the 21.4 ms timed region (budget 20%) |
+| log_f64_n1048576 | jax-cuda | log_f64_n1048576 untimed 115.8 ms is 479% of the 24.2 ms timed region (budget 20%) |
+| log1p_f64_n1048576 | jax-cuda | log1p_f64_n1048576 untimed 105.1 ms is 548% of the 19.2 ms timed region (budget 20%) |
+| erf_f64_n1048576 | jax-cuda | erf_f64_n1048576 untimed 109.5 ms is 443% of the 24.7 ms timed region (budget 20%) |
+| sin_f64_n1048576 | jax-cuda | sin_f64_n1048576 untimed 137.2 ms is 698% of the 19.7 ms timed region (budget 20%) |
+| cos_f64_n1048576 | jax-cuda | cos_f64_n1048576 untimed 135.8 ms is 697% of the 19.5 ms timed region (budget 20%) |
+| tanh_f64_n1048576 | jax-cuda | tanh_f64_n1048576 untimed 103.0 ms is 520% of the 19.8 ms timed region (budget 20%) |
+| sqrt_f64_n1048576 | jax-cuda | sqrt_f64_n1048576 untimed 102.3 ms is 487% of the 21.0 ms timed region (budget 20%) |
+| rsqrt_f64_n1048576 | jax-cuda | rsqrt_f64_n1048576 untimed 96.1 ms is 369% of the 26.1 ms timed region (budget 20%) |
+| compare_f64_n1048576 | jax-cuda | compare_f64_n1048576 untimed 90.3 ms is 220% of the 41.1 ms timed region (budget 20%) |
+| where_select_f64_n1048576 | jax-cuda | where_select_f64_n1048576 untimed 97.1 ms is 432% of the 22.5 ms timed region (budget 20%) |
+| clamp_f64_n1048576 | jax-cuda | clamp_f64_n1048576 untimed 87.1 ms is 424% of the 20.6 ms timed region (budget 20%) |
+| reduce_sum_f64_n1048576 | jax-cuda | reduce_sum_f64_n1048576 untimed 191.0 ms is 522% of the 36.6 ms timed region (budget 20%) |
+| reduce_prod_f64_n1048576 | jax-cuda | reduce_prod_f64_n1048576 untimed 181.4 ms is 431% of the 42.1 ms timed region (budget 20%) |
+| reduce_max_f64_n1048576 | jax-cuda | reduce_max_f64_n1048576 untimed 252.3 ms is 715% of the 35.3 ms timed region (budget 20%) |
+| reduce_min_f64_n1048576 | jax-cuda | reduce_min_f64_n1048576 untimed 74.1 ms is 213% of the 34.8 ms timed region (budget 20%) |
+| reduce_mean_f64_n1048576 | jax-cuda | reduce_mean_f64_n1048576 untimed 87.9 ms is 253% of the 34.7 ms timed region (budget 20%) |
+| scale_real_f64_n1048576 | jax-cuda | scale_real_f64_n1048576 untimed 107.4 ms is 476% of the 22.6 ms timed region (budget 20%) |
+| scale_complex_c64_n1048576 | jax-cuda | scale_complex_c64_n1048576 untimed 126.7 ms is 1083% of the 11.7 ms timed region (budget 20%) |
