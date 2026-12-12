@@ -1806,6 +1806,8 @@ fn measure_eager<I: Clone + Send + Sync, O>(
         ctx.with_eager_session(&mut *engine, |session| {
             let mut times = Vec::with_capacity(samples);
             for _ in 0..samples {
+                #[cfg(test)]
+                timing_tests::record_eager_sample_start();
                 // Restore consumed descriptors and handles before this sample's timer.
                 let mut sample_inputs = inputs.to_vec();
                 let mut outputs = Vec::with_capacity(sample_inputs.len());
@@ -3015,6 +3017,7 @@ mod timing_tests {
     static EAGER_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
     static EAGER_SESSION_ENTRIES: AtomicUsize = AtomicUsize::new(0);
+    static EAGER_SAMPLE_STARTS: AtomicUsize = AtomicUsize::new(0);
     static EAGER_EXECUTE_INVOCATIONS: AtomicUsize = AtomicUsize::new(0);
     static EAGER_FORWARD_CALLS: AtomicUsize = AtomicUsize::new(0);
     static EAGER_JVP_CALLS: AtomicUsize = AtomicUsize::new(0);
@@ -3022,6 +3025,10 @@ mod timing_tests {
 
     pub(super) fn record_eager_session_entry() {
         EAGER_SESSION_ENTRIES.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(super) fn record_eager_sample_start() {
+        EAGER_SAMPLE_STARTS.fetch_add(1, Ordering::Relaxed);
     }
 
     pub(super) fn record_eager_execute_invocation() {
@@ -3043,6 +3050,7 @@ mod timing_tests {
     #[derive(Debug, Default, PartialEq, Eq)]
     struct EagerAdCounts {
         session_entries: usize,
+        sample_starts: usize,
         execute_invocations: usize,
         forward_calls: usize,
         jvp_calls: usize,
@@ -3051,6 +3059,7 @@ mod timing_tests {
 
     fn reset_eager_ad_counts() {
         EAGER_SESSION_ENTRIES.store(0, Ordering::Relaxed);
+        EAGER_SAMPLE_STARTS.store(0, Ordering::Relaxed);
         EAGER_EXECUTE_INVOCATIONS.store(0, Ordering::Relaxed);
         EAGER_FORWARD_CALLS.store(0, Ordering::Relaxed);
         EAGER_JVP_CALLS.store(0, Ordering::Relaxed);
@@ -3060,6 +3069,7 @@ mod timing_tests {
     fn take_eager_ad_counts() -> EagerAdCounts {
         EagerAdCounts {
             session_entries: EAGER_SESSION_ENTRIES.load(Ordering::Relaxed),
+            sample_starts: EAGER_SAMPLE_STARTS.load(Ordering::Relaxed),
             execute_invocations: EAGER_EXECUTE_INVOCATIONS.load(Ordering::Relaxed),
             forward_calls: EAGER_FORWARD_CALLS.load(Ordering::Relaxed),
             jvp_calls: EAGER_JVP_CALLS.load(Ordering::Relaxed),
@@ -3340,6 +3350,7 @@ mod timing_tests {
                 })
                 .unwrap();
             let jvp_counts = take_eager_ad_counts();
+            ctx.clear_grads().unwrap();
             assert_eq!(jvp_counts.forward_calls, 1, "{op}_jvp eager forward count");
             assert_eq!(jvp_counts.jvp_calls, 1, "{op}_jvp eager jvp count");
             assert_eq!(jvp_counts.vjp_calls, 0, "{op}_jvp eager vjp count");
@@ -3379,6 +3390,7 @@ mod timing_tests {
                 })
                 .unwrap();
             let vjp_counts = take_eager_ad_counts();
+            ctx.clear_grads().unwrap();
             assert_eq!(vjp_counts.forward_calls, 1, "{op}_vjp eager forward count");
             assert_eq!(vjp_counts.jvp_calls, 0, "{op}_vjp eager jvp count");
             assert_eq!(vjp_counts.vjp_calls, 1, "{op}_vjp eager vjp count");
@@ -3419,11 +3431,12 @@ mod timing_tests {
             profile: Profile::Quick,
             suite: SuiteFilter::Small,
             runs: 3,
-            warmups: 1,
+            warmups: 2,
             backend: backend_name(),
             include_eager: true,
             include_trace: false,
         };
+        let shared_extra_samples = (config.warmups.max(1) - 1) + (config.runs - 1);
         let path = std::env::temp_dir().join(format!(
             "publication_gate_linalg_ad_raw_{}.jsonl",
             std::process::id()
@@ -3481,6 +3494,15 @@ mod timing_tests {
                     );
                     assert_eq!(counts.jvp_calls, 0, "{case_id}: {counts:?}");
                 }
+                assert_eq!(
+                    counts.session_entries + shared_extra_samples,
+                    counts.sample_starts,
+                    "{case_id}: borrowed session must enclose warmup and measured sample loops, got {counts:?}"
+                );
+                assert!(
+                    counts.session_entries <= 19,
+                    "{case_id}: expected at most 1 warmup + 17 calibration + 1 measured session entry, got {counts:?}"
+                );
                 assert!(
                     counts.session_entries < counts.execute_invocations,
                     "{case_id}: borrowed session should enclose samples, got {counts:?}"
