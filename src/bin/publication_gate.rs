@@ -1801,14 +1801,20 @@ fn measure_eager<I: Clone + Send + Sync, O>(
     let mut engine = cpu_engine();
     let mut inputs = vec![setup()?];
     let mut run = |inputs: &mut [I], samples: usize| {
+        #[cfg(test)]
+        timing_tests::record_eager_session_entry();
         ctx.with_eager_session(&mut *engine, |session| {
             let mut times = Vec::with_capacity(samples);
             for _ in 0..samples {
+                #[cfg(test)]
+                timing_tests::record_eager_sample_start();
                 // Restore consumed descriptors and handles before this sample's timer.
                 let mut sample_inputs = inputs.to_vec();
                 let mut outputs = Vec::with_capacity(sample_inputs.len());
                 let start = Instant::now();
                 for input in &mut sample_inputs {
+                    #[cfg(test)]
+                    timing_tests::record_eager_execute_invocation();
                     outputs.push(execute(session, input)?);
                 }
                 times.push(start.elapsed());
@@ -2515,6 +2521,8 @@ impl LinalgAdLoss {
         session: &mut EagerSession<'_>,
         fixture: &EagerLinalgAdFixture,
     ) -> tenferro_ad::error::Result<EagerTensor> {
+        #[cfg(test)]
+        timing_tests::record_eager_forward_call();
         match self {
             Self::SumSvdS { .. } => {
                 let Svd { s, .. } = session.svd(&fixture.wrt)?;
@@ -2548,6 +2556,28 @@ impl LinalgAdLoss {
     }
 }
 
+fn trace_ad_jvp_outputs(
+    loss: LinalgAdLoss,
+    trace: &TraceContext,
+    n: usize,
+    tangent_seed: u64,
+) -> tenferro_ad::error::Result<Vec<TracedTensor>> {
+    let (output, wrt) = loss.build(trace, n)?;
+    let tangent = traced_tensor(trace, &[n, n], data_for_shape(&[n, n], tangent_seed));
+    let derivative = jvp(&output, &wrt, &tangent)?;
+    Ok(vec![output, derivative])
+}
+
+fn trace_ad_vjp_outputs(
+    loss: LinalgAdLoss,
+    trace: &TraceContext,
+    n: usize,
+) -> tenferro_ad::error::Result<Vec<TracedTensor>> {
+    let (output, wrt) = loss.build(trace, n)?;
+    let derivative = vjp(&output, &wrt, &scalar_one(trace))?;
+    Ok(vec![output, derivative])
+}
+
 fn push_linalg_jvp_vjp_trace_benches(
     config: &BenchConfig,
     rows: &mut Vec<Row>,
@@ -2565,12 +2595,7 @@ fn push_linalg_jvp_vjp_trace_benches(
         "jvp",
         "f64",
         shape,
-        |trace| {
-            let (output, wrt) = loss.build(trace, n)?;
-            let tangent = traced_tensor(trace, &[n, n], data_for_shape(&[n, n], tangent_seed));
-            let derivative = jvp(&output, &wrt, &tangent)?;
-            Ok(vec![output, derivative])
-        },
+        |trace| trace_ad_jvp_outputs(loss, trace, n, tangent_seed),
     ));
     rows.push(bench_trace_row(
         config,
@@ -2579,12 +2604,42 @@ fn push_linalg_jvp_vjp_trace_benches(
         "vjp",
         "f64",
         shape,
-        |trace| {
-            let (output, wrt) = loss.build(trace, n)?;
-            let derivative = vjp(&output, &wrt, &scalar_one(trace))?;
-            Ok(vec![output, derivative])
-        },
+        |trace| trace_ad_vjp_outputs(loss, trace, n),
     ));
+}
+
+/// One timed eager JVP iteration: one forward pass plus one `jvp` in the same
+/// borrowed session, returning `(output, derivative)` without recomputing the
+/// forward pass (tenferro-benchmark #517, #519).
+#[inline]
+fn eager_ad_jvp_step(
+    loss: LinalgAdLoss,
+    session: &mut EagerSession<'_>,
+    fixture: &EagerLinalgAdFixture,
+    tangent: &EagerTensor,
+) -> tenferro_ad::error::Result<(EagerTensor, EagerTensor)> {
+    let output = loss.eager_forward(session, fixture)?;
+    #[cfg(test)]
+    timing_tests::record_eager_jvp_call();
+    let derivative = session.jvp(&output, &fixture.wrt, tangent)?;
+    Ok((output, derivative))
+}
+
+/// One timed eager VJP iteration: one forward pass plus one `vjp` in the same
+/// borrowed session, returning `(output, derivative)` without recomputing the
+/// forward pass (tenferro-benchmark #517, #519).
+#[inline]
+fn eager_ad_vjp_step(
+    loss: LinalgAdLoss,
+    session: &mut EagerSession<'_>,
+    fixture: &EagerLinalgAdFixture,
+    cotangent: &EagerTensor,
+) -> tenferro_ad::error::Result<(EagerTensor, EagerTensor)> {
+    let output = loss.eager_forward(session, fixture)?;
+    #[cfg(test)]
+    timing_tests::record_eager_vjp_call();
+    let derivative = session.vjp(&output, &fixture.wrt, cotangent)?;
+    Ok((output, derivative))
 }
 
 /// Register one linalg AD case on the eager arm under the trace arm's case ids.
@@ -2618,11 +2673,7 @@ fn push_linalg_jvp_vjp_eager_benches(
                 ),
             ))
         },
-        |s, (fixture, tangent)| {
-            let output = loss.eager_forward(s, fixture)?;
-            let derivative = s.jvp(&output, &fixture.wrt, tangent)?;
-            Ok((output, derivative))
-        },
+        |s, (fixture, tangent)| eager_ad_jvp_step(loss, s, fixture, tangent),
     ));
     rows.push(bench_eager_ad_row(
         config,
@@ -2637,11 +2688,7 @@ fn push_linalg_jvp_vjp_eager_benches(
                 eager_from_tensor_in(tensor(&[], vec![1.0]), cpu_ctx()),
             ))
         },
-        |s, (fixture, cotangent)| {
-            let output = loss.eager_forward(s, fixture)?;
-            let derivative = s.vjp(&output, &fixture.wrt, cotangent)?;
-            Ok((output, derivative))
-        },
+        |s, (fixture, cotangent)| eager_ad_vjp_step(loss, s, fixture, cotangent),
     ));
 }
 
@@ -2965,8 +3012,70 @@ fn csv_escape(value: &str) -> String {
 #[cfg(test)]
 mod timing_tests {
     use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
     // These tests share the benchmark runtime and its live gradient slots.
     static EAGER_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+    static EAGER_SESSION_ENTRIES: AtomicUsize = AtomicUsize::new(0);
+    static EAGER_SAMPLE_STARTS: AtomicUsize = AtomicUsize::new(0);
+    static EAGER_EXECUTE_INVOCATIONS: AtomicUsize = AtomicUsize::new(0);
+    static EAGER_FORWARD_CALLS: AtomicUsize = AtomicUsize::new(0);
+    static EAGER_JVP_CALLS: AtomicUsize = AtomicUsize::new(0);
+    static EAGER_VJP_CALLS: AtomicUsize = AtomicUsize::new(0);
+
+    pub(super) fn record_eager_session_entry() {
+        EAGER_SESSION_ENTRIES.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(super) fn record_eager_sample_start() {
+        EAGER_SAMPLE_STARTS.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(super) fn record_eager_execute_invocation() {
+        EAGER_EXECUTE_INVOCATIONS.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(super) fn record_eager_forward_call() {
+        EAGER_FORWARD_CALLS.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(super) fn record_eager_jvp_call() {
+        EAGER_JVP_CALLS.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(super) fn record_eager_vjp_call() {
+        EAGER_VJP_CALLS.fetch_add(1, Ordering::Relaxed);
+    }
+
+    #[derive(Debug, Default, PartialEq, Eq)]
+    struct EagerAdCounts {
+        session_entries: usize,
+        sample_starts: usize,
+        execute_invocations: usize,
+        forward_calls: usize,
+        jvp_calls: usize,
+        vjp_calls: usize,
+    }
+
+    fn reset_eager_ad_counts() {
+        EAGER_SESSION_ENTRIES.store(0, Ordering::Relaxed);
+        EAGER_SAMPLE_STARTS.store(0, Ordering::Relaxed);
+        EAGER_EXECUTE_INVOCATIONS.store(0, Ordering::Relaxed);
+        EAGER_FORWARD_CALLS.store(0, Ordering::Relaxed);
+        EAGER_JVP_CALLS.store(0, Ordering::Relaxed);
+        EAGER_VJP_CALLS.store(0, Ordering::Relaxed);
+    }
+
+    fn take_eager_ad_counts() -> EagerAdCounts {
+        EagerAdCounts {
+            session_entries: EAGER_SESSION_ENTRIES.load(Ordering::Relaxed),
+            sample_starts: EAGER_SAMPLE_STARTS.load(Ordering::Relaxed),
+            execute_invocations: EAGER_EXECUTE_INVOCATIONS.load(Ordering::Relaxed),
+            forward_calls: EAGER_FORWARD_CALLS.load(Ordering::Relaxed),
+            jvp_calls: EAGER_JVP_CALLS.load(Ordering::Relaxed),
+            vjp_calls: EAGER_VJP_CALLS.load(Ordering::Relaxed),
+        }
+    }
 
     #[test]
     fn eager_runtime_is_reused_across_samples() {
@@ -3096,6 +3205,319 @@ mod timing_tests {
         assert_eq!(shapes(&eager_only), expected, "eager-only run");
         assert_eq!(shapes(&trace_only), expected, "trace-only run");
         assert_eq!(eager_only.len(), trace_only.len());
+    }
+
+    /// Every published `cpu/linalg_jvp_vjp` size in `Profile::Full` (small:
+    /// 2/4/8/16/32; large: 256/512/1024) registers identically on both eager
+    /// and trace arms, with no per-size omission or special case (tenferro-benchmark #519).
+    #[test]
+    fn linalg_ad_full_profile_grid_matches_between_eager_and_trace() {
+        let _guard = EAGER_TEST_LOCK.lock().unwrap();
+        let _filter = CaseFilter::only("__no_case_matches__");
+        let full_config = |eager: bool, trace: bool| BenchConfig {
+            profile: Profile::Full,
+            suite: SuiteFilter::All,
+            runs: 1,
+            warmups: 0,
+            backend: backend_name(),
+            include_eager: eager,
+            include_trace: trace,
+        };
+        let eager_only = run_all(&full_config(true, false));
+        let trace_only = run_all(&full_config(false, true));
+
+        let collect = |rows: &[Row]| {
+            let mut map: std::collections::BTreeMap<(&'static str, String, String), usize> =
+                std::collections::BTreeMap::new();
+            for row in rows {
+                if row.phase == "jvp" || row.phase == "vjp" {
+                    *map.entry((row.suite, benchmark_name(row.op, row.phase), row.shape.clone()))
+                        .or_default() += 1;
+                }
+            }
+            map
+        };
+
+        let mut expected = std::collections::BTreeMap::new();
+        for (suite, sizes) in [
+            ("small", &[2usize, 4, 8, 16, 32][..]),
+            ("large", large_linalg_jvp_vjp_sizes(Profile::Full)),
+        ] {
+            for id in LINALG_AD_CASES {
+                for &n in sizes {
+                    let shape = if id.starts_with("grad_sum_solve") {
+                        format!("{n}x{n},rhs=1")
+                    } else {
+                        format!("{n}x{n}")
+                    };
+                    expected.insert((suite, id.to_string(), shape), 1);
+                }
+            }
+        }
+        assert_eq!(expected.len(), 80, "10 cases x (5 small + 3 large) sizes");
+        assert_eq!(collect(&eager_only), expected, "eager Full grid");
+        assert_eq!(collect(&trace_only), expected, "trace Full grid");
+    }
+
+    fn all_linalg_ad_losses() -> [(LinalgAdLoss, u64); 5] {
+        [
+            (LinalgAdLoss::SumSvdS { matrix_seed: 10 }, tangent_seed(10)),
+            (LinalgAdLoss::SumQr { matrix_seed: 4 }, tangent_seed(4)),
+            (LinalgAdLoss::SumEigh { matrix_seed: 5 }, tangent_seed(5)),
+            (LinalgAdLoss::SumLu { matrix_seed: 52 }, tangent_seed(52)),
+            (
+                LinalgAdLoss::SumSolveWrtA {
+                    matrix_seed: 11,
+                    rhs_seed: 12,
+                    rhs_cols: 1,
+                },
+                tangent_seed(11),
+            ),
+        ]
+    }
+
+    /// Set `CPU_OPS_RAW_SAMPLES` for one test and restore/remove it on drop.
+    struct RawSamplesFile {
+        path: std::path::PathBuf,
+        previous: Option<std::ffi::OsString>,
+    }
+
+    impl RawSamplesFile {
+        fn new(path: std::path::PathBuf) -> Self {
+            let _ = std::fs::remove_file(&path);
+            let previous = env::var_os("CPU_OPS_RAW_SAMPLES");
+            env::set_var("CPU_OPS_RAW_SAMPLES", &path);
+            Self { path, previous }
+        }
+    }
+
+    impl Drop for RawSamplesFile {
+        fn drop(&mut self) {
+            match self.previous.take() {
+                Some(previous) => env::set_var("CPU_OPS_RAW_SAMPLES", previous),
+                None => env::remove_var("CPU_OPS_RAW_SAMPLES"),
+            }
+            let _ = std::fs::remove_file(&self.path);
+        }
+    }
+
+    /// Cheap regression test on a fixed input (no timing): for every linalg AD
+    /// case (JVP and VJP), one eager step runs exactly 1 forward + 1 derivative
+    /// in a single borrowed session, and both arms produce the same
+    /// `(output, derivative)` tensors (tenferro-benchmark #519).
+    #[test]
+    fn linalg_ad_eager_and_trace_equal_work_and_values_on_fixed_input() {
+        let _guard = EAGER_TEST_LOCK.lock().unwrap();
+        let ctx = cpu_ctx();
+        let runtime = cpu_runtime_with_extensions().unwrap();
+        let mut engine = cpu_engine();
+        let target = ExecutionEngine::target(&*engine);
+        let n = 4usize;
+
+        let check_close = |label: &str, actual: &[f64], expected: &[f64]| {
+            assert_eq!(actual.len(), expected.len(), "{label}: length mismatch");
+            let max_diff = actual
+                .iter()
+                .zip(expected)
+                .map(|(a, b)| (a - b).abs())
+                .fold(0.0_f64, f64::max);
+            let scale = expected
+                .iter()
+                .map(|v| v.abs())
+                .fold(1.0_f64, f64::max);
+            assert!(
+                max_diff <= 1e-10 * scale,
+                "{label}: max diff {max_diff:e} exceeds tolerance (scale {scale:e})"
+            );
+        };
+
+        for (loss, t_seed) in all_linalg_ad_losses() {
+            let op = loss.op_name();
+            let fixture = loss.eager_fixture(n);
+            let tangent =
+                eager_from_tensor_in(tensor(&[n, n], data_for_shape(&[n, n], t_seed)), ctx.clone());
+            let cotangent = eager_from_tensor_in(tensor(&[], vec![1.0]), ctx.clone());
+
+            // JVP: eager arm (1 forward + 1 jvp in one borrowed session)
+            reset_eager_ad_counts();
+            let (eager_jvp_out, eager_jvp_deriv) = ctx
+                .with_eager_session(&mut *engine, |session| {
+                    let (out, deriv) = eager_ad_jvp_step(loss, session, &fixture, &tangent)?;
+                    Ok::<_, Error>((
+                        session.duplicate_value(&out)?,
+                        session.duplicate_value(&deriv)?,
+                    ))
+                })
+                .unwrap();
+            let jvp_counts = take_eager_ad_counts();
+            ctx.clear_grads().unwrap();
+            assert_eq!(jvp_counts.forward_calls, 1, "{op}_jvp eager forward count");
+            assert_eq!(jvp_counts.jvp_calls, 1, "{op}_jvp eager jvp count");
+            assert_eq!(jvp_counts.vjp_calls, 0, "{op}_jvp eager vjp count");
+
+            // JVP: trace arm (1 compiled [output, derivative] run)
+            let trace = TraceContext::new();
+            let trace_outputs = trace_ad_jvp_outputs(loss, &trace, n, t_seed).unwrap();
+            let refs: Vec<&TracedTensor> = trace_outputs.iter().collect();
+            let compiled = GraphCompiler::new().compile_outputs(&refs).unwrap();
+            assert_eq!(compiled.output_count(), 2, "{op}_jvp trace outputs");
+            let prepared = runtime
+                .prepare(&compiled, &[], std::slice::from_ref(&target))
+                .unwrap();
+            let mut ran = runtime.run(&mut [&mut *engine], &prepared, &[]).unwrap();
+            let trace_jvp_deriv = ran.pop().unwrap().into_tensor(&mut *engine).unwrap();
+            let trace_jvp_out = ran.pop().unwrap().into_tensor(&mut *engine).unwrap();
+            check_close(
+                &format!("{op}_jvp output"),
+                eager_jvp_out.as_slice::<f64>().unwrap(),
+                trace_jvp_out.as_slice::<f64>().unwrap(),
+            );
+            check_close(
+                &format!("{op}_jvp derivative"),
+                eager_jvp_deriv.as_slice::<f64>().unwrap(),
+                trace_jvp_deriv.as_slice::<f64>().unwrap(),
+            );
+
+            // VJP: eager arm (1 forward + 1 vjp in one borrowed session)
+            reset_eager_ad_counts();
+            let (eager_vjp_out, eager_vjp_deriv) = ctx
+                .with_eager_session(&mut *engine, |session| {
+                    let (out, deriv) = eager_ad_vjp_step(loss, session, &fixture, &cotangent)?;
+                    Ok::<_, Error>((
+                        session.duplicate_value(&out)?,
+                        session.duplicate_value(&deriv)?,
+                    ))
+                })
+                .unwrap();
+            let vjp_counts = take_eager_ad_counts();
+            ctx.clear_grads().unwrap();
+            assert_eq!(vjp_counts.forward_calls, 1, "{op}_vjp eager forward count");
+            assert_eq!(vjp_counts.jvp_calls, 0, "{op}_vjp eager jvp count");
+            assert_eq!(vjp_counts.vjp_calls, 1, "{op}_vjp eager vjp count");
+
+            // VJP: trace arm (1 compiled [output, derivative] run)
+            let trace = TraceContext::new();
+            let trace_outputs = trace_ad_vjp_outputs(loss, &trace, n).unwrap();
+            let refs: Vec<&TracedTensor> = trace_outputs.iter().collect();
+            let compiled = GraphCompiler::new().compile_outputs(&refs).unwrap();
+            assert_eq!(compiled.output_count(), 2, "{op}_vjp trace outputs");
+            let prepared = runtime
+                .prepare(&compiled, &[], std::slice::from_ref(&target))
+                .unwrap();
+            let mut ran = runtime.run(&mut [&mut *engine], &prepared, &[]).unwrap();
+            let trace_vjp_deriv = ran.pop().unwrap().into_tensor(&mut *engine).unwrap();
+            let trace_vjp_out = ran.pop().unwrap().into_tensor(&mut *engine).unwrap();
+            check_close(
+                &format!("{op}_vjp output"),
+                eager_vjp_out.as_slice::<f64>().unwrap(),
+                trace_vjp_out.as_slice::<f64>().unwrap(),
+            );
+            check_close(
+                &format!("{op}_vjp derivative"),
+                eager_vjp_deriv.as_slice::<f64>().unwrap(),
+                trace_vjp_deriv.as_slice::<f64>().unwrap(),
+            );
+        }
+    }
+
+    /// Drives the production `push_linalg_jvp_vjp_eager_benches` ->
+    /// `bench_eager_ad_row` -> `measure_eager` harness for every linalg AD
+    /// case and asserts strictly 1 forward + 1 derivative per timed iteration,
+    /// inside a shared borrowed `EagerSession` (tenferro-benchmark #519).
+    #[test]
+    fn linalg_ad_eager_harness_runs_one_forward_per_iteration_end_to_end() {
+        let _guard = EAGER_TEST_LOCK.lock().unwrap();
+        let config = BenchConfig {
+            profile: Profile::Quick,
+            suite: SuiteFilter::Small,
+            runs: 3,
+            warmups: 2,
+            backend: backend_name(),
+            include_eager: true,
+            include_trace: false,
+        };
+        let shared_extra_samples = (config.warmups.max(1) - 1) + (config.runs - 1);
+        let path = std::env::temp_dir().join(format!(
+            "publication_gate_linalg_ad_raw_{}.jsonl",
+            std::process::id()
+        ));
+
+        for (loss, t_seed) in all_linalg_ad_losses() {
+            let op = loss.op_name();
+            let shape = if op == "grad_sum_solve" {
+                "2x2,rhs=1"
+            } else {
+                "2x2"
+            };
+            for phase in ["jvp", "vjp"] {
+                let case_id = benchmark_name(op, phase);
+                let _filter = CaseFilter::only(&case_id);
+                let raw_file = RawSamplesFile::new(path.clone());
+                reset_eager_ad_counts();
+
+                let mut rows = Vec::new();
+                push_linalg_jvp_vjp_eager_benches(
+                    &config,
+                    &mut rows,
+                    "small",
+                    shape,
+                    2,
+                    t_seed,
+                    loss,
+                );
+
+                let counts = take_eager_ad_counts();
+                let measured_row = rows
+                    .iter()
+                    .find(|row| row.phase == phase)
+                    .expect("expected matching phase row");
+                assert_eq!(
+                    measured_row.status, "ok",
+                    "{case_id}: {}",
+                    measured_row.status
+                );
+                assert!(counts.execute_invocations >= 4, "{case_id}: {counts:?}");
+                assert_eq!(
+                    counts.forward_calls, counts.execute_invocations,
+                    "{case_id}: expected exactly 1 forward per timed iteration, got {counts:?}"
+                );
+                if phase == "jvp" {
+                    assert_eq!(
+                        counts.jvp_calls, counts.execute_invocations,
+                        "{case_id}: {counts:?}"
+                    );
+                    assert_eq!(counts.vjp_calls, 0, "{case_id}: {counts:?}");
+                } else {
+                    assert_eq!(
+                        counts.vjp_calls, counts.execute_invocations,
+                        "{case_id}: {counts:?}"
+                    );
+                    assert_eq!(counts.jvp_calls, 0, "{case_id}: {counts:?}");
+                }
+                assert_eq!(
+                    counts.session_entries + shared_extra_samples,
+                    counts.sample_starts,
+                    "{case_id}: borrowed session must enclose warmup and measured sample loops, got {counts:?}"
+                );
+                assert!(
+                    counts.session_entries <= 19,
+                    "{case_id}: expected at most 1 warmup + 17 calibration + 1 measured session entry, got {counts:?}"
+                );
+                assert!(
+                    counts.session_entries < counts.execute_invocations,
+                    "{case_id}: borrowed session should enclose samples, got {counts:?}"
+                );
+
+                let raw = std::fs::read_to_string(&raw_file.path).unwrap();
+                let record: serde_json::Value = raw
+                    .lines()
+                    .map(|line| serde_json::from_str(line).unwrap())
+                    .find(|record: &serde_json::Value| record["record_type"] == "samples")
+                    .unwrap();
+                assert_eq!(record["benchmark"], case_id);
+                assert_eq!(record["eager_session_policy"], EAGER_AD_SESSION_POLICY);
+            }
+        }
     }
 
     #[test]
