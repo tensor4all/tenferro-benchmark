@@ -2,13 +2,13 @@
 
 Measured cells: **41**. Unsupported cells: **3**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
 
-Logical traffic: this run measured a plain device copy of 67108864 bytes at **1484.9 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
+Logical traffic: this run measured a plain device copy of 67108864 bytes at **1454.0 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
-Raw run: `data/results/nvidia-gpu/gpu/nn/20261205_082855/`.
+Raw run: `data/results/nvidia-gpu/gpu/nn/20261212_082447/`.
 
 Isolated public APIs and explicit unsupported timing contracts. Issue 155.
 
-This run compiled **1 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **0.1 s** of its 15.1 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
+This run compiled **1 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **0.1 s** of its 7.7 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
 
 Values are median (IQR) **µs per operation**. Samples time batches of declared operations plus device synchronization; retained output memory is limited to 256 MiB. Batch counts and raw durations are preserved in JSONL.
 
@@ -20,17 +20,17 @@ All measured output elements are checked against independently generated NumPy/S
 
 | Case | tenferro-cuda-direct | pytorch-cuda | jax-cuda |
 | --- | ---: | ---: | ---: |
-| sigmoid_f64_n1048576 † | 90.103 (0.116) | 10.518 (0.175) | 39.765 (1.514) |
-| silu_f64_n1048576 | 100.270 (0.069) | 11.059 (0.037) | 35.139 (6.631) |
-| softplus_f64_n1048576 | 28.316 (0.094) | 25.629 (0.045) | 30.451 (6.459) |
-| gelu_f64_n1048576 † | 73.308 (0.078) | 14.883 (0.043) | 510.409 (40.529) |
-| gelu_tanh_f64_n1048576 † | 113.038 (0.119) | 9.420 (0.044) | 663.792 (17.575) |
-| softmax_f64_n1048576 † | 89.802 (0.091) | 16.327 (0.031) | 303.976 (4.190) |
-| log_softmax_f64_n1048576 | 91.817 (0.059) | 12.716 (0.035) | 37.461 (2.712) |
-| masked_softmax_f64_n1048576 † | 115.285 (0.134) | unsupported | 604.117 (43.826) |
-| masked_log_softmax_f64_n1048576 | 113.373 (0.100) | unsupported | 44.622 (3.322) |
-| layer_norm_f64_n1048576 | 86.749 (0.098) | 30.397 (0.041) | 111.227 (1.742) |
-| rms_norm_f64_n1048576 | 48.072 (0.046) | 30.199 (0.037) | unsupported |
+| sigmoid_f64_n1048576 † | 91.246 (0.107) | 10.839 (0.080) | 40.248 (1.373) |
+| silu_f64_n1048576 | 101.255 (0.088) | 11.257 (0.060) | 39.421 (1.268) |
+| softplus_f64_n1048576 | 28.475 (0.052) | 25.791 (0.057) | 37.800 (1.406) |
+| gelu_f64_n1048576 † | 74.111 (0.098) | 15.087 (0.043) | 479.052 (12.661) |
+| gelu_tanh_f64_n1048576 † | 114.352 (0.108) | 9.516 (0.039) | 677.516 (14.589) |
+| softmax_f64_n1048576 † | 90.839 (0.071) | 16.503 (0.034) | 308.466 (8.197) |
+| log_softmax_f64_n1048576 | 92.765 (0.097) | 12.878 (0.025) | 38.714 (1.147) |
+| masked_softmax_f64_n1048576 † | 116.282 (0.123) | unsupported | 530.866 (11.516) |
+| masked_log_softmax_f64_n1048576 | 114.346 (0.149) | unsupported | 39.287 (1.342) |
+| layer_norm_f64_n1048576 | 87.836 (0.101) | 30.616 (0.047) | 103.348 (4.837) |
+| rms_norm_f64_n1048576 | 48.772 (0.076) | 30.500 (0.063) | unsupported |
 
 ## API-inclusive eager results
 
@@ -38,66 +38,66 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 
 | Case | tenferro-cuda-eager |
 | --- | ---: |
-| sigmoid_f64_n1048576 † | 90.134 (0.060) |
-| silu_f64_n1048576 | 99.298 (0.123) |
-| softplus_f64_n1048576 | 28.226 (0.040) |
-| gelu_f64_n1048576 † | 73.470 (0.227) |
-| gelu_tanh_f64_n1048576 † | 112.569 (0.081) |
-| softmax_f64_n1048576 † | 90.014 (0.054) |
-| log_softmax_f64_n1048576 | 91.534 (0.122) |
-| masked_softmax_f64_n1048576 † | 115.960 (0.154) |
-| masked_log_softmax_f64_n1048576 | 113.781 (0.135) |
-| layer_norm_f64_n1048576 | 86.322 (0.123) |
-| rms_norm_f64_n1048576 | 47.913 (0.158) |
+| sigmoid_f64_n1048576 † | 91.240 (0.148) |
+| silu_f64_n1048576 | 100.402 (0.174) |
+| softplus_f64_n1048576 | 28.358 (0.034) |
+| gelu_f64_n1048576 † | 74.156 (0.054) |
+| gelu_tanh_f64_n1048576 † | 113.875 (0.198) |
+| softmax_f64_n1048576 † | 90.999 (0.090) |
+| log_softmax_f64_n1048576 | 92.682 (0.106) |
+| masked_softmax_f64_n1048576 † | 116.732 (0.137) |
+| masked_log_softmax_f64_n1048576 | 114.632 (0.096) |
+| layer_norm_f64_n1048576 | 87.597 (0.173) |
+| rms_norm_f64_n1048576 | 48.623 (0.117) |
 
 ## Sampling
 
 | Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gelu_f64_n1048576 | jax-cuda | 8 | 15 | 4.083 | 16777216 | 0.022 | 4.81e-08 |
-| gelu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.476 | 16777216 | 0.759 | 4.899e-08 |
-| gelu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.346 | 16777216 | 0.154 | 4.899e-08 |
-| gelu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.351 | 16777216 | 0.154 | 4.899e-08 |
-| gelu_tanh_f64_n1048576 | jax-cuda | 4 | 15 | 2.655 | 16777216 | 0.017 | 4.349e-08 |
-| gelu_tanh_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.301 | 16777216 | 1.199 | 4.349e-08 |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.617 | 16777216 | 0.100 | 4.349e-08 |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.602 | 16777216 | 0.100 | 4.349e-08 |
-| layer_norm_f64_n1048576 | jax-cuda | 32 | 15 | 3.559 | 16777216 | 0.102 | 3.398e-07 |
-| layer_norm_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.973 | 16777216 | 0.372 | 3.138e-07 |
-| layer_norm_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.776 | 16777216 | 0.130 | 3.251e-07 |
-| layer_norm_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.762 | 16777216 | 0.131 | 3.251e-07 |
-| log_softmax_f64_n1048576 | jax-cuda | 32 | 15 | 1.199 | 16777216 | 0.302 | 2.377e-07 |
-| log_softmax_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.407 | 16777216 | 0.888 | 2.377e-07 |
-| log_softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.938 | 16777216 | 0.123 | 2.377e-07 |
-| log_softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.929 | 16777216 | 0.123 | 2.377e-07 |
-| masked_log_softmax_f64_n1048576 | jax-cuda | 32 | 15 | 1.428 | 17825792 | 0.269 | 2.489e-07 |
+| gelu_f64_n1048576 | jax-cuda | 8 | 15 | 3.832 | 16777216 | 0.024 | 4.81e-08 |
+| gelu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.483 | 16777216 | 0.765 | 4.899e-08 |
+| gelu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.372 | 16777216 | 0.156 | 4.899e-08 |
+| gelu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.373 | 16777216 | 0.156 | 4.899e-08 |
+| gelu_tanh_f64_n1048576 | jax-cuda | 4 | 15 | 2.710 | 16777216 | 0.017 | 4.349e-08 |
+| gelu_tanh_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.305 | 16777216 | 1.213 | 4.349e-08 |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.659 | 16777216 | 0.101 | 4.349e-08 |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.644 | 16777216 | 0.101 | 4.349e-08 |
+| layer_norm_f64_n1048576 | jax-cuda | 32 | 15 | 3.307 | 16777216 | 0.112 | 3.398e-07 |
+| layer_norm_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.980 | 16777216 | 0.377 | 3.138e-07 |
+| layer_norm_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.811 | 16777216 | 0.131 | 3.251e-07 |
+| layer_norm_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.803 | 16777216 | 0.132 | 3.251e-07 |
+| log_softmax_f64_n1048576 | jax-cuda | 32 | 15 | 1.239 | 16777216 | 0.298 | 2.377e-07 |
+| log_softmax_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.412 | 16777216 | 0.896 | 2.377e-07 |
+| log_softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.968 | 16777216 | 0.124 | 2.377e-07 |
+| log_softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.966 | 16777216 | 0.125 | 2.377e-07 |
+| masked_log_softmax_f64_n1048576 | jax-cuda | 32 | 15 | 1.257 | 17825792 | 0.312 | 2.489e-07 |
 | masked_log_softmax_f64_n1048576 | pytorch-cuda | — | — | — | 17825792 | unavailable | No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract. |
-| masked_log_softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.628 | 17825792 | 0.106 | 2.489e-07 |
-| masked_log_softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.641 | 17825792 | 0.106 | 2.489e-07 |
-| masked_softmax_f64_n1048576 | jax-cuda | 4 | 15 | 2.416 | 17825792 | 0.020 | 8.658e-10 |
+| masked_log_softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.659 | 17825792 | 0.107 | 2.489e-07 |
+| masked_log_softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.668 | 17825792 | 0.107 | 2.489e-07 |
+| masked_softmax_f64_n1048576 | jax-cuda | 4 | 15 | 2.123 | 17825792 | 0.023 | 8.658e-10 |
 | masked_softmax_f64_n1048576 | pytorch-cuda | — | — | — | 17825792 | unavailable | No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract. |
-| masked_softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.689 | 17825792 | 0.104 | 1.299e-09 |
-| masked_softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.711 | 17825792 | 0.104 | 1.299e-09 |
+| masked_softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.721 | 17825792 | 0.105 | 1.299e-09 |
+| masked_softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.735 | 17825792 | 0.105 | 1.299e-09 |
 | rms_norm_f64_n1048576 | jax-cuda | — | — | — | 16777216 | unavailable | No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API. |
-| rms_norm_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.966 | 16777216 | 0.374 | 2.654e-07 |
-| rms_norm_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.538 | 16777216 | 0.235 | 2.71e-07 |
-| rms_norm_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.533 | 16777216 | 0.236 | 2.71e-07 |
-| sigmoid_f64_n1048576 | jax-cuda | 16 | 15 | 0.636 | 16777216 | 0.284 | 7.964e-08 |
-| sigmoid_f64_n1048576 | pytorch-cuda | 8 | 15 | 0.084 | 16777216 | 1.074 | 7.964e-08 |
-| sigmoid_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.883 | 16777216 | 0.125 | 8.044e-08 |
-| sigmoid_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.884 | 16777216 | 0.125 | 8.044e-08 |
-| silu_f64_n1048576 | jax-cuda | 32 | 15 | 1.124 | 16777216 | 0.322 | 4.848e-08 |
-| silu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.354 | 16777216 | 1.022 | 4.848e-08 |
-| silu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.209 | 16777216 | 0.113 | 4.912e-08 |
-| silu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.178 | 16777216 | 0.114 | 4.912e-08 |
-| softmax_f64_n1048576 | jax-cuda | 8 | 15 | 2.432 | 16777216 | 0.037 | 8.661e-10 |
-| softmax_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.522 | 16777216 | 0.692 | 8.661e-10 |
-| softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.874 | 16777216 | 0.126 | 1.083e-09 |
-| softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.880 | 16777216 | 0.126 | 1.083e-09 |
-| softplus_f64_n1048576 | jax-cuda | 32 | 15 | 0.974 | 16777216 | 0.371 | 1.467e-07 |
-| softplus_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.820 | 16777216 | 0.441 | 1.467e-07 |
-| softplus_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.906 | 16777216 | 0.399 | 1.467e-07 |
-| softplus_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.903 | 16777216 | 0.400 | 1.467e-07 |
+| rms_norm_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.976 | 16777216 | 0.378 | 2.654e-07 |
+| rms_norm_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.561 | 16777216 | 0.237 | 2.71e-07 |
+| rms_norm_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.556 | 16777216 | 0.237 | 2.71e-07 |
+| sigmoid_f64_n1048576 | jax-cuda | 32 | 15 | 1.288 | 16777216 | 0.287 | 7.964e-08 |
+| sigmoid_f64_n1048576 | pytorch-cuda | 8 | 15 | 0.087 | 16777216 | 1.065 | 7.964e-08 |
+| sigmoid_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.920 | 16777216 | 0.126 | 8.044e-08 |
+| sigmoid_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.920 | 16777216 | 0.126 | 8.044e-08 |
+| silu_f64_n1048576 | jax-cuda | 32 | 15 | 1.261 | 16777216 | 0.293 | 4.848e-08 |
+| silu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.360 | 16777216 | 1.025 | 4.848e-08 |
+| silu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.240 | 16777216 | 0.114 | 4.912e-08 |
+| silu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.213 | 16777216 | 0.115 | 4.912e-08 |
+| softmax_f64_n1048576 | jax-cuda | 8 | 15 | 2.468 | 16777216 | 0.037 | 8.661e-10 |
+| softmax_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.528 | 16777216 | 0.699 | 8.661e-10 |
+| softmax_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.907 | 16777216 | 0.127 | 1.083e-09 |
+| softmax_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.912 | 16777216 | 0.127 | 1.083e-09 |
+| softplus_f64_n1048576 | jax-cuda | 32 | 15 | 1.210 | 16777216 | 0.305 | 1.467e-07 |
+| softplus_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.825 | 16777216 | 0.447 | 1.467e-07 |
+| softplus_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.911 | 16777216 | 0.405 | 1.467e-07 |
+| softplus_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.907 | 16777216 | 0.407 | 1.467e-07 |
 
 ## Run metadata
 
@@ -105,8 +105,8 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 schema_version: 1
 target_profile: nvidia-gpu
 suite_id: gpu/nn
-suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261205_082855/gpu_nn.yaml
-timestamp: '2026-12-05T08:28:55+00:00'
+suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261212_082447/gpu_nn.yaml
+timestamp: '2026-12-12T08:24:47+00:00'
 tenferro_rs:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
   commit: d87a554ba64117525dd5c2415b373f8ebd09891c
@@ -116,7 +116,7 @@ tenferro_rs:
   resolved_path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark
-  commit: a06aae31dd2072902dd4f8fa6c110acbec87b6ae
+  commit: 28607cc2770db1f0a48a5a739e9d03b74038b08e
   dirty: false
 resolved_deps:
   strided-perm:
@@ -129,102 +129,134 @@ resolved_deps:
   - 0.1.0
   - 0.6.1
 host:
-  cpu: AMD EPYC 9374F 32-Core Processor
-  logical_cpus: 128
+  cpu: AMD EPYC 9454 48-Core Processor
+  logical_cpus: 192
   power:
     cpufreq_boost: '1'
     governor: schedutil
-    scaling_max_freq_khz: '3850000'
+    scaling_max_freq_khz: '2750000'
     smt:
       active: '1'
       control: 'on'
   numa:
     nodes: 2
     cpulists:
-      '0': 0-31,64-95
-      '1': 32-63,96-127
+      '0': 0-47,96-143
+      '1': 48-95,144-191
   smt_siblings:
-  - 0,64
-  - 1,65
-  - 2,66
-  - 3,67
-  - 4,68
-  - 5,69
-  - 6,70
-  - 7,71
-  - 8,72
-  - 9,73
-  - 10,74
-  - 11,75
-  - 12,76
-  - 13,77
-  - 14,78
-  - 15,79
-  - 16,80
-  - 17,81
-  - 18,82
-  - 19,83
-  - 20,84
-  - 21,85
-  - 22,86
-  - 23,87
-  - 24,88
-  - 25,89
-  - 26,90
-  - 27,91
-  - 28,92
-  - 29,93
-  - 30,94
-  - 31,95
-  - 32,96
-  - 33,97
-  - 34,98
-  - 35,99
-  - 36,100
-  - 37,101
-  - 38,102
-  - 39,103
-  - 40,104
-  - 41,105
-  - 42,106
-  - 43,107
-  - 44,108
-  - 45,109
-  - 46,110
-  - 47,111
-  - 48,112
-  - 49,113
-  - 50,114
-  - 51,115
-  - 52,116
-  - 53,117
-  - 54,118
-  - 55,119
-  - 56,120
-  - 57,121
-  - 58,122
-  - 59,123
-  - 60,124
-  - 61,125
-  - 62,126
-  - 63,127
+  - 0,96
+  - 1,97
+  - 2,98
+  - 3,99
+  - 4,100
+  - 5,101
+  - 6,102
+  - 7,103
+  - 8,104
+  - 9,105
+  - 10,106
+  - 11,107
+  - 12,108
+  - 13,109
+  - 14,110
+  - 15,111
+  - 16,112
+  - 17,113
+  - 18,114
+  - 19,115
+  - 20,116
+  - 21,117
+  - 22,118
+  - 23,119
+  - 24,120
+  - 25,121
+  - 26,122
+  - 27,123
+  - 28,124
+  - 29,125
+  - 30,126
+  - 31,127
+  - 32,128
+  - 33,129
+  - 34,130
+  - 35,131
+  - 36,132
+  - 37,133
+  - 38,134
+  - 39,135
+  - 40,136
+  - 41,137
+  - 42,138
+  - 43,139
+  - 44,140
+  - 45,141
+  - 46,142
+  - 47,143
+  - 48,144
+  - 49,145
+  - 50,146
+  - 51,147
+  - 52,148
+  - 53,149
+  - 54,150
+  - 55,151
+  - 56,152
+  - 57,153
+  - 58,154
+  - 59,155
+  - 60,156
+  - 61,157
+  - 62,158
+  - 63,159
+  - 64,160
+  - 65,161
+  - 66,162
+  - 67,163
+  - 68,164
+  - 69,165
+  - 70,166
+  - 71,167
+  - 72,168
+  - 73,169
+  - 74,170
+  - 75,171
+  - 76,172
+  - 77,173
+  - 78,174
+  - 79,175
+  - 80,176
+  - 81,177
+  - 82,178
+  - 83,179
+  - 84,180
+  - 85,181
+  - 86,182
+  - 87,183
+  - 88,184
+  - 89,185
+  - 90,186
+  - 91,187
+  - 92,188
+  - 93,189
+  - 94,190
+  - 95,191
   l3_domains:
-  - 0-3,64-67
-  - 4-7,68-71
-  - 8-11,72-75
-  - 12-15,76-79
-  - 16-19,80-83
-  - 20-23,84-87
-  - 24-27,88-91
-  - 28-31,92-95
-  - 32-35,96-99
-  - 36-39,100-103
-  - 40-43,104-107
-  - 44-47,108-111
-  - 48-51,112-115
-  - 52-55,116-119
-  - 56-59,120-123
-  - 60-63,124-127
+  - 0-5,96-101
+  - 6-11,102-107
+  - 12-17,108-113
+  - 18-23,114-119
+  - 24-29,120-125
+  - 30-35,126-131
+  - 36-41,132-137
+  - 42-47,138-143
+  - 48-53,144-149
+  - 54-59,150-155
+  - 60-65,156-161
+  - 66-71,162-167
+  - 72-77,168-173
+  - 78-83,174-179
+  - 84-89,180-185
+  - 90-95,186-191
 build:
   toolchain:
     rustc: null
@@ -233,8 +265,8 @@ build:
     target_cpu: null
 environment:
   container: devcontainer
-  hostname: 6249bcc348aa
-  os: Linux-6.8.0-138-generic-x86_64-with-glibc2.39
+  hostname: 0f5bbb0879dd
+  os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
   arch: x86_64
   cpu: x86_64
   affinity:
@@ -243,24 +275,24 @@ environment:
     observer_cpus: null
     override_of: null
     thread_budget: '1'
-    measured_cpus: 0-127
+    measured_cpus: 0-191
     l3_domains:
-    - 0-3,64-67
-    - 4-7,68-71
-    - 8-11,72-75
-    - 12-15,76-79
-    - 16-19,80-83
-    - 20-23,84-87
-    - 24-27,88-91
-    - 28-31,92-95
-    - 32-35,96-99
-    - 36-39,100-103
-    - 40-43,104-107
-    - 44-47,108-111
-    - 48-51,112-115
-    - 52-55,116-119
-    - 56-59,120-123
-    - 60-63,124-127
+    - 0-5,96-101
+    - 6-11,102-107
+    - 12-17,108-113
+    - 18-23,114-119
+    - 24-29,120-125
+    - 30-35,126-131
+    - 36-41,132-137
+    - 42-47,138-143
+    - 48-53,144-149
+    - 54-59,150-155
+    - 60-65,156-161
+    - 66-71,162-167
+    - 72-77,168-173
+    - 78-83,174-179
+    - 84-89,180-185
+    - 90-95,186-191
     cpu_boost: enabled
     scaling_governor: schedutil
     scaling_driver: acpi-cpufreq
@@ -273,7 +305,7 @@ environment:
     CUDA_HOME: /opt/tenferro-benchmark-ci/cuda
     CUDA_PATH: /opt/tenferro-benchmark-ci/cuda
     TENFERRO_CUTENSOR_PATH: /opt/tenferro-benchmark-ci/cutensor/lib/libcutensor.so.2
-    GPU_RUNTIME_SHA256: b55777dcb9412c9001364a87494a1beeb7eb5ffba8244152a467d6fcdbfa729b
+    GPU_RUNTIME_SHA256: a076d20e449693ab3f256ae66b33fd0ef6f7a2acf903b9e678dc696e5701707e
     UV_PROJECT_ENVIRONMENT: /opt/tenferro-benchmark-ci/venv
     BENCH_RUNS: '15'
     BENCH_WARMUPS: '3'
@@ -340,9 +372,9 @@ julia:
 cuda:
   device_ordinal: 0
   device_name: NVIDIA A100 80GB PCIe
-  device_uuid: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
+  device_uuid: GPU-6cfa2eb8-9f83-18aa-19dd-6183af19eaf7
   device_memory_bytes: 85899345920
-  driver_version: 595.112.07
+  driver_version: 595.112.13
   runtime_version: '12.8'
   cuda_version: '13.2'
   toolkit_version: null
@@ -364,31 +396,31 @@ gpu_memory_calibration:
   traffic_model: one read plus one write of buffer_bytes per copy
   warmups: 3
   sample_ms:
-  - 0.090627
-  - 0.090387
-  - 0.090577
-  - 0.088965
-  - 0.091178
-  - 0.089476
-  - 0.091098
-  - 0.090927
-  - 0.089766
-  - 0.090317
-  - 0.091278
-  - 0.090337
-  - 0.090266
-  - 0.090728
-  - 0.090026
-  median_ms: 0.090387
-  bytes_per_second: 1484922920331.4636
+  - 0.091531
+  - 0.091922
+  - 0.092341
+  - 0.092692
+  - 0.092632
+  - 0.092312
+  - 0.091961
+  - 0.092182
+  - 0.093431
+  - 0.090982
+  - 0.092481
+  - 0.091562
+  - 0.092521
+  - 0.092972
+  - 0.092001
+  median_ms: 0.092312
+  bytes_per_second: 1453957535315.0186
   torch_version: 2.11.0+cu128
   cuda_version: '12.8'
-  timestamp: '2026-12-05T08:38:53.701543+00:00'
+  timestamp: '2026-12-12T08:34:32.878118+00:00'
 gpu_assignment:
   role: benchmark
   physical_device_index: 0
-  device_uuid: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
-  cuda_visible_devices: GPU-16a255f1-c6ae-432a-2cc4-39eaba54dda4
+  device_uuid: GPU-6cfa2eb8-9f83-18aa-19dd-6183af19eaf7
+  cuda_visible_devices: GPU-6cfa2eb8-9f83-18aa-19dd-6183af19eaf7
   process_device_ordinal: 0
   verification_only: false
 collection:
@@ -413,8 +445,8 @@ collection:
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/benchmark_gpu_public_api.py: d1ff68f86496d991bcbc730138fe6e3076001b3f23cc1a94c44b96f6857cb8ed
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/gpu_public_api_ops.py: e88823db3f4a1fe43dc13c4743c9d78ece6af76a968724091af318dd8d7f2528
     scripts/run_gpu_public_api.sh: 7995bcf409258185e07210969a738896f64860b67df251fcd1100d11128a5431
-    data/results/nvidia-gpu/gpu/nn/20261205_082855/fixtures/manifest.json: 06ffcecd4fd9ca2058834e8c222d97a2dc8d86d5506100cc2b091e779e957bbf
-    target/release/benchmark_gpu_public_api: 4cf015533d68708ba7f0928eb49a6d8968875a5e9e2f7cea1e5ee3a50840fca2
+    data/results/nvidia-gpu/gpu/nn/20261212_082447/fixtures/manifest.json: 06ffcecd4fd9ca2058834e8c222d97a2dc8d86d5506100cc2b091e779e957bbf
+    target/release/benchmark_gpu_public_api: 93d2fb1f80fdbb50937da7db3dfb1697fb26fb61749b5c467b4bc964743d543a
   reference_numpy_version: 2.4.2
   measurement_cpu:
     policy: 'disabled (GPU_BENCH_CPU_SELECT unset): arms run on the allocation unpinned'
@@ -424,33 +456,33 @@ collection:
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:39:14Z'
+        finished_at: '2026-12-12T08:34:46Z'
       pytorch-cuda:
         arm: pytorch-cuda
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:39:04Z'
+        finished_at: '2026-12-12T08:34:41Z'
       tenferro-cuda-direct:
         arm: tenferro-cuda-direct
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:38:57Z'
+        finished_at: '2026-12-12T08:34:36Z'
       tenferro-cuda-eager:
         arm: tenferro-cuda-eager
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-05T08:38:58Z'
+        finished_at: '2026-12-12T08:34:38Z'
   compile:
-    case_wall_seconds: 15.112
+    case_wall_seconds: 7.719
     compiling_processes: 1
     modules_compiled: 1
     compile_time_ms: null
     compile_time_scope: 'not measured: no compile interval was recorded; `compile_modules`
       counts the NVRTC modules and the untimed wall is the case wall'
-    untimed_wall_seconds: 0.109
+    untimed_wall_seconds: 0.118
 ```
 
 ## Untimed work over the recorded budget
@@ -459,44 +491,44 @@ Each row records the wall clock it spent outside its timed region. These cases s
 
 | Case | Backend | Warning |
 | --- | --- | --- |
-| sigmoid_f64_n1048576 | tenferro-cuda-direct | sigmoid_f64_n1048576 untimed 120.4 ms is 279% of the 43.2 ms timed region (budget 20%) |
-| silu_f64_n1048576 | tenferro-cuda-direct | silu_f64_n1048576 untimed 71.7 ms is 149% of the 48.1 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | tenferro-cuda-direct | softplus_f64_n1048576 untimed 108.7 ms is 800% of the 13.6 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | tenferro-cuda-direct | gelu_f64_n1048576 untimed 72.4 ms is 206% of the 35.2 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | gelu_tanh_f64_n1048576 untimed 64.1 ms is 118% of the 54.3 ms timed region (budget 20%) |
-| softmax_f64_n1048576 | tenferro-cuda-direct | softmax_f64_n1048576 untimed 93.7 ms is 217% of the 43.1 ms timed region (budget 20%) |
-| log_softmax_f64_n1048576 | tenferro-cuda-direct | log_softmax_f64_n1048576 untimed 69.5 ms is 158% of the 44.1 ms timed region (budget 20%) |
-| masked_softmax_f64_n1048576 | tenferro-cuda-direct | masked_softmax_f64_n1048576 untimed 75.8 ms is 137% of the 55.3 ms timed region (budget 20%) |
-| masked_log_softmax_f64_n1048576 | tenferro-cuda-direct | masked_log_softmax_f64_n1048576 untimed 55.3 ms is 102% of the 54.4 ms timed region (budget 20%) |
-| layer_norm_f64_n1048576 | tenferro-cuda-direct | layer_norm_f64_n1048576 untimed 79.9 ms is 192% of the 41.6 ms timed region (budget 20%) |
-| rms_norm_f64_n1048576 | tenferro-cuda-direct | rms_norm_f64_n1048576 untimed 76.7 ms is 333% of the 23.1 ms timed region (budget 20%) |
-| sigmoid_f64_n1048576 | tenferro-cuda-eager | sigmoid_f64_n1048576 untimed 133.9 ms is 309% of the 43.3 ms timed region (budget 20%) |
-| silu_f64_n1048576 | tenferro-cuda-eager | silu_f64_n1048576 untimed 72.9 ms is 153% of the 47.7 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | tenferro-cuda-eager | softplus_f64_n1048576 untimed 70.0 ms is 517% of the 13.5 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | tenferro-cuda-eager | gelu_f64_n1048576 untimed 73.6 ms is 209% of the 35.3 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | gelu_tanh_f64_n1048576 untimed 69.9 ms is 129% of the 54.0 ms timed region (budget 20%) |
-| softmax_f64_n1048576 | tenferro-cuda-eager | softmax_f64_n1048576 untimed 79.0 ms is 183% of the 43.2 ms timed region (budget 20%) |
-| log_softmax_f64_n1048576 | tenferro-cuda-eager | log_softmax_f64_n1048576 untimed 69.5 ms is 158% of the 43.9 ms timed region (budget 20%) |
-| masked_softmax_f64_n1048576 | tenferro-cuda-eager | masked_softmax_f64_n1048576 untimed 78.6 ms is 141% of the 55.7 ms timed region (budget 20%) |
-| masked_log_softmax_f64_n1048576 | tenferro-cuda-eager | masked_log_softmax_f64_n1048576 untimed 57.4 ms is 105% of the 54.6 ms timed region (budget 20%) |
-| layer_norm_f64_n1048576 | tenferro-cuda-eager | layer_norm_f64_n1048576 untimed 82.9 ms is 200% of the 41.5 ms timed region (budget 20%) |
-| rms_norm_f64_n1048576 | tenferro-cuda-eager | rms_norm_f64_n1048576 untimed 79.5 ms is 346% of the 23.0 ms timed region (budget 20%) |
-| sigmoid_f64_n1048576 | pytorch-cuda | sigmoid_f64_n1048576 untimed 953.1 ms is 73839% of the 1.3 ms timed region (budget 20%) |
-| silu_f64_n1048576 | pytorch-cuda | silu_f64_n1048576 untimed 754.1 ms is 14189% of the 5.3 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | pytorch-cuda | softplus_f64_n1048576 untimed 702.2 ms is 5709% of the 12.3 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | pytorch-cuda | gelu_f64_n1048576 untimed 647.9 ms is 9067% of the 7.1 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | pytorch-cuda | gelu_tanh_f64_n1048576 untimed 226.9 ms is 5020% of the 4.5 ms timed region (budget 20%) |
-| softmax_f64_n1048576 | pytorch-cuda | softmax_f64_n1048576 untimed 103.0 ms is 1314% of the 7.8 ms timed region (budget 20%) |
-| log_softmax_f64_n1048576 | pytorch-cuda | log_softmax_f64_n1048576 untimed 94.8 ms is 1553% of the 6.1 ms timed region (budget 20%) |
-| layer_norm_f64_n1048576 | pytorch-cuda | layer_norm_f64_n1048576 untimed 100.8 ms is 691% of the 14.6 ms timed region (budget 20%) |
-| rms_norm_f64_n1048576 | pytorch-cuda | rms_norm_f64_n1048576 untimed 92.9 ms is 641% of the 14.5 ms timed region (budget 20%) |
-| sigmoid_f64_n1048576 | jax-cuda | sigmoid_f64_n1048576 untimed 954.4 ms is 9890% of the 9.7 ms timed region (budget 20%) |
-| silu_f64_n1048576 | jax-cuda | silu_f64_n1048576 untimed 886.7 ms is 4567% of the 19.4 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | jax-cuda | softplus_f64_n1048576 untimed 843.8 ms is 4654% of the 18.1 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | jax-cuda | gelu_f64_n1048576 untimed 1087.6 ms is 1780% of the 61.1 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | jax-cuda | gelu_tanh_f64_n1048576 untimed 842.7 ms is 2111% of the 39.9 ms timed region (budget 20%) |
-| softmax_f64_n1048576 | jax-cuda | softmax_f64_n1048576 untimed 1317.3 ms is 3604% of the 36.6 ms timed region (budget 20%) |
-| log_softmax_f64_n1048576 | jax-cuda | log_softmax_f64_n1048576 untimed 598.1 ms is 3197% of the 18.7 ms timed region (budget 20%) |
-| masked_softmax_f64_n1048576 | jax-cuda | masked_softmax_f64_n1048576 untimed 861.0 ms is 2359% of the 36.5 ms timed region (budget 20%) |
-| masked_log_softmax_f64_n1048576 | jax-cuda | masked_log_softmax_f64_n1048576 untimed 386.5 ms is 1795% of the 21.5 ms timed region (budget 20%) |
-| layer_norm_f64_n1048576 | jax-cuda | layer_norm_f64_n1048576 untimed 602.3 ms is 1125% of the 53.5 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | tenferro-cuda-direct | sigmoid_f64_n1048576 untimed 129.6 ms is 296% of the 43.8 ms timed region (budget 20%) |
+| silu_f64_n1048576 | tenferro-cuda-direct | silu_f64_n1048576 untimed 69.2 ms is 142% of the 48.6 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | tenferro-cuda-direct | softplus_f64_n1048576 untimed 118.5 ms is 867% of the 13.7 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | tenferro-cuda-direct | gelu_f64_n1048576 untimed 75.2 ms is 211% of the 35.6 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | gelu_tanh_f64_n1048576 untimed 62.7 ms is 114% of the 54.9 ms timed region (budget 20%) |
+| softmax_f64_n1048576 | tenferro-cuda-direct | softmax_f64_n1048576 untimed 93.6 ms is 215% of the 43.6 ms timed region (budget 20%) |
+| log_softmax_f64_n1048576 | tenferro-cuda-direct | log_softmax_f64_n1048576 untimed 75.4 ms is 169% of the 44.5 ms timed region (budget 20%) |
+| masked_softmax_f64_n1048576 | tenferro-cuda-direct | masked_softmax_f64_n1048576 untimed 75.9 ms is 136% of the 55.8 ms timed region (budget 20%) |
+| masked_log_softmax_f64_n1048576 | tenferro-cuda-direct | masked_log_softmax_f64_n1048576 untimed 53.1 ms is 97% of the 54.9 ms timed region (budget 20%) |
+| layer_norm_f64_n1048576 | tenferro-cuda-direct | layer_norm_f64_n1048576 untimed 81.1 ms is 192% of the 42.2 ms timed region (budget 20%) |
+| rms_norm_f64_n1048576 | tenferro-cuda-direct | rms_norm_f64_n1048576 untimed 77.7 ms is 332% of the 23.4 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | tenferro-cuda-eager | sigmoid_f64_n1048576 untimed 126.3 ms is 288% of the 43.8 ms timed region (budget 20%) |
+| silu_f64_n1048576 | tenferro-cuda-eager | silu_f64_n1048576 untimed 70.7 ms is 147% of the 48.2 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | tenferro-cuda-eager | softplus_f64_n1048576 untimed 68.8 ms is 505% of the 13.6 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | tenferro-cuda-eager | gelu_f64_n1048576 untimed 74.1 ms is 208% of the 35.6 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | gelu_tanh_f64_n1048576 untimed 67.2 ms is 123% of the 54.7 ms timed region (budget 20%) |
+| softmax_f64_n1048576 | tenferro-cuda-eager | softmax_f64_n1048576 untimed 89.3 ms is 204% of the 43.7 ms timed region (budget 20%) |
+| log_softmax_f64_n1048576 | tenferro-cuda-eager | log_softmax_f64_n1048576 untimed 76.8 ms is 173% of the 44.5 ms timed region (budget 20%) |
+| masked_softmax_f64_n1048576 | tenferro-cuda-eager | masked_softmax_f64_n1048576 untimed 76.1 ms is 136% of the 56.1 ms timed region (budget 20%) |
+| masked_log_softmax_f64_n1048576 | tenferro-cuda-eager | masked_log_softmax_f64_n1048576 untimed 53.1 ms is 96% of the 55.0 ms timed region (budget 20%) |
+| layer_norm_f64_n1048576 | tenferro-cuda-eager | layer_norm_f64_n1048576 untimed 81.1 ms is 193% of the 42.1 ms timed region (budget 20%) |
+| rms_norm_f64_n1048576 | tenferro-cuda-eager | rms_norm_f64_n1048576 untimed 77.5 ms is 332% of the 23.4 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | pytorch-cuda | sigmoid_f64_n1048576 untimed 204.5 ms is 15671% of the 1.3 ms timed region (budget 20%) |
+| silu_f64_n1048576 | pytorch-cuda | silu_f64_n1048576 untimed 107.7 ms is 1987% of the 5.4 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | pytorch-cuda | softplus_f64_n1048576 untimed 105.9 ms is 855% of the 12.4 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | pytorch-cuda | gelu_f64_n1048576 untimed 110.4 ms is 1523% of the 7.2 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | pytorch-cuda | gelu_tanh_f64_n1048576 untimed 105.1 ms is 2300% of the 4.6 ms timed region (budget 20%) |
+| softmax_f64_n1048576 | pytorch-cuda | softmax_f64_n1048576 untimed 119.9 ms is 1514% of the 7.9 ms timed region (budget 20%) |
+| log_softmax_f64_n1048576 | pytorch-cuda | log_softmax_f64_n1048576 untimed 106.0 ms is 1714% of the 6.2 ms timed region (budget 20%) |
+| layer_norm_f64_n1048576 | pytorch-cuda | layer_norm_f64_n1048576 untimed 111.5 ms is 759% of the 14.7 ms timed region (budget 20%) |
+| rms_norm_f64_n1048576 | pytorch-cuda | rms_norm_f64_n1048576 untimed 101.6 ms is 694% of the 14.6 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | jax-cuda | sigmoid_f64_n1048576 untimed 406.8 ms is 2102% of the 19.4 ms timed region (budget 20%) |
+| silu_f64_n1048576 | jax-cuda | silu_f64_n1048576 untimed 188.0 ms is 990% of the 19.0 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | jax-cuda | softplus_f64_n1048576 untimed 212.6 ms is 1180% of the 18.0 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | jax-cuda | gelu_f64_n1048576 untimed 451.2 ms is 783% of the 57.6 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | jax-cuda | gelu_tanh_f64_n1048576 untimed 313.4 ms is 769% of the 40.8 ms timed region (budget 20%) |
+| softmax_f64_n1048576 | jax-cuda | softmax_f64_n1048576 untimed 721.8 ms is 1928% of the 37.4 ms timed region (budget 20%) |
+| log_softmax_f64_n1048576 | jax-cuda | log_softmax_f64_n1048576 untimed 220.6 ms is 1187% of the 18.6 ms timed region (budget 20%) |
+| masked_softmax_f64_n1048576 | jax-cuda | masked_softmax_f64_n1048576 untimed 583.0 ms is 1815% of the 32.1 ms timed region (budget 20%) |
+| masked_log_softmax_f64_n1048576 | jax-cuda | masked_log_softmax_f64_n1048576 untimed 252.3 ms is 1333% of the 18.9 ms timed region (budget 20%) |
+| layer_norm_f64_n1048576 | jax-cuda | layer_norm_f64_n1048576 untimed 215.3 ms is 429% of the 50.2 ms timed region (budget 20%) |
