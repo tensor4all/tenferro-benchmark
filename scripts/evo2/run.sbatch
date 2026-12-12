@@ -86,6 +86,10 @@
 #                              allocation's `SLURM_JOB_TIME_LIMIT` minus 5 min,
 #                              so it fires before Slurm's TIMEOUT; 3600 when
 #                              the limit is unknown)
+#   EVO2_BENCH_RAM_ROOT        tmpfs root for raw cell output (default:
+#                              /bench-ram); when writable in raw-only cell mode,
+#                              output lands under $EVO2_BENCH_RAM_ROOT/$SLURM_JOB_ID/
+#                              and the checkout stays clean. Set empty to disable.
 set -euo pipefail
 
 EVO2_PERF_MAX_MINUTES="${EVO2_PERF_MAX_MINUTES:-30}"
@@ -520,6 +524,17 @@ main() {
             export PATH="$dir:$PATH"
         fi
     done
+    if ! command -v julia >/dev/null 2>&1; then
+        shopt -s nullglob
+        local -a opt_julias=("$HOME"/opt/julia-*/bin)
+        shopt -u nullglob
+        if (( ${#opt_julias[@]} > 0 )); then
+            dir="$(printf '%s\n' "${opt_julias[@]}" | sort -V | tail -n 1)"
+            if [[ ":$PATH:" != *":$dir:"* ]]; then
+                export PATH="$dir:$PATH"
+            fi
+        fi
+    fi
 
     local project_dir="${EVO2_REPO_DIR:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
     cd "$project_dir"
@@ -619,9 +634,45 @@ main() {
         read -r -a public_api_thread_list <<< "${EVO2_PUBLIC_API_THREADS:-4 8}"
     fi
 
+    local raw_only_default=0
+    [[ -n "$cell" ]] && raw_only_default=1
+    local effective_raw_only="${BENCHMARK_RAW_ONLY:-$raw_only_default}"
+
     local marker
     marker="$(mktemp)"
-    trap 'rm -f "${marker:-}"' EXIT
+    _EVO2_CLEANUP_MARKER="$marker"
+    _EVO2_CLEANUP_RESULTS_LINK=""
+    cleanup_evo2_job() {
+        rm -f "${_EVO2_CLEANUP_MARKER:-}"
+        if [[ -n "${_EVO2_CLEANUP_RESULTS_LINK:-}" && -L "$_EVO2_CLEANUP_RESULTS_LINK" ]]; then
+            rm -f "$_EVO2_CLEANUP_RESULTS_LINK"
+        fi
+    }
+    trap cleanup_evo2_job EXIT
+
+    local bench_ram_root="${EVO2_BENCH_RAM_ROOT-/bench-ram}"
+    local bench_ram_job_dir=""
+    if [[ -n "$cell" && "$effective_raw_only" == "1" && -n "$bench_ram_root" && -d "$bench_ram_root" && -w "$bench_ram_root" ]]; then
+        local profile_results_dir="$project_dir/data/results/$BENCHMARK_TARGET_PROFILE"
+        if [[ -L "$profile_results_dir" ]]; then
+            rm -f "$profile_results_dir"
+        elif [[ -d "$profile_results_dir" ]]; then
+            if [[ -z "$(find "$profile_results_dir" -type f -print -quit)" ]]; then
+                rm -rf "$profile_results_dir"
+            else
+                echo "ERROR: $profile_results_dir already contains files; refusing to stage cell output into $bench_ram_root/$SLURM_JOB_ID" >&2
+                exit 2
+            fi
+        elif [[ -e "$profile_results_dir" ]]; then
+            echo "ERROR: $profile_results_dir exists and is not a directory; refusing to stage into $bench_ram_root/$SLURM_JOB_ID" >&2
+            exit 2
+        fi
+        bench_ram_job_dir="$bench_ram_root/$SLURM_JOB_ID"
+        mkdir -p "$bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE" "$project_dir/data/results"
+        ln -s "$bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE" "$profile_results_dir"
+        _EVO2_CLEANUP_RESULTS_LINK="$profile_results_dir"
+        echo "bench_ram: $bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE"
+    fi
 
     local t0
     t0="$(date +%s)"
@@ -726,9 +777,13 @@ main() {
         # The list aggregate_cells.sh publishes from, so the pages are rendered
         # from every cell's runs at once instead of one cell at a time.
         local cell_runs_file="$EVO2_RUN_DIR/cells/$cell.runs"
+        local run_root="$project_dir"
+        if [[ -n "$bench_ram_job_dir" ]]; then
+            run_root="$bench_ram_job_dir"
+        fi
         if mkdir -p "$EVO2_RUN_DIR/cells" 2>/dev/null && : > "$cell_runs_file"; then
             for run in "${runs[@]}"; do
-                printf '%s/%s\n' "$project_dir" "$run" >> "$cell_runs_file"
+                printf '%s/%s\n' "$run_root" "$run" >> "$cell_runs_file"
             done
             echo "cell_runs: $cell_runs_file (${#runs[@]} run directories)"
         else
@@ -740,9 +795,7 @@ main() {
     # would replace a page with that cell's rows only. Raw-only is therefore the
     # safe default for a cell, and BENCHMARK_RAW_ONLY=0 is the explicit opt-in
     # (only correct when the cell really is the whole suite).
-    local raw_only_default=0
-    [[ -n "$cell" ]] && raw_only_default=1
-    if [[ "${BENCHMARK_RAW_ONLY:-$raw_only_default}" != "1" ]]; then
+    if [[ "$effective_raw_only" != "1" ]]; then
         uv run python scripts/publish_suite_runs.py "${runs[@]}"
     fi
 

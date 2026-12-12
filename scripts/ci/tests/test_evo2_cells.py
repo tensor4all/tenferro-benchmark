@@ -1062,6 +1062,7 @@ class WorkerCellModeTest(FakeClusterTest):
             "EVO2_SYSFS_CPU": str(self.sysfs),
             "EVO2_PROC_CPUINFO": str(self.cpuinfo),
             "EVO2_RUN_DIR": str(self.worker_run_dir),
+            "EVO2_BENCH_RAM_ROOT": "",
             "TENFERRO_REF": pinned,
             "SLURM_JOB_ID": "4242",
             "SLURM_JOB_PARTITION": "perf",
@@ -1228,6 +1229,36 @@ sleep 0.01
             self.assertIn(runner, cells, runner)
             self.assertEqual(cells[runner], set(args.split()), runner)
         self.assertEqual(fallback["run_cpu_fft.sh"], "1 4")
+
+    def test_cell_stages_raw_output_in_bench_ram_and_keeps_checkout_clean(self):
+        bench_ram = self.tmp / "bench-ram"
+        bench_ram.mkdir()
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"EVO2_BENCH_RAM_ROOT": str(bench_ram), "SLURM_JOB_ID": "9001"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        runs = (self.worker_run_dir / "cells/overhead_smoke.runs").read_text(
+            encoding="utf-8").splitlines()
+        self.assertEqual(len(runs), 1)
+        expected_prefix = str(bench_ram / "9001/data/results/evo2-zen5-16c/cpu/overhead_smoke/")
+        self.assertTrue(runs[0].startswith(expected_prefix), runs[0])
+        self.assertTrue((Path(runs[0]) / "run.yaml").is_file())
+        # Checkout symlink is cleaned up on exit so raw data never stays in the checkout.
+        self.assertFalse((self.repo / "data/results/evo2-zen5-16c").exists())
+        self.assertFalse((self.repo / "data/results/evo2-zen5-16c").is_symlink())
+
+    def test_worker_discovers_julia_in_home_opt(self):
+        (self.bin / "julia").unlink()
+        opt_julia_bin = self.tmp / "home/opt/julia-1.13.4/bin"
+        opt_julia_bin.mkdir(parents=True)
+        write_executable(
+            opt_julia_bin / "julia",
+            '#!/usr/bin/env bash\nprintf \'opt-julia %s\\n\' "$*" >> "$TOOLS_LOG"\nexit 0\n',
+        )
+        result = self.run_worker("--cell", "overhead_smoke")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("opt-julia", self.tools_log.read_text(encoding="utf-8"))
 
 
 def _hhmmss(value: str) -> int:
