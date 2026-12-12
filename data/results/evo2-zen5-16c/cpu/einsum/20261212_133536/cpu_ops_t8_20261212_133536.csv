@@ -1,0 +1,1197 @@
+suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,sampling_policy,status
+small,matmul,f64,8,64x64,tenferro-eager,0.010189,0.000049,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,2x2,tenferro-eager,0.002737,0.000004,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,2x2,tenferro-eager,0.003031,0.000004,bounded_batch_shared_cpu,ok
+small,svd,f64,8,2x2,tenferro-eager,0.005946,0.000019,bounded_batch_shared_cpu,ok
+small,qr,f64,8,2x2,tenferro-eager,0.004640,0.000007,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,2x2,tenferro-eager,0.004840,0.000005,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"2x2,rhs=1",tenferro-eager,0.005420,0.000027,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"2x2,rhs=4",tenferro-eager,0.005494,0.000008,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,2x2,tenferro-eager,0.029419,0.000620,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,2x2,tenferro-eager,0.034099,0.000910,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"2x2,rhs=1",tenferro-eager,0.044049,0.000659,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,2x2,tenferro-eager,0.072954,0.000856,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,2x2,tenferro-eager,0.038781,0.000524,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,2x2,tenferro-eager,0.258516,0.000867,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,2x2,tenferro-eager,0.095316,0.000884,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,2x2,tenferro-eager,0.090949,0.000518,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,2x2,tenferro-eager,0.041547,0.000628,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,2x2,tenferro-eager,0.237951,0.001263,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,2x2,tenferro-eager,0.106204,0.000972,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"2x2,rhs=1",tenferro-eager,0.073874,0.000478,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"2x2,rhs=1",tenferro-eager,0.043868,0.000227,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,4x4,tenferro-eager,0.002790,0.000001,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,4x4,tenferro-eager,0.003071,0.000004,bounded_batch_shared_cpu,ok
+small,svd,f64,8,4x4,tenferro-eager,0.007810,0.000014,bounded_batch_shared_cpu,ok
+small,qr,f64,8,4x4,tenferro-eager,0.005017,0.000021,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,4x4,tenferro-eager,0.006126,0.000018,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"4x4,rhs=1",tenferro-eager,0.005498,0.000008,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"4x4,rhs=4",tenferro-eager,0.005603,0.000007,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,4x4,tenferro-eager,0.029479,0.000410,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,4x4,tenferro-eager,0.035959,0.000760,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"4x4,rhs=1",tenferro-eager,0.044379,0.000869,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,4x4,tenferro-eager,0.078822,0.000245,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,4x4,tenferro-eager,0.041144,0.000750,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,4x4,tenferro-eager,0.261052,0.000462,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,4x4,tenferro-eager,0.095814,0.000852,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,4x4,tenferro-eager,0.095450,0.000764,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,4x4,tenferro-eager,0.043157,0.000170,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,4x4,tenferro-eager,0.239910,0.000813,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,4x4,tenferro-eager,0.106283,0.000373,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"4x4,rhs=1",tenferro-eager,0.074601,0.000933,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"4x4,rhs=1",tenferro-eager,0.044238,0.000446,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,8x8,tenferro-eager,0.003029,0.000004,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,8x8,tenferro-eager,0.003289,0.000004,bounded_batch_shared_cpu,ok
+small,svd,f64,8,8x8,tenferro-eager,0.014379,0.000027,bounded_batch_shared_cpu,ok
+small,qr,f64,8,8x8,tenferro-eager,0.006162,0.000013,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,8x8,tenferro-eager,0.010121,0.000006,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"8x8,rhs=1",tenferro-eager,0.005963,0.000006,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"8x8,rhs=4",tenferro-eager,0.006066,0.000005,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,8x8,tenferro-eager,0.030309,0.000260,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,8x8,tenferro-eager,0.043298,0.000430,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"8x8,rhs=1",tenferro-eager,0.044798,0.000609,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,8x8,tenferro-eager,0.092489,0.000652,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,8x8,tenferro-eager,0.048636,0.000579,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,8x8,tenferro-eager,0.265450,0.001337,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,8x8,tenferro-eager,0.100251,0.000664,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,8x8,tenferro-eager,0.105039,0.000151,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,8x8,tenferro-eager,0.047872,0.000143,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,8x8,tenferro-eager,0.243507,0.000999,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,8x8,tenferro-eager,0.109962,0.000396,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"8x8,rhs=1",tenferro-eager,0.076201,0.000713,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"8x8,rhs=1",tenferro-eager,0.045250,0.000324,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,16x16,tenferro-eager,0.003103,0.000006,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,16x16,tenferro-eager,0.003429,0.000030,bounded_batch_shared_cpu,ok
+small,svd,f64,8,16x16,tenferro-eager,0.040564,0.000026,bounded_batch_shared_cpu,ok
+small,qr,f64,8,16x16,tenferro-eager,0.010729,0.000015,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,16x16,tenferro-eager,0.024187,0.000020,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"16x16,rhs=1",tenferro-eager,0.007059,0.000015,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"16x16,rhs=4",tenferro-eager,0.007258,0.000014,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,16x16,tenferro-eager,0.030959,0.000450,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,16x16,tenferro-eager,0.070837,0.001429,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"16x16,rhs=1",tenferro-eager,0.047049,0.000780,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,16x16,tenferro-eager,0.146883,0.000507,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,16x16,tenferro-eager,0.075536,0.000859,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,16x16,tenferro-eager,0.278722,0.001056,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,16x16,tenferro-eager,0.107437,0.000775,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,16x16,tenferro-eager,0.134066,0.000317,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,16x16,tenferro-eager,0.063172,0.000249,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,16x16,tenferro-eager,0.250733,0.000624,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,16x16,tenferro-eager,0.115281,0.000294,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"16x16,rhs=1",tenferro-eager,0.079662,0.000560,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"16x16,rhs=1",tenferro-eager,0.046208,0.000888,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,32x32,tenferro-eager,0.007080,0.000093,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,32x32,tenferro-eager,0.007291,0.000096,bounded_batch_shared_cpu,ok
+small,svd,f64,8,32x32,tenferro-eager,0.134805,0.000044,bounded_batch_shared_cpu,ok
+small,qr,f64,8,32x32,tenferro-eager,0.026571,0.000040,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,32x32,tenferro-eager,0.077849,0.000095,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"32x32,rhs=1",tenferro-eager,0.010168,0.000022,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"32x32,rhs=4",tenferro-eager,0.010659,0.000034,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,32x32,tenferro-eager,0.043828,0.001859,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,32x32,tenferro-eager,0.175985,0.001481,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"32x32,rhs=1",tenferro-eager,0.052049,0.001110,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,32x32,tenferro-eager,0.362014,0.006659,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,32x32,tenferro-eager,0.187126,0.001917,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,32x32,tenferro-eager,0.379712,0.007031,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,32x32,tenferro-eager,0.174327,0.003779,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,32x32,tenferro-eager,0.265892,0.001969,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,32x32,tenferro-eager,0.132231,0.000991,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,32x32,tenferro-eager,0.309973,0.007253,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,32x32,tenferro-eager,0.167409,0.001925,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"32x32,rhs=1",tenferro-eager,0.088275,0.000563,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"32x32,rhs=1",tenferro-eager,0.050971,0.000817,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,128x128,tenferro-eager,0.021709,0.000144,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,256x256,tenferro-eager,0.075270,0.000746,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,512x512,tenferro-eager,0.424236,0.005971,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,1024x1024,tenferro-eager,3.171531,0.008280,bounded_batch_shared_cpu,ok
+large,matmul_rect,f64,8,1024x256 * 256x1024,tenferro-eager,0.814885,0.006400,bounded_batch_shared_cpu,ok
+large,matmul_rect,f64,8,256x1024 * 1024x256,tenferro-eager,0.269832,0.002919,bounded_batch_shared_cpu,ok
+large,svd,f64,8,64x64,tenferro-eager,0.471334,0.000386,bounded_batch_shared_cpu,ok
+large,qr,f64,8,64x64,tenferro-eager,0.086627,0.000192,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,64x64,tenferro-eager,0.274037,0.000651,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"64x64,rhs=1",tenferro-eager,0.025575,0.000223,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"64x64,rhs=16",tenferro-eager,0.031651,0.000239,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"64x64,rhs=64",tenferro-eager,0.056938,0.000821,bounded_batch_shared_cpu,ok
+large,svd,f64,8,128x128,tenferro-eager,1.873920,0.005138,bounded_batch_shared_cpu,ok
+large,qr,f64,8,128x128,tenferro-eager,0.324881,0.000776,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,128x128,tenferro-eager,1.237657,0.002387,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"128x128,rhs=1",tenferro-eager,0.072571,0.000190,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"128x128,rhs=16",tenferro-eager,0.089528,0.000920,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"128x128,rhs=64",tenferro-eager,0.143096,0.001251,bounded_batch_shared_cpu,ok
+large,svd,f64,8,256x256,tenferro-eager,9.215504,0.028669,bounded_batch_shared_cpu,ok
+large,qr,f64,8,256x256,tenferro-eager,0.763988,0.002790,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,256x256,tenferro-eager,5.237677,0.012620,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"256x256,rhs=1",tenferro-eager,0.231489,0.001820,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"256x256,rhs=16",tenferro-eager,0.277422,0.001920,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"256x256,rhs=64",tenferro-eager,0.411358,0.002870,bounded_batch_shared_cpu,ok
+large,svd,f64,8,512x512,tenferro-eager,23.671957,0.071558,bounded_batch_shared_cpu,ok
+large,qr,f64,8,512x512,tenferro-eager,2.817233,0.005540,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,512x512,tenferro-eager,10.563473,0.010420,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"512x512,rhs=1",tenferro-eager,0.848684,0.004121,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"512x512,rhs=16",tenferro-eager,0.992370,0.003549,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"512x512,rhs=64",tenferro-eager,1.467694,0.005239,bounded_batch_shared_cpu,ok
+large,svd,f64,8,1024x1024,tenferro-eager,116.446444,0.612681,bounded_batch_shared_cpu,ok
+large,qr,f64,8,1024x1024,tenferro-eager,12.644229,0.043969,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,1024x1024,tenferro-eager,41.469306,0.035228,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"1024x1024,rhs=1",tenferro-eager,3.297278,0.009930,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"1024x1024,rhs=16",tenferro-eager,3.636587,0.007510,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"1024x1024,rhs=64",tenferro-eager,4.697974,0.011629,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,64x64,tenferro-eager,0.016084,0.000710,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,64x64,tenferro-eager,0.057038,0.000721,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,64x64,tenferro-eager,0.531633,0.001889,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"64x64,rhs=1",tenferro-eager,0.074658,0.001239,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,128x128,tenferro-eager,0.029008,0.000315,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,128x128,tenferro-eager,0.107057,0.001339,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,128x128,tenferro-eager,1.944790,0.003570,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"128x128,rhs=1",tenferro-eager,0.140796,0.000811,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,256x256,tenferro-eager,0.088073,0.000929,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,256x256,tenferro-eager,0.302720,0.004181,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,256x256,tenferro-eager,9.471627,0.029610,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"256x256,rhs=1",tenferro-eager,0.322700,0.003300,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,512x512,tenferro-eager,0.445496,0.008189,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,512x512,tenferro-eager,1.667559,0.061489,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,512x512,tenferro-eager,24.772433,0.085768,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"512x512,rhs=1",tenferro-eager,0.889782,0.005839,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,1024x1024,tenferro-eager,3.212271,0.009970,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,1024x1024,tenferro-eager,13.354786,0.244372,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,1024x1024,tenferro-eager,122.677571,0.500144,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"1024x1024,rhs=1",tenferro-eager,3.702646,0.075577,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_jvp,f64,8,256x256,tenferro-eager,18.932364,0.051468,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_vjp,f64,8,256x256,tenferro-eager,9.578144,0.020340,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_jvp,f64,8,256x256,tenferro-eager,2.929130,0.010835,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_vjp,f64,8,256x256,tenferro-eager,2.020142,0.008302,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_jvp,f64,8,256x256,tenferro-eager,10.929062,0.012660,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_vjp,f64,8,256x256,tenferro-eager,5.615646,0.026120,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_jvp,f64,8,256x256,tenferro-eager,2.224169,0.008170,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_vjp,f64,8,256x256,tenferro-eager,1.786987,0.001963,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_jvp,f64,8,"256x256,rhs=1",tenferro-eager,0.569455,0.005364,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_vjp,f64,8,"256x256,rhs=1",tenferro-eager,0.325130,0.002870,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_jvp,f64,8,512x512,tenferro-eager,49.274614,0.096677,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_vjp,f64,8,512x512,tenferro-eager,25.062404,0.064828,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_jvp,f64,8,512x512,tenferro-eager,13.542661,0.049819,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_vjp,f64,8,512x512,tenferro-eager,10.519044,0.032110,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_jvp,f64,8,512x512,tenferro-eager,21.781715,0.022109,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_vjp,f64,8,512x512,tenferro-eager,11.462335,0.089217,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_jvp,f64,8,512x512,tenferro-eager,9.115568,0.142196,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_vjp,f64,8,512x512,tenferro-eager,8.145128,0.068638,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_jvp,f64,8,"512x512,rhs=1",tenferro-eager,1.699828,0.014279,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_vjp,f64,8,"512x512,rhs=1",tenferro-eager,0.923781,0.013699,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_jvp,f64,8,1024x1024,tenferro-eager,232.389683,0.358769,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_vjp,f64,8,1024x1024,tenferro-eager,123.994650,0.208093,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_jvp,f64,8,1024x1024,tenferro-eager,78.457521,0.687159,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_vjp,f64,8,1024x1024,tenferro-eager,66.436902,0.506974,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_jvp,f64,8,1024x1024,tenferro-eager,102.212404,0.337429,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_vjp,f64,8,1024x1024,tenferro-eager,57.687133,3.675455,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_jvp,f64,8,1024x1024,tenferro-eager,52.360599,2.425575,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_vjp,f64,8,1024x1024,tenferro-eager,51.221614,0.755306,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_jvp,f64,8,"1024x1024,rhs=1",tenferro-eager,8.111379,0.028198,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_vjp,f64,8,"1024x1024,rhs=1",tenferro-eager,3.943848,0.076708,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch16 (native batch layout),tenferro-eager,0.002906,0.000006,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch16 (native batch layout),tenferro-eager,0.018676,0.000124,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch16 (native batch layout),tenferro-eager,0.007645,0.000006,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch16 (native batch layout),tenferro-eager,0.010380,0.000015,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch16 (native batch layout),rhs=1",tenferro-eager,0.007812,0.000015,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch16 (native batch layout),tenferro-eager,0.030379,0.000820,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch16 (native batch layout),rhs=1",tenferro-eager,0.049699,0.000669,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch16 (native batch layout),tenferro-eager,0.003366,0.000009,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch16 (native batch layout),tenferro-eager,0.052466,0.000160,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch16 (native batch layout),tenferro-eager,0.012980,0.000023,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch16 (native batch layout),tenferro-eager,0.034303,0.000032,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch16 (native batch layout),rhs=1",tenferro-eager,0.008872,0.000022,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch16 (native batch layout),tenferro-eager,0.031739,0.000400,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch16 (native batch layout),rhs=1",tenferro-eager,0.051088,0.000510,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch16 (native batch layout),tenferro-eager,0.004749,0.000007,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch16 (native batch layout),tenferro-eager,0.159722,0.000138,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch16 (native batch layout),tenferro-eager,0.031159,0.000051,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch16 (native batch layout),tenferro-eager,0.095377,0.000118,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch16 (native batch layout),rhs=1",tenferro-eager,0.014948,0.000027,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch16 (native batch layout),tenferro-eager,0.036559,0.000520,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch16 (native batch layout),rhs=1",tenferro-eager,0.059638,0.000850,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch16 (native batch layout),tenferro-eager,0.007376,0.000040,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch16 (native batch layout),tenferro-eager,0.082440,0.000319,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch16 (native batch layout),tenferro-eager,0.021210,0.000041,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch16 (native batch layout),tenferro-eager,0.050030,0.000109,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch16 (native batch layout),rhs=1",tenferro-eager,0.032283,0.000042,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch16 (native batch layout),tenferro-eager,0.048758,0.000670,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch16 (native batch layout),rhs=1",tenferro-eager,0.085047,0.001829,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch64 (native batch layout),tenferro-eager,0.003188,0.000006,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch64 (native batch layout),tenferro-eager,0.060806,0.000067,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch64 (native batch layout),tenferro-eager,0.018034,0.000020,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch64 (native batch layout),tenferro-eager,0.028513,0.000048,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch64 (native batch layout),rhs=1",tenferro-eager,0.014618,0.000073,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch64 (native batch layout),tenferro-eager,0.031059,0.000570,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch64 (native batch layout),rhs=1",tenferro-eager,0.061788,0.000730,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch64 (native batch layout),tenferro-eager,0.004196,0.000013,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch64 (native batch layout),tenferro-eager,0.198725,0.000297,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch64 (native batch layout),tenferro-eager,0.039149,0.000071,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch64 (native batch layout),tenferro-eager,0.126333,0.000310,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch64 (native batch layout),rhs=1",tenferro-eager,0.018991,0.000027,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch64 (native batch layout),tenferro-eager,0.035089,0.000589,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch64 (native batch layout),rhs=1",tenferro-eager,0.067608,0.001449,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch64 (native batch layout),tenferro-eager,0.008473,0.000068,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch64 (native batch layout),tenferro-eager,0.088061,0.000125,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch64 (native batch layout),tenferro-eager,0.111063,0.000385,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch64 (native batch layout),tenferro-eager,0.055239,0.000134,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch64 (native batch layout),rhs=1",tenferro-eager,0.042980,0.000369,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch64 (native batch layout),tenferro-eager,0.051878,0.000930,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch64 (native batch layout),rhs=1",tenferro-eager,0.100227,0.001210,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch64 (native batch layout),tenferro-eager,0.008805,0.000126,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch64 (native batch layout),tenferro-eager,0.306904,0.000298,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch64 (native batch layout),tenferro-eager,0.059963,0.000094,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch64 (native batch layout),tenferro-eager,0.179046,0.000245,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch64 (native batch layout),rhs=1",tenferro-eager,0.023980,0.000141,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch64 (native batch layout),tenferro-eager,0.062878,0.000579,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch64 (native batch layout),rhs=1",tenferro-eager,0.128116,0.003630,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch256 (native batch layout),tenferro-eager,0.003389,0.000020,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch256 (native batch layout),tenferro-eager,0.224660,0.001249,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch256 (native batch layout),tenferro-eager,0.057955,0.000084,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch256 (native batch layout),tenferro-eager,0.099607,0.000146,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch256 (native batch layout),rhs=1",tenferro-eager,0.041787,0.000263,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch256 (native batch layout),tenferro-eager,0.032779,0.000440,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch256 (native batch layout),rhs=1",tenferro-eager,0.108047,0.001800,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch256 (native batch layout),tenferro-eager,0.007571,0.000027,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch256 (native batch layout),tenferro-eager,0.778735,0.000891,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch256 (native batch layout),tenferro-eager,0.139743,0.000160,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch256 (native batch layout),tenferro-eager,0.491651,0.000721,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch256 (native batch layout),rhs=1",tenferro-eager,0.059386,0.000628,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch256 (native batch layout),tenferro-eager,0.048298,0.000229,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch256 (native batch layout),rhs=1",tenferro-eager,0.130826,0.002160,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch256 (native batch layout),tenferro-eager,0.010760,0.000106,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch256 (native batch layout),tenferro-eager,0.323709,0.000461,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch256 (native batch layout),tenferro-eager,0.064130,0.000101,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch256 (native batch layout),tenferro-eager,0.195695,0.000200,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch256 (native batch layout),rhs=1",tenferro-eager,0.028928,0.000517,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch256 (native batch layout),tenferro-eager,0.066888,0.000920,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch256 (native batch layout),rhs=1",tenferro-eager,0.162565,0.001599,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch256 (native batch layout),tenferro-eager,0.013517,0.000073,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch256 (native batch layout),tenferro-eager,1.199404,0.000764,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch256 (native batch layout),tenferro-eager,0.212139,0.000189,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch256 (native batch layout),tenferro-eager,0.689800,0.001631,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch256 (native batch layout),rhs=1",tenferro-eager,0.063635,0.000296,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch256 (native batch layout),tenferro-eager,0.103767,0.001569,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch256 (native batch layout),rhs=1",tenferro-eager,0.188734,0.002051,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch1024 (native batch layout),tenferro-eager,0.004473,0.000218,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch1024 (native batch layout),tenferro-eager,0.884894,0.003758,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch1024 (native batch layout),tenferro-eager,0.217175,0.000242,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch1024 (native batch layout),tenferro-eager,0.384232,0.000322,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.149805,0.000202,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch1024 (native batch layout),tenferro-eager,0.037969,0.000519,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.293071,0.003229,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch1024 (native batch layout),tenferro-eager,0.009615,0.000123,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch1024 (native batch layout),tenferro-eager,0.403614,0.000978,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch1024 (native batch layout),tenferro-eager,0.077903,0.000104,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch1024 (native batch layout),tenferro-eager,0.254364,0.000531,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.037982,0.000409,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch1024 (native batch layout),tenferro-eager,0.064438,0.000800,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.256122,0.002220,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch1024 (native batch layout),tenferro-eager,0.020971,0.000094,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch1024 (native batch layout),tenferro-eager,1.269363,0.001707,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch1024 (native batch layout),tenferro-eager,0.232764,0.000696,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch1024 (native batch layout),tenferro-eager,0.757824,0.000654,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.086522,0.000281,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch1024 (native batch layout),tenferro-eager,0.127866,0.000870,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.236303,0.000930,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch1024 (native batch layout),tenferro-eager,0.031409,0.000120,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch1024 (native batch layout),tenferro-eager,4.755663,0.007489,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch1024 (native batch layout),tenferro-eager,0.812295,0.003460,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch1024 (native batch layout),tenferro-eager,2.755115,0.000980,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.225373,0.001490,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch1024 (native batch layout),tenferro-eager,0.225523,0.002799,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",tenferro-eager,0.523793,0.004180,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,64x64,tenferro-trace,0.010407,0.000020,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,2x2,tenferro-trace,0.003203,0.000008,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,2x2,tenferro-trace,0.006080,0.000011,bounded_batch_shared_cpu,ok
+small,svd,f64,8,2x2,tenferro-trace,0.005168,0.000011,bounded_batch_shared_cpu,ok
+small,qr,f64,8,2x2,tenferro-trace,0.003923,0.000007,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,2x2,tenferro-trace,0.004162,0.000006,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"2x2,rhs=1",tenferro-trace,0.006647,0.000013,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"2x2,rhs=4",tenferro-trace,0.006728,0.000016,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,2x2,tenferro-trace,0.010156,0.000024,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,2x2,tenferro-trace,0.015406,0.000025,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"2x2,rhs=1",tenferro-trace,0.033445,0.000045,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,2x2,tenferro-trace,0.016316,0.000024,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,2x2,tenferro-trace,0.015411,0.000026,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,2x2,tenferro-trace,0.037213,0.000063,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,2x2,tenferro-trace,0.036279,0.000052,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,2x2,tenferro-trace,0.022984,0.000049,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,2x2,tenferro-trace,0.022355,0.000027,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,2x2,tenferro-trace,0.029542,0.000058,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,2x2,tenferro-trace,0.026967,0.000066,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"2x2,rhs=1",tenferro-trace,0.022479,0.000039,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"2x2,rhs=1",tenferro-trace,0.022766,0.000020,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,4x4,tenferro-trace,0.003324,0.000006,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,4x4,tenferro-trace,0.006353,0.000013,bounded_batch_shared_cpu,ok
+small,svd,f64,8,4x4,tenferro-trace,0.007035,0.000023,bounded_batch_shared_cpu,ok
+small,qr,f64,8,4x4,tenferro-trace,0.004261,0.000010,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,4x4,tenferro-trace,0.005475,0.000024,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"4x4,rhs=1",tenferro-trace,0.006719,0.000018,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"4x4,rhs=4",tenferro-trace,0.006769,0.000021,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,4x4,tenferro-trace,0.010218,0.000033,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,4x4,tenferro-trace,0.019088,0.000031,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"4x4,rhs=1",tenferro-trace,0.033352,0.000040,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,4x4,tenferro-trace,0.020065,0.000059,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,4x4,tenferro-trace,0.019070,0.000036,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,4x4,tenferro-trace,0.037866,0.000096,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,4x4,tenferro-trace,0.037271,0.000043,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,4x4,tenferro-trace,0.025679,0.000070,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,4x4,tenferro-trace,0.025103,0.000043,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,4x4,tenferro-trace,0.029944,0.000064,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,4x4,tenferro-trace,0.027351,0.000056,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"4x4,rhs=1",tenferro-trace,0.023240,0.000090,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"4x4,rhs=1",tenferro-trace,0.022896,0.000035,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,8x8,tenferro-trace,0.003435,0.000011,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,8x8,tenferro-trace,0.006504,0.000014,bounded_batch_shared_cpu,ok
+small,svd,f64,8,8x8,tenferro-trace,0.013713,0.000030,bounded_batch_shared_cpu,ok
+small,qr,f64,8,8x8,tenferro-trace,0.005423,0.000014,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,8x8,tenferro-trace,0.009453,0.000005,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"8x8,rhs=1",tenferro-trace,0.007148,0.000012,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"8x8,rhs=4",tenferro-trace,0.007211,0.000014,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,8x8,tenferro-trace,0.010713,0.000038,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,8x8,tenferro-trace,0.029282,0.000075,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"8x8,rhs=1",tenferro-trace,0.035664,0.000065,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,8x8,tenferro-trace,0.030401,0.000045,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,8x8,tenferro-trace,0.029420,0.000061,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,8x8,tenferro-trace,0.040846,0.000081,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,8x8,tenferro-trace,0.040391,0.000125,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,8x8,tenferro-trace,0.033254,0.000075,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,8x8,tenferro-trace,0.032606,0.000063,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,8x8,tenferro-trace,0.031546,0.000059,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,8x8,tenferro-trace,0.029241,0.000109,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"8x8,rhs=1",tenferro-trace,0.023736,0.000042,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"8x8,rhs=1",tenferro-trace,0.024000,0.000063,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,16x16,tenferro-trace,0.003589,0.000007,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,16x16,tenferro-trace,0.006642,0.000020,bounded_batch_shared_cpu,ok
+small,svd,f64,8,16x16,tenferro-trace,0.040007,0.000040,bounded_batch_shared_cpu,ok
+small,qr,f64,8,16x16,tenferro-trace,0.010081,0.000019,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,16x16,tenferro-trace,0.023515,0.000061,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"16x16,rhs=1",tenferro-trace,0.008179,0.000026,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"16x16,rhs=4",tenferro-trace,0.008119,0.000015,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,16x16,tenferro-trace,0.011065,0.000032,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,16x16,tenferro-trace,0.065671,0.000106,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"16x16,rhs=1",tenferro-trace,0.039403,0.000065,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,16x16,tenferro-trace,0.066545,0.000143,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,16x16,tenferro-trace,0.065747,0.000044,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,16x16,tenferro-trace,0.052315,0.000100,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,16x16,tenferro-trace,0.051070,0.000036,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,16x16,tenferro-trace,0.058789,0.000094,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,16x16,tenferro-trace,0.058089,0.000069,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,16x16,tenferro-trace,0.036173,0.000044,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,16x16,tenferro-trace,0.033905,0.000091,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"16x16,rhs=1",tenferro-trace,0.026633,0.000064,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"16x16,rhs=1",tenferro-trace,0.026153,0.000047,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,32x32,tenferro-trace,0.007391,0.000071,bounded_batch_shared_cpu,ok
+small,einsum_ij_jk_ik,f64,8,32x32,tenferro-trace,0.010373,0.000141,bounded_batch_shared_cpu,ok
+small,svd,f64,8,32x32,tenferro-trace,0.134429,0.000117,bounded_batch_shared_cpu,ok
+small,qr,f64,8,32x32,tenferro-trace,0.025913,0.000038,bounded_batch_shared_cpu,ok
+small,eigh,f64,8,32x32,tenferro-trace,0.077356,0.000124,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"32x32,rhs=1",tenferro-trace,0.011194,0.000024,bounded_batch_shared_cpu,ok
+small,solve,f64,8,"32x32,rhs=4",tenferro-trace,0.011064,0.000025,bounded_batch_shared_cpu,ok
+small,grad_sum_matmul_backward,f64,8,32x32,tenferro-trace,0.023171,0.000063,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_backward,f64,8,32x32,tenferro-trace,0.209053,0.000826,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_backward,f64,8,"32x32,rhs=1",tenferro-trace,0.049866,0.000095,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_jvp,f64,8,32x32,tenferro-trace,0.209908,0.000957,bounded_batch_shared_cpu,ok
+small,grad_sum_svd_s_vjp,f64,8,32x32,tenferro-trace,0.209838,0.004104,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_jvp,f64,8,32x32,tenferro-trace,0.101759,0.001389,bounded_batch_shared_cpu,ok
+small,grad_sum_qr_vjp,f64,8,32x32,tenferro-trace,0.100678,0.001087,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_jvp,f64,8,32x32,tenferro-trace,0.163759,0.003220,bounded_batch_shared_cpu,ok
+small,grad_sum_eigh_vjp,f64,8,32x32,tenferro-trace,0.161560,0.001852,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_jvp,f64,8,32x32,tenferro-trace,0.061206,0.000131,bounded_batch_shared_cpu,ok
+small,grad_sum_lu_vjp,f64,8,32x32,tenferro-trace,0.060697,0.000237,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_jvp,f64,8,"32x32,rhs=1",tenferro-trace,0.033350,0.000040,bounded_batch_shared_cpu,ok
+small,grad_sum_solve_vjp,f64,8,"32x32,rhs=1",tenferro-trace,0.033119,0.000055,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,128x128,tenferro-trace,0.021888,0.000252,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,256x256,tenferro-trace,0.075313,0.000810,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,512x512,tenferro-trace,0.426997,0.006230,bounded_batch_shared_cpu,ok
+large,matmul,f64,8,1024x1024,tenferro-trace,3.177381,0.007460,bounded_batch_shared_cpu,ok
+large,matmul_rect,f64,8,1024x256 * 256x1024,tenferro-trace,0.812615,0.002230,bounded_batch_shared_cpu,ok
+large,matmul_rect,f64,8,256x1024 * 1024x256,tenferro-trace,0.268421,0.004300,bounded_batch_shared_cpu,ok
+large,svd,f64,8,64x64,tenferro-trace,0.470274,0.000868,bounded_batch_shared_cpu,ok
+large,qr,f64,8,64x64,tenferro-trace,0.085025,0.000205,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,64x64,tenferro-trace,0.270532,0.000354,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"64x64,rhs=1",tenferro-trace,0.025955,0.000063,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"64x64,rhs=16",tenferro-trace,0.027988,0.000234,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"64x64,rhs=64",tenferro-trace,0.039759,0.000310,bounded_batch_shared_cpu,ok
+large,svd,f64,8,128x128,tenferro-trace,1.869365,0.014587,bounded_batch_shared_cpu,ok
+large,qr,f64,8,128x128,tenferro-trace,0.320841,0.000795,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,128x128,tenferro-trace,1.245358,0.002310,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"128x128,rhs=1",tenferro-trace,0.072695,0.000313,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"128x128,rhs=16",tenferro-trace,0.083688,0.001140,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"128x128,rhs=64",tenferro-trace,0.114496,0.001599,bounded_batch_shared_cpu,ok
+large,svd,f64,8,256x256,tenferro-trace,9.209095,0.030039,bounded_batch_shared_cpu,ok
+large,qr,f64,8,256x256,tenferro-trace,0.748510,0.002757,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,256x256,tenferro-trace,5.262817,0.014000,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"256x256,rhs=1",tenferro-trace,0.221822,0.000677,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"256x256,rhs=16",tenferro-trace,0.247742,0.003439,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"256x256,rhs=64",tenferro-trace,0.342229,0.003799,bounded_batch_shared_cpu,ok
+large,svd,f64,8,512x512,tenferro-trace,23.630108,0.048619,bounded_batch_shared_cpu,ok
+large,qr,f64,8,512x512,tenferro-trace,2.809843,0.009150,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,512x512,tenferro-trace,10.120626,0.020699,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"512x512,rhs=1",tenferro-trace,0.762336,0.005681,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"512x512,rhs=16",tenferro-trace,0.882202,0.006990,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"512x512,rhs=64",tenferro-trace,1.238782,0.007789,bounded_batch_shared_cpu,ok
+large,svd,f64,8,1024x1024,tenferro-trace,106.618588,0.392528,bounded_batch_shared_cpu,ok
+large,qr,f64,8,1024x1024,tenferro-trace,12.714796,0.117907,bounded_batch_shared_cpu,ok
+large,eigh,f64,8,1024x1024,tenferro-trace,41.623361,0.115347,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"1024x1024,rhs=1",tenferro-trace,2.959509,0.035879,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"1024x1024,rhs=16",tenferro-trace,3.280758,0.043369,bounded_batch_shared_cpu,ok
+large,solve,f64,8,"1024x1024,rhs=64",tenferro-trace,4.316106,0.096507,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,64x64,tenferro-trace,0.012233,0.000033,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,64x64,tenferro-trace,0.036694,0.000083,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,64x64,tenferro-trace,0.721143,0.001647,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"64x64,rhs=1",tenferro-trace,0.099060,0.000748,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,128x128,tenferro-trace,0.025237,0.000088,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,128x128,tenferro-trace,0.074074,0.000415,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,128x128,tenferro-trace,2.866186,0.008445,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"128x128,rhs=1",tenferro-trace,0.263204,0.000743,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,256x256,tenferro-trace,0.083410,0.001214,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,256x256,tenferro-trace,0.246867,0.000596,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,256x256,tenferro-trace,14.723834,0.042399,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"256x256,rhs=1",tenferro-trace,0.754159,0.001237,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,512x512,tenferro-trace,0.440837,0.005699,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,512x512,tenferro-trace,1.620010,0.151934,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,512x512,tenferro-trace,41.463786,0.090307,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"512x512,rhs=1",tenferro-trace,2.490563,0.017990,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul,f64,8,1024x1024,tenferro-trace,3.195672,0.008719,bounded_batch_shared_cpu,ok
+large,grad_sum_matmul_backward,f64,8,1024x1024,tenferro-trace,11.142055,0.045468,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_backward,f64,8,1024x1024,tenferro-trace,195.290272,0.497524,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_backward,f64,8,"1024x1024,rhs=1",tenferro-trace,10.253083,0.042808,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_jvp,f64,8,256x256,tenferro-trace,14.646697,0.076868,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_vjp,f64,8,256x256,tenferro-trace,14.691115,0.016730,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_jvp,f64,8,256x256,tenferro-trace,2.093558,0.006895,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_vjp,f64,8,256x256,tenferro-trace,2.106190,0.004902,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_jvp,f64,8,256x256,tenferro-trace,8.969723,0.091888,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_vjp,f64,8,256x256,tenferro-trace,9.011511,0.064977,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_jvp,f64,8,256x256,tenferro-trace,1.437158,0.002875,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_vjp,f64,8,256x256,tenferro-trace,1.498856,0.006782,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_jvp,f64,8,"256x256,rhs=1",tenferro-trace,0.476972,0.003154,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_vjp,f64,8,"256x256,rhs=1",tenferro-trace,0.481562,0.002558,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_jvp,f64,8,512x512,tenferro-trace,41.599121,0.166774,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_vjp,f64,8,512x512,tenferro-trace,41.429537,0.039939,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_jvp,f64,8,512x512,tenferro-trace,9.371969,0.066677,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_vjp,f64,8,512x512,tenferro-trace,9.061909,0.129576,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_jvp,f64,8,512x512,tenferro-trace,22.846452,0.015439,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_vjp,f64,8,512x512,tenferro-trace,22.823593,0.040879,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_jvp,f64,8,512x512,tenferro-trace,5.669874,0.008199,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_vjp,f64,8,512x512,tenferro-trace,6.230617,0.022429,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_jvp,f64,8,"512x512,rhs=1",tenferro-trace,1.621710,0.009539,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_vjp,f64,8,"512x512,rhs=1",tenferro-trace,1.651189,0.005970,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_jvp,f64,8,1024x1024,tenferro-trace,183.946463,1.832003,bounded_batch_shared_cpu,ok
+large,grad_sum_svd_s_vjp,f64,8,1024x1024,tenferro-trace,195.442357,1.242521,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_jvp,f64,8,1024x1024,tenferro-trace,48.273485,0.360869,bounded_batch_shared_cpu,ok
+large,grad_sum_qr_vjp,f64,8,1024x1024,tenferro-trace,46.939056,0.251213,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_jvp,f64,8,1024x1024,tenferro-trace,93.640020,0.378129,bounded_batch_shared_cpu,ok
+large,grad_sum_eigh_vjp,f64,8,1024x1024,tenferro-trace,92.821635,0.415107,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_jvp,f64,8,1024x1024,tenferro-trace,29.093859,0.054878,bounded_batch_shared_cpu,ok
+large,grad_sum_lu_vjp,f64,8,1024x1024,tenferro-trace,32.532923,0.086237,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_jvp,f64,8,"1024x1024,rhs=1",tenferro-trace,7.024162,0.027239,bounded_batch_shared_cpu,ok
+large,grad_sum_solve_vjp,f64,8,"1024x1024,rhs=1",tenferro-trace,6.655923,0.018019,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch16 (native batch layout),tenferro-trace,0.003331,0.000012,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch16 (native batch layout),tenferro-trace,0.018076,0.000026,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch16 (native batch layout),tenferro-trace,0.006866,0.000016,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch16 (native batch layout),tenferro-trace,0.009572,0.000006,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch16 (native batch layout),rhs=1",tenferro-trace,0.008488,0.000009,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch16 (native batch layout),tenferro-trace,0.010382,0.000017,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch16 (native batch layout),rhs=1",tenferro-trace,0.041789,0.000090,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch16 (native batch layout),tenferro-trace,0.003711,0.000006,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch16 (native batch layout),tenferro-trace,0.051428,0.000196,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch16 (native batch layout),tenferro-trace,0.012013,0.000007,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch16 (native batch layout),tenferro-trace,0.033363,0.000022,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch16 (native batch layout),rhs=1",tenferro-trace,0.009583,0.000013,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch16 (native batch layout),tenferro-trace,0.011749,0.000020,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch16 (native batch layout),rhs=1",tenferro-trace,0.045765,0.000112,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch16 (native batch layout),tenferro-trace,0.005101,0.000016,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch16 (native batch layout),tenferro-trace,0.158220,0.000254,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch16 (native batch layout),tenferro-trace,0.030168,0.000113,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch16 (native batch layout),tenferro-trace,0.093975,0.000088,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch16 (native batch layout),rhs=1",tenferro-trace,0.015141,0.000019,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch16 (native batch layout),tenferro-trace,0.016378,0.000022,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch16 (native batch layout),rhs=1",tenferro-trace,0.065894,0.000090,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch16 (native batch layout),tenferro-trace,0.007799,0.000020,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch16 (native batch layout),tenferro-trace,0.081057,0.000121,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch16 (native batch layout),tenferro-trace,0.020424,0.000058,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch16 (native batch layout),tenferro-trace,0.048980,0.000091,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch16 (native batch layout),rhs=1",tenferro-trace,0.031674,0.000032,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch16 (native batch layout),tenferro-trace,0.024696,0.000037,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch16 (native batch layout),rhs=1",tenferro-trace,0.127191,0.000257,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch64 (native batch layout),tenferro-trace,0.003529,0.000005,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch64 (native batch layout),tenferro-trace,0.059295,0.000040,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch64 (native batch layout),tenferro-trace,0.017089,0.000017,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch64 (native batch layout),tenferro-trace,0.027608,0.000008,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch64 (native batch layout),rhs=1",tenferro-trace,0.013651,0.000020,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch64 (native batch layout),tenferro-trace,0.011049,0.000010,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch64 (native batch layout),rhs=1",tenferro-trace,0.066222,0.000301,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch64 (native batch layout),tenferro-trace,0.004526,0.000014,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch64 (native batch layout),tenferro-trace,0.197638,0.000274,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch64 (native batch layout),tenferro-trace,0.037548,0.000032,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch64 (native batch layout),tenferro-trace,0.124926,0.000222,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch64 (native batch layout),rhs=1",tenferro-trace,0.018337,0.000016,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch64 (native batch layout),tenferro-trace,0.014759,0.000018,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch64 (native batch layout),rhs=1",tenferro-trace,0.081336,0.000065,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch64 (native batch layout),tenferro-trace,0.008828,0.000075,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch64 (native batch layout),tenferro-trace,0.087293,0.000161,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch64 (native batch layout),tenferro-trace,0.110422,0.000394,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch64 (native batch layout),tenferro-trace,0.054233,0.000075,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch64 (native batch layout),rhs=1",tenferro-trace,0.039573,0.000110,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch64 (native batch layout),tenferro-trace,0.028106,0.000508,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch64 (native batch layout),rhs=1",tenferro-trace,0.161825,0.000296,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch64 (native batch layout),tenferro-trace,0.008967,0.000067,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch64 (native batch layout),tenferro-trace,0.304173,0.000196,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch64 (native batch layout),tenferro-trace,0.057421,0.000086,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch64 (native batch layout),tenferro-trace,0.175405,0.000204,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch64 (native batch layout),rhs=1",tenferro-trace,0.031530,0.000229,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch64 (native batch layout),tenferro-trace,0.031172,0.000114,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch64 (native batch layout),rhs=1",tenferro-trace,0.194084,0.000179,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch256 (native batch layout),tenferro-trace,0.003712,0.000034,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch256 (native batch layout),tenferro-trace,0.223809,0.000317,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch256 (native batch layout),tenferro-trace,0.057085,0.000023,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch256 (native batch layout),tenferro-trace,0.098823,0.000092,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch256 (native batch layout),rhs=1",tenferro-trace,0.034563,0.000449,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch256 (native batch layout),tenferro-trace,0.012127,0.000023,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch256 (native batch layout),rhs=1",tenferro-trace,0.160418,0.000201,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch256 (native batch layout),tenferro-trace,0.007534,0.000027,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch256 (native batch layout),tenferro-trace,0.775196,0.000679,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch256 (native batch layout),tenferro-trace,0.138997,0.000262,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch256 (native batch layout),tenferro-trace,0.489067,0.000612,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch256 (native batch layout),rhs=1",tenferro-trace,0.052785,0.000224,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch256 (native batch layout),tenferro-trace,0.026547,0.000041,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch256 (native batch layout),rhs=1",tenferro-trace,0.222505,0.000577,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch256 (native batch layout),tenferro-trace,0.010839,0.000071,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch256 (native batch layout),tenferro-trace,0.323769,0.000512,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch256 (native batch layout),tenferro-trace,0.062201,0.000153,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch256 (native batch layout),tenferro-trace,0.195204,0.000489,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch256 (native batch layout),rhs=1",tenferro-trace,0.036861,0.000175,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch256 (native batch layout),tenferro-trace,0.036653,0.000054,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch256 (native batch layout),rhs=1",tenferro-trace,0.254470,0.000265,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch256 (native batch layout),tenferro-trace,0.013331,0.000099,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch256 (native batch layout),tenferro-trace,1.202156,0.001090,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch256 (native batch layout),tenferro-trace,0.213773,0.000700,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch256 (native batch layout),tenferro-trace,0.691113,0.001534,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch256 (native batch layout),rhs=1",tenferro-trace,0.082240,0.000210,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch256 (native batch layout),tenferro-trace,0.054833,0.000269,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch256 (native batch layout),rhs=1",tenferro-trace,0.351530,0.001224,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch1024 (native batch layout),tenferro-trace,0.004563,0.000025,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,2x2xbatch1024 (native batch layout),tenferro-trace,0.880679,0.002592,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,2x2xbatch1024 (native batch layout),tenferro-trace,0.217225,0.000135,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,2x2xbatch1024 (native batch layout),tenferro-trace,0.383949,0.000209,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",tenferro-trace,0.116249,0.000104,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch1024 (native batch layout),tenferro-trace,0.016550,0.000027,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",tenferro-trace,0.542058,0.005828,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch1024 (native batch layout),tenferro-trace,0.009907,0.000071,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,4x4xbatch1024 (native batch layout),tenferro-trace,0.400988,0.001066,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,4x4xbatch1024 (native batch layout),tenferro-trace,0.078183,0.000242,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,4x4xbatch1024 (native batch layout),tenferro-trace,0.253169,0.000454,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",tenferro-trace,0.056173,0.000482,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch1024 (native batch layout),tenferro-trace,0.033410,0.000062,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",tenferro-trace,0.395159,0.000510,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch1024 (native batch layout),tenferro-trace,0.020728,0.000050,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,8x8xbatch1024 (native batch layout),tenferro-trace,1.274455,0.001584,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,8x8xbatch1024 (native batch layout),tenferro-trace,0.228761,0.000457,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,8x8xbatch1024 (native batch layout),tenferro-trace,0.759966,0.001804,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",tenferro-trace,0.117889,0.000736,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch1024 (native batch layout),tenferro-trace,0.077498,0.000537,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",tenferro-trace,0.471798,0.004700,bounded_batch_shared_cpu,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch1024 (native batch layout),tenferro-trace,0.032559,0.000150,bounded_batch_shared_cpu,ok
+batched,batched_svd,f64,8,16x16xbatch1024 (native batch layout),tenferro-trace,4.766733,0.006019,bounded_batch_shared_cpu,ok
+batched,batched_qr,f64,8,16x16xbatch1024 (native batch layout),tenferro-trace,0.822655,0.002340,bounded_batch_shared_cpu,ok
+batched,batched_eigh,f64,8,16x16xbatch1024 (native batch layout),tenferro-trace,2.770334,0.007060,bounded_batch_shared_cpu,ok
+batched,batched_solve,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",tenferro-trace,0.291691,0.001830,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch1024 (native batch layout),tenferro-trace,0.126786,0.000761,bounded_batch_shared_cpu,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",tenferro-trace,1.175063,0.004709,bounded_batch_shared_cpu,ok
+small,matmul,f64,8,64x64,pytorch-cpu,0.014388,0.005810,bounded_batch,ok
+small,matmul,f64,8,2x2,pytorch-cpu,0.001589,0.000119,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,2x2,pytorch-cpu,0.009369,0.000198,bounded_batch,ok
+small,svd,f64,8,2x2,pytorch-cpu,0.006723,0.000158,bounded_batch,ok
+small,qr,f64,8,2x2,pytorch-cpu,0.004823,0.000087,bounded_batch,ok
+small,eigh,f64,8,2x2,pytorch-cpu,0.005230,0.000219,bounded_batch,ok
+small,solve,f64,8,"2x2,rhs=1",pytorch-cpu,0.011330,0.000125,bounded_batch,ok
+small,solve,f64,8,"2x2,rhs=4",pytorch-cpu,0.011498,0.000107,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,2x2,pytorch-cpu,0.027698,0.000080,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,2x2,pytorch-cpu,0.031852,0.000146,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"2x2,rhs=1",pytorch-cpu,0.043214,0.000145,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,2x2,pytorch-cpu,0.119546,0.001100,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,2x2,pytorch-cpu,0.074895,0.000525,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,2x2,pytorch-cpu,0.096006,0.001370,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,2x2,pytorch-cpu,0.097464,0.000709,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,2x2,pytorch-cpu,0.081068,0.001544,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,2x2,pytorch-cpu,0.068421,0.000507,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,2x2,pytorch-cpu,0.137084,0.001833,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,2x2,pytorch-cpu,0.107050,0.001024,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"2x2,rhs=1",pytorch-cpu,0.212979,0.000717,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"2x2,rhs=1",pytorch-cpu,0.091208,0.001006,bounded_batch,ok
+small,matmul,f64,8,4x4,pytorch-cpu,0.001634,0.000043,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,4x4,pytorch-cpu,0.009370,0.000057,bounded_batch,ok
+small,svd,f64,8,4x4,pytorch-cpu,0.009546,0.000178,bounded_batch,ok
+small,qr,f64,8,4x4,pytorch-cpu,0.005280,0.000144,bounded_batch,ok
+small,eigh,f64,8,4x4,pytorch-cpu,0.006727,0.000156,bounded_batch,ok
+small,solve,f64,8,"4x4,rhs=1",pytorch-cpu,0.011130,0.000036,bounded_batch,ok
+small,solve,f64,8,"4x4,rhs=4",pytorch-cpu,0.011271,0.000046,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,4x4,pytorch-cpu,0.029219,0.000167,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,4x4,pytorch-cpu,0.035425,0.000181,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"4x4,rhs=1",pytorch-cpu,0.044665,0.000221,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,4x4,pytorch-cpu,0.123477,0.001203,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,4x4,pytorch-cpu,0.077466,0.000506,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,4x4,pytorch-cpu,0.096057,0.001234,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,4x4,pytorch-cpu,0.099711,0.000706,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,4x4,pytorch-cpu,0.082248,0.001517,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,4x4,pytorch-cpu,0.069749,0.000436,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,4x4,pytorch-cpu,0.136015,0.001497,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,4x4,pytorch-cpu,0.108411,0.000972,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"4x4,rhs=1",pytorch-cpu,0.213311,0.000673,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"4x4,rhs=1",pytorch-cpu,0.091959,0.001039,bounded_batch,ok
+small,matmul,f64,8,8x8,pytorch-cpu,0.001756,0.000193,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,8x8,pytorch-cpu,0.009660,0.000047,bounded_batch,ok
+small,svd,f64,8,8x8,pytorch-cpu,0.016960,0.000159,bounded_batch,ok
+small,qr,f64,8,8x8,pytorch-cpu,0.005949,0.000091,bounded_batch,ok
+small,eigh,f64,8,8x8,pytorch-cpu,0.010546,0.000072,bounded_batch,ok
+small,solve,f64,8,"8x8,rhs=1",pytorch-cpu,0.011443,0.000053,bounded_batch,ok
+small,solve,f64,8,"8x8,rhs=4",pytorch-cpu,0.011755,0.000059,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,8x8,pytorch-cpu,0.028771,0.000160,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,8x8,pytorch-cpu,0.044650,0.000198,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"8x8,rhs=1",pytorch-cpu,0.044968,0.000126,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,8x8,pytorch-cpu,0.136589,0.001384,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,8x8,pytorch-cpu,0.087706,0.000921,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,8x8,pytorch-cpu,0.098027,0.001626,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,8x8,pytorch-cpu,0.101653,0.000680,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,8x8,pytorch-cpu,0.087353,0.001550,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,8x8,pytorch-cpu,0.073826,0.000560,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,8x8,pytorch-cpu,0.137607,0.001993,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,8x8,pytorch-cpu,0.108601,0.001112,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"8x8,rhs=1",pytorch-cpu,0.214214,0.001041,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"8x8,rhs=1",pytorch-cpu,0.092276,0.000288,bounded_batch,ok
+small,matmul,f64,8,16x16,pytorch-cpu,0.002290,0.000214,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,16x16,pytorch-cpu,0.010329,0.000056,bounded_batch,ok
+small,svd,f64,8,16x16,pytorch-cpu,0.043657,0.000152,bounded_batch,ok
+small,qr,f64,8,16x16,pytorch-cpu,0.009820,0.000026,bounded_batch,ok
+small,eigh,f64,8,16x16,pytorch-cpu,0.022460,0.000066,bounded_batch,ok
+small,solve,f64,8,"16x16,rhs=1",pytorch-cpu,0.012842,0.000057,bounded_batch,ok
+small,solve,f64,8,"16x16,rhs=4",pytorch-cpu,0.013483,0.000112,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,16x16,pytorch-cpu,0.031342,0.000210,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,16x16,pytorch-cpu,0.071737,0.000229,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"16x16,rhs=1",pytorch-cpu,0.046564,0.000184,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,16x16,pytorch-cpu,0.171617,0.003546,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,16x16,pytorch-cpu,0.116446,0.000635,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,16x16,pytorch-cpu,0.107220,0.001540,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,16x16,pytorch-cpu,0.109401,0.000800,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,16x16,pytorch-cpu,0.103599,0.001682,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,16x16,pytorch-cpu,0.088410,0.000695,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,16x16,pytorch-cpu,0.148122,0.001931,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,16x16,pytorch-cpu,0.115421,0.000859,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"16x16,rhs=1",pytorch-cpu,0.218533,0.001376,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"16x16,rhs=1",pytorch-cpu,0.094413,0.000746,bounded_batch,ok
+small,matmul,f64,8,32x32,pytorch-cpu,0.006982,0.000118,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,32x32,pytorch-cpu,0.015063,0.000048,bounded_batch,ok
+small,svd,f64,8,32x32,pytorch-cpu,0.147115,0.000315,bounded_batch,ok
+small,qr,f64,8,32x32,pytorch-cpu,0.022740,0.000062,bounded_batch,ok
+small,eigh,f64,8,32x32,pytorch-cpu,0.075024,0.000141,bounded_batch,ok
+small,solve,f64,8,"32x32,rhs=1",pytorch-cpu,0.018038,0.000137,bounded_batch,ok
+small,solve,f64,8,"32x32,rhs=4",pytorch-cpu,0.020393,0.000078,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,32x32,pytorch-cpu,0.040084,0.000182,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,32x32,pytorch-cpu,0.178318,0.000812,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"32x32,rhs=1",pytorch-cpu,0.053384,0.000276,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,32x32,pytorch-cpu,0.295087,0.002953,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,32x32,pytorch-cpu,0.228199,0.003411,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,32x32,pytorch-cpu,0.141331,0.000994,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,32x32,pytorch-cpu,0.156282,0.000615,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,32x32,pytorch-cpu,0.171824,0.003811,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,32x32,pytorch-cpu,0.148136,0.000871,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,32x32,pytorch-cpu,0.225942,0.003371,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,32x32,pytorch-cpu,0.146803,0.001168,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"32x32,rhs=1",pytorch-cpu,0.229138,0.001041,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"32x32,rhs=1",pytorch-cpu,0.107364,0.000834,bounded_batch,ok
+large,matmul,f64,8,128x128,pytorch-cpu,0.037409,0.000427,bounded_batch,ok
+large,matmul,f64,8,256x256,pytorch-cpu,0.161242,0.002156,bounded_batch,ok
+large,matmul,f64,8,512x512,pytorch-cpu,1.588731,0.018709,bounded_batch,ok
+large,matmul,f64,8,1024x1024,pytorch-cpu,9.152346,0.009659,bounded_batch,ok
+large,matmul_rect,f64,8,1024x256 * 256x1024,pytorch-cpu,2.343218,0.014120,bounded_batch,ok
+large,matmul_rect,f64,8,256x1024 * 1024x256,pytorch-cpu,0.538314,0.005559,bounded_batch,ok
+large,svd,f64,8,64x64,pytorch-cpu,0.466112,0.001260,bounded_batch,ok
+large,qr,f64,8,64x64,pytorch-cpu,0.105903,0.000344,bounded_batch,ok
+large,eigh,f64,8,64x64,pytorch-cpu,0.188261,0.000275,bounded_batch,ok
+large,solve,f64,8,"64x64,rhs=1",pytorch-cpu,0.034469,0.000176,bounded_batch,ok
+large,solve,f64,8,"64x64,rhs=16",pytorch-cpu,0.044993,0.000596,bounded_batch,ok
+large,solve,f64,8,"64x64,rhs=64",pytorch-cpu,0.051228,0.000930,bounded_batch,ok
+large,svd,f64,8,128x128,pytorch-cpu,1.871029,0.003147,bounded_batch,ok
+large,qr,f64,8,128x128,pytorch-cpu,0.290132,0.000676,bounded_batch,ok
+large,eigh,f64,8,128x128,pytorch-cpu,0.971084,0.043279,bounded_batch,ok
+large,solve,f64,8,"128x128,rhs=1",pytorch-cpu,0.116527,0.000256,bounded_batch,ok
+large,solve,f64,8,"128x128,rhs=16",pytorch-cpu,0.141376,0.001700,bounded_batch,ok
+large,solve,f64,8,"128x128,rhs=64",pytorch-cpu,0.163685,0.001500,bounded_batch,ok
+large,svd,f64,8,256x256,pytorch-cpu,8.753398,0.027980,bounded_batch,ok
+large,qr,f64,8,256x256,pytorch-cpu,1.233638,0.004385,bounded_batch,ok
+large,eigh,f64,8,256x256,pytorch-cpu,3.655482,0.184515,bounded_batch,ok
+large,solve,f64,8,"256x256,rhs=1",pytorch-cpu,0.424383,0.004337,bounded_batch,ok
+large,solve,f64,8,"256x256,rhs=16",pytorch-cpu,0.479855,0.004510,bounded_batch,ok
+large,solve,f64,8,"256x256,rhs=64",pytorch-cpu,0.527914,0.050038,bounded_batch,ok
+large,svd,f64,8,512x512,pytorch-cpu,40.666321,0.052158,bounded_batch,ok
+large,qr,f64,8,512x512,pytorch-cpu,7.177828,0.019370,bounded_batch,ok
+large,eigh,f64,8,512x512,pytorch-cpu,12.898510,0.153686,bounded_batch,ok
+large,solve,f64,8,"512x512,rhs=1",pytorch-cpu,1.517083,0.012900,bounded_batch,ok
+large,solve,f64,8,"512x512,rhs=16",pytorch-cpu,1.617260,0.009650,bounded_batch,ok
+large,solve,f64,8,"512x512,rhs=64",pytorch-cpu,2.283479,0.038129,bounded_batch,ok
+large,svd,f64,8,1024x1024,pytorch-cpu,190.250509,4.295298,bounded_batch,ok
+large,qr,f64,8,1024x1024,pytorch-cpu,32.868682,1.150065,bounded_batch,ok
+large,eigh,f64,8,1024x1024,pytorch-cpu,82.679260,39.230045,bounded_batch,ok
+large,solve,f64,8,"1024x1024,rhs=1",pytorch-cpu,5.732942,0.118207,bounded_batch,ok
+large,solve,f64,8,"1024x1024,rhs=16",pytorch-cpu,6.093052,0.045438,bounded_batch,ok
+large,solve,f64,8,"1024x1024,rhs=64",pytorch-cpu,7.463909,0.051929,bounded_batch,ok
+large,grad_sum_matmul,f64,8,64x64,pytorch-cpu,0.012706,0.007663,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,64x64,pytorch-cpu,0.053964,0.000230,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,64x64,pytorch-cpu,0.523443,0.002561,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"64x64,rhs=1",pytorch-cpu,0.072971,0.000263,bounded_batch,ok
+large,grad_sum_matmul,f64,8,128x128,pytorch-cpu,0.033443,0.000207,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,128x128,pytorch-cpu,0.120633,0.000612,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,128x128,pytorch-cpu,2.032945,0.006442,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"128x128,rhs=1",pytorch-cpu,0.168862,0.000641,bounded_batch,ok
+large,grad_sum_matmul,f64,8,256x256,pytorch-cpu,0.150127,0.001390,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,256x256,pytorch-cpu,0.480148,0.002364,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,256x256,pytorch-cpu,9.349311,0.019099,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"256x256,rhs=1",pytorch-cpu,0.565532,0.005041,bounded_batch,ok
+large,grad_sum_matmul,f64,8,512x512,pytorch-cpu,1.709177,0.007540,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,512x512,pytorch-cpu,4.426403,0.027839,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,512x512,pytorch-cpu,51.014084,3.431243,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"512x512,rhs=1",pytorch-cpu,1.810674,0.018420,bounded_batch,ok
+large,grad_sum_matmul,f64,8,1024x1024,pytorch-cpu,10.116787,0.025659,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,1024x1024,pytorch-cpu,26.879980,0.035758,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,1024x1024,pytorch-cpu,219.019433,5.485213,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"1024x1024,rhs=1",pytorch-cpu,6.665947,0.077637,bounded_batch,ok
+large,grad_sum_svd_s_jvp,f64,8,256x256,pytorch-cpu,12.093271,2.193484,bounded_batch,ok
+large,grad_sum_svd_s_vjp,f64,8,256x256,pytorch-cpu,9.278898,0.025628,bounded_batch,ok
+large,grad_sum_qr_jvp,f64,8,256x256,pytorch-cpu,2.178646,0.009937,bounded_batch,ok
+large,grad_sum_qr_vjp,f64,8,256x256,pytorch-cpu,2.298987,0.013580,bounded_batch,ok
+large,grad_sum_eigh_jvp,f64,8,256x256,pytorch-cpu,3.170953,0.060488,bounded_batch,ok
+large,grad_sum_eigh_vjp,f64,8,256x256,pytorch-cpu,2.865218,0.013675,bounded_batch,ok
+large,grad_sum_lu_jvp,f64,8,256x256,pytorch-cpu,2.492849,0.024059,bounded_batch,ok
+large,grad_sum_lu_vjp,f64,8,256x256,pytorch-cpu,1.269176,0.010103,bounded_batch,ok
+large,grad_sum_solve_jvp,f64,8,"256x256,rhs=1",pytorch-cpu,0.531244,0.017919,bounded_batch,ok
+large,grad_sum_solve_vjp,f64,8,"256x256,rhs=1",pytorch-cpu,0.595879,0.014689,bounded_batch,ok
+large,grad_sum_svd_s_jvp,f64,8,512x512,pytorch-cpu,47.825394,0.074478,bounded_batch,ok
+large,grad_sum_svd_s_vjp,f64,8,512x512,pytorch-cpu,48.716506,1.215602,bounded_batch,ok
+large,grad_sum_qr_jvp,f64,8,512x512,pytorch-cpu,13.194818,0.093507,bounded_batch,ok
+large,grad_sum_qr_vjp,f64,8,512x512,pytorch-cpu,14.518238,0.105206,bounded_batch,ok
+large,grad_sum_eigh_jvp,f64,8,512x512,pytorch-cpu,14.143529,0.847405,bounded_batch,ok
+large,grad_sum_eigh_vjp,f64,8,512x512,pytorch-cpu,11.057514,0.040729,bounded_batch,ok
+large,grad_sum_lu_jvp,f64,8,512x512,pytorch-cpu,19.258213,0.243583,bounded_batch,ok
+large,grad_sum_lu_vjp,f64,8,512x512,pytorch-cpu,8.025225,0.021829,bounded_batch,ok
+large,grad_sum_solve_jvp,f64,8,"512x512,rhs=1",pytorch-cpu,1.340659,0.031380,bounded_batch,ok
+large,grad_sum_solve_vjp,f64,8,"512x512,rhs=1",pytorch-cpu,1.947851,0.019260,bounded_batch,ok
+large,grad_sum_svd_s_jvp,f64,8,1024x1024,pytorch-cpu,241.150906,5.550441,bounded_batch,ok
+large,grad_sum_svd_s_vjp,f64,8,1024x1024,pytorch-cpu,229.971606,4.370077,bounded_batch,ok
+large,grad_sum_qr_jvp,f64,8,1024x1024,pytorch-cpu,77.929916,0.709898,bounded_batch,ok
+large,grad_sum_qr_vjp,f64,8,1024x1024,pytorch-cpu,78.661664,1.001799,bounded_batch,ok
+large,grad_sum_eigh_jvp,f64,8,1024x1024,pytorch-cpu,89.990510,1.803495,bounded_batch,ok
+large,grad_sum_eigh_vjp,f64,8,1024x1024,pytorch-cpu,64.095528,0.387369,bounded_batch,ok
+large,grad_sum_lu_jvp,f64,8,1024x1024,pytorch-cpu,112.914732,0.844185,bounded_batch,ok
+large,grad_sum_lu_vjp,f64,8,1024x1024,pytorch-cpu,51.855001,0.666961,bounded_batch,ok
+large,grad_sum_solve_jvp,f64,8,"1024x1024,rhs=1",pytorch-cpu,5.524201,1.215043,bounded_batch,ok
+large,grad_sum_solve_vjp,f64,8,"1024x1024,rhs=1",pytorch-cpu,10.325535,0.101107,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch16 (native batch layout),pytorch-cpu,0.010047,0.000156,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch16 (native batch layout),pytorch-cpu,0.019922,0.000046,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch16 (native batch layout),pytorch-cpu,0.006996,0.000105,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch16 (native batch layout),pytorch-cpu,0.010567,0.000033,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.013512,0.000186,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch16 (native batch layout),pytorch-cpu,0.068798,0.000271,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.051627,0.000311,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch16 (native batch layout),pytorch-cpu,0.011332,0.000115,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch16 (native batch layout),pytorch-cpu,0.061398,0.000081,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch16 (native batch layout),pytorch-cpu,0.011622,0.000046,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch16 (native batch layout),pytorch-cpu,0.032616,0.000129,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.014846,0.000091,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch16 (native batch layout),pytorch-cpu,0.072456,0.000128,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.053457,0.000264,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch16 (native batch layout),pytorch-cpu,0.011415,0.000034,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch16 (native batch layout),pytorch-cpu,0.194566,0.000301,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch16 (native batch layout),pytorch-cpu,0.022488,0.000027,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch16 (native batch layout),pytorch-cpu,0.086866,0.000132,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.017705,0.000120,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch16 (native batch layout),pytorch-cpu,0.144372,0.000382,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.061773,0.000177,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch16 (native batch layout),pytorch-cpu,0.012923,0.000143,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch16 (native batch layout),pytorch-cpu,0.612382,0.000464,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch16 (native batch layout),pytorch-cpu,0.063857,0.000240,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch16 (native batch layout),pytorch-cpu,0.272677,0.000361,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.022815,0.000101,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch16 (native batch layout),pytorch-cpu,0.169312,0.000626,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch16 (native batch layout),rhs=1",pytorch-cpu,0.080630,0.000451,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch64 (native batch layout),pytorch-cpu,0.010960,0.000051,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch64 (native batch layout),pytorch-cpu,0.060624,0.000143,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch64 (native batch layout),pytorch-cpu,0.013156,0.000026,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch64 (native batch layout),pytorch-cpu,0.026247,0.000099,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.016361,0.000107,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch64 (native batch layout),pytorch-cpu,0.071382,0.000164,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.056205,0.000269,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch64 (native batch layout),pytorch-cpu,0.015841,0.000041,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch64 (native batch layout),pytorch-cpu,0.227090,0.000082,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch64 (native batch layout),pytorch-cpu,0.030868,0.000144,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch64 (native batch layout),pytorch-cpu,0.113407,0.000151,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.018280,0.000146,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch64 (native batch layout),pytorch-cpu,0.087517,0.000220,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.061202,0.000316,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch64 (native batch layout),pytorch-cpu,0.012994,0.000101,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch64 (native batch layout),pytorch-cpu,0.766336,0.000720,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch64 (native batch layout),pytorch-cpu,0.073403,0.000060,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch64 (native batch layout),pytorch-cpu,0.332682,0.000239,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.026997,0.000095,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch64 (native batch layout),pytorch-cpu,0.359549,0.001172,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.092472,0.000752,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch64 (native batch layout),pytorch-cpu,0.017993,0.000472,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch64 (native batch layout),pytorch-cpu,2.490530,0.007252,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch64 (native batch layout),pytorch-cpu,0.240624,0.001470,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch64 (native batch layout),pytorch-cpu,1.118173,0.002498,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.048900,0.000182,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch64 (native batch layout),pytorch-cpu,0.451731,0.002318,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch64 (native batch layout),rhs=1",pytorch-cpu,0.166231,0.001116,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch256 (native batch layout),pytorch-cpu,0.014378,0.000026,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch256 (native batch layout),pytorch-cpu,0.222884,0.000152,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch256 (native batch layout),pytorch-cpu,0.038044,0.000251,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch256 (native batch layout),pytorch-cpu,0.088024,0.000271,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.024297,0.000130,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch256 (native batch layout),pytorch-cpu,0.083734,0.000227,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.071986,0.000155,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch256 (native batch layout),pytorch-cpu,0.034260,0.000070,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch256 (native batch layout),pytorch-cpu,0.894391,0.000670,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch256 (native batch layout),pytorch-cpu,0.107828,0.000741,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch256 (native batch layout),pytorch-cpu,0.438276,0.000287,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.029058,0.000179,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch256 (native batch layout),pytorch-cpu,0.143491,0.000469,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.091347,0.000423,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch256 (native batch layout),pytorch-cpu,0.017511,0.000257,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch256 (native batch layout),pytorch-cpu,3.053986,0.001925,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch256 (native batch layout),pytorch-cpu,0.279369,0.000367,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch256 (native batch layout),pytorch-cpu,1.315084,0.001370,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.067066,0.000205,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch256 (native batch layout),pytorch-cpu,1.274273,0.003408,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.217650,0.000675,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch256 (native batch layout),pytorch-cpu,0.035429,0.000350,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch256 (native batch layout),pytorch-cpu,10.016702,0.006329,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch256 (native batch layout),pytorch-cpu,0.928357,0.003840,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch256 (native batch layout),pytorch-cpu,4.559145,0.007180,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.142316,0.000418,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch256 (native batch layout),pytorch-cpu,1.682571,0.015672,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch256 (native batch layout),rhs=1",pytorch-cpu,0.348112,0.000904,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch1024 (native batch layout),pytorch-cpu,0.028552,0.000066,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch1024 (native batch layout),pytorch-cpu,0.872702,0.002185,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch1024 (native batch layout),pytorch-cpu,0.136409,0.000062,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch1024 (native batch layout),pytorch-cpu,0.335042,0.012903,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.053781,0.000201,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch1024 (native batch layout),pytorch-cpu,0.126747,0.000484,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.134255,0.000411,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch1024 (native batch layout),pytorch-cpu,0.043023,0.000115,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch1024 (native batch layout),pytorch-cpu,3.559566,0.007300,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch1024 (native batch layout),pytorch-cpu,0.413394,0.000477,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch1024 (native batch layout),pytorch-cpu,1.731917,0.001435,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.075201,0.000333,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch1024 (native batch layout),pytorch-cpu,0.173292,0.001017,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.211266,0.001419,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch1024 (native batch layout),pytorch-cpu,0.033677,0.000454,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch1024 (native batch layout),pytorch-cpu,12.192704,0.035359,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch1024 (native batch layout),pytorch-cpu,1.079555,0.002937,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch1024 (native batch layout),pytorch-cpu,5.243718,0.003689,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.205632,0.000301,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch1024 (native batch layout),pytorch-cpu,4.837006,0.014119,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.535618,0.002373,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch1024 (native batch layout),pytorch-cpu,0.124437,0.006900,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch1024 (native batch layout),pytorch-cpu,39.783984,0.154426,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch1024 (native batch layout),pytorch-cpu,3.656148,0.022879,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch1024 (native batch layout),pytorch-cpu,18.084613,0.037508,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.476305,0.001700,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch1024 (native batch layout),pytorch-cpu,6.536499,0.064958,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",pytorch-cpu,0.938161,0.007089,bounded_batch,ok
+small,matmul,f64,8,64x64,jax-cpu,0.020462,0.005597,bounded_batch,ok
+small,matmul,f64,8,2x2,jax-cpu,0.005800,0.000049,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,2x2,jax-cpu,0.096056,0.000925,bounded_batch,ok
+small,svd,f64,8,2x2,jax-cpu,0.009704,0.000124,bounded_batch,ok
+small,qr,f64,8,2x2,jax-cpu,0.007148,0.000246,bounded_batch,ok
+small,eigh,f64,8,2x2,jax-cpu,0.007131,0.000248,bounded_batch,ok
+small,solve,f64,8,"2x2,rhs=1",jax-cpu,0.006204,0.000069,bounded_batch,ok
+small,solve,f64,8,"2x2,rhs=4",jax-cpu,0.006343,0.000080,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,2x2,jax-cpu,0.008072,0.000461,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,2x2,jax-cpu,0.008780,0.000236,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"2x2,rhs=1",jax-cpu,0.010728,0.000076,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,2x2,jax-cpu,0.009043,0.000059,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,2x2,jax-cpu,0.009391,0.000041,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,2x2,jax-cpu,0.009012,0.000050,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,2x2,jax-cpu,0.008588,0.000019,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,2x2,jax-cpu,0.008020,0.000034,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,2x2,jax-cpu,0.008248,0.000023,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,2x2,jax-cpu,0.009477,0.000034,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,2x2,jax-cpu,0.009305,0.000012,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"2x2,rhs=1",jax-cpu,0.009176,0.000030,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"2x2,rhs=1",jax-cpu,0.010080,0.000022,bounded_batch,ok
+small,matmul,f64,8,4x4,jax-cpu,0.005677,0.000069,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,4x4,jax-cpu,0.096902,0.000888,bounded_batch,ok
+small,svd,f64,8,4x4,jax-cpu,0.011991,0.000215,bounded_batch,ok
+small,qr,f64,8,4x4,jax-cpu,0.007509,0.000206,bounded_batch,ok
+small,eigh,f64,8,4x4,jax-cpu,0.008523,0.000249,bounded_batch,ok
+small,solve,f64,8,"4x4,rhs=1",jax-cpu,0.006719,0.000391,bounded_batch,ok
+small,solve,f64,8,"4x4,rhs=4",jax-cpu,0.006544,0.000059,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,4x4,jax-cpu,0.009252,0.000569,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,4x4,jax-cpu,0.011450,0.000036,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"4x4,rhs=1",jax-cpu,0.011228,0.000179,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,4x4,jax-cpu,0.011736,0.000052,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,4x4,jax-cpu,0.012179,0.000029,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,4x4,jax-cpu,0.010529,0.000016,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,4x4,jax-cpu,0.009994,0.000066,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,4x4,jax-cpu,0.010120,0.000011,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,4x4,jax-cpu,0.010378,0.000018,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,4x4,jax-cpu,0.010399,0.000058,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,4x4,jax-cpu,0.010348,0.000034,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"4x4,rhs=1",jax-cpu,0.009333,0.000035,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"4x4,rhs=1",jax-cpu,0.010317,0.000065,bounded_batch,ok
+small,matmul,f64,8,8x8,jax-cpu,0.006463,0.000273,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,8x8,jax-cpu,0.098765,0.001349,bounded_batch,ok
+small,svd,f64,8,8x8,jax-cpu,0.018751,0.000036,bounded_batch,ok
+small,qr,f64,8,8x8,jax-cpu,0.008948,0.000032,bounded_batch,ok
+small,eigh,f64,8,8x8,jax-cpu,0.012911,0.000246,bounded_batch,ok
+small,solve,f64,8,"8x8,rhs=1",jax-cpu,0.006933,0.000026,bounded_batch,ok
+small,solve,f64,8,"8x8,rhs=4",jax-cpu,0.007620,0.000429,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,8x8,jax-cpu,0.009905,0.000978,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,8x8,jax-cpu,0.015043,0.000230,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"8x8,rhs=1",jax-cpu,0.011794,0.000451,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,8x8,jax-cpu,0.014679,0.000159,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,8x8,jax-cpu,0.014777,0.000200,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,8x8,jax-cpu,0.013875,0.000206,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,8x8,jax-cpu,0.011928,0.000186,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,8x8,jax-cpu,0.010981,0.000064,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,8x8,jax-cpu,0.011108,0.000183,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,8x8,jax-cpu,0.015005,0.000322,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,8x8,jax-cpu,0.014197,0.000081,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"8x8,rhs=1",jax-cpu,0.010096,0.000018,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"8x8,rhs=1",jax-cpu,0.011071,0.000037,bounded_batch,ok
+small,matmul,f64,8,16x16,jax-cpu,0.006343,0.000111,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,16x16,jax-cpu,0.098675,0.001313,bounded_batch,ok
+small,svd,f64,8,16x16,jax-cpu,0.048383,0.000116,bounded_batch,ok
+small,qr,f64,8,16x16,jax-cpu,0.012720,0.000262,bounded_batch,ok
+small,eigh,f64,8,16x16,jax-cpu,0.030061,0.000198,bounded_batch,ok
+small,solve,f64,8,"16x16,rhs=1",jax-cpu,0.008702,0.000028,bounded_batch,ok
+small,solve,f64,8,"16x16,rhs=4",jax-cpu,0.009238,0.000355,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,16x16,jax-cpu,0.012577,0.000262,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,16x16,jax-cpu,0.047286,0.000255,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"16x16,rhs=1",jax-cpu,0.014586,0.000103,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,16x16,jax-cpu,0.046317,0.000465,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,16x16,jax-cpu,0.046297,0.000394,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,16x16,jax-cpu,0.013042,0.000195,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,16x16,jax-cpu,0.012161,0.000147,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,16x16,jax-cpu,0.028203,0.000267,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,16x16,jax-cpu,0.029023,0.000288,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,16x16,jax-cpu,0.014121,0.000227,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,16x16,jax-cpu,0.013026,0.000228,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"16x16,rhs=1",jax-cpu,0.012213,0.000035,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"16x16,rhs=1",jax-cpu,0.013597,0.000026,bounded_batch,ok
+small,matmul,f64,8,32x32,jax-cpu,0.007432,0.000124,bounded_batch,ok
+small,einsum_ij_jk_ik,f64,8,32x32,jax-cpu,0.099670,0.000628,bounded_batch,ok
+small,svd,f64,8,32x32,jax-cpu,0.133747,0.000102,bounded_batch,ok
+small,qr,f64,8,32x32,jax-cpu,0.024110,0.000918,bounded_batch,ok
+small,eigh,f64,8,32x32,jax-cpu,0.082775,0.000134,bounded_batch,ok
+small,solve,f64,8,"32x32,rhs=1",jax-cpu,0.009257,0.000118,bounded_batch,ok
+small,solve,f64,8,"32x32,rhs=4",jax-cpu,0.010880,0.000581,bounded_batch,ok
+small,grad_sum_matmul_backward,f64,8,32x32,jax-cpu,0.012980,0.000363,bounded_batch,ok
+small,grad_sum_svd_s_backward,f64,8,32x32,jax-cpu,0.136408,0.001800,bounded_batch,ok
+small,grad_sum_solve_backward,f64,8,"32x32,rhs=1",jax-cpu,0.015040,0.000760,bounded_batch,ok
+small,grad_sum_svd_s_jvp,f64,8,32x32,jax-cpu,0.134946,0.000620,bounded_batch,ok
+small,grad_sum_svd_s_vjp,f64,8,32x32,jax-cpu,0.134906,0.000572,bounded_batch,ok
+small,grad_sum_qr_jvp,f64,8,32x32,jax-cpu,0.045371,0.108494,bounded_batch,ok
+small,grad_sum_qr_vjp,f64,8,32x32,jax-cpu,0.045997,0.001364,bounded_batch,ok
+small,grad_sum_eigh_jvp,f64,8,32x32,jax-cpu,0.091442,0.001965,bounded_batch,ok
+small,grad_sum_eigh_vjp,f64,8,32x32,jax-cpu,0.089095,0.000238,bounded_batch,ok
+small,grad_sum_lu_jvp,f64,8,32x32,jax-cpu,0.033746,0.001220,bounded_batch,ok
+small,grad_sum_lu_vjp,f64,8,32x32,jax-cpu,0.035943,0.001011,bounded_batch,ok
+small,grad_sum_solve_jvp,f64,8,"32x32,rhs=1",jax-cpu,0.012541,0.000143,bounded_batch,ok
+small,grad_sum_solve_vjp,f64,8,"32x32,rhs=1",jax-cpu,0.013694,0.000398,bounded_batch,ok
+large,matmul,f64,8,128x128,jax-cpu,0.068105,0.009952,bounded_batch,ok
+large,matmul,f64,8,256x256,jax-cpu,0.256034,0.022912,bounded_batch,ok
+large,matmul,f64,8,512x512,jax-cpu,1.113976,0.064297,bounded_batch,ok
+large,matmul,f64,8,1024x1024,jax-cpu,7.811709,0.835214,bounded_batch,ok
+large,matmul_rect,f64,8,1024x256 * 256x1024,jax-cpu,1.985818,0.093717,bounded_batch,ok
+large,matmul_rect,f64,8,256x1024 * 1024x256,jax-cpu,0.635830,0.039899,bounded_batch,ok
+large,svd,f64,8,64x64,jax-cpu,0.671842,0.181812,bounded_batch,ok
+large,qr,f64,8,64x64,jax-cpu,0.076886,0.001532,bounded_batch,ok
+large,eigh,f64,8,64x64,jax-cpu,0.294800,0.000331,bounded_batch,ok
+large,solve,f64,8,"64x64,rhs=1",jax-cpu,0.031609,0.000318,bounded_batch,ok
+large,solve,f64,8,"64x64,rhs=16",jax-cpu,0.085053,0.169776,bounded_batch,ok
+large,solve,f64,8,"64x64,rhs=64",jax-cpu,0.082348,0.009699,bounded_batch,ok
+large,svd,f64,8,128x128,jax-cpu,2.122507,0.016144,bounded_batch,ok
+large,qr,f64,8,128x128,jax-cpu,0.568194,0.019911,bounded_batch,ok
+large,eigh,f64,8,128x128,jax-cpu,1.258699,0.006780,bounded_batch,ok
+large,solve,f64,8,"128x128,rhs=1",jax-cpu,0.108409,0.015581,bounded_batch,ok
+large,solve,f64,8,"128x128,rhs=16",jax-cpu,0.185564,1.284491,bounded_batch,ok
+large,solve,f64,8,"128x128,rhs=64",jax-cpu,0.207184,0.002720,bounded_batch,ok
+large,svd,f64,8,256x256,jax-cpu,9.911574,0.403828,bounded_batch,ok
+large,qr,f64,8,256x256,jax-cpu,2.523557,0.186507,bounded_batch,ok
+large,eigh,f64,8,256x256,jax-cpu,5.300386,0.018430,bounded_batch,ok
+large,solve,f64,8,"256x256,rhs=1",jax-cpu,0.754170,1.873518,bounded_batch,ok
+large,solve,f64,8,"256x256,rhs=16",jax-cpu,0.749167,0.026199,bounded_batch,ok
+large,solve,f64,8,"256x256,rhs=64",jax-cpu,0.798846,0.023130,bounded_batch,ok
+large,svd,f64,8,512x512,jax-cpu,69.156102,1.401196,bounded_batch,ok
+large,qr,f64,8,512x512,jax-cpu,12.840719,1.580781,bounded_batch,ok
+large,eigh,f64,8,512x512,jax-cpu,25.256522,1.602489,bounded_batch,ok
+large,solve,f64,8,"512x512,rhs=1",jax-cpu,2.221341,0.023459,bounded_batch,ok
+large,solve,f64,8,"512x512,rhs=16",jax-cpu,2.653857,0.290461,bounded_batch,ok
+large,solve,f64,8,"512x512,rhs=64",jax-cpu,2.754525,0.078468,bounded_batch,ok
+large,svd,f64,8,1024x1024,jax-cpu,283.823567,9.079857,bounded_batch,ok
+large,qr,f64,8,1024x1024,jax-cpu,50.093308,3.172231,bounded_batch,ok
+large,eigh,f64,8,1024x1024,jax-cpu,161.754519,32.793987,bounded_batch,ok
+large,solve,f64,8,"1024x1024,rhs=1",jax-cpu,12.088817,26.709425,bounded_batch,ok
+large,solve,f64,8,"1024x1024,rhs=16",jax-cpu,8.486348,48.921110,bounded_batch,ok
+large,solve,f64,8,"1024x1024,rhs=64",jax-cpu,9.161768,0.876042,bounded_batch,ok
+large,grad_sum_matmul,f64,8,64x64,jax-cpu,0.032246,0.011702,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,64x64,jax-cpu,0.051931,0.000511,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,64x64,jax-cpu,0.512910,0.009191,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"64x64,rhs=1",jax-cpu,0.043159,0.002051,bounded_batch,ok
+large,grad_sum_matmul,f64,8,128x128,jax-cpu,0.098047,0.008681,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,128x128,jax-cpu,0.208538,0.016826,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,128x128,jax-cpu,2.813292,0.970420,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"128x128,rhs=1",jax-cpu,0.126739,0.001050,bounded_batch,ok
+large,grad_sum_matmul,f64,8,256x256,jax-cpu,0.308888,0.039986,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,256x256,jax-cpu,0.657314,0.049600,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,256x256,jax-cpu,10.796976,0.574883,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"256x256,rhs=1",jax-cpu,0.776023,0.186531,bounded_batch,ok
+large,grad_sum_matmul,f64,8,512x512,jax-cpu,1.303169,0.075428,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,512x512,jax-cpu,3.363516,0.354769,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,512x512,jax-cpu,76.642548,1.416287,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"512x512,rhs=1",jax-cpu,2.466043,0.198294,bounded_batch,ok
+large,grad_sum_matmul,f64,8,1024x1024,jax-cpu,7.730471,0.493655,bounded_batch,ok
+large,grad_sum_matmul_backward,f64,8,1024x1024,jax-cpu,21.399388,0.756476,bounded_batch,ok
+large,grad_sum_svd_s_backward,f64,8,1024x1024,jax-cpu,329.824124,9.146638,bounded_batch,ok
+large,grad_sum_solve_backward,f64,8,"1024x1024,rhs=1",jax-cpu,8.325793,2.720044,bounded_batch,ok
+large,grad_sum_svd_s_jvp,f64,8,256x256,jax-cpu,10.610195,0.870542,bounded_batch,ok
+large,grad_sum_svd_s_vjp,f64,8,256x256,jax-cpu,10.702003,0.305361,bounded_batch,ok
+large,grad_sum_qr_jvp,f64,8,256x256,jax-cpu,2.986220,0.364169,bounded_batch,ok
+large,grad_sum_qr_vjp,f64,8,256x256,jax-cpu,3.303786,0.307565,bounded_batch,ok
+large,grad_sum_eigh_jvp,f64,8,256x256,jax-cpu,5.650711,0.134706,bounded_batch,ok
+large,grad_sum_eigh_vjp,f64,8,256x256,jax-cpu,5.754029,0.377548,bounded_batch,ok
+large,grad_sum_lu_jvp,f64,8,256x256,jax-cpu,1.293265,0.089663,bounded_batch,ok
+large,grad_sum_lu_vjp,f64,8,256x256,jax-cpu,1.429587,0.047969,bounded_batch,ok
+large,grad_sum_solve_jvp,f64,8,"256x256,rhs=1",jax-cpu,0.585576,0.032792,bounded_batch,ok
+large,grad_sum_solve_vjp,f64,8,"256x256,rhs=1",jax-cpu,0.578483,0.079315,bounded_batch,ok
+large,grad_sum_svd_s_jvp,f64,8,512x512,jax-cpu,76.657171,1.232141,bounded_batch,ok
+large,grad_sum_svd_s_vjp,f64,8,512x512,jax-cpu,75.979272,1.365927,bounded_batch,ok
+large,grad_sum_qr_jvp,f64,8,512x512,jax-cpu,16.503100,1.843372,bounded_batch,ok
+large,grad_sum_qr_vjp,f64,8,512x512,jax-cpu,17.482818,0.801004,bounded_batch,ok
+large,grad_sum_eigh_jvp,f64,8,512x512,jax-cpu,25.526064,2.060895,bounded_batch,ok
+large,grad_sum_eigh_vjp,f64,8,512x512,jax-cpu,26.297280,1.763734,bounded_batch,ok
+large,grad_sum_lu_jvp,f64,8,512x512,jax-cpu,6.759917,0.615501,bounded_batch,ok
+large,grad_sum_lu_vjp,f64,8,512x512,jax-cpu,7.387597,0.184494,bounded_batch,ok
+large,grad_sum_solve_jvp,f64,8,"512x512,rhs=1",jax-cpu,2.196911,0.110886,bounded_batch,ok
+large,grad_sum_solve_vjp,f64,8,"512x512,rhs=1",jax-cpu,2.025816,0.020188,bounded_batch,ok
+large,grad_sum_svd_s_jvp,f64,8,1024x1024,jax-cpu,317.318936,6.666479,bounded_batch,ok
+large,grad_sum_svd_s_vjp,f64,8,1024x1024,jax-cpu,326.441199,8.764441,bounded_batch,ok
+large,grad_sum_qr_jvp,f64,8,1024x1024,jax-cpu,84.456800,5.293956,bounded_batch,ok
+large,grad_sum_qr_vjp,f64,8,1024x1024,jax-cpu,86.832857,6.753180,bounded_batch,ok
+large,grad_sum_eigh_jvp,f64,8,1024x1024,jax-cpu,107.841348,5.115391,bounded_batch,ok
+large,grad_sum_eigh_vjp,f64,8,1024x1024,jax-cpu,109.093089,4.761773,bounded_batch,ok
+large,grad_sum_lu_jvp,f64,8,1024x1024,jax-cpu,43.059720,3.720034,bounded_batch,ok
+large,grad_sum_lu_vjp,f64,8,1024x1024,jax-cpu,41.055762,2.691617,bounded_batch,ok
+large,grad_sum_solve_jvp,f64,8,"1024x1024,rhs=1",jax-cpu,6.490370,0.219683,bounded_batch,ok
+large,grad_sum_solve_vjp,f64,8,"1024x1024,rhs=1",jax-cpu,6.636595,0.983519,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch16 (native batch layout),jax-cpu,0.097106,0.001400,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch16 (native batch layout),jax-cpu,0.025057,0.000251,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch16 (native batch layout),jax-cpu,0.010439,0.000095,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch16 (native batch layout),jax-cpu,0.011241,0.000048,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch16 (native batch layout),rhs=1",jax-cpu,0.010488,0.000020,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch16 (native batch layout),jax-cpu,0.008184,0.000483,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch16 (native batch layout),rhs=1",jax-cpu,0.018521,0.000261,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch16 (native batch layout),jax-cpu,0.099276,0.000605,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch16 (native batch layout),jax-cpu,0.061469,0.000319,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch16 (native batch layout),jax-cpu,0.017292,0.000223,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch16 (native batch layout),jax-cpu,0.034242,0.000204,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch16 (native batch layout),rhs=1",jax-cpu,0.012942,0.000111,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch16 (native batch layout),jax-cpu,0.014118,0.003943,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch16 (native batch layout),rhs=1",jax-cpu,0.016238,0.001007,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch16 (native batch layout),jax-cpu,0.100332,0.000687,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch16 (native batch layout),jax-cpu,0.171822,0.000248,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch16 (native batch layout),jax-cpu,0.032499,0.000260,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch16 (native batch layout),jax-cpu,0.096910,0.000242,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch16 (native batch layout),rhs=1",jax-cpu,0.014355,0.000352,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch16 (native batch layout),jax-cpu,0.016652,0.002733,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch16 (native batch layout),rhs=1",jax-cpu,0.027150,0.000700,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch16 (native batch layout),jax-cpu,0.100010,0.001282,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch16 (native batch layout),jax-cpu,0.296835,0.060471,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch16 (native batch layout),jax-cpu,0.090755,0.000462,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch16 (native batch layout),jax-cpu,0.245573,0.001737,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch16 (native batch layout),rhs=1",jax-cpu,0.039805,0.000135,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch16 (native batch layout),jax-cpu,0.033972,0.001074,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch16 (native batch layout),rhs=1",jax-cpu,0.063538,0.000549,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch64 (native batch layout),jax-cpu,0.098831,0.000774,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch64 (native batch layout),jax-cpu,0.073763,0.000987,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch64 (native batch layout),jax-cpu,0.020596,0.000079,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch64 (native batch layout),jax-cpu,0.020981,0.000789,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch64 (native batch layout),rhs=1",jax-cpu,0.018501,0.000087,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch64 (native batch layout),jax-cpu,0.009780,0.000617,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch64 (native batch layout),rhs=1",jax-cpu,0.036582,0.000282,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch64 (native batch layout),jax-cpu,0.099469,0.001067,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch64 (native batch layout),jax-cpu,0.213833,0.000496,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch64 (native batch layout),jax-cpu,0.044088,0.000336,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch64 (native batch layout),jax-cpu,0.112327,0.000129,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch64 (native batch layout),rhs=1",jax-cpu,0.026234,0.000262,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch64 (native batch layout),jax-cpu,0.037619,0.000264,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch64 (native batch layout),rhs=1",jax-cpu,0.050298,0.000407,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch64 (native batch layout),jax-cpu,0.099840,0.000312,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch64 (native batch layout),jax-cpu,0.462935,0.007335,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch64 (native batch layout),jax-cpu,0.117256,0.000084,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch64 (native batch layout),jax-cpu,0.374032,0.000289,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch64 (native batch layout),rhs=1",jax-cpu,0.048586,0.000235,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch64 (native batch layout),jax-cpu,0.056989,0.000717,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch64 (native batch layout),rhs=1",jax-cpu,0.086780,0.001114,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch64 (native batch layout),jax-cpu,0.105067,0.001036,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch64 (native batch layout),jax-cpu,0.688317,0.026764,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch64 (native batch layout),jax-cpu,0.243088,0.004023,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch64 (native batch layout),jax-cpu,0.408098,0.015494,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch64 (native batch layout),rhs=1",jax-cpu,0.131961,0.003610,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch64 (native batch layout),jax-cpu,0.122987,0.006066,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch64 (native batch layout),rhs=1",jax-cpu,0.217060,0.004134,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch256 (native batch layout),jax-cpu,0.099061,0.000499,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch256 (native batch layout),jax-cpu,0.259307,0.002907,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch256 (native batch layout),jax-cpu,0.058473,0.000357,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch256 (native batch layout),jax-cpu,0.072545,0.000688,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch256 (native batch layout),rhs=1",jax-cpu,0.061880,0.000433,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch256 (native batch layout),jax-cpu,0.013994,0.000497,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch256 (native batch layout),rhs=1",jax-cpu,0.124046,0.000977,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch256 (native batch layout),jax-cpu,0.100280,0.000477,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch256 (native batch layout),jax-cpu,0.842184,0.002503,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch256 (native batch layout),jax-cpu,0.163439,0.000291,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch256 (native batch layout),jax-cpu,0.435256,0.001089,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch256 (native batch layout),rhs=1",jax-cpu,0.086507,0.000247,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch256 (native batch layout),jax-cpu,0.136333,0.000858,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch256 (native batch layout),rhs=1",jax-cpu,0.173106,0.001727,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch256 (native batch layout),jax-cpu,0.106614,0.001256,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch256 (native batch layout),jax-cpu,0.565923,0.055304,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch256 (native batch layout),jax-cpu,0.456216,0.000490,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch256 (native batch layout),jax-cpu,0.557101,0.011976,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch256 (native batch layout),rhs=1",jax-cpu,0.171398,0.002062,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch256 (native batch layout),jax-cpu,0.210997,0.000743,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch256 (native batch layout),rhs=1",jax-cpu,0.307995,0.001667,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch256 (native batch layout),jax-cpu,0.170406,0.001630,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch256 (native batch layout),jax-cpu,2.468400,0.320650,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch256 (native batch layout),jax-cpu,0.357875,0.028072,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch256 (native batch layout),jax-cpu,1.652856,0.110227,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch256 (native batch layout),rhs=1",jax-cpu,0.333570,0.014120,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch256 (native batch layout),jax-cpu,0.496617,0.006050,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch256 (native batch layout),rhs=1",jax-cpu,0.666054,0.010511,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,2x2xbatch1024 (native batch layout),jax-cpu,0.099773,0.000514,bounded_batch,ok
+batched,batched_svd,f64,8,2x2xbatch1024 (native batch layout),jax-cpu,1.041936,0.002452,bounded_batch,ok
+batched,batched_qr,f64,8,2x2xbatch1024 (native batch layout),jax-cpu,0.220272,0.000310,bounded_batch,ok
+batched,batched_eigh,f64,8,2x2xbatch1024 (native batch layout),jax-cpu,0.271626,0.000689,bounded_batch,ok
+batched,batched_solve,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",jax-cpu,0.230170,0.000152,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,2x2xbatch1024 (native batch layout),jax-cpu,0.015516,0.000372,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"2x2xbatch1024 (native batch layout),rhs=1",jax-cpu,0.470426,0.000447,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,4x4xbatch1024 (native batch layout),jax-cpu,0.182626,0.000483,bounded_batch,ok
+batched,batched_svd,f64,8,4x4xbatch1024 (native batch layout),jax-cpu,1.104280,0.005241,bounded_batch,ok
+batched,batched_qr,f64,8,4x4xbatch1024 (native batch layout),jax-cpu,0.640191,0.001371,bounded_batch,ok
+batched,batched_eigh,f64,8,4x4xbatch1024 (native batch layout),jax-cpu,1.143330,0.006795,bounded_batch,ok
+batched,batched_solve,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",jax-cpu,0.326878,0.000450,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,4x4xbatch1024 (native batch layout),jax-cpu,0.530412,0.000958,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"4x4xbatch1024 (native batch layout),rhs=1",jax-cpu,0.662530,0.000771,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,8x8xbatch1024 (native batch layout),jax-cpu,0.291796,0.000946,bounded_batch,ok
+batched,batched_svd,f64,8,8x8xbatch1024 (native batch layout),jax-cpu,2.794561,0.663314,bounded_batch,ok
+batched,batched_qr,f64,8,8x8xbatch1024 (native batch layout),jax-cpu,0.646611,0.025819,bounded_batch,ok
+batched,batched_eigh,f64,8,8x8xbatch1024 (native batch layout),jax-cpu,2.294589,0.098054,bounded_batch,ok
+batched,batched_solve,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",jax-cpu,0.632751,0.007083,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,8x8xbatch1024 (native batch layout),jax-cpu,0.862465,0.024255,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"8x8xbatch1024 (native batch layout),rhs=1",jax-cpu,1.180970,0.019626,bounded_batch,ok
+batched,batched_matmul_ikb_kjb_ijb,f64,8,16x16xbatch1024 (native batch layout),jax-cpu,0.813894,0.008751,bounded_batch,ok
+batched,batched_svd,f64,8,16x16xbatch1024 (native batch layout),jax-cpu,5.365972,0.777546,bounded_batch,ok
+batched,batched_qr,f64,8,16x16xbatch1024 (native batch layout),jax-cpu,1.282930,0.344800,bounded_batch,ok
+batched,batched_eigh,f64,8,16x16xbatch1024 (native batch layout),jax-cpu,5.165659,2.074836,bounded_batch,ok
+batched,batched_solve,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",jax-cpu,1.147514,0.084808,bounded_batch,ok
+batched,grad_sum_batched_matmul_backward,f64,8,16x16xbatch1024 (native batch layout),jax-cpu,1.969239,0.044478,bounded_batch,ok
+batched,grad_sum_batched_solve_backward,f64,8,"16x16xbatch1024 (native batch layout),rhs=1",jax-cpu,2.439944,0.034689,bounded_batch,ok

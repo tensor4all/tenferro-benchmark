@@ -1,0 +1,20 @@
+{
+  "collected_at": "2026-12-12T05:24:31Z",
+  "files": {
+    "result/evo2-zen5-16c/cpu/perf_issues.md": "7eeb0be51172c882da548081ab750c2b01f0aa4b154d2983b9c307cf85106b69",
+    "result/evo2-zen5-16c/cpu/perf_issues.summary.json": "df393910a237be7e772d7eb7ad9eef40c62fb86fc447999c745146524e2f9c47"
+  },
+  "hardware": {
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "host": "EVO-X2",
+    "threads": [
+      1,
+      4,
+      8
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/perf_issues",
+  "target_profile": "evo2-zen5-16c",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+}
