@@ -167,6 +167,10 @@ class Evo2SbatchScriptTest(unittest.TestCase):
             ok = self._run_helper("verify_evo2_host", {"PATH": "/usr/bin:/bin", "EVO2_PROC_CPUINFO": str(cpuinfo)})
             self.assertEqual(ok.returncode, 0, ok.stderr)
 
+            cpuinfo.write_text("model name\t: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S\n")
+            ok_upper = self._run_helper("verify_evo2_host", {"PATH": "/usr/bin:/bin", "EVO2_PROC_CPUINFO": str(cpuinfo)})
+            self.assertEqual(ok_upper.returncode, 0, ok_upper.stderr)
+
             cpuinfo.write_text("model name\t: AMD Ryzen AI 9 HX 470 w/ Radeon 890M\n")
             bad = self._run_helper("verify_evo2_host", {"PATH": "/usr/bin:/bin", "EVO2_PROC_CPUINFO": str(cpuinfo)})
             self.assertEqual(bad.returncode, 2)

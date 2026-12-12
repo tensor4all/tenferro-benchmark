@@ -108,7 +108,7 @@ read_cpus_allowed_list() {
 verify_evo2_host() {
     local model
     model="$(grep -m1 'model name' "$EVO2_PROC_CPUINFO" 2>/dev/null || true)"
-    if [[ -z "$model" ]] || ! grep -Eq "$EXPECTED_CPU_PATTERN" <<< "$model"; then
+    if [[ -z "$model" ]] || ! grep -Eqi "$EXPECTED_CPU_PATTERN" <<< "$model"; then
         echo "ERROR: refusing to run on unexpected host CPU: ${model:-unavailable} (expected $EXPECTED_CPU_PATTERN)" >&2
         return 2
     fi
@@ -348,10 +348,31 @@ assert_cell_partition() {   # <partition> <cell> <budget minutes>
     return 0
 }
 
+resolve_slurm_time_limit() {
+    if [[ -n "${SLURM_JOB_TIME_LIMIT:-}" ]]; then
+        printf '%s\n' "$SLURM_JOB_TIME_LIMIT"
+        return 0
+    fi
+    if [[ -n "${SLURM_JOB_ID:-}" ]] && command -v scontrol >/dev/null 2>&1; then
+        local sc_out token
+        sc_out="$(scontrol show job -o "$SLURM_JOB_ID" 2>/dev/null || true)"
+        for token in $sc_out; do
+            if [[ "$token" == TimeLimit=* ]]; then
+                local val="${token#TimeLimit=}"
+                if [[ -n "$val" && "$val" != "UNLIMITED" ]]; then
+                    printf '%s\n' "$val"
+                    return 0
+                fi
+            fi
+        done
+    fi
+    return 1
+}
+
 assert_perf_allocation_time() {   # <partition>
-    local partition="$1" limit seconds
+    local partition="$1" limit="" seconds
     [[ "$partition" == "perf" ]] || return 0
-    limit="${SLURM_JOB_TIME_LIMIT:-}"
+    limit="$(resolve_slurm_time_limit || true)"
     if [[ -z "$limit" ]]; then
         echo "ERROR: SLURM_JOB_TIME_LIMIT is unset on partition perf; cannot verify the ${EVO2_PERF_MAX_MINUTES}-minute ceiling" >&2
         return 2
@@ -580,8 +601,9 @@ main() {
     # (minus a 5-minute reserve) unless the caller set one explicitly.
     local build_timeout="${EVO2_BUILD_TIMEOUT_SECONDS:-}"
     if [[ -z "$build_timeout" ]]; then
-        local allocation_seconds
-        if allocation_seconds="$(time_limit_seconds "${SLURM_JOB_TIME_LIMIT:-}")" \
+        local resolved_limit="" allocation_seconds
+        resolved_limit="$(resolve_slurm_time_limit || true)"
+        if [[ -n "$resolved_limit" ]] && allocation_seconds="$(time_limit_seconds "$resolved_limit")" \
             && (( allocation_seconds > 300 )); then
             build_timeout=$(( allocation_seconds - 300 ))
         else

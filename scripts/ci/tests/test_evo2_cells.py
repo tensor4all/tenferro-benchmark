@@ -1176,6 +1176,28 @@ sleep 0.01
         self.assertEqual(result.returncode, 2)
         self.assertIn("SLURM_JOB_TIME_LIMIT is unset", result.stderr)
 
+    def test_perf_allocation_falls_back_to_scontrol_time_limit(self):
+        write_executable(
+            self.bin / "scontrol",
+            "#!/usr/bin/env bash\necho 'JobId=4242 JobState=RUNNING TimeLimit=00:20:00'\n",
+        )
+        ok = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"SLURM_JOB_TIME_LIMIT": ""},
+        )
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+
+        write_executable(
+            self.bin / "scontrol",
+            "#!/usr/bin/env bash\necho 'JobId=4242 JobState=RUNNING TimeLimit=01:00:00'\n",
+        )
+        too_long = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"SLURM_JOB_TIME_LIMIT": ""},
+        )
+        self.assertEqual(too_long.returncode, 2)
+        self.assertIn("above the 30-minute ceiling", too_long.stderr)
+
     def test_a_cell_is_raw_only_by_default(self):
         result = self.run_worker(
             "--cell", "overhead_smoke", extra_env={"BENCHMARK_RAW_ONLY": ""},
