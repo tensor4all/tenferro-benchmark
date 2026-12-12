@@ -1,0 +1,65 @@
+omeinsum-jl einsum benchmark suite
+==================================
+Loaded 24 instances from /home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark/data/instances
+Backend: omeinsum-jl
+JULIA_NUM_THREADS=1
+OMP_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1
+BLAS.get_num_threads()=1
+Timing: median ± IQR of 15 runs (3 warmup), path precomputed (OMEinsum's own optimizer is not used)
+
+Mode: omeinsum_path / Strategy: opt_flops
+Instance                                            Tensors log10FLOPS     log2SIZE  Median (ms)   IQR (ms)
+----------------------------------------------------------------------------------------------------------
+bin_batched_matmul_b32_m128_n128_k128                     2       7.83        19.00        5.900      1.352
+bin_batched_matmul_b32_m64_n64_k64                        2       6.92        17.00        0.438      0.787
+bin_batched_outer_product_compact_j16_k16_o64_t64         2       6.02        20.00        1.099      1.384
+bin_batched_outer_product_noncompact_j16_k16_o64_t64        2       6.02        20.00        3.265      3.769
+bin_elementwise_mul_2048x2048                             2       6.62        22.00        8.591      1.941
+bin_elementwise_mul_512x512                               2       5.42        18.00        0.086      0.347
+bin_matmul_1024                                           2       9.03        20.00       60.057      3.874
+bin_matmul_256                                            2       7.22        16.00        0.773      0.011
+bin_omeinsum_batched_matmul_8x8_batch_4                   2       2.71         4.00        0.010      0.001
+bin_omeinsum_high_d_12x12_contract_4_batch_4              2       5.12        12.00        0.034      0.003
+bin_omeinsum_matmul_10x10                                 2       4.82        10.00        0.018      0.001
+bin_outer_product_4096                                    2       7.22        24.00      670.217    196.278
+bin_permuted_r4_abcd_dbef_acef_d32                        2       9.33        20.00       51.905      4.693
+gm_queen5_5_3.wcsp                                      160       9.75        26.94     5718.743     34.203
+lm_batch_likelihood_brackets_4_4d                        84       8.37        18.96       27.304     22.009
+lm_batch_likelihood_sentence_3_12d                       38       9.20        20.86       50.474      1.077
+lm_batch_likelihood_sentence_4_4d                        84       8.46        18.89       18.813      0.775
+nary_matmul_chain_64                                      3       5.24        12.00        0.046      0.023
+str_matrix_chain_multiplication_100                     100       8.48        17.26       12.314      0.389
+str_mps_varying_inner_product_200                       200       8.31        15.48       19.146      3.147
+str_nw_mera_closed_120                                  120      10.66        25.02     1148.906      4.491
+str_nw_mera_open_26                                      26      10.49        25.36     1086.547     36.274
+tensornetwork_permutation_focus_step409_316             316       9.65        24.00      390.765     68.289
+tensornetwork_permutation_light_415                     415       9.65        24.00      399.411     13.099
+
+Mode: omeinsum_path / Strategy: opt_size
+Instance                                            Tensors log10FLOPS     log2SIZE  Median (ms)   IQR (ms)
+----------------------------------------------------------------------------------------------------------
+bin_batched_matmul_b32_m128_n128_k128                     2       7.83        19.00        5.900      1.352
+bin_batched_matmul_b32_m64_n64_k64                        2       6.92        17.00        0.438      0.787
+bin_batched_outer_product_compact_j16_k16_o64_t64         2       6.02        20.00        1.099      1.384
+bin_batched_outer_product_noncompact_j16_k16_o64_t64        2       6.02        20.00        3.265      3.769
+bin_elementwise_mul_2048x2048                             2       6.62        22.00        8.591      1.941
+bin_elementwise_mul_512x512                               2       5.42        18.00        0.086      0.347
+bin_matmul_1024                                           2       9.03        20.00       60.057      3.874
+bin_matmul_256                                            2       7.22        16.00        0.773      0.011
+bin_omeinsum_batched_matmul_8x8_batch_4                   2       2.71         4.00        0.010      0.001
+bin_omeinsum_high_d_12x12_contract_4_batch_4              2       5.12        12.00        0.034      0.003
+bin_omeinsum_matmul_10x10                                 2       4.82        10.00        0.018      0.001
+bin_outer_product_4096                                    2       7.22        24.00      670.217    196.278
+bin_permuted_r4_abcd_dbef_acef_d32                        2       9.33        20.00       51.905      4.693
+gm_queen5_5_3.wcsp                                      160      10.33        25.36     2185.886      6.638
+lm_batch_likelihood_brackets_4_4d                        84       8.37        18.96       21.799     10.546
+lm_batch_likelihood_sentence_3_12d                       38       9.20        20.86       67.834     50.208
+lm_batch_likelihood_sentence_4_4d                        84       8.46        18.89       21.203     10.464
+nary_matmul_chain_64                                      3       5.24        12.00        0.046      0.023
+str_matrix_chain_multiplication_100                     100       8.48        17.26       12.404      0.646
+str_mps_varying_inner_product_200                       200       8.31        15.48       17.185      1.358
+str_nw_mera_closed_120                                  120      10.67        24.91     1002.385     16.395
+str_nw_mera_open_26                                      26      10.49        25.36     1061.336     46.913
+tensornetwork_permutation_focus_step409_316             316       9.65        24.00      390.765     68.289
+tensornetwork_permutation_light_415                     415       9.65        24.00      399.411     13.099
