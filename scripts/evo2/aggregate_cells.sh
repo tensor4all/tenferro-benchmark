@@ -46,7 +46,7 @@ SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
 
 SSH_CMD=()
 if [[ -n "${EVO2_SSH:-}" ]]; then
-    SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+    SSH_CMD=(ssh -n -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
     if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
         read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
         SSH_CMD+=("${extra_ssh_opts[@]}")
@@ -85,7 +85,7 @@ relative_result_path() {   # <remote_or_local_run_path> -> data/results/...
 
 read_remote_runs_file() {   # <remote_file> -> prints contents; rc 0=ok, 1=missing/empty, 2=ssh error
     local path="$1" out="" rc=0
-    out="$("${SSH_CMD[@]}" cat "$path" 2>&1)" || rc=$?
+    out="$("${SSH_CMD[@]}" cat "$path" </dev/null 2>&1)" || rc=$?
     if (( rc == 0 )); then
         if [[ -n "$out" ]]; then
             printf '%s\n' "$out"
@@ -105,7 +105,7 @@ fetch_remote_run_dir() {   # <remote_run> <local_run>
     parent="$(dirname "$local_run")"
     mkdir -p "$parent"
     stage="$(mktemp -d "$parent/.fetch-stage.XXXXXX")"
-    if ! "${SSH_CMD[@]}" tar -C "$remote_run" -cf - . | tar -C "$stage" -xf -; then
+    if ! "${SSH_CMD[@]}" tar -C "$remote_run" -cf - . </dev/null | tar -C "$stage" -xf -; then
         rm -rf "$stage"
         die "failed to fetch remote run directory '$remote_run' from $EVO2_SSH"
     fi
@@ -137,7 +137,7 @@ main() {
             manifest_content="$(cat "$manifest")"
         else
             local remote_manifest="$remote_run_dir/manifest.tsv"
-            if ! manifest_content="$("${SSH_CMD[@]}" cat "$remote_manifest" 2>&1)"; then
+            if ! manifest_content="$("${SSH_CMD[@]}" cat "$remote_manifest" </dev/null 2>&1)"; then
                 die "$manifest is not readable locally and remote $remote_manifest could not be read on $EVO2_SSH: $manifest_content"
             fi
         fi
@@ -146,12 +146,18 @@ main() {
         manifest_content="$(cat "$manifest")"
     fi
 
-    local -a missing=() run_dirs=()
-    local cell job partition limit budget runs_file run runs_text rc
-    local cells=0
-    while IFS=$'\t' read -r cell job partition limit budget; do
+    local -a manifest_cells=()
+    local cell
+    while IFS=$'\t' read -r cell _; do
         [[ -n "$cell" && "${cell:0:1}" != "#" ]] || continue
-        cells=$((cells + 1))
+        manifest_cells+=("$cell")
+    done <<< "$manifest_content"
+    local cells="${#manifest_cells[@]}"
+    (( cells > 0 )) || die "$manifest lists no cells"
+
+    local -a missing=() run_dirs=() cell_runs=()
+    local runs_file run runs_text rc
+    for cell in "${manifest_cells[@]}"; do
         if (( ${#SSH_CMD[@]} > 0 )); then
             runs_file="$remote_run_dir/cells/$cell.runs"
             rc=0
@@ -162,14 +168,20 @@ main() {
                 missing+=("$cell")
                 continue
             fi
+            cell_runs=()
             while IFS= read -r run; do
                 [[ -n "$run" ]] || continue
-                local rel local_run
-                rel="$(relative_result_path "$run")"
-                local_run="$repo_real/$rel"
-                fetch_remote_run_dir "$run" "$local_run"
-                run_dirs+=("$local_run")
+                cell_runs+=("$run")
             done <<< "$runs_text"
+            if (( ${#cell_runs[@]} > 0 )); then
+                for run in "${cell_runs[@]}"; do
+                    local rel local_run
+                    rel="$(relative_result_path "$run")"
+                    local_run="$repo_real/$rel"
+                    fetch_remote_run_dir "$run" "$local_run"
+                    run_dirs+=("$local_run")
+                done
+            fi
         else
             runs_file="$run_dir/cells/$cell.runs"
             if [[ ! -s "$runs_file" ]]; then
@@ -194,8 +206,7 @@ main() {
                 run_dirs+=("$resolved")
             done < "$runs_file"
         fi
-    done <<< "$manifest_content"
-    (( cells > 0 )) || die "$manifest lists no cells"
+    done
 
     if (( ${#missing[@]} > 0 )) && (( allow_partial == 0 )); then
         die "no run list for: ${missing[*]} (that cell did not record its runs; use --allow-partial to publish the rest)"

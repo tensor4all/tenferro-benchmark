@@ -138,6 +138,24 @@ shift
 "$@"
 """
 
+# Fake `ssh` that drains stdin before running the remote command, matching real
+# ssh without `-n` / `</dev/null` (regression fixture for #613).
+FAKE_SSH_READING_STDIN = r"""#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$FAKE_SSH_CALLS"
+cat >/dev/null
+while (( $# > 0 )); do
+    case "$1" in
+        -o|-p|-i|-F|-l) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+host="$1"
+shift
+"$@"
+"""
+
 CELLS_TSV = "\n".join(
     [
         "fast\tfft\t1 4 8\tcpu/fft\t5",
@@ -973,6 +991,61 @@ class AggregateCellsTest(FakeClusterTest):
         result = self.run_script(AGGREGATE, str(self.run_dir), extra_env={"EVO2_SSH": "evo2"})
         self.assertEqual(result.returncode, 2)
         self.assertFalse(self.python_log.exists())
+
+    def test_ssh_reading_stdin_does_not_consume_manifest_or_run_lists(self):
+        # Regression test for #613: a per-cell ssh that reads stdin must not
+        # swallow the remaining lines of the manifest (or of a multi-run cell).
+        ssh_calls = self.tmp / "ssh.calls"
+        write_executable(self.bin / "ssh", FAKE_SSH_READING_STDIN)
+
+        (self.run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "fast\t10001\tperf\t00:15:00\t5\n"
+            "edge\t10002\tperf\t00:30:00\t30\n"
+            "over\t10003\tbench\t00:41:00\t31\n",
+            encoding="utf-8",
+        )
+
+        remote_repo = self.tmp / "remote-repo"
+        remote_runs = []
+        for idx, tag in enumerate(("fast", "edge-a", "edge-b", "over"), start=21):
+            rdir = remote_repo / f"data/results/evo2-zen5-16c/cpu/fft/20260101_0000{idx}"
+            rdir.mkdir(parents=True)
+            (rdir / "run.yaml").write_text(f"from: {tag}\n", encoding="utf-8")
+            remote_runs.append(rdir)
+
+        remote_run_dir = self.tmp / "remote-rundir"
+        (remote_run_dir / "cells").mkdir(parents=True)
+        (remote_run_dir / "cells/fast.runs").write_text(f"{remote_runs[0]}\n", encoding="utf-8")
+        (remote_run_dir / "cells/edge.runs").write_text(
+            f"{remote_runs[1]}\n{remote_runs[2]}\n", encoding="utf-8",
+        )
+        (remote_run_dir / "cells/over.runs").write_text(f"{remote_runs[3]}\n", encoding="utf-8")
+
+        dest_repo = self.tmp / "dest-repo"
+        dest_repo.mkdir()
+        extra = {
+            "EVO2_SSH": "evo2",
+            "EVO2_REPO_DIR": str(dest_repo),
+            "EVO2_REMOTE_RUN_DIR": str(remote_run_dir),
+            "FAKE_SSH_CALLS": str(ssh_calls),
+        }
+        result = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("aggregate: 4 run director(ies) from 3 cell(s)", result.stderr)
+
+        expected = [
+            (dest_repo / f"data/results/evo2-zen5-16c/cpu/fft/20260101_0000{idx}").resolve()
+            for idx in range(21, 25)
+        ]
+        for exp, tag in zip(expected, ("fast", "edge-a", "edge-b", "over")):
+            self.assertEqual((exp / "run.yaml").read_text(encoding="utf-8"), f"from: {tag}\n")
+        argv = self.python_log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(argv, ["scripts/publish_suite_runs.py", *(str(p) for p in expected)])
+        calls = ssh_calls.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(calls), 7, calls)  # 3 cat + 4 tar
+        for call in calls:
+            self.assertIn("-n", call.split(), call)
 
 
 FAKE_GIT_IDENTITY = {
