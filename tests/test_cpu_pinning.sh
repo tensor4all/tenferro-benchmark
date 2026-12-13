@@ -159,6 +159,41 @@ status=0
 allocated_fixture "$status_fixture_dir/whole_node" 8 bogus 4 2>/dev/null || status=$?
 expect "$status" "2" "unknown PINNED_PLACEMENT refused"
 
+# Online-CPU detection: SMT-off whole node (0-15) passes, narrow (0-7) fails,
+# and SMT-on (0-31) still refuses 0-15.
+mkdir -p "$status_fixture_dir/sysfs16" "$status_fixture_dir/sysfs32"
+printf '0-15\n' > "$status_fixture_dir/sysfs16/online"
+printf '0-31\n' > "$status_fixture_dir/sysfs32/online"
+printf 'Name:\tbash\nCpus_allowed_list:\t0-15\n' > "$status_fixture_dir/alloc16"
+printf 'Name:\tbash\nCpus_allowed_list:\t0-7\n' > "$status_fixture_dir/alloc8"
+status=0
+(
+    export BENCHMARK_TARGET_PROFILE=evo2-zen5-16c PINNED_PLACEMENT=allocated SLURM_JOB_ID=999
+    export BENCHMARK_PROC_STATUS="$status_fixture_dir/alloc16" BENCHMARK_SYSFS_CPU="$status_fixture_dir/sysfs16"
+    unset BENCHMARK_ALLOCATED_MIN_CPUS
+    source "$ROOT_DIR/scripts/thread_env.sh"
+    configure_cpu_thread_env 4
+) 2>/dev/null || status=$?
+expect "$status" "0" "SMT-off whole-node 0-15 accepted"
+status=0
+(
+    export BENCHMARK_TARGET_PROFILE=evo2-zen5-16c PINNED_PLACEMENT=allocated SLURM_JOB_ID=999
+    export BENCHMARK_PROC_STATUS="$status_fixture_dir/alloc8" BENCHMARK_SYSFS_CPU="$status_fixture_dir/sysfs16"
+    unset BENCHMARK_ALLOCATED_MIN_CPUS
+    source "$ROOT_DIR/scripts/thread_env.sh"
+    configure_cpu_thread_env 4
+) 2>/dev/null || status=$?
+expect "$status" "2" "narrow 0-7 refused on 16-online-CPU node"
+status=0
+(
+    export BENCHMARK_TARGET_PROFILE=evo2-zen5-16c PINNED_PLACEMENT=allocated SLURM_JOB_ID=999
+    export BENCHMARK_PROC_STATUS="$status_fixture_dir/alloc16" BENCHMARK_SYSFS_CPU="$status_fixture_dir/sysfs32"
+    unset BENCHMARK_ALLOCATED_MIN_CPUS
+    source "$ROOT_DIR/scripts/thread_env.sh"
+    configure_cpu_thread_env 4
+) 2>/dev/null || status=$?
+expect "$status" "2" "half-node 0-15 refused on 32-online-CPU node"
+
 # Run metadata records what the measured process actually had.
 OUT="$(cd "$ROOT_DIR/scripts" && BENCHMARK_CPU_PINNING=taskset BENCHMARK_MEASURED_CPUS=4-11 \
     BENCHMARK_OBSERVER_CPUS=0-3,12-15 RAYON_NUM_THREADS=8 \

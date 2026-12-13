@@ -1,4 +1,9 @@
-# Manual Ryzen 9 9955HX collection
+# Manual Ryzen 9 9955HX reference collection
+
+`ryzen-9955hx-cpu` is an **optional manual reference profile** (not the
+maintained published CPU profile; the published CPU profile is `evo2-zen5-16c`,
+see [docs/zen5-cpu-runner.md](zen5-cpu-runner.md)). Its committed reports remain
+under `result/ryzen-9955hx-cpu/` as manual reference data.
 
 Use `ryzen-9955hx-cpu` for the 16-core Ryzen 9 9955HX. It has 32
 logical CPUs, one NUMA node, and two 32 MiB L3 domains.
@@ -37,5 +42,7 @@ devcontainer exec --workspace-folder . taskset -c 8-15,24-31 bash -c '
 
 A manual run records raw results under
 `data/results/ryzen-9955hx-cpu/cpu/session_matrix/`. Keep the host power
-snapshots with the record. The Pages workflow renders the committed reports from their named runs.
+snapshots with the record. Committed reports stay under
+`result/ryzen-9955hx-cpu/` as manual reference measurements (Pages publishes
+`evo2-zen5-16c` and `nvidia-gpu` by default).
 The affinity table comes from the shared campaign-toolkit profile.

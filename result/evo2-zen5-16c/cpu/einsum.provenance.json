@@ -1,0 +1,20 @@
+{
+  "collected_at": "2026-12-12T04:35:36.239209+00:00",
+  "files": {
+    "result/evo2-zen5-16c/cpu/einsum.md": "da9eeea1c647550376eb6f001b0f589b5979a104d70e83704b4278b3fdc4651f",
+    "result/evo2-zen5-16c/cpu/einsum.summary.json": "dbabe67de2bac9131237d0a60189a93d6d5878aaceeff89016d62633e8efca3c"
+  },
+  "hardware": {
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "host": "EVO-X2",
+    "threads": [
+      1,
+      4,
+      8
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/einsum",
+  "target_profile": "evo2-zen5-16c",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+}

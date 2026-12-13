@@ -1,8 +1,9 @@
 """Contracts and offline checks for the evo2 per-cell Slurm path.
 
-One cell is one Slurm job. These tests run the driver, the wait loop and the
-worker against fake ``sbatch``/``sacct`` executables on PATH and temporary
-directories: nothing here connects to evo2, submits a job or measures anything.
+One cell is one Slurm job. These tests run the driver, the wait loop, the
+aggregator and the worker against fake ``sbatch``/``squeue``/``scontrol``/``ssh``
+executables on PATH and temporary directories: nothing here connects to evo2,
+submits a job or measures anything. ``sacct`` is intentionally absent from PATH.
 """
 from __future__ import annotations
 
@@ -40,9 +41,11 @@ printf '%s\n' "$@" > "$FAKE_SBATCH_DIR/$n.argv"
 echo "1000$n;fakecluster"
 """
 
-# `sacct -j IDS -X -n -P -o JobID,State,ExitCode,Elapsed` against a table of
-# successive states: line n for a job is what its n-th poll returns.
-FAKE_SACCT = r"""#!/usr/bin/env bash
+# Fake `squeue -h -j IDS -o %i,%T,%M` advancing a per-job state table on each
+# poll. Active states (PENDING/RUNNING/CONFIGURING/COMPLETING) are printed;
+# terminal or purged jobs leave squeue (and if none are active, exits 1 with
+# Slurm's "Invalid job id specified" message).
+FAKE_SQUEUE = r"""#!/usr/bin/env bash
 set -euo pipefail
 ids=""
 prev=""
@@ -55,26 +58,84 @@ for arg in "$@"; do
     esac
     prev="$arg"
 done
-[ -n "$ids" ] || { echo "fake sacct: no -j" >&2; exit 2; }
-[ -r "$FAKE_SACCT_STATES" ] || { echo "fake sacct: no state table" >&2; exit 1; }
-printf 'sacct %s\n' "$*" >> "$FAKE_SACCT_CALLS"
-mkdir -p "$FAKE_SACCT_COUNTER"
+[ -n "$ids" ] || { echo "fake squeue: no -j" >&2; exit 2; }
+[ -r "$FAKE_SLURM_STATES" ] || { echo "fake squeue: no state table" >&2; exit 1; }
+printf 'squeue %s\n' "$*" >> "$FAKE_SQUEUE_CALLS"
+mkdir -p "$FAKE_SLURM_COUNTER" "$FAKE_SLURM_CURRENT"
 IFS=',' read -r -a wanted <<< "$ids"
+emitted=0
 for job in "${wanted[@]}"; do
-    mapfile -t lines < <(awk -v job="$job" '$1 == job' "$FAKE_SACCT_STATES")
-    (( ${#lines[@]} > 0 )) || continue
-    counter_file="$FAKE_SACCT_COUNTER/$job"
+    mapfile -t lines < <(awk -v job="$job" '$1 == job' "$FAKE_SLURM_STATES")
+    if (( ${#lines[@]} == 0 )); then
+        rm -f "$FAKE_SLURM_CURRENT/$job"
+        continue
+    fi
+    counter_file="$FAKE_SLURM_COUNTER/$job"
     index=0
     [[ -r "$counter_file" ]] && index="$(cat "$counter_file")"
     last=$(( ${#lines[@]} - 1 ))
     (( index <= last )) || index="$last"
     line="${lines[$index]}"
-    read -r _job state exit_code elapsed <<< "$line"
     next=$(( index + 1 ))
     (( next <= last )) || next="$last"
     echo "$next" > "$counter_file"
-    printf '%s|%s|%s|%s\n' "$job" "$state" "$exit_code" "$elapsed"
+    printf '%s\n' "$line" > "$FAKE_SLURM_CURRENT/$job"
+    read -r _job state exit_code elapsed <<< "$line"
+    case "${state%+}" in
+        PENDING|RUNNING|CONFIGURING|COMPLETING|SUSPENDED)
+            printf '%s,%s,%s\n' "$job" "$state" "$elapsed"
+            emitted=$((emitted + 1))
+            ;;
+    esac
 done
+if (( emitted == 0 )); then
+    echo "slurm_load_jobs error: Invalid job id specified" >&2
+    exit 1
+fi
+"""
+
+# Fake `scontrol show job -o <jid>`: serves the current state written by
+# FAKE_SQUEUE (or the first table entry if queried directly). Jobs marked
+# PURGED or absent from the table exit 1 with "Invalid job id specified" so
+# wait_cells.sh falls back to jobcomp.log.
+FAKE_SCONTROL = r"""#!/usr/bin/env bash
+set -euo pipefail
+printf 'scontrol %s\n' "$*" >> "$FAKE_SCONTROL_CALLS"
+jid="${@: -1}"
+line=""
+if [[ -r "$FAKE_SLURM_CURRENT/$jid" ]]; then
+    line="$(cat "$FAKE_SLURM_CURRENT/$jid")"
+elif [[ -r "$FAKE_SLURM_STATES" ]]; then
+    line="$(awk -v job="$jid" '$1 == job { print; exit }' "$FAKE_SLURM_STATES")"
+fi
+if [[ -z "$line" ]]; then
+    echo "slurm_load_jobs error: Invalid job id specified" >&2
+    exit 1
+fi
+read -r _job state exit_code elapsed <<< "$line"
+if [[ "$state" == "PURGED" ]]; then
+    echo "slurm_load_jobs error: Invalid job id specified" >&2
+    exit 1
+fi
+printf 'JobId=%s JobName=tenferro-evo2-cell JobState=%s ExitCode=%s RunTime=%s\n' \
+    "$jid" "$state" "$exit_code" "$elapsed"
+"""
+
+# Fake `ssh` that records the full argv (including -o options), strips options
+# and host, and runs the remote command (supporting builtins like `command -v`).
+FAKE_SSH = r"""#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$FAKE_SSH_CALLS"
+while (( $# > 0 )); do
+    case "$1" in
+        -o|-p|-i|-F|-l) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+host="$1"
+shift
+"$@"
 """
 
 CELLS_TSV = "\n".join(
@@ -137,7 +198,7 @@ class CellTableTest(unittest.TestCase):
             for count in threads.split():
                 used.add(int(count))
         self.assertTrue(used <= declared, f"{sorted(used)} not declared by the profile ({sorted(declared)})")
-        # 16T needs SMT off; the weekly set is the 1T/4T/8T rows.
+        # 16T is not part of the weekly set; the weekly set is the 1T/4T/8T rows.
         self.assertNotIn(16, used)
 
     def test_cells_collect_exactly_the_weekly_suites(self):
@@ -199,7 +260,7 @@ class CellTableTest(unittest.TestCase):
 
 
 class FakeClusterTest(unittest.TestCase):
-    """A temporary PATH with fake sbatch/sacct and a scratch run directory."""
+    """A temporary PATH with fake sbatch/squeue/scontrol (no sacct) and a scratch run dir."""
 
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -207,17 +268,22 @@ class FakeClusterTest(unittest.TestCase):
         self.bin = self.tmp / "bin"
         self.bin.mkdir()
         write_executable(self.bin / "sbatch", FAKE_SBATCH)
-        write_executable(self.bin / "sacct", FAKE_SACCT)
+        write_executable(self.bin / "squeue", FAKE_SQUEUE)
+        write_executable(self.bin / "scontrol", FAKE_SCONTROL)
         (self.tmp / "home").mkdir()
+        self.jobcomp_log = self.tmp / "jobcomp.log"
         self.env = {
             "PATH": f"{self.bin}:/usr/bin:/bin",
             "HOME": str(self.tmp / "home"),
             "FAKE_SBATCH_COUNTER": str(self.tmp / "sbatch.counter"),
             "FAKE_SBATCH_DIR": str(self.tmp / "sbatch"),
-            "FAKE_SACCT_STATES": str(self.tmp / "sacct.states"),
-            "FAKE_SACCT_CALLS": str(self.tmp / "sacct.calls"),
-            "FAKE_SACCT_COUNTER": str(self.tmp / "sacct.counter"),
-            # The cold-build allowance is exercised by its own test; keep the
+            "FAKE_SLURM_STATES": str(self.tmp / "slurm.states"),
+            "FAKE_SLURM_COUNTER": str(self.tmp / "slurm.counter"),
+            "FAKE_SLURM_CURRENT": str(self.tmp / "slurm.current"),
+            "FAKE_SQUEUE_CALLS": str(self.tmp / "squeue.calls"),
+            "FAKE_SCONTROL_CALLS": str(self.tmp / "scontrol.calls"),
+            "EVO2_JOBCOMP_LOG": str(self.jobcomp_log),
+            # The cold-build allowance is exercised by its own tests; keep the
             # table-driven partition expectations below unaffected by it.
             "EVO2_BUILD_ALLOWANCE_MINUTES": "0",
         }
@@ -257,7 +323,7 @@ class FakeClusterTest(unittest.TestCase):
         return rows
 
     def write_states(self, lines: list[str]) -> None:
-        Path(self.env["FAKE_SACCT_STATES"]).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        Path(self.env["FAKE_SLURM_STATES"]).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 class SubmitCellsTest(FakeClusterTest):
@@ -280,7 +346,8 @@ class SubmitCellsTest(FakeClusterTest):
             self.assertIn("--exclusive", argv)
             self.assertIn("--nodes=1", argv)
             self.assertIn("--ntasks=1", argv)
-            self.assertIn("--cpus-per-task=32", argv)
+            self.assertIn("--cpus-per-task=16", argv)
+            self.assertIn("--mem=29000M", argv)
             self.assertIn(f"--partition={partition}", argv)
             self.assertIn(f"--time={limit}", argv)
             self.assertIn(f"--job-name=tenferro-evo2-{cell}", argv)
@@ -366,6 +433,36 @@ class SubmitCellsTest(FakeClusterTest):
         # goes to bench instead of running on perf past its limit.
         self.assertIn("edge\tbench\t00:40:00\t30m\tcpu/fft", result.stdout)
 
+    def test_list_shows_first_cell_cold_build_relocation(self):
+        result = self.run_script(
+            SUBMIT, "--list", "--cells", "fast,edge",
+            extra_env={"EVO2_BUILD_ALLOWANCE_MINUTES": "20"},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(len(lines), 2, lines)
+        # First cell gets 5 + 10 + 20 = 35m and relocates from perf to bench.
+        self.assertEqual(
+            lines[0],
+            "fast\tbench\t00:35:00\t5m\tcpu/fft\tcold-build (+20m, relocated perf->bench)",
+        )
+        # Second cell reuses the warm build on perf.
+        self.assertEqual(lines[1], "edge\tperf\t00:30:00\t30m\tcpu/fft")
+
+        # Once a run dir already has a submitted cell, --list reflects the warm state.
+        self.run_dir.mkdir()
+        (self.run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "over\t10001\tbench\t00:41:00\t31\n",
+            encoding="utf-8",
+        )
+        warm = self.run_script(
+            SUBMIT, "--list", "--run-dir", str(self.run_dir), "--cells", "fast",
+            extra_env={"EVO2_BUILD_ALLOWANCE_MINUTES": "20"},
+        )
+        self.assertEqual(warm.returncode, 0, warm.stderr)
+        self.assertEqual(warm.stdout.strip(), "fast\tperf\t00:15:00\t5m\tcpu/fft")
+
     def test_force_resubmits_a_recorded_cell_and_replaces_its_row(self):
         first = self.run_script(SUBMIT, "--run-dir", str(self.run_dir),
                                 "--cells", "fast,edge")
@@ -440,28 +537,102 @@ class SubmitCellsTest(FakeClusterTest):
         self.assertIn("--partition=perf", self.submitted_argv()[1])
         self.assertIn("--time=00:30:00", self.submitted_argv()[1])
 
-    def test_the_driver_can_send_sbatch_and_sacct_over_ssh(self):
+    def test_the_driver_sends_sbatch_and_wait_over_ssh_with_preflight_and_batch_options(self):
         ssh_calls = self.tmp / "ssh.calls"
-        write_executable(self.bin / "ssh", r"""#!/usr/bin/env bash
-set -euo pipefail
-printf '%s\n' "$*" >> "$FAKE_SSH_CALLS"
-host="$1"
-shift
-exec "$@"
-""")
-        extra = {"EVO2_SSH": "evo2", "FAKE_SSH_CALLS": str(ssh_calls)}
+        write_executable(self.bin / "ssh", FAKE_SSH)
+        remote_run_dir = self.tmp / "remote-run"
+        extra = {
+            "EVO2_SSH": "evo2",
+            "EVO2_REMOTE_RUN_DIR": str(remote_run_dir),
+            "FAKE_SSH_CALLS": str(ssh_calls),
+        }
         result = self.run_script(SUBMIT, "--run-dir", str(self.run_dir),
                                  "--cells", "fast", extra_env=extra)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.manifest_rows()[0][:2], ["fast", "10001"])
+        self.assertTrue((remote_run_dir / "logs").is_dir())
+        self.assertTrue((remote_run_dir / "cells").is_dir())
         calls = ssh_calls.read_text(encoding="utf-8").splitlines()
-        self.assertTrue(any(call.startswith("evo2 sbatch --parsable") for call in calls), calls)
+        self.assertTrue(
+            any(call.startswith("-o BatchMode=yes -o ConnectTimeout=10 evo2 command -v sbatch") for call in calls),
+            calls,
+        )
+        self.assertTrue(
+            any(call.startswith("-o BatchMode=yes -o ConnectTimeout=10 evo2 sbatch --parsable") for call in calls),
+            calls,
+        )
+        self.assertIn(f"--output={remote_run_dir}/logs/fast.%j.log", self.submitted_argv()[0])
 
         self.write_states(["10001 COMPLETED 0:0 00:12:31"])
         result = self.run_script(WAIT, str(self.run_dir), "--once", extra_env=extra)
         self.assertEqual(result.returncode, 0, result.stderr)
         calls = ssh_calls.read_text(encoding="utf-8").splitlines()
-        self.assertTrue(any(call.startswith("evo2 sacct -j 10001") for call in calls), calls)
+        self.assertTrue(
+            any(call.startswith("-o BatchMode=yes -o ConnectTimeout=10 evo2 squeue -h -j 10001") for call in calls),
+            calls,
+        )
+        self.assertTrue(
+            any(call.startswith("-o BatchMode=yes -o ConnectTimeout=10 evo2 scontrol show job -o 10001") for call in calls),
+            calls,
+        )
+
+    def test_ssh_preflight_refuses_missing_remote_sbatch_before_submitting(self):
+        ssh_calls = self.tmp / "ssh.calls"
+        # Fake ssh that executes commands against a PATH lacking sbatch.
+        write_executable(self.bin / "ssh", r"""#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$FAKE_SSH_CALLS"
+while (( $# > 0 )); do
+    case "$1" in
+        -o|-p|-i|-F|-l) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+shift
+PATH="/usr/bin:/bin" "$@"
+""")
+        result = self.run_script(
+            SUBMIT, "--run-dir", str(self.run_dir), "--cells", "fast,edge",
+            extra_env={"EVO2_SSH": "evo2", "FAKE_SSH_CALLS": str(ssh_calls)},
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("remote pre-flight failed", result.stderr)
+        self.assertEqual(self.submitted_argv(), [])
+        self.assertFalse((self.run_dir / "manifest.tsv").exists())
+
+    def test_ssh_failure_and_bad_sbatch_responses_fail_closed(self):
+        # 1. ssh exits 255 -> fail closed before any cell submits.
+        write_executable(self.bin / "ssh", "#!/usr/bin/env bash\necho 'ssh: connect failed' >&2\nexit 255\n")
+        ssh_fail = self.run_script(
+            SUBMIT, "--run-dir", str(self.run_dir), "--cells", "fast",
+            extra_env={"EVO2_SSH": "evo2"},
+        )
+        self.assertEqual(ssh_fail.returncode, 2)
+        self.assertIn("remote pre-flight failed", ssh_fail.stderr)
+        self.assertFalse((self.run_dir / "manifest.tsv").exists())
+
+        # 2. sbatch exits 1 -> fail closed.
+        bad_sbatch = self.bin / "bad-sbatch"
+        write_executable(bad_sbatch, "#!/usr/bin/env bash\necho 'sbatch: error: bad node' >&2\nexit 1\n")
+        sbatch_fail = self.run_script(
+            SUBMIT, "--run-dir", str(self.run_dir), "--cells", "fast",
+            extra_env={"EVO2_SBATCH": str(bad_sbatch)},
+        )
+        self.assertEqual(sbatch_fail.returncode, 2)
+        self.assertIn("sbatch failed for cell 'fast'", sbatch_fail.stderr)
+        self.assertFalse((self.run_dir / "manifest.tsv").exists())
+
+        # 3. sbatch returns a non-numeric job id -> fail closed.
+        garbage_sbatch = self.bin / "garbage-sbatch"
+        write_executable(garbage_sbatch, "#!/usr/bin/env bash\necho 'not-a-job-id'\n")
+        bad_id = self.run_script(
+            SUBMIT, "--run-dir", str(self.run_dir), "--cells", "fast",
+            extra_env={"EVO2_SBATCH": str(garbage_sbatch)},
+        )
+        self.assertEqual(bad_id.returncode, 2)
+        self.assertIn("no parsable job id", bad_id.stderr)
+        self.assertFalse((self.run_dir / "manifest.tsv").exists())
 
     def test_the_table_worker_and_job_prefix_can_come_from_the_environment(self):
         worker = self.tmp / "zen5.sbatch"
@@ -533,10 +704,10 @@ class WaitCellsTest(FakeClusterTest):
         self.assertIn("cell=over job=10003 state=TIMEOUT exit=0:15 elapsed=00:30:00 result=fail", lines)
         self.assertIn("2 of 3 cell(s) did not complete", result.stderr)
 
-    def test_cancelled_by_someone_is_terminal(self):
+    def test_cancelled_is_terminal(self):
         self.write_states([
             "10001 COMPLETED 0:0 00:12:31",
-            "10002 CANCELLED by 4242 0:15 00:01:00",
+            "10002 CANCELLED 0:15 00:01:00",
             "10003 COMPLETED 0:0 00:35:10",
         ])
         result = self.run_script(WAIT, str(self.run_dir), "--once")
@@ -554,8 +725,35 @@ class WaitCellsTest(FakeClusterTest):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("state=COMPLETED exit=0:0", result.stdout)
 
-    def test_a_job_that_vanishes_from_sacct_fails_after_n_polls(self):
-        # 10002 never gets a row: polling forever would hang the wait.
+    def test_jobcomp_log_fallback_when_job_ages_out_of_scontrol(self):
+        # 10001 is in scontrol; 10002 and 10003 were purged from scontrol and
+        # must be resolved from EVO2_JOBCOMP_LOG (with and without ExitCode).
+        self.write_states([
+            "10001 COMPLETED 0:0 00:12:31",
+            "10002 PURGED 0:0 00:00:00",
+            "10003 PURGED 0:0 00:00:00",
+        ])
+        self.jobcomp_log.write_text(
+            "JobId=10002 UserId=benchuser(60001) Name=tenferro-evo2-edge JobState=COMPLETED "
+            "Partition=perf StartTime=2026-12-12T06:00:00 EndTime=2026-12-12T06:15:30\n"
+            "JobId=10003 UserId=benchuser(60001) Name=tenferro-evo2-over JobState=FAILED "
+            "Partition=bench StartTime=2026-12-12T06:20:00 EndTime=2026-12-12T06:25:05 ExitCode=1:0\n",
+            encoding="utf-8",
+        )
+        result = self.run_script(WAIT, str(self.run_dir), "--once")
+        self.assertEqual(result.returncode, 1)
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(
+            lines,
+            [
+                "cell=fast job=10001 state=COMPLETED exit=0:0 elapsed=00:12:31 result=ok",
+                "cell=edge job=10002 state=COMPLETED exit=0:0 elapsed=00:15:30 result=ok",
+                "cell=over job=10003 state=FAILED exit=1:0 elapsed=00:05:05 result=fail",
+            ],
+        )
+
+    def test_a_job_that_vanishes_from_slurm_fails_after_n_polls(self):
+        # 10002 never appears in squeue, scontrol, or jobcomp.log.
         self.write_states([
             "10001 COMPLETED 0:0 00:12:31",
             "10003 COMPLETED 0:0 00:35:10",
@@ -565,12 +763,12 @@ class WaitCellsTest(FakeClusterTest):
         self.assertEqual(result.returncode, 1)
         self.assertIn("cell=edge job=10002 state=MISSING", result.stdout)
         self.assertIn("result=fail", result.stdout)
-        self.assertIn("no row for cell edge", result.stderr)
+        self.assertIn("no Slurm record for cell edge", result.stderr)
 
-    def test_polls_until_every_cell_is_terminal(self):
+    def test_polls_squeue_until_active_jobs_finish_in_scontrol(self):
         self.write_states([
             "10001 PENDING 0:0 00:00:00",
-            "10001 RUNNING 0:0 00:00:00",
+            "10001 RUNNING 0:0 00:01:00",
             "10001 COMPLETED 0:0 00:12:31",
             "10002 PENDING 0:0 00:00:00",
             "10002 COMPLETED 0:0 00:28:44",
@@ -580,15 +778,17 @@ class WaitCellsTest(FakeClusterTest):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("cell=fast job=10001 state=COMPLETED", result.stdout)
         self.assertIn("wait: ", result.stderr)
-        calls = Path(self.env["FAKE_SACCT_CALLS"]).read_text(encoding="utf-8").splitlines()
-        self.assertGreaterEqual(len(calls), 3, calls)
-        for call in calls:
-            self.assertTrue(call.startswith("sacct "), call)
+        squeue_calls = Path(self.env["FAKE_SQUEUE_CALLS"]).read_text(encoding="utf-8").splitlines()
+        scontrol_calls = Path(self.env["FAKE_SCONTROL_CALLS"]).read_text(encoding="utf-8").splitlines()
+        self.assertGreaterEqual(len(squeue_calls), 3, squeue_calls)
+        self.assertGreaterEqual(len(scontrol_calls), 3, scontrol_calls)
+        for call in squeue_calls:
+            self.assertTrue(call.startswith("squeue "), call)
             self.assertIn(" -j ", call)
 
     def test_once_reports_pending_and_exits_nonzero(self):
         self.write_states([
-            "10001 RUNNING 0:0 00:00:00",
+            "10001 RUNNING 0:0 00:01:00",
             "10002 PENDING 0:0 00:00:00",
             "10003 COMPLETED 0:0 00:35:10",
         ])
@@ -626,19 +826,57 @@ class WaitCellsTest(FakeClusterTest):
         self.assertEqual(result.returncode, 2)
         self.assertIn("not readable", result.stderr)
 
-    def test_unreadable_sacct_fails_closed(self):
-        # A PATH without sacct must not be read as "no news is good news".
+    def test_missing_squeue_or_ssh_failure_fails_closed(self):
+        # 1. PATH without squeue/scontrol must fail closed (exit 2).
         empty_bin = self.tmp / "empty-bin"
         empty_bin.mkdir()
         result = self.run_script(WAIT, str(self.run_dir), "--once",
                                  extra_env={"PATH": f"{empty_bin}:/usr/bin:/bin"})
         self.assertEqual(result.returncode, 2)
-        self.assertIn("sacct", result.stderr)
+        self.assertIn("squeue", result.stderr)
+
+        # 2. ssh exit 255 in wait_cells.sh must fail closed (exit 2).
+        write_executable(self.bin / "ssh", "#!/usr/bin/env bash\necho 'ssh: lost connection' >&2\nexit 255\n")
+        ssh_fail = self.run_script(WAIT, str(self.run_dir), "--once",
+                                   extra_env={"EVO2_SSH": "evo2"})
+        self.assertEqual(ssh_fail.returncode, 2)
+        self.assertIn("pre-flight failed", ssh_fail.stderr)
+
+        # 3. ssh passes pre-flight but fails with 255 during squeue -> fail closed.
+        write_executable(self.bin / "ssh", r"""#!/usr/bin/env bash
+set -euo pipefail
+while (( $# > 0 )); do
+    case "$1" in
+        -o|-p|-i|-F|-l) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+shift
+if [[ "$1" == "command" ]]; then
+    "$@"
+    exit $?
+fi
+echo "ssh: connection reset" >&2
+exit 255
+""")
+        mid_fail = self.run_script(WAIT, str(self.run_dir), "--once",
+                                   extra_env={"EVO2_SSH": "evo2"})
+        self.assertEqual(mid_fail.returncode, 2)
+        self.assertIn("squeue failed", mid_fail.stderr)
 
 
 class AggregateCellsTest(FakeClusterTest):
     def setUp(self):
         super().setUp()
+        self.local_repo = self.tmp / "local-repo"
+        self.run1 = self.local_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000001"
+        self.run2 = self.local_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000002"
+        self.run1.mkdir(parents=True)
+        self.run2.mkdir(parents=True)
+        (self.run1 / "run.yaml").write_text("suite_id: cpu/fft\n", encoding="utf-8")
+        (self.run2 / "run.yaml").write_text("suite_id: cpu/fft\n", encoding="utf-8")
+
         self.run_dir.mkdir()
         (self.run_dir / "manifest.tsv").write_text(
             "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
@@ -647,16 +885,15 @@ class AggregateCellsTest(FakeClusterTest):
             encoding="utf-8",
         )
         (self.run_dir / "cells").mkdir()
-        (self.run_dir / "cells/fast.runs").write_text(
-            "/repo/data/results/evo2-zen5-16c/cpu/fft/20260101_000001\n", encoding="utf-8")
-        (self.run_dir / "cells/edge.runs").write_text(
-            "/repo/data/results/evo2-zen5-16c/cpu/fft/20260101_000002\n", encoding="utf-8")
+        (self.run_dir / "cells/fast.runs").write_text(f"{self.run1}\n", encoding="utf-8")
+        (self.run_dir / "cells/edge.runs").write_text(f"{self.run2}\n", encoding="utf-8")
         self.python_log = self.tmp / "python.argv"
         self.fake_python = self.bin / "fake-python"
         write_executable(
             self.fake_python,
             "#!/usr/bin/env bash\nset -euo pipefail\nprintf '%s\\n' \"$@\" > \"$FAKE_PYTHON_LOG\"\n",
         )
+        self.env["EVO2_REPO_DIR"] = str(self.local_repo)
         self.env["FAKE_PYTHON_LOG"] = str(self.python_log)
         self.env["EVO2_PYTHON"] = str(self.fake_python)
 
@@ -667,10 +904,7 @@ class AggregateCellsTest(FakeClusterTest):
         self.assertEqual(argv[0], "scripts/publish_suite_runs.py")
         self.assertEqual(
             argv[1:],
-            [
-                "/repo/data/results/evo2-zen5-16c/cpu/fft/20260101_000001",
-                "/repo/data/results/evo2-zen5-16c/cpu/fft/20260101_000002",
-            ],
+            [str(self.run1.resolve()), str(self.run2.resolve())],
         )
 
     def test_missing_run_list_refuses_unless_partial(self):
@@ -684,7 +918,61 @@ class AggregateCellsTest(FakeClusterTest):
         self.assertEqual(partial.returncode, 0, partial.stderr)
         self.assertIn("publishing without edge", partial.stderr)
         argv = self.python_log.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(argv[1:], ["/repo/data/results/evo2-zen5-16c/cpu/fft/20260101_000001"])
+        self.assertEqual(argv[1:], [str(self.run1.resolve())])
+
+    def test_local_mode_enforces_shared_checkout_path(self):
+        foreign = self.tmp / "other-checkout/data/results/evo2-zen5-16c/cpu/fft/20260101_000099"
+        foreign.mkdir(parents=True)
+        (self.run_dir / "cells/fast.runs").write_text(f"{foreign}\n", encoding="utf-8")
+        refused = self.run_script(AGGREGATE, str(self.run_dir))
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("outside local repo", refused.stderr)
+        self.assertIn("EVO2_SSH", refused.stderr)
+        self.assertFalse(self.python_log.exists())
+
+    def test_ssh_mode_fetches_remote_run_dirs_into_local_repo_and_publishes(self):
+        ssh_calls = self.tmp / "ssh.calls"
+        write_executable(self.bin / "ssh", FAKE_SSH)
+
+        remote_repo = self.tmp / "remote-repo"
+        remote_run1 = remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000011"
+        remote_run2 = remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000012"
+        remote_run1.mkdir(parents=True)
+        remote_run2.mkdir(parents=True)
+        (remote_run1 / "run.yaml").write_text("from: remote1\n", encoding="utf-8")
+        (remote_run2 / "run.yaml").write_text("from: remote2\n", encoding="utf-8")
+
+        remote_run_dir = self.tmp / "remote-rundir"
+        (remote_run_dir / "cells").mkdir(parents=True)
+        (remote_run_dir / "cells/fast.runs").write_text(f"{remote_run1}\n", encoding="utf-8")
+        (remote_run_dir / "cells/edge.runs").write_text(f"{remote_run2}\n", encoding="utf-8")
+
+        # Separate local repo with no fetched runs yet.
+        dest_repo = self.tmp / "dest-repo"
+        dest_repo.mkdir()
+        extra = {
+            "EVO2_SSH": "evo2",
+            "EVO2_REPO_DIR": str(dest_repo),
+            "EVO2_REMOTE_RUN_DIR": str(remote_run_dir),
+            "FAKE_SSH_CALLS": str(ssh_calls),
+        }
+        result = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        expected1 = (dest_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000011").resolve()
+        expected2 = (dest_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000012").resolve()
+        self.assertEqual((expected1 / "run.yaml").read_text(encoding="utf-8"), "from: remote1\n")
+        self.assertEqual((expected2 / "run.yaml").read_text(encoding="utf-8"), "from: remote2\n")
+        argv = self.python_log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(argv, ["scripts/publish_suite_runs.py", str(expected1), str(expected2)])
+        calls = ssh_calls.read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any("-o BatchMode=yes -o ConnectTimeout=10 evo2" in call for call in calls), calls)
+
+    def test_ssh_failure_in_aggregate_fails_closed(self):
+        write_executable(self.bin / "ssh", "#!/usr/bin/env bash\necho 'ssh: refused' >&2\nexit 255\n")
+        result = self.run_script(AGGREGATE, str(self.run_dir), extra_env={"EVO2_SSH": "evo2"})
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse(self.python_log.exists())
 
 
 FAKE_GIT_IDENTITY = {
@@ -774,11 +1062,12 @@ class WorkerCellModeTest(FakeClusterTest):
             "EVO2_SYSFS_CPU": str(self.sysfs),
             "EVO2_PROC_CPUINFO": str(self.cpuinfo),
             "EVO2_RUN_DIR": str(self.worker_run_dir),
+            "EVO2_BENCH_RAM_ROOT": "",
             "TENFERRO_REF": pinned,
             "SLURM_JOB_ID": "4242",
             "SLURM_JOB_PARTITION": "perf",
             "SLURM_JOB_TIME_LIMIT": "00:30:00",
-            "SLURM_CPUS_PER_TASK": "32",
+            "SLURM_CPUS_PER_TASK": "16",
             "SLURM_SUBMIT_DIR": str(self.repo),
             "BENCHMARK_RAW_ONLY": "1",
             "PINNED_IDLE_SECONDS": "0",
@@ -887,6 +1176,28 @@ sleep 0.01
         self.assertEqual(result.returncode, 2)
         self.assertIn("SLURM_JOB_TIME_LIMIT is unset", result.stderr)
 
+    def test_perf_allocation_falls_back_to_scontrol_time_limit(self):
+        write_executable(
+            self.bin / "scontrol",
+            "#!/usr/bin/env bash\necho 'JobId=4242 JobState=RUNNING TimeLimit=00:20:00'\n",
+        )
+        ok = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"SLURM_JOB_TIME_LIMIT": ""},
+        )
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+
+        write_executable(
+            self.bin / "scontrol",
+            "#!/usr/bin/env bash\necho 'JobId=4242 JobState=RUNNING TimeLimit=01:00:00'\n",
+        )
+        too_long = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"SLURM_JOB_TIME_LIMIT": ""},
+        )
+        self.assertEqual(too_long.returncode, 2)
+        self.assertIn("above the 30-minute ceiling", too_long.stderr)
+
     def test_a_cell_is_raw_only_by_default(self):
         result = self.run_worker(
             "--cell", "overhead_smoke", extra_env={"BENCHMARK_RAW_ONLY": ""},
@@ -940,6 +1251,90 @@ sleep 0.01
             self.assertIn(runner, cells, runner)
             self.assertEqual(cells[runner], set(args.split()), runner)
         self.assertEqual(fallback["run_cpu_fft.sh"], "1 4")
+
+    def test_cell_stages_raw_output_in_bench_ram_and_keeps_checkout_clean(self):
+        bench_ram = self.tmp / "bench-ram"
+        bench_ram.mkdir()
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"EVO2_BENCH_RAM_ROOT": str(bench_ram), "SLURM_JOB_ID": "9001"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        runs = (self.worker_run_dir / "cells/overhead_smoke.runs").read_text(
+            encoding="utf-8").splitlines()
+        self.assertEqual(len(runs), 1)
+        expected_prefix = str(bench_ram / "9001/data/results/evo2-zen5-16c/cpu/overhead_smoke/")
+        self.assertTrue(runs[0].startswith(expected_prefix), runs[0])
+        self.assertTrue((Path(runs[0]) / "run.yaml").is_file())
+        # Checkout symlink is cleaned up on exit so raw data never stays in the checkout.
+        self.assertFalse((self.repo / "data/results/evo2-zen5-16c").exists())
+        self.assertFalse((self.repo / "data/results/evo2-zen5-16c").is_symlink())
+
+    def path_without_julia(self) -> str:
+        """A PATH with the shell's coreutils but no julia anywhere on it.
+
+        The worker and the shell need the host's `/usr/bin`/`/bin` tools, so this
+        symlinks them into a scratch directory, dropping every `julia*` entry. A
+        host-installed julia (GitHub runners install one) is therefore not
+        reachable through PATH and the `$HOME/opt/julia-*/bin` fallback is the
+        only candidate left.
+        """
+        filtered = getattr(self, "_filtered_sys", None)
+        if filtered is None:
+            filtered = self.tmp / "sysbin"
+            filtered.mkdir()
+            for sys_dir in ("/usr/bin", "/bin"):
+                if not os.path.isdir(sys_dir):
+                    continue
+                for name in os.listdir(sys_dir):
+                    if name.startswith("julia"):
+                        continue
+                    target = filtered / name
+                    if not target.exists() and not target.is_symlink():
+                        target.symlink_to(Path(sys_dir) / name)
+            self._filtered_sys = filtered
+        return f"{self.bin}:{filtered}"
+
+    def test_worker_discovers_julia_in_home_opt(self):
+        (self.bin / "julia").unlink()
+        # `--discover-tools` resolves PATH and $HOME/opt and exits before the
+        # checkout build, `uv sync`, or `julia --project=. -e 'import Pkg;
+        # Pkg.instantiate()'`: discovery reads the filesystem and never starts
+        # julia, so no julia a CI host exposes can compile here.
+        opt_julia_bin = self.tmp / "home/opt/julia-1.13.4/bin"
+        opt_julia_bin.mkdir(parents=True)
+        write_executable(
+            opt_julia_bin / "julia",
+            '#!/usr/bin/env bash\nprintf \'opt-julia %s\\n\' "$*" >> "$TOOLS_LOG"\nexit 0\n',
+        )
+        # A second, older tarball install: `sort -V` must pick the newest one.
+        older_julia_bin = self.tmp / "home/opt/julia-1.9.4/bin"
+        older_julia_bin.mkdir(parents=True)
+        write_executable(older_julia_bin / "julia", "#!/usr/bin/env bash\nexit 0\n")
+        result = self.run_worker("--discover-tools", extra_env={"PATH": self.path_without_julia()})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = result.stdout.splitlines()
+        self.assertIn(f"julia_bin={opt_julia_bin}", lines)
+        self.assertIn(f"julia={opt_julia_bin / 'julia'}", lines)
+        # The fake julia was found, not run: discovery has no side effects.
+        self.assertFalse(self.tools_log.exists())
+
+    def test_worker_keeps_a_julia_already_on_path(self):
+        # A julia on PATH wins over the $HOME/opt tarball installs.
+        opt_julia_bin = self.tmp / "home/opt/julia-1.13.4/bin"
+        opt_julia_bin.mkdir(parents=True)
+        write_executable(opt_julia_bin / "julia", "#!/usr/bin/env bash\nexit 0\n")
+        result = self.run_worker("--discover-tools")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(f"julia_bin={self.bin}", result.stdout.splitlines())
+        # Even a julia that PATH does reach is only reported, never executed.
+        self.assertFalse(self.tools_log.exists())
+
+    def test_worker_reports_a_missing_julia_without_failing_discovery(self):
+        (self.bin / "julia").unlink()
+        result = self.run_worker("--discover-tools", extra_env={"PATH": self.path_without_julia()})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ["julia_bin=", "julia="])
 
 
 def _hhmmss(value: str) -> int:

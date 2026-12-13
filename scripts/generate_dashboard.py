@@ -86,6 +86,16 @@ MAINTAINED: set[tuple[str, str]] = {
     ("ryzen-9955hx-cpu", "cpu/small_work"),
     ("ryzen-9955hx-cpu", "cpu/session_matrix"),
     ("ryzen-9955hx-cpu", "cpu/fft"),
+    ("evo2-zen5-16c", "cpu/einsum"),
+    ("evo2-zen5-16c", "cpu/cpu_ops"),
+    ("evo2-zen5-16c", "cpu/public_api"),
+    ("evo2-zen5-16c", "cpu/linalg_jvp_vjp"),
+    ("evo2-zen5-16c", "cpu/permutation"),
+    ("evo2-zen5-16c", "cpu/perf_issues"),
+    ("evo2-zen5-16c", "cpu/overhead_smoke"),
+    ("evo2-zen5-16c", "cpu/small_work"),
+    ("evo2-zen5-16c", "cpu/session_matrix"),
+    ("evo2-zen5-16c", "cpu/fft"),
     ("nvidia-gpu", "gpu/dense"),
     ("nvidia-gpu", "gpu/einsum"),
     ("nvidia-gpu", "gpu/tensornetwork"),
@@ -109,8 +119,8 @@ MAINTAINED: set[tuple[str, str]] = {
 
 PROFILE_ORDER = [
     "nvidia-gpu",
-    "ryzen-9955hx-cpu",
     "evo2-zen5-16c",
+    "ryzen-9955hx-cpu",
     "zen5-cpu",
     "zen2-cpu",
     "mac-cpu",
@@ -156,6 +166,7 @@ PROFILE_FAMILY = {
     "mac-cpu": "cpu",
     "amd-cpu": "cpu",
     "zen5-cpu": "cpu",
+    "ryzen-9955hx-cpu": "cpu",
     "evo2-zen5-16c": "cpu",
 }
 # Hardware labels for the GPU and legacy profiles, which have no toolkit profile.

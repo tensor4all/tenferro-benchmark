@@ -2,27 +2,30 @@
 #SBATCH --partition=bench
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=32
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=29000M
 #SBATCH --exclusive
 #SBATCH --time=12:00:00
 #SBATCH --job-name=tenferro-evo2-cpu
 #SBATCH --output=tenferro-evo2-cpu.%j.log
 #
 # Slurm batch collector for tenferro-benchmark CPU suites on evo2
-# (AMD Ryzen AI MAX+ 395, 16 physical / 32 logical threads, SMT2, profile
-# `evo2-zen5-16c`).
+# (AMD Ryzen AI MAX+ 395, 16 physical cores; owner-configured with SMT off,
+# boost off, and 3.0 GHz cap, profile `evo2-zen5-16c`).
 #
 # Modelled on colmat-benchmark's scripts/ohtaka-fat/run.sbatch:
 #   - One job reserves the whole evo2 node exclusively on partition `bench`
-#     with Slurm cgroup CPU allocation. The header directives below are the
-#     single-job fallback; `submit_cells.sh` overrides `--partition`,
-#     `--time`, `--job-name` and `--output` on the sbatch command line for each
-#     cell (a cell of at most 30 declared minutes goes to `perf`).
+#     (16 CPUs / 29000 MB) with Slurm cgroup CPU allocation. The header
+#     directives below are the single-job fallback; `submit_cells.sh` overrides
+#     `--partition`, `--time`, `--job-name` and `--output` on the sbatch
+#     command line for each cell (a cell of at most 30 declared minutes goes to
+#     `perf`).
 #   - No worker or resident daemon runs on evo2. A worker on `evo` submits
-#     the job and waits for completion in two commands:
+#     the job and waits for completion via squeue/scontrol (sacct is absent on
+#     evo2):
 #
-#       job_id=$(ssh evo2 "sbatch --parsable --chdir=/path/to/tenferro-benchmark scripts/evo2/run.sbatch")
-#       ssh evo2 "until sacct -j ${job_id} -X -n -o State | grep -Eq 'COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL'; do sleep 60; done; sacct -j ${job_id} --format=JobID,JobName,Partition,AllocCPUS,State,ExitCode,Elapsed -X"
+#       job_id=$(ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 "sbatch --parsable --chdir=/path/to/tenferro-benchmark scripts/evo2/run.sbatch")
+#       ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 "until scontrol show job -o ${job_id} | grep -Eq 'JobState=(COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL)'; do sleep 60; done; scontrol show job -o ${job_id}"
 #
 #   - All checkout sync and Cargo/Python/Julia builds run inside this Slurm
 #     allocation, before the idle check and before any timing starts.
@@ -83,6 +86,10 @@
 #                              allocation's `SLURM_JOB_TIME_LIMIT` minus 5 min,
 #                              so it fires before Slurm's TIMEOUT; 3600 when
 #                              the limit is unknown)
+#   EVO2_BENCH_RAM_ROOT        tmpfs root for raw cell output (default:
+#                              /bench-ram); when writable in raw-only cell mode,
+#                              output lands under $EVO2_BENCH_RAM_ROOT/$SLURM_JOB_ID/
+#                              and the checkout stays clean. Set empty to disable.
 set -euo pipefail
 
 EVO2_PERF_MAX_MINUTES="${EVO2_PERF_MAX_MINUTES:-30}"
@@ -101,7 +108,7 @@ read_cpus_allowed_list() {
 verify_evo2_host() {
     local model
     model="$(grep -m1 'model name' "$EVO2_PROC_CPUINFO" 2>/dev/null || true)"
-    if [[ -z "$model" ]] || ! grep -Eq "$EXPECTED_CPU_PATTERN" <<< "$model"; then
+    if [[ -z "$model" ]] || ! grep -Eqi "$EXPECTED_CPU_PATTERN" <<< "$model"; then
         echo "ERROR: refusing to run on unexpected host CPU: ${model:-unavailable} (expected $EXPECTED_CPU_PATTERN)" >&2
         return 2
     fi
@@ -341,10 +348,31 @@ assert_cell_partition() {   # <partition> <cell> <budget minutes>
     return 0
 }
 
+resolve_slurm_time_limit() {
+    if [[ -n "${SLURM_JOB_TIME_LIMIT:-}" ]]; then
+        printf '%s\n' "$SLURM_JOB_TIME_LIMIT"
+        return 0
+    fi
+    if [[ -n "${SLURM_JOB_ID:-}" ]] && command -v scontrol >/dev/null 2>&1; then
+        local sc_out token
+        sc_out="$(scontrol show job -o "$SLURM_JOB_ID" 2>/dev/null || true)"
+        for token in $sc_out; do
+            if [[ "$token" == TimeLimit=* ]]; then
+                local val="${token#TimeLimit=}"
+                if [[ -n "$val" && "$val" != "UNLIMITED" ]]; then
+                    printf '%s\n' "$val"
+                    return 0
+                fi
+            fi
+        done
+    fi
+    return 1
+}
+
 assert_perf_allocation_time() {   # <partition>
-    local partition="$1" limit seconds
+    local partition="$1" limit="" seconds
     [[ "$partition" == "perf" ]] || return 0
-    limit="${SLURM_JOB_TIME_LIMIT:-}"
+    limit="$(resolve_slurm_time_limit || true)"
     if [[ -z "$limit" ]]; then
         echo "ERROR: SLURM_JOB_TIME_LIMIT is unset on partition perf; cannot verify the ${EVO2_PERF_MAX_MINUTES}-minute ceiling" >&2
         return 2
@@ -431,13 +459,57 @@ run_cell() {   # <cell> <group> <marker> [thread counts...]
     esac
 }
 
+prepend_user_tool_bins() {
+    # Non-login Slurm shells may omit user-local Rust/Julia/uv bin directories.
+    local dir
+    for dir in "$HOME/.cargo/bin" "$HOME/.juliaup/bin" "$HOME/.local/bin"; do
+        if [[ -d "$dir" && ":$PATH:" != *":$dir:"* ]]; then
+            export PATH="$dir:$PATH"
+        fi
+    done
+}
+
+julia_bin_dir() {
+    # The directory a julia installation lives in: whatever PATH already
+    # resolves, else the newest `$HOME/opt/julia-*/bin` tarball install. The
+    # lookup only reads PATH and the filesystem and never starts julia, so
+    # `--discover-tools` can exercise it offline without a Julia/Pkg compile.
+    local -a opt_julias=()
+    if command -v julia >/dev/null 2>&1; then
+        dirname "$(command -v julia)"
+        return 0
+    fi
+    shopt -s nullglob
+    opt_julias=("$HOME"/opt/julia-*/bin)
+    shopt -u nullglob
+    (( ${#opt_julias[@]} > 0 )) || return 1
+    printf '%s\n' "${opt_julias[@]}" | sort -V | tail -n 1
+}
+
+discover_julia_bin() {
+    # Prepend `julia_bin_dir` when PATH does not reach julia yet, so the
+    # required-tool check below and the build step agree on one julia, and
+    # print the julia that is now on PATH. Never starts julia.
+    local dir
+    dir="$(julia_bin_dir || true)"
+    [[ -n "$dir" ]] || return 1
+    if [[ ":$PATH:" != *":$dir:"* ]]; then
+        export PATH="$dir:$PATH"
+    fi
+    command -v julia
+}
+
 usage() {
     cat <<'EOF'
-usage: scripts/evo2/run.sbatch [--cell <cell>] [--list-cells] [<mode>]
+usage: scripts/evo2/run.sbatch [--cell <cell>] [--list-cells] [--discover-tools] [<mode>]
 
   --cell <cell>   run one cell of the weekly evo2-zen5-16c set (one Slurm job)
   --list-cells    print the cell table (id, group, threads, suites, budget
                   minutes) and exit; works outside Slurm
+  --discover-tools
+                  resolve the user tool directories and the julia installation
+                  (`julia_bin=`, `julia=`), then exit; works outside Slurm and
+                  never starts julia
   <mode>          the single-job fallback: all|main|public_api|perf_issues|
                   permutation|fft|session_matrix|small_work|overhead_smoke
                   (default: all)
@@ -450,6 +522,7 @@ EOF
 
 main() {
     local cell="" mode="" arg
+    local discover_tools=0
     local -a positional=()
 
     while (( $# > 0 )); do
@@ -464,6 +537,7 @@ main() {
                 ;;
             --cell=*) cell="${1#*=}"; shift ;;
             --list-cells) evo2_cells_tsv; return 0 ;;
+            --discover-tools) discover_tools=1; shift ;;
             -h|--help) usage; return 0 ;;
             --) shift; positional+=("$@"); break ;;
             -*) echo "ERROR: unknown option '$1' (try --help)" >&2; exit 2 ;;
@@ -478,6 +552,20 @@ main() {
     if [[ -n "$cell" && -n "$mode" ]]; then
         echo "ERROR: pass either --cell <cell> or a mode, not both" >&2
         exit 2
+    fi
+    if (( discover_tools )); then
+        # Discovery only: report where the user tool directories and julia are
+        # without a Slurm allocation, a build or a `julia` process. The offline
+        # evo2 test drives the discovery through this path, so a julia that a
+        # host happens to expose is never started (no Pkg instantiate or
+        # precompile, no network).
+        local found_julia_bin="" found_julia=""
+        prepend_user_tool_bins
+        found_julia_bin="$(julia_bin_dir || true)"
+        found_julia="$(discover_julia_bin || true)"
+        printf 'julia_bin=%s\n' "$found_julia_bin"
+        printf 'julia=%s\n' "$found_julia"
+        return 0
     fi
 
     # Resolve the cell before touching the host: an unknown name fails cheaply,
@@ -510,13 +598,8 @@ main() {
     # must fail, so the ceiling is checked against Slurm's own time limit too.
     assert_perf_allocation_time "${SLURM_JOB_PARTITION:-unknown}" || exit 2
 
-    # Non-login Slurm shells may omit user-local Rust/Julia/uv bin directories.
-    local dir
-    for dir in "$HOME/.cargo/bin" "$HOME/.juliaup/bin" "$HOME/.local/bin"; do
-        if [[ -d "$dir" && ":$PATH:" != *":$dir:"* ]]; then
-            export PATH="$dir:$PATH"
-        fi
-    done
+    prepend_user_tool_bins
+    discover_julia_bin >/dev/null || true
 
     local project_dir="${EVO2_REPO_DIR:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
     cd "$project_dir"
@@ -562,8 +645,9 @@ main() {
     # (minus a 5-minute reserve) unless the caller set one explicitly.
     local build_timeout="${EVO2_BUILD_TIMEOUT_SECONDS:-}"
     if [[ -z "$build_timeout" ]]; then
-        local allocation_seconds
-        if allocation_seconds="$(time_limit_seconds "${SLURM_JOB_TIME_LIMIT:-}")" \
+        local resolved_limit="" allocation_seconds
+        resolved_limit="$(resolve_slurm_time_limit || true)"
+        if [[ -n "$resolved_limit" ]] && allocation_seconds="$(time_limit_seconds "$resolved_limit")" \
             && (( allocation_seconds > 300 )); then
             build_timeout=$(( allocation_seconds - 300 ))
         else
@@ -616,9 +700,45 @@ main() {
         read -r -a public_api_thread_list <<< "${EVO2_PUBLIC_API_THREADS:-4 8}"
     fi
 
+    local raw_only_default=0
+    [[ -n "$cell" ]] && raw_only_default=1
+    local effective_raw_only="${BENCHMARK_RAW_ONLY:-$raw_only_default}"
+
     local marker
     marker="$(mktemp)"
-    trap 'rm -f "${marker:-}"' EXIT
+    _EVO2_CLEANUP_MARKER="$marker"
+    _EVO2_CLEANUP_RESULTS_LINK=""
+    cleanup_evo2_job() {
+        rm -f "${_EVO2_CLEANUP_MARKER:-}"
+        if [[ -n "${_EVO2_CLEANUP_RESULTS_LINK:-}" && -L "$_EVO2_CLEANUP_RESULTS_LINK" ]]; then
+            rm -f "$_EVO2_CLEANUP_RESULTS_LINK"
+        fi
+    }
+    trap cleanup_evo2_job EXIT
+
+    local bench_ram_root="${EVO2_BENCH_RAM_ROOT-/bench-ram}"
+    local bench_ram_job_dir=""
+    if [[ -n "$cell" && "$effective_raw_only" == "1" && -n "$bench_ram_root" && -d "$bench_ram_root" && -w "$bench_ram_root" ]]; then
+        local profile_results_dir="$project_dir/data/results/$BENCHMARK_TARGET_PROFILE"
+        if [[ -L "$profile_results_dir" ]]; then
+            rm -f "$profile_results_dir"
+        elif [[ -d "$profile_results_dir" ]]; then
+            if [[ -z "$(find "$profile_results_dir" -type f -print -quit)" ]]; then
+                rm -rf "$profile_results_dir"
+            else
+                echo "ERROR: $profile_results_dir already contains files; refusing to stage cell output into $bench_ram_root/$SLURM_JOB_ID" >&2
+                exit 2
+            fi
+        elif [[ -e "$profile_results_dir" ]]; then
+            echo "ERROR: $profile_results_dir exists and is not a directory; refusing to stage into $bench_ram_root/$SLURM_JOB_ID" >&2
+            exit 2
+        fi
+        bench_ram_job_dir="$bench_ram_root/$SLURM_JOB_ID"
+        mkdir -p "$bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE" "$project_dir/data/results"
+        ln -s "$bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE" "$profile_results_dir"
+        _EVO2_CLEANUP_RESULTS_LINK="$profile_results_dir"
+        echo "bench_ram: $bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE"
+    fi
 
     local t0
     t0="$(date +%s)"
@@ -723,9 +843,13 @@ main() {
         # The list aggregate_cells.sh publishes from, so the pages are rendered
         # from every cell's runs at once instead of one cell at a time.
         local cell_runs_file="$EVO2_RUN_DIR/cells/$cell.runs"
+        local run_root="$project_dir"
+        if [[ -n "$bench_ram_job_dir" ]]; then
+            run_root="$bench_ram_job_dir"
+        fi
         if mkdir -p "$EVO2_RUN_DIR/cells" 2>/dev/null && : > "$cell_runs_file"; then
             for run in "${runs[@]}"; do
-                printf '%s/%s\n' "$project_dir" "$run" >> "$cell_runs_file"
+                printf '%s/%s\n' "$run_root" "$run" >> "$cell_runs_file"
             done
             echo "cell_runs: $cell_runs_file (${#runs[@]} run directories)"
         else
@@ -737,9 +861,7 @@ main() {
     # would replace a page with that cell's rows only. Raw-only is therefore the
     # safe default for a cell, and BENCHMARK_RAW_ONLY=0 is the explicit opt-in
     # (only correct when the cell really is the whole suite).
-    local raw_only_default=0
-    [[ -n "$cell" ]] && raw_only_default=1
-    if [[ "${BENCHMARK_RAW_ONLY:-$raw_only_default}" != "1" ]]; then
+    if [[ "$effective_raw_only" != "1" ]]; then
         uv run python scripts/publish_suite_runs.py "${runs[@]}"
     fi
 

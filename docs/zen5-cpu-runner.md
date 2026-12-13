@@ -1,21 +1,29 @@
 # The zen5-cpu self-hosted runner
 
-The HX 470 reports are historical. The active CPU profile is collected
-manually on the [Ryzen 9 9955HX](9955hx-cpu.md).
-`benchmark-weekly-zen5-cpu.yml` remains a manual-dispatch workflow for
-rerunning the historical HX 470 profile.
+The maintained CPU profile is **`evo2-zen5-16c`** (AMD Ryzen AI MAX+ 395 via
+Slurm; documented below). **`ryzen-9955hx-cpu`** ([Ryzen 9 9955HX](9955hx-cpu.md))
+is kept as an optional manual reference profile, and `zen5-cpu` (HX 470) remains
+historical. `benchmark-weekly-zen5-cpu.yml` remains a manual-dispatch workflow
+for rerunning the historical HX 470 profile.
 
 ## Collecting on evo2 via Slurm (`evo2-zen5-16c`)
 
-`evo2` (AMD Ryzen AI MAX+ 395, 16 physical / 32 logical threads, SMT2, profile
-`evo2-zen5-16c`) is a **Slurm-only measurement host** (single node, partitions
-`bench` for the long cells and `perf` for the ones under 30 minutes, one job
-owns the entire machine exclusively, cgroup CPU allocation).
+`evo2` (AMD Ryzen AI MAX+ 395, 16 physical cores; owner-configured for
+measurement with SMT off, boost off, and a 3.0 GHz `scaling_max_freq` cap,
+profile `evo2-zen5-16c`) is the maintained **Slurm-only measurement host**
+(single node, whole-node exclusive shape 16 CPU / 29000 MB, partitions `bench`
+for the default long cells with no time cap and `perf` for cells at most 30
+minutes, cgroup CPU allocation over CPUs 0–15).
 Do **not** install a GitHub Actions runner, worker slot, or any resident
 process on `evo2`, and do **not** build outside a Slurm allocation: checkout
 sync and Cargo/Python/Julia builds happen inside the job before the idle gate
-and before any timing starts. Do not submit anything until Slurm is installed
-on `evo2`; until then this directory is preparation and offline tests only.
+and before any timing starts.
+
+**Operator gates (not enforced by repo scripts):** Slurm must be installed and
+healthy on `evo2`, and the campaign r3 six-cell verification gate on `evo2`
+must be satisfied as an operator gate before treating `evo2-zen5-16c` numbers
+as a baseline — the repo scripts verify host CPU model, power state, idle
+allocation, and partition time limits, not the external r3 campaign gate.
 
 ### Per cell (default)
 
@@ -54,48 +62,64 @@ starts with `cpu/einsum` at 1T, so the default run pays the cold build on
 `bench`; a subset that starts with a `perf` cell is paid for the same way.
 
 A worker on `evo` (the submitting host) runs the three steps in order; the
-jobs run on `evo2` over ssh, so nothing stays resident there:
+jobs run on `evo2` over ssh (`BatchMode=yes`, `ConnectTimeout=10`), so nothing
+stays resident there:
 
 ```bash
-export EVO2_SSH=evo2                                # sbatch/sacct go over ssh
-export EVO2_REPO_DIR=/path/on/evo2/tenferro-benchmark
-scripts/evo2/submit_cells.sh                       # submit; prints the run dir
-scripts/evo2/wait_cells.sh <run-dir>               # wait; one line per cell
-scripts/evo2/aggregate_cells.sh <run-dir>          # render the pages once
+export EVO2_SSH=evo2                                # sbatch/squeue/scontrol/fetch go over ssh
+export EVO2_REPO_DIR=/home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark
+export EVO2_REMOTE_WORKER="$EVO2_REPO_DIR/scripts/evo2/run.sbatch"
+export EVO2_REMOTE_RUN_DIR=/home/shinaoka/work/tenferro-evo2-0.12/run-<UTC>
+scripts/evo2/submit_cells.sh --run-dir /tmp/evo2-run-<UTC>  # submit; prints the run dir
+scripts/evo2/wait_cells.sh /tmp/evo2-run-<UTC>              # wait; one line per cell
+scripts/evo2/aggregate_cells.sh /tmp/evo2-run-<UTC>         # fetch remote runs and render pages once
 ```
 
 The driver reads the cell table from the local `EVO2_WORKER` and submits
-`EVO2_REMOTE_WORKER` (default: the same path). Set `EVO2_REMOTE_WORKER` when
-the checkout is not at the same path on both hosts. The run dir must be on a
-filesystem both the driver and the compute node see, because each job writes
-its run list there. `EVO2_WORKER`, `EVO2_REMOTE_WORKER` and `EVO2_JOB_PREFIX`
+`EVO2_REMOTE_WORKER` (default: the same path). Set `EVO2_REMOTE_WORKER` and
+`EVO2_REPO_DIR` when the checkout is not at the same path on both hosts, and
+`EVO2_REMOTE_RUN_DIR` when the submitting host and compute node do not share a
+filesystem (keeping raw measurement data under `/home/shinaoka/work/` on `evo2`
+rather than on the submitting slot). When `EVO2_SSH` is set, `submit_cells.sh`
+runs a remote pre-flight (`command -v sbatch`) before submitting any cell, and
+`aggregate_cells.sh` reads `cells/<cell>.runs` from `EVO2_REMOTE_RUN_DIR` over
+SSH, copies each recorded `data/results/...` directory into the local checkout,
+and publishes once from those local paths. When `EVO2_SSH` is unset,
+`aggregate_cells.sh` enforces that every run directory listed in
+`cells/<cell>.runs` exists inside the local checkout (shared-path requirement).
+`EVO2_WORKER`, `EVO2_REMOTE_WORKER` and `EVO2_JOB_PREFIX`
 are also what makes the driver runner-independent: a zen5 batch file that
 prints the same five-column `--list-cells` table uses the same driver,
 manifest and skip logic, with no evo2-specific branch in the driver.
 
 `submit_cells.sh` submits one `sbatch --parsable` per cell (`--exclusive`,
-`--nodes=1 --ntasks=1 --cpus-per-task=32`, `--chdir=<repo>`, the worker as
-`--cell <id>`), into a run dir `$HOME/evo2-runs/<UTC timestamp>` unless
-`--run-dir` is given. The driver passes
-`EVO2_RUN_DIR` and `EVO2_REPO_DIR`, so the job uses this checkout even when the
-driver runs from another directory. It writes `manifest.tsv` (cell, job id,
-partition, time limit, budget) and `cells.tsv` (the table the run used) and
-validates every cell before submitting anything, so a bad table never leaves a
-half-submitted run behind. Re-running it on the same run dir submits only the
-cells the manifest does not list yet. `--list` shows the partition and time
-limit per cell without submitting (the first cell of a fresh run may move to
-`bench` for the cold-build allowance described above), `--dry-run` prints the
-`sbatch` commands, and `--cells a,b` submits a subset.
+`--nodes=1 --ntasks=1 --cpus-per-task=16 --mem=29000M`, `--chdir=<repo>`, the
+worker as `--cell <id>`), into a run dir `$HOME/evo2-runs/<UTC timestamp>`
+unless `--run-dir` is given. The driver passes `EVO2_RUN_DIR` (using
+`EVO2_REMOTE_RUN_DIR` when set) and `EVO2_REPO_DIR`, so the job uses this
+checkout even when the driver runs from another directory. It writes
+`manifest.tsv` (cell, job id, partition, time limit, budget) and `cells.tsv`
+(the table the run used) and validates every cell (and remote `sbatch`
+availability when `EVO2_SSH` is set) before submitting anything, so a bad table
+or missing `sbatch` never leaves a half-submitted run behind. Re-running it on
+the same run dir submits only the cells the manifest does not list yet.
+`--list` shows the effective partition and time limit per cell without
+submitting, including the first cell's cold-build allowance and any relocation
+from `perf` to `bench` on a fresh run; `--dry-run` prints the `sbatch`
+commands, and `--cells a,b` submits a subset.
 
-`wait_cells.sh` polls
-`sacct -j <ids> -X -n -P -o JobID,State,ExitCode,Elapsed` until every cell is in
-a terminal state and prints one line per cell in manifest order
-(`cell=… job=… state=… exit=… elapsed=… result=ok|fail|pending`). It exits
-non-zero when any cell failed or timed out, and re-running it prints the same
+`evo2` does not install `sacct`, so `wait_cells.sh` polls `squeue -h -j <ids>
+-o %i,%T,%M` for active jobs, inspects finished jobs with `scontrol show job -o
+<id>` (retained 24 hours after completion), and falls back to
+`/var/log/slurm/jobcomp.log` (`EVO2_JOBCOMP_LOG`) when a job has aged out of
+`scontrol`. It prints one line per cell in manifest order
+(`cell=… job=… state=… exit=… elapsed=… result=ok|fail|pending`) and exits
+non-zero when any cell failed or timed out; re-running it prints the same
 table and the same verdict, so it is safe to call again after a disconnect. A
-pending job that disappears from `sacct` (or never appears) is failed after
-`EVO2_WAIT_MAX_MISSES` consecutive poll(s) (default 3) instead of waiting
-forever. `--once` polls once, `--timeout SECONDS` bounds the wait,
+pending job that disappears from `squeue`, `scontrol`, and `jobcomp.log` (or
+never appears) is failed after `EVO2_WAIT_MAX_MISSES` consecutive poll(s)
+(default 3) instead of waiting forever, while transport or Slurm query errors
+fail closed (exit 2). `--once` polls once, `--timeout SECONDS` bounds the wait,
 `--interval` sets the poll period.
 
 Each cell job records the run directories it produced in
@@ -125,8 +149,8 @@ A worker on `evo` submits the batch job and waits for completion with two
 commands:
 
 ```bash
-job_id=$(ssh evo2 "sbatch --parsable --chdir=<evo2-repo-path> scripts/evo2/run.sbatch")
-ssh evo2 "until sacct -j ${job_id} -X -n -o State | grep -Eq 'COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL'; do sleep 60; done; sacct -j ${job_id} --format=JobID,JobName,Partition,AllocCPUS,State,ExitCode,Elapsed -X"
+job_id=$(ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 "sbatch --parsable --chdir=<evo2-repo-path> scripts/evo2/run.sbatch")
+ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 "until scontrol show job -o ${job_id} | grep -Eq 'JobState=(COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL)'; do sleep 60; done; scontrol show job -o ${job_id}"
 ```
 
 `scripts/evo2/run.sbatch` refuses to run outside Slurm, checks the CPU model

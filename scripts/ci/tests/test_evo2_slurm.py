@@ -45,11 +45,18 @@ def make_fake_sysfs(root: Path, *, boost: str | None = "0", freq: str = "3000000
 
 
 class Evo2ProfileContractTest(unittest.TestCase):
-    def test_profile_is_optional_and_keeps_hx470_history(self):
+    def test_profile_is_maintained_and_keeps_9955hx_and_hx470(self):
         doc = yaml.safe_load(PROFILES.read_text(encoding="utf-8"))
-        self.assertEqual(doc["maintained"], ["ryzen-9955hx-cpu"])
-        self.assertIn("evo2-zen5-16c", doc["optional"])
+        self.assertEqual(doc["maintained"], ["evo2-zen5-16c"])
+        self.assertIn("ryzen-9955hx-cpu", doc["optional"])
         self.assertIn("zen5-cpu", doc["optional"])
+
+    def test_runner_docs_name_r3_operator_gate_and_manual_9955hx_reference(self):
+        doc_text = (ROOT / "docs/zen5-cpu-runner.md").read_text(encoding="utf-8")
+        self.assertIn("r3 six-cell", doc_text)
+        self.assertIn("operator gate", doc_text)
+        self.assertIn("ryzen-9955hx-cpu", doc_text)
+        self.assertIn("manual reference", doc_text)
 
     def test_shared_profile_and_dashboard_label(self):
         from campaign_toolkit.descriptor import shared_profile
@@ -120,7 +127,8 @@ class Evo2SbatchScriptTest(unittest.TestCase):
             "#SBATCH --partition=bench",
             "#SBATCH --nodes=1",
             "#SBATCH --ntasks=1",
-            "#SBATCH --cpus-per-task=32",
+            "#SBATCH --cpus-per-task=16",
+            "#SBATCH --mem=29000M",
             "#SBATCH --exclusive",
         ):
             self.assertIn(directive, self.text)
@@ -158,6 +166,10 @@ class Evo2SbatchScriptTest(unittest.TestCase):
             cpuinfo.write_text("model name\t: AMD Ryzen AI MAX+ 395 w/ Radeon 8060S\n")
             ok = self._run_helper("verify_evo2_host", {"PATH": "/usr/bin:/bin", "EVO2_PROC_CPUINFO": str(cpuinfo)})
             self.assertEqual(ok.returncode, 0, ok.stderr)
+
+            cpuinfo.write_text("model name\t: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S\n")
+            ok_upper = self._run_helper("verify_evo2_host", {"PATH": "/usr/bin:/bin", "EVO2_PROC_CPUINFO": str(cpuinfo)})
+            self.assertEqual(ok_upper.returncode, 0, ok_upper.stderr)
 
             cpuinfo.write_text("model name\t: AMD Ryzen AI 9 HX 470 w/ Radeon 890M\n")
             bad = self._run_helper("verify_evo2_host", {"PATH": "/usr/bin:/bin", "EVO2_PROC_CPUINFO": str(cpuinfo)})
@@ -443,6 +455,76 @@ class Evo2SbatchScriptTest(unittest.TestCase):
             )
             self.assertEqual(res.returncode, 2)
             self.assertIn("fewer than the 32 of the whole node", res.stderr)
+
+    def test_allocated_placement_tracks_online_node_width_without_weakening_guard(self):
+        script = (
+            "set -euo pipefail\n"
+            f'source "{ROOT / "scripts/cpu_pinning.sh"}"\n'
+            "apply_cpu_affinity 4\n"
+            'printf "measured=%s\\n" "$BENCHMARK_MEASURED_CPUS"\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # SMT-off whole node (online=0-15): 0-15 passes, 0-7 is refused.
+            sysfs_16 = root / "sysfs16"
+            sysfs_16.mkdir()
+            (sysfs_16 / "online").write_text("0-15\n", encoding="utf-8")
+            status_16 = root / "status16"
+            status_16.write_text("Name:\tbash\nCpus_allowed_list:\t0-15\n", encoding="utf-8")
+            status_8 = root / "status8"
+            status_8.write_text("Name:\tbash\nCpus_allowed_list:\t0-7\n", encoding="utf-8")
+
+            ok = subprocess.run(
+                ["bash", "-c", script],
+                env={
+                    "PATH": "/usr/bin:/bin",
+                    "BENCHMARK_TARGET_PROFILE": "evo2-zen5-16c",
+                    "PINNED_PLACEMENT": "allocated",
+                    "SLURM_JOB_ID": "1",
+                    "BENCHMARK_PROC_STATUS": str(status_16),
+                    "BENCHMARK_SYSFS_CPU": str(sysfs_16),
+                },
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertIn("measured=0-15", ok.stdout)
+
+            narrow_16 = subprocess.run(
+                ["bash", "-c", script],
+                env={
+                    "PATH": "/usr/bin:/bin",
+                    "BENCHMARK_TARGET_PROFILE": "evo2-zen5-16c",
+                    "PINNED_PLACEMENT": "allocated",
+                    "SLURM_JOB_ID": "1",
+                    "BENCHMARK_PROC_STATUS": str(status_8),
+                    "BENCHMARK_SYSFS_CPU": str(sysfs_16),
+                },
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(narrow_16.returncode, 2)
+            self.assertIn("fewer than the 16 of the whole node", narrow_16.stderr)
+
+            # SMT-on node (online=0-31): 0-15 is narrower than the whole node and stays refused.
+            sysfs_32 = root / "sysfs32"
+            sysfs_32.mkdir()
+            (sysfs_32 / "online").write_text("0-31\n", encoding="utf-8")
+            narrow_32 = subprocess.run(
+                ["bash", "-c", script],
+                env={
+                    "PATH": "/usr/bin:/bin",
+                    "BENCHMARK_TARGET_PROFILE": "evo2-zen5-16c",
+                    "PINNED_PLACEMENT": "allocated",
+                    "SLURM_JOB_ID": "1",
+                    "BENCHMARK_PROC_STATUS": str(status_16),
+                    "BENCHMARK_SYSFS_CPU": str(sysfs_32),
+                },
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(narrow_32.returncode, 2)
+            self.assertIn("fewer than the 32 of the whole node", narrow_32.stderr)
 
     def test_wait_for_idle_allocation_retries_and_exits_75_when_busy(self):
         env = {

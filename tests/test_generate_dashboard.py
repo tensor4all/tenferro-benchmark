@@ -192,36 +192,36 @@ class DashboardTests(unittest.TestCase):
         )
 
     def test_latest_generation_only_is_published_and_linked(self):
-        # The default publication covers ryzen-9955hx-cpu and nvidia-gpu; the legacy
-        # mac-cpu/amd-cpu reports are neither generated nor linked.
-        for legacy in ("amd-cpu", "mac-cpu", "zen5-cpu"):
+        # The default publication covers evo2-zen5-16c and nvidia-gpu; older and
+        # manual reference profiles are neither generated nor linked.
+        for legacy in ("amd-cpu", "mac-cpu", "zen5-cpu", "ryzen-9955hx-cpu"):
             (self.result / legacy / "cpu").mkdir(parents=True, exist_ok=True)
             (self.result / legacy / "cpu" / "cpu_ops.md").write_text("# old\n")
         output = self.root / "site"
         self.assertEqual(self.generate(output, dashboard.LATEST_PROFILES), 0)
         pages = "".join(path.read_text() for path in output.rglob("*.html"))
-        for legacy in ("amd-cpu", "mac-cpu", "mac-gpu", "zen5-cpu"):
+        for legacy in ("amd-cpu", "mac-cpu", "mac-gpu", "zen5-cpu", "ryzen-9955hx-cpu"):
             self.assertNotIn(legacy, pages)
             self.assertFalse((output / legacy).exists(), legacy)
         self.assertTrue((output / "nvidia-gpu/gpu/dense.html").exists())
         index = (output / "index.html").read_text()
         self.assertIn('href="gpu/index.html"', index)
-        # ryzen-9955hx-cpu has no committed report yet: an unlinked placeholder, not an old CPU page.
+        # evo2-zen5-16c has no committed report yet: an unlinked placeholder, not an old CPU page.
         self.assertNotIn('href="cpu/index.html"', index)
         self.assertIn("no results published yet", index)
-        self.assertIn("ryzen-9955hx-cpu", index)
+        self.assertIn("evo2-zen5-16c", index)
 
-    def test_9955hx_cpu_report_gets_the_cpu_family_page(self):
-        (self.result / "ryzen-9955hx-cpu" / "cpu").mkdir(parents=True)
-        (self.result / "ryzen-9955hx-cpu" / "cpu" / "einsum.md").write_text("# einsum\n")
+    def test_evo2_cpu_report_gets_the_cpu_family_page(self):
+        (self.result / "evo2-zen5-16c" / "cpu").mkdir(parents=True)
+        (self.result / "evo2-zen5-16c" / "cpu" / "einsum.md").write_text("# einsum\n")
         output = self.root / "site"
         self.assertEqual(self.generate(output, dashboard.LATEST_PROFILES), 0)
         index = (output / "index.html").read_text()
         self.assertIn('href="cpu/index.html"', index)
-        self.assertIn("AMD Ryzen 9 9955HX", (output / "cpu/index.html").read_text())
-        self.assertTrue((output / "ryzen-9955hx-cpu/cpu/einsum.html").exists())
+        self.assertIn("AMD Ryzen AI MAX+ 395", (output / "cpu/index.html").read_text())
+        self.assertTrue((output / "evo2-zen5-16c/cpu/einsum.html").exists())
 
-    def test_9955hx_cpu_latency_suites_count_as_latency_cases(self):
+    def test_evo2_cpu_latency_suites_count_as_latency_cases(self):
         # The per-call suites declare `regime: latency`; their maintained pages
         # must show up as latency cases on the CPU family card, never as compute.
         suites = {
@@ -231,7 +231,7 @@ class DashboardTests(unittest.TestCase):
         }
         cpu_benchmarks = self.root / "benchmarks" / "cpu"
         cpu_benchmarks.mkdir(parents=True)
-        current_cpu = self.result / "ryzen-9955hx-cpu" / "cpu"
+        current_cpu = self.result / "evo2-zen5-16c" / "cpu"
         current_cpu.mkdir(parents=True)
         for suite_id, cases in suites.items():
             stem = suite_id.split("/", 1)[1]
@@ -260,10 +260,10 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("0 compute cases", card)
         self.assertIn("3 latency cases", card)
         for suite in suites:
-            self.assertTrue((output / "ryzen-9955hx-cpu" / f"{suite}.html").exists(), suite)
+            self.assertTrue((output / "evo2-zen5-16c" / f"{suite}.html").exists(), suite)
 
     def test_library_profile_supplies_labels_and_latest_profiles(self):
-        self.assertEqual(dashboard.LATEST_PROFILES, ("ryzen-9955hx-cpu", "nvidia-gpu"))
+        self.assertEqual(dashboard.LATEST_PROFILES, ("evo2-zen5-16c", "nvidia-gpu"))
         self.assertEqual(dashboard.profile_label("ryzen-9955hx-cpu"), "AMD Ryzen 9 9955HX")
         self.assertEqual(dashboard.profile_label("evo2-zen5-16c"), "AMD Ryzen AI MAX+ 395")
         self.assertEqual(dashboard.profile_label("zen5-cpu"), "AMD Ryzen AI 9 HX 470")

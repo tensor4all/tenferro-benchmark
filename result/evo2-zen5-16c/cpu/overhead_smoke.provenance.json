@@ -1,0 +1,18 @@
+{
+  "collected_at": "2026-12-12T04:04:49Z",
+  "files": {
+    "result/evo2-zen5-16c/cpu/overhead_smoke.md": "042f671c4155fd2135ec34b8fa7e117b126009a88a1e9a6f5bfa9f8dcbbdbd7c",
+    "result/evo2-zen5-16c/cpu/overhead_smoke.summary.json": "a65d5e2a1bcfb69db5788623d4022aca35129763d0ba95512062808d24504d6b"
+  },
+  "hardware": {
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "host": "EVO-X2",
+    "threads": [
+      1
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/overhead_smoke",
+  "target_profile": "evo2-zen5-16c",
+  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+}

@@ -35,9 +35,11 @@ class Zen5WeeklyWorkflowTest(unittest.TestCase):
         self.job = self.doc['jobs']['zen5-cpu']
         self.run = '\n'.join(step.get('run', '') for step in self.job['steps'])
 
-    def test_current_profile_uses_manual_9955hx_collection(self):
-        maintained = yaml.safe_load((ROOT / 'benchmarks/profiles.yaml').read_text())['maintained']
-        self.assertEqual(maintained, ['ryzen-9955hx-cpu'])
+    def test_current_profile_is_evo2_and_hx470_stays_manual(self):
+        doc = yaml.safe_load((ROOT / 'benchmarks/profiles.yaml').read_text())
+        self.assertEqual(doc['maintained'], ['evo2-zen5-16c'])
+        self.assertIn('ryzen-9955hx-cpu', doc['optional'])
+        self.assertIn('zen5-cpu', doc['optional'])
         self.assertNotIn('schedule', self.doc['on'])
         self.assertEqual(self.job['env']['BENCHMARK_TARGET_PROFILE'], 'zen5-cpu')
 

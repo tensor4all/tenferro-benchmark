@@ -12,10 +12,12 @@
 #     falls below the declared budget, and a cell without a usable declared
 #     budget is refused rather than guessed.
 #   - one `sbatch --parsable --chdir=<repo> scripts/evo2/run.sbatch --cell <id>`
-#     per cell, with `--exclusive`, one node, one task and 32 CPUs so the
-#     allocation is the whole node whichever partition the cell lands on. The
-#     job is given EVO2_RUN_DIR and EVO2_REPO_DIR, so it records into this run
-#     dir and uses this checkout even when the driver runs elsewhere.
+#     per cell, with `--exclusive`, one node, one task, 16 CPUs and 29000M
+#     memory (matching evo2's whole-node Slurm shape; overridable via
+#     EVO2_CPUS_PER_TASK and EVO2_MEM) so the allocation is the whole node
+#     whichever partition the cell lands on. The job is given EVO2_RUN_DIR and
+#     EVO2_REPO_DIR, so it records into this run dir and uses this checkout
+#     even when the driver runs elsewhere.
 #   - `manifest.tsv` in the run dir records cell -> job id, partition, time limit
 #     and budget. `cells.tsv` is the table the run used. Re-running the same run
 #     dir submits only the cells the manifest does not list yet; `--force
@@ -29,15 +31,13 @@
 #   build, which the remaining margin covers (the perf cap may reduce it below
 #   the 10-minute default).
 #
-# The run dir must be on a filesystem the compute node sees: the job writes
-# `cells/<id>.runs` there for aggregate_cells.sh.
-#
 # It never runs a measurement, never touches data/ or result/. The driver can
 # run on the submitting host: with EVO2_SSH=evo2 it calls
-# `ssh evo2 sbatch ...` (and wait_cells.sh calls `ssh evo2 sacct ...`), so the
-# measurement host only runs the jobs. The repo path and run dir must be
-# visible on the cluster; set EVO2_REPO_DIR/EVO2_REMOTE_WORKER to the cluster's
-# paths if they differ from the driver's.
+# `ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 sbatch ...` (and wait_cells.sh
+# calls `ssh ... squeue/scontrol`), so the measurement host only runs the jobs.
+# Before submitting any cell over SSH, a pre-flight confirms `sbatch` exists on
+# the remote host. Set EVO2_REPO_DIR/EVO2_REMOTE_WORKER/EVO2_REMOTE_RUN_DIR to
+# the cluster's paths when they differ from the driver's.
 #
 # The table is read from the local worker (`--list-cells`); EVO2_REMOTE_WORKER
 # is the path submitted to the cluster (default: the same path). The format
@@ -53,7 +53,8 @@
 #   --cells LIST    submit only these cells, in the given order (default: all)
 #   --force         re-submit the named cells even when the manifest already
 #                   lists them (requires --cells); replaces their manifest row
-#   --list          print the cell table with its partition and time limit
+#   --list          print the cell table with effective partition, time limit
+#                   (including first-cell cold-build relocation) and suites
 #   --dry-run       print the sbatch command of each cell without submitting
 #
 # Environment:
@@ -63,10 +64,18 @@
 #   EVO2_REMOTE_WORKER       worker path submitted to the cluster (default:
 #                            EVO2_WORKER; set when the driver and the cluster
 #                            see the checkout at different paths)
+#   EVO2_REMOTE_RUN_DIR      run dir path on the cluster (default: the local
+#                            --run-dir; set when submitting over SSH without a
+#                            shared filesystem)
 #   EVO2_JOB_PREFIX          Slurm job-name prefix (default: tenferro-evo2-)
 #   EVO2_SSH                 ssh target of the cluster (e.g. evo2); when set,
-#                            sbatch runs as `ssh $EVO2_SSH sbatch`
+#                            sbatch runs over ssh with BatchMode=yes and
+#                            ConnectTimeout
+#   EVO2_SSH_CONNECT_TIMEOUT ssh ConnectTimeout in seconds (default: 10)
+#   EVO2_SSH_OPTS            optional extra ssh flags (space-separated)
 #   EVO2_SBATCH              sbatch executable/command (default: sbatch)
+#   EVO2_CPUS_PER_TASK       --cpus-per-task value (default: 16)
+#   EVO2_MEM                 --mem value (default: 29000M)
 #   EVO2_RUN_ROOT            parent of the default run dir (default: $HOME/evo2-runs)
 #   EVO2_CELLS               read the cell table from this TSV file instead of
 #                            the worker (tests and experiments only)
@@ -84,23 +93,45 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="${EVO2_REPO_DIR:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
 WORKER="${EVO2_WORKER:-$SCRIPT_DIR/run.sbatch}"
 REMOTE_WORKER="${EVO2_REMOTE_WORKER:-$WORKER}"
+REMOTE_RUN_DIR_ENV="${EVO2_REMOTE_RUN_DIR:-}"
 JOB_PREFIX="${EVO2_JOB_PREFIX:-tenferro-evo2-}"
 RUN_ROOT="${EVO2_RUN_ROOT:-$HOME/evo2-runs}"
+CPUS_PER_TASK="${EVO2_CPUS_PER_TASK:-16}"
+MEM="${EVO2_MEM:-29000M}"
 PERF_MAX_MINUTES="${EVO2_PERF_MAX_MINUTES:-30}"
 TIME_MARGIN_MINUTES="${EVO2_TIME_MARGIN_MINUTES:-10}"
 BUILD_ALLOWANCE_MINUTES="${EVO2_BUILD_ALLOWANCE_MINUTES:-20}"
+SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
 RAW_ONLY="${BENCHMARK_RAW_ONLY:-1}"
-read -r -a SBATCH_CMD <<< "${EVO2_SBATCH:-sbatch}"
-(( ${#SBATCH_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SBATCH is empty" >&2; exit 2; }
-if [[ -n "${EVO2_SSH:-}" ]]; then
-    SBATCH_CMD=(ssh "$EVO2_SSH" "${SBATCH_CMD[@]}")
-fi
+
+read -r -a RAW_SBATCH_CMD <<< "${EVO2_SBATCH:-sbatch}"
+(( ${#RAW_SBATCH_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SBATCH is empty" >&2; exit 2; }
 
 for value_name in PERF_MAX_MINUTES TIME_MARGIN_MINUTES BUILD_ALLOWANCE_MINUTES; do
     value="${!value_name}"
     [[ "$value" =~ ^[0-9]+$ ]] || { echo "ERROR: $value_name must be a whole number of minutes ('$value')" >&2; exit 2; }
 done
+for value_name in CPUS_PER_TASK SSH_CONNECT_TIMEOUT; do
+    value="${!value_name}"
+    [[ "$value" =~ ^[0-9]+$ ]] && (( value > 0 )) \
+        || { echo "ERROR: $value_name must be a positive whole number ('$value')" >&2; exit 2; }
+done
+[[ "$MEM" =~ ^[0-9]+[KMGTP]?$ ]] \
+    || { echo "ERROR: EVO2_MEM must be a Slurm memory size like 29000M ('$MEM')" >&2; exit 2; }
 unset value value_name
+
+SSH_CMD=()
+SBATCH_CMD=("${RAW_SBATCH_CMD[@]}")
+if [[ -n "${EVO2_SSH:-}" ]]; then
+    SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+    if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
+        read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
+        SSH_CMD+=("${extra_ssh_opts[@]}")
+        unset extra_ssh_opts
+    fi
+    SSH_CMD+=("$EVO2_SSH")
+    SBATCH_CMD=("${SSH_CMD[@]}" "${RAW_SBATCH_CMD[@]}")
+fi
 
 usage() {
     cat <<'EOF'
@@ -112,12 +143,14 @@ usage: scripts/evo2/submit_cells.sh [--run-dir DIR] [--cells id[,id...]]
   --cells LIST    submit only these cells, in the given order (default: all)
   --force         re-submit the named cells even when the manifest already
                   lists them (requires --cells); replaces their manifest row
-  --list          print the cell table with partition, time limit and suites
+  --list          print the cell table with effective partition, time limit
+                  (including first-cell cold-build relocation) and suites
   --dry-run       print the sbatch command of each cell without submitting
 
-Environment: EVO2_REPO_DIR, EVO2_RUN_ROOT, EVO2_CELLS, EVO2_PERF_MAX_MINUTES,
-EVO2_TIME_MARGIN_MINUTES, EVO2_BUILD_ALLOWANCE_MINUTES, BENCHMARK_RAW_ONLY
-(see the file header).
+Environment: EVO2_REPO_DIR, EVO2_REMOTE_RUN_DIR, EVO2_RUN_ROOT, EVO2_CELLS,
+EVO2_SSH, EVO2_SSH_CONNECT_TIMEOUT, EVO2_SSH_OPTS, EVO2_CPUS_PER_TASK,
+EVO2_MEM, EVO2_PERF_MAX_MINUTES, EVO2_TIME_MARGIN_MINUTES,
+EVO2_BUILD_ALLOWANCE_MINUTES, BENCHMARK_RAW_ONLY (see the file header).
 EOF
 }
 
@@ -237,9 +270,17 @@ main() {
     fi
     (( ${#table[@]} > 0 )) || die "the cell table is empty"
 
+    # Determine whether this run dir is cold (no cell recorded yet) so --list
+    # and submission compute identical first-cell cold-build routing.
+    local cold=1
+    if [[ -n "$run_dir" && -f "$run_dir/manifest.tsv" ]] && grep -q '^[^#]' "$run_dir/manifest.tsv"; then
+        cold=0
+    fi
+
     # Validate every cell before submitting anything: a bad budget or an
     # unreadable table must not leave a half-submitted run behind.
-    local row cell group threads suites budget partition limit
+    local row cell group threads suites budget partition limit base_partition note
+    local list_first=1 first=0
     for row in "${table[@]}"; do
         cell="$(cut -f1 <<< "$row")"
         group="$(cut -f2 <<< "$row")"
@@ -249,26 +290,54 @@ main() {
         [[ -n "$cell" && -n "$group" && -n "$suites" ]] || die "cell row '$row' is incomplete"
         [[ "$budget" =~ ^[0-9]+$ ]] && (( budget > 0 )) \
             || die "cell '$cell' has no usable declared budget ('$budget'); refusing to guess a partition"
-        partition="$(partition_for_budget "$budget")"
-        limit="$(plan_cell "$budget" 0 | cut -f2)"
-        if [[ "$list_only" == "1" ]]; then
-            printf '%s\t%s\t%s\t%s\t%s\n' "$cell" "$partition" "$limit" "${budget}m" "$suites"
+        first=0
+        if [[ "$cold" == "1" && "$list_first" == "1" ]]; then
+            first=1
         fi
+        base_partition="$(partition_for_budget "$budget")"
+        IFS=$'\t' read -r partition limit < <(plan_cell "$budget" "$first")
+        if [[ "$list_only" == "1" ]]; then
+            note=""
+            if [[ "$first" == "1" ]] && (( BUILD_ALLOWANCE_MINUTES > 0 )); then
+                if [[ "$partition" != "$base_partition" ]]; then
+                    note="cold-build (+${BUILD_ALLOWANCE_MINUTES}m, relocated ${base_partition}->${partition})"
+                else
+                    note="cold-build (+${BUILD_ALLOWANCE_MINUTES}m)"
+                fi
+            fi
+            if [[ -n "$note" ]]; then
+                printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$cell" "$partition" "$limit" "${budget}m" "$suites" "$note"
+            else
+                printf '%s\t%s\t%s\t%s\t%s\n' "$cell" "$partition" "$limit" "${budget}m" "$suites"
+            fi
+        fi
+        list_first=0
     done
     if [[ "$list_only" == "1" ]]; then
         return 0
     fi
 
-    if [[ "$dry_run" != "1" ]]; then
-        command -v "${SBATCH_CMD[0]}" >/dev/null 2>&1 \
-            || die "${SBATCH_CMD[0]} is not on PATH (set EVO2_SBATCH or EVO2_SSH)"
-    fi
-
     if [[ -z "$run_dir" ]]; then
         run_dir="$RUN_ROOT/$(date -u +%Y%m%dT%H%M%SZ)"
     fi
+    local remote_run_dir="${REMOTE_RUN_DIR_ENV:-$run_dir}"
+
     if [[ "$dry_run" != "1" ]]; then
+        command -v "${SBATCH_CMD[0]}" >/dev/null 2>&1 \
+            || die "${SBATCH_CMD[0]} is not on PATH (set EVO2_SBATCH or EVO2_SSH)"
+        if (( ${#SSH_CMD[@]} > 0 )); then
+            local preflight_out
+            if ! preflight_out="$("${SSH_CMD[@]}" command -v "${RAW_SBATCH_CMD[0]}" 2>&1)"; then
+                die "remote pre-flight failed on $EVO2_SSH (${RAW_SBATCH_CMD[0]} not available or ssh failed): $preflight_out"
+            fi
+        fi
         mkdir -p "$run_dir/logs" "$run_dir/cells" || die "cannot create $run_dir"
+        if (( ${#SSH_CMD[@]} > 0 )); then
+            local mkdir_out
+            if ! mkdir_out="$("${SSH_CMD[@]}" mkdir -p "$remote_run_dir/logs" "$remote_run_dir/cells" 2>&1)"; then
+                die "cannot create remote run dir $remote_run_dir on $EVO2_SSH: $mkdir_out"
+            fi
+        fi
         # Snapshot the whole table (not just the selected cells): a re-run of the
         # same run dir must see the same cell definitions.
         if [[ -f "$run_dir/cells.tsv" ]]; then
@@ -283,7 +352,7 @@ main() {
     # Job ids already recorded in this run dir: re-running submit_cells.sh
     # retries only what was never submitted, unless --force names the cell.
     local manifest="$run_dir/manifest.tsv"
-    local cold=1
+    cold=1
     if [[ -f "$manifest" ]] && grep -q '^[^#]' "$manifest"; then
         cold=0
     fi
@@ -295,7 +364,7 @@ main() {
     fi
 
     local -a argv
-    local job_id first_submission=1 first=0 action
+    local job_id first_submission=1 action
     local submitted_count=0 skipped_count=0
     for row in "${table[@]}"; do
         cell="$(cut -f1 <<< "$row")"
@@ -320,19 +389,24 @@ main() {
             # A retry must not leave the previous attempt's run list behind for
             # aggregate_cells.sh; the worker truncates it again when it records.
             rm -f "$run_dir/cells/$cell.runs"
+            if (( ${#SSH_CMD[@]} > 0 )); then
+                "${SSH_CMD[@]}" rm -f "$remote_run_dir/cells/$cell.runs" >/dev/null 2>&1 \
+                    || die "cannot remove stale remote run list $remote_run_dir/cells/$cell.runs on $EVO2_SSH"
+            fi
         fi
 
         argv=("${SBATCH_CMD[@]}" --parsable
             --partition="$partition"
             --nodes=1
             --ntasks=1
-            --cpus-per-task=32
+            --cpus-per-task="$CPUS_PER_TASK"
+            --mem="$MEM"
             --exclusive
             --time="$limit"
             --job-name="$JOB_PREFIX$cell"
             --chdir="$REPO_DIR"
-            --output="$run_dir/logs/$cell.%j.log"
-            --export="ALL,BENCHMARK_RAW_ONLY=$RAW_ONLY,EVO2_RUN_DIR=$run_dir,EVO2_REPO_DIR=$REPO_DIR"
+            --output="$remote_run_dir/logs/$cell.%j.log"
+            --export="ALL,BENCHMARK_RAW_ONLY=$RAW_ONLY,EVO2_RUN_DIR=$remote_run_dir,EVO2_REPO_DIR=$REPO_DIR"
             "$REMOTE_WORKER" --cell "$cell")
 
         if [[ "$dry_run" == "1" ]]; then
