@@ -968,6 +968,85 @@ class AggregateCellsTest(FakeClusterTest):
         calls = ssh_calls.read_text(encoding="utf-8").splitlines()
         self.assertTrue(any("-o BatchMode=yes -o ConnectTimeout=10 evo2" in call for call in calls), calls)
 
+    def test_ssh_mode_does_not_let_ssh_consume_manifest_or_run_list_stdin(self):
+        # Regression test for #613: real ssh drains stdin unless isolated
+        # (`-n` / `</dev/null`). Use a fake ssh that unconditionally consumes
+        # stdin so both the outer manifest loop (4 cells) and the inner
+        # per-cell runs loop (2 runs in the first cell) fail unless stdin is
+        # redirected from /dev/null.
+        ssh_calls = self.tmp / "ssh.calls"
+        write_executable(self.bin / "ssh", r"""#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$FAKE_SSH_CALLS"
+cat >/dev/null
+while (( $# > 0 )); do
+    case "$1" in
+        -o|-p|-i|-F|-l) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+host="$1"
+shift
+"$@"
+""")
+
+        (self.run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "fast\t10001\tperf\t00:15:00\t5\n"
+            "edge\t10002\tperf\t00:30:00\t30\n"
+            "over\t10003\tbench\t00:41:00\t31\n"
+            "long\t10004\tbench\t00:55:00\t45\n",
+            encoding="utf-8",
+        )
+
+        remote_repo = self.tmp / "remote-repo"
+        remote_runs = [
+            ("fast1", remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000021"),
+            ("fast2", remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000022"),
+            ("edge", remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000023"),
+            ("over", remote_repo / "data/results/evo2-zen5-16c/cpu/small_work/20260101_000024"),
+            ("long", remote_repo / "data/results/evo2-zen5-16c/cpu/small_work/20260101_000025"),
+        ]
+        for label, run_path in remote_runs:
+            run_path.mkdir(parents=True)
+            (run_path / "run.yaml").write_text(f"from: {label}\n", encoding="utf-8")
+
+        remote_run_dir = self.tmp / "remote-rundir"
+        (remote_run_dir / "cells").mkdir(parents=True)
+        (remote_run_dir / "cells/fast.runs").write_text(
+            f"{remote_runs[0][1]}\n{remote_runs[1][1]}\n", encoding="utf-8"
+        )
+        (remote_run_dir / "cells/edge.runs").write_text(f"{remote_runs[2][1]}\n", encoding="utf-8")
+        (remote_run_dir / "cells/over.runs").write_text(f"{remote_runs[3][1]}\n", encoding="utf-8")
+        (remote_run_dir / "cells/long.runs").write_text(f"{remote_runs[4][1]}\n", encoding="utf-8")
+
+        dest_repo = self.tmp / "dest-repo"
+        dest_repo.mkdir()
+        extra = {
+            "EVO2_SSH": "evo2",
+            "EVO2_REPO_DIR": str(dest_repo),
+            "EVO2_REMOTE_RUN_DIR": str(remote_run_dir),
+            "FAKE_SSH_CALLS": str(ssh_calls),
+        }
+        result = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("aggregate: 5 run director(ies) from 4 cell(s)", result.stderr)
+
+        expected_dirs = []
+        for label, run_path in remote_runs:
+            rel = run_path.relative_to(remote_repo)
+            expected = (dest_repo / rel).resolve()
+            self.assertEqual((expected / "run.yaml").read_text(encoding="utf-8"), f"from: {label}\n")
+            expected_dirs.append(str(expected))
+
+        argv = self.python_log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(argv, ["scripts/publish_suite_runs.py", *expected_dirs])
+        calls = ssh_calls.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(calls), 9, calls)  # 4 cat cells/*.runs + 5 tar fetches
+        for call in calls:
+            self.assertIn("-n", call.split(), call)
+
     def test_ssh_failure_in_aggregate_fails_closed(self):
         write_executable(self.bin / "ssh", "#!/usr/bin/env bash\necho 'ssh: refused' >&2\nexit 255\n")
         result = self.run_script(AGGREGATE, str(self.run_dir), extra_env={"EVO2_SSH": "evo2"})

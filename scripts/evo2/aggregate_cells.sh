@@ -46,7 +46,7 @@ SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
 
 SSH_CMD=()
 if [[ -n "${EVO2_SSH:-}" ]]; then
-    SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+    SSH_CMD=(ssh -n -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
     if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
         read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
         SSH_CMD+=("${extra_ssh_opts[@]}")
@@ -85,7 +85,7 @@ relative_result_path() {   # <remote_or_local_run_path> -> data/results/...
 
 read_remote_runs_file() {   # <remote_file> -> prints contents; rc 0=ok, 1=missing/empty, 2=ssh error
     local path="$1" out="" rc=0
-    out="$("${SSH_CMD[@]}" cat "$path" 2>&1)" || rc=$?
+    out="$("${SSH_CMD[@]}" cat "$path" </dev/null 2>&1)" || rc=$?
     if (( rc == 0 )); then
         if [[ -n "$out" ]]; then
             printf '%s\n' "$out"
@@ -105,7 +105,7 @@ fetch_remote_run_dir() {   # <remote_run> <local_run>
     parent="$(dirname "$local_run")"
     mkdir -p "$parent"
     stage="$(mktemp -d "$parent/.fetch-stage.XXXXXX")"
-    if ! "${SSH_CMD[@]}" tar -C "$remote_run" -cf - . | tar -C "$stage" -xf -; then
+    if ! "${SSH_CMD[@]}" tar -C "$remote_run" -cf - . </dev/null | tar -C "$stage" -xf -; then
         rm -rf "$stage"
         die "failed to fetch remote run directory '$remote_run' from $EVO2_SSH"
     fi
@@ -137,7 +137,7 @@ main() {
             manifest_content="$(cat "$manifest")"
         else
             local remote_manifest="$remote_run_dir/manifest.tsv"
-            if ! manifest_content="$("${SSH_CMD[@]}" cat "$remote_manifest" 2>&1)"; then
+            if ! manifest_content="$("${SSH_CMD[@]}" cat "$remote_manifest" </dev/null 2>&1)"; then
                 die "$manifest is not readable locally and remote $remote_manifest could not be read on $EVO2_SSH: $manifest_content"
             fi
         fi
