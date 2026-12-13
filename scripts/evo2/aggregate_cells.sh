@@ -46,7 +46,7 @@ SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
 
 SSH_CMD=()
 if [[ -n "${EVO2_SSH:-}" ]]; then
-    SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+    SSH_CMD=(ssh -n -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
     if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
         read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
         SSH_CMD+=("${extra_ssh_opts[@]}")

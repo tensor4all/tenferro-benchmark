@@ -8,9 +8,11 @@ submits a job or measures anything. ``sacct`` is intentionally absent from PATH.
 from __future__ import annotations
 
 from pathlib import Path
+import io
 import os
 import re
 import subprocess
+import tarfile
 import tempfile
 import unittest
 
@@ -973,6 +975,101 @@ class AggregateCellsTest(FakeClusterTest):
         result = self.run_script(AGGREGATE, str(self.run_dir), extra_env={"EVO2_SSH": "evo2"})
         self.assertEqual(result.returncode, 2)
         self.assertFalse(self.python_log.exists())
+
+    def test_ssh_mode_does_not_drain_manifest_stdin_across_three_cells(self):
+        # Regression for #613: without `-n`, real ssh reads stdin to EOF and
+        # swallows the remaining manifest lines from the while-read loop.
+        ssh_calls = self.tmp / "ssh.calls"
+        ssh_map = self.tmp / "ssh.map"
+        responses = self.tmp / "ssh-responses"
+        responses.mkdir()
+
+        write_executable(self.bin / "ssh", r"""#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$FAKE_SSH_CALLS"
+no_stdin=0
+while (( $# > 0 )); do
+    case "$1" in
+        -n) no_stdin=1; shift ;;
+        -o|-p|-i|-F|-l) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+host="$1"
+shift
+if (( no_stdin == 0 )); then
+    cat >/dev/null
+fi
+cmd="$*"
+while IFS=$'\t' read -r expected_host expected_cmd out_file; do
+    if [[ "$host" == "$expected_host" && "$cmd" == "$expected_cmd" ]]; then
+        cat "$out_file"
+        exit 0
+    fi
+done < "$FAKE_SSH_MAP"
+echo "fake ssh: unexpected host='$host' cmd='$cmd'" >&2
+exit 1
+""")
+
+        (self.run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "fast\t10001\tperf\t00:15:00\t5\n"
+            "edge\t10002\tperf\t00:30:00\t30\n"
+            "over\t10003\tbench\t00:41:00\t31\n",
+            encoding="utf-8",
+        )
+
+        host = "fake-evo2"
+        remote_run_dir = "/remote/runs/20260101"
+        cells = [
+            ("fast", "data/results/evo2-zen5-16c/cpu/fft/20260101_000001", "cell: fast\noutput: cell-1\n"),
+            ("edge", "data/results/evo2-zen5-16c/cpu/fft/20260101_000002", "cell: edge\noutput: cell-2\n"),
+            ("over", "data/results/evo2-zen5-16c/cpu/small_work/20260101_000003", "cell: over\noutput: cell-3\n"),
+        ]
+        map_lines = []
+        for cell, rel_path, run_yaml in cells:
+            remote_run = f"/remote/repo/{rel_path}"
+            runs_out = responses / f"{cell}.runs"
+            runs_out.write_text(f"{remote_run}\n", encoding="utf-8")
+            map_lines.append(f"{host}\tcat {remote_run_dir}/cells/{cell}.runs\t{runs_out}")
+
+            tar_out = responses / f"{cell}.tar"
+            payload = run_yaml.encode("utf-8")
+            with tarfile.open(tar_out, "w") as archive:
+                info = tarfile.TarInfo(name="./run.yaml")
+                info.size = len(payload)
+                archive.addfile(info, io.BytesIO(payload))
+            map_lines.append(f"{host}\ttar -C {remote_run} -cf - .\t{tar_out}")
+
+        ssh_map.write_text("\n".join(map_lines) + "\n", encoding="utf-8")
+
+        dest_repo = self.tmp / "dest-repo-three"
+        dest_repo.mkdir()
+        extra = {
+            "EVO2_SSH": host,
+            "EVO2_REPO_DIR": str(dest_repo),
+            "EVO2_REMOTE_RUN_DIR": remote_run_dir,
+            "FAKE_SSH_CALLS": str(ssh_calls),
+            "FAKE_SSH_MAP": str(ssh_map),
+        }
+        result = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("aggregate: 3 run director(ies) from 3 cell(s)", result.stderr)
+
+        expected_dirs = []
+        for _cell, rel_path, run_yaml in cells:
+            local_run = (dest_repo / rel_path).resolve()
+            expected_dirs.append(str(local_run))
+            self.assertEqual((local_run / "run.yaml").read_text(encoding="utf-8"), run_yaml)
+
+        argv = self.python_log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(argv, ["scripts/publish_suite_runs.py", *expected_dirs])
+
+        calls = ssh_calls.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(calls), 6, calls)
+        for call in calls:
+            self.assertIn("-n", call.split(), call)
 
 
 FAKE_GIT_IDENTITY = {
