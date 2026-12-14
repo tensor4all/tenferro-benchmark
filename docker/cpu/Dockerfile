@@ -30,7 +30,6 @@ RUN mkdir -p /opt/AMD/aocl \
 # Rust toolchain
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
       | sh -s -- -y --default-toolchain stable --profile minimal
-RUN cargo --version && rustc --version
 
 # Python reference arms
 RUN python3 -m pip install --break-system-packages --no-cache-dir \
@@ -38,6 +37,27 @@ RUN python3 -m pip install --break-system-packages --no-cache-dir \
     && python3 -m pip install --break-system-packages --no-cache-dir \
       torch --index-url https://download.pytorch.org/whl/cpu \
     && python3 -m pip install --break-system-packages --no-cache-dir 'jax[cpu]'
+
+# Julia (pinned official tarball verified by sha256; no Julia packages baked in).
+# JULIA_DEPOT_PATH puts /opt/julia-depot first so runs can mount a host cache
+# over it (e.g. `-v <cache>:/opt/julia-depot`) to reuse instantiated packages
+# across container runs; the trailing `:` preserves Julia's bundled stdlib
+# depot (/opt/julia/share/julia) without falling back to ~/.julia.
+ARG JULIA_VERSION=1.13.5
+ARG JULIA_SHA256=3e43b510e4174d2cf711d181eeb6980f87116224eac9d8c9a0ec21d6ec8acad1
+ENV JULIA_DEPOT_PATH=/opt/julia-depot:
+ENV PATH=/opt/julia/bin:$PATH
+RUN julia_minor="${JULIA_VERSION%.*}" \
+    && curl -fsSL "https://julialang-s3.julialang.org/bin/linux/x64/${julia_minor}/julia-${JULIA_VERSION}-linux-x86_64.tar.gz" \
+       -o /tmp/julia.tar.gz \
+    && echo "${JULIA_SHA256}  /tmp/julia.tar.gz" | sha256sum -c - \
+    && mkdir -p /opt/julia /opt/julia-depot \
+    && chmod 0777 /opt/julia-depot \
+    && tar -xzf /tmp/julia.tar.gz -C /opt/julia --strip-components=1 \
+    && rm -f /tmp/julia.tar.gz
+
+# Image smoke check
+RUN cargo --version && rustc --version && julia --version
 
 WORKDIR /work
 CMD ["/bin/bash"]
