@@ -11,7 +11,7 @@ select_public_api_group() {
     fi
     [[ "${PUBLIC_API_CANDIDATES_ONLY:-0}" == "1" ]] || return 0
     case "$suite" in
-        cpu/elementwise_reduction) names="reduce_sum_squares_axis0,masked_log_softmax_axis1,where_select" ;;
+        cpu/elementwise_reduction) names="reduce_sum_squares_contiguous_axis,reduce_sum_squares_strided_axis,masked_log_softmax_contiguous_axis,masked_log_softmax_strided_axis,where_select" ;;
         cpu/linalg_uncovered) names="householder_qr,rank_revealing_qr,rank_revealing_qr_deficient" ;;
         cpu/output_reuse) names="solve_read_into" ;;
         *) return 1 ;;

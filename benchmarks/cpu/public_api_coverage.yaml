@@ -21,7 +21,7 @@ coverage:
     disposition: measured
     benchmarks: cpu/neural_public_api
     issues: ["tenferro-benchmark#139", "tenferro-benchmark#140", "tenferro-benchmark#141", "tenferro-benchmark#142", "tenferro-benchmark#143", "tenferro-benchmark#144", "tenferro-benchmark#145", "tenferro-benchmark#146", "tenferro-benchmark#147", "tenferro-benchmark#148", "tenferro-benchmark#149", "tenferro-benchmark#150", "tenferro-benchmark#151"]
-    reason: F32 at two shapes; axis 1, eps=1e-5, non-affine normalization. JAX standardize with mean=0 and stable variance directly implements non-affine RMSNorm. Existing perf_issues data remain intact. Standard trace lacks a public borrowed-session execution API.
+    reason: F32 at two shapes; axis-specific ops split into contiguous_axis and strided_axis paired by native memory access pattern, eps=1e-5, non-affine normalization. JAX standardize with mean=0 and stable variance directly implements non-affine RMSNorm. Existing perf_issues data remain intact. Standard trace lacks a public borrowed-session execution API.
   - family: elementwise
     tenferro_apis:
       - TensorElementwise::{add_read,sub_read,mul_read,div_read}
@@ -61,9 +61,9 @@ coverage:
   - family: reductions
     tenferro_apis:
       - TensorReduction::{reduce_sum_read,reduce_prod_read,reduce_max_read,reduce_min_read}
-    pytorch: torch.{sum,prod,max,min}
+    pytorch: torch.{sum,prod,amax,amin}
     disposition: measured
-    benchmarks: cpu/elementwise_reduction::{reduce_sum_all,reduce_prod_all,reduce_max_all,reduce_min_all,reduce_max_axis0,reduce_max_axis1,reduce_min_axis0,reduce_min_axis1,reduce_sum_axis0,reduce_sum_axis1,reduce_prod_axis0,reduce_prod_axis1}
+    benchmarks: cpu/elementwise_reduction::{reduce_sum_all,reduce_prod_all,reduce_max_all,reduce_min_all,reduce_max_contiguous_axis,reduce_max_strided_axis,reduce_min_contiguous_axis,reduce_min_strided_axis,reduce_sum_contiguous_axis,reduce_sum_strided_axis,reduce_prod_contiguous_axis,reduce_prod_strided_axis}
   - family: newly_discovered_session_ops
     tenferro_apis:
       - CoreOps::reduce_sum_squares
@@ -73,7 +73,7 @@ coverage:
     jax: jax.numpy.where; jax.nn.log_softmax(x, where=mask, axis=...) (axis sum-of-squares unsupported)
     julia: ifelse broadcast (sum-of-squares and masked log-softmax unsupported)
     disposition: measured
-    benchmarks: cpu/elementwise_reduction::{reduce_sum_squares_axis0,masked_log_softmax_axis1,where_select}
+    benchmarks: cpu/elementwise_reduction::{reduce_sum_squares_contiguous_axis,reduce_sum_squares_strided_axis,masked_log_softmax_contiguous_axis,masked_log_softmax_strided_axis,where_select}
     issues: ["tenferro-benchmark#136", "tenferro-benchmark#137", "tenferro-benchmark#138"]
     reason: Explicit fixture/session setup and numerical validation are outside sampling. where_select shares the select kernel but has a dedicated public session row. Unsupported direct equivalents are retained as status rows.
 

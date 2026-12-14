@@ -1640,7 +1640,7 @@
       "unavailable": {}
     },
     {
-      "id": "reduce_sum_strided_read_f32_n1024",
+      "id": "reduce_sum_strided_read_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "reduce_sum_strided_read",
       "read_op": "reduce_sum",
@@ -1650,10 +1650,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_sum_strided_read_f64_n1024",
+      "id": "reduce_sum_strided_read_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "reduce_sum_strided_read",
+      "read_op": "reduce_sum",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_sum_strided_read_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "reduce_sum_strided_read",
       "read_op": "reduce_sum",
@@ -1663,7 +1690,34 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "reduce_sum_strided_read_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "reduce_sum_strided_read",
+      "read_op": "reduce_sum",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "conj_strided_read_c32_n1024",
@@ -1824,7 +1878,7 @@
       "unavailable": {}
     },
     {
-      "id": "reduce_sum_strided_read_f32_n1048576",
+      "id": "reduce_sum_strided_read_contiguous_axis_f32_n1048576",
       "op": "reduce_sum_strided_read",
       "read_op": "reduce_sum",
       "dtype": "f32",
@@ -1833,10 +1887,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_sum_strided_read_f64_n1048576",
+      "id": "reduce_sum_strided_read_strided_axis_f32_n1048576",
+      "op": "reduce_sum_strided_read",
+      "read_op": "reduce_sum",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_sum_strided_read_contiguous_axis_f64_n1048576",
       "op": "reduce_sum_strided_read",
       "read_op": "reduce_sum",
       "dtype": "f64",
@@ -1845,7 +1925,33 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "reduce_sum_strided_read_strided_axis_f64_n1048576",
+      "op": "reduce_sum_strided_read",
+      "read_op": "reduce_sum",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "conj_strided_read_c32_n1048576",
@@ -2286,7 +2392,101 @@
       "jax_ref_addupdate": true
     },
     {
-      "id": "dot_general_batch_f32_s32",
+      "id": "dot_general_batch_contiguous_axis_f32_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "f32",
+      "n": 1536,
+      "shape": [
+        16,
+        3,
+        32
+      ],
+      "rhs_shape": [
+        3,
+        39,
+        16
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_f32_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2315,10 +2515,166 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_batch_f64_s32",
+      "id": "dot_general_batch_contiguous_axis_f64_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "f64",
+      "n": 1536,
+      "shape": [
+        16,
+        3,
+        32
+      ],
+      "rhs_shape": [
+        3,
+        39,
+        16
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_f64_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2347,10 +2703,166 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_batch_c32_s32",
+      "id": "dot_general_batch_contiguous_axis_c32_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "c32",
+      "n": 1536,
+      "shape": [
+        16,
+        3,
+        32
+      ],
+      "rhs_shape": [
+        3,
+        39,
+        16
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_c32_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2379,10 +2891,166 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_batch_c64_s32",
+      "id": "dot_general_batch_contiguous_axis_c64_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "c64",
+      "n": 1536,
+      "shape": [
+        16,
+        3,
+        32
+      ],
+      "rhs_shape": [
+        3,
+        39,
+        16
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_c64_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2411,10 +3079,150 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            3,
+            16
+          ],
+          "rhs_shape": [
+            16,
+            39,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            16,
+            3,
+            32
+          ],
+          "rhs_shape": [
+            3,
+            39,
+            16
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_f32_s32",
+      "id": "dot_general_multiple_contiguous_axis_f32_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        8,
+        4
+      ],
+      "rhs_shape": [
+        8,
+        4,
+        39
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_f32_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2441,10 +3249,136 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            39,
+            8
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            8,
+            32
+          ],
+          "rhs_shape": [
+            8,
+            39,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_f64_s32",
+      "id": "dot_general_multiple_contiguous_axis_f64_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        8,
+        4
+      ],
+      "rhs_shape": [
+        8,
+        4,
+        39
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_f64_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2471,10 +3405,136 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            39,
+            8
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            8,
+            32
+          ],
+          "rhs_shape": [
+            8,
+            39,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_c32_s32",
+      "id": "dot_general_multiple_contiguous_axis_c32_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "c32",
+      "n": 1024,
+      "shape": [
+        32,
+        8,
+        4
+      ],
+      "rhs_shape": [
+        8,
+        4,
+        39
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_c32_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2501,10 +3561,136 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            39,
+            8
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            8,
+            32
+          ],
+          "rhs_shape": [
+            8,
+            39,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_c64_s32",
+      "id": "dot_general_multiple_contiguous_axis_c64_s32",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "c64",
+      "n": 1024,
+      "shape": [
+        32,
+        8,
+        4
+      ],
+      "rhs_shape": [
+        8,
+        4,
+        39
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            8,
+            4,
+            39
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_c64_s32",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2531,10 +3717,152 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            32,
+            8,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            39,
+            8
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            8,
+            32
+          ],
+          "rhs_shape": [
+            8,
+            39,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_batch_f32_s256",
+      "id": "dot_general_batch_contiguous_axis_f32_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "f32",
+      "n": 98304,
+      "shape": [
+        128,
+        3,
+        256
+      ],
+      "rhs_shape": [
+        3,
+        263,
+        128
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_f32_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2563,10 +3891,166 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_batch_f64_s256",
+      "id": "dot_general_batch_contiguous_axis_f64_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "f64",
+      "n": 98304,
+      "shape": [
+        128,
+        3,
+        256
+      ],
+      "rhs_shape": [
+        3,
+        263,
+        128
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_f64_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2595,10 +4079,166 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_batch_c32_s256",
+      "id": "dot_general_batch_contiguous_axis_c32_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "c32",
+      "n": 98304,
+      "shape": [
+        128,
+        3,
+        256
+      ],
+      "rhs_shape": [
+        3,
+        263,
+        128
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_c32_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2627,10 +4267,166 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_batch_c64_s256",
+      "id": "dot_general_batch_contiguous_axis_c64_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "batch",
+      "dtype": "c64",
+      "n": 98304,
+      "shape": [
+        128,
+        3,
+        256
+      ],
+      "rhs_shape": [
+        3,
+        263,
+        128
+      ],
+      "equation": "kbm,bnk->mnb",
+      "lhs_contracting_dims": [
+        0
+      ],
+      "rhs_contracting_dims": [
+        2
+      ],
+      "lhs_batch_dims": [
+        1
+      ],
+      "rhs_batch_dims": [
+        0
+      ],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ],
+          "lhs_bmm_permute": [
+            1,
+            2,
+            0
+          ],
+          "rhs_bmm_permute": [
+            0,
+            2,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "dot_general_batch_strided_axis_c64_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "batch",
@@ -2659,10 +4455,150 @@
       "rhs_batch_dims": [
         2
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            3,
+            128
+          ],
+          "rhs_shape": [
+            128,
+            263,
+            3
+          ],
+          "lhs_contracting_dims": [
+            2
+          ],
+          "rhs_contracting_dims": [
+            0
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            2
+          ],
+          "lhs_bmm_permute": [
+            1,
+            0,
+            2
+          ],
+          "rhs_bmm_permute": [
+            2,
+            0,
+            1
+          ]
+        },
+        "col_major": {
+          "lhs_shape": [
+            128,
+            3,
+            256
+          ],
+          "rhs_shape": [
+            3,
+            263,
+            128
+          ],
+          "lhs_contracting_dims": [
+            0
+          ],
+          "rhs_contracting_dims": [
+            2
+          ],
+          "lhs_batch_dims": [
+            1
+          ],
+          "rhs_batch_dims": [
+            0
+          ]
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_f32_s256",
+      "id": "dot_general_multiple_contiguous_axis_f32_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "f32",
+      "n": 65536,
+      "shape": [
+        256,
+        64,
+        4
+      ],
+      "rhs_shape": [
+        64,
+        4,
+        263
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_f32_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2689,10 +4625,136 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            263,
+            64
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            64,
+            256
+          ],
+          "rhs_shape": [
+            64,
+            263,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_f64_s256",
+      "id": "dot_general_multiple_contiguous_axis_f64_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "f64",
+      "n": 65536,
+      "shape": [
+        256,
+        64,
+        4
+      ],
+      "rhs_shape": [
+        64,
+        4,
+        263
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_f64_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2719,10 +4781,136 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            263,
+            64
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            64,
+            256
+          ],
+          "rhs_shape": [
+            64,
+            263,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_c32_s256",
+      "id": "dot_general_multiple_contiguous_axis_c32_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "c32",
+      "n": 65536,
+      "shape": [
+        256,
+        64,
+        4
+      ],
+      "rhs_shape": [
+        64,
+        4,
+        263
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_c32_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2749,10 +4937,136 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            263,
+            64
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            64,
+            256
+          ],
+          "rhs_shape": [
+            64,
+            263,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "dot_general_multiple_c64_s256",
+      "id": "dot_general_multiple_contiguous_axis_c64_s256",
+      "regime": "latency",
+      "op": "dot_general_axes",
+      "variant": "multiple",
+      "dtype": "c64",
+      "n": 65536,
+      "shape": [
+        256,
+        64,
+        4
+      ],
+      "rhs_shape": [
+        64,
+        4,
+        263
+      ],
+      "equation": "mkl,kln->mn",
+      "lhs_contracting_dims": [
+        1,
+        2
+      ],
+      "rhs_contracting_dims": [
+        0,
+        1
+      ],
+      "lhs_batch_dims": [],
+      "rhs_batch_dims": [],
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            64,
+            4,
+            263
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            0,
+            1
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "dot_general_multiple_strided_axis_c64_s256",
       "regime": "latency",
       "op": "dot_general_axes",
       "variant": "multiple",
@@ -2779,7 +5093,55 @@
       ],
       "lhs_batch_dims": [],
       "rhs_batch_dims": [],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "dot_by_layout": {
+        "row_major": {
+          "lhs_shape": [
+            256,
+            64,
+            4
+          ],
+          "rhs_shape": [
+            4,
+            263,
+            64
+          ],
+          "lhs_contracting_dims": [
+            1,
+            2
+          ],
+          "rhs_contracting_dims": [
+            2,
+            0
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        },
+        "col_major": {
+          "lhs_shape": [
+            4,
+            64,
+            256
+          ],
+          "rhs_shape": [
+            64,
+            263,
+            4
+          ],
+          "lhs_contracting_dims": [
+            1,
+            0
+          ],
+          "rhs_contracting_dims": [
+            0,
+            2
+          ],
+          "lhs_batch_dims": [],
+          "rhs_batch_dims": []
+        }
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "dot_conj_l0r0_c32_n1024",
@@ -4938,7 +7300,7 @@
       "unavailable": {}
     },
     {
-      "id": "reduce_prod_strided_read_f32_n1024",
+      "id": "reduce_prod_strided_read_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "reduce_prod_strided_read",
       "read_op": "reduce_prod",
@@ -4948,10 +7310,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_prod_strided_read_f64_n1024",
+      "id": "reduce_prod_strided_read_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "reduce_prod_strided_read",
+      "read_op": "reduce_prod",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_prod_strided_read_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "reduce_prod_strided_read",
       "read_op": "reduce_prod",
@@ -4961,10 +7350,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_max_strided_read_f32_n1024",
+      "id": "reduce_prod_strided_read_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "reduce_prod_strided_read",
+      "read_op": "reduce_prod",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_max_strided_read_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "reduce_max_strided_read",
       "read_op": "reduce_max",
@@ -4974,10 +7390,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_max_strided_read_f64_n1024",
+      "id": "reduce_max_strided_read_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "reduce_max_strided_read",
+      "read_op": "reduce_max",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_max_strided_read_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "reduce_max_strided_read",
       "read_op": "reduce_max",
@@ -4987,10 +7430,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_min_strided_read_f32_n1024",
+      "id": "reduce_max_strided_read_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "reduce_max_strided_read",
+      "read_op": "reduce_max",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_min_strided_read_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "reduce_min_strided_read",
       "read_op": "reduce_min",
@@ -5000,10 +7470,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_min_strided_read_f64_n1024",
+      "id": "reduce_min_strided_read_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "reduce_min_strided_read",
+      "read_op": "reduce_min",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_min_strided_read_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "reduce_min_strided_read",
       "read_op": "reduce_min",
@@ -5013,10 +7510,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_sum_squares_strided_read_f32_n1024",
+      "id": "reduce_min_strided_read_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "reduce_min_strided_read",
+      "read_op": "reduce_min",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_sum_squares_strided_read_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "reduce_sum_squares_strided_read",
       "read_op": "reduce_sum_squares",
@@ -5026,10 +7550,37 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_sum_squares_strided_read_f64_n1024",
+      "id": "reduce_sum_squares_strided_read_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "reduce_sum_squares_strided_read",
+      "read_op": "reduce_sum_squares",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_sum_squares_strided_read_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "reduce_sum_squares_strided_read",
       "read_op": "reduce_sum_squares",
@@ -5039,7 +7590,34 @@
         16,
         64
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "reduce_sum_squares_strided_read_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "reduce_sum_squares_strided_read",
+      "read_op": "reduce_sum_squares",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        16,
+        64
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "sub_strided_read_f32_n1048576",
@@ -5458,7 +8036,7 @@
       "unavailable": {}
     },
     {
-      "id": "reduce_prod_strided_read_f32_n1048576",
+      "id": "reduce_prod_strided_read_contiguous_axis_f32_n1048576",
       "op": "reduce_prod_strided_read",
       "read_op": "reduce_prod",
       "dtype": "f32",
@@ -5467,10 +8045,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_prod_strided_read_f64_n1048576",
+      "id": "reduce_prod_strided_read_strided_axis_f32_n1048576",
+      "op": "reduce_prod_strided_read",
+      "read_op": "reduce_prod",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_prod_strided_read_contiguous_axis_f64_n1048576",
       "op": "reduce_prod_strided_read",
       "read_op": "reduce_prod",
       "dtype": "f64",
@@ -5479,10 +8083,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_max_strided_read_f32_n1048576",
+      "id": "reduce_prod_strided_read_strided_axis_f64_n1048576",
+      "op": "reduce_prod_strided_read",
+      "read_op": "reduce_prod",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_max_strided_read_contiguous_axis_f32_n1048576",
       "op": "reduce_max_strided_read",
       "read_op": "reduce_max",
       "dtype": "f32",
@@ -5491,10 +8121,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_max_strided_read_f64_n1048576",
+      "id": "reduce_max_strided_read_strided_axis_f32_n1048576",
+      "op": "reduce_max_strided_read",
+      "read_op": "reduce_max",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_max_strided_read_contiguous_axis_f64_n1048576",
       "op": "reduce_max_strided_read",
       "read_op": "reduce_max",
       "dtype": "f64",
@@ -5503,10 +8159,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_min_strided_read_f32_n1048576",
+      "id": "reduce_max_strided_read_strided_axis_f64_n1048576",
+      "op": "reduce_max_strided_read",
+      "read_op": "reduce_max",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_min_strided_read_contiguous_axis_f32_n1048576",
       "op": "reduce_min_strided_read",
       "read_op": "reduce_min",
       "dtype": "f32",
@@ -5515,10 +8197,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_min_strided_read_f64_n1048576",
+      "id": "reduce_min_strided_read_strided_axis_f32_n1048576",
+      "op": "reduce_min_strided_read",
+      "read_op": "reduce_min",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_min_strided_read_contiguous_axis_f64_n1048576",
       "op": "reduce_min_strided_read",
       "read_op": "reduce_min",
       "dtype": "f64",
@@ -5527,10 +8235,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_sum_squares_strided_read_f32_n1048576",
+      "id": "reduce_min_strided_read_strided_axis_f64_n1048576",
+      "op": "reduce_min_strided_read",
+      "read_op": "reduce_min",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_sum_squares_strided_read_contiguous_axis_f32_n1048576",
       "op": "reduce_sum_squares_strided_read",
       "read_op": "reduce_sum_squares",
       "dtype": "f32",
@@ -5539,10 +8273,36 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
     },
     {
-      "id": "reduce_sum_squares_strided_read_f64_n1048576",
+      "id": "reduce_sum_squares_strided_read_strided_axis_f32_n1048576",
+      "op": "reduce_sum_squares_strided_read",
+      "read_op": "reduce_sum_squares",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576",
       "op": "reduce_sum_squares_strided_read",
       "read_op": "reduce_sum_squares",
       "dtype": "f64",
@@ -5551,7 +8311,33 @@
         512,
         2048
       ],
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0,
+        "jax": 1
+      },
+      "tenferro_reverse_axes": false
+    },
+    {
+      "id": "reduce_sum_squares_strided_read_strided_axis_f64_n1048576",
+      "op": "reduce_sum_squares_strided_read",
+      "read_op": "reduce_sum_squares",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        512,
+        2048
+      ],
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1,
+        "jax": 0
+      },
+      "tenferro_reverse_axes": true
     }
   ]
 }

@@ -36,9 +36,16 @@ if cat=='real':
  shape=([8192,4096] if op.endswith('_all') else [4096,4096] if op=='reduce_min_axis1' else [2048,2048]) if reduction else [4194304 if op in ('pow','expm1','log1p') else 8388608]
  a=fixture(shape,positive=op in ('pow','log','log1p'))
  if 'reduce_prod' in op:a=np.full(shape,1.000001)
- x=wrap(a); del a
+ if reduction and not op.endswith('_all'):
+  # Pair by physical memory access pattern (#626): col-major axis0 is contiguous
+  # (row-major dim=1 on a.T) and col-major axis1 is strided (row-major dim=0 on a.T).
+  x=wrap(a.T); del a
+  name=op.split('_')[1];axis=1 if op.endswith('axis0') else 0
+ else:
+  x=wrap(a); del a
+  if reduction:
+   name=op.split('_')[1];axis=None
  if reduction:
-  name=op.split('_')[1];axis=None if op.endswith('_all') else 0 if op.endswith('axis0') else 1
   if backend=='pytorch':
    f={'max':torch.amax,'min':torch.amin,'sum':torch.sum,'prod':torch.prod}[name]
    call=(lambda:f(x)) if axis is None else (lambda:f(x,dim=axis))

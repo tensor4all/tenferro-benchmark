@@ -42,8 +42,10 @@ pub(super) fn handles(case: &Case) -> bool {
             | "rank_revealing_qr"
             | "rank_revealing_qr_deficient"
             | "solve_read_into"
-            | "reduce_sum_squares_axis0"
-            | "masked_log_softmax_axis1"
+            | "reduce_sum_squares_contiguous_axis"
+            | "reduce_sum_squares_strided_axis"
+            | "masked_log_softmax_contiguous_axis"
+            | "masked_log_softmax_strided_axis"
             | "where_select"
     )
 }
@@ -367,14 +369,19 @@ pub(super) fn emit(
 fn session_case(case: &Case) -> bool {
     matches!(
         case.benchmark,
-        "reduce_sum_squares_axis0" | "masked_log_softmax_axis1" | "where_select"
+        "reduce_sum_squares_contiguous_axis"
+            | "reduce_sum_squares_strided_axis"
+            | "masked_log_softmax_contiguous_axis"
+            | "masked_log_softmax_strided_axis"
+            | "where_select"
     )
 }
 
 fn session_shape(case: &Case) -> Vec<usize> {
     match case.benchmark {
-        "reduce_sum_squares_axis0" => vec![2048, 2048],
-        "masked_log_softmax_axis1" => vec![1024, 64],
+        "reduce_sum_squares_contiguous_axis" | "reduce_sum_squares_strided_axis" => vec![2048, 2048],
+        "masked_log_softmax_contiguous_axis" => vec![64, 1024],
+        "masked_log_softmax_strided_axis" => vec![1024, 64],
         _ => vec![EW_FAST_N],
     }
 }
@@ -390,7 +397,7 @@ fn eager_session_case(args: &Args, case: &Case) -> BenchResult<(f64, f64)> {
     } else {
         None
     };
-    let mask = if case.benchmark != "reduce_sum_squares_axis0" {
+    let mask = if !case.benchmark.starts_with("reduce_sum_squares_") {
         Some(runtime.constant_from(tensor_bool(&shape).duplicate()?)?)
     } else {
         None
@@ -411,8 +418,10 @@ fn eager_session_case(args: &Args, case: &Case) -> BenchResult<(f64, f64)> {
     )?;
     runtime.with_eager_session(&mut engine, |s| -> BenchResult<_> {
         let mut op = || match case.benchmark {
-            "reduce_sum_squares_axis0" => s.reduce_sum_squares(&input, Some(&[0])),
-            "masked_log_softmax_axis1" => s.masked_log_softmax(&input, mask.as_ref().unwrap(), 1),
+            "reduce_sum_squares_contiguous_axis" => s.reduce_sum_squares(&input, Some(&[0])),
+            "reduce_sum_squares_strided_axis" => s.reduce_sum_squares(&input, Some(&[1])),
+            "masked_log_softmax_contiguous_axis" => s.masked_log_softmax(&input, mask.as_ref().unwrap(), 0),
+            "masked_log_softmax_strided_axis" => s.masked_log_softmax(&input, mask.as_ref().unwrap(), 1),
             _ => s.where_select(mask.as_ref().unwrap(), &input, other.as_ref().unwrap()),
         };
         let checked = op()?;
@@ -437,8 +446,9 @@ pub(super) fn time_session_case(
     // Allocate only this row's fixture; the previous implementation allocated
     // the 32M-element selection fixtures even for the small masked-softmax row.
     let shape: &[usize] = match case.benchmark {
-        "reduce_sum_squares_axis0" => &[2048, 2048],
-        "masked_log_softmax_axis1" => &[1024, 64],
+        "reduce_sum_squares_contiguous_axis" | "reduce_sum_squares_strided_axis" => &[2048, 2048],
+        "masked_log_softmax_contiguous_axis" => &[64, 1024],
+        "masked_log_softmax_strided_axis" => &[1024, 64],
         _ => &[EW_FAST_N],
     };
     let input = tensor_f64(shape, 1);
@@ -447,7 +457,7 @@ pub(super) fn time_session_case(
     } else {
         None
     };
-    let mask = if case.benchmark != "reduce_sum_squares_axis0" {
+    let mask = if !case.benchmark.starts_with("reduce_sum_squares_") {
         Some(tensor_bool(shape))
     } else {
         None
@@ -455,8 +465,10 @@ pub(super) fn time_session_case(
     let expected = session_expected(case.benchmark, input, other, mask)?;
     let stats = backend.with_backend_session(|session| -> BenchResult<_> {
         let mut op = || match case.benchmark {
-            "reduce_sum_squares_axis0" => input.reduce_sum_squares(Some(&[0]), session),
-            "masked_log_softmax_axis1" => input.masked_log_softmax(mask.unwrap(), 1, session),
+            "reduce_sum_squares_contiguous_axis" => input.reduce_sum_squares(Some(&[0]), session),
+            "reduce_sum_squares_strided_axis" => input.reduce_sum_squares(Some(&[1]), session),
+            "masked_log_softmax_contiguous_axis" => input.masked_log_softmax(mask.unwrap(), 0, session),
+            "masked_log_softmax_strided_axis" => input.masked_log_softmax(mask.unwrap(), 1, session),
             _ => mask.unwrap().where_select(input, other.unwrap(), session),
         };
         let output = op()?;
@@ -497,13 +509,42 @@ fn session_expected(
 ) -> BenchResult<Vec<f64>> {
     let x = input.as_slice::<f64>()?;
     match name {
-        "reduce_sum_squares_axis0" => {
+        "reduce_sum_squares_contiguous_axis" => {
             let m = input.shape()[0];
             Ok(x.chunks_exact(m)
                 .map(|column| column.iter().map(|v| v * v).sum())
                 .collect())
         }
-        "masked_log_softmax_axis1" => {
+        "reduce_sum_squares_strided_axis" => {
+            let m = input.shape()[0];
+            let n = input.shape()[1];
+            Ok((0..m)
+                .map(|i| (0..n).map(|j| x[i + m * j] * x[i + m * j]).sum())
+                .collect())
+        }
+        "masked_log_softmax_contiguous_axis" => {
+            let m = input.shape()[0];
+            let n = input.shape()[1];
+            let mask = mask.unwrap().as_slice::<bool>()?;
+            let mut output = vec![f64::NEG_INFINITY; x.len()];
+            for j in 0..n {
+                let maximum = (0..m)
+                    .filter(|&i| mask[i + m * j])
+                    .map(|i| x[i + m * j])
+                    .fold(f64::NEG_INFINITY, f64::max);
+                let sum: f64 = (0..m)
+                    .filter(|&i| mask[i + m * j])
+                    .map(|i| (x[i + m * j] - maximum).exp())
+                    .sum();
+                for i in 0..m {
+                    if mask[i + m * j] {
+                        output[i + m * j] = x[i + m * j] - maximum - sum.ln();
+                    }
+                }
+            }
+            Ok(output)
+        }
+        "masked_log_softmax_strided_axis" => {
             let m = input.shape()[0];
             let n = input.shape()[1];
             let mask = mask.unwrap().as_slice::<bool>()?;

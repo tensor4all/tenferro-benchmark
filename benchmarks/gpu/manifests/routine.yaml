@@ -30,11 +30,11 @@ issue: 107
 # | gpu/lstsq                        | gpu_public_api  |        1 |        4 |    4 |
 # | gpu/linalg_public_api_throughput | gpu_public_api  |       16 |        4 |   64 |
 # | gpu/fft                          | gpu_public_api  |        4 |        4 |   16 |
-# | gpu/nn                           | gpu_public_api  |       11 |        4 |   44 |
-# | gpu/structural                   | gpu_public_api  |       16 |        4 |   64 |
-# | gpu/isolated_ops                 | gpu_public_api  |       33 |        4 |  132 |
-# | gpu/reuse_contraction            | gpu_public_api  |       56 |        4 |  224 |
-# | Total                            |                 |      180 |       56 |  708 |
+# | gpu/nn                           | gpu_public_api  |       17 |        4 |   68 |
+# | gpu/structural                   | gpu_public_api  |       20 |        4 |   80 |
+# | gpu/isolated_ops                 | gpu_public_api  |       39 |        4 |  156 |
+# | gpu/reuse_contraction            | gpu_public_api  |       62 |        4 |  248 |
+# | Total                            |                 |      202 |       56 |  796 |
 #
 # Opt-in vendor arms add 164 rows: gpu/dense +21, gpu/einsum +2, gpu/sparse +4,
 # and the second JAX path jax-cuda-jit on the seven public-API families +137,
@@ -288,12 +288,18 @@ suites:
     - softplus_f64_n1048576
     - gelu_f64_n1048576
     - gelu_tanh_f64_n1048576
-    - softmax_f64_n1048576
-    - log_softmax_f64_n1048576
-    - masked_softmax_f64_n1048576
-    - masked_log_softmax_f64_n1048576
-    - layer_norm_f64_n1048576
-    - rms_norm_f64_n1048576
+    - softmax_contiguous_axis_f64_n1048576
+    - softmax_strided_axis_f64_n1048576
+    - log_softmax_contiguous_axis_f64_n1048576
+    - log_softmax_strided_axis_f64_n1048576
+    - masked_softmax_contiguous_axis_f64_n1048576
+    - masked_softmax_strided_axis_f64_n1048576
+    - masked_log_softmax_contiguous_axis_f64_n1048576
+    - masked_log_softmax_strided_axis_f64_n1048576
+    - layer_norm_contiguous_axis_f64_n1048576
+    - layer_norm_strided_axis_f64_n1048576
+    - rms_norm_contiguous_axis_f64_n1048576
+    - rms_norm_strided_axis_f64_n1048576
     backends:
     - tenferro-cuda-direct
     - tenferro-cuda-eager
@@ -311,19 +317,23 @@ suites:
     - pad_default_f64_n1048576
     - slice_default_f64_n1048576
     - reverse_default_f64_n1048576
-    - concatenate_default_f64_n1048576
+    - concatenate_contiguous_axis_f64_n1048576
+    - concatenate_strided_axis_f64_n1048576
     - extract_diag_default_f64_n1048576
     - embed_diag_default_f64_n1024
     - tril_default_f64_n1048576
     - triu_default_f64_n1048576
-    - take_along_axis_broadcast_indices_f64_n1048576
+    - take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576
+    - take_along_axis_broadcast_indices_strided_axis_f64_n1048576
     - scatter_default_f64_n1048576
     - cast_default_f64_n1048576
     - broadcast_in_dim_f64_n1048576
     - dynamic_slice_in_bounds_f64_n1048576
-    - gather_axis0_f64_n1048576
+    - gather_contiguous_axis_f64_n1048576
+    - gather_strided_axis_f64_n1048576
     - reshape_copy_f64_n1048576
-    - stack_axis0_f64_n1048576
+    - stack_contiguous_axis_f64_n1048576
+    - stack_strided_axis_f64_n1048576
     backends:
     - tenferro-cuda-direct
     - tenferro-cuda-eager
@@ -364,12 +374,18 @@ suites:
     - compare_f64_n1048576
     - where_select_f64_n1048576
     - clamp_f64_n1048576
-    - reduce_sum_f64_n1048576
-    - reduce_prod_f64_n1048576
-    - reduce_max_f64_n1048576
-    - reduce_min_f64_n1048576
-    - reduce_sum_squares_f64_n1048576
-    - reduce_mean_f64_n1048576
+    - reduce_sum_contiguous_axis_f64_n1048576
+    - reduce_sum_strided_axis_f64_n1048576
+    - reduce_prod_contiguous_axis_f64_n1048576
+    - reduce_prod_strided_axis_f64_n1048576
+    - reduce_max_contiguous_axis_f64_n1048576
+    - reduce_max_strided_axis_f64_n1048576
+    - reduce_min_contiguous_axis_f64_n1048576
+    - reduce_min_strided_axis_f64_n1048576
+    - reduce_sum_squares_contiguous_axis_f64_n1048576
+    - reduce_sum_squares_strided_axis_f64_n1048576
+    - reduce_mean_contiguous_axis_f64_n1048576
+    - reduce_mean_strided_axis_f64_n1048576
     - scale_real_f64_n1048576
     - scale_complex_c64_n1048576
     backends:
@@ -410,9 +426,11 @@ suites:
     - neg_strided_read_f64_n1048576
     - exp_strided_read_f64_n1048576
     - tanh_strided_read_f64_n1048576
-    - reduce_sum_strided_read_f64_n1048576
+    - reduce_sum_strided_read_contiguous_axis_f64_n1048576
+    - reduce_sum_strided_read_strided_axis_f64_n1048576
     - conj_strided_read_c64_n1048576
-    - dot_general_batch_f64_s256
+    - dot_general_batch_contiguous_axis_f64_s256
+    - dot_general_batch_strided_axis_f64_s256
     - dot_conj_l0r0_c64_n262144
     - einsum_plan_owned_f64_s256
     - einsum_plan_read_f64_s256
@@ -438,10 +456,14 @@ suites:
     - cos_strided_read_f64_n1048576
     - sqrt_strided_read_f64_n1048576
     - rsqrt_strided_read_f64_n1048576
-    - reduce_prod_strided_read_f64_n1048576
-    - reduce_max_strided_read_f64_n1048576
-    - reduce_min_strided_read_f64_n1048576
-    - reduce_sum_squares_strided_read_f64_n1048576
+    - reduce_prod_strided_read_contiguous_axis_f64_n1048576
+    - reduce_prod_strided_read_strided_axis_f64_n1048576
+    - reduce_max_strided_read_contiguous_axis_f64_n1048576
+    - reduce_max_strided_read_strided_axis_f64_n1048576
+    - reduce_min_strided_read_contiguous_axis_f64_n1048576
+    - reduce_min_strided_read_strided_axis_f64_n1048576
+    - reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576
+    - reduce_sum_squares_strided_read_strided_axis_f64_n1048576
     backends:
     - tenferro-cuda-direct
     - tenferro-cuda-eager

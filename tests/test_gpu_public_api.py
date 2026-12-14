@@ -190,7 +190,7 @@ class PublicGpuContracts(unittest.TestCase):
     def test_no_reduce_strided_read_is_withheld_by_a_staging_reason(self):
         suite = json.loads((Path(__file__).parents[1] / "data/instances/gpu_reuse_contraction.json").read_text())
         reduce_rows = [case for case in suite["cases"] if case.get("read_op", "").startswith("reduce_")]
-        self.assertEqual(len(reduce_rows), 20)
+        self.assertEqual(len(reduce_rows), 40)
         for case in reduce_rows:
             self.assertNotIn("tenferro-cuda-eager", case.get("unavailable", {}), case["id"])
 

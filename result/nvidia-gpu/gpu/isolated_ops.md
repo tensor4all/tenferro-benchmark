@@ -45,12 +45,12 @@ All measured output elements are checked against independently generated NumPy/S
 | compare_f64_n1048576 † | 7.467 (0.006) | 6.893 (0.019) | 42.463 (0.996) |
 | where_select_f64_n1048576 | 13.804 (0.066) | 13.920 (0.115) | 46.559 (1.761) |
 | clamp_f64_n1048576 | 31.919 (0.054) | 10.279 (0.019) | 42.761 (1.346) |
-| reduce_sum_f64_n1048576 † | 14.705 (0.010) | 7.092 (0.003) | 75.960 (1.141) |
-| reduce_prod_f64_n1048576 † | 14.675 (0.021) | 7.173 (0.015) | 43.792 (0.837) |
-| reduce_max_f64_n1048576 † | 15.630 (0.017) | 7.301 (0.010) | 72.734 (2.290) |
-| reduce_min_f64_n1048576 † | 15.681 (0.019) | 7.218 (0.015) | 76.168 (4.853) |
-| reduce_sum_squares_f64_n1048576 | 14.691 (0.006) | unsupported | unsupported |
-| reduce_mean_f64_n1048576 † | 20.595 (0.011) | 7.080 (0.019) | 76.979 (14.570) |
+| reduce_sum_f64_n1048576 † | 14.705 (0.010) (superseded) | 7.092 (0.003) (superseded) | 75.960 (1.141) (superseded) |
+| reduce_prod_f64_n1048576 † | 14.675 (0.021) (superseded) | 7.173 (0.015) (superseded) | 43.792 (0.837) (superseded) |
+| reduce_max_f64_n1048576 † | 15.630 (0.017) (superseded) | 7.301 (0.010) (superseded) | 72.734 (2.290) (superseded) |
+| reduce_min_f64_n1048576 † | 15.681 (0.019) (superseded) | 7.218 (0.015) (superseded) | 76.168 (4.853) (superseded) |
+| reduce_sum_squares_f64_n1048576 | 14.691 (0.006) (superseded) | unsupported | unsupported |
+| reduce_mean_f64_n1048576 † | 20.595 (0.011) (superseded) | 7.080 (0.019) (superseded) | 76.979 (14.570) (superseded) |
 | scale_real_f64_n1048576 | 12.758 (0.029) | 9.577 (0.110) | 47.089 (1.687) |
 | scale_complex_c64_n1048576 | 25.511 (0.109) | 24.433 (0.350) | 48.413 (1.791) |
 
@@ -85,12 +85,12 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | compare_f64_n1048576 † | 7.481 (0.018) |
 | where_select_f64_n1048576 | 13.856 (0.060) |
 | clamp_f64_n1048576 | 45.490 (0.130) |
-| reduce_sum_f64_n1048576 † | 14.916 (0.022) |
-| reduce_prod_f64_n1048576 † | 14.833 (0.010) |
-| reduce_max_f64_n1048576 † | 15.780 (0.023) |
-| reduce_min_f64_n1048576 † | 15.809 (0.017) |
-| reduce_sum_squares_f64_n1048576 | 14.897 (0.014) |
-| reduce_mean_f64_n1048576 † | 20.689 (0.017) |
+| reduce_sum_f64_n1048576 † | 14.916 (0.022) (superseded) |
+| reduce_prod_f64_n1048576 † | 14.833 (0.010) (superseded) |
+| reduce_max_f64_n1048576 † | 15.780 (0.023) (superseded) |
+| reduce_min_f64_n1048576 † | 15.809 (0.017) (superseded) |
+| reduce_sum_squares_f64_n1048576 | 14.897 (0.014) (superseded) |
+| reduce_mean_f64_n1048576 † | 20.689 (0.017) (superseded) |
 | scale_real_f64_n1048576 | 12.818 (0.028) |
 | scale_complex_c64_n1048576 | 25.372 (0.168) |
 
@@ -230,6 +230,18 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | where_select_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.445 | 26214400 | 1.299 | 0 |
 | where_select_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.442 | 26214400 | 1.310 | 0 |
 | where_select_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.443 | 26214400 | 1.305 | 0 |
+
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `reduce_max_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_max_contiguous_axis_f64_n1048576`, `reduce_max_strided_axis_f64_n1048576`.
+- `reduce_mean_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_mean_contiguous_axis_f64_n1048576`, `reduce_mean_strided_axis_f64_n1048576`.
+- `reduce_min_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_min_contiguous_axis_f64_n1048576`, `reduce_min_strided_axis_f64_n1048576`.
+- `reduce_prod_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_prod_contiguous_axis_f64_n1048576`, `reduce_prod_strided_axis_f64_n1048576`.
+- `reduce_sum_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_contiguous_axis_f64_n1048576`, `reduce_sum_strided_axis_f64_n1048576`.
+- `reduce_sum_squares_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_squares_contiguous_axis_f64_n1048576`, `reduce_sum_squares_strided_axis_f64_n1048576`.
 
 ## Run metadata
 

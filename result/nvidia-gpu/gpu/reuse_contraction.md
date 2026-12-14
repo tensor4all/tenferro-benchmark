@@ -55,9 +55,9 @@ Prepared einsum uses the public ConcreteEinsumPlan for ik,kj->ij, built once out
 | neg_strided_read_f64_n1048576 | 19.110 (0.042) | 7.786 (0.071) | 34.963 (1.048) |
 | exp_strided_read_f64_n1048576 | 19.231 (0.046) | 8.209 (0.053) | 31.736 (0.798) |
 | tanh_strided_read_f64_n1048576 | 19.230 (0.030) | 8.103 (0.036) | 30.995 (1.283) |
-| reduce_sum_strided_read_f64_n1048576 † | 35.930 (0.068) | 13.548 (0.014) | 33.544 (0.578) |
+| reduce_sum_strided_read_f64_n1048576 † | 35.930 (0.068) (superseded) | 13.548 (0.014) (superseded) | 33.544 (0.578) (superseded) |
 | conj_strided_read_c64_n1048576 | 29.816 (0.182) | 23.928 (0.138) | 33.881 (0.515) |
-| dot_general_batch_f64_s256 † | 11.984 (0.018) | 16.598 (0.025) | 51.607 (2.008) |
+| dot_general_batch_f64_s256 † | 11.984 (0.018) (superseded) | 16.598 (0.025) (superseded) | 51.607 (2.008) (superseded) |
 | dot_conj_l0r0_c64_n262144 † | 24.461 (0.013) | 12.605 (0.014) | 35.991 (0.870) |
 | einsum_plan_owned_f64_s256 † | 9.025 (0.104) | 8.070 (0.014) | 31.823 (0.847) |
 | einsum_plan_read_f64_s256 † | 9.248 (0.045) | 8.076 (0.011) | 32.794 (0.791) |
@@ -83,10 +83,10 @@ Prepared einsum uses the public ConcreteEinsumPlan for ik,kj->ij, built once out
 | cos_strided_read_f64_n1048576 | 21.357 (0.051) | 11.150 (0.041) | 30.290 (1.311) |
 | sqrt_strided_read_f64_n1048576 | 19.169 (0.055) | 7.784 (0.045) | 30.263 (0.946) |
 | rsqrt_strided_read_f64_n1048576 | 19.125 (0.067) | 7.833 (0.071) | 38.970 (2.281) |
-| reduce_prod_strided_read_f64_n1048576 † | 35.347 (0.062) | 13.571 (0.023) | 45.870 (1.041) |
-| reduce_max_strided_read_f64_n1048576 † | 35.961 (0.085) | 13.619 (0.011) | 68.921 (1.266) |
-| reduce_min_strided_read_f64_n1048576 † | 35.874 (0.075) | 13.644 (0.011) | 65.378 (0.687) |
-| reduce_sum_squares_strided_read_f64_n1048576 † | 35.788 (0.073) | 21.325 (0.029) | 1391.263 (398.769) |
+| reduce_prod_strided_read_f64_n1048576 † | 35.347 (0.062) (superseded) | 13.571 (0.023) (superseded) | 45.870 (1.041) (superseded) |
+| reduce_max_strided_read_f64_n1048576 † | 35.961 (0.085) (superseded) | 13.619 (0.011) (superseded) | 68.921 (1.266) (superseded) |
+| reduce_min_strided_read_f64_n1048576 † | 35.874 (0.075) (superseded) | 13.644 (0.011) (superseded) | 65.378 (0.687) (superseded) |
+| reduce_sum_squares_strided_read_f64_n1048576 † | 35.788 (0.073) (superseded) | 21.325 (0.029) (superseded) | 1391.263 (398.769) (superseded) |
 
 ## API-inclusive eager results
 
@@ -118,9 +118,9 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | neg_strided_read_f64_n1048576 | 19.151 (0.044) |
 | exp_strided_read_f64_n1048576 | 19.293 (0.030) |
 | tanh_strided_read_f64_n1048576 | 19.286 (0.039) |
-| reduce_sum_strided_read_f64_n1048576 † | 35.285 (0.041) |
+| reduce_sum_strided_read_f64_n1048576 † | 35.285 (0.041) (superseded) |
 | conj_strided_read_c64_n1048576 | 29.516 (0.227) |
-| dot_general_batch_f64_s256 † | 12.035 (0.026) |
+| dot_general_batch_f64_s256 † | 12.035 (0.026) (superseded) |
 | dot_conj_l0r0_c64_n262144 † | 24.472 (0.017) |
 | einsum_plan_owned_f64_s256 † | unsupported |
 | einsum_plan_read_f64_s256 † | unsupported |
@@ -146,10 +146,10 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | cos_strided_read_f64_n1048576 | 21.619 (0.036) |
 | sqrt_strided_read_f64_n1048576 | 19.221 (0.033) |
 | rsqrt_strided_read_f64_n1048576 | 19.169 (0.024) |
-| reduce_prod_strided_read_f64_n1048576 † | 34.941 (0.040) |
-| reduce_max_strided_read_f64_n1048576 † | 35.778 (0.091) |
-| reduce_min_strided_read_f64_n1048576 † | 35.170 (0.043) |
-| reduce_sum_squares_strided_read_f64_n1048576 † | 35.107 (0.038) |
+| reduce_prod_strided_read_f64_n1048576 † | 34.941 (0.040) (superseded) |
+| reduce_max_strided_read_f64_n1048576 † | 35.778 (0.091) (superseded) |
+| reduce_min_strided_read_f64_n1048576 † | 35.170 (0.043) (superseded) |
+| reduce_sum_squares_strided_read_f64_n1048576 † | 35.107 (0.038) (superseded) |
 
 ## Sampling
 
@@ -379,6 +379,18 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | vdot_read_f64_n262144 | pytorch-cuda | 256 | 15 | 2.496 | 4194312 | 0.295 | 2.995e-06 |
 | vdot_read_f64_n262144 | tenferro-cuda-direct | 256 | 15 | 2.935 | 4194312 | 0.251 | 2.995e-06 |
 | vdot_read_f64_n262144 | tenferro-cuda-eager | — | — | — | 4194312 | unavailable | No matching immediate EagerSession reduction method; the direct BackendSession API is measured separately. |
+
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `dot_general_batch_f64_s256` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `dot_general_batch_contiguous_axis_f64_s256`, `dot_general_batch_strided_axis_f64_s256`.
+- `reduce_max_strided_read_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_max_strided_read_contiguous_axis_f64_n1048576`, `reduce_max_strided_read_strided_axis_f64_n1048576`.
+- `reduce_min_strided_read_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_min_strided_read_contiguous_axis_f64_n1048576`, `reduce_min_strided_read_strided_axis_f64_n1048576`.
+- `reduce_prod_strided_read_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_prod_strided_read_contiguous_axis_f64_n1048576`, `reduce_prod_strided_read_strided_axis_f64_n1048576`.
+- `reduce_sum_squares_strided_read_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576`, `reduce_sum_squares_strided_read_strided_axis_f64_n1048576`.
+- `reduce_sum_strided_read_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_strided_read_contiguous_axis_f64_n1048576`, `reduce_sum_strided_read_strided_axis_f64_n1048576`.
 
 ## Run metadata
 

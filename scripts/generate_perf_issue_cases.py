@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT / "data/instances/perf_issues.json"
 MANIFEST = ROOT / "benchmarks/cpu/manifests/perf_issues.yaml"
 SUITE = ROOT / "benchmarks/cpu/perf_issues.yaml"
-MANIFEST_VERSION = 31
+MANIFEST_VERSION = 32
 SUITE_ID = "cpu/perf_issues"
 
 GPU_INSTANCES = ROOT / "data/instances/gpu_perf_issues.json"
@@ -433,18 +433,30 @@ def small_grad_cases():
 
 
 def fft_axis_cases():
-    """#1765: one complex FFT pass over a 128^3 tensor (lane-parallel work, not a 3-D FFT)."""
+    """#1765: one complex FFT pass over a 128^3 tensor, paired by memory access pattern (#626)."""
     rows = []
-    for arm, backend in (("fft-executor", "tenferro-rs"), ("pytorch", "pytorch-cpu")):
-        rows.append(case(
-            f"fft_axis0_c64_{arm}_n128", ("#1765",), "fft_axis_c2c", {"n": 128},
-            arm=arm, backend=backend, dtype="c64",
-            reference_for=None if arm == "fft-executor" else "fft_axis0_c64_fft-executor_n128",
-            intent=("tenferro-rs #1765: complex-to-complex FFT along axis 0 of a 128x128x128 c64 "
-                    "tensor (16384 lanes of length 128); tenferro-fft has no N-dimensional public "
-                    "FFT, so this is one public single-axis operation, not a full 3-D FFT. "
-                    "FftExecutor reused on the borrowed caller-held session; the thread arms show "
-                    "whether lanes scale. PyTorch arm: torch.fft.fft(dim=0) on the same fixture.")))
+    for cls, tenferro_axis, pytorch_axis, pattern in (
+        ("contiguous_axis", 0, 2, "unit-stride contiguous axis (tenferro axis=0, PyTorch dim=2)"),
+        ("strided_axis", 2, 0, "outermost strided axis with stride n^2 (tenferro axis=2, PyTorch dim=0)"),
+    ):
+        target = f"fft_{cls}_c64_fft-executor_n128"
+        for arm, backend, axis in (
+            ("fft-executor", "tenferro-rs", tenferro_axis),
+            ("pytorch", "pytorch-cpu", pytorch_axis),
+        ):
+            row = case(
+                f"fft_{cls}_c64_{arm}_n128", ("#1765",), "fft_axis_c2c",
+                {"n": 128, "layout_class": cls, "axis": axis},
+                arm=arm, backend=backend, dtype="c64",
+                reference_for=None if arm == "fft-executor" else target,
+                intent=(f"tenferro-rs #1765 (tenferro-benchmark#626): complex-to-complex FFT along "
+                        f"{pattern} of a 128x128x128 c64 tensor (16384 lanes of length 128); "
+                        "tenferro-fft has no N-dimensional public FFT, so this is one public "
+                        "single-axis operation, not a full 3-D FFT. FftExecutor reused on the "
+                        "borrowed caller-held session; PyTorch arm uses torch.fft.fft(dim="
+                        f"{pytorch_axis}) on native row-major [128, 128, 128]."))
+            row["layout_class"] = cls
+            rows.append(row)
     return rows
 
 
@@ -1363,13 +1375,19 @@ def cpu_followup_cases():
                 reference = "pytorch"
             params = dict(case_id=cid, rust_path=path, reference_path=reference,
                           fixture=c["fixture"])
-            target = "followup_" + cid.replace(".", "_") + "_" + path
+            stem_cid = cid
+            layout_cls = None
+            if cid in ("real.reduce_sum_axis1", "real.reduce_prod_axis1"):
+                stem_cid = cid.replace("_axis1", "_strided_axis")
+                layout_cls = "strided_axis"
+                params["layout_class"] = layout_cls
+            target = "followup_" + stem_cid.replace(".", "_") + "_" + path
             for arm in (path, reference):
                 backend = "tenferro-rs" if arm == path else {
                     "pytorch": "pytorch-cpu", "jax": "jax-cpu",
                     "julia-base": "julia-base", "strided-rs": "strided-rs",
                     "mkl-dfti": "mkl-dfti"}[arm]
-                row = case("followup_" + cid.replace(".", "_") + "_" + arm,
+                row = case("followup_" + stem_cid.replace(".", "_") + "_" + arm,
                            (f"#{issue}", *extra), "cpu_followup_mwe", params,
                            arm=arm, backend=backend, dtype=c["dtype"],
                            reference_for=target if arm != path else None,
@@ -1377,6 +1395,8 @@ def cpu_followup_cases():
                                   f"{c['fixture']}; setup untimed, outputs retained, "
                                   "borrowed session except pure metadata. Paired reference "
                                   "path is separately labelled; trace is scope-ineligible.")
+                if layout_cls:
+                    row["layout_class"] = layout_cls
                 row["execution_path"] = ("jax-compiled" if arm == "jax" else
                                          "mkl-dfti-cached" if arm == "mkl-dfti" else arm)
                 rows.append(row)

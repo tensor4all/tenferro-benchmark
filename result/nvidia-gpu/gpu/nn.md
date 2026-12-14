@@ -25,12 +25,12 @@ All measured output elements are checked against independently generated NumPy/S
 | softplus_f64_n1048576 | 28.475 (0.052) | 25.791 (0.057) | 37.800 (1.406) |
 | gelu_f64_n1048576 † | 74.111 (0.098) | 15.087 (0.043) | 479.052 (12.661) |
 | gelu_tanh_f64_n1048576 † | 114.352 (0.108) | 9.516 (0.039) | 677.516 (14.589) |
-| softmax_f64_n1048576 † | 90.839 (0.071) | 16.503 (0.034) | 308.466 (8.197) |
-| log_softmax_f64_n1048576 | 92.765 (0.097) | 12.878 (0.025) | 38.714 (1.147) |
-| masked_softmax_f64_n1048576 † | 116.282 (0.123) | unsupported | 530.866 (11.516) |
-| masked_log_softmax_f64_n1048576 | 114.346 (0.149) | unsupported | 39.287 (1.342) |
-| layer_norm_f64_n1048576 | 87.836 (0.101) | 30.616 (0.047) | 103.348 (4.837) |
-| rms_norm_f64_n1048576 | 48.772 (0.076) | 30.500 (0.063) | unsupported |
+| softmax_f64_n1048576 † | 90.839 (0.071) (superseded) | 16.503 (0.034) (superseded) | 308.466 (8.197) (superseded) |
+| log_softmax_f64_n1048576 | 92.765 (0.097) (superseded) | 12.878 (0.025) (superseded) | 38.714 (1.147) (superseded) |
+| masked_softmax_f64_n1048576 † | 116.282 (0.123) (superseded) | unsupported | 530.866 (11.516) (superseded) |
+| masked_log_softmax_f64_n1048576 | 114.346 (0.149) (superseded) | unsupported | 39.287 (1.342) (superseded) |
+| layer_norm_f64_n1048576 | 87.836 (0.101) (superseded) | 30.616 (0.047) (superseded) | 103.348 (4.837) (superseded) |
+| rms_norm_f64_n1048576 | 48.772 (0.076) (superseded) | 30.500 (0.063) (superseded) | unsupported |
 
 ## API-inclusive eager results
 
@@ -43,12 +43,12 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | softplus_f64_n1048576 | 28.358 (0.034) |
 | gelu_f64_n1048576 † | 74.156 (0.054) |
 | gelu_tanh_f64_n1048576 † | 113.875 (0.198) |
-| softmax_f64_n1048576 † | 90.999 (0.090) |
-| log_softmax_f64_n1048576 | 92.682 (0.106) |
-| masked_softmax_f64_n1048576 † | 116.732 (0.137) |
-| masked_log_softmax_f64_n1048576 | 114.632 (0.096) |
-| layer_norm_f64_n1048576 | 87.597 (0.173) |
-| rms_norm_f64_n1048576 | 48.623 (0.117) |
+| softmax_f64_n1048576 † | 90.999 (0.090) (superseded) |
+| log_softmax_f64_n1048576 | 92.682 (0.106) (superseded) |
+| masked_softmax_f64_n1048576 † | 116.732 (0.137) (superseded) |
+| masked_log_softmax_f64_n1048576 | 114.632 (0.096) (superseded) |
+| layer_norm_f64_n1048576 | 87.597 (0.173) (superseded) |
+| rms_norm_f64_n1048576 | 48.623 (0.117) (superseded) |
 
 ## Sampling
 
@@ -98,6 +98,18 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | softplus_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.825 | 16777216 | 0.447 | 1.467e-07 |
 | softplus_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.911 | 16777216 | 0.405 | 1.467e-07 |
 | softplus_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.907 | 16777216 | 0.407 | 1.467e-07 |
+
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `layer_norm_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `layer_norm_contiguous_axis_f64_n1048576`, `layer_norm_strided_axis_f64_n1048576`.
+- `log_softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `log_softmax_contiguous_axis_f64_n1048576`, `log_softmax_strided_axis_f64_n1048576`.
+- `masked_log_softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_log_softmax_contiguous_axis_f64_n1048576`, `masked_log_softmax_strided_axis_f64_n1048576`.
+- `masked_softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_softmax_contiguous_axis_f64_n1048576`, `masked_softmax_strided_axis_f64_n1048576`.
+- `rms_norm_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `rms_norm_contiguous_axis_f64_n1048576`, `rms_norm_strided_axis_f64_n1048576`.
+- `softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `softmax_contiguous_axis_f64_n1048576`, `softmax_strided_axis_f64_n1048576`.
 
 ## Run metadata
 

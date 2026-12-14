@@ -17,12 +17,18 @@ FAILED_STATUSES = frozenset({
 # names it with its reason, and it is not counted as a non-ok case outcome.
 WITHDRAWN_STATUS = 'withdrawn'
 
+# A legacy axis-specific row superseded after collection
+# (``benchmarks/superseded-rows.yaml``, ``scripts/superseded_rows.py``). Its
+# historical timing is preserved with a superseded marker, excluded from ratios
+# and from failed-case counts.
+SUPERSEDED_STATUS = 'superseded'
+
 
 def case_outcomes(rows):
     cases = {'failed': set(), 'skipped': set(), 'unsupported': set()}
     for row in rows:
         status = row['status']
-        if status in ('ok', WITHDRAWN_STATUS):
+        if status in ('ok', WITHDRAWN_STATUS, SUPERSEDED_STATUS):
             continue
         category = ('unsupported' if status.startswith('unsupported:') else
                     status if status in ('skipped', 'unsupported') else 'failed')

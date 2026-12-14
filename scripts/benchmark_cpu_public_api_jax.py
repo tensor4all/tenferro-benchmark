@@ -372,6 +372,8 @@ def make_cases() -> list[Case]:
     norm = tensor_f64((2048, 2048), 1)
     masked_log_softmax_input = tensor_f64((1024, 64), 1)
     masked_log_softmax_mask = LazyArray(lambda: (jnp.arange(1024)[:, None] + 1024 * jnp.arange(64)[None, :]) % 3 == 0)
+    masked_log_softmax_input_strided = LazyArray(lambda: jnp.asarray(masked_log_softmax_input.get().T))
+    masked_log_softmax_mask_strided = LazyArray(lambda: jnp.asarray(masked_log_softmax_mask.get().T))
 
     z_conj = tensor_c64((16_777_216,), 1)
     z_mul = tensor_c64((8_388_608,), 1)
@@ -427,18 +429,20 @@ def make_cases() -> list[Case]:
         (elem, "chain_log1p_exp_mul", "f64", "4194304", "short elementwise chain", compiled(lambda a, b: jnp.exp(jnp.log1p(a)) * b, xp_slow, y_slow)),
         (elem, "reduce_sum_all", "f64", "8192x4096", "full reduction", compiled(jnp.sum, matrix_sum)),
         (elem, "reduce_prod_all", "f64", "8192x4096", "full reduction", compiled(jnp.prod, matrix_prod)),
-        (elem, "reduce_max_axis0", "f64", "2048x2048", "axis reduction", compiled(lambda a: jnp.max(a, axis=0), matrix_max)),
-        (elem, "reduce_min_axis1", "f64", "4096x4096", "axis reduction", compiled(lambda a: jnp.min(a, axis=1), matrix_min)),
         (elem, "reduce_max_all", "f64", "8192x4096", "full reduction", compiled(jnp.max, matrix_sum)),
         (elem, "reduce_min_all", "f64", "8192x4096", "full reduction", compiled(jnp.min, matrix_sum)),
-        (elem, "reduce_max_axis1", "f64", "2048x2048", "axis reduction", compiled(lambda a: jnp.max(a, axis=1), matrix_axis)),
-        (elem, "reduce_min_axis0", "f64", "2048x2048", "axis reduction", compiled(lambda a: jnp.min(a, axis=0), matrix_axis)),
-        (elem, "reduce_sum_axis0", "f64", "2048x2048", "axis reduction", compiled(lambda a: jnp.sum(a, axis=0), matrix_axis)),
-        (elem, "reduce_sum_axis1", "f64", "2048x2048", "axis reduction", compiled(lambda a: jnp.sum(a, axis=1), matrix_axis)),
-        (elem, "reduce_prod_axis0", "f64", "2048x2048", "axis reduction", compiled(lambda a: jnp.prod(a, axis=0), prod_axis)),
-        (elem, "reduce_prod_axis1", "f64", "2048x2048", "axis reduction", compiled(lambda a: jnp.prod(a, axis=1), prod_axis)),
-        (elem, "reduce_sum_squares_axis0", "f64", "2048x2048", "no direct axis-wise sum-of-squares public API; square+sum composition excluded", None),
-        (elem, "masked_log_softmax_axis1", "f64", "1024x64", "boolean-masked log-softmax; setup/XLA compilation=explicit untimed; validation=untimed", masked_log_softmax_operation(masked_log_softmax_input, masked_log_softmax_mask)),
+        (elem, "reduce_max_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; row_major_axis=1", compiled(lambda a: jnp.max(a, axis=1), matrix_axis)),
+        (elem, "reduce_max_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; row_major_axis=0", compiled(lambda a: jnp.max(a, axis=0), matrix_axis)),
+        (elem, "reduce_min_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; row_major_axis=1", compiled(lambda a: jnp.min(a, axis=1), matrix_axis)),
+        (elem, "reduce_min_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; row_major_axis=0", compiled(lambda a: jnp.min(a, axis=0), matrix_axis)),
+        (elem, "reduce_sum_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; row_major_axis=1", compiled(lambda a: jnp.sum(a, axis=1), matrix_axis)),
+        (elem, "reduce_sum_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; row_major_axis=0", compiled(lambda a: jnp.sum(a, axis=0), matrix_axis)),
+        (elem, "reduce_prod_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; row_major_axis=1", compiled(lambda a: jnp.prod(a, axis=1), prod_axis)),
+        (elem, "reduce_prod_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; row_major_axis=0", compiled(lambda a: jnp.prod(a, axis=0), prod_axis)),
+        (elem, "reduce_sum_squares_contiguous_axis", "f64", "2048x2048", "layout_class=contiguous_axis; no direct axis-wise sum-of-squares public API; square+sum composition excluded", None),
+        (elem, "reduce_sum_squares_strided_axis", "f64", "2048x2048", "layout_class=strided_axis; no direct axis-wise sum-of-squares public API; square+sum composition excluded", None),
+        (elem, "masked_log_softmax_contiguous_axis", "f64", "1024x64", "layout_class=contiguous_axis; row_major_axis=1; boolean-masked log-softmax; setup/XLA compilation=explicit untimed; validation=untimed", masked_log_softmax_operation(masked_log_softmax_input, masked_log_softmax_mask, axis=1)),
+        (elem, "masked_log_softmax_strided_axis", "f64", "1024x64", "layout_class=strided_axis; row_major_axis=0; boolean-masked log-softmax; setup/XLA compilation=explicit untimed; validation=untimed", masked_log_softmax_operation(masked_log_softmax_input_strided, masked_log_softmax_mask_strided, axis=0)),
         (idx, "gather", "f64", "262144", "1D gather", compiled(lambda a, i: jnp.take(a, i), gather_base, gather_idx)),
         (idx, "scatter", "f64", "262144", "1D scatter", compiled(lambda a, i, u: jnp.zeros_like(a).at[i].set(u), gather_base, gather_idx, gather_updates)),
         (idx, "slice", "f64", "4194304 -> 2096128", "static slice materialized output", compiled(lambda a: a[1024 : 4_194_304 - 1024 : 2], slice_base)),

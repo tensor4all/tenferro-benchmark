@@ -51,6 +51,43 @@ Rules:
   default, and keep the label consistent with `intent` (per-command, bandwidth
   or compute bound).
 
+## Never Mix Layout Classes (Axis-Specific Benchmarks)
+
+Every axis-specific operation (reductions, `softmax`/`log_softmax`/`masked_*`,
+`layer_norm`/`rms_norm`, `take_along_axis`, 2D `concatenate`/`gather`, 2D→3D
+`stack`, single-axis 3D FFT, strided-read reductions, and generalized
+`dot_general` batch/multiple contractions) has a `layout_class`:
+
+- `contiguous_axis`: the operated axis has unit stride (or whole contiguous
+  slice copies for `concatenate`/`gather`/`stack`; unit-stride matrix axes /
+  adjacent contracting dims for `dot_general`) in each backend's native layout.
+- `strided_axis`: the operated axis is strided (non-unit stride / interleaved
+  slices / non-adjacent contracting dims) in each backend's native layout.
+
+Rules:
+
+- Never mix `contiguous_axis` and `strided_axis` in the same row, and never
+  pair backends by logical axis across different native layouts (column-major
+  `tenferro-*` / `julia-base` / `strided-jl` vs row-major `pytorch-*` /
+  `jax-*`). Comparing logical axis 0/1 across column-major and row-major
+  storage pits a contiguous kernel in one backend against a strided kernel in
+  another.
+- Always measure and emit **both** `contiguous_axis` and `strided_axis` as
+  separate rows, pairing backends by physical memory access pattern in their
+  native layout (for example, rank-$k$ reduction: column-major `axis=0` with
+  row-major `dim=k-1` for `contiguous_axis`, and column-major `axis=k-1` with
+  row-major `dim=0` for `strided_axis`).
+- Record `layout_class` in three places for every axis-specific case: the case
+  id, `run.yaml` (`layout_pairing`), and published page rows (Markdown table,
+  `.summary.json`, and HTML dashboard).
+- Keep historical pre-#626 cross-layout rows intact in published pages marked
+  `superseded` (`benchmarks/superseded-rows.yaml`); never delete historical
+  rows or compute cross-backend ratios from superseded rows.
+- Run `uv run python -m unittest tests.test_layout_class` and
+  `scripts/validate_benchmark_suite.py` after changing any axis-specific case;
+  the validator rejects missing `layout_class`, missing paired classes, and
+  axis mappings that contradict a backend's native layout.
+
 ## Mandatory Timing Boundary: Setup Is Untimed
 
 All standard operation benchmarks must measure steady-state operation execution.
@@ -320,6 +357,11 @@ Keep these fairness rules when changing or extending the suite:
 - Construct equivalent logical fixture values in tenferro-rs, PyTorch, and JAX,
   while preserving each backend's native layout. Do not charge one backend for a
   layout conversion that another backend performs outside the timed region.
+- Never mix layout classes on axis-specific operations: pair backends by
+  physical memory access pattern (`contiguous_axis` vs `strided_axis`), emit
+  both classes as separate rows with `layout_class` in the case id, `run.yaml`,
+  and published page rows, and keep legacy cross-layout rows marked
+  `superseded` rather than deleting them.
 - Compare materializing operations with materializing operations. Keep metadata-
   only view benchmarks separate, under `cpu/view_metadata` where applicable.
 - Compare tenferro-rs `_into` output reuse with PyTorch `out=` or `copy_` output
