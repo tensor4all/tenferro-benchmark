@@ -187,11 +187,20 @@ jobs:
       - name: Check published pages against the run records they name
         run: uv run python scripts/regenerate_report_summaries.py --check
 
-      - name: Generate the Pages site and check it links only the latest generation
+      - name: Generate the Pages site and check canonical and hosted-reference separation
         run: |
-          uv run python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo .
+          uv run python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo . \
+            --hosted-profile amd-cpu --hosted-profile mac-cpu
           test -f _site/index.html && test -f _site/history.html
-          if grep -rlE 'amd-cpu|linux-cpu|mac-cpu|mac-gpu' _site; then
+          test -f _site/cpu/index.html && test -f _site/gpu/index.html
+          test -f _site/hosted/amd-cpu/index.html && test -f _site/hosted/amd-cpu/latency/index.html
+          test -f _site/hosted/mac-cpu/index.html && test -f _site/hosted/mac-cpu/latency/index.html
+          test ! -e _site/linux-cpu && test ! -e _site/mac-gpu && test ! -e _site/zen5-cpu && test ! -e _site/ryzen-9955hx-cpu
+          if grep -rlE 'amd-cpu|linux-cpu|mac-cpu|mac-gpu|zen5-cpu|ryzen-9955hx-cpu' _site/cpu _site/gpu _site/history.html; then
+            echo "ERROR: canonical pages mention a hosted or older hardware profile" >&2
+            exit 1
+          fi
+          if grep -rlE 'mac-gpu|zen5-cpu|ryzen-9955hx-cpu' _site; then
             echo "ERROR: the generated site mentions an older hardware profile" >&2
             exit 1
           fi
