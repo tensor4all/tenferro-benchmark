@@ -1,10 +1,10 @@
-# The zen5-cpu self-hosted runner
+# CPU measurement runner (`evo2-zen5-16c` via Slurm)
 
 The maintained CPU profile is **`evo2-zen5-16c`** (AMD Ryzen AI MAX+ 395 via
 Slurm; documented below). **`ryzen-9955hx-cpu`** ([Ryzen 9 9955HX](9955hx-cpu.md))
 is kept as an optional manual reference profile, and `zen5-cpu` (HX 470) remains
-historical. `benchmark-weekly-zen5-cpu.yml` remains a manual-dispatch workflow
-for rerunning the historical HX 470 profile.
+historical. The legacy self-hosted HX 470 workflow
+(`benchmark-weekly-zen5-cpu.yml`) has been retired and removed.
 
 ## Collecting on evo2 via Slurm (`evo2-zen5-16c`)
 
@@ -178,13 +178,10 @@ RUN_OVERHEAD_SMOKE_SUITE=0` to `run_all.sh`, because `run_all.sh`'s defaults
 differ between its single- and multi-thread-count paths and a default change
 must not silently add or drop a suite or a thread row. `cpu/permutation` runs
 only when `RUN_PERMUTATION_SUITE=1` is exported in the submit environment
-(Slurm propagates it). The suite set is the same one
-`benchmark-weekly-zen5-cpu.yml` collects, and its `#SBATCH --time=12:00:00`
-walltime (the workflow's `timeout-minutes: 720`) is the same budget; it also
-has to cover the builds above and the post-collection rendering. The thread
-rows are not identical: this fallback and the per-cell path run `cpu/fft` at
-1T/4T, while the workflow's own `run_all.sh 1 4 8` collects its historical 8T
-row under the `zen5-cpu` profile. A cell submitted by `submit_cells.sh`
+(Slurm propagates it). The fallback `#SBATCH --time=12:00:00` walltime covers
+the full suite set, the in-allocation builds above, and post-collection
+rendering. Both this fallback and the per-cell path run `cpu/fft` at 1T/4T
+(whereas the historical `zen5-cpu` profile recorded 1T/4T/8T). A cell submitted by `submit_cells.sh`
 gets its own `--time` instead (declared budget plus 10 minutes, plus the
 first-cell build allowance described above, capped at 30 on `perf`). Pass a mode
 argument (`main`, `public_api`, `perf_issues`, `fft`, `session_matrix`,
@@ -198,55 +195,31 @@ their declared masks (no per-row `srun --exact` is used): only the thread budget
 is, and `measured_cpus` is the whole allocation. The sbatch also fails the job
 after collection when an `cpu/einsum` run has no `julia_omeinsum_t*.log` arm.
 
-## Why a self-hosted runner, and not the nightlies
+## Why evo2 Slurm for canonical results, and how the hosted nightlies are published
 
-The other choice in #515 was to add `amd-cpu` / `mac-cpu` to `maintained` so the existing
-nightlies appear on the page. It was not taken:
+Canonical CPU regression tracking runs on `evo2` (`evo2-zen5-16c`) via Slurm rather than on
+the GitHub-hosted nightlies:
 
-- The nightlies run on GitHub-hosted runners with `BENCHMARK_ALLOW_BUSY_HOST=1`, no pinned
-  rows, `PUBLICATION_GATE_PROFILE=quick`, and a VM whose CPU model is not fixed; their own
-  workflow calls the results "reference-quality indicators only". `amd-cpu` no longer names
-  the EPYC 7713P it was created for. Putting them on the page changes what the page claims.
-- `AGENTS.md` links only the latest generation because people mistake old data for current;
-  the 2026-10-28 decision replaced `amd-cpu` with `zen5-cpu` on the page.
-- `regenerate_report_summaries.py --check` re-derives each maintained page from tracked run
-  directories; `amd-cpu` / `mac-cpu` runs are local-only (`.gitignore`), so their pages
-  could not be verified without changing the ingestion path as well.
+- The nightlies (`benchmark-nightly-linux-cpu.yml` -> `amd-cpu`,
+  `benchmark-nightly-mac-cpu.yml` -> `mac-cpu`) run on GitHub-hosted runners with
+  `BENCHMARK_ALLOW_BUSY_HOST=1`, no pinned rows, `PUBLICATION_GATE_PROFILE=quick`, and a VM
+  whose CPU model is not fixed; their own workflows call the results "reference-quality
+  indicators only". `amd-cpu` no longer names the EPYC 7713P it was created for.
+- `regenerate_report_summaries.py --check` re-derives each `maintained` page from tracked run
+  directories; `amd-cpu` / `mac-cpu` runs are local-only (`.gitignore`) and ingested through
+  `ingest-results.yml` with provenance receipts instead.
+- On GitHub Pages (`publish-results.yml`), the canonical CPU page (`cpu/index.html`), trend
+  charts, `history.html`, and the generated `README.md` table cover only the maintained
+  dedicated profile (`evo2-zen5-16c`). The GitHub-hosted nightlies (`amd-cpu` and `mac-cpu`)
+  are published in a **separate "GitHub-hosted runners (reference only)" section**
+  (`hosted/amd-cpu/` and `hosted/mac-cpu/`) with an explicit reference-only notice, so they
+  stay visible for spot-checks without ever mixing into the canonical dedicated-hardware pages.
 
-## How a runner reaches the machine
+## Retirement of the HX 470 self-hosted runner (`benchmark-weekly-zen5-cpu.yml`)
 
-A GitHub runner is pull-based: the runner process on the host polls GitHub over outbound
-HTTPS, so the host needs no inbound port or public address.
-
-1. An organisation or repository admin creates a registration token
-   (*Settings → Actions → Runners → New self-hosted runner*, or
-   `gh api -X POST repos/tensor4all/tenferro-benchmark/actions/runners/registration-token`).
-2. On the host, as an unprivileged user, in a directory outside every checkout:
-
-   ```sh
-   ./config.sh --url https://github.com/tensor4all/tenferro-benchmark \
-     --token <token> --name evo-zen5 --labels zen5-cpu --unattended
-   sudo ./svc.sh install && sudo ./svc.sh start
-   ```
-
-   The job selects `[self-hosted, linux, x64, zen5-cpu]`; no other runner carries that label.
-3. The runner service should start on the observer set:
-   `systemctl edit actions.runner.*` with `CPUAffinity=4-11 16-23`. The collection step moves
-   the runner processes to each row's observer set through the handshake helper.
-4. The operator keeps `cpufreq/boost` at 0 and the governor at `performance`. The job checks
-   both and fails if they are not set; it never changes them.
-
-## Safety on a public repository
-
-- The workflow triggers on `workflow_dispatch` only. No `pull_request` job
-  targets the `zen5-cpu` label, so code from a fork never runs on the host. Keep it that
-  way: a review must reject any workflow that adds `zen5-cpu` to a PR-triggered job.
-- *Settings → Actions → General → Fork pull request workflows* should require approval for
-  all outside collaborators.
-- The result PR is opened with the ingestion App token and is never merged by the job.
-
-## When the host is busy
-
-The harness idle gate refuses a row whose measured CPUs were more than 5% busy. The job
-then fails red rather than skipping, so the nightly monitor sees it. Re-dispatch it once
-the host is quiet; do not set `BENCHMARK_ALLOW_BUSY_HOST`.
+The former `zen5-cpu` GitHub Actions self-hosted runner workflow on `evo` (AMD Ryzen AI 9
+HX 470, label `zen5-cpu`) has been removed now that `evo2-zen5-16c` via Slurm is the
+maintained CPU collection path. Do not re-add a persistent GitHub Actions self-hosted runner
+for CPU benchmarks on `evo` or `evo2`; all pull-request workflows remain restricted to
+GitHub-hosted runners (enforced by `scripts/ci/tests/test_zen5_weekly_workflow.py`). The
+historical `zen5-cpu` records stay under `data/results/zen5-cpu/` and `result/zen5-cpu/`.

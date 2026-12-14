@@ -63,12 +63,17 @@ jobs:
 
       - name: Generate the landing page, suite pages and history page
         # Generated on every deploy from the committed result/ tree and git history;
-        # none of it is committed (_site/ is git-ignored). Only the latest hardware
-        # generation (LATEST_PROFILES in scripts/generate_dashboard.py) is published
-        # or linked, so the top page cannot show stale data or point at old hardware.
+        # none of it is committed (_site/ is git-ignored). Only the latest dedicated
+        # hardware generation (LATEST_PROFILES in scripts/generate_dashboard.py) is
+        # published in the canonical GPU/CPU sections and history.html; the
+        # GitHub-hosted nightly profiles (amd-cpu from benchmark-nightly-linux-cpu,
+        # mac-cpu from benchmark-nightly-mac-cpu) are published in a separate
+        # reference-only section (`hosted/<profile>/`) so shared-VM numbers are
+        # never mixed with dedicated hardware.
         run: |
           uv run --no-project --python 3.12 --with-requirements scripts/dashboard-requirements.txt \
-            python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo .
+            python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo . \
+            --hosted-profile amd-cpu --hosted-profile mac-cpu
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -134,6 +134,8 @@ class PipelineTest(unittest.TestCase):
         text=(ROOT/'.github/workflows/publish-results.yml').read_text()
         for forbidden in ('download-artifact','collect_gpu_pages_results','gh run','_artifacts','_site/raw'):
             self.assertNotIn(forbidden,text)
+        self.assertIn('--hosted-profile amd-cpu',text)
+        self.assertIn('--hosted-profile mac-cpu',text)
         for platform in ('mac','linux'):
             collection=load(f'benchmark-nightly-{platform}-cpu.yml')
             self.assertEqual(collection['permissions']['contents'],'read')

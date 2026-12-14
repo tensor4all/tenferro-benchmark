@@ -390,11 +390,14 @@ without downloading any benchmark data:
 gh workflow run publish-results.yml
 ```
 
-For local rendering from a full-history checkout:
+For local rendering from a full-history checkout (matching `publish-results.yml`,
+which renders the canonical dedicated-hardware profiles plus `amd-cpu` and
+`mac-cpu` in a separate GitHub-hosted reference-only section):
 
 ```bash
 uv run --no-project --python 3.12 --with-requirements scripts/dashboard-requirements.txt \
-  python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo .
+  python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo . \
+  --hosted-profile amd-cpu --hosted-profile mac-cpu
 ```
 
 Render-only dependencies are pinned separately to the versions in `uv.lock`.
