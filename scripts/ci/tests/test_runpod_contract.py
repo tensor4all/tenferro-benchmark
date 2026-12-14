@@ -1,5 +1,11 @@
-import unittest
+import contextlib
+import io
 import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -17,9 +23,38 @@ from scripts.ci.runpod_contract import (
 )
 
 
+ROOT = Path(__file__).resolve().parents[3]
+COMMITTED_CONFIG_PATH = Path(__file__).resolve().parents[1] / "runpod_config.json"
 FIXTURES = Path(__file__).with_name("fixtures")
 SCHEMA = json.loads((FIXTURES / "runpod_v2_openapi.json").read_text())
 CATALOG = {"gpus": [{"id": "NVIDIA A40"}, {"id": "NVIDIA GeForce RTX 4090"}]}
+
+
+def _run_contract_cli(
+    config_path: Path, catalog: dict[str, object]
+) -> subprocess.CompletedProcess[str]:
+    env = {k: v for k, v in os.environ.items() if k != "RUNPOD_API_KEY"}
+    with tempfile.TemporaryDirectory() as directory:
+        catalog_path = Path(directory) / "catalog.json"
+        catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
+        return subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "scripts.ci.runpod_contract",
+                "--config",
+                str(config_path),
+                "--schema-file",
+                str(FIXTURES / "runpod_v2_openapi.json"),
+                "--catalog-file",
+                str(catalog_path),
+            ],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
 
 
 class RunPodContractTests(unittest.TestCase):
@@ -76,11 +111,136 @@ class RunPodContractTests(unittest.TestCase):
             extract_gpu_type_ids(CATALOG),
             frozenset({"NVIDIA A40", "NVIDIA GeForce RTX 4090"}),
         )
-        validate_gpu_type_ids(SCHEMA, ["NVIDIA A40"], CATALOG)
+        self.assertEqual(
+            validate_gpu_type_ids(SCHEMA, ["NVIDIA A40"], CATALOG),
+            ["NVIDIA A40"],
+        )
 
     def test_invalid_catalog_ids_are_reported(self):
         with self.assertRaisesRegex(ContractError, "Tesla T4.*Unknown GPU"):
             validate_gpu_type_ids(SCHEMA, ["Tesla T4", "Unknown GPU"], CATALOG)
+
+    def test_absent_id_among_present_warns_passes_and_is_dropped(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            chosen = validate_gpu_type_ids(
+                SCHEMA,
+                ["NVIDIA RTX A2000", "NVIDIA A40", "NVIDIA GeForce RTX 4090"],
+                CATALOG,
+            )
+        self.assertEqual(chosen, ["NVIDIA A40", "NVIDIA GeForce RTX 4090"])
+        warnings = stderr.getvalue().splitlines()
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("WARNING:", warnings[0])
+        self.assertIn("NVIDIA RTX A2000", warnings[0])
+
+        multi_stderr = io.StringIO()
+        with contextlib.redirect_stderr(multi_stderr):
+            chosen_multi = validate_gpu_type_ids(
+                SCHEMA,
+                ["NVIDIA RTX A2000", "NVIDIA A40", "Tesla T4"],
+                CATALOG,
+            )
+        self.assertEqual(chosen_multi, ["NVIDIA A40"])
+        multi_warnings = multi_stderr.getvalue().splitlines()
+        self.assertEqual(len(multi_warnings), 2)
+        self.assertIn("NVIDIA RTX A2000", multi_warnings[0])
+        self.assertIn("Tesla T4", multi_warnings[1])
+
+        base_config = json.loads(COMMITTED_CONFIG_PATH.read_text(encoding="utf-8"))
+        config = {
+            **base_config,
+            "gpu_tiers": [
+                {
+                    "name": "cost-preferred",
+                    "gpu_type_ids": [
+                        "NVIDIA RTX A2000",
+                        "NVIDIA A40",
+                        "NVIDIA GeForce RTX 4090",
+                    ],
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = Path(directory) / "config.json"
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+            result = _run_contract_cli(config_path, CATALOG)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        cli_warnings = result.stderr.splitlines()
+        self.assertEqual(len(cli_warnings), 1)
+        self.assertIn("WARNING:", cli_warnings[0])
+        self.assertIn("NVIDIA RTX A2000", cli_warnings[0])
+        self.assertIn("2 of 3 configured GPU IDs (1 skipped)", result.stdout)
+
+    def test_all_absent_ids_fail_with_clear_message(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            with self.assertRaisesRegex(
+                ContractError,
+                "all configured RunPod GPU IDs are absent.*NVIDIA RTX A2000.*Tesla T4",
+            ):
+                validate_gpu_type_ids(
+                    SCHEMA, ["NVIDIA RTX A2000", "Tesla T4"], CATALOG
+                )
+        self.assertEqual(stderr.getvalue(), "")
+
+        with self.assertRaisesRegex(ContractError, "no configured RunPod GPU IDs"):
+            validate_gpu_type_ids(SCHEMA, [], CATALOG)
+
+        base_config = json.loads(COMMITTED_CONFIG_PATH.read_text(encoding="utf-8"))
+        config = {
+            **base_config,
+            "gpu_tiers": [
+                {"name": "cost-preferred", "gpu_type_ids": ["NVIDIA RTX A2000"]},
+                {"name": "premium", "gpu_type_ids": ["Tesla T4"]},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = Path(directory) / "config.json"
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+            result = _run_contract_cli(config_path, CATALOG)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("RunPod contract error:", result.stderr)
+        self.assertIn("NVIDIA RTX A2000", result.stderr)
+        self.assertIn("Tesla T4", result.stderr)
+
+    def test_only_present_ids_keep_unchanged_behavior(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            chosen = validate_gpu_type_ids(
+                SCHEMA, ["NVIDIA A40", "NVIDIA GeForce RTX 4090"], CATALOG
+            )
+        self.assertEqual(chosen, ["NVIDIA A40", "NVIDIA GeForce RTX 4090"])
+        self.assertEqual(stderr.getvalue(), "")
+
+        committed = json.loads(COMMITTED_CONFIG_PATH.read_text(encoding="utf-8"))
+        tiers = configured_gpu_tiers(committed)
+        cost_preferred = dict(tiers)["cost-preferred"]
+        self.assertNotIn("NVIDIA RTX A2000", cost_preferred)
+        self.assertEqual(cost_preferred[0], "NVIDIA GeForce RTX 3070")
+        all_ids = [gpu_id for _name, gpu_ids in tiers for gpu_id in gpu_ids]
+        self.assertNotIn("NVIDIA RTX A2000", all_ids)
+
+        full_catalog = {"gpus": [{"id": gpu_id} for gpu_id in all_ids]}
+        result = _run_contract_cli(COMMITTED_CONFIG_PATH, full_catalog)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        self.assertIn(
+            f"RunPod v2 catalog recognizes all {len(all_ids)} configured GPU IDs",
+            result.stdout,
+        )
+
+        partial_catalog = {"gpus": [{"id": gpu_id} for gpu_id in all_ids[2:]]}
+        partial = _run_contract_cli(COMMITTED_CONFIG_PATH, partial_catalog)
+        self.assertEqual(partial.returncode, 0, partial.stderr)
+        partial_warnings = partial.stderr.splitlines()
+        self.assertEqual(len(partial_warnings), 2)
+        self.assertIn(all_ids[0], partial_warnings[0])
+        self.assertIn(all_ids[1], partial_warnings[1])
+        self.assertIn(
+            f"{len(all_ids) - 2} of {len(all_ids)} configured GPU IDs (2 skipped)",
+            partial.stdout,
+        )
 
     def test_cuda_validation_checks_v2_pattern_not_old_enum(self):
         validate_min_cuda_version(SCHEMA, "12.8")

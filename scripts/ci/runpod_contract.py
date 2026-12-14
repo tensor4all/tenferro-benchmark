@@ -133,15 +133,37 @@ def extract_gpu_type_ids(catalog):
     return frozenset(ids)
 
 
-def validate_gpu_type_ids(document, configured_ids, catalog):
+def validate_gpu_type_ids(document, configured_ids, catalog, *, warning_stream=None):
+    """Validate configured GPU IDs against the v2 catalog.
+
+    Absent IDs emit one warning each and are dropped from the returned list.
+    Raises ContractError only when every configured ID is absent (or none were
+    configured).
+    """
     properties = _gpu_properties(document)
     if properties.get("id", {}).get("type") != "string":
         raise ContractError("POST /v2/pods gpu.id must be a string")
-    invalid = sorted(set(configured_ids) - extract_gpu_type_ids(catalog))
-    if invalid:
-        raise ContractError(
-            "configured RunPod GPU IDs absent from v2 catalog: " + ", ".join(invalid)
+    catalog_ids = extract_gpu_type_ids(catalog)
+    present = [gpu_id for gpu_id in configured_ids if gpu_id in catalog_ids]
+    absent = list(
+        dict.fromkeys(
+            gpu_id for gpu_id in configured_ids if gpu_id not in catalog_ids
         )
+    )
+    if not present:
+        if absent:
+            raise ContractError(
+                "all configured RunPod GPU IDs are absent from the v2 catalog: "
+                + ", ".join(absent)
+            )
+        raise ContractError("no configured RunPod GPU IDs to validate")
+    stream = sys.stderr if warning_stream is None else warning_stream
+    for gpu_id in absent:
+        print(
+            f"WARNING: configured RunPod GPU ID absent from v2 catalog; skipping: {gpu_id}",
+            file=stream,
+        )
+    return present
 
 
 def validate_min_cuda_version(document, version):
@@ -249,14 +271,23 @@ def main() -> int:
                 raise ContractError("runpod_config.json openapi_url must be a string")
             schema = fetch_openapi(openapi_url, api_key)
             catalog = fetch_openapi(str(config["catalog_url"]), api_key)
-        validate_gpu_type_ids(schema, configured_ids, catalog)
+        present_ids = validate_gpu_type_ids(schema, configured_ids, catalog)
         validate_min_cuda_version(schema, min_cuda_version)
         volume = validate_network_volume(config)
-        print(
-            f"RunPod v2 catalog recognizes all {len(configured_ids)} configured GPU "
-            f"IDs; CUDA version syntax is valid: >= {min_cuda_version}. "
-            "Live capacity is checked separately."
-        )
+        skipped_count = len(configured_ids) - len(present_ids)
+        if skipped_count:
+            print(
+                f"RunPod v2 catalog recognizes {len(present_ids)} of "
+                f"{len(configured_ids)} configured GPU IDs ({skipped_count} skipped); "
+                f"CUDA version syntax is valid: >= {min_cuda_version}. "
+                "Live capacity is checked separately."
+            )
+        else:
+            print(
+                f"RunPod v2 catalog recognizes all {len(configured_ids)} configured GPU "
+                f"IDs; CUDA version syntax is valid: >= {min_cuda_version}. "
+                "Live capacity is checked separately."
+            )
         print("RunPod network volume: " + (
             f"{volume[0]} at {volume[1]} (JAX compilation cache enabled)"
             if volume else "none configured (JAX compilation cache disabled)")
