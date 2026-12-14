@@ -35,15 +35,15 @@ change.
 | `gpu/lstsq` | `gpu_public_api` | 1 | 4 | 4 |
 | `gpu/linalg_public_api_throughput` | `gpu_public_api` | 16 | 4 | 64 |
 | `gpu/fft` | `gpu_public_api` | 4 | 4 | 16 |
-| `gpu/nn` | `gpu_public_api` | 11 | 4 | 44 |
+| `gpu/nn` | `gpu_public_api` | 11 | 5 | 55 |
 | `gpu/structural` | `gpu_public_api` | 16 | 4 | 64 |
 | `gpu/isolated_ops` | `gpu_public_api` | 33 | 4 | 132 |
 | `gpu/reuse_contraction` | `gpu_public_api` | 56 | 4 | 224 |
-| **Total** | | **180** | **56** | **708** |
+| **Total** | | **180** | **57** | **719** |
 
 The opt-in vendor arms add 164 rows (`gpu/dense` cublaslt/cutlass/cusolver,
 `gpu/einsum` cublaslt/cutlass, `gpu/sparse` cusparse/ginkgo, and the second JAX
-path `jax-cuda-jit` on the seven public-API families) for an 862-row matrix.
+path `jax-cuda-jit` on the seven public-API families) for an 873-row matrix.
 Vendor comparisons characterize against other libraries; they are not part of the
 weekly bundle.
 
@@ -59,7 +59,7 @@ are declarations, and `perf_issues.yaml` is the routine control lane.
 | `gpu/isolated_ops` | (a) collected | same collector, 33 isolated public operations, published page | 132 |
 | `gpu/linalg_public_api_throughput` | (a) collected | same collector; the surface where #299-class failures appear, published page. The sibling `gpu/linalg_public_api_latency` is the per-call overhead page and has no weekly representative | 64 |
 | `gpu/lstsq` | (a) collected | same collector; carries the unresolved #299 least-squares failures, published page | 4 |
-| `gpu/nn` | (a) collected | same collector, 11 activation/normalization operations, published page | 44 |
+| `gpu/nn` | (a) collected | same collector, 11 activation/normalization operations (including `tenferro-cuda-trace`), published page | 55 |
 | `gpu/structural` | (a) collected | same collector, 16 structural operations, published page | 64 |
 | `gpu/reuse_contraction` | (a) collected | same collector, 56 reuse/accumulating and strided-read operations, published page | 224 |
 | `gpu/permutation` | (a) collected | own collectors `run_gpu_permutation.sh` and the Rust/Python runners; the materialize kernel under every contraction, and its 44 rows once went three weeks without an update | 44 |
@@ -126,7 +126,7 @@ naming it there again.
 The weekly run collects the manifest in order: the core five, both AD suites,
 `permutation`, `lstsq`, `linalg_public_api_throughput`, `fft`, `nn`, `structural`,
 `isolated_ops`, `reuse_contraction`. A night that runs out of budget therefore
-loses the cheapest-signal-per-row tail last. The 708-row set is 6.6x the previous
+loses the cheapest-signal-per-row tail last. The 719-row set is 6.7x the previous
 routine matrix; it has not been measured on A100 yet. If the first complete
 collection does not fit the pod window, the documented fallback is to drop
 `gpu/isolated_ops` and `gpu/reuse_contraction` (356 rows of per-operation API

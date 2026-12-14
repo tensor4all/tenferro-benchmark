@@ -317,23 +317,15 @@ fn run_prepared_output(
         .map_err(|e| tenferro_runtime::Error::Internal(format!("materialize output: {e}")))
 }
 
-fn prepare_and_probe_trace(
-    fixture: &Fixture,
-    name: &str,
+fn run_and_count_trace(
     runtime: &Runtime,
     engine: &mut CpuEngine,
-) -> BenchResult<(tenferro_runtime::Prepared, Tensor, TraceLaunchCounts)> {
-    let trace = TraceContext::new();
-    let (out, inputs) = trace_op(name, &trace, fixture.m, fixture.n)?;
-    let input_refs: Vec<&TracedTensor> = inputs.iter().collect();
-    let program = GraphCompiler::new().compile(&[&out], &input_refs)?;
-    let reads = trace_reads(fixture, name);
-    let target = ExecutionEngine::target(engine);
-    let prepared = runtime.prepare(&program, &reads, std::slice::from_ref(&target))?;
-
+    prepared: &tenferro_runtime::Prepared,
+    reads: &[TensorRead<'_>],
+) -> tenferro_runtime::Result<(Tensor, TraceLaunchCounts)> {
     let sub_before = prepared.execution_submission_count();
     let (fused_before, fallback_before) = prepared.elementwise_region_execution_counts();
-    let output = run_prepared_output(runtime, engine, &prepared, &reads)?;
+    let output = run_prepared_output(runtime, engine, prepared, reads)?;
     let sub_delta = prepared.execution_submission_count() - sub_before;
     let (fused_after, fallback_after) = prepared.elementwise_region_execution_counts();
     let fused_delta = fused_after - fused_before;
@@ -357,7 +349,6 @@ fn prepare_and_probe_trace(
     };
 
     Ok((
-        prepared,
         output,
         TraceLaunchCounts {
             launches_per_op,
@@ -371,6 +362,25 @@ fn prepare_and_probe_trace(
     ))
 }
 
+fn prepare_and_probe_trace(
+    fixture: &Fixture,
+    name: &str,
+    runtime: &Runtime,
+    engine: &mut CpuEngine,
+) -> BenchResult<(tenferro_runtime::Prepared, Tensor, TraceLaunchCounts)> {
+    let trace = TraceContext::new();
+    let (out, inputs) = trace_op(name, &trace, fixture.m, fixture.n)?;
+    let input_refs: Vec<&TracedTensor> = inputs.iter().collect();
+    let program = GraphCompiler::new().compile(&[&out], &input_refs)?;
+    let reads = trace_reads(fixture, name);
+    let target = ExecutionEngine::target(engine);
+    let prepared = runtime.prepare(&program, &reads, std::slice::from_ref(&target))?;
+    let probe = run_prepared_output(runtime, engine, &prepared, &reads)?;
+    let (steady, counts) = run_and_count_trace(runtime, engine, &prepared, &reads)?;
+    drop(probe);
+    Ok((prepared, steady, counts))
+}
+
 fn timed_trace(args: &Args, case: &Case) -> BenchResult<((f64, f64), Option<String>)> {
     let mut shape = case.shape.split('x').map(str::parse::<usize>);
     let m = shape.next().unwrap()?;
@@ -379,14 +389,14 @@ fn timed_trace(args: &Args, case: &Case) -> BenchResult<((f64, f64), Option<Stri
     let expected = fixture.expected(case.benchmark)?;
     let count = if m == 1024 { 64 } else { 8 };
     let (runtime, mut engine) = cpu_trace_runtime()?;
-    let (prepared, output, counts) =
+    let (prepared, output, _probe_counts) =
         prepare_and_probe_trace(&fixture, case.benchmark, &runtime, &mut engine)?;
     validate(&output, &expected)?;
     let reads = trace_reads(&fixture, case.benchmark);
     let stats = candidates::sample_count(args, count, || {
         run_prepared_output(&runtime, &mut engine, &prepared, &reads)
     })?;
-    let final_out = run_prepared_output(&runtime, &mut engine, &prepared, &reads)?;
+    let (final_out, counts) = run_and_count_trace(&runtime, &mut engine, &prepared, &reads)?;
     validate(&final_out, &expected)?;
     Ok((stats, Some(counts.format_notes())))
 }
