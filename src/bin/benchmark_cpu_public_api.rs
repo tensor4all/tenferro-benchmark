@@ -19,9 +19,10 @@ use tenferro_einsum::{EinsumOps, TensorDotAxes, TensordotOps, TracedTensordotOps
 use tenferro_einsum_benchmark::thread_enforcement::{
     enforce_thread_request, verify_backend_threads,
 };
+use tenferro_linalg::provider::LinalgBackend;
 use tenferro_linalg::{
-    EagerLinalgOps, Eig, Eigh, KeepDims, LinalgBackend, LinalgOps, Lu, NormOptions, PinvOptions,
-    Qr, Slogdet, Svd, SvdOptions, SvdShape, TracedLinalgOps,
+    EagerLinalgOps, Eig, Eigh, KeepDims, LinalgOps, Lu, NormOptions, PinvOptions, Qr, Slogdet, Svd,
+    SvdOptions, SvdShape, TracedLinalgOps,
 };
 use tenferro_runtime::{
     CoreOps, ExecutionEngine, GraphCompiler, Runtime, TraceContext, TracedTensor,
@@ -2128,7 +2129,10 @@ fn div_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 }
 fn rem_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
-        s.rem(tensor_f64(&[EW_N], 1), tensor_f64_positive(&[EW_N], 2))
+        s.rem_read(
+            read(tensor_f64(&[EW_N], 1)),
+            read(tensor_f64_positive(&[EW_N], 2)),
+        )
     })?);
     Ok(())
 }
@@ -2363,9 +2367,9 @@ fn masked_log_softmax_axis1_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()
 fn gather_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     const N: usize = 262_144;
     consume(direct(b, |s| {
-        s.gather(
-            tensor_f64(&[N], 1),
-            tensor_i64_indices(&[N], N),
+        s.gather_read(
+            read(tensor_f64(&[N], 1)),
+            read(tensor_i64_indices(&[N], N)),
             prepared_config!(
                 GatherConfig,
                 GatherConfig {
@@ -2383,10 +2387,10 @@ fn gather_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn scatter_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     const N: usize = 262_144;
     consume(direct(b, |s| {
-        s.scatter(
-            tensor_f64_constant(&[N], 0.0),
-            tensor_i64_indices(&[N, 1], N),
-            tensor_f64(&[N], 2),
+        s.scatter_read(
+            read(tensor_f64_constant(&[N], 0.0)),
+            read(tensor_i64_indices(&[N, 1], N)),
+            read(tensor_f64(&[N], 2)),
             prepared_config!(
                 ScatterConfig,
                 ScatterConfig {
@@ -2403,8 +2407,8 @@ fn scatter_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn slice_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     const N: usize = 4_194_304;
     consume(direct(b, |s| {
-        s.slice(
-            tensor_f64(&[N], 1),
+        s.slice_read(
+            read(tensor_f64(&[N], 1)),
             prepared_config!(
                 SliceConfig,
                 SliceConfig {
@@ -2420,9 +2424,9 @@ fn slice_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn dynamic_slice_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     const N: usize = 4_194_304;
     consume(direct(b, |s| {
-        s.dynamic_slice(
-            tensor_f64(&[N], 1),
-            tensor_i64_constant(&[1], 1024),
+        s.dynamic_slice_read(
+            read(tensor_f64(&[N], 1)),
+            read(tensor_i64_constant(&[1], 1024)),
             &[N / 2],
         )
     })?);
@@ -2431,10 +2435,10 @@ fn dynamic_slice_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn dynamic_update_slice_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     const N: usize = 2_097_152;
     consume(direct(b, |s| {
-        s.dynamic_update_slice(
-            tensor_f64(&[N], 1),
-            tensor_f64(&[N / 2], 2),
-            tensor_i64_constant(&[1], 1024),
+        s.dynamic_update_slice_read(
+            read(tensor_f64(&[N], 1)),
+            read(tensor_f64(&[N / 2], 2)),
+            read(tensor_i64_constant(&[1], 1024)),
         )
     })?);
     Ok(())
@@ -2442,8 +2446,8 @@ fn dynamic_update_slice_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn pad_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     const N: usize = 2_097_152;
     consume(direct(b, |s| {
-        s.pad(
-            tensor_f64(&[N], 1),
+        s.pad_read(
+            read(tensor_f64(&[N], 1)),
             prepared_config!(
                 PadConfig,
                 PadConfig {
@@ -2459,11 +2463,13 @@ fn pad_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn concatenate_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     let a = tensor_f64(&[1_048_576], 1);
     let c = tensor_f64(&[1_048_576], 2);
-    consume(direct(b, |s| s.concatenate(&[a, c], 0))?);
+    consume(direct(b, |s| s.concatenate_read(&[read(a), read(c)], 0))?);
     Ok(())
 }
 fn reverse_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
-    consume(direct(b, |s| s.reverse(tensor_f64(&[2_097_152], 1), &[0]))?);
+    consume(direct(b, |s| {
+        s.reverse_read(read(tensor_f64(&[2_097_152], 1)), &[0])
+    })?);
     Ok(())
 }
 
@@ -2488,28 +2494,32 @@ fn broadcast_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 }
 fn cast_f64_f32(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
-        s.cast(tensor_f64(&[33_554_432], 1), DType::F32)
+        s.cast_read(read(tensor_f64(&[33_554_432], 1)), DType::F32)
     })?);
     Ok(())
 }
 fn extract_diagonal_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
-        s.extract_diagonal(tensor_f64(&[8_388_608, 2, 2], 1), 1, 2)
+        s.extract_diagonal_read(read(tensor_f64(&[8_388_608, 2, 2], 1)), 1, 2)
     })?);
     Ok(())
 }
 fn embed_diagonal_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
-        s.embed_diagonal(tensor_f64(&[8192], 1), 0, 1)
+        s.embed_diagonal_read(read(tensor_f64(&[8192], 1)), 0, 1)
     })?);
     Ok(())
 }
 fn tril_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
-    consume(direct(b, |s| s.tril(tensor_f64(&[4096, 4096], 1), 0))?);
+    consume(direct(b, |s| {
+        s.tril_read(read(tensor_f64(&[4096, 4096], 1)), 0)
+    })?);
     Ok(())
 }
 fn triu_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
-    consume(direct(b, |s| s.triu(tensor_f64(&[4096, 4096], 1), 0))?);
+    consume(direct(b, |s| {
+        s.triu_read(read(tensor_f64(&[4096, 4096], 1)), 0)
+    })?);
     Ok(())
 }
 
@@ -2640,9 +2650,9 @@ fn with_matrix_out(
 fn add_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     with_vector_out(|out| {
         direct(b, |s| {
-            s.add_into(
-                tensor_f64(&[EW_FAST_N], 1),
-                tensor_f64(&[EW_FAST_N], 2),
+            s.add_read_into(
+                read(tensor_f64(&[EW_FAST_N], 1)),
+                read(tensor_f64(&[EW_FAST_N], 2)),
                 out,
             )
         })
@@ -2651,9 +2661,9 @@ fn add_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn sub_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     with_vector_out(|out| {
         direct(b, |s| {
-            s.sub_into(
-                tensor_f64(&[EW_FAST_N], 1),
-                tensor_f64(&[EW_FAST_N], 2),
+            s.sub_read_into(
+                read(tensor_f64(&[EW_FAST_N], 1)),
+                read(tensor_f64(&[EW_FAST_N], 2)),
                 out,
             )
         })
@@ -2662,9 +2672,9 @@ fn sub_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn mul_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     with_vector_out(|out| {
         direct(b, |s| {
-            s.mul_into(
-                tensor_f64(&[EW_FAST_N], 1),
-                tensor_f64(&[EW_FAST_N], 2),
+            s.mul_read_into(
+                read(tensor_f64(&[EW_FAST_N], 1)),
+                read(tensor_f64(&[EW_FAST_N], 2)),
                 out,
             )
         })
@@ -2673,19 +2683,27 @@ fn mul_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 fn div_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     with_vector_out(|out| {
         direct(b, |s| {
-            s.div_into(
-                tensor_f64(&[EW_FAST_N], 1),
-                tensor_f64_positive(&[EW_FAST_N], 2),
+            s.div_read_into(
+                read(tensor_f64(&[EW_FAST_N], 1)),
+                read(tensor_f64_positive(&[EW_FAST_N], 2)),
                 out,
             )
         })
     })
 }
 fn neg_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
-    with_vector_out(|out| direct(b, |s| s.neg_into(tensor_f64(&[EW_FAST_N], 1), out)))
+    with_vector_out(|out| {
+        direct(b, |s| {
+            s.neg_read_into(read(tensor_f64(&[EW_FAST_N], 1)), out)
+        })
+    })
 }
 fn conj_into_c64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
-    with_complex_out(|out| direct(b, |s| s.conj_into(tensor_c64(&[16_777_216], 1), out)))
+    with_complex_out(|out| {
+        direct(b, |s| {
+            s.conj_read_into(read(tensor_c64(&[16_777_216], 1)), out)
+        })
+    })
 }
 fn copy_read_into_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     with_vector_out(|out| {
@@ -3071,9 +3089,9 @@ fn dot_c64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
 }
 fn dot_with_conj_c64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
-        s.dot_general_with_conj(
-            tensor_c64(&[640, 640], 1),
-            tensor_c64(&[640, 640], 2),
+        s.dot_general_with_conj_read(
+            read(tensor_c64(&[640, 640], 1)),
+            read(tensor_c64(&[640, 640], 2)),
             prepared_config!(
                 DotGeneralConfig,
                 DotGeneralConfig {

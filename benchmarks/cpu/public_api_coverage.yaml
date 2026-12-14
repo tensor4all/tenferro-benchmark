@@ -16,12 +16,13 @@ coverage:
     tenferro_apis:
       - CoreOps::{erf,sigmoid,silu,softplus,gelu,gelu_tanh,reduce_mean,softmax,log_softmax,masked_softmax,layer_norm,rms_norm,take_along_axis}
       - EagerSession::{erf,sigmoid,silu,softplus,gelu,gelu_tanh,reduce_mean,softmax,log_softmax,masked_softmax,layer_norm,rms_norm,take_along_axis}
+      - TracedTensor::{erf,sigmoid,silu,softplus,gelu,gelu_tanh,reduce_mean,softmax,log_softmax,masked_softmax,layer_norm,rms_norm,take_along_axis}
     pytorch: torch.erf/sigmoid/mean/take_along_dim; torch.nn.functional activations and non-affine normalization (masked softmax unsupported)
     jax: jax.scipy.special.erf; jax.nn activations/softmax/standardize; jax.numpy.mean/take_along_axis
     disposition: measured
     benchmarks: cpu/neural_public_api
     issues: ["tenferro-benchmark#139", "tenferro-benchmark#140", "tenferro-benchmark#141", "tenferro-benchmark#142", "tenferro-benchmark#143", "tenferro-benchmark#144", "tenferro-benchmark#145", "tenferro-benchmark#146", "tenferro-benchmark#147", "tenferro-benchmark#148", "tenferro-benchmark#149", "tenferro-benchmark#150", "tenferro-benchmark#151"]
-    reason: F32 at two shapes; axis 1, eps=1e-5, non-affine normalization. JAX standardize with mean=0 and stable variance directly implements non-affine RMSNorm. Existing perf_issues data remain intact. Standard trace lacks a public borrowed-session execution API.
+    reason: F32 at two shapes; axis 1, eps=1e-5, non-affine normalization. JAX standardize with mean=0 and stable variance directly implements non-affine RMSNorm. Existing perf_issues data remain intact. Traced graphs are compiled and prepared once outside timing on the caller-held CPU engine, and report per-op launch counts.
   - family: elementwise
     tenferro_apis:
       - TensorElementwise::{add_read,sub_read,mul_read,div_read}
@@ -30,7 +31,7 @@ coverage:
     benchmarks: cpu/elementwise_reduction::{add,sub,mul,div}
   - family: elementwise_output
     tenferro_apis:
-      - TensorElementwise::{add_into,add_read_into,sub_into,sub_read_into,mul_into,mul_read_into,div_into,div_read_into}
+      - TensorElementwise::{add_read_into,sub_read_into,mul_read_into,div_read_into}
     pytorch: torch.{add,sub,mul,div}(out=...)
     disposition: measured
     benchmarks: cpu/output_reuse::{add_into,sub_into,mul_into,div_into}
@@ -42,13 +43,13 @@ coverage:
     benchmarks: cpu/elementwise_reduction::{neg,abs,sign}; cpu/complex/conj
   - family: unary_elementwise_output
     tenferro_apis:
-      - TensorElementwise::{neg_into,neg_read_into,conj_into,conj_read_into}
+      - TensorElementwise::{neg_read_into,conj_read_into}
     pytorch: torch.{neg,conj_physical}(out=...)
     disposition: measured
     benchmarks: cpu/output_reuse::{neg_into,conj_into}
   - family: remaining_elementwise
     tenferro_apis:
-      - TensorElementwise::{rem,rem_read,maximum_read,minimum_read,compare_read,select_read,clamp_read}
+      - TensorElementwise::{rem_read,maximum_read,minimum_read,compare_read,select_read,clamp_read}
     pytorch: torch.{remainder,maximum,minimum,lt,where,clamp}
     disposition: measured
     benchmarks: cpu/elementwise_reduction::{rem,maximum,minimum,compare_lt,select,clamp}
@@ -109,7 +110,7 @@ coverage:
 
   - family: structural
     tenferro_apis:
-      - TensorStructural::{transpose_read,reshape_read,broadcast_in_dim_read,cast,convert,extract_diagonal,embed_diagonal,tril,triu}
+      - TensorStructural::{transpose_read,reshape_read,broadcast_in_dim_read,cast_read,convert_read,extract_diagonal_read,embed_diagonal_read,tril_read,triu_read}
     pytorch: Tensor.{transpose,reshape,expand,to,diagonal}; torch.{diag,tril,triu}
     disposition: measured
     benchmarks: cpu/structural_shape::{transpose,reshape,broadcast_in_dim,cast_f64_f32,extract_diagonal,embed_diagonal,tril,triu}
@@ -153,7 +154,7 @@ coverage:
     benchmarks: cpu/output_reuse/copy_read_into
   - family: indexing
     tenferro_apis:
-      - TensorIndexing::{gather,scatter,slice,dynamic_slice,dynamic_update_slice,pad,concatenate,reverse}
+      - TensorIndexing::{gather_read,scatter_read,slice_read,dynamic_slice_read,dynamic_update_slice_read,pad_read,concatenate_read,reverse_read}
     pytorch: torch.{gather,scatter}; Tensor slicing/update; torch.nn.functional.pad; torch.{cat,flip}
     disposition: measured
     benchmarks: cpu/indexing_layout::{gather,scatter,slice,dynamic_slice,dynamic_update_slice,pad,concatenate,reverse}
@@ -167,7 +168,7 @@ coverage:
 
   - family: dot
     tenferro_apis:
-      - TensorDot::{dot_general_read,dot_general_with_conj,dot_general_with_conj_read}
+      - TensorDot::{dot_general_read,dot_general_with_conj_read}
     pytorch: torch.matmul; conjugated torch.matmul
     disposition: measured
     benchmarks: cpu/complex::{dot_general,dot_general_with_conj}; cpu/einsum matmul rows
@@ -179,7 +180,7 @@ coverage:
     benchmarks: cpu/output_reuse::{dot_general_read_into,dot_general_read_into_accum}
   - family: dot_cached
     tenferro_apis:
-      - SessionCachedDot::{dot_general_cached,dot_general_read_cached,dot_general_with_conj_cached,dot_general_with_conj_read_cached,dot_general_read_into_accum_cached}
+      - SessionCachedDot::{dot_general_read_cached,dot_general_with_conj_read_cached,dot_general_read_into_accum_cached}
     pytorch: warmed torch.matmul/torch.addmm with framework-owned caches
     disposition: alias
     benchmarks: cpu/einsum matmul rows; cpu/output_reuse/dot_general_read_into_accum

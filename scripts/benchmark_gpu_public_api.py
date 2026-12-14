@@ -24,7 +24,7 @@ from gpu_case_traffic import case_traffic  # noqa: E402
 from gpu_multi_output_verification import budget  # noqa: E402
 
 DTYPES = {"bool": "|b1", "i32": "<i4", "i64": "<i8", "f32": "<f4", "f64": "<f8", "c32": "<c8", "c64": "<c16"}
-BACKENDS = ["tenferro-cuda-direct", "tenferro-cuda-eager", "pytorch-cuda", "jax-cuda", "jax-cuda-jit"]
+BACKENDS = ["tenferro-cuda-direct", "tenferro-cuda-eager", "tenferro-cuda-trace", "pytorch-cuda", "jax-cuda", "jax-cuda-jit"]
 RETENTION_BUDGET = 256 << 20
 
 

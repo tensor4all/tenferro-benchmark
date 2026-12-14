@@ -252,11 +252,11 @@ class WeeklyRoutineRunTest(unittest.TestCase):
         self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
         selection = self.root / f"data/results/nvidia-gpu/gpu/routine_selection/{TIMESTAMP}"
         plan = json.loads((selection / "selection.json").read_text())
-        self.assertEqual(len(plan["selected"]), 708)
+        self.assertEqual(len(plan["selected"]), 719)
         self.assertNotIn("coverage", plan)
         status = json.loads((selection / "case_status.json").read_text())
         self.assertTrue(status["complete"], status)
-        self.assertEqual(len(status["executed"]), 708)
+        self.assertEqual(len(status["executed"]), 719)
         self.assertEqual(status["counts"]["unexpected"], 0)
 
         # Every suite recorded its own wall clock, which is what fills the
@@ -305,7 +305,7 @@ class WeeklyRoutineRunTest(unittest.TestCase):
                          {"gpu/dense": 28, "gpu/einsum": 4, "gpu/sparse": 2, "gpu/tensornetwork": 4,
                           "gpu/elementwise": 8, "gpu/linalg_ad_latency": 30, "gpu/linalg_jvp_vjp": 40,
                           "gpu/permutation": 44, "gpu/lstsq": 4, "gpu/linalg_public_api_throughput": 64,
-                          "gpu/fft": 16, "gpu/nn": 44, "gpu/structural": 64, "gpu/isolated_ops": 132,
+                          "gpu/fft": 16, "gpu/nn": 55, "gpu/structural": 64, "gpu/isolated_ops": 132,
                           "gpu/reuse_contraction": 224})
 
         # The real ingestion path also runs: one campaign timestamp, one

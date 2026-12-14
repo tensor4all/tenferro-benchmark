@@ -4,6 +4,7 @@
   "backends": [
     "tenferro-cuda-direct",
     "tenferro-cuda-eager",
+    "tenferro-cuda-trace",
     "pytorch-cuda",
     "jax-cuda",
     "jax-cuda-jit"

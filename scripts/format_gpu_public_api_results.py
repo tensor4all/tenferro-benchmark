@@ -129,9 +129,26 @@ def mixed_batching_cases(suite, rows):
     return mixed
 
 
+def _launches_per_op(row):
+    value = row.get("launches_per_op")
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    return None
+
+
 def timing_table(cases, backends, rows, mixed):
-    lines = ['| Case | ' + ' | '.join(backends) + ' |',
-             '| --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
+    launch_backends = {
+        backend
+        for backend in backends
+        if any(_launches_per_op(rows[case["id"], backend]) is not None for case in cases)
+    }
+    headers = []
+    for backend in backends:
+        headers.append(backend)
+        if backend in launch_backends:
+            headers.append(f"{backend} launches/op")
+    lines = ['| Case | ' + ' | '.join(headers) + ' |',
+             '| --- | ' + ' | '.join(['---:'] * len(headers)) + ' |']
     for case in cases:
         case_id = case["id"]
         cells = [case_id + (f" {BATCHING_MARK}" if case_id in mixed else "")]
@@ -143,7 +160,50 @@ def timing_table(cases, backends, rows, mixed):
                 cells.append(f'{np.median(samples):.3f} ({iqr:.3f})')
             else:
                 cells.append(row["status"])
+            if backend in launch_backends:
+                launches = _launches_per_op(row)
+                cells.append(str(launches) if launches is not None else "—")
         lines.append('| ' + ' | '.join(cells) + ' |')
+    return lines + [""]
+
+
+def trace_launch_table(cases, backends, rows):
+    trace_rows = []
+    for case in cases:
+        case_id = case["id"]
+        for backend in backends:
+            row = rows[case_id, backend]
+            plan = row.get("trace_plan")
+            if isinstance(plan, dict):
+                trace_rows.append((case_id, backend, row, plan))
+    if not trace_rows:
+        return []
+    lines = [
+        "## Trace launch counts",
+        "",
+        "Per-operation CUDA kernel launches (`CudaRuntime::stats().retirement.launches`) "
+        "and prepared trace plan counters recorded on a steady-state untimed pass.",
+        "",
+        "| Case | Backend | Launches/op | Planned commands | Submissions/op | Planned regions (ops) | Fused/op | Fallback/op |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for case_id, backend, row, plan in trace_rows:
+        launches = _launches_per_op(row)
+        launches_cell = str(launches) if launches is not None else "—"
+        planned_cmds = plan.get("execution_command_count", "—")
+        submissions = plan.get("execution_submissions_per_op", "—")
+        regions = plan.get("elementwise_regions_planned")
+        covered = plan.get("elementwise_region_instructions")
+        region_cell = (
+            f"{regions} ({covered})"
+            if isinstance(regions, int) and isinstance(covered, int)
+            else "—"
+        )
+        fused = plan.get("elementwise_regions_fused_per_op", "—")
+        fallback = plan.get("elementwise_regions_fallback_per_op", "—")
+        lines.append(
+            f"| {case_id} | {backend} | {launches_cell} | {planned_cmds} | {submissions} | {region_cell} | {fused} | {fallback} |"
+        )
     return lines + [""]
 
 
@@ -210,12 +270,16 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
     if any(case.get("op", "").startswith("einsum_plan") for case in suite["cases"]):
         text += [
             'Prepared einsum uses the public ConcreteEinsumPlan for ik,kj->ij, built once outside execution and sampling. Native matrix multiplication/reuse/accumulation references match the selected mathematical and output-ownership contracts; they do not assert an equivalent prepared-plan interface. Transposed input views/values, read/write handles and accumulation seed restoration are untimed.', ""]
+    if "tenferro-cuda-trace" in backends:
+        text += [
+            'The `tenferro-cuda-trace` arm traces, compiles, and prepares each operation graph once outside timing and times repeated steady-state execution on the caller-held CUDA engine; per-op CUDA kernel launch counts (`launches/op`) are measured on an untimed steady-state pass.', ""]
     headline_backends = [backend for backend in backends if backend != EAGER_BACKEND]
     if headline_backends:
         text += timing_table(suite["cases"], headline_backends, rows, mixed)
     if EAGER_BACKEND in backends:
         text += [f"## {EAGER_SECTION}", "", EAGER_NOTE, ""]
         text += timing_table(suite["cases"], [EAGER_BACKEND], rows, mixed)
+    text += trace_launch_table(suite["cases"], backends, rows)
     text += ["## Sampling", "", "| Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     # Sorted, so the page does not depend on the order the backends' files were
     # passed in (the collector starts Rust arms before Python arms).

@@ -3,6 +3,7 @@ import csv
 import io
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -11,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import public_api_candidates as candidates
 import benchmark_cpu_public_api_python as pytorch_runner
 import benchmark_cpu_public_api_jax as jax_runner
+import format_cpu_ops_results as cpu_formatter
 
 
 class CandidateTests(unittest.TestCase):
@@ -80,6 +82,33 @@ class CandidateTests(unittest.TestCase):
             emitted = list(csv.DictReader(io.StringIO(stream.getvalue())))
             self.assertTrue(emitted)
             self.assertTrue(all(row["status"] == "unsupported" and not row["median_ms"] for row in emitted))
+
+    def test_cpu_trace_launches_render_next_to_medians_only_when_present(self):
+        header = "suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,status,notes\n"
+        base_rows = (
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-direct,0.011000,0.000500,ok,"operations_per_sample=64"\n'
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-trace,0.040000,0.001000,ok,"operations_per_sample=64"\n'
+        )
+        with_launches = (
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-direct,0.011000,0.000500,ok,"operations_per_sample=64"\n'
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-trace,0.040000,0.001000,ok,"operations_per_sample=64; launches_per_op=8; execution_command_count=5; execution_submissions_per_op=5; elementwise_regions=1/4; region_fused_per_op=0; region_fallback_per_op=1"\n'
+            'cpu/neural_public_api,silu,f32,4,"1024x64",tenferro-trace,,,failed,"trace runtime error"\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p_base = Path(tmp) / "base.csv"
+            p_base.write_text(header + base_rows)
+            md_base = cpu_formatter.format_table([p_base])
+            self.assertNotIn("tenferro-rs trace launches/op", md_base)
+            self.assertNotIn("## Trace launch counts", md_base)
+
+            p_launches = Path(tmp) / "launches.csv"
+            p_launches.write_text(header + with_launches)
+            md_launches = cpu_formatter.format_table([p_launches])
+            self.assertIn("tenferro-rs trace mode (ms) | tenferro-rs trace launches/op |", md_launches)
+            self.assertIn("| cpu/neural_public_api | `gelu` | f32 | 4 | `1024x64` | 0.011 ± 0.001 | - | 0.040 ± 0.001 | 8 |", md_launches)
+            self.assertIn("| cpu/neural_public_api | `silu` | f32 | 4 | `1024x64` | - | - | failed | - |", md_launches)
+            self.assertIn("## Trace launch counts", md_launches)
+            self.assertIn("| cpu/neural_public_api | `gelu` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 8 | 5 | 5 | 1 (4) | 0 | 1 |", md_launches)
 
 
 if __name__ == "__main__":

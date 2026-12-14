@@ -302,9 +302,38 @@ pub(super) fn row(
     backend: &str,
     result: BenchResult<(f64, f64)>,
 ) -> BenchResult<()> {
+    row_with_extra_notes(writer, args, case, backend, result.map(|stats| (stats, None)))
+}
+
+pub(super) fn row_with_extra_notes(
+    writer: &mut impl Write,
+    args: &Args,
+    case: &Case,
+    backend: &str,
+    result: BenchResult<((f64, f64), Option<String>)>,
+) -> BenchResult<()> {
     let (median, iqr, status, notes) = match result {
-        Ok((m,i)) => (format!("{m:.6}"), format!("{i:.6}"), "ok", format!("{}; setup=explicit; session=shared; validation=untimed; operations_per_sample={}; median_batch_ms={:.6}",case.notes,operation_count(case),m*operation_count(case) as f64)),
-        Err(e) => (String::new(), String::new(), error_status(&e.to_string()), format!("{}; {}", case.notes, e)),
+        Ok(((m, i), extra)) => {
+            let mut notes = format!(
+                "{}; setup=explicit; session=shared; validation=untimed; operations_per_sample={}; median_batch_ms={:.6}",
+                case.notes,
+                operation_count(case),
+                m * operation_count(case) as f64
+            );
+            if let Some(extra) = extra {
+                if !extra.is_empty() {
+                    notes.push_str("; ");
+                    notes.push_str(&extra);
+                }
+            }
+            (format!("{m:.6}"), format!("{i:.6}"), "ok", notes)
+        }
+        Err(e) => (
+            String::new(),
+            String::new(),
+            error_status(&e.to_string()),
+            format!("{}; {}", case.notes, e),
+        ),
     };
     writeln!(
         writer,

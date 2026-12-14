@@ -5,6 +5,7 @@ use serde_json::Value;
 use std::{hint::black_box, time::Instant};
 use tenferro_einsum::ConcreteEinsumPlan;
 use tenferro_gpu::cuda::{upload_tensor, CudaRuntime};
+use tenferro_runtime::CoreOps;
 use tenferro_tensor::{
     ContractionScalar, DType, Dest, DotGeneralAccumulation, DotGeneralConfig, Engine, Tensor,
     TensorRead, TensorView, TensorWrite,
@@ -52,12 +53,12 @@ fn execute(
             s.dot_general_read_into_accum_cached(Some(0), a, b, config, dot_accumulation, out)?
         }
         "axpby_read_into_accum" => s.axpby_read_into_accum(scalars.0, a, scalars.1, out)?,
-        "add_into" => s.add_into(x, y, out)?,
-        "sub_into" => s.sub_into(x, y, out)?,
-        "mul_into" => s.mul_into(x, y, out)?,
-        "div_into" => s.div_into(x, y, out)?,
-        "neg_into" => s.neg_into(x, out)?,
-        "conj_into" => s.conj_into(x, out)?,
+        "add_into" => x.add_into(y, s, Dest::Overwrite(out))?,
+        "sub_into" => x.sub_into(y, s, Dest::Overwrite(out))?,
+        "mul_into" => x.mul_into(y, s, Dest::Overwrite(out))?,
+        "div_into" => x.div_into(y, s, Dest::Overwrite(out))?,
+        "neg_into" => x.neg_into(s, Dest::Overwrite(out))?,
+        "conj_into" => x.conj_into(s, Dest::Overwrite(out))?,
         "add_read_into" => s.add_read_into(a, b, out)?,
         "sub_read_into" => s.sub_read_into(a, b, out)?,
         "mul_read_into" => s.mul_read_into(a, b, out)?,
