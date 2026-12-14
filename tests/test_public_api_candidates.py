@@ -101,6 +101,8 @@ class CandidateTests(unittest.TestCase):
             self.assertNotIn("tenferro-rs trace launches/op", md_base)
             self.assertNotIn("## Trace launch counts", md_base)
 
+            self.assertNotIn("## Failed cells", md_base)
+
             p_launches = Path(tmp) / "launches.csv"
             p_launches.write_text(header + with_launches)
             md_launches = cpu_formatter.format_table([p_launches])
@@ -109,6 +111,13 @@ class CandidateTests(unittest.TestCase):
             self.assertIn("| cpu/neural_public_api | `silu` | f32 | 4 | `1024x64` | - | - | failed | - |", md_launches)
             self.assertIn("## Trace launch counts", md_launches)
             self.assertIn("| cpu/neural_public_api | `gelu` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 8 | 5 | 5 | 1 (4) | 0 | 1 |", md_launches)
+            self.assertIn("## Failed cells", md_launches)
+            self.assertIn("| cpu/neural_public_api | `silu` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | failed | trace runtime error |", md_launches)
+            summary = cpu_formatter.build_summary([p_launches])
+            failed_rows = [r for r in summary["rows"] if r["case"] == "silu" and r["backend"] == "tenferro-trace"]
+            self.assertEqual(len(failed_rows), 1)
+            self.assertEqual(failed_rows[0]["status"], "failed")
+            self.assertEqual(failed_rows[0]["reason"], "trace runtime error")
 
 
 if __name__ == "__main__":

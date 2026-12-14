@@ -370,6 +370,7 @@ def format_table(paths: list[Path]) -> str:
     timings: dict[tuple[str, str, str, str, str], dict[str, float]] = defaultdict(dict)
     trace_launches: dict[tuple[str, str, str, str, str], int] = {}
     launch_details: dict[tuple[tuple[str, str, str, str, str], str], dict[str, str]] = {}
+    failed_cells: list[tuple[tuple[str, str, str, str, str], str, str, str]] = []
     batch_timings = {}
     small_sampling_policies = []
     legacy_unsupported_eager_backward = False
@@ -421,6 +422,9 @@ def format_table(paths: list[Path]) -> str:
                             "fused_per_op": fused_match[1] if fused_match else "-",
                             "fallback_per_op": fallback_match[1] if fallback_match else "-",
                         }
+                elif status in {"failed", "error", "runtime_failed", "verification_failed"}:
+                    error_text = (row.get("reason") or notes or status).strip()
+                    failed_cells.append((key, backend, status, error_text))
 
     show_trace_launches = bool(trace_launches)
     table_columns: list[tuple[str, str]] = []
@@ -495,6 +499,23 @@ def format_table(paths: list[Path]) -> str:
                 f"| {suite} | `{benchmark}` | {dtype} | {threads} | `{shape}` | {BACKEND_LABELS.get(backend, backend)} | "
                 f"{info['launches_per_op']} | {info['planned_commands']} | {info['submissions_per_op']} | "
                 f"{info['planned_regions']} | {info['fused_per_op']} | {info['fallback_per_op']} |"
+            )
+
+    if failed_cells:
+        lines.extend([
+            "",
+            "## Failed cells",
+            "",
+            "Cells that failed to run carry no timing number and report their recorded error here.",
+            "",
+            "| suite | benchmark | dtype | threads | shape | backend | status | error |",
+            "|---|---|---:|---:|---|---|---|---|",
+        ])
+        for key, backend, status_text, error_text in sorted(failed_cells):
+            suite, benchmark, dtype, threads, shape = key
+            safe_error = error_text.replace("|", "/")
+            lines.append(
+                f"| {suite} | `{benchmark}` | {dtype} | {threads} | `{shape}` | {BACKEND_LABELS.get(backend, backend)} | {status_text} | {safe_error} |"
             )
 
     if batch_timings:
@@ -599,7 +620,15 @@ def build_summary(
                     iqr=iqr,
                     group=f"suite={suite} / dtype={dtype} / threads={threads} / shape={shape}",
                     verified=status == "ok" and median is not None,
-                    reason=row.get("reason") or None,
+                    reason=(
+                        row.get("reason")
+                        or (
+                            row.get("notes")
+                            if status in {"failed", "error", "runtime_failed", "verification_failed"}
+                            else None
+                        )
+                        or None
+                    ),
                 )
             )
     if threads_seen:
