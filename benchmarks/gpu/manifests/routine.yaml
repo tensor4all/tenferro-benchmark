@@ -26,7 +26,7 @@ issue: 107
 # | gpu/elementwise                  | gpu_suite       |        2 |        4 |    8 |
 # | gpu/linalg_ad_latency            | gpu_linalg_ad   |       10 |        3 |   30 |
 # | gpu/linalg_jvp_vjp               | gpu_linalg_ad   |       10 |        4 |   40 |
-# | gpu/permutation                  | gpu_permutation |       10 |        6 |   44 |
+# | gpu/permutation                  | gpu_permutation |       10 |        7 |   53 |
 # | gpu/lstsq                        | gpu_public_api  |        1 |        4 |    4 |
 # | gpu/linalg_public_api_throughput | gpu_public_api  |       16 |        4 |   64 |
 # | gpu/fft                          | gpu_public_api  |        4 |        4 |   16 |
@@ -34,7 +34,7 @@ issue: 107
 # | gpu/structural                   | gpu_public_api  |       20 |        4 |   80 |
 # | gpu/isolated_ops                 | gpu_public_api  |       39 |        4 |  156 |
 # | gpu/reuse_contraction            | gpu_public_api  |       62 |        4 |  248 |
-# | Total                            |                 |      202 |       56 |  796 |
+# | Total                            |                 |      202 |       57 |  805 |
 #
 # Opt-in vendor arms add 164 rows: gpu/dense +21, gpu/einsum +2, gpu/sparse +4,
 # and the second JAX path jax-cuda-jit on the seven public-API families +137,
@@ -210,6 +210,7 @@ suites:
     - tenferro-cuda-destination-reuse
     - cutensor
     - pytorch-cuda
+    - pytorch-cuda-allocating
     - memcpy-d2d
   gpu/lstsq:
     file: benchmarks/gpu/lstsq.yaml

@@ -425,14 +425,28 @@ class RatioRule:
     per_case_reference: bool = False
 
 
+NOT_COMPARABLE_STATUS = "not comparable"
+PERMUTATION_ALLOCATING_BACKENDS = frozenset({
+    "tenferro-cuda-transpose",
+    "tenferro-cuda-to-contiguous",
+    "pytorch-cuda-allocating",
+})
+PERMUTATION_REUSE_BACKENDS = frozenset({
+    "tenferro-cuda-destination-reuse",
+    "pytorch-cuda",
+    "cutensor",
+    "memcpy-d2d",
+})
 EAGER_TRACE_ARMS = (
     Arm("eager", (TENFERRO_EAGER, "tenferro-eager")),
     Arm("trace", (TENFERRO_TRACE, "tenferro-trace")),
 )
-PERMUTATION_ARMS = (
+PERMUTATION_REUSE_ARMS = (
+    Arm("copy_into", ("tenferro-cuda-destination-reuse",)),
+)
+PERMUTATION_ALLOCATING_ARMS = (
     Arm("transpose", ("tenferro-cuda-transpose",)),
     Arm("to_contiguous", ("tenferro-cuda-to-contiguous",)),
-    Arm("copy_into", ("tenferro-cuda-destination-reuse",)),
 )
 DEFAULT_RATIO_RULES = (
     RatioRule("vs PyTorch", tuple(sorted(PYTORCH_BACKENDS)), EAGER_TRACE_ARMS),
@@ -440,15 +454,19 @@ DEFAULT_RATIO_RULES = (
 )
 # suite_id -> ratio columns.  Anything not listed uses DEFAULT_RATIO_RULES;
 # an explicit empty tuple means the suite has no tenferro comparison column.
+# gpu/permutation pairs destination-reusing arms only against destination-reusing
+# references (copy_into vs pytorch-cuda copy_ and cutensor) and allocating arms
+# only against the allocating PyTorch arm (#628).
 RATIO_RULES: dict[str, tuple[RatioRule, ...]] = {
     "gpu/permutation": (
-        RatioRule("vs PyTorch", ("pytorch-cuda",), PERMUTATION_ARMS),
-        RatioRule("vs cuTENSOR", ("cutensor",), PERMUTATION_ARMS),
+        RatioRule("vs PyTorch", ("pytorch-cuda",), PERMUTATION_REUSE_ARMS),
+        RatioRule("vs PyTorch (allocating)", ("pytorch-cuda-allocating",), PERMUTATION_ALLOCATING_ARMS),
+        RatioRule("vs cuTENSOR", ("cutensor",), PERMUTATION_REUSE_ARMS),
     ),
     "gpu/perf_issues": (RatioRule("vs reference", (), (), per_case_reference=True),),
     "gpu/sparse": (),
 }
-RATIO_COLUMN_ORDER = ("vs PyTorch", "vs JAX", "vs cuTENSOR", "vs reference")
+RATIO_COLUMN_ORDER = ("vs PyTorch", "vs PyTorch (allocating)", "vs JAX", "vs cuTENSOR", "vs reference")
 # The perf-issue cases declare their reference arms in this instance file.
 GPU_PERF_ISSUES_INSTANCES = Path("data/instances/gpu_perf_issues.json")
 
@@ -604,20 +622,85 @@ def grouped_workloads(document: dict[str, Any]) -> dict[tuple[str, str], list[di
     return grouped
 
 
-def row_median(rows: list[dict[str, Any]], backend: str) -> float | None:
-    for row in rows:
-        if row.get("backend") == backend and row.get("status") == "ok" and row.get("median") is not None:
-            return float(row["median"])
+def is_not_comparable(row: dict[str, Any]) -> bool:
+    """True when a row is marked 'not comparable' (e.g. unequal calls-per-sample, #628)."""
+    return (
+        row.get("comparability") == NOT_COMPARABLE_STATUS
+        or row.get("status") in (NOT_COMPARABLE_STATUS, "not_comparable")
+    )
+
+
+def row_allocation_policy(row: dict[str, Any], suite_id: str | None = None) -> bool | None:
+    """Whether a row allocates a fresh output per call (True), reuses one (False), or unknown (None)."""
+    for key in ("per_call_allocation", "allocates_output"):
+        value = row.get(key)
+        if isinstance(value, bool):
+            return value
+    backend = str(row.get("backend") or "")
+    if backend in PERMUTATION_ALLOCATING_BACKENDS:
+        return True
+    if backend == "tenferro-cuda-destination-reuse":
+        return False
+    if suite_id == "gpu/permutation" and backend in PERMUTATION_REUSE_BACKENDS:
+        return False
     return None
+
+
+def same_allocation_policy(
+    left: dict[str, Any],
+    right: dict[str, Any],
+    suite_id: str | None = None,
+) -> bool:
+    """No charted ratio may pair an allocating arm with a destination-reusing one (#628)."""
+    left_policy = row_allocation_policy(left, suite_id)
+    right_policy = row_allocation_policy(right, suite_id)
+    return left_policy is None or right_policy is None or left_policy == right_policy
+
+
+def rows_comparable(
+    arm_row: dict[str, Any],
+    ref_row: dict[str, Any],
+    suite_id: str | None = None,
+) -> bool:
+    """True when two rows may be paired in a charted ratio or anomaly flag (#336, #626, #628)."""
+    if is_not_comparable(arm_row) or is_not_comparable(ref_row):
+        return False
+    arm_ops = arm_row.get("operations_per_sample")
+    ref_ops = ref_row.get("operations_per_sample")
+    if not same_batching(
+        arm_ops if isinstance(arm_ops, int) else None,
+        ref_ops if isinstance(ref_ops, int) else None,
+    ):
+        return False
+    if not same_allocation_policy(arm_row, ref_row, suite_id):
+        return False
+    return layout_policy.backends_layout_compatible(arm_row, ref_row, suite_id=suite_id)
+
+
+def find_ok_row(rows: list[dict[str, Any]], backend: str) -> dict[str, Any] | None:
+    for row in rows:
+        if (
+            row.get("backend") == backend
+            and row.get("status") == "ok"
+            and row.get("median") is not None
+            and not is_not_comparable(row)
+        ):
+            return row
+    return None
+
+
+def row_median(rows: list[dict[str, Any]], backend: str) -> float | None:
+    row = find_ok_row(rows, backend)
+    return float(row["median"]) if row is not None else None
 
 
 def row_operations(rows: list[dict[str, Any]], backend: str) -> int | None:
     """The recorded operations per timed sample of a backend's ok row, if any."""
-    for row in rows:
-        if row.get("backend") == backend and row.get("status") == "ok" and row.get("median") is not None:
-            count = row.get("operations_per_sample")
-            return count if isinstance(count, int) else None
-    return None
+    row = find_ok_row(rows, backend)
+    if row is None:
+        return None
+    count = row.get("operations_per_sample")
+    return count if isinstance(count, int) else None
 
 
 def same_batching(left: int | None, right: int | None) -> bool:
@@ -634,13 +717,23 @@ def best_reference(
     rows: list[dict[str, Any]],
     backends: set[str],
     operations_per_sample: int | None = None,
+    *,
+    arm_row: dict[str, Any] | None = None,
+    suite_id: str | None = None,
 ) -> float | None:
-    values = [
-        row_median(rows, backend)
-        for backend in backends
-        if same_batching(operations_per_sample, row_operations(rows, backend))
-    ]
-    values = [value for value in values if value is not None and value > 0]
+    values: list[float] = []
+    for backend in backends:
+        ref = find_ok_row(rows, backend)
+        if ref is None:
+            continue
+        if arm_row is not None:
+            if not rows_comparable(arm_row, ref, suite_id):
+                continue
+        elif not same_batching(operations_per_sample, row_operations(rows, backend)):
+            continue
+        median = float(ref["median"])
+        if median > 0:
+            values.append(median)
     return min(values) if values else None
 
 
@@ -697,6 +790,8 @@ def case_layout_class(rows: Iterable[dict[str, Any]]) -> str | None:
 def is_tenferro_anomaly(row: dict[str, Any]) -> bool:
     """True when a tenferro row is a genuine anomaly, not a policy skip."""
     if not is_tenferro(row):
+        return False
+    if is_not_comparable(row):
         return False
     status = row.get("status")
     if status == "ok":
@@ -888,20 +983,26 @@ def verification_legend() -> str:
     )
 
 
-def arm_median(rows: list[dict[str, Any]], arm: Arm) -> float | None:
+def arm_row_obj(rows: list[dict[str, Any]], arm: Arm) -> dict[str, Any] | None:
     for backend in arm.backends:
-        value = row_median(rows, backend)
-        if value is not None:
-            return value
+        row = find_ok_row(rows, backend)
+        if row is not None:
+            return row
     return None
+
+
+def arm_median(rows: list[dict[str, Any]], arm: Arm) -> float | None:
+    row = arm_row_obj(rows, arm)
+    return float(row["median"]) if row is not None else None
 
 
 def arm_operations(rows: list[dict[str, Any]], arm: Arm) -> int | None:
     """The batching of the backend ``arm_median`` resolves the arm to."""
-    for backend in arm.backends:
-        if row_median(rows, backend) is not None:
-            return row_operations(rows, backend)
-    return None
+    row = arm_row_obj(rows, arm)
+    if row is None:
+        return None
+    count = row.get("operations_per_sample")
+    return count if isinstance(count, int) else None
 
 
 def load_perf_reference_map(path: Path) -> dict[str, list[str]]:
@@ -924,27 +1025,43 @@ def case_ratio_entries(
     rule: RatioRule,
     reference_map: dict[str, list[str]],
     grouped: dict[str, list[dict[str, Any]]],
+    *,
+    suite_id: str | None = None,
 ) -> dict[str, float]:
     """Return ``{arm_label: tenferro/reference ratio}`` for one case and rule."""
     entries: dict[str, float] = {}
     if rule.per_case_reference:
-        reference_values: list[float] = []
+        reference_rows: list[dict[str, Any]] = []
         for reference_case in reference_map.get(case, []):
             for row in grouped.get(reference_case, []):
-                if row.get("status") == "ok" and row.get("median"):
-                    reference_values.append(float(row["median"]))
-        if not reference_values:
+                if row.get("status") == "ok" and row.get("median") and not is_not_comparable(row):
+                    reference_rows.append(row)
+        if not reference_rows:
             return entries
-        denominator = min(reference_values)
         for row in rows:
-            if is_tenferro(row) and row.get("status") == "ok" and row.get("median"):
-                entries[str(row.get("backend"))] = float(row["median"]) / denominator
+            if is_tenferro(row) and row.get("status") == "ok" and row.get("median") and not is_not_comparable(row):
+                compatible_refs = [
+                    float(ref["median"])
+                    for ref in reference_rows
+                    if rows_comparable(row, ref, suite_id)
+                ]
+                if compatible_refs:
+                    entries[str(row.get("backend"))] = float(row["median"]) / min(compatible_refs)
         return entries
     references = set(rule.reference_backends)
     for arm in rule.arms:
-        numerator = arm_median(rows, arm)
-        denominator = best_reference(rows, references, arm_operations(rows, arm))
-        if numerator is not None and denominator:
+        arm_r = arm_row_obj(rows, arm)
+        if arm_r is None:
+            continue
+        numerator = float(arm_r["median"])
+        denominator = best_reference(
+            rows,
+            references,
+            arm_operations(rows, arm),
+            arm_row=arm_r,
+            suite_id=suite_id,
+        )
+        if denominator:
             entries[arm.label] = numerator / denominator
     return entries
 
@@ -965,7 +1082,9 @@ def suite_ratios(
         arm_values: dict[str, list[float]] = {}
         count = 0
         for (case, _group), rows in grouped.items():
-            entries = case_ratio_entries(rows, case, rule, reference_map or {}, by_case)
+            entries = case_ratio_entries(
+                rows, case, rule, reference_map or {}, by_case, suite_id=suite_id
+            )
             if entries:
                 count += 1
             for label, value in entries.items():
@@ -1014,6 +1133,8 @@ def perf_reference_details(
 def compute_case_flags(
     rows: list[dict[str, Any]],
     previous_rows: list[dict[str, Any]] | None = None,
+    *,
+    suite_id: str | None = None,
 ) -> list[str]:
     """Return the anomaly flags for one case.
 
@@ -1023,19 +1144,30 @@ def compute_case_flags(
     tenferro rows count - a slower reference backend is not a tenferro regression.
     """
     flags: list[str] = []
-    eager, trace = tenferro_median(rows)
-    # A flag is a ratio too: it is raised only between equally batched arms (#336).
+    eager_row = find_ok_row(rows, TENFERRO_EAGER)
+    trace_row = find_ok_row(rows, TENFERRO_TRACE)
+    eager = float(eager_row["median"]) if eager_row is not None else None
+    trace = float(trace_row["median"]) if trace_row is not None else None
+    # A flag is a ratio too: raised only between comparable arms (#336, #626, #628).
     eager_operations = row_operations(rows, TENFERRO_EAGER)
-    pytorch = best_reference(rows, PYTORCH_BACKENDS, eager_operations)
-    jax = best_reference(rows, JAX_BACKENDS, eager_operations)
+    pytorch = (
+        best_reference(rows, PYTORCH_BACKENDS, eager_operations, arm_row=eager_row, suite_id=suite_id)
+        if eager_row is not None
+        else None
+    )
+    jax = (
+        best_reference(rows, JAX_BACKENDS, eager_operations, arm_row=eager_row, suite_id=suite_id)
+        if eager_row is not None
+        else None
+    )
     if eager is not None and pytorch is not None and eager / pytorch >= EAGER_TORCH_FLAG:
         flags.append("eager/torch")
     if eager is not None and jax is not None and eager / jax >= EAGER_JAX_FLAG:
         flags.append("eager/jax")
     if (
-        eager is not None
-        and trace is not None
-        and same_batching(eager_operations, row_operations(rows, TENFERRO_TRACE))
+        eager_row is not None
+        and trace_row is not None
+        and rows_comparable(eager_row, trace_row, suite_id)
         and trace / eager >= TRACE_EAGER_FLAG
     ):
         flags.append("trace/eager")
@@ -1430,9 +1562,10 @@ def suite_flags(
     previous_by_workload: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for row in previous_rows or []:
         previous_by_workload.setdefault(workload_key(row), []).append(row)
+    suite_id = document.get("suite_id")
     flags: dict[tuple[str, str], list[str]] = {}
     for key, rows in grouped.items():
-        case_flags = compute_case_flags(rows, previous_by_workload.get(key))
+        case_flags = compute_case_flags(rows, previous_by_workload.get(key), suite_id=suite_id)
         if case_flags:
             flags[key] = case_flags
     return flags
@@ -1651,6 +1784,8 @@ def svg_case_chart(
     runs: int | None = None,
     baseline: dict[str, Any] | None = None,
     baseline_label: str = "PyTorch",
+    *,
+    suite_id: str | None = None,
 ) -> str:
     """Absolute medians for one case, on a log time axis.
 
@@ -1663,8 +1798,28 @@ def svg_case_chart(
     its recorded reason: a failed arm never hides the arms that did run, and a
     failed arm is never silently absent either.
     """
+    not_comparable_rows = [row for row in rows if is_not_comparable(row)]
+    if not_comparable_rows:
+        reason = next((str(row.get("reason") or "").strip() for row in not_comparable_rows if row.get("reason")), "")
+        suffix = f": {esc(reason)}" if reason else ""
+        return f'<p class="chart-legend">Marked <code>not comparable</code> and excluded from charts{suffix}</p>'
+    excluded_jax_strided = any(
+        layout_policy.is_jax_materialized_strided_read(
+            str(row.get("case") or ""),
+            str(row.get("backend") or ""),
+            suite_id=suite_id,
+            group=str(row.get("group") or ""),
+        )
+        for row in rows
+        if row.get("status") == "ok" and row.get("median") is not None
+    )
     points = case_points(rows)
     failed = non_ok_rows(rows)
+    row_by_backend = {
+        str(row.get("backend")): row
+        for row in rows
+        if row.get("status") == "ok" and row.get("median") is not None
+    }
     if not points:
         if not failed:
             return '<p class="muted">No successful measurements.</p>'
@@ -1687,6 +1842,8 @@ def svg_case_chart(
     note = ["bar = median time (log scale)", "shorter (left) is faster"]
     if reference is not None:
         note.append(f"dashed line = {baseline_label} ({fmt_median(reference, unit)})")
+    if excluded_jax_strided:
+        note.append("JAX ratio excluded (materialized .T buffer, not a strided view)")
     note_lines = wrap_clauses(note, BAR_CHART_WIDTH)
     top = 24 + (len(note_lines) - 1) * CHART_NOTE_LINE
     # A failed arm's reason is free text: a long one takes more lines of its row
@@ -1730,7 +1887,12 @@ def svg_case_chart(
             x1, x2 = x_of(value * interval[0]), x_of(value * interval[1])
             whisker(parts, x1, x2, y, BAR_HEIGHT)
             right = max(right, x2)
-        if reference is not None and backend.startswith("tenferro"):
+        arm_r = row_by_backend.get(backend)
+        if (
+            reference is not None
+            and backend.startswith("tenferro")
+            and (baseline is None or (arm_r is not None and rows_comparable(arm_r, baseline, suite_id)))
+        ):
             label += f" · {value / reference:.2f}x"
         x = value_label_x(end, right, label, BAR_CHART_WIDTH)
         parts.append(f'<text x="{x:.1f}" y="{y + 9}" class="chart-value">{esc(label)}</text>')
@@ -2525,7 +2687,10 @@ def ok_row(rows: list[dict[str, Any]], backends: Iterable[str]) -> dict[str, Any
     candidates = [
         row
         for row in rows
-        if row.get("backend") in backends and row.get("status") == "ok" and row.get("median") is not None
+        if row.get("backend") in backends
+        and row.get("status") == "ok"
+        and row.get("median") is not None
+        and not is_not_comparable(row)
     ]
     if not candidates:
         return None
@@ -2543,6 +2708,8 @@ def case_baseline(
     PyTorch is the baseline wherever it was measured; otherwise the case's
     declared reference arm (perf issues); otherwise the best measured competitor.
     """
+    if any(is_not_comparable(row) for row in case.rows):
+        return "", None
     row = ok_row(case.rows, PYTORCH_BACKENDS)
     if row is not None:
         return "PyTorch", row
@@ -2552,7 +2719,17 @@ def case_baseline(
     row = ok_row(reference_rows, {str(item.get("backend")) for item in reference_rows})
     if row is not None:
         return "declared reference", row
-    others = {str(item.get("backend")) for item in case.rows if not is_tenferro(item)}
+    others = {
+        str(item.get("backend"))
+        for item in case.rows
+        if not is_tenferro(item)
+        and not layout_policy.is_jax_materialized_strided_read(
+            str(item.get("case") or case.case),
+            str(item.get("backend") or ""),
+            suite_id=suite_id,
+            group=str(item.get("group") or case.group),
+        )
+    }
     row = ok_row(case.rows, others)
     if row is not None:
         return "best reference", row
@@ -2596,10 +2773,13 @@ def case_ratio_row(
         ],
         # Every ok measurement of the case, whether or not it became a bar: a case
         # whose baseline failed still recorded the medians its own arms produced.
+        # Rows marked 'not comparable' are left out of the charts (#628).
         "measured": [
             {"backend": str(row.get("backend")), "median": float(row["median"])}
             for row in case.rows
-            if row_status(row) == "ok" and row.get("median") is not None
+            if row_status(row) == "ok"
+            and row.get("median") is not None
+            and not is_not_comparable(row)
         ],
     }
     if baseline is None:
@@ -2630,6 +2810,8 @@ def case_ratio_row(
             contenders.append((vendor, row, "reference"))
     for name, row, kind in contenders:
         if name in seen:
+            continue
+        if not rows_comparable(row, baseline, suite_id):
             continue
         seen.add(name)
         ratio = float(row["median"]) / baseline_median
@@ -3378,7 +3560,9 @@ def render_case_table(
         rows_for_case = grouped[(case, group)]
         cells = []
         for rule in rules:
-            entries = case_ratio_entries(rows_for_case, case, rule, reference_map, by_case)
+            entries = case_ratio_entries(
+                rows_for_case, case, rule, reference_map, by_case, suite_id=suite_id
+            )
             cells.append(render_ratio_cell({"arms": entries} if entries else None))
         if (case, group) in neutral:
             reasons = "; ".join(
@@ -3600,7 +3784,14 @@ def render_suite_page(
                 body.append(f"<h3>{title_text}<span class=\"muted\">{runs}</span></h3>")
                 baseline_label, baseline_row = case_baseline(case, suite_id, reference_map, grouped)
                 body.append(
-                    svg_case_chart(case.rows, unit, case.runs, baseline_row, baseline_label or "best reference")
+                    svg_case_chart(
+                        case.rows,
+                        unit,
+                        case.runs,
+                        baseline_row,
+                        baseline_label or "best reference",
+                        suite_id=suite_id,
+                    )
                 )
         if any(rule.per_case_reference for rule in ratio_rules_for(suite_id)):
             body.append(render_perf_reference_table(document, reference_map))

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """GPU permutation / materialize-kernel benchmark suite (gpu/permutation),
-Python backends: `pytorch-cuda`, `jax-cuda`, `memcpy-d2d`.
+Python backends: `pytorch-cuda`, `pytorch-cuda-allocating`, `jax-cuda`, `memcpy-d2d`.
 
 Ports the CUDA-side of `docs/gpu-permutation-suite.md` for the two ML
 framework backends and the device-to-device memcpy baseline. The Rust
@@ -58,7 +58,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 PATTERN_PATH = PROJECT_DIR / "data" / "instances" / "gpu_permutation_patterns.json"
 SUITE_ID = "gpu/permutation"
 
-ALL_BACKENDS = ("pytorch-cuda", "jax-cuda", "memcpy-d2d")
+ALL_BACKENDS = ("pytorch-cuda", "pytorch-cuda-allocating", "jax-cuda", "memcpy-d2d")
 
 # Fixed seed/count for the sampled correctness gate; kept byte-identical to
 # src/bin/benchmark_gpu_permutation.rs so both runners check the same positions.
@@ -419,6 +419,65 @@ def run_pytorch(pattern, source_data, verify_plan, warmup, iters, bytes_rw, devi
     )
 
 
+def run_pytorch_allocating(pattern, source_data, verify_plan, warmup, iters, bytes_rw, device_name, device_ordinal):
+    """PyTorch allocating arm: fresh compact col-major destination per call via contiguous() (#628).
+
+    A compact column-major tensor of shape ``out_shape`` has the same physical
+    byte layout as a C-contiguous tensor of shape ``reversed(out_shape)``.
+    Reversing the axes of ``src_permuted`` before ``.contiguous()`` ensures the
+    returned buffer has column-major storage order and forces a real device
+    allocation and copy (never a metadata no-op on 2D/reverse transposes).
+    """
+    import torch
+
+    name = "pytorch-cuda-allocating"
+    device = torch.device(f"cuda:{device_ordinal}")
+    shape = list(pattern["shape"])
+    perm = list(pattern["perm"])
+    out_shape = [shape[p] for p in perm]
+    total = int(np.prod(shape)) if shape else 1
+
+    src_strides = layout_strides(shape, pattern["src_layout"])
+    flat = torch.from_numpy(source_data).to(device)
+    src_view = torch.as_strided(flat, size=shape, stride=src_strides)
+    src_permuted = src_view.permute(*perm)
+
+    rank = len(shape)
+    reversed_axes = list(range(rank))[::-1]
+    src_col_target = src_permuted.permute(*reversed_axes)
+
+    def op():
+        out = src_col_target.contiguous()
+        torch.cuda.synchronize(device)
+        return out
+
+    out = op()  # correctness run (warmup #1), not timed
+    if out.data_ptr() == flat.data_ptr():
+        return finish_skip(
+            base_record(
+                pattern, name, total, bytes_rw, device_name, "verification_failed", "failed", True,
+                "contiguous() aliased source storage instead of allocating a fresh output buffer",
+            )
+        )
+    out_view = out.permute(*reversed_axes)
+    assert list(out_view.shape) == out_shape, "column-major output view shape must match out_shape"
+    err = torch_check_output(out_view, verify_plan, device)
+    del out_view, out
+    if err is not None:
+        return finish_skip(
+            base_record(pattern, name, total, bytes_rw, device_name, "verification_failed", "failed", True, err)
+        )
+
+    timing = bench_n(warmup, iters, bytes_rw, op)
+    return finish_ok(
+        base_record(
+            pattern, name, total, bytes_rw, device_name, "ok", "passed", True,
+            "allocates a fresh compact col-major destination per call via contiguous() on reversed-axis view; destination is not reused",
+        ),
+        timing,
+    )
+
+
 # ---------------------------------------------------------------------------
 # JAX backend
 # ---------------------------------------------------------------------------
@@ -531,6 +590,7 @@ def run_memcpy_d2d(pattern, source_data, verify_plan, warmup, iters, bytes_rw, d
 
 _RUNNERS = {
     "pytorch-cuda": run_pytorch,
+    "pytorch-cuda-allocating": run_pytorch_allocating,
     "jax-cuda": run_jax,
     "memcpy-d2d": run_memcpy_d2d,
 }

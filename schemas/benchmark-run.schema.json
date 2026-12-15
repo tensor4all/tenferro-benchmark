@@ -96,6 +96,22 @@
             "compile_time_scope": { "type": "string", "minLength": 1, "description": "What compile_time_ms holds. Never absent when compile_time_ms is present, so no consumer reads an untimed case wall as a compile interval." },
             "untimed_wall_seconds": { "type": "number", "minimum": 0, "description": "The untimed wall of the cases that compiled: fixture read, transfers, verification and the compile that ran in the same window." }
           }
+        },
+        "not_comparable_rows": {
+          "type": "object",
+          "description": "Rows whose arms could not be equalized (for example, unequal calls-per-sample in cpu/fft, tenferro-benchmark#628). Marked 'not comparable' and excluded from charted ratios rather than fabricating a per-call number.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": { "const": "not comparable" },
+              "reason": { "type": "string" },
+              "operations_per_sample": {
+                "type": "object",
+                "additionalProperties": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
         }
       }
     },

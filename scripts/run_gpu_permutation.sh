@@ -5,7 +5,7 @@ set -euo pipefail
 # GPU permutation / materialize-kernel benchmark suite (gpu/permutation):
 #   - tenferro-cuda-transpose, tenferro-cuda-to-contiguous,
 #     tenferro-cuda-destination-reuse, cutensor (Rust)
-#   - pytorch-cuda, memcpy-d2d (Python)
+#   - pytorch-cuda, pytorch-cuda-allocating, memcpy-d2d (Python)
 #
 # Usage: BENCHMARK_TARGET_PROFILE=nvidia-gpu ./scripts/run_gpu_permutation.sh
 #
@@ -198,7 +198,7 @@ INPUTS=()
 # One process per Python backend, strictly sequential, mirroring
 # scripts/run_gpu_suite.sh: separate processes so framework CUDA allocators
 # release device memory before the next backend starts.
-for backend in pytorch-cuda memcpy-d2d; do
+for backend in pytorch-cuda pytorch-cuda-allocating memcpy-d2d; do
     echo "Running Python GPU permutation benchmarks ($backend)..."
     BACKEND_JSONL="$RUN_DIR/python_output_${backend}.jsonl"
     arm_rc=0

@@ -461,15 +461,22 @@ class DashboardTests(unittest.TestCase):
         permutation = summary_document([
             row("pat", "tenferro-cuda-transpose", 2.0, group="pat"),
             row("pat", "tenferro-cuda-to-contiguous", 1.0, group="pat"),
-            row("pat", "pytorch-cuda", 4.0, group="pat"),
+            row("pat", "tenferro-cuda-destination-reuse", 3.0, group="pat"),
+            row("pat", "pytorch-cuda", 6.0, group="pat"),
+            row("pat", "pytorch-cuda-allocating", 4.0, group="pat"),
             row("pat", "cutensor", 2.0, group="pat"),
         ])
         ratios = dashboard.suite_ratios(permutation, "gpu/permutation")
-        self.assertEqual(set(ratios), {"vs PyTorch", "vs cuTENSOR"})
-        self.assertAlmostEqual(ratios["vs PyTorch"]["arms"]["transpose"], 0.5)
-        self.assertAlmostEqual(ratios["vs PyTorch"]["arms"]["to_contiguous"], 0.25)
-        self.assertAlmostEqual(ratios["vs cuTENSOR"]["arms"]["transpose"], 1.0)
-        self.assertAlmostEqual(ratios["vs cuTENSOR"]["arms"]["to_contiguous"], 0.5)
+        self.assertEqual(set(ratios), {"vs PyTorch", "vs PyTorch (allocating)", "vs cuTENSOR"})
+        # Destination-reusing arms pair only against destination-reusing references (#628).
+        self.assertEqual(set(ratios["vs PyTorch"]["arms"]), {"copy_into"})
+        self.assertAlmostEqual(ratios["vs PyTorch"]["arms"]["copy_into"], 0.5)
+        self.assertEqual(set(ratios["vs cuTENSOR"]["arms"]), {"copy_into"})
+        self.assertAlmostEqual(ratios["vs cuTENSOR"]["arms"]["copy_into"], 1.5)
+        # Allocating arms pair only against the allocating PyTorch arm (#628).
+        self.assertEqual(set(ratios["vs PyTorch (allocating)"]["arms"]), {"transpose", "to_contiguous"})
+        self.assertAlmostEqual(ratios["vs PyTorch (allocating)"]["arms"]["transpose"], 0.5)
+        self.assertAlmostEqual(ratios["vs PyTorch (allocating)"]["arms"]["to_contiguous"], 0.25)
 
         perf = summary_document([
             row("transfer_tenferro_8B", "tenferro-cuda", 10.0, group="steady_state"),
