@@ -17,6 +17,7 @@ backends:
   - tenferro-cuda-destination-reuse
   - cutensor
   - pytorch-cuda
+  - pytorch-cuda-allocating
   - memcpy-d2d
 problems:
   source: data/instances/gpu_permutation_patterns.json

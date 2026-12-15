@@ -9,14 +9,18 @@ reference backends on CPU and GPU workloads.
 
 ## Latest Results
 
-The published CPU and GPU profiles are **`evo2-zen5-16c`** (AMD Ryzen AI MAX+
+The canonical published CPU and GPU profiles are **`evo2-zen5-16c`** (AMD Ryzen AI MAX+
 395 on the Slurm-managed `evo2` host, `PINNED_PLACEMENT=allocated`; see
 [docs/zen5-cpu-runner.md](docs/zen5-cpu-runner.md)) and **`nvidia-gpu`**
-(NVIDIA A100). **`ryzen-9955hx-cpu`** (AMD Ryzen 9 9955HX, pinned 1/4/8-thread
-rows; [docs/9955hx-cpu.md](docs/9955hx-cpu.md)) is kept under
-[`result/ryzen-9955hx-cpu/`](result/ryzen-9955hx-cpu/) as a manual reference
-profile, and earlier hardware profiles (`zen5-cpu`, `amd-cpu`, `mac-cpu`,
-`mac-gpu`) remain in `result/` and git history.
+(NVIDIA A100). The automated GitHub-hosted CPU workflows (`benchmark-nightly-linux-cpu`
+-> **`amd-cpu`**, `benchmark-nightly-mac-cpu` -> **`mac-cpu`**) are published on
+GitHub Pages in a separate **"GitHub-hosted runners (reference only)"** section
+(`hosted/amd-cpu/` and `hosted/mac-cpu/`) and are kept separate from the canonical
+dedicated-hardware pages and this README table. **`ryzen-9955hx-cpu`** (AMD Ryzen 9
+9955HX, pinned 1/4/8-thread rows; [docs/9955hx-cpu.md](docs/9955hx-cpu.md)) is kept
+under [`result/ryzen-9955hx-cpu/`](result/ryzen-9955hx-cpu/) as a manual reference
+profile, and historical profiles (`zen5-cpu`, `mac-gpu`) remain in `result/` and
+git history.
 
 - Live pages, generated in CI on every deploy: <https://tensor4all.org/tenferro-benchmark/>
   (landing page, per-suite pages, and a per-commit
@@ -95,8 +99,11 @@ Raw runs (per-timestamp `run.yaml` + machine-readable outputs) are written to
 A live dashboard is published to GitHub Pages at
 <https://tensor4all.org/tenferro-benchmark/> (`scripts/generate_dashboard.py`).
 It reads machine-readable `result/<profile>/<suite>.summary.json` sidecars
-written next to each maintained report (schema `summary-schema-v1`), shows the
-latest-generation profiles only (`evo2-zen5-16c`, `nvidia-gpu`), and flags per-case anomalies. A CPU
+written next to each maintained report (schema `summary-schema-v1` /
+`summary-schema-v2`), shows the canonical dedicated-hardware profiles
+(`evo2-zen5-16c`, `nvidia-gpu`) in the main sections and `history.html`, publishes
+the GitHub-hosted nightly profiles (`amd-cpu`, `mac-cpu`) in a separate
+reference-only section, and flags per-case anomalies. A CPU
 sidecar is written by `scripts/regenerate_report_summaries.py --publish`, which
 derives both the page and its summary from explicitly selected run directories;
 `--check` re-derives every maintained page from the runs its summary records and

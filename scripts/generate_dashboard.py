@@ -48,8 +48,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import generate_history  # noqa: E402
+import layout_class as layout_policy  # noqa: E402
 import report_summary  # noqa: E402
-from result_status import WITHDRAWN_STATUS, case_outcomes  # noqa: E402
+import superseded_rows  # noqa: E402
+from result_status import SUPERSEDED_STATUS, WITHDRAWN_STATUS, case_outcomes  # noqa: E402
 
 # Maintained reports from AGENTS.md "Expected latest report paths" plus the
 # CPU per-call latency suites and every GPU report that
@@ -59,14 +61,24 @@ from result_status import WITHDRAWN_STATUS, case_outcomes  # noqa: E402
 MAINTAINED: set[tuple[str, str]] = {
     ("mac-cpu", "cpu/einsum"),
     ("mac-cpu", "cpu/cpu_ops"),
+    ("mac-cpu", "cpu/fft"),
     ("mac-cpu", "cpu/public_api"),
     ("mac-cpu", "cpu/linalg_jvp_vjp"),
     ("mac-cpu", "cpu/permutation"),
+    ("mac-cpu", "cpu/perf_issues"),
+    ("mac-cpu", "cpu/overhead_smoke"),
+    ("mac-cpu", "cpu/small_work"),
+    ("mac-cpu", "cpu/session_matrix"),
     ("amd-cpu", "cpu/einsum"),
     ("amd-cpu", "cpu/cpu_ops"),
+    ("amd-cpu", "cpu/fft"),
+    ("amd-cpu", "cpu/public_api"),
     ("amd-cpu", "cpu/linalg_jvp_vjp"),
     ("amd-cpu", "cpu/permutation"),
     ("amd-cpu", "cpu/perf_issues"),
+    ("amd-cpu", "cpu/overhead_smoke"),
+    ("amd-cpu", "cpu/small_work"),
+    ("amd-cpu", "cpu/session_matrix"),
     ("zen5-cpu", "cpu/einsum"),
     ("zen5-cpu", "cpu/cpu_ops"),
     ("zen5-cpu", "cpu/public_api"),
@@ -131,14 +143,35 @@ PROFILE_ORDER = [
 # never discovered, generated or linked, not even with --all-profiles.
 RETIRED_PROFILES = {"linux-cpu"}
 
-# The latest hardware generation per family.  The published site (landing page,
-# family pages, suite pages, history) covers the maintained profiles from
-# `benchmarks/profiles.yaml` plus the GPU profile below: people mistake older
-# data for current, so older profiles (amd-cpu, mac-cpu, mac-gpu) are
-# neither generated nor linked.  Their reports stay under result/ and in git
-# history.  Moving to a new hardware generation is a change to those files.
+# The latest hardware generation per family.  The published site's canonical
+# sections (GPU/CPU cards, family pages, suite pages, history) cover the
+# maintained profiles from `benchmarks/profiles.yaml` plus the GPU profile
+# below: people mistake older data for current, so older profiles are neither
+# generated nor linked in the canonical sections.  GitHub-hosted nightly
+# profiles (`HOSTED_REFERENCE_PROFILES`) are published in a separate
+# reference-only section (`hosted/<profile>/`) so they are never mixed with
+# dedicated hardware.
 PROFILES_FILE = SCRIPT_DIR.parent / "benchmarks/profiles.yaml"
 GPU_LATEST_PROFILES = ("nvidia-gpu",)
+HOSTED_REFERENCE_PROFILES: tuple[str, ...] = ("amd-cpu", "mac-cpu")
+HOSTED_PROFILE_META: dict[str, dict[str, str]] = {
+    "amd-cpu": {
+        "title": "nightly-linux-cpu (GitHub-hosted Linux x86_64)",
+        "workflow": "benchmark-nightly-linux-cpu",
+        "blurb": (
+            "Nightly Linux CPU run on GitHub-hosted ubuntu-latest "
+            "(quick profile, shared VM; reference-quality indicators only)."
+        ),
+    },
+    "mac-cpu": {
+        "title": "nightly-mac-cpu (GitHub-hosted macOS Apple silicon)",
+        "workflow": "benchmark-nightly-mac-cpu",
+        "blurb": (
+            "Weekly macOS CPU run on GitHub-hosted macos-latest "
+            "(quick profile, shared VM; reference-quality indicators only)."
+        ),
+    },
+}
 
 
 def declared_latest_profiles(path: Path = PROFILES_FILE) -> tuple[str, ...]:
@@ -174,7 +207,7 @@ LOCAL_PROFILE_LABEL = {
     "nvidia-gpu": "NVIDIA A100",
     "mac-gpu": "Apple GPU (GitHub runner)",
     "mac-cpu": "Apple silicon (GitHub runner)",
-    "amd-cpu": "AMD CPU",
+    "amd-cpu": "Linux x86_64 CPU (GitHub runner)",
 }
 
 
@@ -216,6 +249,20 @@ def family_of(profile: str) -> str:
 
 def profile_label(profile: str) -> str:
     return PROFILE_LABEL.get(profile, profile)
+
+
+def hosted_profile_title(profile: str) -> str:
+    meta = HOSTED_PROFILE_META.get(profile)
+    if meta:
+        return meta["title"]
+    return f"{profile_label(profile)} ({profile})"
+
+
+def hosted_profile_blurb(profile: str) -> str:
+    meta = HOSTED_PROFILE_META.get(profile)
+    if meta:
+        return meta["blurb"]
+    return "GitHub-hosted runner collection (reference-quality indicators only)."
 
 
 def load_suite_metadata(benchmarks_dir: Path) -> dict[str, dict[str, Any]]:
@@ -291,6 +338,14 @@ def case_meta(metadata: dict[str, dict[str, Any]], suite_id: str, case: str) -> 
     suite = metadata.get(suite_id) or {}
     problem = (suite.get("problems") or {}).get(case)
     declared = problem is not None
+    if problem is None:
+        sup = superseded_rows.entry(suite_id, case)
+        if sup:
+            for replacement in sup.get("replaced_by") or ():
+                candidate = (suite.get("problems") or {}).get(replacement)
+                if candidate is not None:
+                    problem, declared = candidate, True
+                    break
     if problem is None and suite_id not in metadata and not regime_policy.is_policed(suite_id):
         # A report can be filed under a suite id that differs from the one its
         # sidecar names (`result/zen5-cpu/cpu/linalg_jvp_vjp.summary.json` is a
@@ -332,8 +387,8 @@ def case_runs(metadata: dict[str, dict[str, Any]], suite_id: str, case: str) -> 
     return int(value) if isinstance(value, (int, float)) and value > 0 else None
 
 # Profiles whose numbers come from GitHub-hosted runners and therefore carry
-# the reference-quality caveat.  Dedicated A100 / devcontainer hosts do not.
-GITHUB_HOSTED_PROFILES = {"mac-cpu"}
+# the reference-quality caveat.  Dedicated A100 / Slurm CPU hosts do not.
+GITHUB_HOSTED_PROFILES = {"amd-cpu", "mac-cpu"}
 
 PYTORCH_BACKENDS = {"pytorch-cuda", "pytorch-cpu", "pytorch-mps"}
 JAX_BACKENDS = {"jax-cuda", "jax-cpu", "jax-cuda-tree-jit", "jax-cuda-eager", "jax-metal"}
@@ -370,14 +425,28 @@ class RatioRule:
     per_case_reference: bool = False
 
 
+NOT_COMPARABLE_STATUS = "not comparable"
+PERMUTATION_ALLOCATING_BACKENDS = frozenset({
+    "tenferro-cuda-transpose",
+    "tenferro-cuda-to-contiguous",
+    "pytorch-cuda-allocating",
+})
+PERMUTATION_REUSE_BACKENDS = frozenset({
+    "tenferro-cuda-destination-reuse",
+    "pytorch-cuda",
+    "cutensor",
+    "memcpy-d2d",
+})
 EAGER_TRACE_ARMS = (
     Arm("eager", (TENFERRO_EAGER, "tenferro-eager")),
     Arm("trace", (TENFERRO_TRACE, "tenferro-trace")),
 )
-PERMUTATION_ARMS = (
+PERMUTATION_REUSE_ARMS = (
+    Arm("copy_into", ("tenferro-cuda-destination-reuse",)),
+)
+PERMUTATION_ALLOCATING_ARMS = (
     Arm("transpose", ("tenferro-cuda-transpose",)),
     Arm("to_contiguous", ("tenferro-cuda-to-contiguous",)),
-    Arm("copy_into", ("tenferro-cuda-destination-reuse",)),
 )
 DEFAULT_RATIO_RULES = (
     RatioRule("vs PyTorch", tuple(sorted(PYTORCH_BACKENDS)), EAGER_TRACE_ARMS),
@@ -385,15 +454,19 @@ DEFAULT_RATIO_RULES = (
 )
 # suite_id -> ratio columns.  Anything not listed uses DEFAULT_RATIO_RULES;
 # an explicit empty tuple means the suite has no tenferro comparison column.
+# gpu/permutation pairs destination-reusing arms only against destination-reusing
+# references (copy_into vs pytorch-cuda copy_ and cutensor) and allocating arms
+# only against the allocating PyTorch arm (#628).
 RATIO_RULES: dict[str, tuple[RatioRule, ...]] = {
     "gpu/permutation": (
-        RatioRule("vs PyTorch", ("pytorch-cuda",), PERMUTATION_ARMS),
-        RatioRule("vs cuTENSOR", ("cutensor",), PERMUTATION_ARMS),
+        RatioRule("vs PyTorch", ("pytorch-cuda",), PERMUTATION_REUSE_ARMS),
+        RatioRule("vs PyTorch (allocating)", ("pytorch-cuda-allocating",), PERMUTATION_ALLOCATING_ARMS),
+        RatioRule("vs cuTENSOR", ("cutensor",), PERMUTATION_REUSE_ARMS),
     ),
     "gpu/perf_issues": (RatioRule("vs reference", (), (), per_case_reference=True),),
     "gpu/sparse": (),
 }
-RATIO_COLUMN_ORDER = ("vs PyTorch", "vs JAX", "vs cuTENSOR", "vs reference")
+RATIO_COLUMN_ORDER = ("vs PyTorch", "vs PyTorch (allocating)", "vs JAX", "vs cuTENSOR", "vs reference")
 # The perf-issue cases declare their reference arms in this instance file.
 GPU_PERF_ISSUES_INSTANCES = Path("data/instances/gpu_perf_issues.json")
 
@@ -479,6 +552,17 @@ REPORT_QUALITY_NOTICE = (
     "Canonical regression series require stable dedicated runners."
 )
 
+HOSTED_SECTION_NOTICE = (
+    "<strong>GitHub-hosted runners — reference-quality indicators only.</strong> "
+    "These pages publish the automated <code>benchmark-nightly-linux-cpu</code> "
+    "(<code>amd-cpu</code>) and <code>benchmark-nightly-mac-cpu</code> "
+    "(<code>mac-cpu</code>) collections separately from the dedicated-hardware "
+    "pages above. They run on shared GitHub-hosted VMs with "
+    "<code>PUBLICATION_GATE_PROFILE=quick</code> and "
+    "<code>BENCHMARK_ALLOW_BUSY_HOST=1</code>, so treat them as spot-checks "
+    "rather than canonical regression evidence."
+)
+
 
 # ---------------------------------------------------------------------------
 # Discovery and data loading
@@ -538,20 +622,85 @@ def grouped_workloads(document: dict[str, Any]) -> dict[tuple[str, str], list[di
     return grouped
 
 
-def row_median(rows: list[dict[str, Any]], backend: str) -> float | None:
-    for row in rows:
-        if row.get("backend") == backend and row.get("status") == "ok" and row.get("median") is not None:
-            return float(row["median"])
+def is_not_comparable(row: dict[str, Any]) -> bool:
+    """True when a row is marked 'not comparable' (e.g. unequal calls-per-sample, #628)."""
+    return (
+        row.get("comparability") == NOT_COMPARABLE_STATUS
+        or row.get("status") in (NOT_COMPARABLE_STATUS, "not_comparable")
+    )
+
+
+def row_allocation_policy(row: dict[str, Any], suite_id: str | None = None) -> bool | None:
+    """Whether a row allocates a fresh output per call (True), reuses one (False), or unknown (None)."""
+    for key in ("per_call_allocation", "allocates_output"):
+        value = row.get(key)
+        if isinstance(value, bool):
+            return value
+    backend = str(row.get("backend") or "")
+    if backend in PERMUTATION_ALLOCATING_BACKENDS:
+        return True
+    if backend == "tenferro-cuda-destination-reuse":
+        return False
+    if suite_id == "gpu/permutation" and backend in PERMUTATION_REUSE_BACKENDS:
+        return False
     return None
+
+
+def same_allocation_policy(
+    left: dict[str, Any],
+    right: dict[str, Any],
+    suite_id: str | None = None,
+) -> bool:
+    """No charted ratio may pair an allocating arm with a destination-reusing one (#628)."""
+    left_policy = row_allocation_policy(left, suite_id)
+    right_policy = row_allocation_policy(right, suite_id)
+    return left_policy is None or right_policy is None or left_policy == right_policy
+
+
+def rows_comparable(
+    arm_row: dict[str, Any],
+    ref_row: dict[str, Any],
+    suite_id: str | None = None,
+) -> bool:
+    """True when two rows may be paired in a charted ratio or anomaly flag (#336, #626, #628)."""
+    if is_not_comparable(arm_row) or is_not_comparable(ref_row):
+        return False
+    arm_ops = arm_row.get("operations_per_sample")
+    ref_ops = ref_row.get("operations_per_sample")
+    if not same_batching(
+        arm_ops if isinstance(arm_ops, int) else None,
+        ref_ops if isinstance(ref_ops, int) else None,
+    ):
+        return False
+    if not same_allocation_policy(arm_row, ref_row, suite_id):
+        return False
+    return layout_policy.backends_layout_compatible(arm_row, ref_row, suite_id=suite_id)
+
+
+def find_ok_row(rows: list[dict[str, Any]], backend: str) -> dict[str, Any] | None:
+    for row in rows:
+        if (
+            row.get("backend") == backend
+            and row.get("status") == "ok"
+            and row.get("median") is not None
+            and not is_not_comparable(row)
+        ):
+            return row
+    return None
+
+
+def row_median(rows: list[dict[str, Any]], backend: str) -> float | None:
+    row = find_ok_row(rows, backend)
+    return float(row["median"]) if row is not None else None
 
 
 def row_operations(rows: list[dict[str, Any]], backend: str) -> int | None:
     """The recorded operations per timed sample of a backend's ok row, if any."""
-    for row in rows:
-        if row.get("backend") == backend and row.get("status") == "ok" and row.get("median") is not None:
-            count = row.get("operations_per_sample")
-            return count if isinstance(count, int) else None
-    return None
+    row = find_ok_row(rows, backend)
+    if row is None:
+        return None
+    count = row.get("operations_per_sample")
+    return count if isinstance(count, int) else None
 
 
 def same_batching(left: int | None, right: int | None) -> bool:
@@ -568,13 +717,23 @@ def best_reference(
     rows: list[dict[str, Any]],
     backends: set[str],
     operations_per_sample: int | None = None,
+    *,
+    arm_row: dict[str, Any] | None = None,
+    suite_id: str | None = None,
 ) -> float | None:
-    values = [
-        row_median(rows, backend)
-        for backend in backends
-        if same_batching(operations_per_sample, row_operations(rows, backend))
-    ]
-    values = [value for value in values if value is not None and value > 0]
+    values: list[float] = []
+    for backend in backends:
+        ref = find_ok_row(rows, backend)
+        if ref is None:
+            continue
+        if arm_row is not None:
+            if not rows_comparable(arm_row, ref, suite_id):
+                continue
+        elif not same_batching(operations_per_sample, row_operations(rows, backend)):
+            continue
+        median = float(ref["median"])
+        if median > 0:
+            values.append(median)
     return min(values) if values else None
 
 
@@ -614,9 +773,25 @@ def is_withdrawn(row: dict[str, Any]) -> bool:
     return row.get("status") == WITHDRAWN_STATUS and bool(row.get("reason"))
 
 
+def is_superseded(row: dict[str, Any]) -> bool:
+    """A legacy pre-#626 axis-specific row preserved with its recorded timing (`benchmarks/superseded-rows.yaml`)."""
+    return row.get("status") == SUPERSEDED_STATUS and bool(row.get("reason"))
+
+
+def case_layout_class(rows: Iterable[dict[str, Any]]) -> str | None:
+    """Return the declared layout_class for a case's rows, if any."""
+    for row in rows:
+        cls = layout_policy.row_layout_class(row)
+        if cls:
+            return cls
+    return None
+
+
 def is_tenferro_anomaly(row: dict[str, Any]) -> bool:
     """True when a tenferro row is a genuine anomaly, not a policy skip."""
     if not is_tenferro(row):
+        return False
+    if is_not_comparable(row):
         return False
     status = row.get("status")
     if status == "ok":
@@ -626,7 +801,7 @@ def is_tenferro_anomaly(row: dict[str, Any]) -> bool:
         if row.get("verification") == "measure_only":
             return False
         return row.get("verified") is False
-    if is_neutral_unsupported(row) or is_withdrawn(row):
+    if is_neutral_unsupported(row) or is_withdrawn(row) or is_superseded(row):
         return False
     if status == "unsupported":
         return not bool(row.get("reason"))
@@ -663,7 +838,7 @@ def non_ok_rows(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
 def non_ok_label(row: dict[str, Any]) -> str:
     """``fail`` for a failed measurement, the recorded status name otherwise."""
     status = row_status(row)
-    return status if status in ("unsupported", "skipped", WITHDRAWN_STATUS) else "fail"
+    return status if status in ("unsupported", "skipped", WITHDRAWN_STATUS, SUPERSEDED_STATUS) else "fail"
 
 
 def non_ok_explanation(row: dict[str, Any]) -> str:
@@ -808,20 +983,26 @@ def verification_legend() -> str:
     )
 
 
-def arm_median(rows: list[dict[str, Any]], arm: Arm) -> float | None:
+def arm_row_obj(rows: list[dict[str, Any]], arm: Arm) -> dict[str, Any] | None:
     for backend in arm.backends:
-        value = row_median(rows, backend)
-        if value is not None:
-            return value
+        row = find_ok_row(rows, backend)
+        if row is not None:
+            return row
     return None
+
+
+def arm_median(rows: list[dict[str, Any]], arm: Arm) -> float | None:
+    row = arm_row_obj(rows, arm)
+    return float(row["median"]) if row is not None else None
 
 
 def arm_operations(rows: list[dict[str, Any]], arm: Arm) -> int | None:
     """The batching of the backend ``arm_median`` resolves the arm to."""
-    for backend in arm.backends:
-        if row_median(rows, backend) is not None:
-            return row_operations(rows, backend)
-    return None
+    row = arm_row_obj(rows, arm)
+    if row is None:
+        return None
+    count = row.get("operations_per_sample")
+    return count if isinstance(count, int) else None
 
 
 def load_perf_reference_map(path: Path) -> dict[str, list[str]]:
@@ -844,27 +1025,43 @@ def case_ratio_entries(
     rule: RatioRule,
     reference_map: dict[str, list[str]],
     grouped: dict[str, list[dict[str, Any]]],
+    *,
+    suite_id: str | None = None,
 ) -> dict[str, float]:
     """Return ``{arm_label: tenferro/reference ratio}`` for one case and rule."""
     entries: dict[str, float] = {}
     if rule.per_case_reference:
-        reference_values: list[float] = []
+        reference_rows: list[dict[str, Any]] = []
         for reference_case in reference_map.get(case, []):
             for row in grouped.get(reference_case, []):
-                if row.get("status") == "ok" and row.get("median"):
-                    reference_values.append(float(row["median"]))
-        if not reference_values:
+                if row.get("status") == "ok" and row.get("median") and not is_not_comparable(row):
+                    reference_rows.append(row)
+        if not reference_rows:
             return entries
-        denominator = min(reference_values)
         for row in rows:
-            if is_tenferro(row) and row.get("status") == "ok" and row.get("median"):
-                entries[str(row.get("backend"))] = float(row["median"]) / denominator
+            if is_tenferro(row) and row.get("status") == "ok" and row.get("median") and not is_not_comparable(row):
+                compatible_refs = [
+                    float(ref["median"])
+                    for ref in reference_rows
+                    if rows_comparable(row, ref, suite_id)
+                ]
+                if compatible_refs:
+                    entries[str(row.get("backend"))] = float(row["median"]) / min(compatible_refs)
         return entries
     references = set(rule.reference_backends)
     for arm in rule.arms:
-        numerator = arm_median(rows, arm)
-        denominator = best_reference(rows, references, arm_operations(rows, arm))
-        if numerator is not None and denominator:
+        arm_r = arm_row_obj(rows, arm)
+        if arm_r is None:
+            continue
+        numerator = float(arm_r["median"])
+        denominator = best_reference(
+            rows,
+            references,
+            arm_operations(rows, arm),
+            arm_row=arm_r,
+            suite_id=suite_id,
+        )
+        if denominator:
             entries[arm.label] = numerator / denominator
     return entries
 
@@ -885,7 +1082,9 @@ def suite_ratios(
         arm_values: dict[str, list[float]] = {}
         count = 0
         for (case, _group), rows in grouped.items():
-            entries = case_ratio_entries(rows, case, rule, reference_map or {}, by_case)
+            entries = case_ratio_entries(
+                rows, case, rule, reference_map or {}, by_case, suite_id=suite_id
+            )
             if entries:
                 count += 1
             for label, value in entries.items():
@@ -934,6 +1133,8 @@ def perf_reference_details(
 def compute_case_flags(
     rows: list[dict[str, Any]],
     previous_rows: list[dict[str, Any]] | None = None,
+    *,
+    suite_id: str | None = None,
 ) -> list[str]:
     """Return the anomaly flags for one case.
 
@@ -943,19 +1144,30 @@ def compute_case_flags(
     tenferro rows count - a slower reference backend is not a tenferro regression.
     """
     flags: list[str] = []
-    eager, trace = tenferro_median(rows)
-    # A flag is a ratio too: it is raised only between equally batched arms (#336).
+    eager_row = find_ok_row(rows, TENFERRO_EAGER)
+    trace_row = find_ok_row(rows, TENFERRO_TRACE)
+    eager = float(eager_row["median"]) if eager_row is not None else None
+    trace = float(trace_row["median"]) if trace_row is not None else None
+    # A flag is a ratio too: raised only between comparable arms (#336, #626, #628).
     eager_operations = row_operations(rows, TENFERRO_EAGER)
-    pytorch = best_reference(rows, PYTORCH_BACKENDS, eager_operations)
-    jax = best_reference(rows, JAX_BACKENDS, eager_operations)
+    pytorch = (
+        best_reference(rows, PYTORCH_BACKENDS, eager_operations, arm_row=eager_row, suite_id=suite_id)
+        if eager_row is not None
+        else None
+    )
+    jax = (
+        best_reference(rows, JAX_BACKENDS, eager_operations, arm_row=eager_row, suite_id=suite_id)
+        if eager_row is not None
+        else None
+    )
     if eager is not None and pytorch is not None and eager / pytorch >= EAGER_TORCH_FLAG:
         flags.append("eager/torch")
     if eager is not None and jax is not None and eager / jax >= EAGER_JAX_FLAG:
         flags.append("eager/jax")
     if (
-        eager is not None
-        and trace is not None
-        and same_batching(eager_operations, row_operations(rows, TENFERRO_TRACE))
+        eager_row is not None
+        and trace_row is not None
+        and rows_comparable(eager_row, trace_row, suite_id)
         and trace / eager >= TRACE_EAGER_FLAG
     ):
         flags.append("trace/eager")
@@ -1350,9 +1562,10 @@ def suite_flags(
     previous_by_workload: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for row in previous_rows or []:
         previous_by_workload.setdefault(workload_key(row), []).append(row)
+    suite_id = document.get("suite_id")
     flags: dict[tuple[str, str], list[str]] = {}
     for key, rows in grouped.items():
-        case_flags = compute_case_flags(rows, previous_by_workload.get(key))
+        case_flags = compute_case_flags(rows, previous_by_workload.get(key), suite_id=suite_id)
         if case_flags:
             flags[key] = case_flags
     return flags
@@ -1571,6 +1784,8 @@ def svg_case_chart(
     runs: int | None = None,
     baseline: dict[str, Any] | None = None,
     baseline_label: str = "PyTorch",
+    *,
+    suite_id: str | None = None,
 ) -> str:
     """Absolute medians for one case, on a log time axis.
 
@@ -1583,8 +1798,28 @@ def svg_case_chart(
     its recorded reason: a failed arm never hides the arms that did run, and a
     failed arm is never silently absent either.
     """
+    not_comparable_rows = [row for row in rows if is_not_comparable(row)]
+    if not_comparable_rows:
+        reason = next((str(row.get("reason") or "").strip() for row in not_comparable_rows if row.get("reason")), "")
+        suffix = f": {esc(reason)}" if reason else ""
+        return f'<p class="chart-legend">Marked <code>not comparable</code> and excluded from charts{suffix}</p>'
+    excluded_jax_strided = any(
+        layout_policy.is_jax_materialized_strided_read(
+            str(row.get("case") or ""),
+            str(row.get("backend") or ""),
+            suite_id=suite_id,
+            group=str(row.get("group") or ""),
+        )
+        for row in rows
+        if row.get("status") == "ok" and row.get("median") is not None
+    )
     points = case_points(rows)
     failed = non_ok_rows(rows)
+    row_by_backend = {
+        str(row.get("backend")): row
+        for row in rows
+        if row.get("status") == "ok" and row.get("median") is not None
+    }
     if not points:
         if not failed:
             return '<p class="muted">No successful measurements.</p>'
@@ -1607,6 +1842,8 @@ def svg_case_chart(
     note = ["bar = median time (log scale)", "shorter (left) is faster"]
     if reference is not None:
         note.append(f"dashed line = {baseline_label} ({fmt_median(reference, unit)})")
+    if excluded_jax_strided:
+        note.append("JAX ratio excluded (materialized .T buffer, not a strided view)")
     note_lines = wrap_clauses(note, BAR_CHART_WIDTH)
     top = 24 + (len(note_lines) - 1) * CHART_NOTE_LINE
     # A failed arm's reason is free text: a long one takes more lines of its row
@@ -1650,7 +1887,12 @@ def svg_case_chart(
             x1, x2 = x_of(value * interval[0]), x_of(value * interval[1])
             whisker(parts, x1, x2, y, BAR_HEIGHT)
             right = max(right, x2)
-        if reference is not None and backend.startswith("tenferro"):
+        arm_r = row_by_backend.get(backend)
+        if (
+            reference is not None
+            and backend.startswith("tenferro")
+            and (baseline is None or (arm_r is not None and rows_comparable(arm_r, baseline, suite_id)))
+        ):
             label += f" · {value / reference:.2f}x"
         x = value_label_x(end, right, label, BAR_CHART_WIDTH)
         parts.append(f'<text x="{x:.1f}" y="{y + 9}" class="chart-value">{esc(label)}</text>')
@@ -2035,8 +2277,16 @@ footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); border-top: 1
 .family-card { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; background: var(--card); color: var(--fg); }
 .family-card:hover { border-color: var(--accent); text-decoration: none; }
 .family-card h2 { margin: 0 0 .4rem; font-size: 1.4rem; }
+.family-card h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
 .family-card p { margin: .2rem 0; }
 .family-card .facts { color: var(--muted); font-size: .9rem; }
+.hosted-section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px dashed var(--line); }
+.hosted-card { border-style: dashed; }
+.badge-reference {
+  display: inline-block; border-radius: 999px; padding: .05rem .55rem;
+  font-size: .75rem; font-weight: 600; vertical-align: middle; margin-left: .4rem;
+  background: var(--stale-bg); color: var(--stale-fg); border: 1px solid var(--stale-line);
+}
 .trend svg { display: block; max-width: 100%; height: auto; margin: .4rem 0 1rem; }
 .suite-block { margin: 1rem 0; }
 .suite-block > summary { font-size: 1rem; }
@@ -2437,7 +2687,10 @@ def ok_row(rows: list[dict[str, Any]], backends: Iterable[str]) -> dict[str, Any
     candidates = [
         row
         for row in rows
-        if row.get("backend") in backends and row.get("status") == "ok" and row.get("median") is not None
+        if row.get("backend") in backends
+        and row.get("status") == "ok"
+        and row.get("median") is not None
+        and not is_not_comparable(row)
     ]
     if not candidates:
         return None
@@ -2455,6 +2708,8 @@ def case_baseline(
     PyTorch is the baseline wherever it was measured; otherwise the case's
     declared reference arm (perf issues); otherwise the best measured competitor.
     """
+    if any(is_not_comparable(row) for row in case.rows):
+        return "", None
     row = ok_row(case.rows, PYTORCH_BACKENDS)
     if row is not None:
         return "PyTorch", row
@@ -2464,7 +2719,17 @@ def case_baseline(
     row = ok_row(reference_rows, {str(item.get("backend")) for item in reference_rows})
     if row is not None:
         return "declared reference", row
-    others = {str(item.get("backend")) for item in case.rows if not is_tenferro(item)}
+    others = {
+        str(item.get("backend"))
+        for item in case.rows
+        if not is_tenferro(item)
+        and not layout_policy.is_jax_materialized_strided_read(
+            str(item.get("case") or case.case),
+            str(item.get("backend") or ""),
+            suite_id=suite_id,
+            group=str(item.get("group") or case.group),
+        )
+    }
     row = ok_row(case.rows, others)
     if row is not None:
         return "best reference", row
@@ -2508,10 +2773,13 @@ def case_ratio_row(
         ],
         # Every ok measurement of the case, whether or not it became a bar: a case
         # whose baseline failed still recorded the medians its own arms produced.
+        # Rows marked 'not comparable' are left out of the charts (#628).
         "measured": [
             {"backend": str(row.get("backend")), "median": float(row["median"])}
             for row in case.rows
-            if row_status(row) == "ok" and row.get("median") is not None
+            if row_status(row) == "ok"
+            and row.get("median") is not None
+            and not is_not_comparable(row)
         ],
     }
     if baseline is None:
@@ -2542,6 +2810,8 @@ def case_ratio_row(
             contenders.append((vendor, row, "reference"))
     for name, row, kind in contenders:
         if name in seen:
+            continue
+        if not rows_comparable(row, baseline, suite_id):
             continue
         seen.add(name)
         ratio = float(row["median"]) / baseline_median
@@ -2795,18 +3065,103 @@ def family_facts(views: list[SuiteView]) -> dict[str, Any]:
     }
 
 
+def render_hosted_section(
+    hosted_views: list[SuiteView],
+    hosted_profiles: Iterable[str],
+) -> str:
+    """Separate landing-page section for GitHub-hosted runner reference results."""
+    profiles = tuple(hosted_profiles)
+    if not profiles:
+        return ""
+    maintained_views = [view for view in hosted_views if (view.profile, view.suite_id) in MAINTAINED]
+    missing_by_profile = campaign_missing_suites(hosted_views)
+    parts = [
+        '<section class="hosted-section" id="hosted-reference">',
+        "<h2>GitHub-hosted runners (reference only)</h2>",
+        f'<p class="notice">{HOSTED_SECTION_NOTICE}</p>',
+    ]
+    coverage = render_coverage_notice(missing_by_profile)
+    if coverage:
+        parts.append(coverage)
+    parts.append('<div class="family-grid">')
+    for profile in profiles:
+        title = hosted_profile_title(profile)
+        blurb = hosted_profile_blurb(profile)
+        badge = '<span class="badge-reference">Reference only</span>'
+        profile_views = [view for view in hosted_views if view.profile == profile]
+        if not profile_views:
+            parts.append(
+                '<div class="family-card hosted-card">'
+                f"<h3>{esc(title)} {badge}</h3>"
+                f"<p>{esc(blurb)}</p>"
+                f'<p class="facts">profile: <code>{esc(profile)}</code>: no results published yet.</p>'
+                "</div>"
+            )
+            continue
+        facts = family_facts(profile_views)
+        pieces = [
+            f"<h3>{esc(title)} {badge}</h3>",
+            f"<p>{esc(blurb)}</p>",
+        ]
+        hw_fact = f"profile: <code>{esc(profile)}</code>"
+        if facts["hardware"]:
+            hw_fact += f' · {esc(facts["hardware"])}'
+        pieces.append(f'<p class="facts">{hw_fact}</p>')
+        counts = f'{facts["throughput"]} compute cases · {facts["latency"]} latency cases'
+        pieces.append(f'<p class="facts">{counts}</p>')
+        profile_maintained = [view for view in maintained_views if view.profile == profile]
+        non_ok = outcome_counts(aggregate_case_outcomes(profile_maintained))
+        if non_ok:
+            pieces.append(f'<p class="facts">non-ok cases: {esc(non_ok)}</p>')
+        run_notes = []
+        partial_runs = partial_run_count(profile_maintained)
+        if partial_runs:
+            run_notes.append(f"{partial_runs} partial run{'s' if partial_runs != 1 else ''}")
+        missing = missing_by_profile.get(profile) or []
+        if missing:
+            run_notes.append(
+                f"{len(missing)} suite{'s' if len(missing) != 1 else ''} missing from the latest campaign"
+            )
+        if run_notes:
+            pieces.append(f'<p class="facts">{esc(" · ".join(run_notes))}</p>')
+        if facts["dates"]:
+            label = date_range_label(facts["dates"])
+            suites = facts["suites"]
+            line = f'dates: {esc(label)} · {suites} suite{"s" if suites != 1 else ""}'
+            if facts["stale"]:
+                line += f' · {facts["stale"]} older than {STALE_AFTER_DAYS} days'
+            pieces.append(
+                f'<p class="facts">{line}'
+                + (f' · tenferro {facts["revisions"]}' if facts["revisions"] else "")
+                + "</p>"
+            )
+        parts.append(
+            f'<a class="family-card hosted-card" href="hosted/{esc(profile)}/index.html">'
+            + "".join(pieces)
+            + "</a>"
+        )
+    parts.append("</div>")
+    parts.append("</section>")
+    return "\n".join(parts)
+
+
 def render_top(
     views: list[SuiteView],
     latest_profiles: Iterable[str] | None = None,
     has_history: bool = False,
+    hosted_views: list[SuiteView] | None = None,
+    hosted_profiles: Iterable[str] = (),
 ) -> str:
     """Landing page: one card per hardware family, latest generation only.
 
     ``latest_profiles`` (when given) names the profiles the site covers; a family
     whose latest profile has no committed report yet gets a plain, unlinked card
-    saying so, never a link to an older generation.
+    saying so, never a link to an older generation.  ``hosted_profiles`` (when
+    given) renders GitHub-hosted runner reference results in a separate section
+    below the dedicated-hardware cards.
     """
     latest = tuple(latest_profiles or ())
+    hosted = tuple(hosted_profiles or ())
     intro = (
         "Benchmark results by hardware family. Each family page shows one "
         "bar per case against the baseline; suites, absolute times and raw reports are one "
@@ -2883,6 +3238,8 @@ def render_top(
             f'<a class="family-card" href="{family}/index.html">' + "".join(pieces) + "</a>"
         )
     body.append("</div>")
+    if hosted:
+        body.append(render_hosted_section(hosted_views or [], hosted))
     body.append(
         '<footer>Generated by <code>scripts/generate_dashboard.py</code> from the '
         '<a href="https://github.com/tensor4all/tenferro-benchmark">tensor4all/tenferro-benchmark</a> '
@@ -3012,8 +3369,14 @@ def render_family(
     trend_prefix: str = "",
     git_repo: Path | None = None,
     previous_commits: dict[tuple[str, str], str | None] | None = None,
+    *,
+    page_title: str | None = None,
+    back_html: str | None = None,
+    root_prefix: str | None = None,
+    hosted_page: bool = False,
 ) -> str:
     label = FAMILY_LABEL[family]
+    up = root_prefix if root_prefix is not None else ("../../" if regime == LATENCY else "../")
     # What this page actually shows: the maintained suites with a case in this
     # regime.  The collection dates below describe exactly those blocks, so a
     # diagnostic report that is never rendered cannot set the page's date.
@@ -3023,10 +3386,13 @@ def render_family(
     ]
     page_documents = [view.document for view in page_views if view.document]
     page_reference = collection_reference(page_documents)
+    heading = page_title or f"{label} {'latency results' if regime == LATENCY else 'benchmark results'}"
     body = [
-        '<p><a href="../index.html">&larr; all results</a></p>',
-        f"<h1>{esc(label)} {'latency results' if regime == LATENCY else 'benchmark results'}</h1>",
+        back_html if back_html is not None else '<p><a href="../index.html">&larr; all results</a></p>',
+        f"<h1>{esc(heading)}</h1>",
     ]
+    if hosted_page:
+        body.append(f'<p class="notice">{REPORT_QUALITY_NOTICE}</p>')
     for notice in (
         mixed_dates_notice(page_documents, page_reference),
         mixed_revisions_notice(page_documents),
@@ -3048,7 +3414,7 @@ def render_family(
             for case in view.regime_cases(THROUGHPUT)
         ]
         body.append(family_notice(family, page_cases))
-    shown_trend = [item for item in trend or [] if item["regime"] == regime]
+    shown_trend = [item for item in trend or [] if item["regime"] == regime] if not hosted_page else []
     if shown_trend:
         body.append('<p class="chart-legend"><a href="#trend">Trend across revisions</a></p>')
     for profile in ordered_profiles({view.profile for view in views}):
@@ -3070,7 +3436,9 @@ def render_family(
             body.append(
                 profile_header_from_views(profile, [], profile_reference, empty_note=empty_note)
             )
-        if profile in GITHUB_HOSTED_PROFILES or any(is_hosted(view) for view in profile_views):
+        if not hosted_page and (
+            profile in GITHUB_HOSTED_PROFILES or any(is_hosted(view) for view in profile_views)
+        ):
             body.append(f'<p class="notice">{REPORT_QUALITY_NOTICE}</p>')
         profile_maintained = [
             view for view in profile_views if (view.profile, view.suite_id) in MAINTAINED
@@ -3103,7 +3471,6 @@ def render_family(
             flagged_count = sum(1 for (case_id, group), _ in flagged.items() if (case_id, group) in {(c.case, c.group) for c in cases})
             suffix = f" · {flagged_count} flagged" if flagged_count else ""
             suite_dir = view.suite_id.split("/", 1)[0]
-            up = "../../" if regime == LATENCY else "../"
             suite_href = f"{up}{view.profile}/{suite_dir}/{view.report.stem}.html"
             body.append('<details class="suite-block" open>')
             body.append(
@@ -3150,23 +3517,20 @@ def render_family(
             ]
             if report_only:
                 links = " · ".join(
-                    f'<a href="../{esc(view.profile)}/{esc(view.suite_id.split("/", 1)[0])}/{esc(view.report.stem)}.html">'
+                    f'<a href="{esc(up)}{esc(view.profile)}/{esc(view.suite_id.split("/", 1)[0])}/{esc(view.report.stem)}.html">'
                     f"<code>{esc(view.suite_id)}</code></a>"
                     for view in sorted(report_only, key=lambda item: item.suite_id)
                 )
                 body.append(f'<p class="chart-legend">Report only (no machine-readable summary): {links}</p>')
         body.append("</section>")
-    prefix = "../../" if regime == LATENCY else "../"
-    if family == "cpu":
+    if family == "cpu" and not hosted_page:
         body.append(render_trend(shown_trend, trend_prefix))
-    body.append(render_diagnostics(views, prefix, git_repo))
+    body.append(render_diagnostics(views, up, git_repo))
     body.append(
         '<footer>Generated by <code>scripts/generate_dashboard.py</code>. '
         "Suites and raw reports are linked from each block.</footer>"
     )
-    title = f"{label} benchmark results"
-    if regime == LATENCY:
-        title = f"{label} latency results"
+    title = page_title or (f"{label} latency results" if regime == LATENCY else f"{label} benchmark results")
     return page(title, "\n".join(body))
 
 
@@ -3190,12 +3554,15 @@ def render_case_table(
     by_case = case_rows(document)
     rules = ratio_rules_for(suite_id)
     show_verification = declares_verification_modes(document.get("rows") or [])
+    show_layout_class = any(case_layout_class(rows_for_case) for rows_for_case in grouped.values())
     rows = []
     for case, group in sorted(grouped):
         rows_for_case = grouped[(case, group)]
         cells = []
         for rule in rules:
-            entries = case_ratio_entries(rows_for_case, case, rule, reference_map, by_case)
+            entries = case_ratio_entries(
+                rows_for_case, case, rule, reference_map, by_case, suite_id=suite_id
+            )
             cells.append(render_ratio_cell({"arms": entries} if entries else None))
         if (case, group) in neutral:
             reasons = "; ".join(
@@ -3211,8 +3578,13 @@ def render_case_table(
         verification_text = (
             verification_cell(rows_for_case) if show_verification else ""
         )
+        cls = case_layout_class(rows_for_case)
+        layout_cell = (
+            f"<td><code>{esc(cls)}</code></td>" if cls else '<td><span class="muted">-</span></td>'
+        ) if show_layout_class else ""
         rows.append(
             f"<tr><td><code>{esc(case)}</code></td>"
+            f"{layout_cell}"
             f"<td>{esc(group or '-')}</td>"
             + "".join(cells)
             + f"<td>{note}</td>{not_ok_cell}{verification_text}<td>{flags_text}</td></tr>"
@@ -3222,7 +3594,9 @@ def render_case_table(
     return (
         (verification_legend() if show_verification else "")
         + '<div class="table-wrap"><table><thead><tr>'
-        "<th>case</th><th>group</th>"
+        "<th>case</th>"
+        + ("<th>layout class</th>" if show_layout_class else "")
+        + "<th>group</th>"
         + "".join(f"<th>{esc(rule.column)}</th>" for rule in rules)
         + "<th>not measured</th><th>not ok</th>"
         + ("<th>verification</th>" if show_verification else "")
@@ -3264,13 +3638,22 @@ def render_suite_page(
     metadata: dict[str, dict[str, Any]],
     markdown_html: str,
     campaigns: dict[str, dict[str, Any]] | None = None,
+    *,
+    hosted_section: bool = False,
 ) -> str:
     profile = view.profile
     suite_id = view.suite_id
     document = view.document
     family = family_of(profile)
     has_throughput = bool(view.regime_cases(THROUGHPUT))
-    if has_throughput:
+    if hosted_section:
+        overview_base = f"../../hosted/{profile}"
+        overview_title = hosted_profile_title(profile)
+        if has_throughput:
+            back = f'<a href="{esc(overview_base)}/index.html">&larr; {esc(overview_title)} — reference results</a>'
+        else:
+            back = f'<a href="{esc(overview_base)}/latency/index.html">&larr; {esc(overview_title)} — latency results (reference only)</a>'
+    elif has_throughput:
         back = f'<a href="../../{family}/index.html">&larr; {esc(FAMILY_LABEL[family])} results</a>'
     else:
         back = f'<a href="../../{family}/latency/index.html">&larr; {esc(FAMILY_LABEL[family])} latency results</a>'
@@ -3315,11 +3698,18 @@ def render_suite_page(
             # results are on this page, and only a maintained suite is also on the
             # family latency page.
             if (view.profile, suite_id) in MAINTAINED:
-                where = (
-                    "here and on "
-                    f'the <a href="../../{family}/latency/index.html">{esc(FAMILY_LABEL[family])} '
-                    "latency page</a></p>"
-                )
+                if hosted_section:
+                    where = (
+                        "here and on "
+                        f'the <a href="../../hosted/{esc(profile)}/latency/index.html">'
+                        f'{esc(hosted_profile_title(profile))} latency page (reference only)</a></p>'
+                    )
+                else:
+                    where = (
+                        "here and on "
+                        f'the <a href="../../{family}/latency/index.html">{esc(FAMILY_LABEL[family])} '
+                        "latency page</a></p>"
+                    )
             else:
                 where = (
                     "in the latency section of this page. No family overview lists them: this "
@@ -3385,13 +3775,23 @@ def render_suite_page(
             body.append('<p class="chart-legend">Charts below are ordered best first (smallest ratio).</p>')
             for case in ordered:
                 title_text = f"<code>{esc(case.case)}</code>"
+                cls = case_layout_class(case.rows)
+                if cls:
+                    title_text += f' <span class="muted">· {esc(cls)}</span>'
                 if case.group:
                     title_text += f' <span class="muted">{esc(case.group)}</span>'
                 runs = f" · n={case.runs}" if case.runs else ""
                 body.append(f"<h3>{title_text}<span class=\"muted\">{runs}</span></h3>")
                 baseline_label, baseline_row = case_baseline(case, suite_id, reference_map, grouped)
                 body.append(
-                    svg_case_chart(case.rows, unit, case.runs, baseline_row, baseline_label or "best reference")
+                    svg_case_chart(
+                        case.rows,
+                        unit,
+                        case.runs,
+                        baseline_row,
+                        baseline_label or "best reference",
+                        suite_id=suite_id,
+                    )
                 )
         if any(rule.per_case_reference for rule in ratio_rules_for(suite_id)):
             body.append(render_perf_reference_table(document, reference_map))
@@ -3423,25 +3823,53 @@ def generate(
     benchmarks_dir: Path = Path("benchmarks"),
     latest_profiles: Iterable[str] | None = LATEST_PROFILES,
     trend_dir: Path | None = None,
+    hosted_profiles: Iterable[str] = (),
 ) -> int:
-    """Write the site.  ``latest_profiles=None`` keeps every profile (local review only)."""
+    """Write the site.
+
+    ``latest_profiles=None`` keeps every profile (local review only).
+    ``hosted_profiles`` names GitHub-hosted runner profiles rendered into a
+    separate ``hosted/<profile>/`` reference-only section without mixing them
+    into the canonical family pages or ``history.html``.
+    """
     latest = tuple(latest_profiles) if latest_profiles is not None else None
+    hosted = tuple(dict.fromkeys(hosted_profiles))
     if latest is not None and RETIRED_PROFILES.intersection(latest):
         raise ValueError(f"retired profile cannot be generated: {sorted(RETIRED_PROFILES.intersection(latest))}")
-    reports = discover_reports(result_dir)
-    if latest is not None:
-        reports = [report for report in reports if report[0] in latest]
-    if not reports and not latest:
+    if RETIRED_PROFILES.intersection(hosted):
+        raise ValueError(f"retired profile cannot be generated: {sorted(RETIRED_PROFILES.intersection(hosted))}")
+    if latest is not None and set(latest).intersection(hosted):
+        overlap = sorted(set(latest).intersection(hosted))
+        raise ValueError(f"profile cannot be both canonical and hosted reference: {overlap}")
+    all_reports = discover_reports(result_dir)
+    reports = (
+        [report for report in all_reports if report[0] in latest]
+        if latest is not None
+        else list(all_reports)
+    )
+    hosted_reports = (
+        [
+            report
+            for report in all_reports
+            if report[0] in hosted and (report[0], report[1]) in MAINTAINED
+        ]
+        if hosted
+        else []
+    )
+    if not reports and not hosted_reports and not latest and not hosted:
         print(f"error: no reports found under {result_dir}", file=sys.stderr)
         return 1
-    summaries = load_summaries(result_dir)
+    all_summaries = load_summaries(result_dir)
     if latest is not None:
-        summaries = {key: value for key, value in summaries.items() if key[0] in latest}
+        selected = set(latest) | set(hosted)
+        summaries = {key: value for key, value in all_summaries.items() if key[0] in selected}
+    else:
+        summaries = all_summaries
     metadata = load_suite_metadata(benchmarks_dir)
     reference_map = load_perf_reference_map(instances_dir / GPU_PERF_ISSUES_INSTANCES.name)
     previous_by_key: dict[tuple[str, str], list[dict[str, Any]] | None] = {}
     previous_commits: dict[tuple[str, str], str | None] = {}
-    for profile, suite_id, _report in reports:
+    for profile, suite_id, _report in reports + hosted_reports:
         if (profile, suite_id) in MAINTAINED:
             _hardware, previous = previous_summary_for(
                 profile, suite_id, summaries.get((profile, suite_id)) or {}, baseline_dir, git_repo, git_result_dir
@@ -3449,7 +3877,9 @@ def generate(
             previous_by_key[(profile, suite_id)] = previous.get("rows") if previous else None
             previous_commits[(profile, suite_id)] = (previous or {}).get("tenferro_commit")
     views = build_suite_views(reports, summaries, metadata)
+    hosted_views = build_suite_views(hosted_reports, summaries, metadata)
     campaigns = latest_campaigns(views)
+    hosted_campaigns = latest_campaigns(hosted_views)
     # The trend charts and their tables are rendered next to the site by
     # `scripts/trend_points.py --render`; the CPU page embeds and links them.
     # The charts live at the site root; each family page applies its own depth
@@ -3457,23 +3887,28 @@ def generate(
     trend = load_trend(trend_dir, metadata)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    for view in views:
-        target = output_dir / view.profile / view.suite_id.split("/", 1)[0]
-        target.mkdir(parents=True, exist_ok=True)
-        page_html = render_suite_page(
-            view,
-            previous_by_key.get((view.profile, view.suite_id)),
-            reference_map,
-            metadata,
-            render_markdown(view.report.read_text(encoding="utf-8")),
-            campaigns,
-        )
-        (target / f"{view.report.stem}.html").write_text(page_html, encoding="utf-8")
-        shutil.copyfile(view.report, target / view.report.name)
-        for suffix in (".summary.json", ".provenance.json"):
-            sidecar = view.report.with_suffix(suffix)
-            if sidecar.exists():
-                shutil.copyfile(sidecar, target / sidecar.name)
+    for view_group, group_campaigns, is_hosted_section in (
+        (views, campaigns, False),
+        (hosted_views, hosted_campaigns, True),
+    ):
+        for view in view_group:
+            target = output_dir / view.profile / view.suite_id.split("/", 1)[0]
+            target.mkdir(parents=True, exist_ok=True)
+            page_html = render_suite_page(
+                view,
+                previous_by_key.get((view.profile, view.suite_id)),
+                reference_map,
+                metadata,
+                render_markdown(view.report.read_text(encoding="utf-8")),
+                group_campaigns,
+                hosted_section=is_hosted_section,
+            )
+            (target / f"{view.report.stem}.html").write_text(page_html, encoding="utf-8")
+            shutil.copyfile(view.report, target / view.report.name)
+            for suffix in (".summary.json", ".provenance.json"):
+                sidecar = view.report.with_suffix(suffix)
+                if sidecar.exists():
+                    shutil.copyfile(sidecar, target / sidecar.name)
 
     for family in FAMILY_ORDER:
         family_views = [view for view in views if family_of(view.profile) == family]
@@ -3497,11 +3932,71 @@ def generate(
             ),
             encoding="utf-8",
         )
+
+    for profile in hosted:
+        profile_views = [view for view in hosted_views if view.profile == profile]
+        if not profile_views:
+            continue
+        hosted_dir = output_dir / "hosted" / profile
+        hosted_dir.mkdir(parents=True, exist_ok=True)
+        title = hosted_profile_title(profile)
+        (hosted_dir / "index.html").write_text(
+            render_family(
+                family_of(profile),
+                profile_views,
+                previous_by_key,
+                reference_map,
+                THROUGHPUT,
+                None,
+                "",
+                git_repo,
+                previous_commits,
+                page_title=f"{title} — reference results",
+                back_html='<p><a href="../../index.html">&larr; all results</a></p>',
+                root_prefix="../../",
+                hosted_page=True,
+            ),
+            encoding="utf-8",
+        )
+        hosted_latency_dir = hosted_dir / "latency"
+        hosted_latency_dir.mkdir(parents=True, exist_ok=True)
+        (hosted_latency_dir / "index.html").write_text(
+            render_family(
+                family_of(profile),
+                profile_views,
+                previous_by_key,
+                reference_map,
+                LATENCY,
+                None,
+                "",
+                git_repo,
+                previous_commits,
+                page_title=f"{title} — latency results (reference only)",
+                back_html=(
+                    '<p><a href="../../../index.html">&larr; all results</a>'
+                    ' · <a href="../index.html">throughput results</a></p>'
+                ),
+                root_prefix="../../../",
+                hosted_page=True,
+            ),
+            encoding="utf-8",
+        )
+
     has_history = False
     if git_repo is not None and latest is not None:
         has_history = generate_history.write_history(git_repo, output_dir, latest) is not None
-    (output_dir / "index.html").write_text(render_top(views, latest, has_history), encoding="utf-8")
-    print(f"generated dashboard in {output_dir} with {len(reports)} reports")
+    (output_dir / "index.html").write_text(
+        render_top(
+            views,
+            latest,
+            has_history,
+            hosted_views=hosted_views,
+            hosted_profiles=hosted,
+        ),
+        encoding="utf-8",
+    )
+    extra = f" (+ {len(hosted_reports)} hosted-reference)" if hosted_reports else ""
+    print(f"generated dashboard in {output_dir} with {len(reports)} reports{extra}")
     return 0
 
 
@@ -3517,13 +4012,33 @@ def main() -> int:
     parser.add_argument("--benchmarks-dir", type=Path, default=Path("benchmarks"))
     parser.add_argument("--profile", action="append", dest="profiles", default=None,
                         help=f"publish only this profile (repeatable; default: latest generation {list(LATEST_PROFILES)})")
+    parser.add_argument("--hosted-profile", action="append", dest="hosted_profiles", default=None,
+                        help=(
+                            "publish this GitHub-hosted runner profile in the separate reference-only section "
+                            f"(repeatable; default: {list(HOSTED_REFERENCE_PROFILES)})"
+                        ))
+    parser.add_argument("--no-hosted-profiles", action="store_true",
+                        help="omit the separate GitHub-hosted runner reference section")
     parser.add_argument("--all-profiles", action="store_true",
                         help="include every profile under result/ (local review; never deployed)")
     parser.add_argument("--trend-dir", type=Path, default=None,
                         help="embed the charts `scripts/trend_points.py --render` wrote there "
                              "(default: <output-dir>/trend when it exists)")
     args = parser.parse_args()
-    latest = None if args.all_profiles else (tuple(args.profiles) if args.profiles else LATEST_PROFILES)
+    if args.all_profiles:
+        latest = None
+        hosted: tuple[str, ...] = ()
+    elif args.profiles:
+        latest = tuple(args.profiles)
+        hosted = () if args.no_hosted_profiles else tuple(args.hosted_profiles or ())
+    else:
+        latest = LATEST_PROFILES
+        if args.no_hosted_profiles:
+            hosted = ()
+        elif args.hosted_profiles is not None:
+            hosted = tuple(args.hosted_profiles)
+        else:
+            hosted = HOSTED_REFERENCE_PROFILES
     trend_dir = args.trend_dir if args.trend_dir is not None else args.output_dir / "trend"
     return generate(
         args.result_dir,
@@ -3535,6 +4050,7 @@ def main() -> int:
         args.benchmarks_dir,
         latest,
         trend_dir,
+        hosted_profiles=hosted,
     )
 
 

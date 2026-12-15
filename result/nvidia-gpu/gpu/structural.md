@@ -27,19 +27,19 @@ Stack selects actual public Tensor.stack/EagerSession.stack with two distinct in
 | pad_default_f64_n1048576 † | 28.844 (0.076) | 16.215 (0.133) | 66.296 (5.583) |
 | slice_default_f64_n1048576 | 12.746 (0.020) | 6.357 (0.124) | 39.605 (1.139) |
 | reverse_default_f64_n1048576 | 10.822 (0.037) | 10.606 (0.080) | 28.964 (1.601) |
-| concatenate_default_f64_n1048576 | 36.772 (0.116) | 24.374 (0.203) | 57.874 (2.272) |
+| concatenate_default_f64_n1048576 | 36.772 (0.116) (superseded) | 24.374 (0.203) (superseded) | 57.874 (2.272) (superseded) |
 | extract_diag_default_f64_n1048576 † | 6.352 (0.013) | 5.321 (0.021) | 29.598 (0.568) |
 | embed_diag_default_f64_n1024 | 11.091 (0.034) | 10.438 (0.063) | 29.960 (1.252) |
 | tril_default_f64_n1048576 | 15.885 (0.065) | 10.865 (0.030) | 27.012 (1.318) |
 | triu_default_f64_n1048576 | 15.817 (0.040) | 11.048 (0.019) | 26.357 (0.725) |
-| take_along_axis_broadcast_indices_f64_n1048576 | 36.004 (0.052) | 15.641 (0.032) | 28.708 (0.951) |
+| take_along_axis_broadcast_indices_f64_n1048576 | 36.004 (0.052) (superseded) | 15.641 (0.032) (superseded) | 28.708 (0.951) (superseded) |
 | scatter_default_f64_n1048576 † | 52.069 (0.173) | 22.833 (0.070) | 76.438 (4.329) |
 | cast_default_f64_n1048576 | 12.706 (0.034) | 9.083 (0.015) | 50.193 (1.869) |
 | broadcast_in_dim_f64_n1048576 | 23.233 (0.028) | 7.539 (0.042) | 38.930 (2.315) |
 | dynamic_slice_in_bounds_f64_n1048576 † | 9.933 (0.019) | unsupported | 57.251 (1.621) |
-| gather_axis0_f64_n1048576 | 29.818 (0.019) | 6.759 (0.126) | 45.126 (1.238) |
+| gather_axis0_f64_n1048576 | 29.818 (0.019) (superseded) | 6.759 (0.126) (superseded) | 45.126 (1.238) (superseded) |
 | reshape_copy_f64_n1048576 | 14.926 (0.022) | 8.762 (0.046) | unsupported |
-| stack_axis0_f64_n1048576 | 75.019 (0.185) | 24.025 (0.237) | 59.461 (1.637) |
+| stack_axis0_f64_n1048576 | 75.019 (0.185) (superseded) | 24.025 (0.237) (superseded) | 59.461 (1.637) (superseded) |
 
 ## API-inclusive eager results
 
@@ -50,19 +50,19 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | pad_default_f64_n1048576 † | 28.863 (0.056) |
 | slice_default_f64_n1048576 | unsupported |
 | reverse_default_f64_n1048576 | 10.896 (0.047) |
-| concatenate_default_f64_n1048576 | 36.951 (0.156) |
+| concatenate_default_f64_n1048576 | 36.951 (0.156) (superseded) |
 | extract_diag_default_f64_n1048576 † | 6.695 (0.063) |
 | embed_diag_default_f64_n1024 | 11.145 (0.052) |
 | tril_default_f64_n1048576 | 15.928 (0.046) |
 | triu_default_f64_n1048576 | 15.877 (0.046) |
-| take_along_axis_broadcast_indices_f64_n1048576 | 34.829 (0.078) |
+| take_along_axis_broadcast_indices_f64_n1048576 | 34.829 (0.078) (superseded) |
 | scatter_default_f64_n1048576 † | 52.422 (0.148) |
 | cast_default_f64_n1048576 | 22.663 (0.021) |
 | broadcast_in_dim_f64_n1048576 | unsupported |
 | dynamic_slice_in_bounds_f64_n1048576 † | 9.955 (0.021) |
-| gather_axis0_f64_n1048576 | 29.888 (0.021) |
+| gather_axis0_f64_n1048576 | 29.888 (0.021) (superseded) |
 | reshape_copy_f64_n1048576 | 10.074 (0.060) |
-| stack_axis0_f64_n1048576 | 68.763 (0.382) |
+| stack_axis0_f64_n1048576 | 68.763 (0.382) (superseded) |
 
 ## Sampling
 
@@ -132,6 +132,16 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | triu_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.354 | 16777216 | 1.039 | 0 |
 | triu_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.506 | 16777216 | 0.726 | 0 |
 | triu_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.508 | 16777216 | 0.723 | 0 |
+
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `concatenate_default_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `concatenate_contiguous_axis_f64_n1048576`, `concatenate_strided_axis_f64_n1048576`.
+- `gather_axis0_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `gather_contiguous_axis_f64_n1048576`, `gather_strided_axis_f64_n1048576`.
+- `stack_axis0_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `stack_contiguous_axis_f64_n1048576`, `stack_strided_axis_f64_n1048576`.
+- `take_along_axis_broadcast_indices_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576`, `take_along_axis_broadcast_indices_strided_axis_f64_n1048576`.
 
 ## Run metadata
 

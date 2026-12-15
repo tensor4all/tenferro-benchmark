@@ -13,6 +13,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 
+import layout_class
 import regime_policy
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
@@ -127,6 +128,9 @@ def validate_suite(path: Path) -> bool:
     if ok:
         skips: list[str] = []
         for message in regime_policy.check_suite(suite, PROJECT_DIR, skips=skips):
+            print(f"{path}: {message}", file=sys.stderr)
+            ok = False
+        for message in layout_class.check_suite(suite, PROJECT_DIR):
             print(f"{path}: {message}", file=sys.stderr)
             ok = False
         # A `missing_source: skip` that only lives in the config is the same

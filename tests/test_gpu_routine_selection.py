@@ -28,7 +28,7 @@ class RoutineSelectionTest(unittest.TestCase):
     def test_one_set_selects_every_routine_suite_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             plan = self.plan(Path(tmp))
-            self.assertEqual(len(plan["selected"]), 719)
+            self.assertEqual(len(plan["selected"]), 822)
             self.assertEqual(plan["expected"], plan["selected"])
             for suite in ("dense", "einsum", "sparse", "tensornetwork", "elementwise",
                           "linalg_ad_latency", "linalg_jvp_vjp", "permutation", "lstsq",
@@ -53,16 +53,16 @@ class RoutineSelectionTest(unittest.TestCase):
             self.assertTrue(any(key.startswith("gpu/permutation:") and key.endswith(":cutensor")
                                 for key in plan["selected"]))
             # A pattern runs only the arms it declares as participants, so the
-            # suite is 44 rows, not the plain 10 x 6 product (#368).
+            # suite is 53 rows, not the plain 10 x 7 product (#368, #628).
             permutation = [key for key in plan["selected"] if key.startswith("gpu/permutation:")]
-            self.assertEqual(len(permutation), 44)
+            self.assertEqual(len(permutation), 53)
             self.assertTrue(all(key.endswith(":memcpy-d2d") for key in permutation
                                 if key.startswith("gpu/permutation:memcpy_24d_64x2:")))
 
     def test_vendor_arms_are_opt_in(self):
         with tempfile.TemporaryDirectory() as tmp:
             plan = self.plan(Path(tmp), vendor_arms=True)
-            self.assertEqual(len(plan["selected"]), 883)
+            self.assertEqual(len(plan["selected"]), 1008)
             self.assertTrue(plan["vendor_arms"])
             dense = [key for key in plan["selected"] if key.startswith("gpu/dense:")]
             self.assertEqual(len(dense), 49)
@@ -164,7 +164,7 @@ class RoutineSelectionTest(unittest.TestCase):
             # The probe's rows join this plan's expected set, so packaging can
             # treat them as planned rather than `unexpected`.
             self.assertEqual([key for key in plan["expected"] if "4096" in key], expected)
-            self.assertEqual(len(plan["expected"]), 719 + len(expected))
+            self.assertEqual(len(plan["expected"]), 822 + len(expected))
             self.assertEqual(plan["problem_filter"], "linalg_ad_large_grad_sum_qr_jvp_f64_4096")
             materialized = yaml.safe_load(Path(plan["suite_files"][0]).read_text())
             self.assertEqual([item["id"] for item in materialized["problems"]],
@@ -192,7 +192,7 @@ class RoutineSelectionTest(unittest.TestCase):
             plan = self.plan(Path(tmp))
             self.assertFalse([key for key in plan["expected"] if key.endswith("_4096")])
             self.assertFalse([key for key in plan["selected"] if key.endswith("_4096")])
-            self.assertEqual(len(plan["selected"]), 719)
+            self.assertEqual(len(plan["selected"]), 822)
 
     def test_a_stale_probe_case_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -215,7 +215,7 @@ class RoutineSelectionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             unfiltered = self.plan(Path(tmp)/"all")
             self.assertEqual(len([key for key in unfiltered["selected"]
-                                  if key.startswith("gpu/permutation:")]), 44)
+                                  if key.startswith("gpu/permutation:")]), 53)
             self.assertEqual(unfiltered["skipped_unfiltered_suites"], [])
             for overrides in (dict(backend_override="tenferro-cuda-trace,tenferro-cuda-eager,pytorch-cuda"),
                               dict(backend_override="pytorch-cuda"),
@@ -226,9 +226,9 @@ class RoutineSelectionTest(unittest.TestCase):
                                       if key.startswith("gpu/permutation:")])
                     self.assertEqual(plan["skipped_unfiltered_suites"], ["gpu/permutation"])
                     # A filter never narrows a fixed-arm suite's own arms, so its
-                    # 44 rows stay in `expected`; only the selection drops them.
+                    # 53 rows stay in `expected`; only the selection drops them.
                     self.assertEqual(len([key for key in plan["expected"]
-                                          if key.startswith("gpu/permutation:")]), 44)
+                                          if key.startswith("gpu/permutation:")]), 53)
                     self.assertFalse([path for path in plan["suite_files"]
                                       if Path(path).name == "gpu_permutation.yaml"])
             # Asking only for the suite a filter cannot express says why, instead

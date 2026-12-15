@@ -96,6 +96,22 @@
             "compile_time_scope": { "type": "string", "minLength": 1, "description": "What compile_time_ms holds. Never absent when compile_time_ms is present, so no consumer reads an untimed case wall as a compile interval." },
             "untimed_wall_seconds": { "type": "number", "minimum": 0, "description": "The untimed wall of the cases that compiled: fixture read, transfers, verification and the compile that ran in the same window." }
           }
+        },
+        "not_comparable_rows": {
+          "type": "object",
+          "description": "Rows whose arms could not be equalized (for example, unequal calls-per-sample in cpu/fft, tenferro-benchmark#628). Marked 'not comparable' and excluded from charted ratios rather than fabricating a per-call number.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": { "const": "not comparable" },
+              "reason": { "type": "string" },
+              "operations_per_sample": {
+                "type": "object",
+                "additionalProperties": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
         }
       }
     },
@@ -111,7 +127,8 @@
     "julia": { "$ref": "#/$defs/julia_backend" },
     "cuda": { "$ref": "#/$defs/cuda" },
     "metal": { "$ref": "#/$defs/metal" },
-    "gpu_memory_calibration": { "$ref": "#/$defs/gpu_memory_calibration" }
+    "gpu_memory_calibration": { "$ref": "#/$defs/gpu_memory_calibration" },
+    "layout_pairing": { "$ref": "#/$defs/layout_pairing" }
   },
   "$defs": {
     "host": {
@@ -445,6 +462,34 @@
         "torch_version": { "type": ["string", "null"] },
         "cuda_version": { "type": ["string", "null"] },
         "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "layout_pairing": {
+      "type": "object",
+      "description": "Axis-specific layout-class pairing policy recorded for suites that distinguish contiguous_axis and strided_axis rows (tenferro-benchmark#626).",
+      "additionalProperties": false,
+      "required": ["policy", "classes", "native_layouts"],
+      "properties": {
+        "policy": { "const": "memory_access_pattern" },
+        "classes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["contiguous_axis", "strided_axis"] }
+        },
+        "native_layouts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["col_major", "row_major"],
+          "properties": {
+            "col_major": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "row_major": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "case_classes": {
+          "type": "object",
+          "additionalProperties": { "enum": ["contiguous_axis", "strided_axis"] }
+        }
       }
     }
   }

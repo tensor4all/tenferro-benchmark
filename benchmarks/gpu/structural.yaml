@@ -17,8 +17,10 @@ problems:
     - slice_default_f64_n1024
     - reverse_default_f32_n1024
     - reverse_default_f64_n1024
-    - concatenate_default_f32_n1024
-    - concatenate_default_f64_n1024
+    - concatenate_contiguous_axis_f32_n1024
+    - concatenate_strided_axis_f32_n1024
+    - concatenate_contiguous_axis_f64_n1024
+    - concatenate_strided_axis_f64_n1024
     - extract_diag_default_f32_n1024
     - extract_diag_default_f64_n1024
     - embed_diag_default_f32_n32
@@ -27,10 +29,14 @@ problems:
     - tril_default_f64_n1024
     - triu_default_f32_n1024
     - triu_default_f64_n1024
-    - take_along_axis_broadcast_indices_f32_n1024
-    - take_along_axis_batched_indices_f32_n1024
-    - take_along_axis_broadcast_indices_f64_n1024
-    - take_along_axis_batched_indices_f64_n1024
+    - take_along_axis_broadcast_indices_contiguous_axis_f32_n1024
+    - take_along_axis_broadcast_indices_strided_axis_f32_n1024
+    - take_along_axis_batched_indices_contiguous_axis_f32_n1024
+    - take_along_axis_batched_indices_strided_axis_f32_n1024
+    - take_along_axis_broadcast_indices_contiguous_axis_f64_n1024
+    - take_along_axis_broadcast_indices_strided_axis_f64_n1024
+    - take_along_axis_batched_indices_contiguous_axis_f64_n1024
+    - take_along_axis_batched_indices_strided_axis_f64_n1024
     - scatter_default_f32_n1024
     - scatter_default_f64_n1024
     - cast_default_f32_n1024
@@ -41,8 +47,10 @@ problems:
     - slice_default_f64_n1048576
     - reverse_default_f32_n1048576
     - reverse_default_f64_n1048576
-    - concatenate_default_f32_n1048576
-    - concatenate_default_f64_n1048576
+    - concatenate_contiguous_axis_f32_n1048576
+    - concatenate_strided_axis_f32_n1048576
+    - concatenate_contiguous_axis_f64_n1048576
+    - concatenate_strided_axis_f64_n1048576
     - extract_diag_default_f32_n1048576
     - extract_diag_default_f64_n1048576
     - embed_diag_default_f32_n1024
@@ -51,10 +59,14 @@ problems:
     - tril_default_f64_n1048576
     - triu_default_f32_n1048576
     - triu_default_f64_n1048576
-    - take_along_axis_broadcast_indices_f32_n1048576
-    - take_along_axis_batched_indices_f32_n1048576
-    - take_along_axis_broadcast_indices_f64_n1048576
-    - take_along_axis_batched_indices_f64_n1048576
+    - take_along_axis_broadcast_indices_contiguous_axis_f32_n1048576
+    - take_along_axis_broadcast_indices_strided_axis_f32_n1048576
+    - take_along_axis_batched_indices_contiguous_axis_f32_n1048576
+    - take_along_axis_batched_indices_strided_axis_f32_n1048576
+    - take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576
+    - take_along_axis_broadcast_indices_strided_axis_f64_n1048576
+    - take_along_axis_batched_indices_contiguous_axis_f64_n1048576
+    - take_along_axis_batched_indices_strided_axis_f64_n1048576
     - scatter_default_f32_n1048576
     - scatter_default_f64_n1048576
     - cast_default_f32_n1048576
@@ -67,20 +79,20 @@ problems:
     - convert_f32_f64_n1048576
     - dynamic_slice_in_bounds_f32_n1024
     - dynamic_slice_clamped_f32_n1024
-    - gather_axis0_f32_n1024
-    - gather_axis1_f32_n1024
+    - gather_contiguous_axis_f32_n1024
+    - gather_strided_axis_f32_n1024
     - dynamic_slice_in_bounds_f64_n1024
     - dynamic_slice_clamped_f64_n1024
-    - gather_axis0_f64_n1024
-    - gather_axis1_f64_n1024
+    - gather_contiguous_axis_f64_n1024
+    - gather_strided_axis_f64_n1024
     - dynamic_slice_in_bounds_f32_n1048576
     - dynamic_slice_clamped_f32_n1048576
-    - gather_axis0_f32_n1048576
-    - gather_axis1_f32_n1048576
+    - gather_contiguous_axis_f32_n1048576
+    - gather_strided_axis_f32_n1048576
     - dynamic_slice_in_bounds_f64_n1048576
     - dynamic_slice_clamped_f64_n1048576
-    - gather_axis0_f64_n1048576
-    - gather_axis1_f64_n1048576
+    - gather_contiguous_axis_f64_n1048576
+    - gather_strided_axis_f64_n1048576
     - pad_interior_f32_n1024
     - pad_crop_f32_n1024
     - pad_interior_crop_f32_n1024
@@ -94,38 +106,38 @@ problems:
     - pad_crop_f64_n1048576
     - pad_interior_crop_f64_n1048576
     - reshape_copy_f32_n1024
-    - stack_axis0_f32_n1024
-    - stack_axis2_f32_n1024
+    - stack_contiguous_axis_f32_n1024
+    - stack_strided_axis_f32_n1024
     - reshape_copy_f64_n1024
-    - stack_axis0_f64_n1024
-    - stack_axis2_f64_n1024
+    - stack_contiguous_axis_f64_n1024
+    - stack_strided_axis_f64_n1024
     - reshape_copy_c32_n1024
-    - stack_axis0_c32_n1024
-    - stack_axis2_c32_n1024
+    - stack_contiguous_axis_c32_n1024
+    - stack_strided_axis_c32_n1024
     - reshape_copy_c64_n1024
-    - stack_axis0_c64_n1024
-    - stack_axis2_c64_n1024
+    - stack_contiguous_axis_c64_n1024
+    - stack_strided_axis_c64_n1024
     - reshape_copy_i32_n1024
-    - stack_axis0_i32_n1024
-    - stack_axis2_i32_n1024
+    - stack_contiguous_axis_i32_n1024
+    - stack_strided_axis_i32_n1024
     - reshape_copy_i64_n1024
-    - stack_axis0_i64_n1024
-    - stack_axis2_i64_n1024
+    - stack_contiguous_axis_i64_n1024
+    - stack_strided_axis_i64_n1024
     - reshape_copy_f32_n1048576
-    - stack_axis0_f32_n1048576
-    - stack_axis2_f32_n1048576
+    - stack_contiguous_axis_f32_n1048576
+    - stack_strided_axis_f32_n1048576
     - reshape_copy_f64_n1048576
-    - stack_axis0_f64_n1048576
-    - stack_axis2_f64_n1048576
+    - stack_contiguous_axis_f64_n1048576
+    - stack_strided_axis_f64_n1048576
     - reshape_copy_c32_n1048576
-    - stack_axis0_c32_n1048576
-    - stack_axis2_c32_n1048576
+    - stack_contiguous_axis_c32_n1048576
+    - stack_strided_axis_c32_n1048576
     - reshape_copy_c64_n1048576
-    - stack_axis0_c64_n1048576
-    - stack_axis2_c64_n1048576
+    - stack_contiguous_axis_c64_n1048576
+    - stack_strided_axis_c64_n1048576
     - reshape_copy_i32_n1048576
-    - stack_axis0_i32_n1048576
-    - stack_axis2_i32_n1048576
+    - stack_contiguous_axis_i32_n1048576
+    - stack_strided_axis_i32_n1048576
     - reshape_copy_i64_n1048576
-    - stack_axis0_i64_n1048576
-    - stack_axis2_i64_n1048576
+    - stack_contiguous_axis_i64_n1048576
+    - stack_strided_axis_i64_n1048576

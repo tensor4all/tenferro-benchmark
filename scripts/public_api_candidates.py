@@ -122,16 +122,16 @@ def selection_operation(framework, condition, on_true, on_false):
     return PreparedOperation(setup)
 
 
-def masked_log_softmax_operation(value,mask):
+def masked_log_softmax_operation(value, mask, axis=1):
     def setup():
         import jax
         import numpy as np
-        x=value.get(); m=mask.get()
-        source=np.asarray(x); include=np.asarray(m)
-        masked=np.where(include,source,-np.inf)
-        shifted=masked-np.max(masked,axis=1,keepdims=True)
-        expected=shifted-np.log(np.sum(np.exp(shifted),axis=1,keepdims=True))
-        op=jax.jit(lambda x,m:jax.nn.log_softmax(x,axis=1,where=m))
-        def validate(out): np.testing.assert_allclose(np.asarray(jax.block_until_ready(out)),expected,rtol=1e-10,atol=1e-10)
-        return lambda:op(x,m),validate
+        x = value.get(); m = mask.get()
+        source = np.asarray(x); include = np.asarray(m)
+        masked = np.where(include, source, -np.inf)
+        shifted = masked - np.max(masked, axis=axis, keepdims=True)
+        expected = shifted - np.log(np.sum(np.exp(shifted), axis=axis, keepdims=True))
+        op = jax.jit(lambda x, m: jax.nn.log_softmax(x, axis=axis, where=m))
+        def validate(out): np.testing.assert_allclose(np.asarray(jax.block_until_ready(out)), expected, rtol=1e-10, atol=1e-10)
+        return lambda: op(x, m), validate
     return PreparedOperation(setup, operations_per_sample=16)

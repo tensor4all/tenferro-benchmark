@@ -5,10 +5,16 @@ profile where the suite was run.
 
 Current target profiles:
 
-- `zen5-cpu` (latest CPU generation; pinned 1/4/8-thread rows)
-- `nvidia-gpu` (latest GPU generation)
-- `mac-cpu`, `amd-cpu`, `mac-gpu` (older generations: kept in `result/`
-  and git history, not linked from the README or the Pages site)
+- `evo2-zen5-16c` (maintained CPU profile: AMD Ryzen AI MAX+ 395 via Slurm;
+  canonical Pages CPU section, `history.html`, trend charts, and `README.md`)
+- `nvidia-gpu` (maintained GPU profile: NVIDIA A100; canonical Pages GPU section,
+  `history.html`, and `README.md`)
+- `amd-cpu`, `mac-cpu` (GitHub-hosted nightly/weekly profiles from
+  `benchmark-nightly-linux-cpu` and `benchmark-nightly-mac-cpu`: published on
+  Pages in a separate "GitHub-hosted runners (reference only)" section under
+  `hosted/amd-cpu/` and `hosted/mac-cpu/`, never mixed into canonical pages)
+- `ryzen-9955hx-cpu` (optional manual reference CPU profile), `zen5-cpu`,
+  `mac-gpu` (historical: kept in `result/` and git history, not published on Pages)
 - `linux-cpu` is retired (2026-11-02): kept in `result/linux-cpu/` as history
   only, see [result/linux-cpu/RETIRED.md](../result/linux-cpu/RETIRED.md)
 
@@ -235,13 +241,16 @@ comparison can walk `git log`.
 
 ```bash
 uv run --no-project --python 3.12 --with-requirements scripts/dashboard-requirements.txt \
-  python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo .
+  python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo . \
+  --hosted-profile amd-cpu --hosted-profile mac-cpu
 ```
 
 The collection workflows upload raw bundles. `ingest-results.yml` validates one
 explicit successful main run and commits accepted reports, summary sidecars
 and provenance. `publish-results.yml` only renders these committed results and
-deploys Pages; it has no artifact download or run-discovery stage. Renderer-only
+deploys Pages (canonical dedicated-hardware profiles `evo2-zen5-16c` and
+`nvidia-gpu`, plus `amd-cpu` and `mac-cpu` in a separate GitHub-hosted
+reference-only section); it has no artifact download or run-discovery stage. Renderer-only
 changes publish directly. Ingestion explicitly triggers Pages after its bot
 commit. The Linux nightly keeps the canonical `amd-cpu` profile; the retired
 `linux-cpu` profile is never written and its reports are history only.

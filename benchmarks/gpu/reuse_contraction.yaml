@@ -121,8 +121,10 @@ problems:
     - exp_strided_read_f64_n1024
     - tanh_strided_read_f32_n1024
     - tanh_strided_read_f64_n1024
-    - reduce_sum_strided_read_f32_n1024
-    - reduce_sum_strided_read_f64_n1024
+    - reduce_sum_strided_read_contiguous_axis_f32_n1024
+    - reduce_sum_strided_read_strided_axis_f32_n1024
+    - reduce_sum_strided_read_contiguous_axis_f64_n1024
+    - reduce_sum_strided_read_strided_axis_f64_n1024
     - conj_strided_read_c32_n1024
     - conj_strided_read_c64_n1024
     - add_strided_read_f32_n1048576
@@ -135,8 +137,10 @@ problems:
     - exp_strided_read_f64_n1048576
     - tanh_strided_read_f32_n1048576
     - tanh_strided_read_f64_n1048576
-    - reduce_sum_strided_read_f32_n1048576
-    - reduce_sum_strided_read_f64_n1048576
+    - reduce_sum_strided_read_contiguous_axis_f32_n1048576
+    - reduce_sum_strided_read_strided_axis_f32_n1048576
+    - reduce_sum_strided_read_contiguous_axis_f64_n1048576
+    - reduce_sum_strided_read_strided_axis_f64_n1048576
     - conj_strided_read_c32_n1048576
     - conj_strided_read_c64_n1048576
     - axpby_overwrite_f32_n1024
@@ -163,22 +167,38 @@ problems:
     - axpby_overwrite_c64_n1048576
     - axpby_lerp_c64_n1048576
     - axpby_unit_add_c64_n1048576
-    - dot_general_batch_f32_s32
-    - dot_general_batch_f64_s32
-    - dot_general_batch_c32_s32
-    - dot_general_batch_c64_s32
-    - dot_general_multiple_f32_s32
-    - dot_general_multiple_f64_s32
-    - dot_general_multiple_c32_s32
-    - dot_general_multiple_c64_s32
-    - dot_general_batch_f32_s256
-    - dot_general_batch_f64_s256
-    - dot_general_batch_c32_s256
-    - dot_general_batch_c64_s256
-    - dot_general_multiple_f32_s256
-    - dot_general_multiple_f64_s256
-    - dot_general_multiple_c32_s256
-    - dot_general_multiple_c64_s256
+    - dot_general_batch_contiguous_axis_f32_s32
+    - dot_general_batch_strided_axis_f32_s32
+    - dot_general_batch_contiguous_axis_f64_s32
+    - dot_general_batch_strided_axis_f64_s32
+    - dot_general_batch_contiguous_axis_c32_s32
+    - dot_general_batch_strided_axis_c32_s32
+    - dot_general_batch_contiguous_axis_c64_s32
+    - dot_general_batch_strided_axis_c64_s32
+    - dot_general_multiple_contiguous_axis_f32_s32
+    - dot_general_multiple_strided_axis_f32_s32
+    - dot_general_multiple_contiguous_axis_f64_s32
+    - dot_general_multiple_strided_axis_f64_s32
+    - dot_general_multiple_contiguous_axis_c32_s32
+    - dot_general_multiple_strided_axis_c32_s32
+    - dot_general_multiple_contiguous_axis_c64_s32
+    - dot_general_multiple_strided_axis_c64_s32
+    - dot_general_batch_contiguous_axis_f32_s256
+    - dot_general_batch_strided_axis_f32_s256
+    - dot_general_batch_contiguous_axis_f64_s256
+    - dot_general_batch_strided_axis_f64_s256
+    - dot_general_batch_contiguous_axis_c32_s256
+    - dot_general_batch_strided_axis_c32_s256
+    - dot_general_batch_contiguous_axis_c64_s256
+    - dot_general_batch_strided_axis_c64_s256
+    - dot_general_multiple_contiguous_axis_f32_s256
+    - dot_general_multiple_strided_axis_f32_s256
+    - dot_general_multiple_contiguous_axis_f64_s256
+    - dot_general_multiple_strided_axis_f64_s256
+    - dot_general_multiple_contiguous_axis_c32_s256
+    - dot_general_multiple_strided_axis_c32_s256
+    - dot_general_multiple_contiguous_axis_c64_s256
+    - dot_general_multiple_strided_axis_c64_s256
     - dot_conj_l0r0_c32_n1024
     - dot_conj_l1r0_c32_n1024
     - dot_conj_l0r1_c32_n1024
@@ -291,14 +311,22 @@ problems:
     - sqrt_strided_read_f64_n1024
     - rsqrt_strided_read_f32_n1024
     - rsqrt_strided_read_f64_n1024
-    - reduce_prod_strided_read_f32_n1024
-    - reduce_prod_strided_read_f64_n1024
-    - reduce_max_strided_read_f32_n1024
-    - reduce_max_strided_read_f64_n1024
-    - reduce_min_strided_read_f32_n1024
-    - reduce_min_strided_read_f64_n1024
-    - reduce_sum_squares_strided_read_f32_n1024
-    - reduce_sum_squares_strided_read_f64_n1024
+    - reduce_prod_strided_read_contiguous_axis_f32_n1024
+    - reduce_prod_strided_read_strided_axis_f32_n1024
+    - reduce_prod_strided_read_contiguous_axis_f64_n1024
+    - reduce_prod_strided_read_strided_axis_f64_n1024
+    - reduce_max_strided_read_contiguous_axis_f32_n1024
+    - reduce_max_strided_read_strided_axis_f32_n1024
+    - reduce_max_strided_read_contiguous_axis_f64_n1024
+    - reduce_max_strided_read_strided_axis_f64_n1024
+    - reduce_min_strided_read_contiguous_axis_f32_n1024
+    - reduce_min_strided_read_strided_axis_f32_n1024
+    - reduce_min_strided_read_contiguous_axis_f64_n1024
+    - reduce_min_strided_read_strided_axis_f64_n1024
+    - reduce_sum_squares_strided_read_contiguous_axis_f32_n1024
+    - reduce_sum_squares_strided_read_strided_axis_f32_n1024
+    - reduce_sum_squares_strided_read_contiguous_axis_f64_n1024
+    - reduce_sum_squares_strided_read_strided_axis_f64_n1024
     - sub_strided_read_f32_n1048576
     - sub_strided_read_f64_n1048576
     - div_strided_read_f32_n1048576
@@ -331,11 +359,19 @@ problems:
     - sqrt_strided_read_f64_n1048576
     - rsqrt_strided_read_f32_n1048576
     - rsqrt_strided_read_f64_n1048576
-    - reduce_prod_strided_read_f32_n1048576
-    - reduce_prod_strided_read_f64_n1048576
-    - reduce_max_strided_read_f32_n1048576
-    - reduce_max_strided_read_f64_n1048576
-    - reduce_min_strided_read_f32_n1048576
-    - reduce_min_strided_read_f64_n1048576
-    - reduce_sum_squares_strided_read_f32_n1048576
-    - reduce_sum_squares_strided_read_f64_n1048576
+    - reduce_prod_strided_read_contiguous_axis_f32_n1048576
+    - reduce_prod_strided_read_strided_axis_f32_n1048576
+    - reduce_prod_strided_read_contiguous_axis_f64_n1048576
+    - reduce_prod_strided_read_strided_axis_f64_n1048576
+    - reduce_max_strided_read_contiguous_axis_f32_n1048576
+    - reduce_max_strided_read_strided_axis_f32_n1048576
+    - reduce_max_strided_read_contiguous_axis_f64_n1048576
+    - reduce_max_strided_read_strided_axis_f64_n1048576
+    - reduce_min_strided_read_contiguous_axis_f32_n1048576
+    - reduce_min_strided_read_strided_axis_f32_n1048576
+    - reduce_min_strided_read_contiguous_axis_f64_n1048576
+    - reduce_min_strided_read_strided_axis_f64_n1048576
+    - reduce_sum_squares_strided_read_contiguous_axis_f32_n1048576
+    - reduce_sum_squares_strided_read_strided_axis_f32_n1048576
+    - reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576
+    - reduce_sum_squares_strided_read_strided_axis_f64_n1048576

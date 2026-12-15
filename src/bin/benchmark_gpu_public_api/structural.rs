@@ -50,11 +50,24 @@ pub(super) fn prepare(case: &Case) -> Arguments<'static> {
     let mut args = Arguments::default();
     match case.op.as_str() {
         "dot_general_axes" | "dot_general_conj" => {
+            let dot = case.dot_by_layout.get("col_major");
             args.dot = Some(DotGeneralConfig {
-                lhs_contracting_dims: case.lhs_contracting_dims.as_slice().into(),
-                rhs_contracting_dims: case.rhs_contracting_dims.as_slice().into(),
-                lhs_batch_dims: case.lhs_batch_dims.as_slice().into(),
-                rhs_batch_dims: case.rhs_batch_dims.as_slice().into(),
+                lhs_contracting_dims: dot
+                    .map(|d| d.lhs_contracting_dims.as_slice())
+                    .unwrap_or(case.lhs_contracting_dims.as_slice())
+                    .into(),
+                rhs_contracting_dims: dot
+                    .map(|d| d.rhs_contracting_dims.as_slice())
+                    .unwrap_or(case.rhs_contracting_dims.as_slice())
+                    .into(),
+                lhs_batch_dims: dot
+                    .map(|d| d.lhs_batch_dims.as_slice())
+                    .unwrap_or(case.lhs_batch_dims.as_slice())
+                    .into(),
+                rhs_batch_dims: dot
+                    .map(|d| d.rhs_batch_dims.as_slice())
+                    .unwrap_or(case.rhs_batch_dims.as_slice())
+                    .into(),
             })
         }
         "reshape" => args.reshape = Some(case.output_shape.clone()),
@@ -62,8 +75,12 @@ pub(super) fn prepare(case: &Case) -> Arguments<'static> {
         "slice" => args.slice = Some(slice(&case.inputs[0].shape)),
         "scatter" => args.scatter = Some(scatter()),
         "gather" => {
-            let axis = case.gather_axis;
-            let mut sizes = case.inputs[0].shape.clone();
+            let axis = case.col_major_axis(case.gather_axis as isize) as usize;
+            let mut sizes = if case.tenferro_reverse_axes {
+                case.inputs[0].shape.iter().copied().rev().collect()
+            } else {
+                case.inputs[0].shape.clone()
+            };
             sizes[axis] = 1;
             args.gather = Some(GatherConfig {
                 offset_dims: vec![1 - axis],
@@ -103,11 +120,11 @@ pub(super) fn direct(
     let x = &inputs[0];
     Ok(match case.op.as_str() {
         "reshape" => x.reshape(&case.output_shape, s)?,
-        "stack" => tenferro_tensor::backend::stack(s, &[x, &inputs[1]], case.axis)?,
+        "stack" => tenferro_tensor::backend::stack(s, &[x, &inputs[1]], case.col_major_axis(case.axis))?,
         "pad" => x.pad(args.pad.take().ok_or("missing prepared pad config")?, s)?,
         "slice" => x.slice(args.slice.take().ok_or("missing prepared slice config")?, s)?,
         "reverse" => x.reverse(&[1], s)?,
-        "concatenate" => Tensor::concatenate(&[x, &inputs[1]], 1, s)?,
+        "concatenate" => Tensor::concatenate(&[x, &inputs[1]], case.col_major_axis(1), s)?,
         "broadcast_in_dim" => x.broadcast_in_dim(&case.output_shape, &case.broadcast_dims, s)?,
         "convert" => x.convert(DType::F64, s)?,
         "dynamic_slice" => x.dynamic_slice(&inputs[1], &case.slice_sizes, s)?,
@@ -120,7 +137,7 @@ pub(super) fn direct(
         "embed_diag" => x.embed_diag(0, 1, s)?,
         "tril" => x.tril(0, s)?,
         "triu" => x.triu(0, s)?,
-        "take_along_axis" => x.take_along_axis(&inputs[1], 1, s)?,
+        "take_along_axis" => x.take_along_axis(&inputs[1], case.col_major_axis(1), s)?,
         "scatter" => x.scatter(
             &inputs[1],
             &inputs[2],
@@ -154,11 +171,11 @@ pub(super) fn eager(
                 .take()
                 .ok_or("missing prepared reshape shape")?,
         )?,
-        "stack" => s.stack(&[x, &inputs[1]], case.axis)?,
+        "stack" => s.stack(&[x, &inputs[1]], case.col_major_axis(case.axis))?,
         "pad" => s.pad(x, args.pad.take().ok_or("missing prepared pad config")?)?,
         "slice" => s.slice(x, args.slice.take().ok_or("missing prepared slice config")?)?,
         "reverse" => s.reverse(x, &[1])?,
-        "concatenate" => s.concatenate(&[x, &inputs[1]], 1)?,
+        "concatenate" => s.concatenate(&[x, &inputs[1]], case.col_major_axis(1))?,
         "broadcast_in_dim" => s.broadcast_in_dim(x, &case.output_shape, &case.broadcast_dims)?,
         "convert" => s.convert(x, DType::F64)?,
         "dynamic_slice" => s.dynamic_slice(x, &inputs[1], &case.slice_sizes)?,
@@ -171,7 +188,7 @@ pub(super) fn eager(
         "embed_diag" => s.embed_diag(x, 0, 1)?,
         "tril" => s.tril(x, 0)?,
         "triu" => s.triu(x, 0)?,
-        "take_along_axis" => s.take_along_axis(x, &inputs[1], 1)?,
+        "take_along_axis" => s.take_along_axis(x, &inputs[1], case.col_major_axis(1))?,
         "scatter" => s.scatter(
             x,
             &inputs[1],

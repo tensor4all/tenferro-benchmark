@@ -317,10 +317,10 @@ class SourceRevisionDeclarationTest(unittest.TestCase):
 
     def test_the_complete_run_of_an_older_manifest_is_accepted(self):
         # 46 identities are the cases #565, #564, #2752 and #589 added after the run's commit:
-        # main declares 873, the run measured 827.
+        # main declares 877 (including #626 paired FFT rows), the run measured 831.
         run_rows = self.rows[:-46]
-        self.assertEqual(len(run_rows), 827)
-        self.assertEqual(len(self.rows), 873)
+        self.assertEqual(len(run_rows), 831)
+        self.assertEqual(len(self.rows), 877)
         with self.older_declaration(run_rows):
             cpu_ingestion_adapter.validate_selection(self.document(run_rows), self.SOURCE)
         with self.assertRaisesRegex(ValueError, rf'declared nightly inventory.*declared {len(self.rows)}'):

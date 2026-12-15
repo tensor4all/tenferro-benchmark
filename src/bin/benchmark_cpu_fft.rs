@@ -194,6 +194,20 @@ fn parse_lengths(value: &str) -> BenchResult<Vec<usize>> {
         .collect()
 }
 
+const SHORT_FFT_MAX_LEN: usize = 16_384;
+const SHORT_FFT_CALLS_PER_SAMPLE: usize = 128;
+
+/// Shared calls-per-sample rule used by every `cpu/fft` arm (Rust and Python):
+/// batch 128 calls per timed sample for short transforms (`n <= 16_384`) and
+/// report the normalized per-call time, or 1 call per sample for larger `n`.
+fn calls_per_sample(n: usize) -> usize {
+    if n <= SHORT_FFT_MAX_LEN {
+        SHORT_FFT_CALLS_PER_SAMPLE
+    } else {
+        1
+    }
+}
+
 fn emit_case(
     writer: &mut impl Write,
     args: &Args,
@@ -202,10 +216,9 @@ fn emit_case(
     n: usize,
     mode: TenferroMode,
 ) -> BenchResult<()> {
-    let setup_diagnostic = matches!(mode, TenferroMode::Immediate | TenferroMode::Read)
-        || (n <= 16_384 && matches!(mode, TenferroMode::Eager | TenferroMode::Trace));
+    let setup_diagnostic = matches!(mode, TenferroMode::Immediate | TenferroMode::Read);
     if setup_diagnostic && env::var("BENCH_INCLUDE_SETUP_DIAGNOSTICS").as_deref() != Ok("1") {
-        writeln!(writer, "cpu/fft,{},{},{},1d_n{n},{},,,skipped,API includes per-call planning or session entry; use shared cached executor for short operation timing", op.as_str(), dtype.as_str(), args.num_threads, mode.backend_name())?;
+        writeln!(writer, "cpu/fft,{},{},{},1d_n{n},{},,,skipped,API includes per-call planning; use shared cached executor for short operation timing", op.as_str(), dtype.as_str(), args.num_threads, mode.backend_name())?;
         return Ok(());
     }
     let suite = if setup_diagnostic {
@@ -235,12 +248,7 @@ fn emit_case(
         _ => time_case(args, mode, op, &input, n),
     } {
         Ok((median_ms, iqr_ms)) => {
-            let count = if n <= 16_384 && !matches!(mode, TenferroMode::Eager | TenferroMode::Trace)
-            {
-                128
-            } else {
-                1
-            };
+            let count = calls_per_sample(n);
             let notes = format!(
                 "{notes}; operations_per_sample={count}; median_batch_ms={:.6}",
                 median_ms * count as f64
@@ -298,9 +306,9 @@ fn time_case(
         )?);
     }
 
+    let count = calls_per_sample(n);
     let mut times = Vec::with_capacity(args.runs);
     for _ in 0..args.runs {
-        let count = if n <= 16_384 { 128 } else { 1 };
         let mut outputs = Vec::with_capacity(count);
         let start = Instant::now();
         for _ in 0..count {
@@ -350,13 +358,17 @@ fn time_trace_case(args: &Args, op: Op, input: &Tensor, n: usize) -> BenchResult
                 .into_tensor(&mut engine)?,
         );
     }
+    let count = calls_per_sample(n);
     let mut engines: [&mut dyn ExecutionEngine; 1] = [&mut engine];
     let mut times = Vec::with_capacity(args.runs);
     for _ in 0..args.runs {
+        let mut outputs = Vec::with_capacity(count);
         let start = Instant::now();
-        let outputs = runtime.run(&mut engines, &prepared, &[])?;
-        times.push(start.elapsed().as_secs_f64() * 1000.0);
-        black_box(outputs);
+        for _ in 0..count {
+            outputs.push(runtime.run(&mut engines, &prepared, &[])?);
+        }
+        times.push(start.elapsed().as_secs_f64() * 1000.0 / count as f64);
+        black_box(&outputs);
     }
     Ok(median_iqr(&times))
 }
@@ -379,12 +391,18 @@ fn time_eager_case(args: &Args, op: Op, input: &Tensor, n: usize) -> BenchResult
         for _ in 0..args.warmups {
             consume_eager(run()?);
         }
+        let count = calls_per_sample(n);
         let mut times = Vec::with_capacity(args.runs);
         for _ in 0..args.runs {
+            let mut outputs = Vec::with_capacity(count);
             let start = Instant::now();
-            let output = run()?;
-            times.push(start.elapsed().as_secs_f64() * 1000.0);
-            consume_eager(output);
+            for _ in 0..count {
+                outputs.push(run()?);
+            }
+            times.push(start.elapsed().as_secs_f64() * 1000.0 / count as f64);
+            for output in outputs {
+                consume_eager(output);
+            }
         }
         Ok::<_, tenferro_ad::Error>(times)
     })?;
@@ -528,4 +546,18 @@ fn ensure_parent(path: &Path) -> std::io::Result<()> {
         std::fs::create_dir_all(parent)?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn calls_per_sample_is_uniform_for_short_and_long_lengths() {
+        assert_eq!(calls_per_sample(16), SHORT_FFT_CALLS_PER_SAMPLE);
+        assert_eq!(calls_per_sample(1_024), SHORT_FFT_CALLS_PER_SAMPLE);
+        assert_eq!(calls_per_sample(SHORT_FFT_MAX_LEN), SHORT_FFT_CALLS_PER_SAMPLE);
+        assert_eq!(calls_per_sample(SHORT_FFT_MAX_LEN + 1), 1);
+        assert_eq!(calls_per_sample(1_048_576), 1);
+    }
 }

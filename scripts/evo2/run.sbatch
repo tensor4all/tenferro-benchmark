@@ -415,9 +415,8 @@ run_perf_issues_checked() {   # <run-dir marker> [thread counts...]
     local rc=0
     ./scripts/run_perf_issues.sh "$@" || rc=$?
     if (( rc != 0 )); then
-        # Match benchmark-weekly-zen5-cpu.yml: failed cases are a recorded
-        # result ("Complete: NO"), whereas an unfinalized run (idle refusal
-        # or crash) must fail the job.
+        # Failed cases are a recorded result ("Complete: NO"), whereas an
+        # unfinalized run (idle refusal or crash) must fail the job.
         local finalized=""
         if [[ -d "data/results/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues" ]]; then
             finalized="$(find "data/results/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues" \

@@ -22,6 +22,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from gpu_case_traffic import case_traffic  # noqa: E402
 from gpu_multi_output_verification import budget  # noqa: E402
+import layout_class as lc  # noqa: E402
 
 DTYPES = {"bool": "|b1", "i32": "<i4", "i64": "<i8", "f32": "<f4", "f64": "<f8", "c32": "<c8", "c64": "<c16"}
 BACKENDS = ["tenferro-cuda-direct", "tenferro-cuda-eager", "tenferro-cuda-trace", "pytorch-cuda", "jax-cuda", "jax-cuda-jit"]
@@ -230,6 +231,10 @@ def make_fixtures(root, suite):
             expected_cases=len(cases), selected_cases=len(cases),
             sha256={str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths},
             reference_numpy_version=np.__version__)
+        case_classes = {case["id"]: case["layout_class"] for case in cases if case.get("layout_class")}
+        pairing = lc.build_run_layout_pairing(suite["suite_id"], case_classes=case_classes or None)
+        if pairing is not None:
+            metadata["layout_pairing"] = pairing
         metadata_path.write_text(yaml.safe_dump(metadata, sort_keys=False))
 
 
@@ -438,6 +443,8 @@ def run_python(backend, root, output):
                    "setup_policy": "fixtures, H2D, library initialization, compilation and validation outside timing",
                    "session_policy": "backend process and device reused across samples"}
             row["precision_policy"] = "PyTorch TF32 disabled; JAX x64 enabled and matmul precision highest"
+            if case.get("layout_class"):
+                row["layout_class"] = case["layout_class"]
             if case["op"].startswith("einsum_plan"):
                 row["reference_api"] = "native matrix multiplication/accumulation with matched outputs, not a prepared-plan interface"
                 row["input_layout_policy"] = "native input representation; transpose views/values prepared outside timing when selected"

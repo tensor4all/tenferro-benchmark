@@ -9,6 +9,8 @@ import numpy as np
 import yaml
 
 import gpu_bandwidth_guard as guard
+import layout_class as layout_policy
+import superseded_rows
 from format_gpu_results import EAGER_BACKEND, EAGER_NOTE, EAGER_SECTION
 
 GIGABYTE = 1e9
@@ -136,7 +138,7 @@ def _launches_per_op(row):
     return None
 
 
-def timing_table(cases, backends, rows, mixed):
+def timing_table(cases, backends, rows, mixed, suite_id=""):
     launch_backends = {
         backend
         for backend in backends
@@ -147,17 +149,32 @@ def timing_table(cases, backends, rows, mixed):
         headers.append(backend)
         if backend in launch_backends:
             headers.append(f"{backend} launches/op")
-    lines = ['| Case | ' + ' | '.join(headers) + ' |',
-             '| --- | ' + ' | '.join(['---:'] * len(headers)) + ' |']
+    has_layout = any(
+        case.get("layout_class") or layout_policy.infer_from_case_id(case["id"])
+        for case in cases
+    )
+    if has_layout:
+        lines = ['| Case | Layout class | ' + ' | '.join(headers) + ' |',
+                 '| --- | --- | ' + ' | '.join(['---:'] * len(headers)) + ' |']
+    else:
+        lines = ['| Case | ' + ' | '.join(headers) + ' |',
+                 '| --- | ' + ' | '.join(['---:'] * len(headers)) + ' |']
     for case in cases:
         case_id = case["id"]
+        cls = case.get("layout_class") or layout_policy.infer_from_case_id(case_id)
+        sup = superseded_rows.entry(suite_id, case_id, layout_class=cls) if suite_id else None
         cells = [case_id + (f" {BATCHING_MARK}" if case_id in mixed else "")]
+        if has_layout:
+            cells.append(cls or "—")
         for backend in backends:
             row = rows[case_id, backend]
             if row["status"] == "ok":
                 samples = row["samples_us"]
                 iqr = np.percentile(samples, 75) - np.percentile(samples, 25)
-                cells.append(f'{np.median(samples):.3f} ({iqr:.3f})')
+                cell = f'{np.median(samples):.3f} ({iqr:.3f})'
+                if sup:
+                    cell += " (superseded)"
+                cells.append(cell)
             else:
                 cells.append(row["status"])
             if backend in launch_backends:
@@ -259,7 +276,7 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
             'Stack selects actual public Tensor.stack/EagerSession.stack with two distinct inputs and axis 0 or 2. Their intrinsic intermediate allocations are part of this public stack operation. PyTorch/JAX use native stack; final outputs are fully verified. Direct Rust initial/final pointer checks reject aliasing either input outside timing; eager original descriptors are checked before any untimed inspection copy.', ""]
     if any(case.get("read_op") for case in suite["cases"]):
         text += [
-            'Transposed-read cases use prepared native CUDA views in tenferro and PyTorch. JAX compares the same logical values in its native representation; its columns do not claim an equivalent public strided-view contract. View creation and input conversion are outside timing.', ""]
+            'Transposed-read cases use prepared native CUDA views in tenferro and PyTorch. JAX materializes `.T` as a contiguous row-major buffer before timing rather than reading a strided view; its columns do not claim an equivalent public strided-view contract and JAX ratios are excluded from charts and ratio tables for `*_strided_read` rows (`tenferro-benchmark#628`). View creation and input conversion are outside timing.', ""]
         text += read_route_notes(suite, rows, backends)
     if any(case.get("jax_ref_addupdate") for case in suite["cases"]):
         text += [
@@ -273,12 +290,15 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
     if "tenferro-cuda-trace" in backends:
         text += [
             'The `tenferro-cuda-trace` arm traces, compiles, and prepares each operation graph once outside timing and times repeated steady-state execution on the caller-held CUDA engine; per-op CUDA kernel launch counts (`launches/op`) are measured on an untimed steady-state pass.', ""]
+    if any(case.get("layout_class") or layout_policy.infer_from_case_id(case["id"]) for case in suite["cases"]):
+        text += [
+            'Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis`) in both the case id and the Layout class column (`tenferro-benchmark#626`). Backends are paired by physical memory access pattern in their native layout (column-major `tenferro-*` vs row-major `pytorch-*`/`jax-*`), and both classes are reported as separate rows.', ""]
     headline_backends = [backend for backend in backends if backend != EAGER_BACKEND]
     if headline_backends:
-        text += timing_table(suite["cases"], headline_backends, rows, mixed)
+        text += timing_table(suite["cases"], headline_backends, rows, mixed, suite_id=suite["suite_id"])
     if EAGER_BACKEND in backends:
         text += [f"## {EAGER_SECTION}", "", EAGER_NOTE, ""]
-        text += timing_table(suite["cases"], [EAGER_BACKEND], rows, mixed)
+        text += timing_table(suite["cases"], [EAGER_BACKEND], rows, mixed, suite_id=suite["suite_id"])
     text += trace_launch_table(suite["cases"], backends, rows)
     text += ["## Sampling", "", "| Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     # Sorted, so the page does not depend on the order the backends' files were
@@ -301,6 +321,14 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
         for (case, backend), row in not_measured:
             text.append(f'| {case} | {backend} | {row["status"]} | '
                         f'{str(row.get("reason") or "").replace("|", "/")} |')
+    superseded_entries = []
+    for case in suite["cases"]:
+        cls = case.get("layout_class") or layout_policy.infer_from_case_id(case["id"])
+        sup = superseded_rows.entry(suite["suite_id"], case["id"], layout_class=cls)
+        if sup:
+            superseded_entries.append((case["id"], sup))
+    if superseded_entries:
+        text += superseded_rows.page_note(superseded_entries)
     page_metadata = dict(metadata)
     if "collection" in page_metadata and page_metadata["collection"] is not None:
         page_metadata["collection"] = {

@@ -6347,7 +6347,7 @@
   "execution_path": "julia-base"
  },
  {
-  "id": "followup_real_reduce_prod_axis1_direct-shared",
+  "id": "followup_real_reduce_prod_strided_axis_direct-shared",
   "issues": [
    "#2034"
   ],
@@ -6367,6 +6367,7 @@
     "dtype": "f64",
     "layout": "native column-major for Rust/Julia; equivalent logical values in Python native layout"
    },
+   "layout_class": "strided_axis",
    "kind": "cpu_followup_mwe",
    "arm": "direct-shared",
    "dtype": "f64"
@@ -6376,10 +6377,11 @@
    "amd-cpu"
   ],
   "intent": "tenferro-rs #2034: real.reduce_prod_axis1, fixed public-API fixture {'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'}; setup untimed, outputs retained, borrowed session except pure metadata. Paired reference path is separately labelled; trace is scope-ineligible.",
+  "layout_class": "strided_axis",
   "execution_path": "direct-shared"
  },
  {
-  "id": "followup_real_reduce_prod_axis1_pytorch",
+  "id": "followup_real_reduce_prod_strided_axis_pytorch",
   "issues": [
    "#2034"
   ],
@@ -6399,6 +6401,7 @@
     "dtype": "f64",
     "layout": "native column-major for Rust/Julia; equivalent logical values in Python native layout"
    },
+   "layout_class": "strided_axis",
    "kind": "cpu_followup_mwe",
    "arm": "pytorch",
    "dtype": "f64"
@@ -6408,11 +6411,12 @@
    "amd-cpu"
   ],
   "intent": "tenferro-rs #2034: real.reduce_prod_axis1, fixed public-API fixture {'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'}; setup untimed, outputs retained, borrowed session except pure metadata. Paired reference path is separately labelled; trace is scope-ineligible.",
-  "reference_for": "followup_real_reduce_prod_axis1_direct-shared",
+  "reference_for": "followup_real_reduce_prod_strided_axis_direct-shared",
+  "layout_class": "strided_axis",
   "execution_path": "pytorch"
  },
  {
-  "id": "followup_real_reduce_sum_axis1_direct-shared",
+  "id": "followup_real_reduce_sum_strided_axis_direct-shared",
   "issues": [
    "#2034"
   ],
@@ -6432,6 +6436,7 @@
     "dtype": "f64",
     "layout": "native column-major for Rust/Julia; equivalent logical values in Python native layout"
    },
+   "layout_class": "strided_axis",
    "kind": "cpu_followup_mwe",
    "arm": "direct-shared",
    "dtype": "f64"
@@ -6441,10 +6446,11 @@
    "amd-cpu"
   ],
   "intent": "tenferro-rs #2034: real.reduce_sum_axis1, fixed public-API fixture {'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'}; setup untimed, outputs retained, borrowed session except pure metadata. Paired reference path is separately labelled; trace is scope-ineligible.",
+  "layout_class": "strided_axis",
   "execution_path": "direct-shared"
  },
  {
-  "id": "followup_real_reduce_sum_axis1_pytorch",
+  "id": "followup_real_reduce_sum_strided_axis_pytorch",
   "issues": [
    "#2034"
   ],
@@ -6464,6 +6470,7 @@
     "dtype": "f64",
     "layout": "native column-major for Rust/Julia; equivalent logical values in Python native layout"
    },
+   "layout_class": "strided_axis",
    "kind": "cpu_followup_mwe",
    "arm": "pytorch",
    "dtype": "f64"
@@ -6473,7 +6480,8 @@
    "amd-cpu"
   ],
   "intent": "tenferro-rs #2034: real.reduce_sum_axis1, fixed public-API fixture {'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'}; setup untimed, outputs retained, borrowed session except pure metadata. Paired reference path is separately labelled; trace is scope-ineligible.",
-  "reference_for": "followup_real_reduce_sum_axis1_direct-shared",
+  "reference_for": "followup_real_reduce_sum_strided_axis_direct-shared",
+  "layout_class": "strided_axis",
   "execution_path": "pytorch"
  },
  {
@@ -11632,7 +11640,7 @@
   "reference_for": "small_grad_solve_f64_trace-prepared_n16"
  },
  {
-  "id": "fft_axis0_c64_fft-executor_n128",
+  "id": "fft_contiguous_axis_c64_fft-executor_n128",
   "issues": [
    "#1765"
   ],
@@ -11642,6 +11650,8 @@
   "dtype": "c64",
   "params": {
    "n": 128,
+   "layout_class": "contiguous_axis",
+   "axis": 0,
    "kind": "fft_axis_c2c",
    "arm": "fft-executor",
    "dtype": "c64"
@@ -11650,10 +11660,11 @@
   "profiles": [
    "amd-cpu"
   ],
-  "intent": "tenferro-rs #1765: complex-to-complex FFT along axis 0 of a 128x128x128 c64 tensor (16384 lanes of length 128); tenferro-fft has no N-dimensional public FFT, so this is one public single-axis operation, not a full 3-D FFT. FftExecutor reused on the borrowed caller-held session; the thread arms show whether lanes scale. PyTorch arm: torch.fft.fft(dim=0) on the same fixture."
+  "intent": "tenferro-rs #1765 (tenferro-benchmark#626): complex-to-complex FFT along unit-stride contiguous axis (tenferro axis=0, PyTorch dim=2) of a 128x128x128 c64 tensor (16384 lanes of length 128); tenferro-fft has no N-dimensional public FFT, so this is one public single-axis operation, not a full 3-D FFT. FftExecutor reused on the borrowed caller-held session; PyTorch arm uses torch.fft.fft(dim=2) on native row-major [128, 128, 128].",
+  "layout_class": "contiguous_axis"
  },
  {
-  "id": "fft_axis0_c64_pytorch_n128",
+  "id": "fft_contiguous_axis_c64_pytorch_n128",
   "issues": [
    "#1765"
   ],
@@ -11663,6 +11674,8 @@
   "dtype": "c64",
   "params": {
    "n": 128,
+   "layout_class": "contiguous_axis",
+   "axis": 2,
    "kind": "fft_axis_c2c",
    "arm": "pytorch",
    "dtype": "c64"
@@ -11671,8 +11684,58 @@
   "profiles": [
    "amd-cpu"
   ],
-  "intent": "tenferro-rs #1765: complex-to-complex FFT along axis 0 of a 128x128x128 c64 tensor (16384 lanes of length 128); tenferro-fft has no N-dimensional public FFT, so this is one public single-axis operation, not a full 3-D FFT. FftExecutor reused on the borrowed caller-held session; the thread arms show whether lanes scale. PyTorch arm: torch.fft.fft(dim=0) on the same fixture.",
-  "reference_for": "fft_axis0_c64_fft-executor_n128"
+  "intent": "tenferro-rs #1765 (tenferro-benchmark#626): complex-to-complex FFT along unit-stride contiguous axis (tenferro axis=0, PyTorch dim=2) of a 128x128x128 c64 tensor (16384 lanes of length 128); tenferro-fft has no N-dimensional public FFT, so this is one public single-axis operation, not a full 3-D FFT. FftExecutor reused on the borrowed caller-held session; PyTorch arm uses torch.fft.fft(dim=2) on native row-major [128, 128, 128].",
+  "reference_for": "fft_contiguous_axis_c64_fft-executor_n128",
+  "layout_class": "contiguous_axis"
+ },
+ {
+  "id": "fft_strided_axis_c64_fft-executor_n128",
+  "issues": [
+   "#1765"
+  ],
+  "kind": "fft_axis_c2c",
+  "arm": "fft-executor",
+  "backend": "tenferro-rs",
+  "dtype": "c64",
+  "params": {
+   "n": 128,
+   "layout_class": "strided_axis",
+   "axis": 2,
+   "kind": "fft_axis_c2c",
+   "arm": "fft-executor",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #1765 (tenferro-benchmark#626): complex-to-complex FFT along outermost strided axis with stride n^2 (tenferro axis=2, PyTorch dim=0) of a 128x128x128 c64 tensor (16384 lanes of length 128); tenferro-fft has no N-dimensional public FFT, so this is one public single-axis operation, not a full 3-D FFT. FftExecutor reused on the borrowed caller-held session; PyTorch arm uses torch.fft.fft(dim=0) on native row-major [128, 128, 128].",
+  "layout_class": "strided_axis"
+ },
+ {
+  "id": "fft_strided_axis_c64_pytorch_n128",
+  "issues": [
+   "#1765"
+  ],
+  "kind": "fft_axis_c2c",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "c64",
+  "params": {
+   "n": 128,
+   "layout_class": "strided_axis",
+   "axis": 0,
+   "kind": "fft_axis_c2c",
+   "arm": "pytorch",
+   "dtype": "c64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-rs #1765 (tenferro-benchmark#626): complex-to-complex FFT along outermost strided axis with stride n^2 (tenferro axis=2, PyTorch dim=0) of a 128x128x128 c64 tensor (16384 lanes of length 128); tenferro-fft has no N-dimensional public FFT, so this is one public single-axis operation, not a full 3-D FFT. FftExecutor reused on the borrowed caller-held session; PyTorch arm uses torch.fft.fft(dim=0) on native row-major [128, 128, 128].",
+  "reference_for": "fft_strided_axis_c64_fft-executor_n128",
+  "layout_class": "strided_axis"
  },
  {
   "id": "degenerate_dot_hadamard_f64_dot-general-shared_n1024",

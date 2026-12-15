@@ -48,6 +48,7 @@ pub(super) fn transpose(input: &Tensor) -> Result<TensorView<'_>> {
 
 fn execute(
     op: &str,
+    axis: isize,
     reads: (TensorRead<'_>, Option<TensorRead<'_>>),
     s: &mut dyn Engine,
 ) -> Result<Tensor> {
@@ -75,11 +76,11 @@ fn execute(
         "exp" => s.exp_read(lhs)?,
         "tanh" => s.tanh_read(lhs)?,
         "conj" => s.conj_read(lhs)?,
-        "reduce_sum" => s.reduce_sum_read(lhs, &[1])?,
-        "reduce_prod" => s.reduce_prod_read(lhs, &[1])?,
-        "reduce_max" => s.reduce_max_read(lhs, &[1])?,
-        "reduce_min" => s.reduce_min_read(lhs, &[1])?,
-        "reduce_sum_squares" => s.reduce_sum_squares_read(lhs, &[1])?,
+        "reduce_sum" => s.reduce_sum_read(lhs, &[axis as usize])?,
+        "reduce_prod" => s.reduce_prod_read(lhs, &[axis as usize])?,
+        "reduce_max" => s.reduce_max_read(lhs, &[axis as usize])?,
+        "reduce_min" => s.reduce_min_read(lhs, &[axis as usize])?,
+        "reduce_sum_squares" => s.reduce_sum_squares_read(lhs, &[axis as usize])?,
         _ => return Err(format!("unknown strided operation {op}").into()),
     })
 }
@@ -100,16 +101,17 @@ pub(super) fn run(
             views.get(1).cloned().map(TensorRead::from_view),
         )
     };
-    let probe = execute(&case.read_op, prepare(), session)?;
+    let axis = case.col_major_axis(1);
+    let probe = execute(&case.read_op, axis, prepare(), session)?;
     let error = verify(rt, &probe, expected, case)?;
     drop(probe);
     if settings.verify_only {
         return Ok((None, error));
     }
     let timing = measure(settings, bytes, rt, prepare, |reads| {
-        execute(&case.read_op, reads, session)
+        execute(&case.read_op, axis, reads, session)
     })?;
-    let final_output = execute(&case.read_op, prepare(), session)?;
+    let final_output = execute(&case.read_op, axis, prepare(), session)?;
     Ok((
         Some(timing),
         error.max(verify(rt, &final_output, expected, case)?),
@@ -118,6 +120,7 @@ pub(super) fn run(
 
 fn execute_eager(
     op: &str,
+    axis: isize,
     lhs: &tenferro_ad::EagerTensor,
     rhs: Option<&tenferro_ad::EagerTensor>,
     s: &mut tenferro_ad::EagerSession<'_>,
@@ -146,11 +149,11 @@ fn execute_eager(
         "exp" => s.exp(lhs)?,
         "tanh" => s.tanh(lhs)?,
         "conj" => s.conj(lhs)?,
-        "reduce_sum" => s.reduce_sum(lhs, Some(&[1]))?,
-        "reduce_prod" => s.reduce_prod(lhs, Some(&[1]))?,
-        "reduce_max" => s.reduce_max(lhs, Some(&[1]))?,
-        "reduce_min" => s.reduce_min(lhs, Some(&[1]))?,
-        "reduce_sum_squares" => s.reduce_sum_squares(lhs, Some(&[1]))?,
+        "reduce_sum" => s.reduce_sum(lhs, Some(&[axis]))?,
+        "reduce_prod" => s.reduce_prod(lhs, Some(&[axis]))?,
+        "reduce_max" => s.reduce_max(lhs, Some(&[axis]))?,
+        "reduce_min" => s.reduce_min(lhs, Some(&[axis]))?,
+        "reduce_sum_squares" => s.reduce_sum_squares(lhs, Some(&[axis]))?,
         _ => return Err(format!("unknown eager strided operation {op}").into()),
     })
 }
@@ -173,8 +176,9 @@ pub(super) fn run_eager(
         .iter()
         .map(|input| Ok(session.transpose(input, &[1, 0])?))
         .collect::<Result<Vec<_>>>()?;
+    let axis = case.col_major_axis(1);
     let run = |s: &mut tenferro_ad::EagerSession<'_>| {
-        execute_eager(&case.read_op, &views[0], views.get(1), s)
+        execute_eager(&case.read_op, axis, &views[0], views.get(1), s)
     };
     let check = |s: &mut tenferro_ad::EagerSession<'_>, out: &tenferro_ad::EagerTensor| {
         let value = s.duplicate_value(out)?;

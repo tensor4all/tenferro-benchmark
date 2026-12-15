@@ -377,20 +377,6 @@ fn cases() -> Vec<Case> {
             reduce_prod_all_f64,
         ),
         elem(
-            "reduce_max_axis0",
-            "f64",
-            "2048x2048",
-            "axis reduction",
-            reduce_max_axis0_f64,
-        ),
-        elem(
-            "reduce_min_axis1",
-            "f64",
-            "4096x4096",
-            "axis reduction",
-            reduce_min_axis1_f64,
-        ),
-        elem(
             "reduce_max_all",
             "f64",
             "8192x4096",
@@ -405,60 +391,88 @@ fn cases() -> Vec<Case> {
             reduce_min_all_f64,
         ),
         elem(
-            "reduce_max_axis1",
+            "reduce_max_contiguous_axis",
             "f64",
             "2048x2048",
-            "axis reduction",
-            reduce_max_axis1_f64,
+            "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
+            reduce_max_contiguous_axis_f64,
         ),
         elem(
-            "reduce_min_axis0",
+            "reduce_max_strided_axis",
             "f64",
             "2048x2048",
-            "axis reduction",
-            reduce_min_axis0_f64,
+            "axis reduction; layout_class=strided_axis; col_major_axis=1",
+            reduce_max_strided_axis_f64,
         ),
         elem(
-            "reduce_sum_axis0",
+            "reduce_min_contiguous_axis",
             "f64",
             "2048x2048",
-            "axis reduction",
-            reduce_sum_axis0_f64,
+            "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
+            reduce_min_contiguous_axis_f64,
         ),
         elem(
-            "reduce_sum_axis1",
+            "reduce_min_strided_axis",
             "f64",
             "2048x2048",
-            "axis reduction",
-            reduce_sum_axis1_f64,
+            "axis reduction; layout_class=strided_axis; col_major_axis=1",
+            reduce_min_strided_axis_f64,
         ),
         elem(
-            "reduce_prod_axis0",
+            "reduce_sum_contiguous_axis",
             "f64",
             "2048x2048",
-            "axis reduction",
-            reduce_prod_axis0_f64,
+            "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
+            reduce_sum_contiguous_axis_f64,
         ),
         elem(
-            "reduce_prod_axis1",
+            "reduce_sum_strided_axis",
             "f64",
             "2048x2048",
-            "axis reduction",
-            reduce_prod_axis1_f64,
+            "axis reduction; layout_class=strided_axis; col_major_axis=1",
+            reduce_sum_strided_axis_f64,
         ),
         elem(
-            "reduce_sum_squares_axis0",
+            "reduce_prod_contiguous_axis",
             "f64",
             "2048x2048",
-            "uncovered public API; sum of squares reduction",
-            reduce_sum_squares_axis0_f64,
+            "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
+            reduce_prod_contiguous_axis_f64,
         ),
         elem(
-            "masked_log_softmax_axis1",
+            "reduce_prod_strided_axis",
+            "f64",
+            "2048x2048",
+            "axis reduction; layout_class=strided_axis; col_major_axis=1",
+            reduce_prod_strided_axis_f64,
+        ),
+        elem(
+            "reduce_sum_squares_contiguous_axis",
+            "f64",
+            "2048x2048",
+            "uncovered public API; sum of squares reduction; layout_class=contiguous_axis; col_major_axis=0",
+            reduce_sum_squares_contiguous_axis_f64,
+        ),
+        elem(
+            "reduce_sum_squares_strided_axis",
+            "f64",
+            "2048x2048",
+            "uncovered public API; sum of squares reduction; layout_class=strided_axis; col_major_axis=1",
+            reduce_sum_squares_strided_axis_f64,
+        ),
+        elem(
+            "masked_log_softmax_contiguous_axis",
             "f64",
             "1024x64",
-            "uncovered public API; boolean-masked log-softmax",
-            masked_log_softmax_axis1_f64,
+            "uncovered public API; boolean-masked log-softmax; layout_class=contiguous_axis; col_major_axis=0",
+            masked_log_softmax_contiguous_axis_f64,
+        ),
+        elem(
+            "masked_log_softmax_strided_axis",
+            "f64",
+            "1024x64",
+            "uncovered public API; boolean-masked log-softmax; layout_class=strided_axis; col_major_axis=1",
+            masked_log_softmax_strided_axis_f64,
         ),
         // Indexing/layout (#72).
         idx(
@@ -1261,7 +1275,11 @@ fn time_case(
     }
     if matches!(
         case.benchmark,
-        "reduce_sum_squares_axis0" | "masked_log_softmax_axis1" | "where_select"
+        "reduce_sum_squares_contiguous_axis"
+            | "reduce_sum_squares_strided_axis"
+            | "masked_log_softmax_contiguous_axis"
+            | "masked_log_softmax_strided_axis"
+            | "where_select"
     ) {
         return candidates::time_session_case(args, backend, case, attribution);
     }
@@ -1828,42 +1846,49 @@ fn build_trace_case(case: &Case) -> BenchResult<Vec<TracedTensor>> {
             one(traced(trace, tensor_f64_constant(&[8192, 4096], 1.000001))?
                 .reduce_prod(Some(&[0, 1]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_max_axis0") => {
-            one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_max(Some(&[0]))?)
-        }
-        ("cpu/elementwise_reduction", "reduce_min_axis1") => {
-            one(traced(trace, tensor_f64(&[4096, 4096], 1))?.reduce_min(Some(&[1]))?)
-        }
         ("cpu/elementwise_reduction", "reduce_max_all") => {
             one(traced(trace, tensor_f64(&[8192, 4096], 1))?.reduce_max(Some(&[0, 1]))?)
         }
         ("cpu/elementwise_reduction", "reduce_min_all") => {
             one(traced(trace, tensor_f64(&[8192, 4096], 1))?.reduce_min(Some(&[0, 1]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_max_axis1") => {
+        ("cpu/elementwise_reduction", "reduce_max_contiguous_axis") => {
+            one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_max(Some(&[0]))?)
+        }
+        ("cpu/elementwise_reduction", "reduce_max_strided_axis") => {
             one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_max(Some(&[1]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_min_axis0") => {
+        ("cpu/elementwise_reduction", "reduce_min_contiguous_axis") => {
             one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_min(Some(&[0]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_sum_axis0") => {
+        ("cpu/elementwise_reduction", "reduce_min_strided_axis") => {
+            one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_min(Some(&[1]))?)
+        }
+        ("cpu/elementwise_reduction", "reduce_sum_contiguous_axis") => {
             one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_sum(Some(&[0]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_sum_axis1") => {
+        ("cpu/elementwise_reduction", "reduce_sum_strided_axis") => {
             one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_sum(Some(&[1]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_prod_axis0") => {
+        ("cpu/elementwise_reduction", "reduce_prod_contiguous_axis") => {
             one(traced(trace, tensor_f64_constant(&[2048, 2048], 1.000001))?
                 .reduce_prod(Some(&[0]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_prod_axis1") => {
+        ("cpu/elementwise_reduction", "reduce_prod_strided_axis") => {
             one(traced(trace, tensor_f64_constant(&[2048, 2048], 1.000001))?
                 .reduce_prod(Some(&[1]))?)
         }
-        ("cpu/elementwise_reduction", "reduce_sum_squares_axis0") => {
+        ("cpu/elementwise_reduction", "reduce_sum_squares_contiguous_axis") => {
             one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_sum_squares(Some(&[0]))?)
         }
-        ("cpu/elementwise_reduction", "masked_log_softmax_axis1") => {
+        ("cpu/elementwise_reduction", "reduce_sum_squares_strided_axis") => {
+            one(traced(trace, tensor_f64(&[2048, 2048], 1))?.reduce_sum_squares(Some(&[1]))?)
+        }
+        ("cpu/elementwise_reduction", "masked_log_softmax_contiguous_axis") => {
+            one(traced(trace, tensor_f64(&[64, 1024], 1))?
+                .masked_log_softmax(&traced(trace, tensor_bool(&[64, 1024]))?, 0)?)
+        }
+        ("cpu/elementwise_reduction", "masked_log_softmax_strided_axis") => {
             one(traced(trace, tensor_f64(&[1024, 64], 1))?
                 .masked_log_softmax(&traced(trace, tensor_bool(&[1024, 64]))?, 1)?)
         }
@@ -2288,18 +2313,6 @@ fn reduce_prod_all_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     })?);
     Ok(())
 }
-fn reduce_max_axis0_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
-    consume(direct(b, |s| {
-        s.reduce_max_read(read(tensor_f64(&[2048, 2048], 1)), &[0])
-    })?);
-    Ok(())
-}
-fn reduce_min_axis1_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
-    consume(direct(b, |s| {
-        s.reduce_min_read(read(tensor_f64(&[4096, 4096], 1)), &[1])
-    })?);
-    Ok(())
-}
 fn reduce_max_all_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_max_read(read(tensor_f64(&[8192, 4096], 1)), &[0, 1])
@@ -2312,49 +2325,75 @@ fn reduce_min_all_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     })?);
     Ok(())
 }
-fn reduce_max_axis1_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_max_contiguous_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+    consume(direct(b, |s| {
+        s.reduce_max_read(read(tensor_f64(&[2048, 2048], 1)), &[0])
+    })?);
+    Ok(())
+}
+fn reduce_max_strided_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_max_read(read(tensor_f64(&[2048, 2048], 1)), &[1])
     })?);
     Ok(())
 }
-fn reduce_min_axis0_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_min_contiguous_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_min_read(read(tensor_f64(&[2048, 2048], 1)), &[0])
     })?);
     Ok(())
 }
-fn reduce_sum_axis0_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_min_strided_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+    consume(direct(b, |s| {
+        s.reduce_min_read(read(tensor_f64(&[2048, 2048], 1)), &[1])
+    })?);
+    Ok(())
+}
+fn reduce_sum_contiguous_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_sum_read(read(tensor_f64(&[2048, 2048], 1)), &[0])
     })?);
     Ok(())
 }
-fn reduce_sum_axis1_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_sum_strided_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_sum_read(read(tensor_f64(&[2048, 2048], 1)), &[1])
     })?);
     Ok(())
 }
-fn reduce_prod_axis0_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_prod_contiguous_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_prod_read(read(tensor_f64_constant(&[2048, 2048], 1.000001)), &[0])
     })?);
     Ok(())
 }
-fn reduce_prod_axis1_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_prod_strided_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_prod_read(read(tensor_f64_constant(&[2048, 2048], 1.000001)), &[1])
     })?);
     Ok(())
 }
-fn reduce_sum_squares_axis0_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_sum_squares_contiguous_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     consume(direct(b, |s| {
         s.reduce_sum_squares_read(read(tensor_f64(&[2048, 2048], 1)), &[0])
     })?);
     Ok(())
 }
-fn masked_log_softmax_axis1_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+fn reduce_sum_squares_strided_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+    consume(direct(b, |s| {
+        s.reduce_sum_squares_read(read(tensor_f64(&[2048, 2048], 1)), &[1])
+    })?);
+    Ok(())
+}
+fn masked_log_softmax_contiguous_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
+    let input = tensor_f64(&[64, 1024], 1);
+    let mask = tensor_bool(&[64, 1024]);
+    consume(direct(b, |session| {
+        input.masked_log_softmax(mask, 0, session)
+    })?);
+    Ok(())
+}
+fn masked_log_softmax_strided_axis_f64(b: &mut CpuEngine) -> tenferro_tensor::Result<()> {
     let input = tensor_f64(&[1024, 64], 1);
     let mask = tensor_bool(&[1024, 64]);
     consume(direct(b, |session| {

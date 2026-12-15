@@ -100,7 +100,7 @@
       "excluded": {}
     },
     {
-      "id": "concatenate_default_f32_n1024",
+      "id": "concatenate_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "concatenate",
       "dtype": "f32",
@@ -111,10 +111,36 @@
       ],
       "variant": "default",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "concatenate_default_f64_n1024",
+      "id": "concatenate_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "concatenate",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "variant": "default",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "concatenate_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "concatenate",
       "dtype": "f64",
@@ -125,7 +151,33 @@
       ],
       "variant": "default",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "concatenate_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "concatenate",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "variant": "default",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "extract_diag_default_f32_n1024",
@@ -238,7 +290,7 @@
       "excluded": {}
     },
     {
-      "id": "take_along_axis_broadcast_indices_f32_n1024",
+      "id": "take_along_axis_broadcast_indices_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "take_along_axis",
       "dtype": "f32",
@@ -249,10 +301,36 @@
       ],
       "variant": "broadcast_indices",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "take_along_axis_batched_indices_f32_n1024",
+      "id": "take_along_axis_broadcast_indices_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "take_along_axis",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "variant": "broadcast_indices",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_batched_indices_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "take_along_axis",
       "dtype": "f32",
@@ -266,10 +344,39 @@
       "excluded": {
         "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
         "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "take_along_axis_broadcast_indices_f64_n1024",
+      "id": "take_along_axis_batched_indices_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "take_along_axis",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "variant": "batched_indices",
+      "issue": 155,
+      "excluded": {
+        "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
+        "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_broadcast_indices_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "take_along_axis",
       "dtype": "f64",
@@ -280,10 +387,36 @@
       ],
       "variant": "broadcast_indices",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "take_along_axis_batched_indices_f64_n1024",
+      "id": "take_along_axis_broadcast_indices_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "take_along_axis",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "variant": "broadcast_indices",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_batched_indices_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "take_along_axis",
       "dtype": "f64",
@@ -297,7 +430,36 @@
       "excluded": {
         "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
         "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_batched_indices_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "take_along_axis",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "variant": "batched_indices",
+      "issue": 155,
+      "excluded": {
+        "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
+        "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "scatter_default_f32_n1024",
@@ -438,7 +600,7 @@
       "excluded": {}
     },
     {
-      "id": "concatenate_default_f32_n1048576",
+      "id": "concatenate_contiguous_axis_f32_n1048576",
       "op": "concatenate",
       "dtype": "f32",
       "n": 1048576,
@@ -448,10 +610,35 @@
       ],
       "variant": "default",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "concatenate_default_f64_n1048576",
+      "id": "concatenate_strided_axis_f32_n1048576",
+      "op": "concatenate",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "variant": "default",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "concatenate_contiguous_axis_f64_n1048576",
       "op": "concatenate",
       "dtype": "f64",
       "n": 1048576,
@@ -461,7 +648,32 @@
       ],
       "variant": "default",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "concatenate_strided_axis_f64_n1048576",
+      "op": "concatenate",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "variant": "default",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "extract_diag_default_f32_n1048576",
@@ -570,7 +782,7 @@
       "excluded": {}
     },
     {
-      "id": "take_along_axis_broadcast_indices_f32_n1048576",
+      "id": "take_along_axis_broadcast_indices_contiguous_axis_f32_n1048576",
       "op": "take_along_axis",
       "dtype": "f32",
       "n": 1048576,
@@ -580,10 +792,35 @@
       ],
       "variant": "broadcast_indices",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "take_along_axis_batched_indices_f32_n1048576",
+      "id": "take_along_axis_broadcast_indices_strided_axis_f32_n1048576",
+      "op": "take_along_axis",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "variant": "broadcast_indices",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_batched_indices_contiguous_axis_f32_n1048576",
       "op": "take_along_axis",
       "dtype": "f32",
       "n": 1048576,
@@ -596,10 +833,38 @@
       "excluded": {
         "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
         "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "take_along_axis_broadcast_indices_f64_n1048576",
+      "id": "take_along_axis_batched_indices_strided_axis_f32_n1048576",
+      "op": "take_along_axis",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "variant": "batched_indices",
+      "issue": 155,
+      "excluded": {
+        "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
+        "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576",
       "op": "take_along_axis",
       "dtype": "f64",
       "n": 1048576,
@@ -609,10 +874,35 @@
       ],
       "variant": "broadcast_indices",
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "take_along_axis_batched_indices_f64_n1048576",
+      "id": "take_along_axis_broadcast_indices_strided_axis_f64_n1048576",
+      "op": "take_along_axis",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "variant": "broadcast_indices",
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_batched_indices_contiguous_axis_f64_n1048576",
       "op": "take_along_axis",
       "dtype": "f64",
       "n": 1048576,
@@ -625,7 +915,35 @@
       "excluded": {
         "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
         "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "take_along_axis_batched_indices_strided_axis_f64_n1048576",
+      "op": "take_along_axis",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "variant": "batched_indices",
+      "issue": 155,
+      "excluded": {
+        "tenferro-cuda-direct": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy.",
+        "tenferro-cuda-eager": "CUDA implementation checked numerically only: batch-coordinate construction uploads scalar constants inside take_along_axis; unavailable under setup-free timing policy."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "scatter_default_f32_n1048576",
@@ -843,7 +1161,7 @@
       }
     },
     {
-      "id": "gather_axis0_f32_n1024",
+      "id": "gather_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "gather",
       "dtype": "f32",
@@ -853,10 +1171,16 @@
         32
       ],
       "gather_axis": 0,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "gather_axis1_f32_n1024",
+      "id": "gather_strided_axis_f32_n1024",
       "regime": "latency",
       "op": "gather",
       "dtype": "f32",
@@ -866,7 +1190,13 @@
         32
       ],
       "gather_axis": 1,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "dynamic_slice_in_bounds_f64_n1024",
@@ -917,7 +1247,7 @@
       }
     },
     {
-      "id": "gather_axis0_f64_n1024",
+      "id": "gather_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "gather",
       "dtype": "f64",
@@ -927,10 +1257,16 @@
         32
       ],
       "gather_axis": 0,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "gather_axis1_f64_n1024",
+      "id": "gather_strided_axis_f64_n1024",
       "regime": "latency",
       "op": "gather",
       "dtype": "f64",
@@ -940,7 +1276,13 @@
         32
       ],
       "gather_axis": 1,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "dynamic_slice_in_bounds_f32_n1048576",
@@ -989,7 +1331,7 @@
       }
     },
     {
-      "id": "gather_axis0_f32_n1048576",
+      "id": "gather_contiguous_axis_f32_n1048576",
       "op": "gather",
       "dtype": "f32",
       "n": 1048576,
@@ -998,10 +1340,16 @@
         1024
       ],
       "gather_axis": 0,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "gather_axis1_f32_n1048576",
+      "id": "gather_strided_axis_f32_n1048576",
       "op": "gather",
       "dtype": "f32",
       "n": 1048576,
@@ -1010,7 +1358,13 @@
         1024
       ],
       "gather_axis": 1,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "dynamic_slice_in_bounds_f64_n1048576",
@@ -1059,7 +1413,7 @@
       }
     },
     {
-      "id": "gather_axis0_f64_n1048576",
+      "id": "gather_contiguous_axis_f64_n1048576",
       "op": "gather",
       "dtype": "f64",
       "n": 1048576,
@@ -1068,10 +1422,16 @@
         1024
       ],
       "gather_axis": 0,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "gather_axis1_f64_n1048576",
+      "id": "gather_strided_axis_f64_n1048576",
       "op": "gather",
       "dtype": "f64",
       "n": 1048576,
@@ -1080,7 +1440,13 @@
         1024
       ],
       "gather_axis": 1,
-      "issue": 155
+      "issue": 155,
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "pad_interior_f32_n1024",
@@ -1436,7 +1802,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_f32_n1024",
+      "id": "stack_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "f32",
@@ -1448,10 +1814,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_f32_n1024",
+      "id": "stack_strided_axis_f32_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "f32",
@@ -1463,7 +1835,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_f64_n1024",
@@ -1489,7 +1867,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_f64_n1024",
+      "id": "stack_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "f64",
@@ -1501,10 +1879,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_f64_n1024",
+      "id": "stack_strided_axis_f64_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "f64",
@@ -1516,7 +1900,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_c32_n1024",
@@ -1542,7 +1932,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_c32_n1024",
+      "id": "stack_contiguous_axis_c32_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "c32",
@@ -1554,10 +1944,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_c32_n1024",
+      "id": "stack_strided_axis_c32_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "c32",
@@ -1569,7 +1965,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_c64_n1024",
@@ -1595,7 +1997,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_c64_n1024",
+      "id": "stack_contiguous_axis_c64_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "c64",
@@ -1607,10 +2009,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_c64_n1024",
+      "id": "stack_strided_axis_c64_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "c64",
@@ -1622,7 +2030,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_i32_n1024",
@@ -1648,7 +2062,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_i32_n1024",
+      "id": "stack_contiguous_axis_i32_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "i32",
@@ -1660,10 +2074,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_i32_n1024",
+      "id": "stack_strided_axis_i32_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "i32",
@@ -1675,7 +2095,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_i64_n1024",
@@ -1701,7 +2127,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_i64_n1024",
+      "id": "stack_contiguous_axis_i64_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "i64",
@@ -1713,10 +2139,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_i64_n1024",
+      "id": "stack_strided_axis_i64_n1024",
       "regime": "latency",
       "op": "stack",
       "dtype": "i64",
@@ -1728,7 +2160,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_f32_n1048576",
@@ -1753,7 +2191,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_f32_n1048576",
+      "id": "stack_contiguous_axis_f32_n1048576",
       "op": "stack",
       "dtype": "f32",
       "n": 1048576,
@@ -1764,10 +2202,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_f32_n1048576",
+      "id": "stack_strided_axis_f32_n1048576",
       "op": "stack",
       "dtype": "f32",
       "n": 1048576,
@@ -1778,7 +2222,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_f64_n1048576",
@@ -1803,7 +2253,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_f64_n1048576",
+      "id": "stack_contiguous_axis_f64_n1048576",
       "op": "stack",
       "dtype": "f64",
       "n": 1048576,
@@ -1814,10 +2264,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_f64_n1048576",
+      "id": "stack_strided_axis_f64_n1048576",
       "op": "stack",
       "dtype": "f64",
       "n": 1048576,
@@ -1828,7 +2284,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_c32_n1048576",
@@ -1853,7 +2315,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_c32_n1048576",
+      "id": "stack_contiguous_axis_c32_n1048576",
       "op": "stack",
       "dtype": "c32",
       "n": 1048576,
@@ -1864,10 +2326,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_c32_n1048576",
+      "id": "stack_strided_axis_c32_n1048576",
       "op": "stack",
       "dtype": "c32",
       "n": 1048576,
@@ -1878,7 +2346,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_c64_n1048576",
@@ -1903,7 +2377,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_c64_n1048576",
+      "id": "stack_contiguous_axis_c64_n1048576",
       "op": "stack",
       "dtype": "c64",
       "n": 1048576,
@@ -1914,10 +2388,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_c64_n1048576",
+      "id": "stack_strided_axis_c64_n1048576",
       "op": "stack",
       "dtype": "c64",
       "n": 1048576,
@@ -1928,7 +2408,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_i32_n1048576",
@@ -1953,7 +2439,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_i32_n1048576",
+      "id": "stack_contiguous_axis_i32_n1048576",
       "op": "stack",
       "dtype": "i32",
       "n": 1048576,
@@ -1964,10 +2450,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_i32_n1048576",
+      "id": "stack_strided_axis_i32_n1048576",
       "op": "stack",
       "dtype": "i32",
       "n": 1048576,
@@ -1978,7 +2470,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "reshape_copy_i64_n1048576",
@@ -2003,7 +2501,7 @@
       "materialization": "Full owned output copy with leading singleton dimension; metadata-only reshape excluded."
     },
     {
-      "id": "stack_axis0_i64_n1048576",
+      "id": "stack_contiguous_axis_i64_n1048576",
       "op": "stack",
       "dtype": "i64",
       "n": 1048576,
@@ -2014,10 +2512,16 @@
       "axis": 0,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 2,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "stack_axis2_i64_n1048576",
+      "id": "stack_strided_axis_i64_n1048576",
       "op": "stack",
       "dtype": "i64",
       "n": 1048576,
@@ -2028,7 +2532,13 @@
       "axis": 2,
       "issue": 155,
       "excluded": {},
-      "unavailable": {}
+      "unavailable": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 2
+      },
+      "tenferro_reverse_axes": true
     }
   ]
 }

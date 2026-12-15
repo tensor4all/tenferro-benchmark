@@ -25,6 +25,35 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import benchmark_wall  # noqa: E402
 import case_status  # noqa: E402
+import format_cpu_fft_results  # noqa: E402
+
+
+def record_fft_comparability(run_dir: Path) -> Path | None:
+    """Mark any cpu/fft rows with unequal calls-per-sample as 'not comparable' in run.yaml."""
+    csvs = sorted(Path(run_dir).glob("cpu_fft_t*.csv"))
+    run_yaml = Path(run_dir) / "run.yaml"
+    if not csvs or not run_yaml.is_file():
+        return None
+    import yaml
+
+    metadata = yaml.safe_load(run_yaml.read_text(encoding="utf-8"))
+    if not isinstance(metadata, dict):
+        return None
+    setup_inclusive = (metadata.get("collection") or {}).get("setup_inclusive_backends", {})
+    not_comparable = format_cpu_fft_results.unequal_calls_per_sample_rows(
+        csvs, setup_inclusive if isinstance(setup_inclusive, dict) else None
+    )
+    if not not_comparable:
+        return None
+    collection = metadata.setdefault("collection", {})
+    existing = collection.get("not_comparable_rows")
+    merged = dict(existing) if isinstance(existing, dict) else {}
+    merged.update(not_comparable)
+    collection["not_comparable_rows"] = merged
+    staged = run_yaml.with_name(run_yaml.name + ".tmp")
+    staged.write_text(yaml.safe_dump(metadata, sort_keys=False), encoding="utf-8")
+    staged.replace(run_yaml)
+    return run_yaml
 
 
 def merge_thread_case_status(run_dir: Path) -> dict | None:
@@ -51,6 +80,9 @@ def finalize(run_dir: Path) -> list[Path]:
     wall = run_dir / "wall_command.json"
     if wall.is_file():
         written.append(wall)
+    updated_run_yaml = record_fft_comparability(run_dir)
+    if updated_run_yaml is not None:
+        written.append(updated_run_yaml)
     return written
 
 

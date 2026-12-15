@@ -324,25 +324,25 @@ function elementwise_cases(fx::Fixtures)
         () -> sum(fx.matrix_sum), nothing))
     push!(cases, ("cpu/elementwise_reduction", "reduce_prod_all", "f64", "8192x4096", "full reduction",
         () -> prod(fx.prod_matrix), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_max_axis0", "f64", "2048x2048", "axis reduction",
-        () -> maximum(fx.matrix_max; dims = 1), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_min_axis1", "f64", "4096x4096", "axis reduction",
-        () -> minimum(fx.matrix_min; dims = 2), nothing))
     push!(cases, ("cpu/elementwise_reduction", "reduce_max_all", "f64", "8192x4096", "full reduction",
         () -> maximum(fx.matrix_sum), nothing))
     push!(cases, ("cpu/elementwise_reduction", "reduce_min_all", "f64", "8192x4096", "full reduction",
         () -> minimum(fx.matrix_sum), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_max_axis1", "f64", "2048x2048", "axis reduction",
+    push!(cases, ("cpu/elementwise_reduction", "reduce_max_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
+        () -> maximum(fx.matrix_axis; dims = 1), nothing))
+    push!(cases, ("cpu/elementwise_reduction", "reduce_max_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; col_major_axis=1",
         () -> maximum(fx.matrix_axis; dims = 2), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_min_axis0", "f64", "2048x2048", "axis reduction",
+    push!(cases, ("cpu/elementwise_reduction", "reduce_min_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
         () -> minimum(fx.matrix_axis; dims = 1), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_sum_axis0", "f64", "2048x2048", "axis reduction",
+    push!(cases, ("cpu/elementwise_reduction", "reduce_min_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; col_major_axis=1",
+        () -> minimum(fx.matrix_axis; dims = 2), nothing))
+    push!(cases, ("cpu/elementwise_reduction", "reduce_sum_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
         () -> sum(fx.matrix_axis; dims = 1), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_sum_axis1", "f64", "2048x2048", "axis reduction",
+    push!(cases, ("cpu/elementwise_reduction", "reduce_sum_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; col_major_axis=1",
         () -> sum(fx.matrix_axis; dims = 2), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_prod_axis0", "f64", "2048x2048", "axis reduction",
+    push!(cases, ("cpu/elementwise_reduction", "reduce_prod_contiguous_axis", "f64", "2048x2048", "axis reduction; layout_class=contiguous_axis; col_major_axis=0",
         () -> prod(fx.prod_axis; dims = 1), nothing))
-    push!(cases, ("cpu/elementwise_reduction", "reduce_prod_axis1", "f64", "2048x2048", "axis reduction",
+    push!(cases, ("cpu/elementwise_reduction", "reduce_prod_strided_axis", "f64", "2048x2048", "axis reduction; layout_class=strided_axis; col_major_axis=1",
         () -> prod(fx.prod_axis; dims = 2), nothing))
     push!(cases, ("cpu/elementwise_reduction", "where_select", "f64", "33554432", "uncovered public API; broadcasted boolean selection",
         () -> ifelse.(fx.cond_fast, fx.x_fast, fx.y_fast), nothing))
@@ -756,21 +756,28 @@ function main()
             println(io, join(FIELDNAMES, ","))
         end
 
-        for (name, shape) in (("reduce_sum_squares_axis0", "2048x2048"),
-                              ("masked_log_softmax_axis1", "1024x64"))
+        for (name, shape, cls) in (("reduce_sum_squares_contiguous_axis", "2048x2048", "contiguous_axis"),
+                                   ("reduce_sum_squares_strided_axis", "2048x2048", "strided_axis"),
+                                   ("masked_log_softmax_contiguous_axis", "1024x64", "contiguous_axis"),
+                                   ("masked_log_softmax_strided_axis", "1024x64", "strided_axis"))
             selected("cpu/elementwise_reduction", name) || continue
             write_row(io, "cpu/elementwise_reduction", name, "f64", num_threads,
                 shape, "julia-base", nothing, nothing, "unsupported",
-                "no matching direct Base operation; composition excluded from operation comparison")
+                "layout_class=$(cls); no matching direct Base operation; composition excluded from operation comparison")
         end
 
         elementwise_names = (
             "add", "sub", "mul", "div", "rem", "neg", "abs", "sign", "maximum", "minimum",
             "compare_lt", "select", "clamp", "exp", "log", "sin", "cos", "tanh", "sqrt", "rsqrt",
             "pow", "expm1", "log1p", "chain_log1p_exp_mul", "reduce_sum_all", "reduce_prod_all",
-            "reduce_max_axis0", "reduce_min_axis1", "reduce_max_all", "reduce_min_all",
-            "reduce_max_axis1", "reduce_min_axis0", "reduce_sum_axis0", "reduce_sum_axis1",
-            "reduce_prod_axis0", "reduce_prod_axis1", "reduce_sum_squares_axis0", "masked_log_softmax_axis1", "where_select",
+            "reduce_max_all", "reduce_min_all",
+            "reduce_max_contiguous_axis", "reduce_max_strided_axis",
+            "reduce_min_contiguous_axis", "reduce_min_strided_axis",
+            "reduce_sum_contiguous_axis", "reduce_sum_strided_axis",
+            "reduce_prod_contiguous_axis", "reduce_prod_strided_axis",
+            "reduce_sum_squares_contiguous_axis", "reduce_sum_squares_strided_axis",
+            "masked_log_softmax_contiguous_axis", "masked_log_softmax_strided_axis",
+            "where_select",
         )
         if any(name -> selected("cpu/elementwise_reduction", name), elementwise_names)
             fx = build_elementwise_fixtures()

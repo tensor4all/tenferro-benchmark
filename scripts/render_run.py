@@ -629,7 +629,17 @@ def render_fft(run_dir: Path, out_dir: Path) -> list[Path]:
     target = metadata.get("target_profile") or "unknown"
     threads = recorded_threads(run_dir, metadata)
     setup_inclusive_backends = (metadata.get("collection") or {}).get("setup_inclusive_backends", {})
-    table = format_cpu_fft_results.format_table(csvs, setup_inclusive_backends)
+    recorded_not_comparable = (metadata.get("collection") or {}).get("not_comparable_rows", {})
+    detected_not_comparable = format_cpu_fft_results.unequal_calls_per_sample_rows(
+        csvs, setup_inclusive_backends
+    )
+    not_comparable_rows = {
+        **(recorded_not_comparable if isinstance(recorded_not_comparable, dict) else {}),
+        **detected_not_comparable,
+    }
+    table = format_cpu_fft_results.format_table(
+        csvs, setup_inclusive_backends, not_comparable_rows=not_comparable_rows or None
+    )
     cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
     summary = format_cpu_ops_results.build_summary(
         csvs, metadata, suite_id="cpu/fft", run_dir=run_dir, cpu_model=cpu_model
@@ -638,6 +648,31 @@ def render_fft(run_dir: Path, out_dir: Path) -> list[Path]:
         summary["rows"] = [
             row for row in summary["rows"] if row["backend"] not in setup_inclusive_backends
         ]
+    if not_comparable_rows:
+        for row in summary["rows"]:
+            group = str(row.get("group") or "")
+            parts = dict(
+                item.split("=", 1) for item in group.split(" / ") if "=" in item
+            )
+            key_id = format_cpu_fft_results.row_key_id(
+                (
+                    parts.get("suite", ""),
+                    str(row.get("case") or ""),
+                    parts.get("dtype", ""),
+                    parts.get("threads", ""),
+                    parts.get("shape", ""),
+                )
+            )
+            spec = not_comparable_rows.get(key_id)
+            if spec is None:
+                continue
+            row["comparability"] = format_cpu_fft_results.NOT_COMPARABLE_STATUS
+            if isinstance(spec, dict):
+                ops_map = spec.get("operations_per_sample") or {}
+                if row.get("backend") in ops_map:
+                    row["operations_per_sample"] = int(ops_map[row["backend"]])
+                if spec.get("reason") and not row.get("reason"):
+                    row["reason"] = str(spec["reason"])
     lines = run_header(
         title="CPU FFT Benchmark Results",
         suite_id="cpu/fft",

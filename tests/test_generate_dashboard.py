@@ -461,15 +461,22 @@ class DashboardTests(unittest.TestCase):
         permutation = summary_document([
             row("pat", "tenferro-cuda-transpose", 2.0, group="pat"),
             row("pat", "tenferro-cuda-to-contiguous", 1.0, group="pat"),
-            row("pat", "pytorch-cuda", 4.0, group="pat"),
+            row("pat", "tenferro-cuda-destination-reuse", 3.0, group="pat"),
+            row("pat", "pytorch-cuda", 6.0, group="pat"),
+            row("pat", "pytorch-cuda-allocating", 4.0, group="pat"),
             row("pat", "cutensor", 2.0, group="pat"),
         ])
         ratios = dashboard.suite_ratios(permutation, "gpu/permutation")
-        self.assertEqual(set(ratios), {"vs PyTorch", "vs cuTENSOR"})
-        self.assertAlmostEqual(ratios["vs PyTorch"]["arms"]["transpose"], 0.5)
-        self.assertAlmostEqual(ratios["vs PyTorch"]["arms"]["to_contiguous"], 0.25)
-        self.assertAlmostEqual(ratios["vs cuTENSOR"]["arms"]["transpose"], 1.0)
-        self.assertAlmostEqual(ratios["vs cuTENSOR"]["arms"]["to_contiguous"], 0.5)
+        self.assertEqual(set(ratios), {"vs PyTorch", "vs PyTorch (allocating)", "vs cuTENSOR"})
+        # Destination-reusing arms pair only against destination-reusing references (#628).
+        self.assertEqual(set(ratios["vs PyTorch"]["arms"]), {"copy_into"})
+        self.assertAlmostEqual(ratios["vs PyTorch"]["arms"]["copy_into"], 0.5)
+        self.assertEqual(set(ratios["vs cuTENSOR"]["arms"]), {"copy_into"})
+        self.assertAlmostEqual(ratios["vs cuTENSOR"]["arms"]["copy_into"], 1.5)
+        # Allocating arms pair only against the allocating PyTorch arm (#628).
+        self.assertEqual(set(ratios["vs PyTorch (allocating)"]["arms"]), {"transpose", "to_contiguous"})
+        self.assertAlmostEqual(ratios["vs PyTorch (allocating)"]["arms"]["transpose"], 0.5)
+        self.assertAlmostEqual(ratios["vs PyTorch (allocating)"]["arms"]["to_contiguous"], 0.25)
 
         perf = summary_document([
             row("transfer_tenferro_8B", "tenferro-cuda", 10.0, group="steady_state"),
@@ -1989,6 +1996,193 @@ class NonOkStatusTest(unittest.TestCase):
             'class="chart-fail">fail · tenferro-cuda-trace · runtime_failed',
             self.family_page,
         )
+
+
+class HostedReferenceSectionTest(unittest.TestCase):
+    """GitHub-hosted nightly profiles render in a separate reference-only section."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.result = self.root / "result"
+        self.benchmarks = self.root / "benchmarks"
+        (self.benchmarks / "cpu").mkdir(parents=True)
+        (self.benchmarks / "gpu").mkdir(parents=True)
+        (self.benchmarks / "cpu" / "einsum.yaml").write_text(
+            "schema_version: 1\nsuite_id: cpu/einsum\ndefaults:\n  regime: throughput\n"
+            "problems:\n  - {id: bin_matmul_256}\n"
+        )
+        (self.benchmarks / "cpu" / "small_work.yaml").write_text(
+            "schema_version: 1\nsuite_id: cpu/small_work\ndefaults:\n  regime: latency\n"
+            "problems:\n  - {id: add_f64_small}\n"
+        )
+        (self.benchmarks / "gpu" / "dense.yaml").write_text(
+            "schema_version: 1\nsuite_id: gpu/dense\ndefaults:\n  regime: throughput\n"
+            "problems:\n  - {id: dense_a, size_elements: 1048576}\n"
+        )
+
+    def write_cpu_suite(self, profile, suite_id, case_id, *, hardware, timestamp="2026-12-14T18:00:00+00:00"):
+        suite_dir = self.result / profile / "cpu"
+        suite_dir.mkdir(parents=True, exist_ok=True)
+        stem = suite_id.split("/", 1)[1]
+        (suite_dir / f"{stem}.md").write_text(f"# {profile} {suite_id}\n\nbody\n")
+        doc = summary_document(
+            [
+                row(case_id, "tenferro-eager", 12.0, group="Threads: 1"),
+                row(case_id, "pytorch-cpu", 10.0, group="Threads: 1"),
+            ],
+            hardware=hardware,
+            timestamp=timestamp,
+            profile=profile,
+            suite_id=suite_id,
+        )
+        (suite_dir / f"{stem}.summary.json").write_text(json.dumps(doc))
+
+    def test_hosted_reference_profiles_cover_all_nightly_cpu_suites(self):
+        from scripts.ci.cpu_ingestion_adapter import CPU_SUITES
+
+        for profile in dashboard.HOSTED_REFERENCE_PROFILES:
+            for suite in CPU_SUITES:
+                self.assertIn((profile, f"cpu/{suite}"), dashboard.MAINTAINED)
+
+    def test_hosted_profiles_render_in_separate_section_without_mixing_canonical_pages(self):
+        self.write_cpu_suite(
+            "evo2-zen5-16c",
+            "cpu/einsum",
+            "bin_matmul_256",
+            hardware={"cpu": "AMD RYZEN AI MAX+ 395"},
+            timestamp="2026-12-12T04:00:00+00:00",
+        )
+        self.write_cpu_suite(
+            "amd-cpu",
+            "cpu/einsum",
+            "bin_matmul_256",
+            hardware={"cpu": "AMD EPYC 7763 64-Core Processor"},
+            timestamp="2026-12-14T18:35:03+00:00",
+        )
+        self.write_cpu_suite(
+            "amd-cpu",
+            "cpu/small_work",
+            "add_f64_small",
+            hardware={"cpu": "AMD EPYC 7763 64-Core Processor"},
+            timestamp="2026-12-14T18:40:00+00:00",
+        )
+        # Non-maintained legacy diagnostic under amd-cpu must stay out of hosted pages.
+        (self.result / "amd-cpu/cpu/openblas_instruction_diagnostics.md").write_text("# legacy\n")
+        self.write_cpu_suite(
+            "mac-cpu",
+            "cpu/einsum",
+            "bin_matmul_256",
+            hardware={"cpu": "arm"},
+            timestamp="2026-12-13T18:02:32+00:00",
+        )
+        # Historical profile must stay completely ungenerated.
+        self.write_cpu_suite(
+            "zen5-cpu",
+            "cpu/einsum",
+            "bin_matmul_256",
+            hardware={"cpu": "AMD Ryzen AI 9 HX 470"},
+        )
+
+        output = self.root / "site"
+        self.assertEqual(
+            dashboard.generate(
+                self.result,
+                output,
+                baseline_dir=self.root / "baseline",
+                git_repo=None,
+                instances_dir=self.root / "instances",
+                benchmarks_dir=self.benchmarks,
+                latest_profiles=dashboard.LATEST_PROFILES,
+                hosted_profiles=dashboard.HOSTED_REFERENCE_PROFILES,
+            ),
+            0,
+        )
+
+        index = (output / "index.html").read_text()
+        self.assertIn('id="hosted-reference"', index)
+        self.assertIn("GitHub-hosted runners (reference only)", index)
+        self.assertIn('href="hosted/amd-cpu/index.html"', index)
+        self.assertIn('href="hosted/mac-cpu/index.html"', index)
+        self.assertIn("nightly-linux-cpu", index)
+        self.assertIn("nightly-mac-cpu", index)
+        self.assertNotIn("zen5-cpu", index)
+
+        # Canonical CPU page never mixes hosted profiles or their dates.
+        canonical_cpu = (output / "cpu/index.html").read_text()
+        self.assertIn("AMD Ryzen AI MAX+ 395", canonical_cpu)
+        self.assertNotIn("amd-cpu", canonical_cpu)
+        self.assertNotIn("mac-cpu", canonical_cpu)
+        self.assertNotIn("2026-12-14", canonical_cpu)
+
+        # Hosted overview pages carry the reference-only warning and exclude legacy diagnostics.
+        amd_page = (output / "hosted/amd-cpu/index.html").read_text()
+        self.assertIn("Reference-quality indicators only", amd_page)
+        self.assertIn("cpu/einsum", amd_page)
+        self.assertNotIn("openblas_instruction_diagnostics", amd_page)
+        self.assertNotIn("<h2>Trend</h2>", amd_page)
+        self.assertFalse((output / "amd-cpu/cpu/openblas_instruction_diagnostics.html").exists())
+
+        amd_latency = (output / "hosted/amd-cpu/latency/index.html").read_text()
+        self.assertIn("Reference-quality indicators only", amd_latency)
+        self.assertIn("cpu/small_work", amd_latency)
+        self.assertNotIn("cpu/einsum", amd_latency)
+
+        # Hosted suite pages link back to hosted/<profile>/, never canonical cpu/.
+        amd_einsum_suite = (output / "amd-cpu/cpu/einsum.html").read_text()
+        self.assertIn('href="../../hosted/amd-cpu/index.html"', amd_einsum_suite)
+        self.assertNotIn('href="../../cpu/index.html"', amd_einsum_suite)
+        self.assertIn("Reference-quality indicators only", amd_einsum_suite)
+
+        amd_small_suite = (output / "amd-cpu/cpu/small_work.html").read_text()
+        self.assertIn('href="../../hosted/amd-cpu/latency/index.html"', amd_small_suite)
+        self.assertNotIn('href="../../cpu/latency/index.html"', amd_small_suite)
+
+        # Every internal link on every generated HTML page resolves to an existing file.
+        for html_path in sorted(output.rglob("*.html")):
+            text = html_path.read_text()
+            for href in re.findall(r'href="([^"#]+)"', text):
+                if "://" in href or href.startswith("mailto:"):
+                    continue
+                target = (html_path.parent / href).resolve()
+                self.assertTrue(target.exists(), f"broken link {href} in {html_path.relative_to(output)}")
+
+    def test_empty_hosted_profile_renders_placeholder_and_rejects_overlap_or_retired(self):
+        output = self.root / "site"
+        self.assertEqual(
+            dashboard.generate(
+                self.result,
+                output,
+                baseline_dir=self.root / "baseline",
+                git_repo=None,
+                instances_dir=self.root / "instances",
+                benchmarks_dir=self.benchmarks,
+                latest_profiles=dashboard.LATEST_PROFILES,
+                hosted_profiles=("amd-cpu", "mac-cpu"),
+            ),
+            0,
+        )
+        index = (output / "index.html").read_text()
+        self.assertIn("no results published yet", index)
+        self.assertFalse((output / "hosted").exists())
+
+        with self.assertRaisesRegex(ValueError, "retired"):
+            dashboard.generate(
+                self.result,
+                self.root / "site-retired",
+                benchmarks_dir=self.benchmarks,
+                latest_profiles=dashboard.LATEST_PROFILES,
+                hosted_profiles=("linux-cpu",),
+            )
+        with self.assertRaisesRegex(ValueError, "both canonical and hosted"):
+            dashboard.generate(
+                self.result,
+                self.root / "site-overlap",
+                benchmarks_dir=self.benchmarks,
+                latest_profiles=("evo2-zen5-16c",),
+                hosted_profiles=("evo2-zen5-16c",),
+            )
 
 
 if __name__ == "__main__":

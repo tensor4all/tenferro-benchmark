@@ -51,6 +51,43 @@ Rules:
   default, and keep the label consistent with `intent` (per-command, bandwidth
   or compute bound).
 
+## Never Mix Layout Classes (Axis-Specific Benchmarks)
+
+Every axis-specific operation (reductions, `softmax`/`log_softmax`/`masked_*`,
+`layer_norm`/`rms_norm`, `take_along_axis`, 2D `concatenate`/`gather`, 2D→3D
+`stack`, single-axis 3D FFT, strided-read reductions, and generalized
+`dot_general` batch/multiple contractions) has a `layout_class`:
+
+- `contiguous_axis`: the operated axis has unit stride (or whole contiguous
+  slice copies for `concatenate`/`gather`/`stack`; unit-stride matrix axes /
+  adjacent contracting dims for `dot_general`) in each backend's native layout.
+- `strided_axis`: the operated axis is strided (non-unit stride / interleaved
+  slices / non-adjacent contracting dims) in each backend's native layout.
+
+Rules:
+
+- Never mix `contiguous_axis` and `strided_axis` in the same row, and never
+  pair backends by logical axis across different native layouts (column-major
+  `tenferro-*` / `julia-base` / `strided-jl` vs row-major `pytorch-*` /
+  `jax-*`). Comparing logical axis 0/1 across column-major and row-major
+  storage pits a contiguous kernel in one backend against a strided kernel in
+  another.
+- Always measure and emit **both** `contiguous_axis` and `strided_axis` as
+  separate rows, pairing backends by physical memory access pattern in their
+  native layout (for example, rank-$k$ reduction: column-major `axis=0` with
+  row-major `dim=k-1` for `contiguous_axis`, and column-major `axis=k-1` with
+  row-major `dim=0` for `strided_axis`).
+- Record `layout_class` in three places for every axis-specific case: the case
+  id, `run.yaml` (`layout_pairing`), and published page rows (Markdown table,
+  `.summary.json`, and HTML dashboard).
+- Keep historical pre-#626 cross-layout rows intact in published pages marked
+  `superseded` (`benchmarks/superseded-rows.yaml`); never delete historical
+  rows or compute cross-backend ratios from superseded rows.
+- Run `uv run python -m unittest tests.test_layout_class` and
+  `scripts/validate_benchmark_suite.py` after changing any axis-specific case;
+  the validator rejects missing `layout_class`, missing paired classes, and
+  axis mappings that contradict a backend's native layout.
+
 ## Mandatory Timing Boundary: Setup Is Untimed
 
 All standard operation benchmarks must measure steady-state operation execution.
@@ -141,8 +178,9 @@ Use target profiles to keep latest reports for multiple hardware classes:
 - `ryzen-9955hx-cpu` (manual reference CPU profile: AMD Ryzen 9 9955HX, manually collected pinned rows; `docs/9955hx-cpu.md`)
 - `zen5-cpu` (historical AMD Ryzen AI 9 HX 470 workstation, pinned rows)
 - `nvidia-gpu` (latest GPU generation: A100)
-- `mac-cpu`, `amd-cpu` (EPYC 7713P), `mac-gpu`: older generations, kept
-  for history only
+- `mac-cpu` (GitHub-hosted `benchmark-nightly-mac-cpu`, reference-only Pages section),
+  `amd-cpu` (GitHub-hosted `benchmark-nightly-linux-cpu`, reference-only Pages section;
+  historically EPYC 7713P), `mac-gpu` (older generation, kept for history only)
 
 `linux-cpu` is retired (2026-11-02). Its reports stay under `result/linux-cpu/`
 with `RETIRED.md`; do not collect, ingest or list it again. It is absent from
@@ -155,12 +193,18 @@ carry two different tenferro revisions); see
 
 `suite_id` remains the workload identity. Do not encode hardware in `suite_id`.
 
-**Only the latest generation is linked.** The Pages site and the README link only
+**Canonical pages link only the latest dedicated generation.** The README table,
+`history.html`, trend charts, and the main GPU/CPU Pages sections link only
 `evo2-zen5-16c` and `nvidia-gpu` (`LATEST_PROFILES` in `scripts/generate_dashboard.py`),
-because people mistake old data for current. Manual reference (`ryzen-9955hx-cpu`) and older
-profiles stay in `result/` and in git history but are neither generated into the site nor
-linked. Moving to a new hardware generation means changing `benchmarks/profiles.yaml`
-(`LATEST_PROFILES`).
+because people mistake old or noisy data for canonical current measurements.
+The GitHub-hosted nightly profiles (`amd-cpu` from `benchmark-nightly-linux-cpu` and
+`mac-cpu` from `benchmark-nightly-mac-cpu`, `HOSTED_REFERENCE_PROFILES`) are published
+in a separate "GitHub-hosted runners (reference only)" section (`hosted/amd-cpu/` and
+`hosted/mac-cpu/`) with an explicit reference-only caveat and are never mixed into the
+canonical `cpu/` page, `history.html`, or `benchmarks/profiles.yaml` (`maintained`).
+Manual reference (`ryzen-9955hx-cpu`) and older profiles (`zen5-cpu`, `mac-gpu`) stay
+in `result/` and in git history and are not generated into the site. Moving the
+canonical CPU generation means changing `benchmarks/profiles.yaml` (`LATEST_PROFILES`).
 
 The landing page, per-suite pages and `history.html` (one entry per commit that changed a
 latest-generation report, with the tenferro-rs revision measured) are generated by the
@@ -313,6 +357,11 @@ Keep these fairness rules when changing or extending the suite:
 - Construct equivalent logical fixture values in tenferro-rs, PyTorch, and JAX,
   while preserving each backend's native layout. Do not charge one backend for a
   layout conversion that another backend performs outside the timed region.
+- Never mix layout classes on axis-specific operations: pair backends by
+  physical memory access pattern (`contiguous_axis` vs `strided_axis`), emit
+  both classes as separate rows with `layout_class` in the case id, `run.yaml`,
+  and published page rows, and keep legacy cross-layout rows marked
+  `superseded` rather than deleting them.
 - Compare materializing operations with materializing operations. Keep metadata-
   only view benchmarks separate, under `cpu/view_metadata` where applicable.
 - Compare tenferro-rs `_into` output reuse with PyTorch `out=` or `copy_` output

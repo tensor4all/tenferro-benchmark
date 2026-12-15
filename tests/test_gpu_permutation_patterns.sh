@@ -31,4 +31,5 @@ for pattern_id in included:
         continue
     assert "tenferro-cuda-to-contiguous" in participants
     assert "pytorch-cuda" in participants
+    assert "pytorch-cuda-allocating" in participants
 PY

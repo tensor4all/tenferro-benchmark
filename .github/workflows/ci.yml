@@ -120,6 +120,8 @@ jobs:
             scripts/render_run.py \
             scripts/finalize_run.py \
             scripts/validate_benchmark_suite.py \
+            scripts/layout_class.py \
+            scripts/superseded_rows.py \
             scripts/collect_run_metadata.py \
             scripts/benchmark_gpu_linalg_ad.py \
             scripts/format_gpu_linalg_ad_results.py \
@@ -174,7 +176,7 @@ jobs:
           grep -qE 'test result: ok\. [1-9][0-9]* passed' /tmp/sampled-dominant.log
 
       - name: Validate results dashboard
-        run: uv run python -m unittest tests.test_generate_dashboard tests.test_generate_history tests.test_result_pipeline tests.test_cpu_thread_reports tests.test_publish_runs tests.test_publish_gpu_page tests.test_report_summary_reasons tests.test_regime_policy tests.test_sampled_einsum_suite tests.test_source_contract tests.test_verification_mode_contract tests.test_cpu_suite_arms_doc tests.test_cpu_ops_backend_rename tests.test_cell_corrections
+        run: uv run python -m unittest tests.test_generate_dashboard tests.test_generate_history tests.test_result_pipeline tests.test_cpu_thread_reports tests.test_publish_runs tests.test_publish_gpu_page tests.test_report_summary_reasons tests.test_regime_policy tests.test_sampled_einsum_suite tests.test_source_contract tests.test_verification_mode_contract tests.test_cpu_suite_arms_doc tests.test_cpu_ops_backend_rename tests.test_cell_corrections tests.test_layout_class tests.test_harness_fairness
 
       - name: Validate the linalg AD verification modes
         run: uv run python -m unittest tests.test_linalg_ad_verify_modes
@@ -187,11 +189,20 @@ jobs:
       - name: Check published pages against the run records they name
         run: uv run python scripts/regenerate_report_summaries.py --check
 
-      - name: Generate the Pages site and check it links only the latest generation
+      - name: Generate the Pages site and check canonical and hosted-reference separation
         run: |
-          uv run python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo .
+          uv run python scripts/generate_dashboard.py --result-dir result --output-dir _site --git-repo . \
+            --hosted-profile amd-cpu --hosted-profile mac-cpu
           test -f _site/index.html && test -f _site/history.html
-          if grep -rlE 'amd-cpu|linux-cpu|mac-cpu|mac-gpu' _site; then
+          test -f _site/cpu/index.html && test -f _site/gpu/index.html
+          test -f _site/hosted/amd-cpu/index.html && test -f _site/hosted/amd-cpu/latency/index.html
+          test -f _site/hosted/mac-cpu/index.html && test -f _site/hosted/mac-cpu/latency/index.html
+          test ! -e _site/linux-cpu && test ! -e _site/mac-gpu && test ! -e _site/zen5-cpu && test ! -e _site/ryzen-9955hx-cpu
+          if grep -rlE 'amd-cpu|linux-cpu|mac-cpu|mac-gpu|zen5-cpu|ryzen-9955hx-cpu' _site/cpu _site/gpu _site/history.html; then
+            echo "ERROR: canonical pages mention a hosted or older hardware profile" >&2
+            exit 1
+          fi
+          if grep -rlE 'mac-gpu|zen5-cpu|ryzen-9955hx-cpu' _site; then
             echo "ERROR: the generated site mentions an older hardware profile" >&2
             exit 1
           fi

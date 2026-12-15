@@ -208,6 +208,8 @@ def fold(row, suite_id=None):
     recorded_mode = (row.get("verification") or {}).get("mode")
     if recorded_mode:
         record["verification"]["mode"] = recorded_mode
+    if row.get("layout_class"):
+        record["layout_class"] = str(row["layout_class"])
     return record
 
 

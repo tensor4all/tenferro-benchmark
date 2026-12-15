@@ -4,11 +4,11 @@ use tenferro_ad::{EagerSession, EagerTensor};
 use tenferro_runtime::{CoreOps, TracedTensor};
 use tenferro_tensor::{CompareDir, Engine, Tensor};
 
-fn axes(case: &Case) -> Option<&'static [isize]> {
+fn axes(case: &Case) -> Option<Vec<isize>> {
     if case.full_reduction {
         None
     } else {
-        Some(&[1isize])
+        Some(vec![case.col_major_axis(1)])
     }
 }
 
@@ -66,21 +66,21 @@ pub(super) fn direct(
         "pow" => x.pow(&inputs[1], s)?,
         "maximum" => x.maximum(&inputs[1], s)?,
         "minimum" => x.minimum(&inputs[1], s)?,
-        "reduce_sum" => x.reduce_sum(axes(case), s)?,
-        "reduce_prod" => x.reduce_prod(axes(case), s)?,
-        "reduce_max" => x.reduce_max(axes(case), s)?,
-        "reduce_min" => x.reduce_min(axes(case), s)?,
-        "reduce_sum_squares" => x.reduce_sum_squares(axes(case), s)?,
-        "reduce_mean" => x.reduce_mean(axes(case), s)?,
+        "reduce_sum" => x.reduce_sum(axes(case).as_deref(), s)?,
+        "reduce_prod" => x.reduce_prod(axes(case).as_deref(), s)?,
+        "reduce_max" => x.reduce_max(axes(case).as_deref(), s)?,
+        "reduce_min" => x.reduce_min(axes(case).as_deref(), s)?,
+        "reduce_sum_squares" => x.reduce_sum_squares(axes(case).as_deref(), s)?,
+        "reduce_mean" => x.reduce_mean(axes(case).as_deref(), s)?,
         "compare" => x.compare(&inputs[1], direction(case)?, s)?,
         "where_select" => inputs[2].where_select(x, &inputs[1], s)?,
         "clamp" => x.clamp(&inputs[1], &inputs[2], s)?,
-        "softmax" => x.softmax(1, s)?,
-        "log_softmax" => x.log_softmax(1, s)?,
-        "masked_softmax" => x.masked_softmax(&inputs[1], 1, s)?,
-        "masked_log_softmax" => x.masked_log_softmax(&inputs[1], 1, s)?,
+        "softmax" => x.softmax(case.col_major_axis(1), s)?,
+        "log_softmax" => x.log_softmax(case.col_major_axis(1), s)?,
+        "masked_softmax" => x.masked_softmax(&inputs[1], case.col_major_axis(1), s)?,
+        "masked_log_softmax" => x.masked_log_softmax(&inputs[1], case.col_major_axis(1), s)?,
         "layer_norm" => x.layer_norm(
-            1,
+            case.col_major_axis(1),
             case.normalization_weight.then(|| &inputs[1]),
             case.normalization_bias
                 .then(|| &inputs[1 + usize::from(case.normalization_weight)]),
@@ -88,7 +88,7 @@ pub(super) fn direct(
             s,
         )?,
         "rms_norm" => x.rms_norm(
-            1,
+            case.col_major_axis(1),
             case.normalization_weight.then(|| &inputs[1]),
             case.normalization_bias
                 .then(|| &inputs[1 + usize::from(case.normalization_weight)]),
@@ -141,22 +141,22 @@ pub(super) fn eager(
         "pow" => s.pow(x, &inputs[1])?,
         "maximum" => s.maximum(x, &inputs[1])?,
         "minimum" => s.minimum(x, &inputs[1])?,
-        "reduce_sum" => s.reduce_sum(x, axes(case))?,
-        "reduce_prod" => s.reduce_prod(x, axes(case))?,
-        "reduce_max" => s.reduce_max(x, axes(case))?,
-        "reduce_min" => s.reduce_min(x, axes(case))?,
-        "reduce_sum_squares" => s.reduce_sum_squares(x, axes(case))?,
-        "reduce_mean" => s.reduce_mean(x, axes(case))?,
+        "reduce_sum" => s.reduce_sum(x, axes(case).as_deref())?,
+        "reduce_prod" => s.reduce_prod(x, axes(case).as_deref())?,
+        "reduce_max" => s.reduce_max(x, axes(case).as_deref())?,
+        "reduce_min" => s.reduce_min(x, axes(case).as_deref())?,
+        "reduce_sum_squares" => s.reduce_sum_squares(x, axes(case).as_deref())?,
+        "reduce_mean" => s.reduce_mean(x, axes(case).as_deref())?,
         "compare" => s.compare(x, &inputs[1], direction(case)?)?,
         "where_select" => s.where_select(&inputs[2], x, &inputs[1])?,
         "clamp" => s.clamp(x, &inputs[1], &inputs[2])?,
-        "softmax" => s.softmax(x, 1)?,
-        "log_softmax" => s.log_softmax(x, 1)?,
-        "masked_softmax" => s.masked_softmax(x, &inputs[1], 1)?,
-        "masked_log_softmax" => s.masked_log_softmax(x, &inputs[1], 1)?,
+        "softmax" => s.softmax(x, case.col_major_axis(1))?,
+        "log_softmax" => s.log_softmax(x, case.col_major_axis(1))?,
+        "masked_softmax" => s.masked_softmax(x, &inputs[1], case.col_major_axis(1))?,
+        "masked_log_softmax" => s.masked_log_softmax(x, &inputs[1], case.col_major_axis(1))?,
         "layer_norm" => s.layer_norm(
             x,
-            1,
+            case.col_major_axis(1),
             case.normalization_weight.then(|| &inputs[1]),
             case.normalization_bias
                 .then(|| &inputs[1 + usize::from(case.normalization_weight)]),
@@ -164,7 +164,7 @@ pub(super) fn eager(
         )?,
         "rms_norm" => s.rms_norm(
             x,
-            1,
+            case.col_major_axis(1),
             case.normalization_weight.then(|| &inputs[1]),
             case.normalization_bias
                 .then(|| &inputs[1 + usize::from(case.normalization_weight)]),
@@ -182,19 +182,19 @@ pub(super) fn trace(case: &Case, inputs: &[TracedTensor]) -> Result<TracedTensor
         "softplus" => x.softplus()?,
         "gelu" => x.gelu()?,
         "gelu_tanh" => x.gelu_tanh()?,
-        "softmax" => x.softmax(1)?,
-        "log_softmax" => x.log_softmax(1)?,
-        "masked_softmax" => x.masked_softmax(&inputs[1], 1)?,
-        "masked_log_softmax" => x.masked_log_softmax(&inputs[1], 1)?,
+        "softmax" => x.softmax(case.col_major_axis(1))?,
+        "log_softmax" => x.log_softmax(case.col_major_axis(1))?,
+        "masked_softmax" => x.masked_softmax(&inputs[1], case.col_major_axis(1))?,
+        "masked_log_softmax" => x.masked_log_softmax(&inputs[1], case.col_major_axis(1))?,
         "layer_norm" => x.layer_norm(
-            1,
+            case.col_major_axis(1),
             case.normalization_weight.then(|| &inputs[1]),
             case.normalization_bias
                 .then(|| &inputs[1 + usize::from(case.normalization_weight)]),
             1e-5,
         )?,
         "rms_norm" => x.rms_norm(
-            1,
+            case.col_major_axis(1),
             case.normalization_weight.then(|| &inputs[1]),
             case.normalization_bias
                 .then(|| &inputs[1 + usize::from(case.normalization_weight)]),

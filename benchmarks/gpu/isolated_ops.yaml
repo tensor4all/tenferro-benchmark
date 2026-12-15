@@ -61,18 +61,30 @@ problems:
     - where_select_f64_n1024
     - clamp_f32_n1024
     - clamp_f64_n1024
-    - reduce_sum_f32_n1024
-    - reduce_sum_f64_n1024
-    - reduce_prod_f32_n1024
-    - reduce_prod_f64_n1024
-    - reduce_max_f32_n1024
-    - reduce_max_f64_n1024
-    - reduce_min_f32_n1024
-    - reduce_min_f64_n1024
-    - reduce_sum_squares_f32_n1024
-    - reduce_sum_squares_f64_n1024
-    - reduce_mean_f32_n1024
-    - reduce_mean_f64_n1024
+    - reduce_sum_contiguous_axis_f32_n1024
+    - reduce_sum_strided_axis_f32_n1024
+    - reduce_sum_contiguous_axis_f64_n1024
+    - reduce_sum_strided_axis_f64_n1024
+    - reduce_prod_contiguous_axis_f32_n1024
+    - reduce_prod_strided_axis_f32_n1024
+    - reduce_prod_contiguous_axis_f64_n1024
+    - reduce_prod_strided_axis_f64_n1024
+    - reduce_max_contiguous_axis_f32_n1024
+    - reduce_max_strided_axis_f32_n1024
+    - reduce_max_contiguous_axis_f64_n1024
+    - reduce_max_strided_axis_f64_n1024
+    - reduce_min_contiguous_axis_f32_n1024
+    - reduce_min_strided_axis_f32_n1024
+    - reduce_min_contiguous_axis_f64_n1024
+    - reduce_min_strided_axis_f64_n1024
+    - reduce_sum_squares_contiguous_axis_f32_n1024
+    - reduce_sum_squares_strided_axis_f32_n1024
+    - reduce_sum_squares_contiguous_axis_f64_n1024
+    - reduce_sum_squares_strided_axis_f64_n1024
+    - reduce_mean_contiguous_axis_f32_n1024
+    - reduce_mean_strided_axis_f32_n1024
+    - reduce_mean_contiguous_axis_f64_n1024
+    - reduce_mean_strided_axis_f64_n1024
     - add_f32_n1048576
     - add_f64_n1048576
     - sub_f32_n1048576
@@ -123,18 +135,30 @@ problems:
     - where_select_f64_n1048576
     - clamp_f32_n1048576
     - clamp_f64_n1048576
-    - reduce_sum_f32_n1048576
-    - reduce_sum_f64_n1048576
-    - reduce_prod_f32_n1048576
-    - reduce_prod_f64_n1048576
-    - reduce_max_f32_n1048576
-    - reduce_max_f64_n1048576
-    - reduce_min_f32_n1048576
-    - reduce_min_f64_n1048576
-    - reduce_sum_squares_f32_n1048576
-    - reduce_sum_squares_f64_n1048576
-    - reduce_mean_f32_n1048576
-    - reduce_mean_f64_n1048576
+    - reduce_sum_contiguous_axis_f32_n1048576
+    - reduce_sum_strided_axis_f32_n1048576
+    - reduce_sum_contiguous_axis_f64_n1048576
+    - reduce_sum_strided_axis_f64_n1048576
+    - reduce_prod_contiguous_axis_f32_n1048576
+    - reduce_prod_strided_axis_f32_n1048576
+    - reduce_prod_contiguous_axis_f64_n1048576
+    - reduce_prod_strided_axis_f64_n1048576
+    - reduce_max_contiguous_axis_f32_n1048576
+    - reduce_max_strided_axis_f32_n1048576
+    - reduce_max_contiguous_axis_f64_n1048576
+    - reduce_max_strided_axis_f64_n1048576
+    - reduce_min_contiguous_axis_f32_n1048576
+    - reduce_min_strided_axis_f32_n1048576
+    - reduce_min_contiguous_axis_f64_n1048576
+    - reduce_min_strided_axis_f64_n1048576
+    - reduce_sum_squares_contiguous_axis_f32_n1048576
+    - reduce_sum_squares_strided_axis_f32_n1048576
+    - reduce_sum_squares_contiguous_axis_f64_n1048576
+    - reduce_sum_squares_strided_axis_f64_n1048576
+    - reduce_mean_contiguous_axis_f32_n1048576
+    - reduce_mean_strided_axis_f32_n1048576
+    - reduce_mean_contiguous_axis_f64_n1048576
+    - reduce_mean_strided_axis_f64_n1048576
     - reduce_sum_full_f32_n1024
     - reduce_prod_full_f32_n1024
     - reduce_max_full_f32_n1024
@@ -197,9 +221,12 @@ problems:
     - neg_i32_n1024
     - abs_i32_n1024
     - sign_i32_n1024
-    - reduce_sum_i32_n1024
-    - reduce_max_i32_n1024
-    - reduce_min_i32_n1024
+    - reduce_sum_contiguous_axis_i32_n1024
+    - reduce_sum_strided_axis_i32_n1024
+    - reduce_max_contiguous_axis_i32_n1024
+    - reduce_max_strided_axis_i32_n1024
+    - reduce_min_contiguous_axis_i32_n1024
+    - reduce_min_strided_axis_i32_n1024
     - add_i64_n1024
     - sub_i64_n1024
     - mul_i64_n1024
@@ -210,9 +237,12 @@ problems:
     - neg_i64_n1024
     - abs_i64_n1024
     - sign_i64_n1024
-    - reduce_sum_i64_n1024
-    - reduce_max_i64_n1024
-    - reduce_min_i64_n1024
+    - reduce_sum_contiguous_axis_i64_n1024
+    - reduce_sum_strided_axis_i64_n1024
+    - reduce_max_contiguous_axis_i64_n1024
+    - reduce_max_strided_axis_i64_n1024
+    - reduce_min_contiguous_axis_i64_n1024
+    - reduce_min_strided_axis_i64_n1024
     - add_i32_n1048576
     - sub_i32_n1048576
     - mul_i32_n1048576
@@ -223,9 +253,12 @@ problems:
     - neg_i32_n1048576
     - abs_i32_n1048576
     - sign_i32_n1048576
-    - reduce_sum_i32_n1048576
-    - reduce_max_i32_n1048576
-    - reduce_min_i32_n1048576
+    - reduce_sum_contiguous_axis_i32_n1048576
+    - reduce_sum_strided_axis_i32_n1048576
+    - reduce_max_contiguous_axis_i32_n1048576
+    - reduce_max_strided_axis_i32_n1048576
+    - reduce_min_contiguous_axis_i32_n1048576
+    - reduce_min_strided_axis_i32_n1048576
     - add_i64_n1048576
     - sub_i64_n1048576
     - mul_i64_n1048576
@@ -236,6 +269,9 @@ problems:
     - neg_i64_n1048576
     - abs_i64_n1048576
     - sign_i64_n1048576
-    - reduce_sum_i64_n1048576
-    - reduce_max_i64_n1048576
-    - reduce_min_i64_n1048576
+    - reduce_sum_contiguous_axis_i64_n1048576
+    - reduce_sum_strided_axis_i64_n1048576
+    - reduce_max_contiguous_axis_i64_n1048576
+    - reduce_max_strided_axis_i64_n1048576
+    - reduce_min_contiguous_axis_i64_n1048576
+    - reduce_min_strided_axis_i64_n1048576

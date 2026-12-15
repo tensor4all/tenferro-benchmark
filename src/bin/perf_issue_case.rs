@@ -2316,6 +2316,10 @@ fn small_grad_trace(params: &Value, timing: &Timing, threads: usize) -> Result<C
 
 fn fft_axis_c2c(params: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
     let n = param_usize(params, "n")?;
+    let axis = params.get("axis").and_then(Value::as_u64).unwrap_or(0) as usize;
+    if axis > 2 {
+        return Err(format!("invalid fft_axis_c2c axis {axis}").into());
+    }
     let arm = param_str(params, "arm")?;
     if arm != "fft-executor" {
         return Err(format!("unknown fft_axis_c2c arm {arm}").into());
@@ -2325,42 +2329,63 @@ fn fft_axis_c2c(params: &Value, timing: &Timing, threads: usize) -> Result<CaseO
     let mut backend = tenferro_einsum_benchmark::cpu_engine(Some(threads))?;
     let mut executor = FftExecutor::default();
     let bytes = n * n * n * 16;
+    let options = FftOptions::default()
+        .axis(axis as isize)
+        .norm(FftNorm::Backward);
     let (error, measurement) =
         backend.with_backend_session(|s| -> Result<(f64, Measurement)> {
-            // Correctness on sampled lanes against a direct DFT of length n.
-            let out = executor.fft_with(
-                &input,
-                &FftOptions::default().axis(0).norm(FftNorm::Backward),
-                s,
-            )?;
+            // Correctness on sampled lanes against a direct DFT of length n along `axis`.
+            let out = executor.fft_with(&input, &options, s)?;
             let got = out.as_slice::<Complex64>()?;
             let mut worst = 0.0f64;
             for probe in 0..64usize {
-                let (k, j, l) = ((probe * 37) % n, (probe * 11) % n, (probe * 5) % n);
-                let want: Complex64 = (0..n)
-                    .map(|m| {
-                        let angle = -2.0 * std::f64::consts::PI * (k * m) as f64 / n as f64;
-                        data[m + n * j + n * n * l] * Complex64::from_polar(1.0, angle)
-                    })
-                    .sum();
-                let have = got[k + n * j + n * n * l];
+                let (a, b, c) = ((probe * 37) % n, (probe * 11) % n, (probe * 5) % n);
+                let idx = |x: usize, y: usize, z: usize| x + n * y + n * n * z;
+                let (k, want, have) = match axis {
+                    0 => {
+                        let w: Complex64 = (0..n)
+                            .map(|m| {
+                                let angle = -2.0 * std::f64::consts::PI * (a * m) as f64 / n as f64;
+                                data[idx(m, b, c)] * Complex64::from_polar(1.0, angle)
+                            })
+                            .sum();
+                        (a, w, got[idx(a, b, c)])
+                    }
+                    1 => {
+                        let w: Complex64 = (0..n)
+                            .map(|m| {
+                                let angle = -2.0 * std::f64::consts::PI * (b * m) as f64 / n as f64;
+                                data[idx(a, m, c)] * Complex64::from_polar(1.0, angle)
+                            })
+                            .sum();
+                        (b, w, got[idx(a, b, c)])
+                    }
+                    _ => {
+                        let w: Complex64 = (0..n)
+                            .map(|m| {
+                                let angle = -2.0 * std::f64::consts::PI * (c * m) as f64 / n as f64;
+                                data[idx(a, b, m)] * Complex64::from_polar(1.0, angle)
+                            })
+                            .sum();
+                        (c, w, got[idx(a, b, c)])
+                    }
+                };
+                let _ = k;
                 worst = worst.max(rel_error_c64(have, want));
             }
             let error = check_tol(worst, 1e-9, "fft lanes against direct DFT")?;
-            let measurement = measure(timing, bytes, || {
-                Ok(executor.fft_with(
-                    &input,
-                    &FftOptions::default().axis(0).norm(FftNorm::Backward),
-                    s,
-                )?)
-            })?;
+            let measurement = measure(timing, bytes, || Ok(executor.fft_with(&input, &options, s)?))?;
             Ok((error, measurement))
         })??;
     Ok(CaseOutcome {
         max_rel_error: error,
         measurement: Some(measurement),
         timer: vec![
-            "FftExecutor::fft over axis 0 on the borrowed caller-held session",
+            if axis == 0 {
+                "FftExecutor::fft over axis 0 (contiguous_axis) on the borrowed caller-held session"
+            } else {
+                "FftExecutor::fft over axis 2 (strided_axis) on the borrowed caller-held session"
+            },
             "output_allocation",
         ],
         outside_timer: vec![

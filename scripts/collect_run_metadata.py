@@ -22,6 +22,10 @@ from campaign_toolkit import hostinfo as campaign_hostinfo
 from collect_gpu_info import collect_cuda_metadata, detect_container
 
 from benchmark_layout import safe_suite_id_parts, safe_target_profile
+try:
+    import layout_class
+except ImportError:  # standalone temp-dir copies in shell tests
+    layout_class = None
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 
@@ -712,6 +716,10 @@ def build_metadata(args: argparse.Namespace) -> dict[str, Any]:
         cuda = collect_cuda_metadata(args.cuda_device_ordinal)
         if cuda is not None:
             metadata["cuda"] = cuda
+    if layout_class is not None:
+        pairing = layout_class.build_run_layout_pairing(args.suite_id)
+        if pairing is not None:
+            metadata["layout_pairing"] = pairing
     return metadata
 
 

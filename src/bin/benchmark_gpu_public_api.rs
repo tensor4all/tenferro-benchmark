@@ -69,6 +69,17 @@ struct Array {
     dtype: String,
     file: String,
 }
+#[derive(Deserialize, Default, Clone)]
+struct DotLayoutSpec {
+    #[serde(default)]
+    lhs_contracting_dims: Vec<usize>,
+    #[serde(default)]
+    rhs_contracting_dims: Vec<usize>,
+    #[serde(default)]
+    lhs_batch_dims: Vec<usize>,
+    #[serde(default)]
+    rhs_batch_dims: Vec<usize>,
+}
 #[derive(Deserialize)]
 struct Case {
     id: String,
@@ -120,6 +131,14 @@ struct Case {
     #[serde(default)]
     rhs_conj: bool,
     #[serde(default)]
+    layout_class: Option<String>,
+    #[serde(default)]
+    axis_by_layout: HashMap<String, isize>,
+    #[serde(default)]
+    dot_by_layout: HashMap<String, DotLayoutSpec>,
+    #[serde(default)]
+    tenferro_reverse_axes: bool,
+    #[serde(default)]
     excluded: HashMap<String, String>,
     #[serde(default)]
     unavailable: HashMap<String, String>,
@@ -128,6 +147,68 @@ struct Case {
     /// of the arm, so every arm copies the same block into its record.
     #[serde(default)]
     traffic: Option<Value>,
+}
+
+impl Case {
+    pub(crate) fn col_major_axis(&self, default: isize) -> isize {
+        self.axis_by_layout
+            .get("col_major")
+            .copied()
+            .unwrap_or(default)
+    }
+
+    pub(crate) fn reverses_output(&self, expected_rank: usize) -> bool {
+        self.tenferro_reverse_axes && self.op != "dot_general_axes" && expected_rank >= 2
+    }
+
+    pub(crate) fn expected_device_shape(&self, logical_shape: &[usize]) -> Vec<usize> {
+        if self.reverses_output(logical_shape.len()) {
+            logical_shape.iter().copied().rev().collect()
+        } else {
+            logical_shape.to_vec()
+        }
+    }
+}
+
+/// Reverse the axis order of a host col-major tensor (outside timing).
+fn reverse_axes_tensor(t: &Tensor) -> Result<Tensor> {
+    let shape = t.shape();
+    if shape.len() < 2 {
+        return Ok(t.duplicate()?);
+    }
+    let rev_shape: Vec<usize> = shape.iter().copied().rev().collect();
+    let total: usize = shape.iter().product();
+    macro_rules! permute {
+        ($ty:ty) => {{
+            let src = t.as_slice::<$ty>()?;
+            let mut dst = vec![src[0]; total];
+            let rank = shape.len();
+            let mut coords = vec![0usize; rank];
+            for (old_idx, &val) in src.iter().enumerate() {
+                let mut rem = old_idx;
+                for d in 0..rank {
+                    coords[d] = rem % shape[d];
+                    rem /= shape[d];
+                }
+                let mut new_idx = 0usize;
+                for d in 0..rank {
+                    new_idx = new_idx * shape[d] + coords[d];
+                }
+                dst[new_idx] = val;
+            }
+            Tensor::from_vec_col_major(rev_shape, dst)?
+        }};
+    }
+    Ok(match t.dtype() {
+        DType::Bool => permute!(bool),
+        DType::I32 => permute!(i32),
+        DType::I64 => permute!(i64),
+        DType::F32 => permute!(f32),
+        DType::F64 => permute!(f64),
+        DType::C32 => permute!(Complex32),
+        DType::C64 => permute!(Complex64),
+        _ => return Err("unsupported dtype for reverse_axes_tensor".into()),
+    })
 }
 struct Settings {
     verify_only: bool,
@@ -367,11 +448,17 @@ impl<'a> Expected<'a> {
                 .map(|fingerprint| (stored, fingerprint))
         }) {
             let (stored, fingerprint) = stored;
+            let expected_device_shape = self.case.expected_device_shape(&stored.shape);
             if !matches!(actual.dtype(), DType::Bool | DType::I32 | DType::I64)
-                && actual.shape() == stored.shape.as_slice()
+                && actual.shape() == expected_device_shape.as_slice()
                 && dtype_name(actual.dtype()) == stored.dtype
             {
-                let host = download_tensor(rt, actual)?;
+                let downloaded = download_tensor(rt, actual)?;
+                let host = if self.case.reverses_output(stored.shape.len()) {
+                    reverse_axes_tensor(&downloaded)?
+                } else {
+                    downloaded
+                };
                 let (real, imaginary) = real_and_imaginary(&host)?;
                 let live =
                     tenferro_einsum_benchmark::fingerprint::Fingerprint::of(&real, &imaginary);
@@ -484,17 +571,23 @@ fn verify(rt: &CudaRuntime, actual: &Tensor, expected: &Tensor, case: &Case) -> 
     {
         return Err("CPU fallback or incorrect CUDA allocation placement".into());
     }
-    if actual.shape() != expected.shape() || actual.dtype() != expected.dtype() {
+    let expected_device_shape = case.expected_device_shape(expected.shape());
+    if actual.shape() != expected_device_shape.as_slice() || actual.dtype() != expected.dtype() {
         return Err(format!(
             "verification shape/dtype mismatch: {:?}/{:?} vs {:?}/{:?}",
             actual.shape(),
             actual.dtype(),
-            expected.shape(),
+            expected_device_shape,
             expected.dtype()
         )
         .into());
     }
-    let host = download_tensor(rt, actual)?;
+    let downloaded = download_tensor(rt, actual)?;
+    let host = if case.reverses_output(expected.shape().len()) {
+        reverse_axes_tensor(&downloaded)?
+    } else {
+        downloaded
+    };
     // Before the exact-integer path as well: it returns a score without ever
     // reaching `scored`.
     check_tolerances(case)?;
@@ -667,7 +760,16 @@ fn run(
     let input_host = case
         .inputs
         .iter()
-        .map(|a| read_array(root, a))
+        .enumerate()
+        .map(|(index, a)| {
+            let tensor = read_array(root, a)?;
+            let skip_reverse = case.op == "gather" && index == 1;
+            if case.tenferro_reverse_axes && !skip_reverse && tensor.shape().len() >= 2 {
+                reverse_axes_tensor(&tensor)
+            } else {
+                Ok(tensor)
+            }
+        })
         .collect::<Result<Vec<_>>>()?;
     let mut expected = Expected::new(root, case, 0)?;
     let fixture_ms = fixtures_started.elapsed().as_secs_f64() * 1e3;
@@ -954,6 +1056,7 @@ fn verify_eager_inspected(
 ) -> Result<f64> {
     let read = output.tensor_read();
     let reference = expected.tensor_metadata();
+    let expected_device_shape = expected.case.expected_device_shape(reference.0);
     let device = read
         .placement()
         .device
@@ -962,7 +1065,7 @@ fn verify_eager_inspected(
     if device.kind != tenferro_tensor::DeviceKind::Gpu(tenferro_tensor::GpuBackendKind::Cuda)
         || device.ordinal != env_usize("GPU_BENCH_DEVICE", 0)?
         || read.allocation_domain().is_none()
-        || read.shape() != reference.0
+        || read.shape() != expected_device_shape.as_slice()
         || read.dtype() != reference.1
     {
         return Err("verification eager original placement/shape/dtype mismatch".into());
@@ -1041,6 +1144,9 @@ fn main() -> Result<()> {
                 "fixtures, H2D, handles, plan initialization and output validation outside timing"
             },
             "synchronization":"CudaRuntime::synchronize; no D2H in timed region"});
+        if let Some(cls) = case.layout_class.as_deref() {
+            row["layout_class"] = json!(cls);
+        }
         if case.op.starts_with("einsum_plan") {
             row["plan_policy"] = json!("ConcreteEinsumPlan prepared once for ik,kj->ij outside execution and sampling; one entered session");
             row["input_layout_policy"] = json!(if case.op.contains("strided") {
