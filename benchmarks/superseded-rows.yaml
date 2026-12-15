@@ -1,0 +1,124 @@
+# Published axis-specific rows superseded by tenferro-benchmark#626.
+#
+# Before #626, axis-specific cases paired backends by logical axis across
+# row-major (PyTorch, JAX) and column-major (tenferro-rs, Julia) native
+# layouts, comparing strided operations in one backend against contiguous
+# operations in another. Raw run records are never edited and old published
+# rows are kept (not deleted), marked `superseded` until re-collection adds
+# the layout_class-paired `contiguous_axis` and `strided_axis` rows.
+#
+# Matching applies ONLY to legacy rows that carry no `layout_class`.
+ref: "tenferro-benchmark#626"
+reason: >-
+  paired logical axis across row-major (PyTorch/JAX) and column-major
+  (tenferro-rs/Julia) native layouts; superseded by layout_class-paired
+  contiguous_axis and strided_axis rows
+rows:
+  cpu/public_api:
+    cpu/elementwise_reduction:
+      reduce_sum_axis0:
+        replaced_by: [reduce_sum_contiguous_axis, reduce_sum_strided_axis]
+      reduce_sum_axis1:
+        replaced_by: [reduce_sum_contiguous_axis, reduce_sum_strided_axis]
+      reduce_prod_axis0:
+        replaced_by: [reduce_prod_contiguous_axis, reduce_prod_strided_axis]
+      reduce_prod_axis1:
+        replaced_by: [reduce_prod_contiguous_axis, reduce_prod_strided_axis]
+      reduce_max_axis0:
+        replaced_by: [reduce_max_contiguous_axis, reduce_max_strided_axis]
+      reduce_max_axis1:
+        replaced_by: [reduce_max_contiguous_axis, reduce_max_strided_axis]
+      reduce_min_axis0:
+        replaced_by: [reduce_min_contiguous_axis, reduce_min_strided_axis]
+      reduce_min_axis1:
+        replaced_by: [reduce_min_contiguous_axis, reduce_min_strided_axis]
+      reduce_sum_squares_axis0:
+        replaced_by: [reduce_sum_squares_contiguous_axis, reduce_sum_squares_strided_axis]
+      masked_log_softmax_axis1:
+        replaced_by: [masked_log_softmax_contiguous_axis, masked_log_softmax_strided_axis]
+    cpu/neural_public_api:
+      reduce_mean:
+        replaced_by: [reduce_mean_contiguous_axis, reduce_mean_strided_axis]
+      softmax:
+        replaced_by: [softmax_contiguous_axis, softmax_strided_axis]
+      log_softmax:
+        replaced_by: [log_softmax_contiguous_axis, log_softmax_strided_axis]
+      masked_softmax:
+        replaced_by: [masked_softmax_contiguous_axis, masked_softmax_strided_axis]
+      layer_norm:
+        replaced_by: [layer_norm_contiguous_axis, layer_norm_strided_axis]
+      rms_norm:
+        replaced_by: [rms_norm_contiguous_axis, rms_norm_strided_axis]
+      take_along_axis:
+        replaced_by: [take_along_axis_contiguous_axis, take_along_axis_strided_axis]
+
+  cpu/perf_issues:
+    "*":
+      fft_axis0_c64_fft-executor_n128:
+        replaced_by: [fft_contiguous_axis_c64_fft-executor_n128, fft_strided_axis_c64_fft-executor_n128]
+      fft_axis0_c64_pytorch_n128:
+        replaced_by: [fft_contiguous_axis_c64_pytorch_n128, fft_strided_axis_c64_pytorch_n128]
+      followup_real_reduce_sum_axis1_direct-shared:
+        replaced_by: [followup_real_reduce_sum_strided_axis_direct-shared]
+      followup_real_reduce_sum_axis1_pytorch:
+        replaced_by: [followup_real_reduce_sum_strided_axis_pytorch]
+      followup_real_reduce_prod_axis1_direct-shared:
+        replaced_by: [followup_real_reduce_prod_strided_axis_direct-shared]
+      followup_real_reduce_prod_axis1_pytorch:
+        replaced_by: [followup_real_reduce_prod_strided_axis_pytorch]
+
+  gpu/nn:
+    "*":
+      softmax_f64_n1048576:
+        replaced_by: [softmax_contiguous_axis_f64_n1048576, softmax_strided_axis_f64_n1048576]
+      log_softmax_f64_n1048576:
+        replaced_by: [log_softmax_contiguous_axis_f64_n1048576, log_softmax_strided_axis_f64_n1048576]
+      masked_softmax_f64_n1048576:
+        replaced_by: [masked_softmax_contiguous_axis_f64_n1048576, masked_softmax_strided_axis_f64_n1048576]
+      masked_log_softmax_f64_n1048576:
+        replaced_by: [masked_log_softmax_contiguous_axis_f64_n1048576, masked_log_softmax_strided_axis_f64_n1048576]
+      layer_norm_f64_n1048576:
+        replaced_by: [layer_norm_contiguous_axis_f64_n1048576, layer_norm_strided_axis_f64_n1048576]
+      rms_norm_f64_n1048576:
+        replaced_by: [rms_norm_contiguous_axis_f64_n1048576, rms_norm_strided_axis_f64_n1048576]
+
+  gpu/isolated_ops:
+    "*":
+      reduce_sum_f64_n1048576:
+        replaced_by: [reduce_sum_contiguous_axis_f64_n1048576, reduce_sum_strided_axis_f64_n1048576]
+      reduce_prod_f64_n1048576:
+        replaced_by: [reduce_prod_contiguous_axis_f64_n1048576, reduce_prod_strided_axis_f64_n1048576]
+      reduce_max_f64_n1048576:
+        replaced_by: [reduce_max_contiguous_axis_f64_n1048576, reduce_max_strided_axis_f64_n1048576]
+      reduce_min_f64_n1048576:
+        replaced_by: [reduce_min_contiguous_axis_f64_n1048576, reduce_min_strided_axis_f64_n1048576]
+      reduce_sum_squares_f64_n1048576:
+        replaced_by: [reduce_sum_squares_contiguous_axis_f64_n1048576, reduce_sum_squares_strided_axis_f64_n1048576]
+      reduce_mean_f64_n1048576:
+        replaced_by: [reduce_mean_contiguous_axis_f64_n1048576, reduce_mean_strided_axis_f64_n1048576]
+
+  gpu/structural:
+    "*":
+      concatenate_default_f64_n1048576:
+        replaced_by: [concatenate_contiguous_axis_f64_n1048576, concatenate_strided_axis_f64_n1048576]
+      take_along_axis_broadcast_indices_f64_n1048576:
+        replaced_by: [take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576, take_along_axis_broadcast_indices_strided_axis_f64_n1048576]
+      gather_axis0_f64_n1048576:
+        replaced_by: [gather_contiguous_axis_f64_n1048576, gather_strided_axis_f64_n1048576]
+      stack_axis0_f64_n1048576:
+        replaced_by: [stack_contiguous_axis_f64_n1048576, stack_strided_axis_f64_n1048576]
+
+  gpu/reuse_contraction:
+    "*":
+      dot_general_batch_f64_s256:
+        replaced_by: [dot_general_batch_contiguous_axis_f64_s256, dot_general_batch_strided_axis_f64_s256]
+      reduce_sum_strided_read_f64_n1048576:
+        replaced_by: [reduce_sum_strided_read_contiguous_axis_f64_n1048576, reduce_sum_strided_read_strided_axis_f64_n1048576]
+      reduce_prod_strided_read_f64_n1048576:
+        replaced_by: [reduce_prod_strided_read_contiguous_axis_f64_n1048576, reduce_prod_strided_read_strided_axis_f64_n1048576]
+      reduce_max_strided_read_f64_n1048576:
+        replaced_by: [reduce_max_strided_read_contiguous_axis_f64_n1048576, reduce_max_strided_read_strided_axis_f64_n1048576]
+      reduce_min_strided_read_f64_n1048576:
+        replaced_by: [reduce_min_strided_read_contiguous_axis_f64_n1048576, reduce_min_strided_read_strided_axis_f64_n1048576]
+      reduce_sum_squares_strided_read_f64_n1048576:
+        replaced_by: [reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576, reduce_sum_squares_strided_read_strided_axis_f64_n1048576]

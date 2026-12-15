@@ -162,8 +162,8 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/elementwise_reduction | `log` | f64 | 8 | `8388608` | 1.809 ± 0.437 | - | 1.857 ± 0.345 | 5.281 ± 0.067 | 12.359 ± 0.245 | 50.690 ± 6.228 | 7.533 ± 7.624 |
 | cpu/elementwise_reduction | `log1p` | f64 | 4 | `4194304` | 1.581 ± 0.009 | - | 1.579 ± 0.006 | 3.832 ± 0.117 | 6.297 ± 0.057 | 29.590 ± 4.155 | 9.568 ± 5.480 |
 | cpu/elementwise_reduction | `log1p` | f64 | 8 | `4194304` | 0.807 ± 0.063 | - | 0.868 ± 0.083 | 2.029 ± 0.137 | 6.130 ± 0.132 | 29.991 ± 4.897 | 4.908 ± 7.471 |
-| cpu/elementwise_reduction | `masked_log_softmax_axis1` | f64 | 4 | `1024x64` | 0.097 ± 0.001 | 0.111 ± 0.001 | unsupported | unsupported | 0.103 ± 0.005 | - | - |
-| cpu/elementwise_reduction | `masked_log_softmax_axis1` | f64 | 8 | `1024x64` | 0.093 ± 0.001 | 0.110 ± 0.001 | unsupported | unsupported | 0.148 ± 0.003 | - | - |
+| cpu/elementwise_reduction | `masked_log_softmax_axis1` | f64 | 4 | `1024x64` | 0.097 ± 0.001 (superseded) | 0.111 ± 0.001 (superseded) | unsupported | unsupported | 0.103 ± 0.005 (superseded) | - | - |
+| cpu/elementwise_reduction | `masked_log_softmax_axis1` | f64 | 8 | `1024x64` | 0.093 ± 0.001 (superseded) | 0.110 ± 0.001 (superseded) | unsupported | unsupported | 0.148 ± 0.003 (superseded) | - | - |
 | cpu/elementwise_reduction | `maximum` | f64 | 4 | `33554432` | 20.686 ± 0.102 | - | 20.532 ± 0.147 | 20.705 ± 0.206 | 22.111 ± 0.204 | 80.262 ± 0.310 | 46.555 ± 1.114 |
 | cpu/elementwise_reduction | `maximum` | f64 | 8 | `33554432` | 15.997 ± 0.114 | - | 15.879 ± 0.087 | 15.979 ± 0.077 | 22.620 ± 0.257 | 76.024 ± 0.943 | 28.964 ± 0.820 |
 | cpu/elementwise_reduction | `minimum` | f64 | 4 | `33554432` | 20.695 ± 0.153 | - | 20.543 ± 0.140 | 20.821 ± 0.200 | 22.017 ± 0.250 | 79.579 ± 0.803 | 46.716 ± 0.803 |
@@ -176,30 +176,30 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/elementwise_reduction | `pow` | f64 | 8 | `4194304` | 6.210 ± 0.016 | - | 6.298 ± 0.017 | 3.999 ± 0.262 | 14.839 ± 0.164 | 124.912 ± 5.165 | 11.631 ± 5.875 |
 | cpu/elementwise_reduction | `reduce_max_all` | f64 | 4 | `8192x4096` | 4.280 ± 0.026 | - | 4.274 ± 0.035 | 4.224 ± 0.013 | 16.973 ± 0.015 | 11.445 ± 0.299 | - |
 | cpu/elementwise_reduction | `reduce_max_all` | f64 | 8 | `8192x4096` | 4.256 ± 0.036 | - | 4.243 ± 0.010 | 4.133 ± 0.010 | 16.949 ± 0.025 | 11.526 ± 0.194 | - |
-| cpu/elementwise_reduction | `reduce_max_axis0` | f64 | 4 | `2048x2048` | 0.504 ± 0.014 | - | 0.507 ± 0.027 | 8.231 ± 0.059 | 0.462 ± 0.021 | 1.124 ± 0.131 | - |
-| cpu/elementwise_reduction | `reduce_max_axis0` | f64 | 8 | `2048x2048` | 0.253 ± 0.003 | - | 0.259 ± 0.012 | 5.639 ± 0.029 | 0.452 ± 0.063 | 1.214 ± 0.067 | - |
-| cpu/elementwise_reduction | `reduce_max_axis1` | f64 | 4 | `2048x2048` | 0.460 ± 0.009 | - | 0.471 ± 0.007 | 0.787 ± 0.012 | 1.171 ± 0.040 | 0.622 ± 0.036 | - |
-| cpu/elementwise_reduction | `reduce_max_axis1` | f64 | 8 | `2048x2048` | 0.332 ± 0.003 | - | 0.273 ± 0.005 | 0.397 ± 0.008 | 1.180 ± 0.037 | 0.594 ± 0.020 | - |
+| cpu/elementwise_reduction | `reduce_max_axis0` | f64 | 4 | `2048x2048` | 0.504 ± 0.014 (superseded) | - | 0.507 ± 0.027 (superseded) | 8.231 ± 0.059 (superseded) | 0.462 ± 0.021 (superseded) | 1.124 ± 0.131 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_max_axis0` | f64 | 8 | `2048x2048` | 0.253 ± 0.003 (superseded) | - | 0.259 ± 0.012 (superseded) | 5.639 ± 0.029 (superseded) | 0.452 ± 0.063 (superseded) | 1.214 ± 0.067 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_max_axis1` | f64 | 4 | `2048x2048` | 0.460 ± 0.009 (superseded) | - | 0.471 ± 0.007 (superseded) | 0.787 ± 0.012 (superseded) | 1.171 ± 0.040 (superseded) | 0.622 ± 0.036 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_max_axis1` | f64 | 8 | `2048x2048` | 0.332 ± 0.003 (superseded) | - | 0.273 ± 0.005 (superseded) | 0.397 ± 0.008 (superseded) | 1.180 ± 0.037 (superseded) | 0.594 ± 0.020 (superseded) | - |
 | cpu/elementwise_reduction | `reduce_min_all` | f64 | 4 | `8192x4096` | 4.314 ± 0.028 | - | 4.296 ± 0.032 | 4.221 ± 0.007 | 16.952 ± 0.028 | 12.489 ± 0.075 | - |
 | cpu/elementwise_reduction | `reduce_min_all` | f64 | 8 | `8192x4096` | 4.251 ± 0.019 | - | 4.243 ± 0.019 | 4.118 ± 0.006 | 16.999 ± 0.032 | 12.656 ± 0.050 | - |
-| cpu/elementwise_reduction | `reduce_min_axis0` | f64 | 4 | `2048x2048` | 0.483 ± 0.024 | - | 0.522 ± 0.066 | 8.177 ± 0.144 | 0.485 ± 0.056 | 1.109 ± 0.084 | - |
-| cpu/elementwise_reduction | `reduce_min_axis0` | f64 | 8 | `2048x2048` | 0.237 ± 0.004 | - | 0.240 ± 0.006 | 6.321 ± 0.025 | 0.531 ± 0.030 | 1.121 ± 0.127 | - |
-| cpu/elementwise_reduction | `reduce_min_axis1` | f64 | 4 | `4096x4096` | 2.525 ± 0.039 | - | 2.583 ± 0.022 | 2.915 ± 0.014 | 4.541 ± 0.103 | 4.537 ± 0.079 | - |
-| cpu/elementwise_reduction | `reduce_min_axis1` | f64 | 8 | `4096x4096` | 2.091 ± 0.011 | - | 2.134 ± 0.026 | 1.941 ± 0.016 | 4.549 ± 0.093 | 4.500 ± 0.042 | - |
+| cpu/elementwise_reduction | `reduce_min_axis0` | f64 | 4 | `2048x2048` | 0.483 ± 0.024 (superseded) | - | 0.522 ± 0.066 (superseded) | 8.177 ± 0.144 (superseded) | 0.485 ± 0.056 (superseded) | 1.109 ± 0.084 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_min_axis0` | f64 | 8 | `2048x2048` | 0.237 ± 0.004 (superseded) | - | 0.240 ± 0.006 (superseded) | 6.321 ± 0.025 (superseded) | 0.531 ± 0.030 (superseded) | 1.121 ± 0.127 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_min_axis1` | f64 | 4 | `4096x4096` | 2.525 ± 0.039 (superseded) | - | 2.583 ± 0.022 (superseded) | 2.915 ± 0.014 (superseded) | 4.541 ± 0.103 (superseded) | 4.537 ± 0.079 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_min_axis1` | f64 | 8 | `4096x4096` | 2.091 ± 0.011 (superseded) | - | 2.134 ± 0.026 (superseded) | 1.941 ± 0.016 (superseded) | 4.549 ± 0.093 (superseded) | 4.500 ± 0.042 (superseded) | - |
 | cpu/elementwise_reduction | `reduce_prod_all` | f64 | 4 | `8192x4096` | 4.925 ± 0.011 | - | 4.945 ± 0.014 | 4.135 ± 0.019 | 8.680 ± 0.037 | 7.046 ± 0.195 | - |
 | cpu/elementwise_reduction | `reduce_prod_all` | f64 | 8 | `8192x4096` | 4.673 ± 0.004 | - | 4.691 ± 0.003 | 4.204 ± 0.028 | 8.635 ± 0.038 | 7.096 ± 0.035 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis0` | f64 | 4 | `2048x2048` | 0.178 ± 0.008 | - | 0.170 ± 0.005 | 0.684 ± 0.025 | 0.428 ± 0.045 | 0.590 ± 0.021 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis0` | f64 | 8 | `2048x2048` | 0.094 ± 0.005 | - | 0.099 ± 0.004 | 0.570 ± 0.005 | 0.442 ± 0.074 | 0.611 ± 0.045 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis1` | f64 | 4 | `2048x2048` | 0.413 ± 0.006 | - | 0.415 ± 0.006 | 0.168 ± 0.008 | 0.368 ± 0.064 | 0.569 ± 0.063 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis1` | f64 | 8 | `2048x2048` | 0.239 ± 0.004 | - | 0.240 ± 0.004 | 0.096 ± 0.009 | 0.367 ± 0.050 | 0.591 ± 0.030 | - |
+| cpu/elementwise_reduction | `reduce_prod_axis0` | f64 | 4 | `2048x2048` | 0.178 ± 0.008 (superseded) | - | 0.170 ± 0.005 (superseded) | 0.684 ± 0.025 (superseded) | 0.428 ± 0.045 (superseded) | 0.590 ± 0.021 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_prod_axis0` | f64 | 8 | `2048x2048` | 0.094 ± 0.005 (superseded) | - | 0.099 ± 0.004 (superseded) | 0.570 ± 0.005 (superseded) | 0.442 ± 0.074 (superseded) | 0.611 ± 0.045 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_prod_axis1` | f64 | 4 | `2048x2048` | 0.413 ± 0.006 (superseded) | - | 0.415 ± 0.006 (superseded) | 0.168 ± 0.008 (superseded) | 0.368 ± 0.064 (superseded) | 0.569 ± 0.063 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_prod_axis1` | f64 | 8 | `2048x2048` | 0.239 ± 0.004 (superseded) | - | 0.240 ± 0.004 (superseded) | 0.096 ± 0.009 (superseded) | 0.367 ± 0.050 (superseded) | 0.591 ± 0.030 (superseded) | - |
 | cpu/elementwise_reduction | `reduce_sum_all` | f64 | 4 | `8192x4096` | 4.932 ± 0.016 | - | 4.949 ± 0.012 | 4.165 ± 0.022 | 6.023 ± 0.093 | 6.662 ± 0.024 | - |
 | cpu/elementwise_reduction | `reduce_sum_all` | f64 | 8 | `8192x4096` | 4.676 ± 0.004 | - | 4.687 ± 0.003 | 4.238 ± 0.032 | 5.982 ± 0.421 | 7.219 ± 0.110 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis0` | f64 | 4 | `2048x2048` | 0.181 ± 0.007 | - | 0.174 ± 0.015 | 0.647 ± 0.010 | 0.454 ± 0.054 | 0.656 ± 0.072 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis0` | f64 | 8 | `2048x2048` | 0.089 ± 0.005 | - | 0.098 ± 0.004 | 0.431 ± 0.006 | 0.426 ± 0.059 | 0.573 ± 0.028 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis1` | f64 | 4 | `2048x2048` | 0.410 ± 0.008 | - | 0.413 ± 0.006 | 0.181 ± 0.014 | 0.329 ± 0.032 | 0.577 ± 0.021 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis1` | f64 | 8 | `2048x2048` | 0.240 ± 0.003 | - | 0.246 ± 0.004 | 0.093 ± 0.003 | 0.304 ± 0.045 | 0.591 ± 0.048 | - |
-| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | f64 | 4 | `2048x2048` | 0.172 ± 0.002 | 0.166 ± 0.002 | unsupported | unsupported | unsupported | - | - |
-| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | f64 | 8 | `2048x2048` | 0.088 ± 0.001 | 0.085 ± 0.004 | unsupported | unsupported | unsupported | - | - |
+| cpu/elementwise_reduction | `reduce_sum_axis0` | f64 | 4 | `2048x2048` | 0.181 ± 0.007 (superseded) | - | 0.174 ± 0.015 (superseded) | 0.647 ± 0.010 (superseded) | 0.454 ± 0.054 (superseded) | 0.656 ± 0.072 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_sum_axis0` | f64 | 8 | `2048x2048` | 0.089 ± 0.005 (superseded) | - | 0.098 ± 0.004 (superseded) | 0.431 ± 0.006 (superseded) | 0.426 ± 0.059 (superseded) | 0.573 ± 0.028 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_sum_axis1` | f64 | 4 | `2048x2048` | 0.410 ± 0.008 (superseded) | - | 0.413 ± 0.006 (superseded) | 0.181 ± 0.014 (superseded) | 0.329 ± 0.032 (superseded) | 0.577 ± 0.021 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_sum_axis1` | f64 | 8 | `2048x2048` | 0.240 ± 0.003 (superseded) | - | 0.246 ± 0.004 (superseded) | 0.093 ± 0.003 (superseded) | 0.304 ± 0.045 (superseded) | 0.591 ± 0.048 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | f64 | 4 | `2048x2048` | 0.172 ± 0.002 (superseded) | 0.166 ± 0.002 (superseded) | unsupported | unsupported | unsupported | - | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | f64 | 8 | `2048x2048` | 0.088 ± 0.001 (superseded) | 0.085 ± 0.004 (superseded) | unsupported | unsupported | unsupported | - | - |
 | cpu/elementwise_reduction | `rem` | f64 | 4 | `8388608` | 10.084 ± 0.112 | - | 8.666 ± 0.463 | 11.925 ± 0.177 | 14.175 ± 0.583 | 46.655 ± 5.040 | 14.326 ± 5.456 |
 | cpu/elementwise_reduction | `rem` | f64 | 8 | `8388608` | 5.240 ± 0.167 | - | 4.572 ± 0.019 | 6.391 ± 0.157 | 14.073 ± 0.593 | 47.116 ± 4.158 | 7.740 ± 7.112 |
 | cpu/elementwise_reduction | `rsqrt` | f64 | 4 | `33554432` | 17.269 ± 0.063 | - | 17.243 ± 0.189 | 21.311 ± 0.158 | 34.728 ± 0.286 | 186.298 ± 1.599 | 60.760 ± 1.967 |
@@ -700,26 +700,26 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `gelu_tanh` | f32 | 4 | `4096x256` | 0.415 ± 0.002 | 0.417 ± 0.003 | unsupported | 0.560 ± 0.012 | 0.350 ± 0.020 | - | - |
 | cpu/neural_public_api | `gelu_tanh` | f32 | 8 | `1024x64` | 0.017 ± 0.000 | 0.017 ± 0.000 | unsupported | 0.024 ± 0.001 | 0.058 ± 0.013 | - | - |
 | cpu/neural_public_api | `gelu_tanh` | f32 | 8 | `4096x256` | 0.210 ± 0.000 | 0.211 ± 0.002 | unsupported | 0.295 ± 0.010 | 0.344 ± 0.011 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 4 | `1024x64` | 0.050 ± 0.000 | 0.063 ± 0.001 | unsupported | 0.037 ± 0.001 | 0.084 ± 0.005 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 4 | `4096x256` | 0.213 ± 0.006 | 0.230 ± 0.005 | unsupported | 0.224 ± 0.004 | 0.404 ± 0.016 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 8 | `1024x64` | 0.051 ± 0.001 | 0.063 ± 0.000 | unsupported | 0.023 ± 0.001 | 0.083 ± 0.005 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 8 | `4096x256` | 0.199 ± 0.005 | 0.212 ± 0.004 | unsupported | 0.192 ± 0.010 | 0.550 ± 0.141 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 4 | `1024x64` | 0.060 ± 0.002 | 0.070 ± 0.001 | unsupported | 0.021 ± 0.000 | 0.151 ± 0.005 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 4 | `4096x256` | 0.256 ± 0.005 | 0.278 ± 0.001 | unsupported | 0.139 ± 0.003 | 0.675 ± 0.019 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 8 | `1024x64` | 0.060 ± 0.001 | 0.069 ± 0.001 | unsupported | 0.018 ± 0.001 | 0.147 ± 0.005 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 8 | `4096x256` | 0.238 ± 0.008 | 0.242 ± 0.010 | unsupported | 0.155 ± 0.021 | 0.855 ± 0.037 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 4 | `1024x64` | 0.074 ± 0.001 | 0.086 ± 0.001 | unsupported | unsupported | 0.166 ± 0.004 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 4 | `4096x256` | 0.353 ± 0.005 | 0.371 ± 0.012 | unsupported | unsupported | 0.849 ± 0.033 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 8 | `1024x64` | 0.074 ± 0.001 | 0.087 ± 0.001 | unsupported | unsupported | 0.168 ± 0.062 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 8 | `4096x256` | 0.329 ± 0.010 | 0.340 ± 0.011 | unsupported | unsupported | 0.888 ± 0.228 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 4 | `1024x64` | 0.010 ± 0.000 | 0.012 ± 0.001 | unsupported | 0.007 ± 0.000 | 0.022 ± 0.000 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 4 | `4096x256` | 0.033 ± 0.001 | 0.033 ± 0.000 | unsupported | 0.019 ± 0.000 | 0.076 ± 0.005 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 8 | `1024x64` | 0.010 ± 0.000 | 0.012 ± 0.000 | unsupported | 0.006 ± 0.000 | 0.022 ± 0.000 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 8 | `4096x256` | 0.023 ± 0.001 | 0.026 ± 0.000 | unsupported | 0.012 ± 0.000 | 0.078 ± 0.002 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 4 | `1024x64` | 0.026 ± 0.000 | 0.033 ± 0.000 | unsupported | 0.040 ± 0.002 | 0.072 ± 0.003 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 4 | `4096x256` | 0.111 ± 0.003 | 0.121 ± 0.003 | unsupported | 0.105 ± 0.001 | 0.384 ± 0.027 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 8 | `1024x64` | 0.026 ± 0.001 | 0.033 ± 0.000 | unsupported | 0.040 ± 0.002 | 0.075 ± 0.006 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 8 | `4096x256` | 0.103 ± 0.003 | 0.110 ± 0.002 | unsupported | 0.146 ± 0.010 | 0.494 ± 0.048 | - | - |
+| cpu/neural_public_api | `layer_norm` | f32 | 4 | `1024x64` | 0.050 ± 0.000 (superseded) | 0.063 ± 0.001 (superseded) | unsupported | 0.037 ± 0.001 (superseded) | 0.084 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `layer_norm` | f32 | 4 | `4096x256` | 0.213 ± 0.006 (superseded) | 0.230 ± 0.005 (superseded) | unsupported | 0.224 ± 0.004 (superseded) | 0.404 ± 0.016 (superseded) | - | - |
+| cpu/neural_public_api | `layer_norm` | f32 | 8 | `1024x64` | 0.051 ± 0.001 (superseded) | 0.063 ± 0.000 (superseded) | unsupported | 0.023 ± 0.001 (superseded) | 0.083 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `layer_norm` | f32 | 8 | `4096x256` | 0.199 ± 0.005 (superseded) | 0.212 ± 0.004 (superseded) | unsupported | 0.192 ± 0.010 (superseded) | 0.550 ± 0.141 (superseded) | - | - |
+| cpu/neural_public_api | `log_softmax` | f32 | 4 | `1024x64` | 0.060 ± 0.002 (superseded) | 0.070 ± 0.001 (superseded) | unsupported | 0.021 ± 0.000 (superseded) | 0.151 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `log_softmax` | f32 | 4 | `4096x256` | 0.256 ± 0.005 (superseded) | 0.278 ± 0.001 (superseded) | unsupported | 0.139 ± 0.003 (superseded) | 0.675 ± 0.019 (superseded) | - | - |
+| cpu/neural_public_api | `log_softmax` | f32 | 8 | `1024x64` | 0.060 ± 0.001 (superseded) | 0.069 ± 0.001 (superseded) | unsupported | 0.018 ± 0.001 (superseded) | 0.147 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `log_softmax` | f32 | 8 | `4096x256` | 0.238 ± 0.008 (superseded) | 0.242 ± 0.010 (superseded) | unsupported | 0.155 ± 0.021 (superseded) | 0.855 ± 0.037 (superseded) | - | - |
+| cpu/neural_public_api | `masked_softmax` | f32 | 4 | `1024x64` | 0.074 ± 0.001 (superseded) | 0.086 ± 0.001 (superseded) | unsupported | unsupported | 0.166 ± 0.004 (superseded) | - | - |
+| cpu/neural_public_api | `masked_softmax` | f32 | 4 | `4096x256` | 0.353 ± 0.005 (superseded) | 0.371 ± 0.012 (superseded) | unsupported | unsupported | 0.849 ± 0.033 (superseded) | - | - |
+| cpu/neural_public_api | `masked_softmax` | f32 | 8 | `1024x64` | 0.074 ± 0.001 (superseded) | 0.087 ± 0.001 (superseded) | unsupported | unsupported | 0.168 ± 0.062 (superseded) | - | - |
+| cpu/neural_public_api | `masked_softmax` | f32 | 8 | `4096x256` | 0.329 ± 0.010 (superseded) | 0.340 ± 0.011 (superseded) | unsupported | unsupported | 0.888 ± 0.228 (superseded) | - | - |
+| cpu/neural_public_api | `reduce_mean` | f32 | 4 | `1024x64` | 0.010 ± 0.000 (superseded) | 0.012 ± 0.001 (superseded) | unsupported | 0.007 ± 0.000 (superseded) | 0.022 ± 0.000 (superseded) | - | - |
+| cpu/neural_public_api | `reduce_mean` | f32 | 4 | `4096x256` | 0.033 ± 0.001 (superseded) | 0.033 ± 0.000 (superseded) | unsupported | 0.019 ± 0.000 (superseded) | 0.076 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `reduce_mean` | f32 | 8 | `1024x64` | 0.010 ± 0.000 (superseded) | 0.012 ± 0.000 (superseded) | unsupported | 0.006 ± 0.000 (superseded) | 0.022 ± 0.000 (superseded) | - | - |
+| cpu/neural_public_api | `reduce_mean` | f32 | 8 | `4096x256` | 0.023 ± 0.001 (superseded) | 0.026 ± 0.000 (superseded) | unsupported | 0.012 ± 0.000 (superseded) | 0.078 ± 0.002 (superseded) | - | - |
+| cpu/neural_public_api | `rms_norm` | f32 | 4 | `1024x64` | 0.026 ± 0.000 (superseded) | 0.033 ± 0.000 (superseded) | unsupported | 0.040 ± 0.002 (superseded) | 0.072 ± 0.003 (superseded) | - | - |
+| cpu/neural_public_api | `rms_norm` | f32 | 4 | `4096x256` | 0.111 ± 0.003 (superseded) | 0.121 ± 0.003 (superseded) | unsupported | 0.105 ± 0.001 (superseded) | 0.384 ± 0.027 (superseded) | - | - |
+| cpu/neural_public_api | `rms_norm` | f32 | 8 | `1024x64` | 0.026 ± 0.001 (superseded) | 0.033 ± 0.000 (superseded) | unsupported | 0.040 ± 0.002 (superseded) | 0.075 ± 0.006 (superseded) | - | - |
+| cpu/neural_public_api | `rms_norm` | f32 | 8 | `4096x256` | 0.103 ± 0.003 (superseded) | 0.110 ± 0.002 (superseded) | unsupported | 0.146 ± 0.010 (superseded) | 0.494 ± 0.048 (superseded) | - | - |
 | cpu/neural_public_api | `sigmoid` | f32 | 4 | `1024x64` | 0.009 ± 0.000 | 0.009 ± 0.000 | unsupported | 0.028 ± 0.002 | 0.058 ± 0.020 | - | - |
 | cpu/neural_public_api | `sigmoid` | f32 | 4 | `4096x256` | 0.084 ± 0.001 | 0.087 ± 0.002 | unsupported | 0.204 ± 0.005 | 0.294 ± 0.011 | - | - |
 | cpu/neural_public_api | `sigmoid` | f32 | 8 | `1024x64` | 0.007 ± 0.000 | 0.007 ± 0.000 | unsupported | 0.028 ± 0.001 | 0.077 ± 0.014 | - | - |
@@ -728,18 +728,18 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `silu` | f32 | 4 | `4096x256` | 0.087 ± 0.002 | 0.091 ± 0.002 | unsupported | 0.209 ± 0.007 | 0.312 ± 0.016 | - | - |
 | cpu/neural_public_api | `silu` | f32 | 8 | `1024x64` | 0.007 ± 0.000 | 0.008 ± 0.000 | unsupported | 0.028 ± 0.001 | 0.059 ± 0.017 | - | - |
 | cpu/neural_public_api | `silu` | f32 | 8 | `4096x256` | 0.047 ± 0.001 | 0.049 ± 0.002 | unsupported | 0.129 ± 0.008 | 0.360 ± 0.023 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 4 | `1024x64` | 0.059 ± 0.000 | 0.070 ± 0.001 | unsupported | 0.025 ± 0.001 | 0.145 ± 0.003 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 4 | `4096x256` | 0.256 ± 0.003 | 0.276 ± 0.004 | unsupported | 0.171 ± 0.003 | 0.666 ± 0.025 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 8 | `1024x64` | 0.059 ± 0.000 | 0.071 ± 0.000 | unsupported | 0.017 ± 0.000 | 0.144 ± 0.005 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 8 | `4096x256` | 0.239 ± 0.015 | 0.247 ± 0.011 | unsupported | 0.089 ± 0.002 | 0.860 ± 0.027 | - | - |
+| cpu/neural_public_api | `softmax` | f32 | 4 | `1024x64` | 0.059 ± 0.000 (superseded) | 0.070 ± 0.001 (superseded) | unsupported | 0.025 ± 0.001 (superseded) | 0.145 ± 0.003 (superseded) | - | - |
+| cpu/neural_public_api | `softmax` | f32 | 4 | `4096x256` | 0.256 ± 0.003 (superseded) | 0.276 ± 0.004 (superseded) | unsupported | 0.171 ± 0.003 (superseded) | 0.666 ± 0.025 (superseded) | - | - |
+| cpu/neural_public_api | `softmax` | f32 | 8 | `1024x64` | 0.059 ± 0.000 (superseded) | 0.071 ± 0.000 (superseded) | unsupported | 0.017 ± 0.000 (superseded) | 0.144 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `softmax` | f32 | 8 | `4096x256` | 0.239 ± 0.015 (superseded) | 0.247 ± 0.011 (superseded) | unsupported | 0.089 ± 0.002 (superseded) | 0.860 ± 0.027 (superseded) | - | - |
 | cpu/neural_public_api | `softplus` | f32 | 4 | `1024x64` | 0.027 ± 0.000 | 0.027 ± 0.000 | unsupported | 0.066 ± 0.002 | 0.125 ± 0.006 | - | - |
 | cpu/neural_public_api | `softplus` | f32 | 4 | `4096x256` | 0.369 ± 0.003 | 0.371 ± 0.002 | unsupported | 0.513 ± 0.011 | 0.903 ± 0.019 | - | - |
 | cpu/neural_public_api | `softplus` | f32 | 8 | `1024x64` | 0.016 ± 0.000 | 0.016 ± 0.000 | unsupported | 0.065 ± 0.001 | 0.127 ± 0.030 | - | - |
 | cpu/neural_public_api | `softplus` | f32 | 8 | `4096x256` | 0.187 ± 0.001 | 0.188 ± 0.001 | unsupported | 0.272 ± 0.008 | 0.960 ± 0.019 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 4 | `1024x64` | 0.240 ± 0.003 | 0.565 ± 0.010 | unsupported | 0.116 ± 0.002 | 0.041 ± 0.002 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 4 | `4096x256` | 3.178 ± 0.027 | 8.718 ± 0.122 | unsupported | 1.089 ± 0.017 | 0.311 ± 0.021 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 8 | `1024x64` | 0.244 ± 0.003 | 0.561 ± 0.003 | unsupported | 0.116 ± 0.002 | 0.055 ± 0.007 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 8 | `4096x256` | 2.475 ± 0.017 | 8.023 ± 0.031 | unsupported | 0.637 ± 0.016 | 0.320 ± 0.036 | - | - |
+| cpu/neural_public_api | `take_along_axis` | f32 | 4 | `1024x64` | 0.240 ± 0.003 (superseded) | 0.565 ± 0.010 (superseded) | unsupported | 0.116 ± 0.002 (superseded) | 0.041 ± 0.002 (superseded) | - | - |
+| cpu/neural_public_api | `take_along_axis` | f32 | 4 | `4096x256` | 3.178 ± 0.027 (superseded) | 8.718 ± 0.122 (superseded) | unsupported | 1.089 ± 0.017 (superseded) | 0.311 ± 0.021 (superseded) | - | - |
+| cpu/neural_public_api | `take_along_axis` | f32 | 8 | `1024x64` | 0.244 ± 0.003 (superseded) | 0.561 ± 0.003 (superseded) | unsupported | 0.116 ± 0.002 (superseded) | 0.055 ± 0.007 (superseded) | - | - |
+| cpu/neural_public_api | `take_along_axis` | f32 | 8 | `4096x256` | 2.475 ± 0.017 (superseded) | 8.023 ± 0.031 (superseded) | unsupported | 0.637 ± 0.016 (superseded) | 0.320 ± 0.036 (superseded) | - | - |
 | cpu/output_reuse | `add_into` | f64 | 4 | `33554432` | 13.400 ± 0.016 | - | unsupported | 13.240 ± 0.011 | - | 21.994 ± 0.018 | 20.138 ± 0.152 |
 | cpu/output_reuse | `add_into` | f64 | 8 | `33554432` | 13.477 ± 0.016 | - | unsupported | 13.160 ± 0.012 | - | 21.886 ± 0.022 | 15.339 ± 0.204 |
 | cpu/output_reuse | `conj_into` | c64 | 4 | `16777216` | 9.271 ± 0.009 | - | unsupported | 8.896 ± 0.052 | - | 14.419 ± 0.094 | 8.800 ± 0.043 |
@@ -787,22 +787,34 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/view_metadata | `transpose_view` | f64 | 4 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
 | cpu/view_metadata | `transpose_view` | f64 | 8 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
 
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `cpu/elementwise_reduction/masked_log_softmax_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_log_softmax_contiguous_axis`, `masked_log_softmax_strided_axis`.
+- `cpu/elementwise_reduction/reduce_max_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_max_contiguous_axis`, `reduce_max_strided_axis`.
+- `cpu/elementwise_reduction/reduce_max_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_max_contiguous_axis`, `reduce_max_strided_axis`.
+- `cpu/elementwise_reduction/reduce_min_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_min_contiguous_axis`, `reduce_min_strided_axis`.
+- `cpu/elementwise_reduction/reduce_min_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_min_contiguous_axis`, `reduce_min_strided_axis`.
+- `cpu/elementwise_reduction/reduce_prod_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_prod_contiguous_axis`, `reduce_prod_strided_axis`.
+- `cpu/elementwise_reduction/reduce_prod_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_prod_contiguous_axis`, `reduce_prod_strided_axis`.
+- `cpu/elementwise_reduction/reduce_sum_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_contiguous_axis`, `reduce_sum_strided_axis`.
+- `cpu/elementwise_reduction/reduce_sum_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_contiguous_axis`, `reduce_sum_strided_axis`.
+- `cpu/elementwise_reduction/reduce_sum_squares_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_squares_contiguous_axis`, `reduce_sum_squares_strided_axis`.
+- `cpu/neural_public_api/layer_norm` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `layer_norm_contiguous_axis`, `layer_norm_strided_axis`.
+- `cpu/neural_public_api/log_softmax` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `log_softmax_contiguous_axis`, `log_softmax_strided_axis`.
+- `cpu/neural_public_api/masked_softmax` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_softmax_contiguous_axis`, `masked_softmax_strided_axis`.
+- `cpu/neural_public_api/reduce_mean` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_mean_contiguous_axis`, `reduce_mean_strided_axis`.
+- `cpu/neural_public_api/rms_norm` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `rms_norm_contiguous_axis`, `rms_norm_strided_axis`.
+- `cpu/neural_public_api/softmax` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `softmax_contiguous_axis`, `softmax_strided_axis`.
+- `cpu/neural_public_api/take_along_axis` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `take_along_axis_contiguous_axis`, `take_along_axis_strided_axis`.
+
 ## Short-operation batches
 
 Total batch duration and normalized ns/op are shown without rounding sub-microsecond calls to zero. Metadata views require no execution session.
 
 | Operation | Dtype | Shape | Threads | Backend | Operations/batch | Median batch ms | Median ns/op |
 |---|---|---|---:|---|---:|---:|---:|
-| masked_log_softmax_axis1 | f64 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 16 | 1.646527 | 102907.94 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 4 | tenferro-rs direct API (ms) | 16 | 1.551531 | 96970.69 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 16 | 1.783244 | 111452.75 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 16 | 2.365965 | 147872.81 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 8 | tenferro-rs direct API (ms) | 16 | 1.491075 | 93192.19 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 16 | 1.752627 | 109539.19 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 4 | tenferro-rs direct API (ms) | 16 | 2.758494 | 172405.88 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 4 | tenferro-rs eager mode (ms) | 16 | 2.654697 | 165918.56 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 8 | tenferro-rs direct API (ms) | 16 | 1.403817 | 87738.56 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 8 | tenferro-rs eager mode (ms) | 16 | 1.356149 | 84759.31 |
 | householder_qr | f64 | `256x128` | 4 | JAX Python (XLA CPU) (ms) | 16 | 18.069657 | 1129353.56 |
 | householder_qr | f64 | `256x128` | 4 | PyTorch Python (ms) | 16 | 4.467047 | 279190.44 |
 | householder_qr | f64 | `256x128` | 4 | tenferro-rs direct API (ms) | 16 | 2.339657 | 146228.56 |
@@ -883,82 +895,6 @@ Total batch duration and normalized ns/op are shown without rounding sub-microse
 | gelu_tanh | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 2.357037 | 294629.62 |
 | gelu_tanh | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 1.681978 | 210247.25 |
 | gelu_tanh | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 1.686607 | 210825.88 |
-| layer_norm | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 5.384850 | 84138.28 |
-| layer_norm | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 2.338545 | 36539.77 |
-| layer_norm | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 3.214960 | 50233.75 |
-| layer_norm | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 4.041502 | 63148.47 |
-| layer_norm | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 3.234538 | 404317.25 |
-| layer_norm | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 1.795132 | 224391.50 |
-| layer_norm | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 1.702442 | 212805.25 |
-| layer_norm | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 1.842887 | 230360.88 |
-| layer_norm | f32 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 64 | 5.329584 | 83274.75 |
-| layer_norm | f32 | `1024x64` | 8 | PyTorch Python (ms) | 64 | 1.486533 | 23227.08 |
-| layer_norm | f32 | `1024x64` | 8 | tenferro-rs direct API (ms) | 64 | 3.272368 | 51130.75 |
-| layer_norm | f32 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 64 | 4.005136 | 62580.25 |
-| layer_norm | f32 | `4096x256` | 8 | JAX Python (XLA CPU) (ms) | 8 | 4.398482 | 549810.25 |
-| layer_norm | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 1.537523 | 192190.38 |
-| layer_norm | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 1.590581 | 198822.62 |
-| layer_norm | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 1.696037 | 212004.62 |
-| log_softmax | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 9.663556 | 150993.06 |
-| log_softmax | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 1.371496 | 21429.62 |
-| log_softmax | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 3.830269 | 59847.95 |
-| log_softmax | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 4.459848 | 69685.12 |
-| log_softmax | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 5.398180 | 674772.50 |
-| log_softmax | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 1.115145 | 139393.12 |
-| log_softmax | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 2.049490 | 256186.25 |
-| log_softmax | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 2.222524 | 277815.50 |
-| log_softmax | f32 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 64 | 9.406146 | 146971.03 |
-| log_softmax | f32 | `1024x64` | 8 | PyTorch Python (ms) | 64 | 1.138325 | 17786.33 |
-| log_softmax | f32 | `1024x64` | 8 | tenferro-rs direct API (ms) | 64 | 3.828241 | 59816.27 |
-| log_softmax | f32 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 64 | 4.446502 | 69476.59 |
-| log_softmax | f32 | `4096x256` | 8 | JAX Python (XLA CPU) (ms) | 8 | 6.842816 | 855352.00 |
-| log_softmax | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 1.239182 | 154897.75 |
-| log_softmax | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 1.900071 | 237508.88 |
-| log_softmax | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 1.934140 | 241767.50 |
-| masked_softmax | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 10.616116 | 165876.81 |
-| masked_softmax | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 4.755818 | 74309.66 |
-| masked_softmax | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 5.519232 | 86238.00 |
-| masked_softmax | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 6.792765 | 849095.62 |
-| masked_softmax | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 2.820814 | 352601.75 |
-| masked_softmax | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 2.970609 | 371326.12 |
-| masked_softmax | f32 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 64 | 10.782493 | 168476.45 |
-| masked_softmax | f32 | `1024x64` | 8 | tenferro-rs direct API (ms) | 64 | 4.726603 | 73853.17 |
-| masked_softmax | f32 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 64 | 5.554438 | 86788.09 |
-| masked_softmax | f32 | `4096x256` | 8 | JAX Python (XLA CPU) (ms) | 8 | 7.106777 | 888347.12 |
-| masked_softmax | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 2.628168 | 328521.00 |
-| masked_softmax | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 2.717355 | 339669.38 |
-| reduce_mean | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 1.422475 | 22226.17 |
-| reduce_mean | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 0.419977 | 6562.14 |
-| reduce_mean | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 0.621529 | 9711.39 |
-| reduce_mean | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 0.767714 | 11995.53 |
-| reduce_mean | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 0.611401 | 76425.12 |
-| reduce_mean | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 0.154215 | 19276.88 |
-| reduce_mean | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 0.267181 | 33397.62 |
-| reduce_mean | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 0.264651 | 33081.38 |
-| reduce_mean | f32 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 64 | 1.422025 | 22219.14 |
-| reduce_mean | f32 | `1024x64` | 8 | PyTorch Python (ms) | 64 | 0.399558 | 6243.09 |
-| reduce_mean | f32 | `1024x64` | 8 | tenferro-rs direct API (ms) | 64 | 0.616191 | 9627.98 |
-| reduce_mean | f32 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 64 | 0.791875 | 12373.05 |
-| reduce_mean | f32 | `4096x256` | 8 | JAX Python (XLA CPU) (ms) | 8 | 0.625600 | 78200.00 |
-| reduce_mean | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 0.095247 | 11905.88 |
-| reduce_mean | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 0.187744 | 23468.00 |
-| reduce_mean | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 0.206044 | 25755.50 |
-| rms_norm | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 4.638084 | 72470.06 |
-| rms_norm | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 2.565678 | 40088.72 |
-| rms_norm | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 1.657284 | 25895.06 |
-| rms_norm | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 2.116428 | 33069.19 |
-| rms_norm | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 3.074844 | 384355.50 |
-| rms_norm | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 0.843793 | 105474.12 |
-| rms_norm | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 0.886270 | 110783.75 |
-| rms_norm | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 0.967707 | 120963.38 |
-| rms_norm | f32 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 64 | 4.802550 | 75039.84 |
-| rms_norm | f32 | `1024x64` | 8 | PyTorch Python (ms) | 64 | 2.584540 | 40383.44 |
-| rms_norm | f32 | `1024x64` | 8 | tenferro-rs direct API (ms) | 64 | 1.656989 | 25890.45 |
-| rms_norm | f32 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 64 | 2.088255 | 32628.98 |
-| rms_norm | f32 | `4096x256` | 8 | JAX Python (XLA CPU) (ms) | 8 | 3.949386 | 493673.25 |
-| rms_norm | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 1.167853 | 145981.62 |
-| rms_norm | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 0.821885 | 102735.62 |
-| rms_norm | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 0.881372 | 110171.50 |
 | sigmoid | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 3.709253 | 57957.08 |
 | sigmoid | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 1.771583 | 27680.98 |
 | sigmoid | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 0.570861 | 8919.70 |
@@ -991,22 +927,6 @@ Total batch duration and normalized ns/op are shown without rounding sub-microse
 | silu | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 1.030438 | 128804.75 |
 | silu | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 0.377968 | 47246.00 |
 | silu | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 0.392577 | 49072.12 |
-| softmax | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 9.281347 | 145021.05 |
-| softmax | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 1.568010 | 24500.16 |
-| softmax | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 3.792670 | 59260.47 |
-| softmax | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 4.453638 | 69588.09 |
-| softmax | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 5.331512 | 666439.00 |
-| softmax | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 1.365177 | 170647.12 |
-| softmax | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 2.046760 | 255845.00 |
-| softmax | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 2.209625 | 276203.12 |
-| softmax | f32 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 64 | 9.225362 | 144146.28 |
-| softmax | f32 | `1024x64` | 8 | PyTorch Python (ms) | 64 | 1.062217 | 16597.14 |
-| softmax | f32 | `1024x64` | 8 | tenferro-rs direct API (ms) | 64 | 3.751934 | 58623.97 |
-| softmax | f32 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 64 | 4.531329 | 70802.02 |
-| softmax | f32 | `4096x256` | 8 | JAX Python (XLA CPU) (ms) | 8 | 6.879645 | 859955.62 |
-| softmax | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 0.709118 | 88639.75 |
-| softmax | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 1.911271 | 238908.88 |
-| softmax | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 1.973559 | 246694.88 |
 | softplus | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 8.030377 | 125474.64 |
 | softplus | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 4.251274 | 66426.16 |
 | softplus | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 1.719071 | 26860.48 |
@@ -1023,22 +943,6 @@ Total batch duration and normalized ns/op are shown without rounding sub-microse
 | softplus | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 2.175603 | 271950.38 |
 | softplus | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 1.495703 | 186962.88 |
 | softplus | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 1.507593 | 188449.12 |
-| take_along_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 2.647926 | 41373.84 |
-| take_along_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 7.437292 | 116207.69 |
-| take_along_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 15.357957 | 239968.08 |
-| take_along_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 36.154058 | 564907.16 |
-| take_along_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 2.484311 | 310538.88 |
-| take_along_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 8.712871 | 1089108.88 |
-| take_along_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 25.423504 | 3177938.00 |
-| take_along_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 69.742585 | 8717823.12 |
-| take_along_axis | f32 | `1024x64` | 8 | JAX Python (XLA CPU) (ms) | 64 | 3.525200 | 55081.25 |
-| take_along_axis | f32 | `1024x64` | 8 | PyTorch Python (ms) | 64 | 7.444428 | 116319.19 |
-| take_along_axis | f32 | `1024x64` | 8 | tenferro-rs direct API (ms) | 64 | 15.599324 | 243739.44 |
-| take_along_axis | f32 | `1024x64` | 8 | tenferro-rs eager mode (ms) | 64 | 35.920072 | 561251.12 |
-| take_along_axis | f32 | `4096x256` | 8 | JAX Python (XLA CPU) (ms) | 8 | 2.560899 | 320112.38 |
-| take_along_axis | f32 | `4096x256` | 8 | PyTorch Python (ms) | 8 | 5.093091 | 636636.38 |
-| take_along_axis | f32 | `4096x256` | 8 | tenferro-rs direct API (ms) | 8 | 19.802533 | 2475316.62 |
-| take_along_axis | f32 | `4096x256` | 8 | tenferro-rs eager mode (ms) | 8 | 64.181482 | 8022685.25 |
 | solve_read_into | f64 | `256x256,rhs=16` | 4 | PyTorch Python (ms) | 16 | 4.973471 | 310841.94 |
 | solve_read_into | f64 | `256x256,rhs=16` | 4 | tenferro-rs direct API (ms) | 16 | 4.302580 | 268911.25 |
 | solve_read_into | f64 | `768x768,rhs=16` | 4 | PyTorch Python (ms) | 16 | 56.672168 | 3542010.50 |
@@ -1105,18 +1009,6 @@ Rows with a successful cell more than 10x faster than the slowest successful cel
 - `cpu/elementwise_reduction/pow` (f64, threads=8, shape=`4194304`): `strided-jl` is 10.7x faster than the slowest successful cell (`julia-base`, 124.912 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/elementwise_reduction/pow` (f64, threads=8, shape=`4194304`): `tenferro-direct` is 20.1x faster than the slowest successful cell (`julia-base`, 124.912 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/elementwise_reduction/pow` (f64, threads=8, shape=`4194304`): `tenferro-trace` is 19.8x faster than the slowest successful cell (`julia-base`, 124.912 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=4, shape=`2048x2048`): `jax-cpu` is 17.8x faster than the slowest successful cell (`pytorch-cpu`, 8.231 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=4, shape=`2048x2048`): `tenferro-direct` is 16.3x faster than the slowest successful cell (`pytorch-cpu`, 8.231 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=4, shape=`2048x2048`): `tenferro-trace` is 16.2x faster than the slowest successful cell (`pytorch-cpu`, 8.231 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=8, shape=`2048x2048`): `jax-cpu` is 12.5x faster than the slowest successful cell (`pytorch-cpu`, 5.639 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=8, shape=`2048x2048`): `tenferro-direct` is 22.3x faster than the slowest successful cell (`pytorch-cpu`, 5.639 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=8, shape=`2048x2048`): `tenferro-trace` is 21.7x faster than the slowest successful cell (`pytorch-cpu`, 5.639 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=4, shape=`2048x2048`): `jax-cpu` is 16.9x faster than the slowest successful cell (`pytorch-cpu`, 8.177 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=4, shape=`2048x2048`): `tenferro-direct` is 16.9x faster than the slowest successful cell (`pytorch-cpu`, 8.177 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=4, shape=`2048x2048`): `tenferro-trace` is 15.7x faster than the slowest successful cell (`pytorch-cpu`, 8.177 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=8, shape=`2048x2048`): `jax-cpu` is 11.9x faster than the slowest successful cell (`pytorch-cpu`, 6.321 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=8, shape=`2048x2048`): `tenferro-direct` is 26.6x faster than the slowest successful cell (`pytorch-cpu`, 6.321 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=8, shape=`2048x2048`): `tenferro-trace` is 26.4x faster than the slowest successful cell (`pytorch-cpu`, 6.321 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/elementwise_reduction/rem` (f64, threads=8, shape=`8388608`): `tenferro-trace` is 10.3x faster than the slowest successful cell (`julia-base`, 47.116 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/elementwise_reduction/rsqrt` (f64, threads=4, shape=`33554432`): `tenferro-direct` is 10.8x faster than the slowest successful cell (`julia-base`, 186.298 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/elementwise_reduction/rsqrt` (f64, threads=4, shape=`33554432`): `tenferro-trace` is 10.8x faster than the slowest successful cell (`julia-base`, 186.298 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
@@ -1192,11 +1084,6 @@ Rows with a successful cell more than 10x faster than the slowest successful cel
 - `cpu/linalg_uncovered/norm_fro` (f64, threads=8, shape=`2048x2048`): `tenferro-trace` is 46.3x faster than the slowest successful cell (`jax-cpu`, 4.800 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/neural_public_api/sigmoid` (f32, threads=8, shape=`1024x64`): `tenferro-direct` is 11.6x faster than the slowest successful cell (`jax-cpu`, 0.077 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/neural_public_api/sigmoid` (f32, threads=8, shape=`1024x64`): `tenferro-eager` is 11.1x faster than the slowest successful cell (`jax-cpu`, 0.077 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/neural_public_api/take_along_axis` (f32, threads=4, shape=`1024x64`): `jax-cpu` is 13.7x faster than the slowest successful cell (`tenferro-eager`, 0.565 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/neural_public_api/take_along_axis` (f32, threads=4, shape=`4096x256`): `jax-cpu` is 28.1x faster than the slowest successful cell (`tenferro-eager`, 8.718 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/neural_public_api/take_along_axis` (f32, threads=8, shape=`1024x64`): `jax-cpu` is 10.2x faster than the slowest successful cell (`tenferro-eager`, 0.561 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/neural_public_api/take_along_axis` (f32, threads=8, shape=`4096x256`): `jax-cpu` is 25.1x faster than the slowest successful cell (`tenferro-eager`, 8.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/neural_public_api/take_along_axis` (f32, threads=8, shape=`4096x256`): `pytorch-cpu` is 12.6x faster than the slowest successful cell (`tenferro-eager`, 8.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/structural_shape/broadcast_in_dim` (f64, threads=4, shape=`8192x1 -> 8192x4096`): `tenferro-trace` is 44754.0x faster than the slowest successful cell (`julia-base`, 63.551 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/structural_shape/broadcast_in_dim` (f64, threads=8, shape=`8192x1 -> 8192x4096`): `tenferro-trace` is 43668.4x faster than the slowest successful cell (`julia-base`, 62.883 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 - `cpu/structural_shape/reshape` (f64, threads=4, shape=`33554432 -> 8192x4096`): `tenferro-trace` is 51994.9x faster than the slowest successful cell (`julia-base`, 76.433 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.

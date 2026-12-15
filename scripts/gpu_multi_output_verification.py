@@ -99,6 +99,12 @@ def normalized_outputs(actual, case, backend):
     if case["op"] == "dot_general_axes" and case.get("variant") == "batch" and backend in {"pytorch-cuda","jax-cuda","jax-cuda-jit"}:
         return [leaves(actual)[0].transpose(1,2,0)]
     values = leaves(actual)
+    if case["op"] in {"layer_norm", "rms_norm"} and backend == "pytorch-cuda":
+        axis_map = case.get("axis_by_layout") or {}
+        if axis_map.get("row_major") == 0:
+            # PyTorch normalizes over the trailing dim of a transposed view;
+            # transpose back during untimed CPU verification only.
+            values[0] = values[0].T
     if case["op"] == "householder_qr" and backend.startswith("jax"):
         # JAX raw QR stores native reflector rows; inspect the logical packed
         # columns only after the operation and its clock have completed.

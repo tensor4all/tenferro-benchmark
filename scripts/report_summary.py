@@ -92,10 +92,15 @@ def make_row(
     reason: str | None = None,
     operations_per_sample: int | None = None,
     verification: str | None = None,
+    layout_class: str | None = None,
+    superseded_ref: str | None = None,
+    replaced_by: list[str] | None = None,
 ) -> dict[str, Any]:
     row: dict[str, Any] = {"case": str(case)}
     if group not in (None, ""):
         row["group"] = str(group)
+    if layout_class not in (None, ""):
+        row["layout_class"] = str(layout_class)
     row["backend"] = str(backend)
     row["median"] = float(median) if median is not None else None
     if iqr is not None:
@@ -104,6 +109,10 @@ def make_row(
     row["verified"] = bool(verified)
     if reason:
         row["reason"] = str(reason)
+    if superseded_ref:
+        row["superseded_ref"] = str(superseded_ref)
+    if replaced_by:
+        row["replaced_by"] = [str(item) for item in replaced_by]
     if operations_per_sample is not None:
         row["operations_per_sample"] = int(operations_per_sample)
     if verification:
@@ -414,6 +423,7 @@ def rows_from_gpu_records(
                 reason=reason,
                 operations_per_sample=gpu_operations_per_sample(record),
                 verification=verification.get("mode"),
+                layout_class=record.get("layout_class"),
             )
         )
     return rows

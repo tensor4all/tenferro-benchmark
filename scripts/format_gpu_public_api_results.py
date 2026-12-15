@@ -9,6 +9,8 @@ import numpy as np
 import yaml
 
 import gpu_bandwidth_guard as guard
+import layout_class as layout_policy
+import superseded_rows
 from format_gpu_results import EAGER_BACKEND, EAGER_NOTE, EAGER_SECTION
 
 GIGABYTE = 1e9
@@ -129,18 +131,33 @@ def mixed_batching_cases(suite, rows):
     return mixed
 
 
-def timing_table(cases, backends, rows, mixed):
-    lines = ['| Case | ' + ' | '.join(backends) + ' |',
-             '| --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
+def timing_table(cases, backends, rows, mixed, suite_id=""):
+    has_layout = any(
+        case.get("layout_class") or layout_policy.infer_from_case_id(case["id"])
+        for case in cases
+    )
+    if has_layout:
+        lines = ['| Case | Layout class | ' + ' | '.join(backends) + ' |',
+                 '| --- | --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
+    else:
+        lines = ['| Case | ' + ' | '.join(backends) + ' |',
+                 '| --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
     for case in cases:
         case_id = case["id"]
+        cls = case.get("layout_class") or layout_policy.infer_from_case_id(case_id)
+        sup = superseded_rows.entry(suite_id, case_id, layout_class=cls) if suite_id else None
         cells = [case_id + (f" {BATCHING_MARK}" if case_id in mixed else "")]
+        if has_layout:
+            cells.append(cls or "—")
         for backend in backends:
             row = rows[case_id, backend]
             if row["status"] == "ok":
                 samples = row["samples_us"]
                 iqr = np.percentile(samples, 75) - np.percentile(samples, 25)
-                cells.append(f'{np.median(samples):.3f} ({iqr:.3f})')
+                cell = f'{np.median(samples):.3f} ({iqr:.3f})'
+                if sup:
+                    cell += " (superseded)"
+                cells.append(cell)
             else:
                 cells.append(row["status"])
         lines.append('| ' + ' | '.join(cells) + ' |')
@@ -210,12 +227,15 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
     if any(case.get("op", "").startswith("einsum_plan") for case in suite["cases"]):
         text += [
             'Prepared einsum uses the public ConcreteEinsumPlan for ik,kj->ij, built once outside execution and sampling. Native matrix multiplication/reuse/accumulation references match the selected mathematical and output-ownership contracts; they do not assert an equivalent prepared-plan interface. Transposed input views/values, read/write handles and accumulation seed restoration are untimed.', ""]
+    if any(case.get("layout_class") or layout_policy.infer_from_case_id(case["id"]) for case in suite["cases"]):
+        text += [
+            'Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis`) in both the case id and the Layout class column (`tenferro-benchmark#626`). Backends are paired by physical memory access pattern in their native layout (column-major `tenferro-*` vs row-major `pytorch-*`/`jax-*`), and both classes are reported as separate rows.', ""]
     headline_backends = [backend for backend in backends if backend != EAGER_BACKEND]
     if headline_backends:
-        text += timing_table(suite["cases"], headline_backends, rows, mixed)
+        text += timing_table(suite["cases"], headline_backends, rows, mixed, suite_id=suite["suite_id"])
     if EAGER_BACKEND in backends:
         text += [f"## {EAGER_SECTION}", "", EAGER_NOTE, ""]
-        text += timing_table(suite["cases"], [EAGER_BACKEND], rows, mixed)
+        text += timing_table(suite["cases"], [EAGER_BACKEND], rows, mixed, suite_id=suite["suite_id"])
     text += ["## Sampling", "", "| Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     # Sorted, so the page does not depend on the order the backends' files were
     # passed in (the collector starts Rust arms before Python arms).
@@ -237,6 +257,14 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
         for (case, backend), row in not_measured:
             text.append(f'| {case} | {backend} | {row["status"]} | '
                         f'{str(row.get("reason") or "").replace("|", "/")} |')
+    superseded_entries = []
+    for case in suite["cases"]:
+        cls = case.get("layout_class") or layout_policy.infer_from_case_id(case["id"])
+        sup = superseded_rows.entry(suite["suite_id"], case["id"], layout_class=cls)
+        if sup:
+            superseded_entries.append((case["id"], sup))
+    if superseded_entries:
+        text += superseded_rows.page_note(superseded_entries)
     page_metadata = dict(metadata)
     if "collection" in page_metadata and page_metadata["collection"] is not None:
         page_metadata["collection"] = {

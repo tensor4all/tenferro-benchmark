@@ -195,7 +195,7 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
     run_rust_group cpu/elementwise_reduction "rem,clamp,exp,log,sin,cos,tanh"
     run_rust_group cpu/elementwise_reduction "pow,expm1,log1p,chain_log1p_exp_mul"
     run_rust_group cpu/elementwise_reduction "reduce_sum_all,reduce_prod_all,reduce_max_all,reduce_min_all"
-    run_rust_group cpu/elementwise_reduction "reduce_max_axis0,reduce_max_axis1,reduce_min_axis0,reduce_min_axis1,reduce_sum_axis0,reduce_sum_axis1,reduce_prod_axis0,reduce_prod_axis1,reduce_sum_squares_axis0,masked_log_softmax_axis1"
+    run_rust_group cpu/elementwise_reduction "reduce_max_contiguous_axis,reduce_max_strided_axis,reduce_min_contiguous_axis,reduce_min_strided_axis,reduce_sum_contiguous_axis,reduce_sum_strided_axis,reduce_prod_contiguous_axis,reduce_prod_strided_axis,reduce_sum_squares_contiguous_axis,reduce_sum_squares_strided_axis,masked_log_softmax_contiguous_axis,masked_log_softmax_strided_axis"
     run_rust_group cpu/indexing_layout
     run_rust_group cpu/structural_shape
     run_rust_group cpu/view_metadata
@@ -212,7 +212,7 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
 
     assert_benchmark_host_idle
     if [[ "${PUBLIC_API_CANDIDATES_ONLY:-0}" == "1" ]]; then
-        export PUBLIC_API_BENCHMARK_FILTER="householder_qr,rank_revealing_qr,rank_revealing_qr_deficient,solve_read_into,reduce_sum_squares_axis0,masked_log_softmax_axis1,where_select"
+        export PUBLIC_API_BENCHMARK_FILTER="householder_qr,rank_revealing_qr,rank_revealing_qr_deficient,solve_read_into,reduce_sum_squares_contiguous_axis,reduce_sum_squares_strided_axis,masked_log_softmax_contiguous_axis,masked_log_softmax_strided_axis,where_select"
     fi
     if [[ "${PUBLIC_API_FOLLOWUPS_ONLY:-0}" == "1" ]]; then
         export PUBLIC_API_SUITE_FILTER="cpu/neural_public_api"
@@ -254,7 +254,7 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
     run_jax_group cpu/elementwise_reduction "rem,clamp,exp,log,sin,cos,tanh"
     run_jax_group cpu/elementwise_reduction "pow,expm1,log1p,chain_log1p_exp_mul"
     run_jax_group cpu/elementwise_reduction "reduce_sum_all,reduce_prod_all,reduce_max_all,reduce_min_all"
-    run_jax_group cpu/elementwise_reduction "reduce_max_axis0,reduce_max_axis1,reduce_min_axis0,reduce_min_axis1,reduce_sum_axis0,reduce_sum_axis1,reduce_prod_axis0,reduce_prod_axis1,reduce_sum_squares_axis0,masked_log_softmax_axis1"
+    run_jax_group cpu/elementwise_reduction "reduce_max_contiguous_axis,reduce_max_strided_axis,reduce_min_contiguous_axis,reduce_min_strided_axis,reduce_sum_contiguous_axis,reduce_sum_strided_axis,reduce_prod_contiguous_axis,reduce_prod_strided_axis,reduce_sum_squares_contiguous_axis,reduce_sum_squares_strided_axis,masked_log_softmax_contiguous_axis,masked_log_softmax_strided_axis"
     run_jax_group cpu/indexing_layout
     run_jax_group cpu/structural_shape
     run_jax_group cpu/output_reuse "solve_read_into"
@@ -294,7 +294,7 @@ for NUM_THREADS in "${THREAD_COUNTS[@]}"; do
         run_julia_group cpu/elementwise_reduction "rem,clamp,exp,log,sin,cos,tanh"
         run_julia_group cpu/elementwise_reduction "pow,expm1,log1p,chain_log1p_exp_mul"
         run_julia_group cpu/elementwise_reduction "reduce_sum_all,reduce_prod_all,reduce_max_all,reduce_min_all"
-        run_julia_group cpu/elementwise_reduction "reduce_max_axis0,reduce_max_axis1,reduce_min_axis0,reduce_min_axis1,reduce_sum_axis0,reduce_sum_axis1,reduce_prod_axis0,reduce_prod_axis1"
+        run_julia_group cpu/elementwise_reduction "reduce_max_contiguous_axis,reduce_max_strided_axis,reduce_min_contiguous_axis,reduce_min_strided_axis,reduce_sum_contiguous_axis,reduce_sum_strided_axis,reduce_prod_contiguous_axis,reduce_prod_strided_axis"
         run_julia_group cpu/structural_shape
         run_julia_group cpu/linalg_uncovered
         run_julia_group cpu/linalg_batched

@@ -13,8 +13,9 @@ from pathlib import Path
 from typing import NamedTuple
 
 import cell_corrections
-
+import layout_class as layout_policy
 import report_summary
+import superseded_rows
 
 
 def clean_markdown_eof(markdown: str) -> str:
@@ -83,15 +84,29 @@ REDUCTION_BENCHMARKS = {
     "reduce_max_all",
     "reduce_max_axis0",
     "reduce_max_axis1",
+    "reduce_max_contiguous_axis",
+    "reduce_max_strided_axis",
     "reduce_min_all",
     "reduce_min_axis0",
     "reduce_min_axis1",
+    "reduce_min_contiguous_axis",
+    "reduce_min_strided_axis",
     "reduce_prod_all",
     "reduce_prod_axis0",
     "reduce_prod_axis1",
+    "reduce_prod_contiguous_axis",
+    "reduce_prod_strided_axis",
     "reduce_sum_all",
     "reduce_sum_axis0",
     "reduce_sum_axis1",
+    "reduce_sum_contiguous_axis",
+    "reduce_sum_strided_axis",
+    "reduce_sum_squares_axis0",
+    "reduce_sum_squares_contiguous_axis",
+    "reduce_sum_squares_strided_axis",
+    "reduce_mean",
+    "reduce_mean_contiguous_axis",
+    "reduce_mean_strided_axis",
 }
 
 # Batched solves labeled `BxNxN,rhs=R` write a `BxNxR` output.
@@ -368,6 +383,8 @@ LEGACY_EAGER_BACKWARD_TEXT = (
 def format_table(paths: list[Path]) -> str:
     by_key: dict[tuple[str, str, str, str, str], dict[str, str]] = defaultdict(dict)
     timings: dict[tuple[str, str, str, str, str], dict[str, float]] = defaultdict(dict)
+    layout_classes: dict[tuple[str, str, str, str, str], str] = {}
+    superseded_entries: list[tuple[str, dict[str, object]]] = []
     batch_timings = {}
     small_sampling_policies = []
     legacy_unsupported_eager_backward = False
@@ -379,6 +396,16 @@ def format_table(paths: list[Path]) -> str:
         for row in path_rows:
             key, backend, value = normalize_row(row)
             if backend:
+                suite, benchmark, _dtype, _threads, _shape = key
+                cls = layout_policy.row_layout_class(row) or layout_policy.infer_from_case_id(benchmark)
+                if cls:
+                    layout_classes[key] = cls
+                sup = superseded_rows.entry(
+                    "cpu/public_api",
+                    benchmark,
+                    sub_suite=suite,
+                    layout_class=cls,
+                )
                 if key[0] == "small":
                     small_sampling_policies.append(row.get("sampling_policy", ""))
                 if row_value(row, "status").startswith(LEGACY_EAGER_BACKWARD_STATUS):
@@ -389,10 +416,14 @@ def format_table(paths: list[Path]) -> str:
                     and row_value(row, "status") == "ok"
                 ):
                     measured_eager_backward = True
-                by_key[key][backend] = cell_corrections.mark(row, value)
+                marked = cell_corrections.mark(row, value)
                 median_ms = row_value(row, "median_ms")
                 status = row_value(row, "status")
-                if median_ms and status == "ok" and float(median_ms) > 0:
+                if sup and median_ms and status == "ok":
+                    marked = f"{marked} (superseded)"
+                    superseded_entries.append((f"{suite}/{benchmark}", sup))
+                by_key[key][backend] = marked
+                if median_ms and status == "ok" and float(median_ms) > 0 and not sup:
                     timings[key][backend] = float(median_ms)
                     match = re.search(r"operations_per_sample=(\d+)", row.get("notes", ""))
                     if match and int(match[1]) > 1:
@@ -400,17 +431,36 @@ def format_table(paths: list[Path]) -> str:
                         total = re.search(r"median_batch_ms=([0-9.eE+-]+)", row.get("notes", ""))
                         batch_timings[(key, backend)] = (count, float(total[1]) if total else float(median_ms) * count)
 
+    has_layout_class = bool(layout_classes)
+    if has_layout_class:
+        header = (
+            "| suite | benchmark | layout_class | dtype | threads | shape | "
+            + " | ".join(BACKEND_LABELS[b] for b in BACKEND_ORDER)
+            + " |"
+        )
+        divider = (
+            "|---|---|---|---:|---:|---|"
+            + "|".join("---:" for _ in BACKEND_ORDER)
+            + "|"
+        )
+    else:
+        header = (
+            "| suite | benchmark | dtype | threads | shape | "
+            + " | ".join(BACKEND_LABELS[b] for b in BACKEND_ORDER)
+            + " |"
+        )
+        divider = (
+            "|---|---|---:|---:|---|"
+            + "|".join("---:" for _ in BACKEND_ORDER)
+            + "|"
+        )
     lines = [
         "## CPU Benchmark Items",
         "",
         "Median ± IQR (ms). Missing backends are shown as `-`.",
         "",
-        "| suite | benchmark | dtype | threads | shape | "
-        + " | ".join(BACKEND_LABELS[b] for b in BACKEND_ORDER)
-        + " |",
-        "|---|---|---:|---:|---|"
-        + "|".join("---:" for _ in BACKEND_ORDER)
-        + "|",
+        header,
+        divider,
     ]
 
     if small_sampling_policies:
@@ -431,17 +481,29 @@ def format_table(paths: list[Path]) -> str:
     for key in sorted(by_key):
         suite, benchmark, dtype, threads, shape = key
         values = by_key[key]
-        row = [
-            suite,
-            f"`{benchmark}`",
-            dtype,
-            threads,
-            f"`{shape}`",
-            *(values.get(backend, "-") for backend in BACKEND_ORDER),
-        ]
+        if has_layout_class:
+            row = [
+                suite,
+                f"`{benchmark}`",
+                layout_classes.get(key, "-"),
+                dtype,
+                threads,
+                f"`{shape}`",
+                *(values.get(backend, "-") for backend in BACKEND_ORDER),
+            ]
+        else:
+            row = [
+                suite,
+                f"`{benchmark}`",
+                dtype,
+                threads,
+                f"`{shape}`",
+                *(values.get(backend, "-") for backend in BACKEND_ORDER),
+            ]
         lines.append("| " + " | ".join(row) + " |")
 
     lines.extend(cell_corrections.page_note(rows_by_path))
+    lines.extend(superseded_rows.page_note(superseded_entries))
 
     if batch_timings:
         lines.extend(["", "## Short-operation batches", "",
@@ -514,6 +576,9 @@ def build_summary(
         hardware["cpu"] = cpu_model
     if not hardware.get("cpu"):
         hardware["cpu"] = "unknown"
+    resolved_suite = suite_id or header["suite_id"]
+    if resolved_suite in (None, "", "cpu/einsum"):
+        resolved_suite = "cpu/cpu_ops"
     rows = []
     threads_seen: set[int] = set()
     for path in paths:
@@ -536,23 +601,21 @@ def build_summary(
             iqr = float(iqr_ms) if iqr_ms else None
             if threads.isdigit():
                 threads_seen.add(int(threads))
-            rows.append(
-                report_summary.make_row(
-                    benchmark,
-                    backend,
-                    median,
-                    status=status,
-                    iqr=iqr,
-                    group=f"suite={suite} / dtype={dtype} / threads={threads} / shape={shape}",
-                    verified=status == "ok" and median is not None,
-                    reason=row.get("reason") or None,
-                )
+            cls = layout_policy.row_layout_class(row) or layout_policy.infer_from_case_id(benchmark)
+            summary_row = report_summary.make_row(
+                benchmark,
+                backend,
+                median,
+                status=status,
+                iqr=iqr,
+                group=f"suite={suite} / dtype={dtype} / threads={threads} / shape={shape}",
+                verified=status == "ok" and median is not None,
+                reason=row.get("reason") or None,
+                layout_class=cls,
             )
+            rows.append(superseded_rows.apply_to_summary_row(resolved_suite, summary_row))
     if threads_seen:
         hardware["threads"] = sorted(threads_seen)
-    resolved_suite = suite_id or header["suite_id"]
-    if resolved_suite in (None, "", "cpu/einsum"):
-        resolved_suite = "cpu/cpu_ops"
     return report_summary.build_document(
         rows,
         target_profile=header["target_profile"],

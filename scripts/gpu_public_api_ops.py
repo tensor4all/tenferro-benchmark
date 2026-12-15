@@ -3,9 +3,30 @@ import numpy as np
 from scipy import special
 
 
+def _rm_axis(case, default=1):
+    axis_map = case.get("axis_by_layout")
+    if isinstance(axis_map, dict) and "row_major" in axis_map:
+        return int(axis_map["row_major"])
+    return default
+
+
+def _jax_axis(case, default=1):
+    axis_map = case.get("axis_by_layout")
+    if isinstance(axis_map, dict):
+        if "jax" in axis_map:
+            return int(axis_map["jax"])
+        if "row_major" in axis_map:
+            return int(axis_map["row_major"])
+    return default
+
+
 def fixtures(case, dtype):
     if case.get("read_op"):
-        logical, expected = fixtures(dict(case, op=case["read_op"], read_op=""), dtype)
+        # For transposed-read reductions, logical shape [r, c] reduces axis 1
+        # (length c across r slices); stored fixture is x.T of shape [c, r].
+        inner = dict(case, op=case["read_op"], read_op="")
+        inner.pop("axis_by_layout", None)
+        logical, expected = fixtures(inner, dtype)
         return [value.T.copy() for value in logical], expected
     op, n = case["op"], case["n"]
     op = op.removesuffix("_into").removesuffix("_read")
@@ -36,8 +57,9 @@ def fixtures(case, dtype):
             quotient = (np.abs(x) // np.abs(rhs)) * np.sign(x) * np.sign(rhs)
             return [x, rhs], (quotient if op == "div" else x - quotient * rhs).astype(dtype)
         if op in {"reduce_sum", "reduce_max", "reduce_min"}:
+            axis = _rm_axis(case, 1)
             fn = getattr(np, op.removeprefix("reduce_"))
-            result = fn(x, axis=1, dtype=x.dtype) if op == "reduce_sum" else fn(x, axis=1)
+            result = fn(x, axis=axis, dtype=x.dtype) if op == "reduce_sum" else fn(x, axis=axis)
             return [x], result
         raise ValueError(f"unselected integer fixture operation {op}")
     if op.startswith("einsum_plan"):
@@ -214,27 +236,33 @@ def fixtures(case, dtype):
         y = np.clip(a, inputs[1], inputs[2])
     elif op.startswith("reduce_"):
         which = op.removeprefix("reduce_")
-        axis = None if case.get("full_reduction") else 1
+        axis = None if case.get("full_reduction") else _rm_axis(case, 1)
         y = np.sum(a*a, axis=axis) if which == "sum_squares" else getattr(np, which)(a, axis=axis)
     elif op in {"softmax", "log_softmax", "masked_softmax", "masked_log_softmax"}:
+        axis = _rm_axis(case, 1)
         if op.startswith("masked_"):
             mask = raw > -.1
-            mask[:, 0] = True  # exclude the intentionally different all-masked policy
+            if axis == 0:
+                mask[0, :] = True  # exclude the intentionally different all-masked policy
+            else:
+                mask[:, 0] = True  # exclude the intentionally different all-masked policy
             inputs.append(mask)
             a = np.where(mask, a, -np.inf)
-        y = (special.log_softmax if "log" in op else special.softmax)(a, axis=1)
+        y = (special.log_softmax if "log" in op else special.softmax)(a, axis=axis)
     elif op in {"layer_norm", "rms_norm"}:
-        y = ((a-a.mean(axis=1, keepdims=True))/np.sqrt(a.var(axis=1, keepdims=True)+1e-5)
-             if op == "layer_norm" else a/np.sqrt(np.mean(a*a, axis=1, keepdims=True)+1e-5))
-        coordinate = np.arange(a.shape[1], dtype=np.float64)
+        axis = _rm_axis(case, 1)
+        y = ((a-a.mean(axis=axis, keepdims=True))/np.sqrt(a.var(axis=axis, keepdims=True)+1e-5)
+             if op == "layer_norm" else a/np.sqrt(np.mean(a*a, axis=axis, keepdims=True)+1e-5))
+        coordinate = np.arange(a.shape[axis], dtype=np.float64)
+        bcast = (-1, 1) if axis == 0 else (1, -1)
         if case.get("normalization_weight"):
             weight = (.7 + .3*np.cos(coordinate*.37)).astype(dtype)
             inputs.append(weight)
-            y = y * weight.astype(np.float64)
+            y = y * weight.astype(np.float64).reshape(bcast)
         if case.get("normalization_bias"):
             bias = (.2*np.sin(coordinate*.53)).astype(dtype)
             inputs.append(bias)
-            y = y + bias.astype(np.float64)
+            y = y + bias.astype(np.float64).reshape(bcast)
     elif op == "pad":
         padding = case.get("padding", [(0, 0, 0), (8, 8, 0)])
         shape = tuple(lo + hi + size + max(size - 1, 0) * interior
@@ -258,18 +286,25 @@ def fixtures(case, dtype):
     elif op == "reverse":
         y = np.flip(a, axis=1)
     elif op == "concatenate":
+        axis = _rm_axis(case, 1)
         inputs.append(rhs)
-        y = np.concatenate((a, b), axis=1)
+        y = np.concatenate((a, b), axis=axis)
     elif op in {"extract_diag", "embed_diag"}:
         y = np.diag(a)
     elif op in {"tril", "triu"}:
         y = getattr(np, op)(a)
     elif op == "take_along_axis":
-        index = np.arange(a.shape[1]//2, dtype=np.int64)[None, :] * 2
-        if case.get("variant") == "batched_indices":
-            index = (index + np.arange(a.shape[0], dtype=np.int64)[:, None]) % a.shape[1]
+        axis = _rm_axis(case, 1)
+        if axis == 0:
+            index = np.arange(a.shape[0]//2, dtype=np.int64)[:, None] * 2
+            if case.get("variant") == "batched_indices":
+                index = (index + np.arange(a.shape[1], dtype=np.int64)[None, :]) % a.shape[0]
+        else:
+            index = np.arange(a.shape[1]//2, dtype=np.int64)[None, :] * 2
+            if case.get("variant") == "batched_indices":
+                index = (index + np.arange(a.shape[0], dtype=np.int64)[:, None]) % a.shape[1]
         inputs.append(index)
-        y = np.take_along_axis(a, index, axis=1)
+        y = np.take_along_axis(a, index, axis=axis)
     elif op == "scatter":
         index = np.arange(n//2, dtype=np.int64) * 2
         updates = rhs[:n//2]
@@ -305,13 +340,22 @@ def fixtures(case, dtype):
 
 def torch_operation(torch, case, inputs, *, verify_only=False):
     if case.get("read_op"):
+        # For transposed-read reductions with contiguous_axis (row_major dim=0),
+        # prepare a transposed view of shape [c, r] with strides (1, c) outside
+        # timing so dim=0 reduces length c at stride 1, matching Rust's axis=1
+        # transposed view.
+        if case.get("layout_class") == "contiguous_axis" and case["read_op"].startswith("reduce_"):
+            prepared = [value.transpose(0, 1).contiguous().transpose(0, 1) for value in inputs]
+        else:
+            prepared = [value.transpose(0, 1) for value in inputs]
         return torch_operation(torch, dict(case, op=case["read_op"], read_op=""),
-                               [value.transpose(0, 1) for value in inputs], verify_only=verify_only)
+                               prepared, verify_only=verify_only)
     x, op = inputs[0], case["op"]
     if case["dtype"] in {"i32", "i64"} and op == "div":
         return lambda: torch.div(x, inputs[1], rounding_mode="trunc")
     if case["dtype"] in {"i32", "i64"} and op == "reduce_sum":
-        return lambda: torch.sum(x, dim=1, dtype=x.dtype)
+        dim = _rm_axis(case, 1)
+        return lambda: torch.sum(x, dim=dim, dtype=x.dtype)
     if op.startswith("einsum_plan"):
         a,b = inputs[:2]
         if "strided" in op:
@@ -331,10 +375,13 @@ def torch_operation(torch, case, inputs, *, verify_only=False):
         return lambda i: torch.mm(a,b,out=destinations[i])
     if op == "dot_general_axes":
         if case["variant"] == "batch":
-            a, b = x.permute(1,0,2), inputs[1].permute(2,0,1)
-            return lambda: torch.bmm(a,b)
-        dims = (tuple(case["lhs_contracting_dims"]),tuple(case["rhs_contracting_dims"]))
-        return lambda: torch.tensordot(x,inputs[1],dims=dims)
+            rm = (case.get("dot_by_layout") or {}).get("row_major") or {}
+            lhs_perm = tuple(rm.get("lhs_bmm_permute", (1, 0, 2)))
+            rhs_perm = tuple(rm.get("rhs_bmm_permute", (2, 0, 1)))
+            a, b = x.permute(*lhs_perm), inputs[1].permute(*rhs_perm)
+            return lambda: torch.bmm(a, b)
+        dims = (tuple(case["lhs_contracting_dims"]), tuple(case["rhs_contracting_dims"]))
+        return lambda: torch.tensordot(x, inputs[1], dims=dims)
     if op == "dot_general_conj":
         lhs, rhs = case["lhs_conj"], case["rhs_conj"]
         if not lhs and not rhs:
@@ -401,16 +448,24 @@ def torch_operation(torch, case, inputs, *, verify_only=False):
     if op in {"gelu", "gelu_tanh"}:
         return lambda: torch.nn.functional.gelu(x, approximate="tanh" if op.endswith("tanh") else "none")
     if op in {"softmax", "log_softmax"}:
-        return lambda: getattr(torch.nn.functional, op)(x, dim=1)
+        dim = _rm_axis(case, 1)
+        return lambda: getattr(torch.nn.functional, op)(x, dim=dim)
     if op == "layer_norm":
+        dim = _rm_axis(case, 1)
         weight = inputs[1] if case.get("normalization_weight") else None
         bias = inputs[1 + int(case.get("normalization_weight", False))] if case.get("normalization_bias") else None
-        return lambda: torch.nn.functional.layer_norm(x, (x.shape[1],), weight=weight, bias=bias, eps=1e-5)
+        # PyTorch layer_norm always normalizes over the trailing dimension; for
+        # strided_axis (dim=0), prepare the transposed view (strides (1, c))
+        # outside timing so dim=-1 has stride c matching col-major axis=1.
+        target = x.transpose(0, 1) if dim == 0 else x
+        return lambda: torch.nn.functional.layer_norm(target, (target.shape[-1],), weight=weight, bias=bias, eps=1e-5)
     if op == "rms_norm":
         if case.get("normalization_bias"):
             raise NotImplementedError("PyTorch rms_norm has no bias argument")
+        dim = _rm_axis(case, 1)
         weight = inputs[1] if case.get("normalization_weight") else None
-        return lambda: torch.nn.functional.rms_norm(x, (x.shape[1],), weight=weight, eps=1e-5)
+        target = x.transpose(0, 1) if dim == 0 else x
+        return lambda: torch.nn.functional.rms_norm(target, (target.shape[-1],), weight=weight, eps=1e-5)
     if op == "pad":
         padding = case.get("padding", [(0, 0, 0), (8, 8, 0)])
         if any(interior for _, _, interior in padding):
@@ -435,7 +490,8 @@ def torch_operation(torch, case, inputs, *, verify_only=False):
     if op == "reverse":
         return lambda: torch.flip(x, (1,))
     if op == "concatenate":
-        return lambda: torch.cat(inputs, dim=1)
+        dim = _rm_axis(case, 1)
+        return lambda: torch.cat(inputs, dim=dim)
     if op == "extract_diag":
         return lambda: torch.diagonal_copy(x)
     if op == "embed_diag":
@@ -443,7 +499,8 @@ def torch_operation(torch, case, inputs, *, verify_only=False):
     if op in {"tril", "triu"}:
         return lambda: getattr(torch, op)(x)
     if op == "take_along_axis":
-        return lambda: torch.take_along_dim(x, inputs[1], dim=1)
+        dim = _rm_axis(case, 1)
+        return lambda: torch.take_along_dim(x, inputs[1], dim=dim)
     if op == "scatter":
         index = inputs[1].reshape(-1)  # metadata preparation before the timer
         return lambda: torch.scatter_add(x, 0, index, inputs[2])
@@ -490,11 +547,13 @@ def torch_operation(torch, case, inputs, *, verify_only=False):
     if op == "norm_squared_read":
         return lambda: torch.vdot(x, x)
     if op == "reduce_sum_squares":
-        return (lambda: torch.vdot(x, x)) if case.get("full_reduction") else (lambda: torch.linalg.vecdot(x, x, dim=1))
+        dim = _rm_axis(case, 1)
+        return (lambda: torch.vdot(x, x)) if case.get("full_reduction") else (lambda: torch.linalg.vecdot(x, x, dim=dim))
     if op.startswith("reduce_"):
+        dim = _rm_axis(case, 1)
         fn = {"reduce_sum": torch.sum, "reduce_prod": torch.prod, "reduce_max": torch.amax,
               "reduce_min": torch.amin, "reduce_mean": torch.mean}[op]
-        return (lambda: fn(x)) if case.get("full_reduction") else (lambda: fn(x, dim=1))
+        return (lambda: fn(x)) if case.get("full_reduction") else (lambda: fn(x, dim=dim))
     raise ValueError(f"missing native PyTorch API: {op}")
 
 
@@ -505,7 +564,8 @@ def jax_operation(jax, jnp, case):
     if case["dtype"] in {"i32", "i64"} and case["op"] == "div":
         return lambda x, y: jax.lax.div(x, y)
     if case["dtype"] in {"i32", "i64"} and case["op"] == "reduce_sum":
-        return lambda x: jnp.sum(x, axis=1, dtype=x.dtype)
+        axis = _jax_axis(case, 1)
+        return lambda x: jnp.sum(x, axis=axis, dtype=x.dtype)
     if case["op"] in {"scale_real", "scale_complex"}:
         return lambda x, factor: jnp.multiply(x, factor)
     if case["op"].startswith("einsum_plan"):
@@ -546,12 +606,15 @@ def jax_operation(jax, jnp, case):
     if op in {"gelu", "gelu_tanh"}:
         return lambda x: jax.nn.gelu(x, approximate=op.endswith("tanh"))
     if op in {"softmax", "log_softmax"}:
-        return lambda x: getattr(jax.nn, op)(x, axis=1)
+        axis = _jax_axis(case, 1)
+        return lambda x: getattr(jax.nn, op)(x, axis=axis)
     if op in {"masked_softmax", "masked_log_softmax"}:
+        axis = _jax_axis(case, 1)
         fn = jax.nn.log_softmax if "log" in op else jax.nn.softmax
-        return lambda x, mask: fn(x, axis=1, where=mask)
+        return lambda x, mask: fn(x, axis=axis, where=mask)
     if op == "layer_norm":
-        return lambda x: jax.nn.standardize(x, axis=1, epsilon=1e-5)
+        axis = _jax_axis(case, 1)
+        return lambda x: jax.nn.standardize(x, axis=axis, epsilon=1e-5)
     if op == "pad":
         padding = tuple(tuple(v) for v in case.get("padding", [(0, 0, 0), (8, 8, 0)]))
         zero = jax.device_put(np.array(0, dtype={"f32": np.float32, "f64": np.float64}[case["dtype"]]), jax.devices("gpu")[0])
@@ -562,13 +625,15 @@ def jax_operation(jax, jnp, case):
     if op == "reverse":
         return lambda x: jnp.flip(x, axis=1)
     if op == "concatenate":
-        return lambda x, y: jnp.concatenate((x, y), axis=1)
+        axis = _jax_axis(case, 1)
+        return lambda x, y: jnp.concatenate((x, y), axis=axis)
     if op in {"extract_diag", "embed_diag"}:
         return lambda x: jnp.diag(x)
     if op in {"tril", "triu"}:
         return lambda x: getattr(jnp, op)(x)
     if op == "take_along_axis":
-        return lambda x, index: jnp.take_along_axis(x, index, axis=1)
+        axis = _jax_axis(case, 1)
+        return lambda x, index: jnp.take_along_axis(x, index, axis=axis)
     if op == "scatter":
         config = jax.lax.ScatterDimensionNumbers(update_window_dims=(), inserted_window_dims=(0,), scatter_dims_to_operand_dims=(0,))
         return lambda x, index, updates: jax.lax.scatter_add(x, index, updates, config, indices_are_sorted=True, unique_indices=True)
@@ -614,10 +679,11 @@ def jax_operation(jax, jnp, case):
     if op == "norm_squared_read":
         return lambda x: jnp.vdot(x, x)
     if op == "reduce_sum_squares":
-        return (lambda x: jnp.vdot(x, x)) if case.get("full_reduction") else (lambda x: jnp.vecdot(x, x, axis=1))
+        axis = _jax_axis(case, 1)
+        return (lambda x: jnp.vdot(x, x)) if case.get("full_reduction") else (lambda x: jnp.vecdot(x, x, axis=axis))
     if op.startswith("reduce_"):
         fn = getattr(jnp, op.removeprefix("reduce_"))
-        axis = None if case.get("full_reduction") else 1
+        axis = None if case.get("full_reduction") else _jax_axis(case, 1)
         return lambda x: fn(x, axis=axis)
     raise ValueError(f"missing native JAX API: {op}")
 
@@ -627,6 +693,9 @@ def prepare_jax_inputs(case, inputs):
     if case["op"].startswith("einsum_plan") and "strided" in case["op"]:
         return [inputs[0].T,inputs[1].T]
     if case.get("read_op"):
+        if case.get("layout_class") == "strided_axis" and case["read_op"].startswith("reduce_"):
+            # Keep stored [c, r] row-major so axis=0 reduces length c with stride r.
+            return list(inputs)
         return [value.T for value in inputs]
     if case["op"] in {"householder_r", "householder_q_columns"}:
         import jax.numpy as jnp

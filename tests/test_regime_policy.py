@@ -142,6 +142,16 @@ def tree_placements(result_dir: Path, benchmarks_dir: Path) -> dict[Placement, s
             # interpretation, so a regression in it would move both sides at once.
             suite_meta = metadata.get(suite_id) or {}
             problem_meta = (suite_meta.get("problems") or {}).get(case) or {}
+            if not problem_meta:
+                import superseded_rows
+
+                sup = superseded_rows.entry(suite_id, case)
+                if sup:
+                    for repl in sup.get("replaced_by") or ():
+                        candidate = (suite_meta.get("problems") or {}).get(repl)
+                        if candidate:
+                            problem_meta = candidate
+                            break
             regime = problem_meta.get("regime") or suite_meta.get("regime")
             regime = str(regime or regime_policy.THROUGHPUT)
             page = dashboard.family_of(profile) + (

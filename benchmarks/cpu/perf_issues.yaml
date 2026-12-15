@@ -275,10 +275,10 @@ problems:
   - followup_real_log_pytorch
   - followup_real_reduce_max_axis1_direct-shared
   - followup_real_reduce_max_axis1_julia-base
-  - followup_real_reduce_prod_axis1_direct-shared
-  - followup_real_reduce_prod_axis1_pytorch
-  - followup_real_reduce_sum_axis1_direct-shared
-  - followup_real_reduce_sum_axis1_pytorch
+  - followup_real_reduce_prod_strided_axis_direct-shared
+  - followup_real_reduce_prod_strided_axis_pytorch
+  - followup_real_reduce_sum_strided_axis_direct-shared
+  - followup_real_reduce_sum_strided_axis_pytorch
   - followup_real_reduce_max_axis0_direct-shared
   - followup_real_reduce_max_axis0_julia-base
   - followup_real_reduce_min_axis1_direct-shared
@@ -455,8 +455,10 @@ problems:
   - small_grad_solve_f64_pytorch_n4
   - small_grad_solve_f64_trace-prepared_n16
   - small_grad_solve_f64_pytorch_n16
-  - fft_axis0_c64_fft-executor_n128
-  - fft_axis0_c64_pytorch_n128
+  - fft_contiguous_axis_c64_fft-executor_n128
+  - fft_contiguous_axis_c64_pytorch_n128
+  - fft_strided_axis_c64_fft-executor_n128
+  - fft_strided_axis_c64_pytorch_n128
   - degenerate_dot_hadamard_f64_dot-general-shared_n1024
   - degenerate_dot_hadamard_f64_pytorch_n1024
   - degenerate_dot_outer_f64_dot-general-shared_n1024

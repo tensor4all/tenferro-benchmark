@@ -48,8 +48,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import generate_history  # noqa: E402
+import layout_class as layout_policy  # noqa: E402
 import report_summary  # noqa: E402
-from result_status import WITHDRAWN_STATUS, case_outcomes  # noqa: E402
+import superseded_rows  # noqa: E402
+from result_status import SUPERSEDED_STATUS, WITHDRAWN_STATUS, case_outcomes  # noqa: E402
 
 # Maintained reports from AGENTS.md "Expected latest report paths" plus the
 # CPU per-call latency suites and every GPU report that
@@ -336,6 +338,14 @@ def case_meta(metadata: dict[str, dict[str, Any]], suite_id: str, case: str) -> 
     suite = metadata.get(suite_id) or {}
     problem = (suite.get("problems") or {}).get(case)
     declared = problem is not None
+    if problem is None:
+        sup = superseded_rows.entry(suite_id, case)
+        if sup:
+            for replacement in sup.get("replaced_by") or ():
+                candidate = (suite.get("problems") or {}).get(replacement)
+                if candidate is not None:
+                    problem, declared = candidate, True
+                    break
     if problem is None and suite_id not in metadata and not regime_policy.is_policed(suite_id):
         # A report can be filed under a suite id that differs from the one its
         # sidecar names (`result/zen5-cpu/cpu/linalg_jvp_vjp.summary.json` is a
@@ -670,6 +680,20 @@ def is_withdrawn(row: dict[str, Any]) -> bool:
     return row.get("status") == WITHDRAWN_STATUS and bool(row.get("reason"))
 
 
+def is_superseded(row: dict[str, Any]) -> bool:
+    """A legacy pre-#626 axis-specific row preserved with its recorded timing (`benchmarks/superseded-rows.yaml`)."""
+    return row.get("status") == SUPERSEDED_STATUS and bool(row.get("reason"))
+
+
+def case_layout_class(rows: Iterable[dict[str, Any]]) -> str | None:
+    """Return the declared layout_class for a case's rows, if any."""
+    for row in rows:
+        cls = layout_policy.row_layout_class(row)
+        if cls:
+            return cls
+    return None
+
+
 def is_tenferro_anomaly(row: dict[str, Any]) -> bool:
     """True when a tenferro row is a genuine anomaly, not a policy skip."""
     if not is_tenferro(row):
@@ -682,7 +706,7 @@ def is_tenferro_anomaly(row: dict[str, Any]) -> bool:
         if row.get("verification") == "measure_only":
             return False
         return row.get("verified") is False
-    if is_neutral_unsupported(row) or is_withdrawn(row):
+    if is_neutral_unsupported(row) or is_withdrawn(row) or is_superseded(row):
         return False
     if status == "unsupported":
         return not bool(row.get("reason"))
@@ -719,7 +743,7 @@ def non_ok_rows(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
 def non_ok_label(row: dict[str, Any]) -> str:
     """``fail`` for a failed measurement, the recorded status name otherwise."""
     status = row_status(row)
-    return status if status in ("unsupported", "skipped", WITHDRAWN_STATUS) else "fail"
+    return status if status in ("unsupported", "skipped", WITHDRAWN_STATUS, SUPERSEDED_STATUS) else "fail"
 
 
 def non_ok_explanation(row: dict[str, Any]) -> str:
@@ -3348,6 +3372,7 @@ def render_case_table(
     by_case = case_rows(document)
     rules = ratio_rules_for(suite_id)
     show_verification = declares_verification_modes(document.get("rows") or [])
+    show_layout_class = any(case_layout_class(rows_for_case) for rows_for_case in grouped.values())
     rows = []
     for case, group in sorted(grouped):
         rows_for_case = grouped[(case, group)]
@@ -3369,8 +3394,13 @@ def render_case_table(
         verification_text = (
             verification_cell(rows_for_case) if show_verification else ""
         )
+        cls = case_layout_class(rows_for_case)
+        layout_cell = (
+            f"<td><code>{esc(cls)}</code></td>" if cls else '<td><span class="muted">-</span></td>'
+        ) if show_layout_class else ""
         rows.append(
             f"<tr><td><code>{esc(case)}</code></td>"
+            f"{layout_cell}"
             f"<td>{esc(group or '-')}</td>"
             + "".join(cells)
             + f"<td>{note}</td>{not_ok_cell}{verification_text}<td>{flags_text}</td></tr>"
@@ -3380,7 +3410,9 @@ def render_case_table(
     return (
         (verification_legend() if show_verification else "")
         + '<div class="table-wrap"><table><thead><tr>'
-        "<th>case</th><th>group</th>"
+        "<th>case</th>"
+        + ("<th>layout class</th>" if show_layout_class else "")
+        + "<th>group</th>"
         + "".join(f"<th>{esc(rule.column)}</th>" for rule in rules)
         + "<th>not measured</th><th>not ok</th>"
         + ("<th>verification</th>" if show_verification else "")
@@ -3559,6 +3591,9 @@ def render_suite_page(
             body.append('<p class="chart-legend">Charts below are ordered best first (smallest ratio).</p>')
             for case in ordered:
                 title_text = f"<code>{esc(case.case)}</code>"
+                cls = case_layout_class(case.rows)
+                if cls:
+                    title_text += f' <span class="muted">· {esc(cls)}</span>'
                 if case.group:
                     title_text += f' <span class="muted">{esc(case.group)}</span>'
                 runs = f" · n={case.runs}" if case.runs else ""

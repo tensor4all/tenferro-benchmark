@@ -2748,8 +2748,14 @@
       "backend": "tenferro-rs",
       "median": 6260174.0,
       "iqr": 135061.0,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "fft_contiguous_axis_c64_fft-executor_n128",
+        "fft_strided_axis_c64_fft-executor_n128"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "fft_axis0_c64_fft-executor_n128",
@@ -2757,8 +2763,14 @@
       "backend": "tenferro-rs",
       "median": 1719552.0,
       "iqr": 11522.25,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "fft_contiguous_axis_c64_fft-executor_n128",
+        "fft_strided_axis_c64_fft-executor_n128"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "fft_axis0_c64_fft-executor_n128",
@@ -2766,8 +2778,14 @@
       "backend": "tenferro-rs",
       "median": 953570.5,
       "iqr": 173284.75,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "fft_contiguous_axis_c64_fft-executor_n128",
+        "fft_strided_axis_c64_fft-executor_n128"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "fft_axis0_c64_pytorch_n128",
@@ -2775,8 +2793,14 @@
       "backend": "pytorch-cpu",
       "median": 27210770.0,
       "iqr": 2121873.5,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "fft_contiguous_axis_c64_pytorch_n128",
+        "fft_strided_axis_c64_pytorch_n128"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "fft_axis0_c64_pytorch_n128",
@@ -2784,8 +2808,14 @@
       "backend": "pytorch-cpu",
       "median": 2456934.0,
       "iqr": 52409.0,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "fft_contiguous_axis_c64_pytorch_n128",
+        "fft_strided_axis_c64_pytorch_n128"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "fft_axis0_c64_pytorch_n128",
@@ -2793,8 +2823,14 @@
       "backend": "pytorch-cpu",
       "median": 2761255.0,
       "iqr": 171839.5,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "fft_contiguous_axis_c64_pytorch_n128",
+        "fft_strided_axis_c64_pytorch_n128"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_complex_exp_direct-shared",
@@ -4692,8 +4728,13 @@
       "backend": "tenferro-rs",
       "median": 994689.5,
       "iqr": 43163.75,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_prod_strided_axis_direct-shared"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_prod_axis1_direct-shared",
@@ -4701,8 +4742,13 @@
       "backend": "tenferro-rs",
       "median": 404556.25,
       "iqr": 3429.1875,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_prod_strided_axis_direct-shared"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_prod_axis1_direct-shared",
@@ -4710,8 +4756,13 @@
       "backend": "tenferro-rs",
       "median": 245528.6875,
       "iqr": 1482.125,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_prod_strided_axis_direct-shared"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_prod_axis1_pytorch",
@@ -4719,8 +4770,13 @@
       "backend": "pytorch-cpu",
       "median": 481285.25,
       "iqr": 22660.5,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_prod_strided_axis_pytorch"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_prod_axis1_pytorch",
@@ -4728,8 +4784,13 @@
       "backend": "pytorch-cpu",
       "median": 101973.09375,
       "iqr": 155.921875,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_prod_strided_axis_pytorch"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_prod_axis1_pytorch",
@@ -4737,8 +4798,13 @@
       "backend": "pytorch-cpu",
       "median": 60890.3125,
       "iqr": 861.6875,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_prod_strided_axis_pytorch"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_sum_axis1_direct-shared",
@@ -4746,8 +4812,13 @@
       "backend": "tenferro-rs",
       "median": 977280.0,
       "iqr": 39951.5,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_sum_strided_axis_direct-shared"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_sum_axis1_direct-shared",
@@ -4755,8 +4826,13 @@
       "backend": "tenferro-rs",
       "median": 400648.875,
       "iqr": 1785.5,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_sum_strided_axis_direct-shared"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_sum_axis1_direct-shared",
@@ -4764,8 +4840,13 @@
       "backend": "tenferro-rs",
       "median": 251695.9375,
       "iqr": 2035.5625,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_sum_strided_axis_direct-shared"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_sum_axis1_pytorch",
@@ -4773,8 +4854,13 @@
       "backend": "pytorch-cpu",
       "median": 433464.125,
       "iqr": 2949.375,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_sum_strided_axis_pytorch"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_sum_axis1_pytorch",
@@ -4782,8 +4868,13 @@
       "backend": "pytorch-cpu",
       "median": 102312.4375,
       "iqr": 7779.28125,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_sum_strided_axis_pytorch"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_reduce_sum_axis1_pytorch",
@@ -4791,8 +4882,13 @@
       "backend": "pytorch-cpu",
       "median": 57001.21875,
       "iqr": 457.09375,
-      "status": "ok",
-      "verified": true
+      "status": "superseded",
+      "verified": true,
+      "superseded_ref": "tenferro-benchmark#626",
+      "replaced_by": [
+        "followup_real_reduce_sum_strided_axis_pytorch"
+      ],
+      "reason": "tenferro-benchmark#626: paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows"
     },
     {
       "case": "followup_real_sin_direct-shared",

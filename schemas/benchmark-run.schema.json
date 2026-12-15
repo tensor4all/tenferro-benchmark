@@ -111,7 +111,8 @@
     "julia": { "$ref": "#/$defs/julia_backend" },
     "cuda": { "$ref": "#/$defs/cuda" },
     "metal": { "$ref": "#/$defs/metal" },
-    "gpu_memory_calibration": { "$ref": "#/$defs/gpu_memory_calibration" }
+    "gpu_memory_calibration": { "$ref": "#/$defs/gpu_memory_calibration" },
+    "layout_pairing": { "$ref": "#/$defs/layout_pairing" }
   },
   "$defs": {
     "host": {
@@ -445,6 +446,34 @@
         "torch_version": { "type": ["string", "null"] },
         "cuda_version": { "type": ["string", "null"] },
         "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "layout_pairing": {
+      "type": "object",
+      "description": "Axis-specific layout-class pairing policy recorded for suites that distinguish contiguous_axis and strided_axis rows (tenferro-benchmark#626).",
+      "additionalProperties": false,
+      "required": ["policy", "classes", "native_layouts"],
+      "properties": {
+        "policy": { "const": "memory_access_pattern" },
+        "classes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["contiguous_axis", "strided_axis"] }
+        },
+        "native_layouts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["col_major", "row_major"],
+          "properties": {
+            "col_major": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "row_major": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "case_classes": {
+          "type": "object",
+          "additionalProperties": { "enum": ["contiguous_axis", "strided_axis"] }
+        }
       }
     }
   }

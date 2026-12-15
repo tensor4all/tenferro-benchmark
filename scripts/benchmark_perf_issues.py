@@ -24,7 +24,9 @@ import yaml
 from benchmark_layout import safe_target_profile
 import bench_selection
 import case_status as cs
+import layout_class as layout_policy
 import report_summary
+import superseded_rows
 from suite_instances import resolve_suite_instance_ids
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -332,18 +334,23 @@ def torch_case(case):
             return abs(analytic - fd) / max(abs(fd), 1.0)
         return grad_once, check, 2 * n * n * 8, [f"torch.linalg.{op_name} + autograd.grad", "output_allocation"]
     if kind == "fft_axis_c2c":
-        # #1765: the Rust arm's complex fixture (re = values(seed 3), im = values(seed 4)),
-        # in column-major order; axis 0 is the transform axis.
+        # #1765 / #626: native row-major [n, n, n] tensor; dim=2 (stride 1) for
+        # contiguous_axis and dim=0 (stride n^2) for strided_axis, matching
+        # col-major axis=0 / axis=2 in tenferro-rs.
         n = p["n"]
+        axis = int(p.get("axis", 2))
         re, im = _values(n ** 3, 3), _values(n ** 3, 4)
         flat = [complex(r, i) for r, i in zip(re, im)]
-        x = torch.tensor(flat, dtype=torch.complex128).reshape(n, n, n).permute(2, 1, 0).contiguous()
+        x = torch.tensor(flat, dtype=torch.complex128).reshape(n, n, n).contiguous()
 
         def check():
-            got = torch.fft.fft(x, dim=0)
-            ref = torch.stack([torch.fft.fft(x[:, j, l]) for j, l in [(0, 0), (n - 1, n // 2)]])
-            return float((got[:, 0, 0] - ref[0]).abs().max() / ref[0].abs().max())
-        return (lambda: torch.fft.fft(x, dim=0)), check, n ** 3 * 16, ["torch.fft.fft(dim=0)", "output_allocation"]
+            got = torch.fft.fft(x, dim=axis)
+            if axis == 0:
+                ref = torch.fft.fft(x[:, 0, 0])
+                return float((got[:, 0, 0] - ref).abs().max() / ref.abs().max())
+            ref = torch.fft.fft(x[0, 0, :])
+            return float((got[0, 0, :] - ref).abs().max() / ref.abs().max())
+        return (lambda: torch.fft.fft(x, dim=axis)), check, n ** 3 * 16, [f"torch.fft.fft(dim={axis})", "output_allocation"]
     if kind == "degenerate_dot_general":
         # #2111: the Rust arm's fixtures (seeds 50-55), reshaped to the logical operands.
         form, n = p["form"], p["n"]
@@ -598,26 +605,28 @@ def build_summary(run_dir, target, suite_key="cpu", *, cpu_model=None):
     threads = sorted({int(row["threads"]) for row in rows if row.get("threads") is not None})
     if threads:
         hardware["threads"] = threads
+    suite_id = header["suite_id"] or SUITES[suite_key][2]
     out_rows = []
     for row in rows:
         median, iqr = _numeric_summary(row)
         status = "ok" if row.get("correctness_status") == "passed" else str(row.get("correctness_status", "failed"))
-        out_rows.append(
-            report_summary.make_row(
-                row["case_id"],
-                row["backend"],
-                median,
-                status=status,
-                iqr=iqr,
-                group=f"threads={row.get('threads')} / {row.get('measurement_scope')}",
-                verified=row.get("correctness_status") == "passed",
-                reason=(row.get("skip_reason") or row.get("unsupported_reason") or row.get("error")) if status != "ok" else None,
-            )
+        cls = layout_policy.row_layout_class(row)
+        summary_row = report_summary.make_row(
+            row["case_id"],
+            row["backend"],
+            median,
+            status=status,
+            iqr=iqr,
+            group=f"threads={row.get('threads')} / {row.get('measurement_scope')}",
+            verified=row.get("correctness_status") == "passed",
+            reason=(row.get("skip_reason") or row.get("unsupported_reason") or row.get("error")) if status != "ok" else None,
+            layout_class=cls,
         )
+        out_rows.append(superseded_rows.apply_to_summary_row(suite_id, summary_row))
     document = report_summary.build_document(
         out_rows,
         target_profile=header["target_profile"] or target,
-        suite_id=header["suite_id"] or SUITES[suite_key][2],
+        suite_id=suite_id,
         timestamp=header["timestamp"],
         tenferro_commit=header["tenferro_commit"],
         hardware=hardware,
@@ -694,9 +703,15 @@ def render_report(run_dir, target, suite_key="cpu"):
         lines += cs.markdown_section(status)
     passed = sum(r["correctness_status"] == "passed" for r in rows)
     lines += [f"Numerical checks: **{passed}/{len(rows)} recorded rows passed** (case × thread count).", ""]
+    has_layout_class = any(layout_policy.row_layout_class(r) for r in rows)
+    superseded_entries = []
     # GPU eager measurements stay on their issue rows with the declared Arm and Backend.
-    header = ["| Case ID | Issues | Arm | Backend | Dtype | Workload | Threads | Ops/batch | Median ns/op | IQR ns | CoV | Status |",
-              "|---|---|---|---|---|---|---:|---:|---:|---:|---:|---|"]
+    if has_layout_class:
+        header = ["| Case ID | Layout class | Issues | Arm | Backend | Dtype | Workload | Threads | Ops/batch | Median ns/op | IQR ns | CoV | Status |",
+                  "|---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---|"]
+    else:
+        header = ["| Case ID | Issues | Arm | Backend | Dtype | Workload | Threads | Ops/batch | Median ns/op | IQR ns | CoV | Status |",
+                  "|---|---|---|---|---|---|---:|---:|---:|---:|---:|---|"]
 
     def table(selected, sequence=False):
         out = list(header)
@@ -704,10 +719,20 @@ def render_report(run_dir, target, suite_key="cpu"):
             out[0] = out[0].replace("Ops/batch", "Sequences/sample").replace("Median ns/op", "Median ns/sequence")
         for row in selected:
             median, iqr, cov, status = summary(row)
-            out.append("| " + " | ".join(map(str, [
-                row["case_id"], " ".join(row["issues"]), row["arm"], row["backend"], row["dtype"],
+            cls = layout_policy.row_layout_class(row)
+            sup = superseded_rows.entry(suite_id, row["case_id"], layout_class=cls)
+            if sup and status in ("ok", "NOISY"):
+                status = "superseded"
+                superseded_entries.append((row["case_id"], sup))
+            cols = [row["case_id"]]
+            if has_layout_class:
+                cols.append(cls or "—")
+            cols.extend([
+                " ".join(row["issues"]), row["arm"], row["backend"], row["dtype"],
                 shape_label(row), row["threads"],
-                row["samples"][0]["iterations"] if row["samples"] else "—", median, iqr, cov, status])) + " |")
+                row["samples"][0]["iterations"] if row["samples"] else "—", median, iqr, cov, status,
+            ])
+            out.append("| " + " | ".join(map(str, cols)) + " |")
         return out
 
     steady = [r for r in rows if r["measurement_scope"] == "steady_state"]
@@ -858,6 +883,8 @@ def render_report(run_dir, target, suite_key="cpu"):
                 lines.append(f"| {c['layout']} | {'yes' if c['warm_up_layout'] else ''} | "
                              f"{c['first_call_ms']:.3f} | {c['second_call_ms']:.3f} |")
             lines.append("")
+    if superseded_entries:
+        lines += superseded_rows.page_note(superseded_entries)
     lines += ["", "## Timing boundaries", ""]
     # Key on the boundary, not just the case: one (kind, arm) can run under two
     # different boundaries (an upload and a download arm, an f64 and a c64 arm).

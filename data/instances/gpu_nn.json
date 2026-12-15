@@ -140,7 +140,7 @@
       "excluded": {}
     },
     {
-      "id": "softmax_f32_n1024",
+      "id": "softmax_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "softmax",
       "dtype": "f32",
@@ -150,10 +150,35 @@
         32
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "softmax_f64_n1024",
+      "id": "softmax_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "softmax",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "softmax_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "softmax",
       "dtype": "f64",
@@ -163,10 +188,35 @@
         32
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "log_softmax_f32_n1024",
+      "id": "softmax_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "softmax",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "log_softmax_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "log_softmax",
       "dtype": "f32",
@@ -176,10 +226,35 @@
         32
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "log_softmax_f64_n1024",
+      "id": "log_softmax_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "log_softmax",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "log_softmax_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "log_softmax",
       "dtype": "f64",
@@ -189,10 +264,35 @@
         32
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_softmax_f32_n1024",
+      "id": "log_softmax_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "log_softmax",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_softmax_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "masked_softmax",
       "dtype": "f32",
@@ -204,10 +304,37 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_softmax_f64_n1024",
+      "id": "masked_softmax_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "masked_softmax",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_softmax_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "masked_softmax",
       "dtype": "f64",
@@ -219,10 +346,37 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_log_softmax_f32_n1024",
+      "id": "masked_softmax_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "masked_softmax",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_log_softmax_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "masked_log_softmax",
       "dtype": "f32",
@@ -234,10 +388,37 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_log_softmax_f64_n1024",
+      "id": "masked_log_softmax_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "masked_log_softmax",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_log_softmax_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "masked_log_softmax",
       "dtype": "f64",
@@ -249,10 +430,37 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_f32_n1024",
+      "id": "masked_log_softmax_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "masked_log_softmax",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f32",
@@ -262,10 +470,35 @@
         32
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_f64_n1024",
+      "id": "layer_norm_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f64",
@@ -275,10 +508,35 @@
         32
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_f32_n1024",
+      "id": "layer_norm_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f32",
@@ -291,10 +549,38 @@
       "excluded": {
         "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
         "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_f64_n1024",
+      "id": "rms_norm_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f64",
@@ -307,7 +593,35 @@
       "excluded": {
         "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
         "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     },
     {
       "id": "sigmoid_f32_n1048576",
@@ -436,7 +750,7 @@
       "excluded": {}
     },
     {
-      "id": "softmax_f32_n1048576",
+      "id": "softmax_contiguous_axis_f32_n1048576",
       "op": "softmax",
       "dtype": "f32",
       "n": 1048576,
@@ -445,10 +759,34 @@
         1024
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "softmax_f64_n1048576",
+      "id": "softmax_strided_axis_f32_n1048576",
+      "op": "softmax",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "softmax_contiguous_axis_f64_n1048576",
       "op": "softmax",
       "dtype": "f64",
       "n": 1048576,
@@ -457,10 +795,34 @@
         1024
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "log_softmax_f32_n1048576",
+      "id": "softmax_strided_axis_f64_n1048576",
+      "op": "softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "log_softmax_contiguous_axis_f32_n1048576",
       "op": "log_softmax",
       "dtype": "f32",
       "n": 1048576,
@@ -469,10 +831,34 @@
         1024
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "log_softmax_f64_n1048576",
+      "id": "log_softmax_strided_axis_f32_n1048576",
+      "op": "log_softmax",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "log_softmax_contiguous_axis_f64_n1048576",
       "op": "log_softmax",
       "dtype": "f64",
       "n": 1048576,
@@ -481,10 +867,34 @@
         1024
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_softmax_f32_n1048576",
+      "id": "log_softmax_strided_axis_f64_n1048576",
+      "op": "log_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_softmax_contiguous_axis_f32_n1048576",
       "op": "masked_softmax",
       "dtype": "f32",
       "n": 1048576,
@@ -495,10 +905,36 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_softmax_f64_n1048576",
+      "id": "masked_softmax_strided_axis_f32_n1048576",
+      "op": "masked_softmax",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_softmax_contiguous_axis_f64_n1048576",
       "op": "masked_softmax",
       "dtype": "f64",
       "n": 1048576,
@@ -509,10 +945,36 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_log_softmax_f32_n1048576",
+      "id": "masked_softmax_strided_axis_f64_n1048576",
+      "op": "masked_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_log_softmax_contiguous_axis_f32_n1048576",
       "op": "masked_log_softmax",
       "dtype": "f32",
       "n": 1048576,
@@ -523,10 +985,36 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "masked_log_softmax_f64_n1048576",
+      "id": "masked_log_softmax_strided_axis_f32_n1048576",
+      "op": "masked_log_softmax",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_log_softmax_contiguous_axis_f64_n1048576",
       "op": "masked_log_softmax",
       "dtype": "f64",
       "n": 1048576,
@@ -537,10 +1025,36 @@
       "issue": 155,
       "excluded": {
         "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_f32_n1048576",
+      "id": "masked_log_softmax_strided_axis_f64_n1048576",
+      "op": "masked_log_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_contiguous_axis_f32_n1048576",
       "op": "layer_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -549,10 +1063,34 @@
         1024
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_f64_n1048576",
+      "id": "layer_norm_strided_axis_f32_n1048576",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_contiguous_axis_f64_n1048576",
       "op": "layer_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -561,10 +1099,34 @@
         1024
       ],
       "issue": 155,
-      "excluded": {}
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_f32_n1048576",
+      "id": "layer_norm_strided_axis_f64_n1048576",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_contiguous_axis_f32_n1048576",
       "op": "rms_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -576,10 +1138,37 @@
       "excluded": {
         "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
         "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_f64_n1048576",
+      "id": "rms_norm_strided_axis_f32_n1048576",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_contiguous_axis_f64_n1048576",
       "op": "rms_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -591,10 +1180,37 @@
       "excluded": {
         "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
         "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_f32_n1024",
+      "id": "rms_norm_strided_axis_f64_n1048576",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f32",
@@ -610,10 +1226,41 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_bias_f32_n1024",
+      "id": "layer_norm_weight_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_bias_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f32",
@@ -629,10 +1276,41 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_bias_f32_n1024",
+      "id": "layer_norm_bias_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_bias_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f32",
@@ -648,10 +1326,41 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_f64_n1024",
+      "id": "layer_norm_weight_bias_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f64",
@@ -667,10 +1376,41 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_bias_f64_n1024",
+      "id": "layer_norm_weight_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_bias_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f64",
@@ -686,10 +1426,41 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_bias_f64_n1024",
+      "id": "layer_norm_bias_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_bias_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "layer_norm",
       "dtype": "f64",
@@ -705,10 +1476,41 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_f32_n1024",
+      "id": "layer_norm_weight_bias_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f32",
@@ -727,10 +1529,44 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_bias_f32_n1024",
+      "id": "rms_norm_weight_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_bias_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f32",
@@ -750,10 +1586,45 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_bias_f32_n1024",
+      "id": "rms_norm_bias_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_bias_contiguous_axis_f32_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f32",
@@ -773,10 +1644,45 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_f64_n1024",
+      "id": "rms_norm_weight_bias_strided_axis_f32_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f64",
@@ -795,10 +1701,44 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_bias_f64_n1024",
+      "id": "rms_norm_weight_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_bias_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f64",
@@ -818,10 +1758,45 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_bias_f64_n1024",
+      "id": "rms_norm_bias_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_bias_contiguous_axis_f64_n1024",
       "regime": "latency",
       "op": "rms_norm",
       "dtype": "f64",
@@ -841,10 +1816,45 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_f32_n1048576",
+      "id": "rms_norm_weight_bias_strided_axis_f64_n1024",
+      "regime": "latency",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1024,
+      "shape": [
+        32,
+        32
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_contiguous_axis_f32_n1048576",
       "op": "layer_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -859,10 +1869,40 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_bias_f32_n1048576",
+      "id": "layer_norm_weight_strided_axis_f32_n1048576",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_bias_contiguous_axis_f32_n1048576",
       "op": "layer_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -877,10 +1917,40 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_bias_f32_n1048576",
+      "id": "layer_norm_bias_strided_axis_f32_n1048576",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_bias_contiguous_axis_f32_n1048576",
       "op": "layer_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -895,10 +1965,40 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_f64_n1048576",
+      "id": "layer_norm_weight_bias_strided_axis_f32_n1048576",
+      "op": "layer_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_contiguous_axis_f64_n1048576",
       "op": "layer_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -913,10 +2013,40 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_bias_f64_n1048576",
+      "id": "layer_norm_weight_strided_axis_f64_n1048576",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_bias_contiguous_axis_f64_n1048576",
       "op": "layer_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -931,10 +2061,40 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "layer_norm_weight_bias_f64_n1048576",
+      "id": "layer_norm_bias_strided_axis_f64_n1048576",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_weight_bias_contiguous_axis_f64_n1048576",
       "op": "layer_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -949,10 +2109,40 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_f32_n1048576",
+      "id": "layer_norm_weight_bias_strided_axis_f64_n1048576",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_contiguous_axis_f32_n1048576",
       "op": "rms_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -970,10 +2160,43 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_bias_f32_n1048576",
+      "id": "rms_norm_weight_strided_axis_f32_n1048576",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_bias_contiguous_axis_f32_n1048576",
       "op": "rms_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -992,10 +2215,44 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_bias_f32_n1048576",
+      "id": "rms_norm_bias_strided_axis_f32_n1048576",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_bias_contiguous_axis_f32_n1048576",
       "op": "rms_norm",
       "dtype": "f32",
       "n": 1048576,
@@ -1014,10 +2271,44 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_f64_n1048576",
+      "id": "rms_norm_weight_bias_strided_axis_f32_n1048576",
+      "op": "rms_norm",
+      "dtype": "f32",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_contiguous_axis_f64_n1048576",
       "op": "rms_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -1035,10 +2326,43 @@
       "unavailable": {
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_bias_f64_n1048576",
+      "id": "rms_norm_weight_strided_axis_f64_n1048576",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": false,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_bias_contiguous_axis_f64_n1048576",
       "op": "rms_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -1057,10 +2381,44 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
     },
     {
-      "id": "rms_norm_weight_bias_f64_n1048576",
+      "id": "rms_norm_bias_strided_axis_f64_n1048576",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": false,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_bias_contiguous_axis_f64_n1048576",
       "op": "rms_norm",
       "dtype": "f64",
       "n": 1048576,
@@ -1079,7 +2437,41 @@
         "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
         "pytorch-cuda": "PyTorch rms_norm has no bias argument"
-      }
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_weight_bias_strided_axis_f64_n1048576",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "normalization_weight": true,
+      "normalization_bias": true,
+      "unavailable": {
+        "jax-cuda": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "jax-cuda-jit": "No verified single-call affine normalization counterpart; composition is not an equivalent isolated API",
+        "pytorch-cuda": "PyTorch rms_norm has no bias argument"
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
     }
   ]
 }
