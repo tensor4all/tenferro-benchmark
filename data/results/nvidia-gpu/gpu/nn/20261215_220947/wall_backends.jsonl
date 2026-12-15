@@ -1,0 +1,5 @@
+{"backend": "tenferro-cuda-direct", "build_seconds": 0.191, "process_seconds": 19.642571772, "scope": "backend process wall time includes startup, preparation, validation and samples; recorded by the suite's own collector"}
+{"backend": "tenferro-cuda-eager", "build_seconds": 0.191, "process_seconds": 48.698699574, "scope": "backend process wall time includes startup, preparation, validation and samples; recorded by the suite's own collector"}
+{"backend": "tenferro-cuda-trace", "build_seconds": 0.191, "process_seconds": 3.00951248, "scope": "backend process wall time includes startup, preparation, validation and samples; recorded by the suite's own collector"}
+{"backend": "pytorch-cuda", "build_seconds": 0.0, "process_seconds": 79.53862472, "scope": "backend process wall time includes startup, preparation, validation and samples; recorded by the suite's own collector"}
+{"backend": "jax-cuda", "build_seconds": 0.0, "process_seconds": 324.400417407, "scope": "backend process wall time includes startup, preparation, validation and samples; recorded by the suite's own collector"}
