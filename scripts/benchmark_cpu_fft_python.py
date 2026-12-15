@@ -12,6 +12,15 @@ from collections.abc import Callable
 from pathlib import Path
 
 
+SHORT_FFT_MAX_LEN = 16_384
+SHORT_FFT_CALLS_PER_SAMPLE = 128
+
+
+def calls_per_sample(n: int) -> int:
+    """Shared calls-per-sample rule matching src/bin/benchmark_cpu_fft.rs."""
+    return SHORT_FFT_CALLS_PER_SAMPLE if n <= SHORT_FFT_MAX_LEN else 1
+
+
 def runs_from_env() -> tuple[int, int]:
     profile = os.environ.get("PUBLICATION_GATE_PROFILE", "quick").lower()
     default_runs = 15 if profile == "full" else 7
@@ -120,7 +129,7 @@ def emit_case(writer: csv.DictWriter[str], args, op: str, dtype: str, n: int) ->
         raise ValueError(op)
 
     try:
-        count = 128 if n <= 16_384 else 1
+        count = calls_per_sample(n)
         median_ms, iqr_ms = bench(fn, args.runs, args.warmups, count)
         writer.writerow(
             {

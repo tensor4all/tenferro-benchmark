@@ -124,6 +124,54 @@ def row_layout_class(row: dict[str, Any]) -> str | None:
     return infer_from_case_id(case_id)
 
 
+def is_strided_read_case(case_id: str, *, group: str | None = None) -> bool:
+    """True when a case or group reads from a transposed strided view."""
+    return "_strided_read" in str(case_id) or "_strided_read" in str(group or "")
+
+
+def is_jax_materialized_strided_read(
+    case_id: str,
+    backend: str,
+    suite_id: str | None = None,
+    *,
+    group: str | None = None,
+) -> bool:
+    """True when a JAX row on a ``*_strided_read`` case compares a materialized buffer.
+
+    JAX cannot represent a non-contiguous transposed view: ``prepare_jax_inputs``
+    passes ``value.T`` (materializing a contiguous row-major buffer before the
+    clock), so charting a JAX ratio against tenferro/PyTorch strided-view reads
+    pairs a contiguous buffer with a strided view (tenferro-benchmark#628).
+    """
+    if not str(backend).startswith("jax"):
+        return False
+    return is_strided_read_case(case_id, group=group)
+
+
+def backends_layout_compatible(
+    arm_row: dict[str, Any],
+    ref_row: dict[str, Any],
+    suite_id: str | None = None,
+) -> bool:
+    """True when two rows may be paired in a charted ratio without mixing layouts (#626, #628).
+
+    Rejects:
+    - pairing a ``contiguous_axis`` row with a ``strided_axis`` row;
+    - pairing any row against a JAX materialized ``*_strided_read`` row.
+    """
+    arm_cls = row_layout_class(arm_row)
+    ref_cls = row_layout_class(ref_row)
+    if arm_cls and ref_cls and arm_cls != ref_cls:
+        return False
+    for row in (arm_row, ref_row):
+        case_id = str(row.get("case") or row.get("case_id") or row.get("benchmark") or row.get("problem_id") or "")
+        backend = str(row.get("backend") or "")
+        group = str(row.get("group") or "")
+        if is_jax_materialized_strided_read(case_id, backend, suite_id=suite_id, group=group):
+            return False
+    return True
+
+
 def strides_for(shape: list[int] | tuple[int, ...], layout: str) -> tuple[int, ...]:
     """Element strides for a contiguous tensor of ``shape`` in ``layout``."""
     rank = len(shape)

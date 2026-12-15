@@ -98,26 +98,34 @@ Backend column names follow [architecture terminology](architecture.md).
 | `tenferro-cuda-transpose` | Rust | eager `TensorStructural::transpose` on `CudaBackend` (compact col-major source only) |
 | `tenferro-cuda-to-contiguous` | Rust | `TypedTensor::backend_region_view` (source layout) + `TypedTensorView::transpose_view(perm)` + `TensorViewCanonicalization::to_contiguous` (accepts arbitrary source strides) |
 | `tenferro-cuda-destination-reuse` | Rust | public `CudaBackend::copy_read_into` from a compact source into an inverse-permuted caller-owned destination view allocated once outside timing |
-| `cutensor` | Rust | direct cuTENSOR 2.x `cutensorPermute`, dlopen'd from this benchmark repo |
-| `pytorch-cuda` | Python | `dst.copy_(src_view)` + `torch.cuda.synchronize()` |
+| `cutensor` | Rust | direct cuTENSOR 2.x `cutensorPermute`, dlopen'd from this benchmark repo (reuses preallocated destination) |
+| `pytorch-cuda` | Python | `dst_view.copy_(src_permuted)` + `torch.cuda.synchronize()` (reuses preallocated col-major destination) |
+| `pytorch-cuda-allocating` | Python | `src_permuted.permute(*reversed_axes).contiguous()` + `torch.cuda.synchronize()` (allocates fresh col-major destination per call) |
 | `memcpy-d2d` | Python (torch) | `dst.copy_(src)` + `torch.cuda.synchronize()`, contiguous identity permutation only |
 
 Notes:
 
 - None of the tenferro-buffer columns goes through trace, einsum, or AD
   machinery, same as `cpu/permutation`'s policy.
-  `tenferro-cuda-transpose` is the eager structural op;
-  `tenferro-cuda-to-contiguous` is the user-facing
-  lazy-view-then-materialize path, and
-  `tenferro-cuda-destination-reuse` is the public caller-owned output path
-  described below.
-- Use `tenferro-cuda-to-contiguous` as the primary tenferro-rs column when
-  comparing against framework-level APIs: it matches PyTorch's
-  view/`permute`-then-materialize path most closely. Use
-  `tenferro-cuda-transpose` when comparing direct structural
-  permutation primitives or kernels, especially against cuTENSOR. The report
-  retains both columns because they answer these different questions; they
-  should not be treated as interchangeable tenferro-rs modes.
+  `tenferro-cuda-transpose` is the eager structural op (allocates per call);
+  `tenferro-cuda-to-contiguous` is the user-facing lazy-view-then-materialize
+  path (allocates per call); and `tenferro-cuda-destination-reuse` is the
+  public caller-owned output path (reuses a preallocated destination) described
+  below.
+- Allocation and destination-reuse paths are paired strictly like-for-like
+  (`tenferro-benchmark#628`; no charted ratio pairs an allocating arm with a
+  non-allocating one):
+  - **Destination reuse**: pair `tenferro-cuda-destination-reuse` (caller-owned
+    output) as the primary tenferro-rs column against `pytorch-cuda`
+    (`dst_view.copy_(src_permuted)`) and `cutensor`, all of which reuse a
+    preallocated destination buffer outside timing.
+  - **Allocating output**: pair `tenferro-cuda-to-contiguous` and
+    `tenferro-cuda-transpose` against `pytorch-cuda-allocating`
+    (`src_permuted.permute(*reversed_axes).contiguous()`), all of which
+    allocate a fresh compact column-major device buffer on every call.
+  The report retains both groups in separate tables because they answer
+  different questions; they must not be treated as interchangeable modes or
+  divided across allocation policies.
 - tenferro's production cuTENSOR FFI bindings
   (`extern/tenferro-rs/crates/tenferro-gpu/src/cuda/cutensor.rs`) cover
   contraction and structural permutation. This suite independently dlopens
@@ -176,22 +184,26 @@ columns generally measure
 **materialization including destination reuse, excluding destination
 allocation**, with exceptions called out per column:
 
-- `tenferro-cuda-transpose` and `tenferro-cuda-to-contiguous` both allocate
-  a fresh device tensor on every call (their tenferro-rs public APIs return
-  owned tensors); this is footnoted in the report, same as the CPU pair.
+- `tenferro-cuda-transpose`, `tenferro-cuda-to-contiguous`, and
+  `pytorch-cuda-allocating` all allocate a fresh compact column-major device
+  tensor on every call (`per_call_allocation: true`) and are grouped together
+  in the `Allocating output` table and the `vs PyTorch (allocating)` ratio
+  column.
 - `tenferro-cuda-destination-reuse` calls the public
   `TensorStructural::copy_read_into` override on `CudaBackend`. It copies a
   compact source into an inverse-permuted mutable view of a caller-owned
   compact output, expressing the same logical permutation without allocating
-  the output per call. Its destination is created once outside timing. The
-  current production implementation uses the native CUDA copy kernel rather
-  than the cuTENSOR permutation cache, so this row is a distinct public
-  dispatch path, not a relabeled raw cuTENSOR control. The inverse permutation
-  and destination allocation are one-time setup. The API consumes its mutable
-  view argument, so per-call destination-view metadata construction is
-  included in the timed public API dispatch.
-- `cutensor`, `pytorch-cuda`, and `memcpy-d2d` reuse a destination buffer
-  allocated once per pattern outside the timed region.
+  the output per call (`per_call_allocation: false`). Its destination is
+  created once outside timing. The current production implementation uses the
+  native CUDA copy kernel rather than the cuTENSOR permutation cache, so this
+  row is a distinct public dispatch path, not a relabeled raw cuTENSOR control.
+  The inverse permutation and destination allocation are one-time setup. The
+  API consumes its mutable view argument, so per-call destination-view metadata
+  construction is included in the timed public API dispatch.
+- `cutensor`, `pytorch-cuda`, and `memcpy-d2d` also reuse a destination buffer
+  allocated once per pattern outside the timed region
+  (`per_call_allocation: false`), so `tenferro-cuda-destination-reuse` is
+  paired against `pytorch-cuda` (`vs PyTorch`) and `cutensor` (`vs cuTENSOR`).
 
 ### Correctness Gate
 
@@ -223,12 +235,13 @@ report text.
 `participants_gpu` is the per-pattern allowlist, mirroring how
 `participants` gates `cpu/permutation`'s HPTT column:
 
-- **All contiguous-source (`col_major`) permutation patterns**: all five
+- **All contiguous-source (`col_major`) permutation patterns**: all six
   permutation backends -- `tenferro-cuda-transpose`,
   `tenferro-cuda-to-contiguous`, `tenferro-cuda-destination-reuse`,
-  `cutensor`, and `pytorch-cuda`.
+  `cutensor`, `pytorch-cuda`, and `pytorch-cuda-allocating`.
 - **`tn_light_415_24d_scattered_to_colmajor_gpu`** (explicit source strides):
-  `tenferro-cuda-to-contiguous`, `cutensor`, `pytorch-cuda` only.
+  `tenferro-cuda-to-contiguous`, `cutensor`, `pytorch-cuda`, and
+  `pytorch-cuda-allocating` only.
   `tenferro-cuda-transpose` and `tenferro-cuda-destination-reuse` are excluded
   because the eager transpose and CUDA `copy_read_into` APIs require a compact
   col-major source. The CPU suite's view-based `tenferro-rs` participant
@@ -266,18 +279,18 @@ Two runners, both consuming `data/instances/gpu_permutation_patterns.json`:
   `tenferro_gpu`'s explicit `CudaRuntime::synchronize()` as the
   timing-region boundary (see [Timing Policy](#timing-policy)).
 - Python: `scripts/benchmark_gpu_permutation_python.py`, covering
-  `pytorch-cuda` and `memcpy-d2d`. Follows the argument/env handling and
+  `pytorch-cuda`, `pytorch-cuda-allocating`, and `memcpy-d2d`. Follows the argument/env handling and
   synchronization discipline of `scripts/benchmark_gpu_python.py`;
   `torch.cuda.synchronize()` defines the timing boundary.
 - Formatting: `scripts/format_gpu_permutation_results.py` aggregates the
   two runners' JSONL outputs into the latest report, modeled closely on
   `scripts/format_permutation_results.py` but embedding GPU info (via
   `scripts/collect_gpu_info.py`, the same helper `format_gpu_results.py`
-  uses) instead of CPU info, and rendering a single table (no per-thread-count
-  sections, since this suite has no CPU-thread dimension) with column order
-  `tenferro-cuda-transpose`, `tenferro-cuda-to-contiguous`,
-  `tenferro-cuda-destination-reuse`, `cutensor`, and `pytorch-cuda`. The
-  `memcpy-d2d`
+  uses) instead of CPU info, and rendering separate tables by allocation policy
+  (no per-thread-count sections, since this suite has no CPU-thread dimension)
+  with column order `tenferro-cuda-transpose`, `tenferro-cuda-to-contiguous`,
+  `tenferro-cuda-destination-reuse`, `cutensor`, `pytorch-cuda`, and
+  `pytorch-cuda-allocating`. The `memcpy-d2d`
   measurement is rendered once as a device-bandwidth baseline rather than as
   a mostly-empty per-pattern table column.
 - Orchestration: `scripts/run_gpu_permutation.sh` runs the Rust runner and
@@ -285,7 +298,7 @@ Two runners, both consuming `data/instances/gpu_permutation_patterns.json`:
   `AGENTS.md` timing discipline and GPU Timing Fairness), records `run.yaml`
   via `scripts/collect_run_metadata.py`, and regenerates
   `result/nvidia-gpu/gpu/permutation.md`. Each Python backend
-  (`pytorch-cuda`, `memcpy-d2d`) runs as its **own process** so its CUDA
+  (`pytorch-cuda`, `pytorch-cuda-allocating`, `memcpy-d2d`) runs as its **own process** so its CUDA
   allocator releases device memory before the next backend. It requires
   `BENCHMARK_TARGET_PROFILE=nvidia-gpu` (rejects any other value) and is a
   **standalone entry point**, exactly like `scripts/run_permutation.sh` is
