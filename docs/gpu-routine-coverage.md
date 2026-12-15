@@ -31,19 +31,20 @@ change.
 | `gpu/elementwise` | `gpu_suite` | 2 | 4 | 8 |
 | `gpu/linalg_ad_latency` | `gpu_linalg_ad` | 10 | 3 | 30 |
 | `gpu/linalg_jvp_vjp` | `gpu_linalg_ad` | 10 | 4 | 40 |
-| `gpu/permutation` | `gpu_permutation` | 10 | 6 | 44 |
+| `gpu/permutation` | `gpu_permutation` | 10 | 7 | 53 |
 | `gpu/lstsq` | `gpu_public_api` | 1 | 4 | 4 |
 | `gpu/linalg_public_api_throughput` | `gpu_public_api` | 16 | 4 | 64 |
 | `gpu/fft` | `gpu_public_api` | 4 | 4 | 16 |
-| `gpu/nn` | `gpu_public_api` | 11 | 5 | 55 |
-| `gpu/structural` | `gpu_public_api` | 16 | 4 | 64 |
-| `gpu/isolated_ops` | `gpu_public_api` | 33 | 4 | 132 |
-| `gpu/reuse_contraction` | `gpu_public_api` | 56 | 4 | 224 |
-| **Total** | | **180** | **57** | **719** |
+| `gpu/nn` | `gpu_public_api` | 17 | 5 | 85 |
+| `gpu/structural` | `gpu_public_api` | 20 | 4 | 80 |
+| `gpu/isolated_ops` | `gpu_public_api` | 39 | 4 | 156 |
+| `gpu/reuse_contraction` | `gpu_public_api` | 62 | 4 | 248 |
+| **Total** | | **202** | **60** | **822** |
 
-The opt-in vendor arms add 164 rows (`gpu/dense` cublaslt/cutlass/cusolver,
-`gpu/einsum` cublaslt/cutlass, `gpu/sparse` cusparse/ginkgo, and the second JAX
-path `jax-cuda-jit` on the seven public-API families) for an 873-row matrix.
+The opt-in vendor arms add 186 rows (`gpu/dense` cublaslt/cutlass/cusolver
++21, `gpu/einsum` cublaslt/cutlass +2, `gpu/sparse` cusparse/ginkgo +4, and the
+second JAX path `jax-cuda-jit` on the seven public-API families +159) for a
+1008-row matrix.
 Vendor comparisons characterize against other libraries; they are not part of the
 weekly bundle.
 
@@ -56,16 +57,16 @@ are declarations, and `perf_issues.yaml` is the routine control lane.
 | Suite | Class | Evidence | Rows |
 |---|---|---|---:|
 | `gpu/fft` | (a) collected | own collector `run_gpu_public_api.sh`, fixtures in `data/instances/gpu_fft.json`, published page `result/nvidia-gpu/gpu/fft.md` | 16 |
-| `gpu/isolated_ops` | (a) collected | same collector, 33 isolated public operations, published page | 132 |
+| `gpu/isolated_ops` | (a) collected | same collector, 39 isolated public operations, published page | 156 |
 | `gpu/linalg_public_api_throughput` | (a) collected | same collector; the surface where #299-class failures appear, published page. The sibling `gpu/linalg_public_api_latency` is the per-call overhead page and has no weekly representative | 64 |
 | `gpu/lstsq` | (a) collected | same collector; carries the unresolved #299 least-squares failures, published page | 4 |
-| `gpu/nn` | (a) collected | same collector, 11 activation/normalization operations (including `tenferro-cuda-trace`), published page | 55 |
-| `gpu/structural` | (a) collected | same collector, 16 structural operations, published page | 64 |
-| `gpu/reuse_contraction` | (a) collected | same collector, 56 reuse/accumulating and strided-read operations, published page | 224 |
-| `gpu/permutation` | (a) collected | own collectors `run_gpu_permutation.sh` and the Rust/Python runners; the materialize kernel under every contraction, and its 44 rows once went three weeks without an update | 44 |
+| `gpu/nn` | (a) collected | same collector, 17 layout-class-paired activation/normalization cases (including `tenferro-cuda-trace`), published page | 85 |
+| `gpu/structural` | (a) collected | same collector, 20 structural operations, published page | 80 |
+| `gpu/reuse_contraction` | (a) collected | same collector, 62 reuse/accumulating and strided-read operations, published page | 248 |
+| `gpu/permutation` | (a) collected | own collectors `run_gpu_permutation.sh` and the Rust/Python runners; the materialize kernel under every contraction, and its 53 rows once went three weeks without an update | 53 |
 | `gpu/dense_throughput` | (b) excluded by design | separate regime: backend identity `tenferro-cuda-trace-deferred-batch`, own driver `run_gpu_throughput.sh`, own reports. `AGENTS.md` forbids averaging or summarising a throughput row with a latency row, so it cannot join one weekly matrix | — |
 | `gpu/linalg_ad_throughput` | (b) excluded by design | same deferred-batch regime and driver as `dense_throughput` | — |
-| `gpu/perf_issues` | (c) diagnostic lane | 193-case broad matrix selected by its own `benchmarks/gpu/manifests/perf_issues.yaml`; the routine command already runs the curated 10 timed + 8 state controls from it weekly. The broad matrix stays independently selectable | — |
+| `gpu/perf_issues` | (c) diagnostic lane | 215-case broad matrix selected by its own `benchmarks/gpu/manifests/perf_issues.yaml`; the routine command already runs the curated 10 timed + 8 state controls from it weekly. The broad matrix stays independently selectable | — |
 
 ## What the set keeps and what it leaves out
 
@@ -115,8 +116,8 @@ naming it there again.
   `data/instances/*.json` through `problems: {source, include}`. The routine
   selection materializes a curated instance document, so the rule is the same —
   one case per operation, double or complex precision, the largest declared
-  size; dtype and size sweeps are not weekly. `gpu/reuse_contraction` (56
-  operations) and `gpu/isolated_ops` (33) are the largest families.
+  size; dtype and size sweeps are not weekly. `gpu/reuse_contraction` (62
+  operations) and `gpu/isolated_ops` (39) are the largest families.
 - `gpu/permutation` keeps all ten patterns: each is a different index mapping, not
   a size sweep, and its arms are fixed by the two permutation runners (cuTENSOR is
   one of them because comparing the materialize kernel against it is the point).
@@ -126,10 +127,10 @@ naming it there again.
 The weekly run collects the manifest in order: the core five, both AD suites,
 `permutation`, `lstsq`, `linalg_public_api_throughput`, `fft`, `nn`, `structural`,
 `isolated_ops`, `reuse_contraction`. A night that runs out of budget therefore
-loses the cheapest-signal-per-row tail last. The 719-row set is 6.7x the previous
+loses the cheapest-signal-per-row tail last. The 822-row set is 7.7x the previous
 routine matrix; it has not been measured on A100 yet. If the first complete
 collection does not fit the pod window, the documented fallback is to drop
-`gpu/isolated_ops` and `gpu/reuse_contraction` (356 rows of per-operation API
+`gpu/isolated_ops` and `gpu/reuse_contraction` (404 rows of per-operation API
 surface) from this manifest and collect them monthly — a manifest edit, not a code
 path.
 - The diagnostic `tenferro-cuda-eager-per-call-session` backend and the
