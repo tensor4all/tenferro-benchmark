@@ -24,8 +24,8 @@
       "identities_sha256": "6a296f2afbc6a7f7c5c4c74e8833666fff65e56c7a1aa4a1fc32a539daaa7045"
     },
     "cpu/public_api": {
-      "row_count": 3024,
-      "identities_sha256": "d0b88af28a1019666099b590023d0e4688cbe9e36931e385ffba06c081b636cf"
+      "row_count": 3184,
+      "identities_sha256": "fff64123c2fc4a7c4c7508e54b16386ad281fe25cfbc110e90aecd90a83aba69"
     },
     "cpu/small_work": {
       "row_count": 144,
