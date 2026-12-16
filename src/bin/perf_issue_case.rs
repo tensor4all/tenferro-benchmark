@@ -2033,7 +2033,9 @@ fn sampled_einsum_at(params: &Value, timing: &Timing, threads: usize) -> Result<
     let out_bytes = r * b * 8;
     let check = |y: &Tensor| -> Result<f64> {
         if y.shape() != [r, b] {
-            return Err(format!("sampled einsum output shape {:?} != [{r}, {b}]", y.shape()).into());
+            return Err(
+                format!("sampled einsum output shape {:?} != [{r}, {b}]", y.shape()).into(),
+            );
         }
         let got = y.as_slice::<f64>()?;
         let mut worst = 0.0f64;
@@ -2051,16 +2053,18 @@ fn sampled_einsum_at(params: &Value, timing: &Timing, threads: usize) -> Result<
     let runtime = EagerRuntime::new()?;
     let mut engine = CpuEngine::serial();
     let (error, measurement) = match arm {
-        "eager-at" => runtime.with_eager_session(&mut engine, |s| -> Result<(f64, Measurement)> {
-            let xt = s.constant_from(x_t.duplicate()?)?;
-            let at = s.constant_from(a_t.duplicate()?)?;
-            let first = s.einsum_at(&[&xt, &at], "lb,lrg->rbg", &samples)?;
-            let error = check(&s.duplicate_value(&first)?)?;
-            let measurement = measure(timing, out_bytes, || {
-                Ok(s.einsum_at(&[&xt, &at], "lb,lrg->rbg", &samples)?)
-            })?;
-            Ok((error, measurement))
-        })?,
+        "eager-at" => {
+            runtime.with_eager_session(&mut engine, |s| -> Result<(f64, Measurement)> {
+                let xt = s.constant_from(x_t.duplicate()?)?;
+                let at = s.constant_from(a_t.duplicate()?)?;
+                let first = s.einsum_at(&[&xt, &at], "lb,lrg->rbg", &samples)?;
+                let error = check(&s.duplicate_value(&first)?)?;
+                let measurement = measure(timing, out_bytes, || {
+                    Ok(s.einsum_at(&[&xt, &at], "lb,lrg->rbg", &samples)?)
+                })?;
+                Ok((error, measurement))
+            })?
+        }
         "prepared-plan" => {
             let plan = SampledEinsumPlan::prepare(
                 &[&x_t, &a_t],
@@ -2073,9 +2077,12 @@ fn sampled_einsum_at(params: &Value, timing: &Timing, threads: usize) -> Result<
                 let at = s.constant_from(a_t.duplicate()?)?;
                 let first = plan.execute_eager(s, &[&xt, &at])?;
                 let error = check(&s.duplicate_value(&first)?)?;
-                let measurement = measure(timing, out_bytes, || {
-                    Ok(plan.execute_eager(s, &[&xt, &at])?)
-                })?;
+                let measurement =
+                    measure(
+                        timing,
+                        out_bytes,
+                        || Ok(plan.execute_eager(s, &[&xt, &at])?),
+                    )?;
                 Ok((error, measurement))
             })?
         }

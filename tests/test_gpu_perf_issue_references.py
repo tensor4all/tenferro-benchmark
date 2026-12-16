@@ -16,6 +16,8 @@ class ReferenceFixtureTest(unittest.TestCase):
             ('cutensor_workspace_borrow', dict(n=4), 'c64', (4,4)),
             ('cutensor_workspace_retention', dict(shapes=[3, 4]), 'f64', (4,4)),
             ('cutensor_workspace_retention', dict(shapes=[3, 4]), 'c64', (4,4)),
+            ('axpby_read_into_accum', dict(n=16, alpha=0.5, beta=1.0), 'f64', (16,)),
+            ('gather_axis0', dict(shape=[8, 4], axis=0), 'f64', (4,4)),
         ]
         for kind, params, dtype, shape in definitions:
             with self.subTest(kind=kind, dtype=dtype, params=params):

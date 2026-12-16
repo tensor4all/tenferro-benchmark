@@ -30,7 +30,8 @@ use tenferro_linalg::{
 use tenferro_runtime::{CoreOps, ExecutionEngine};
 use tenferro_tensor::{
     AxisVec, ContractionScalar, DotGeneralConfig, Engine, GatherConfig, Tensor, TensorDot,
-    TensorElementwise, TensorRead, TensorStructural, TensorView, TensorViewMut, TensorWrite,
+    TensorElementwise, TensorIndexing, TensorRead, TensorStructural, TensorView, TensorViewMut,
+    TensorWrite,
 };
 
 type BoxError = Box<dyn Error + Send + Sync>;
@@ -1473,7 +1474,7 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
     let bytes = n * 8;
     let cap = (RETENTION_BUDGET_BYTES / bytes.max(1)).max(1);
     let mut destinations = (0..cap)
-        .map(|_| upload_tensor(&rt, &y_seed_host))
+        .map(|_| Ok(upload_tensor(&rt, &y_seed_host)?))
         .collect::<Result<Vec<_>>>()?;
     bk.axpby_read_into_accum(
         ContractionScalar::F64(alpha),
@@ -1576,9 +1577,8 @@ fn gather_axis0(params: &Value, timing: &Timing, device: usize) -> Result<CaseOu
         index_vector_dim: 1,
         slice_sizes: vec![1, cols],
     };
-    let first = bk.with_backend_session(|s| -> Result<Tensor> {
-        Ok(s.gather(&x, &idx, &cfg)?)
-    })??;
+    let first =
+        bk.with_backend_session(|s| -> Result<Tensor> { Ok(s.gather(&x, &idx, &cfg)?) })??;
     rt.synchronize()?;
     let expected_shape = [rows / 2, cols];
     if first.shape() != expected_shape {
