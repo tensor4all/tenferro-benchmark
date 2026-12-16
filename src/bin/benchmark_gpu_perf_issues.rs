@@ -1594,8 +1594,7 @@ fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<
         slice_sizes,
     };
     let first = bk.with_backend_session(|s| -> Result<Tensor> {
-        Ok(Engine::gather_read(
-            s,
+        Ok(s.gather_read(
             TensorRead::from_tensor(&x),
             TensorRead::from_tensor(&idx),
             &cfg,
@@ -1643,8 +1642,7 @@ fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<
             timed(
                 iterations,
                 &mut || {
-                    Ok(Engine::gather_read(
-                        s,
+                    Ok(s.gather_read(
                         TensorRead::from_tensor(&x),
                         TensorRead::from_tensor(&idx),
                         &cfg,
