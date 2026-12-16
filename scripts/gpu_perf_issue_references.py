@@ -164,9 +164,10 @@ def fixture(case, device):
     if kind == 'axpby_read_into_accum':
         n = int(p['n'])
         alpha = float(p.get('alpha', 0.5))
+        beta = float(p.get('beta', 1.0))
         x = values(n, 6381, torch.float64)
         y_seed = values(n, 6382, torch.float64)
-        expected = y_seed + alpha * x
+        expected = beta * y_seed + alpha * x
         destinations = []
         next_index = [0]
 
@@ -182,7 +183,12 @@ def fixture(case, device):
             index = next_index[0]
             next_index[0] += 1
             destination = destinations[index]
-            destination.add_(x, alpha=alpha)
+            if beta == 1.0:
+                destination.add_(x, alpha=alpha)
+            elif beta == 0.0:
+                torch.mul(x, alpha, out=destination)
+            else:
+                destination.mul_(beta).add_(x, alpha=alpha)
             return destination
 
         op.prepare = prepare

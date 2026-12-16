@@ -551,7 +551,7 @@ def sampled_einsum_at_cases():
     """#637: CPU eager sampled einsum with repeated matrix selections."""
     issues = ("#637",)
     intent = (
-        "tenferro-rs #637: CPU eager sampled einsum Y[r,b] = sum_l X[l,b] A[l,r,g[b]] "
+        "tenferro-benchmark #637: CPU eager sampled einsum Y[r,b] = sum_l X[l,b] A[l,r,g[b]] "
         "via subscripts lb,lrg->rbg on f64 X[24,2048] and A[24,16,32], with samples "
         "(b, g[b]) for b in 0..2048 and g[b] = b % 32 so each selected matrix repeats "
         "64 times across the batch. The primary arm runs the public one-shot "
@@ -576,7 +576,7 @@ def sampled_einsum_at_cases():
         row = case(
             cid, issues, "sampled_einsum_at", params, arm=arm, backend=backend,
             dtype="f64", reference_for=ref, profiles=("amd-cpu",), intent=intent)
-        row.update(thread_counts=[1], regime="throughput", size_elements=24 * 16 * 32)
+        row.update(thread_counts=[1], regime="throughput", size_elements=24 * 2048)
         rows.append(row)
     return rows
 
@@ -1592,7 +1592,7 @@ def gpu_single_axis_ops_cases(gpu):
     issues = ("#638",)
     rows = []
     axpby_intent = (
-        "tenferro-rs #638 (tracks #3108): CUDA axpby_read_into_accum with alpha=0.5, "
+        "tenferro-benchmark #638 (tracks #3108): CUDA axpby_read_into_accum with alpha=0.5, "
         "beta=1 on contiguous 1-D f64 vectors of length 1,048,576 (8 MiB), updating a "
         "caller-owned destination y <- 0.5*x + y through the public "
         "Engine::axpby_read_into_accum / TensorRead / TensorWrite path. The "
@@ -1617,7 +1617,7 @@ def gpu_single_axis_ops_cases(gpu):
         rows.append(row)
 
     gather_intent = (
-        "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA "
+        "tenferro-benchmark #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA "
         "single-axis gather selecting every other slice (half-size output, 4 MiB), "
         "with a prepared i64 index tensor and the public gather read path. The "
         "workload is emitted for both layout classes and paired by native memory "

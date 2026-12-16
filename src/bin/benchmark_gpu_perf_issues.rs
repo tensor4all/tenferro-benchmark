@@ -30,7 +30,7 @@ use tenferro_linalg::{
 use tenferro_runtime::{CoreOps, ExecutionEngine};
 use tenferro_tensor::{
     AxisVec, ContractionScalar, DotGeneralConfig, Engine, GatherConfig, Tensor, TensorDot,
-    TensorElementwise, TensorRead, TensorStructural, TensorView, TensorViewMut,
+    TensorElementwise, TensorIndexing, TensorRead, TensorStructural, TensorView, TensorViewMut,
     TensorWrite,
 };
 
@@ -1656,7 +1656,7 @@ fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<
         max_rel_error: error,
         measurement: Some(measurement),
         timer: vec![
-            "Engine::gather on a rank-2 f64 operand with prepared i64 indices",
+            "TensorIndexing::gather_read on a rank-2 f64 operand with prepared i64 indices",
             "one device synchronize at the batch edge",
         ],
         outside_timer: vec![
