@@ -30,7 +30,7 @@ use tenferro_linalg::{
 use tenferro_runtime::{CoreOps, ExecutionEngine};
 use tenferro_tensor::{
     AxisVec, ContractionScalar, DotGeneralConfig, Engine, GatherConfig, Tensor, TensorDot,
-    TensorElementwise, TensorIndexing, TensorRead, TensorStructural, TensorView, TensorViewMut,
+    TensorElementwise, TensorRead, TensorStructural, TensorView, TensorViewMut,
     TensorWrite,
 };
 
@@ -1594,7 +1594,12 @@ fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<
         slice_sizes,
     };
     let first = bk.with_backend_session(|s| -> Result<Tensor> {
-        Ok(TensorIndexing::gather(s, &x, &idx, &cfg)?)
+        Ok(Engine::gather_read(
+            s,
+            TensorRead::from_tensor(&x),
+            TensorRead::from_tensor(&idx),
+            &cfg,
+        )?)
     })??;
     rt.synchronize()?;
     let mut expected_shape = native_shape.clone();
@@ -1637,7 +1642,14 @@ fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<
         measure(timing, out_bytes, |iterations| {
             timed(
                 iterations,
-                &mut || Ok(TensorIndexing::gather(s, &x, &idx, &cfg)?),
+                &mut || {
+                    Ok(Engine::gather_read(
+                        s,
+                        TensorRead::from_tensor(&x),
+                        TensorRead::from_tensor(&idx),
+                        &cfg,
+                    )?)
+                },
                 &mut || Ok(rt.synchronize()?),
             )
         })
