@@ -128,6 +128,15 @@ workflow with conclusion `failure`. Source also records the API `conclusion`,
 `artifact_name`, `artifact_kind` (`results` / `diagnostics`) and `event`.
 A workflow failure outside case collection does not invent failed cases.
 
+The per-arm record under `<stamp>/arms/<backend>.json` has its own `status`, and
+that field describes the launch wrapper, not the suite: `selected` (the arm ran
+pinned to the chosen measurement CPU), `disabled` (the arm ran, but
+`GPU_BENCH_CPU_SELECT` was not 1, so it ran on the allocation unpinned),
+`no_usable_cpu` (no quiet CPU in the allocation, so the arm was not started), and
+`skipped` (an earlier process of the same run stamp had already written the arm's
+rows). `disabled` is therefore not a skip and removes no rows; packaging reads the
+rows' own statuses, and `case_outcomes.skipped` counts only skipped cells.
+
 Pages shows nonzero outcome counts and collapsible case names, and explicitly
 labels source-workflow failure and unproduced suites. Zero-count notes are
 omitted. A publisher's receipt written from a runner's own page is not a

@@ -49,7 +49,7 @@
     "host": "b0d1d14f6a95"
   },
   "harness_commit": "1e8ad9484e7899be658f10438e27ca3775d0f338",
-  "harness_commit_note": "harness_commit is the verified source run head SHA per docs/result-ingestion.md; RunPod run 49656676094 was dispatched from 1e8ad9484e7899be658f10438e27ca3775d0f338. The accepted result files were committed afterwards at ce2710eb37841ba440a44f14976d00f611db41c8.",
+  "harness_commit_note": "harness_commit is the verified source run head SHA per docs/result-ingestion.md; RunPod run 49656676094 was dispatched from 1e8ad9484e7899be658f10438e27ca3775d0f338. The accepted result files were committed afterwards at ce2710eb37841ba440a44f14976d00f611db41c8. The `files` digests were re-verified in the tree that carries this note: every one matches, so the published page and summary are still the run's own output. Between 1e8ad94 and that tree, the only change under the run's own inputs is comment text in `benchmarks/gpu/manifests/routine.yaml`; `src/bin/benchmark_gpu_public_api*`, `scripts/format_gpu_public_api_results.py` and `scripts/run_gpu_public_api.sh` are unchanged, so the collector and formatter that produced these files are the recorded ones.",
   "missing_suites": [],
   "pin_recorded_gate": {
     "command": "uv run campaign-check-pin-recorded --pin pins/tenferro-rs.rev --evidence 'result/*/*/*.summary.json' --commit-field tenferro_commit",
