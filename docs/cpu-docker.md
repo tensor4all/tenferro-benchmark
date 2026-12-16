@@ -24,5 +24,5 @@ docker run --rm \
   bash -lc 'cargo --version && rustc --version && julia --version'
 ```
 
-The historical `cpu-20261120-julia` image predates the version-controlled
-recipe. Do not use it to reproduce benchmark runs.
+For new runs, use `shinaoka/tenferro-bench-cpu:cpu-20261215@sha256:49ae13ac96ee130891d455d594ab7178a43fe897de55dbe2122c31335a88fb73`.
+Preserve the original image identity in historical run records.
