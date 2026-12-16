@@ -18811,5 +18811,94 @@
   "regime": "latency",
   "size_elements": 256,
   "execution_path": "pytorch"
+ },
+ {
+  "id": "eager_sampled_einsum_at_f64_l24_r16_g32_b2048",
+  "issues": [
+   "#637"
+  ],
+  "kind": "sampled_einsum_at",
+  "arm": "eager-at",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "l": 24,
+   "r": 16,
+   "g": 32,
+   "b": 2048,
+   "kind": "sampled_einsum_at",
+   "arm": "eager-at",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-benchmark #637: CPU eager sampled einsum Y[r,b] = sum_l X[l,b] A[l,r,g[b]] via subscripts lb,lrg->rbg on f64 X[24,2048] and A[24,16,32], with samples (b, g[b]) for b in 0..2048 and g[b] = b % 32 so each selected matrix repeats 64 times across the batch. The primary arm runs the public one-shot EagerEinsumOps::einsum_at on CpuEngine::serial() (1 thread), including the one-shot call's own internal plan preparation; the prepared-plan arm holds one public SampledEinsumPlan prepared outside the timer and times execute_eager on the same eager operands. pytorch-cpu is the reference arm on identical X, A and sample mapping, timing torch.index_select and torch.einsum inside the reference call. Fixture construction, sample values, eager runtime and session entry, operand registration, any prepared plan and correctness checks stay outside the timer; every output is retained. Throughput regime: batch-sized grouped contraction work, not per-call dispatch overhead.",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 49152
+ },
+ {
+  "id": "eager_sampled_einsum_at_prepared_f64_l24_r16_g32_b2048",
+  "issues": [
+   "#637"
+  ],
+  "kind": "sampled_einsum_at",
+  "arm": "prepared-plan",
+  "backend": "tenferro-rs",
+  "dtype": "f64",
+  "params": {
+   "l": 24,
+   "r": 16,
+   "g": 32,
+   "b": 2048,
+   "kind": "sampled_einsum_at",
+   "arm": "prepared-plan",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-benchmark #637: CPU eager sampled einsum Y[r,b] = sum_l X[l,b] A[l,r,g[b]] via subscripts lb,lrg->rbg on f64 X[24,2048] and A[24,16,32], with samples (b, g[b]) for b in 0..2048 and g[b] = b % 32 so each selected matrix repeats 64 times across the batch. The primary arm runs the public one-shot EagerEinsumOps::einsum_at on CpuEngine::serial() (1 thread), including the one-shot call's own internal plan preparation; the prepared-plan arm holds one public SampledEinsumPlan prepared outside the timer and times execute_eager on the same eager operands. pytorch-cpu is the reference arm on identical X, A and sample mapping, timing torch.index_select and torch.einsum inside the reference call. Fixture construction, sample values, eager runtime and session entry, operand registration, any prepared plan and correctness checks stay outside the timer; every output is retained. Throughput regime: batch-sized grouped contraction work, not per-call dispatch overhead.",
+  "reference_for": "eager_sampled_einsum_at_f64_l24_r16_g32_b2048",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 49152
+ },
+ {
+  "id": "eager_sampled_einsum_at_f64_l24_r16_g32_b2048_pytorch",
+  "issues": [
+   "#637"
+  ],
+  "kind": "sampled_einsum_at",
+  "arm": "pytorch",
+  "backend": "pytorch-cpu",
+  "dtype": "f64",
+  "params": {
+   "l": 24,
+   "r": 16,
+   "g": 32,
+   "b": 2048,
+   "kind": "sampled_einsum_at",
+   "arm": "pytorch",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "amd-cpu"
+  ],
+  "intent": "tenferro-benchmark #637: CPU eager sampled einsum Y[r,b] = sum_l X[l,b] A[l,r,g[b]] via subscripts lb,lrg->rbg on f64 X[24,2048] and A[24,16,32], with samples (b, g[b]) for b in 0..2048 and g[b] = b % 32 so each selected matrix repeats 64 times across the batch. The primary arm runs the public one-shot EagerEinsumOps::einsum_at on CpuEngine::serial() (1 thread), including the one-shot call's own internal plan preparation; the prepared-plan arm holds one public SampledEinsumPlan prepared outside the timer and times execute_eager on the same eager operands. pytorch-cpu is the reference arm on identical X, A and sample mapping, timing torch.index_select and torch.einsum inside the reference call. Fixture construction, sample values, eager runtime and session entry, operand registration, any prepared plan and correctness checks stay outside the timer; every output is retained. Throughput regime: batch-sized grouped contraction work, not per-call dispatch overhead.",
+  "reference_for": "eager_sampled_einsum_at_f64_l24_r16_g32_b2048",
+  "thread_counts": [
+   1
+  ],
+  "regime": "throughput",
+  "size_elements": 49152
  }
 ]

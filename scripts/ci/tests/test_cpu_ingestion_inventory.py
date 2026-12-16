@@ -316,11 +316,15 @@ class SourceRevisionDeclarationTest(unittest.TestCase):
         return patch.object(cpu_ingestion_adapter, 'declaration_text', declaration_text)
 
     def test_the_complete_run_of_an_older_manifest_is_accepted(self):
-        # 46 identities are the cases #565, #564, #2752 and #589 added after the run's commit:
-        # main declares 877 (including #626 paired FFT rows), the run measured 831.
-        run_rows = self.rows[:-46]
+        # 49 identities were added after the run's commit: cases #565, #564, #2752 and #589
+        # (46 rows) plus the #637 sampled-einsum rows (3 rows). main declares 880 (including
+        # #626 paired FFT rows), the run measured 831.
+        added = {'eager_sampled_einsum_at_f64_l24_r16_g32_b2048',
+                 'eager_sampled_einsum_at_prepared_f64_l24_r16_g32_b2048',
+                 'eager_sampled_einsum_at_f64_l24_r16_g32_b2048_pytorch'}
+        run_rows = [row for row in self.rows if row[0] not in added][:-46]
         self.assertEqual(len(run_rows), 831)
-        self.assertEqual(len(self.rows), 877)
+        self.assertEqual(len(self.rows), 880)
         with self.older_declaration(run_rows):
             cpu_ingestion_adapter.validate_selection(self.document(run_rows), self.SOURCE)
         with self.assertRaisesRegex(ValueError, rf'declared nightly inventory.*declared {len(self.rows)}'):

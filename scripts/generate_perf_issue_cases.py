@@ -43,13 +43,13 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT / "data/instances/perf_issues.json"
 MANIFEST = ROOT / "benchmarks/cpu/manifests/perf_issues.yaml"
 SUITE = ROOT / "benchmarks/cpu/perf_issues.yaml"
-MANIFEST_VERSION = 32
+MANIFEST_VERSION = 33
 SUITE_ID = "cpu/perf_issues"
 
 GPU_INSTANCES = ROOT / "data/instances/gpu_perf_issues.json"
 GPU_MANIFEST = ROOT / "benchmarks/gpu/manifests/perf_issues.yaml"
 GPU_SUITE = ROOT / "benchmarks/gpu/perf_issues.yaml"
-GPU_MANIFEST_VERSION = 14
+GPU_MANIFEST_VERSION = 15
 GPU_SUITE_ID = "gpu/perf_issues"
 
 DIAGNOSTIC_SCOPES = {"session_entry_diagnostic", "counter_diagnostic", "eager_ad_workflow",
@@ -547,6 +547,40 @@ def axpby_strided_source_cases():
     return rows
 
 
+def sampled_einsum_at_cases():
+    """#637: CPU eager sampled einsum with repeated matrix selections."""
+    issues = ("#637",)
+    intent = (
+        "tenferro-benchmark #637: CPU eager sampled einsum Y[r,b] = sum_l X[l,b] A[l,r,g[b]] "
+        "via subscripts lb,lrg->rbg on f64 X[24,2048] and A[24,16,32], with samples "
+        "(b, g[b]) for b in 0..2048 and g[b] = b % 32 so each selected matrix repeats "
+        "64 times across the batch. The primary arm runs the public one-shot "
+        "EagerEinsumOps::einsum_at on CpuEngine::serial() (1 thread), including the "
+        "one-shot call's own internal plan preparation; the prepared-plan "
+        "arm holds one public SampledEinsumPlan prepared outside the timer and times "
+        "execute_eager on the same eager operands. pytorch-cpu is the reference arm on "
+        "identical X, A and sample mapping, timing torch.index_select and torch.einsum "
+        "inside the reference call. Fixture construction, sample values, eager runtime and "
+        "session entry, operand registration, any prepared plan and correctness checks "
+        "stay outside the timer; every output is retained. Throughput regime: "
+        "batch-sized grouped contraction work, not per-call dispatch overhead.")
+    params = {"l": 24, "r": 16, "g": 32, "b": 2048}
+    target = "eager_sampled_einsum_at_f64_l24_r16_g32_b2048"
+    rows = []
+    for cid, arm, backend, ref in (
+        (target, "eager-at", "tenferro-rs", None),
+        (f"eager_sampled_einsum_at_prepared_f64_l24_r16_g32_b2048",
+         "prepared-plan", "tenferro-rs", target),
+        (f"{target}_pytorch", "pytorch", "pytorch-cpu", target),
+    ):
+        row = case(
+            cid, issues, "sampled_einsum_at", params, arm=arm, backend=backend,
+            dtype="f64", reference_for=ref, profiles=("amd-cpu",), intent=intent)
+        row.update(thread_counts=[1], regime="throughput", size_elements=24 * 2048)
+        rows.append(row)
+    return rows
+
+
 def eager_small_call_cases():
     """#1704 / #1667 / #1904: eager small-call steady state inside one held session."""
     rows = []
@@ -1024,7 +1058,7 @@ def generate_cases():
             + trace_metadata_cases() + softmax_pool_cases()
             + ad_prepare_cases() + deep_reverse_mode_prepare_cases() + small_tn_ad_prepare_cases()
             + small_batched_matmul_cases() + transposed_block_cases()
-            + gemm_l1_f32_c32_cases())
+            + gemm_l1_f32_c32_cases() + sampled_einsum_at_cases())
 
 
 def eager_leaf_import_cases():
@@ -1553,6 +1587,69 @@ def gpu_cutensor_workspace_cases(gpu):
     return rows
 
 
+def gpu_single_axis_ops_cases(gpu):
+    """#638: CUDA by-value axpby accumulation and single-axis rank-2 gather."""
+    issues = ("#638",)
+    rows = []
+    axpby_intent = (
+        "tenferro-benchmark #638 (tracks #3108): CUDA axpby_read_into_accum with alpha=0.5, "
+        "beta=1 on contiguous 1-D f64 vectors of length 1,048,576 (8 MiB), updating a "
+        "caller-owned destination y <- 0.5*x + y through the public "
+        "Engine::axpby_read_into_accum / TensorRead / TensorWrite path. The "
+        "pytorch-cuda reference is torch.Tensor.add_ on the identical seeded destination "
+        "and source. Fixture construction, fixture H2D uploads, per-batch destination "
+        "seeding/restoration, engine initialization and correctness checks stay outside "
+        "the timer; the timed operation is the single public call (including any internal "
+        "coefficient upload) plus the batch-edge device synchronization, with outputs retained. "
+        "Throughput regime: an 8 MiB bandwidth/launch-path vector update, not a small per-call "
+        "latency probe.")
+    axpby_params = {"n": 1048576, "shape": [1048576], "alpha": 0.5, "beta": 1.0}
+    axpby_target = "axpby_read_into_accum_f64_n1048576"
+    for cid, arm, backend, ref in (
+        (axpby_target, "tenferro", "tenferro-cuda", None),
+        (f"{axpby_target}_pytorch", "pytorch", "pytorch-cuda", axpby_target),
+    ):
+        row = case(
+            cid, issues, "axpby_read_into_accum", axpby_params, arm=arm,
+            backend=backend, dtype="f64", reference_for=ref, profiles=gpu,
+            intent=axpby_intent)
+        row.update(regime="throughput", size_elements=1048576)
+        rows.append(row)
+
+    gather_intent = (
+        "tenferro-benchmark #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA "
+        "single-axis gather selecting every other slice (half-size output, 4 MiB), "
+        "with a prepared i64 index tensor and the public gather read path. The "
+        "workload is emitted for both layout classes and paired by native memory "
+        "access pattern (#626): contiguous_axis uses col-major axis 1 against "
+        "row-major dim 0, strided_axis uses col-major axis 0 against row-major dim 1; "
+        "the pytorch-cuda reference is torch.index_select on the equivalent native "
+        "layout. Fixture construction, index construction, H2D uploads, engine "
+        "initialization and correctness checks stay outside the timer; the timed "
+        "operation is the single public gather call plus the batch-edge device "
+        "synchronization, with outputs retained. Throughput regime: an 8 MiB input and "
+        "4 MiB output copy, not a per-call dispatch probe.")
+    for cls, col_axis, row_axis in (
+        ("contiguous_axis", 1, 0),
+        ("strided_axis", 0, 1),
+    ):
+        gather_params = {"shape": [1024, 1024], "axis": col_axis, "layout_class": cls}
+        gather_target = f"gather_{cls}_f64_n1048576"
+        for arm, backend, axis in (
+            ("tenferro", "tenferro-cuda", col_axis),
+            ("pytorch", "pytorch-cuda", row_axis),
+        ):
+            cid = gather_target if arm == "tenferro" else f"{gather_target}_pytorch"
+            params = dict(gather_params, axis=axis)
+            row = case(
+                cid, issues, "gather_single_axis", params, arm=arm, backend=backend,
+                dtype="f64", reference_for=None if arm == "tenferro" else gather_target,
+                profiles=gpu, intent=gather_intent)
+            row.update(regime="throughput", layout_class=cls, size_elements=1024 * 1024)
+            rows.append(row)
+    return rows
+
+
 def generate_gpu_cases():
     """gpu/perf_issues (CUDA): run by benchmark_gpu_perf_issues on the local device."""
     rows = []
@@ -1665,6 +1762,7 @@ def generate_gpu_cases():
     rows += gpu_wide_reduction_cases(gpu)
     rows += gpu_high_rank_permute_cases(gpu)
     rows += gpu_cutensor_workspace_cases(gpu)
+    rows += gpu_single_axis_ops_cases(gpu)
     return rows
 
 

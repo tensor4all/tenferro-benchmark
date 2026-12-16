@@ -372,6 +372,27 @@ def torch_case(case):
         def check():
             return 0.0  # the Rust arm checks the values; this arm is timing only
         return op, check, n * n * 8, [f"torch {form} (degenerate dot)", "output_allocation"]
+    if kind == "sampled_einsum_at":
+        # #637: same logical X[L,B], A[L,R,G] and sample mapping g[b] = b % G as
+        # the Rust arms; native row-major operands preserve the logical values.
+        l, r, g, b = p["l"], p["r"], p["g"], p["b"]
+        x = torch.tensor(_values(l * b, 637), dtype=torch.float64).reshape(b, l).T.contiguous()
+        a = torch.tensor(_values(l * r * g, 638), dtype=torch.float64).reshape(g, r, l).permute(2, 1, 0).contiguous()
+        g_idx = torch.arange(b, dtype=torch.int64) % g
+        selected_fixed = a[:, :, g_idx]
+        expected = (selected_fixed * x[:, None, :]).sum(dim=0)
+
+        def op():
+            selected = a.index_select(2, g_idx)
+            return torch.einsum("lb,lrb->rb", x, selected)
+
+        def check():
+            return float(((op() - expected).abs() / expected.abs().clamp(min=1.0)).max())
+
+        return op, check, r * b * 8, [
+            "torch.index_select on A[:, :, g] plus torch.einsum(lb,lrb->rb)",
+            "output_allocation",
+        ]
     if kind == "erased_binary_add":
         # #1766: the Rust arm's fixtures (seeds 60 and 61).
         n = p["n"]
@@ -740,12 +761,17 @@ def render_report(run_dir, target, suite_key="cpu"):
                          "faer-direct and host-sgemm write into a preallocated output, the tenferro and "
                          "PyTorch arms allocate their output. The thin_complex_gemm faer-direct arm instead "
                          "allocates its output inside timing to match its product references. ")
+    planning_note = (
+        "Planning intrinsic to a one-shot public API stays inside that call and is named in its "
+        "timer note; "
+        if any(r.get("kind") == "sampled_einsum_at" and r.get("arm") == "eager-at" for r in rows)
+        else "")
     lines += ["## Steady-state operation rows", "",
               "Each batch is one wall-clock interval over many operations; every output is retained until the "
               "clock stops. Median and inclusive IQR are per operation, in nanoseconds; CoV is sample standard "
               "deviation / mean (NOISY means CoV > 10%, a descriptive label only). Setup (inputs, backends, "
               "runtimes, session entry, tracing/compilation, preparation) is outside timing; "
-              + allocation_policy +
+              + planning_note + allocation_policy +
               "`reference_for` in the case file names the case each reference arm is compared with. "
               "GPU batches end with one device synchronize (a per-call synchronize where the transfer is the operation); "
               "the Threads column is the host thread setting.", ""]

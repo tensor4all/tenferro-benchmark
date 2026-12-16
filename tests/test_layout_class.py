@@ -40,6 +40,7 @@ class LayoutClassPolicyTests(unittest.TestCase):
             ROOT / "benchmarks/gpu/isolated_ops.yaml",
             ROOT / "benchmarks/gpu/structural.yaml",
             ROOT / "benchmarks/gpu/reuse_contraction.yaml",
+            ROOT / "benchmarks/gpu/perf_issues.yaml",
             ROOT / "benchmarks/cpu/perf_issues.yaml",
         ]
         for path in suite_paths:
@@ -84,6 +85,18 @@ class LayoutClassPolicyTests(unittest.TestCase):
         self.assertEqual(by_id["fft_strided_axis_c64_pytorch_n128"]["params"]["axis"], 0)
         for case in fft_cases:
             self.assertEqual(layout_class.check_perf_issue_case(case), [], case["id"])
+
+    def test_gpu_perf_issues_gather_cases_pair_classes_and_native_axes(self) -> None:
+        cases = json.loads((ROOT / "data/instances/gpu_perf_issues.json").read_text(encoding="utf-8"))
+        gather_cases = [c for c in cases if c.get("kind") == "gather_single_axis"]
+        self.assertEqual(len(gather_cases), 4)
+        for case in gather_cases:
+            self.assertEqual(layout_class.check_gpu_perf_issue_case(case), [], case["id"])
+        self.assertEqual(
+            layout_class.check_paired_classes(
+                cases, predicate=lambda c: c.get("kind") == "gather_single_axis"),
+            [],
+        )
 
     def test_rejects_missing_layout_class_on_axis_specific_case(self) -> None:
         bad = {

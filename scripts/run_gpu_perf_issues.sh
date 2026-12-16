@@ -116,7 +116,13 @@ metadata['environment']['gpu_compute_apps_at_start'] = (
     os.environ.get('BENCH_GPU_APPS_START', '').strip().splitlines())
 sys.path.insert(0, 'scripts')
 import benchmark_perf_issues as suite
-suite_document, _, manifest, coverage, expected, selected, raw = suite.plan('gpu')
+import layout_class
+suite_document, cases, manifest, coverage, expected, selected, raw = suite.plan('gpu')
+case_classes = {cid: cases[cid]['layout_class'] for cid in selected
+                if cases.get(cid, {}).get('layout_class')}
+pairing = layout_class.build_run_layout_pairing('gpu/perf_issues', case_classes=case_classes or None)
+if pairing is not None:
+    metadata['layout_pairing'] = pairing
 metadata['collection'] = {
     'command': os.environ.get('BENCH_COMMAND', ''), 'coverage': coverage,
     'manifest_version': manifest['manifest_version'], 'selection_filter': raw,

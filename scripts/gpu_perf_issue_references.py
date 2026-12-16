@@ -161,6 +161,56 @@ def fixture(case, device):
                 i, j = (t * 37) % n, (t * 91) % n
                 torch.testing.assert_close(gh[i, j], torch.dot(ah[i], bh[:, j]), rtol=1e-10, atol=1e-10)
         return op, check, max(shapes) ** 2 * elem_bytes
+    if kind == 'axpby_read_into_accum':
+        n = int(p['n'])
+        alpha = float(p.get('alpha', 0.5))
+        beta = float(p.get('beta', 1.0))
+        x = values(n, 6381, torch.float64)
+        y_seed = values(n, 6382, torch.float64)
+        expected = beta * y_seed + alpha * x
+        destinations = []
+        next_index = [0]
+
+        def prepare(count):
+            reused = len(destinations)
+            while len(destinations) < count:
+                destinations.append(y_seed.clone())
+            for destination in destinations[:min(count, reused)]:
+                destination.copy_(y_seed)
+            next_index[0] = 0
+
+        def op():
+            index = next_index[0]
+            next_index[0] += 1
+            destination = destinations[index]
+            if beta == 1.0:
+                destination.add_(x, alpha=alpha)
+            elif beta == 0.0:
+                torch.mul(x, alpha, out=destination)
+            else:
+                destination.mul_(beta).add_(x, alpha=alpha)
+            return destination
+
+        op.prepare = prepare
+        prepare(1)
+
+        def check(out):
+            torch.testing.assert_close(out, expected, rtol=1e-12, atol=1e-12)
+
+        return op, check, n * 8
+    if kind == 'gather_single_axis':
+        rows, cols = (int(v) for v in p['shape'])
+        axis = int(p.get('axis', 0))
+        x = values(rows * cols, 3109, torch.float64).reshape(cols, rows).T.contiguous()
+        size = x.shape[axis]
+        positions = torch.arange(size // 2, dtype=torch.int64, device=device) * 2
+        op = lambda: torch.index_select(x, axis, positions)
+        expected = x[:, 0::2] if axis == 1 else x[0::2, :]
+
+        def check(out):
+            torch.testing.assert_close(out, expected, rtol=1e-12, atol=1e-12)
+
+        return op, check, (rows * cols // 2) * 8
     raise ValueError(f'unsupported CUDA reference kind: {kind}')
 
 
@@ -239,12 +289,17 @@ def run(case, config, correctness_only=False, device=0):
     ramp_ms = int(os.environ.get('GPU_BENCH_CLOCK_RAMP_MS', '300'))
     deadline = time.perf_counter() + ramp_ms/1000
     while time.perf_counter() < deadline:
+        if hasattr(op, 'prepare'):
+            op.prepare(1)
         output = op()
         torch.cuda.synchronize(device)
         del output
     row['clock_ramp_ms'] = ramp_ms
 
     def batch(count):
+        if hasattr(op, 'prepare'):
+            op.prepare(count)
+            torch.cuda.synchronize(device)
         outputs = [None]*count
         start = time.perf_counter_ns()
         for i in range(count):
