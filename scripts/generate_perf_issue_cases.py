@@ -1600,8 +1600,9 @@ def gpu_single_axis_ops_cases(gpu):
         "and source. Fixture construction, fixture H2D uploads, per-batch destination "
         "seeding/restoration, engine initialization and correctness checks stay outside "
         "the timer; the timed operation is the single public call (including any internal "
-        "coefficient upload) plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB "
-        "bandwidth/launch-path vector update, not a small per-call latency probe.")
+        "coefficient upload) plus the batch-edge device synchronization, with outputs retained. "
+        "Throughput regime: an 8 MiB bandwidth/launch-path vector update, not a small per-call "
+        "latency probe.")
     axpby_params = {"n": 1048576, "shape": [1048576], "alpha": 0.5, "beta": 1.0}
     axpby_target = "axpby_read_into_accum_f64_n1048576"
     for cid, arm, backend, ref in (
@@ -1626,8 +1627,8 @@ def gpu_single_axis_ops_cases(gpu):
         "layout. Fixture construction, index construction, H2D uploads, engine "
         "initialization and correctness checks stay outside the timer; the timed "
         "operation is the single public gather call plus the batch-edge device "
-        "synchronization, with outputs retained. Throughput regime: an 8 MiB operand "
-        "read and 4 MiB output copy, not a per-call dispatch probe.")
+        "synchronization, with outputs retained. Throughput regime: an 8 MiB input and "
+        "4 MiB output copy, not a per-call dispatch probe.")
     for cls, col_axis, row_axis in (
         ("contiguous_axis", 1, 0),
         ("strided_axis", 0, 1),

@@ -171,9 +171,10 @@ def fixture(case, device):
         next_index = [0]
 
         def prepare(count):
+            reused = len(destinations)
             while len(destinations) < count:
                 destinations.append(y_seed.clone())
-            for destination in destinations[:count]:
+            for destination in destinations[:min(count, reused)]:
                 destination.copy_(y_seed)
             next_index[0] = 0
 

@@ -765,8 +765,9 @@ def render_report(run_dir, target, suite_key="cpu"):
               "Each batch is one wall-clock interval over many operations; every output is retained until the "
               "clock stops. Median and inclusive IQR are per operation, in nanoseconds; CoV is sample standard "
               "deviation / mean (NOISY means CoV > 10%, a descriptive label only). Setup (inputs, backends, "
-              "runtimes, session entry, tracing/compilation, preparation) is outside timing; "
-              + allocation_policy +
+              "runtimes, session entry, tracing/compilation, caller preparation, explicit plan preparation) "
+              "is outside timing; planning intrinsic to a one-shot public API stays inside that call and is "
+              "named in its timer note; " + allocation_policy +
               "`reference_for` in the case file names the case each reference arm is compared with. "
               "GPU batches end with one device synchronize (a per-call synchronize where the transfer is the operation); "
               "the Threads column is the host thread setting.", ""]
