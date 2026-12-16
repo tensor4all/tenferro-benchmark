@@ -1,20 +1,28 @@
 # CPU benchmark Docker image
 
-`docker/cpu/Dockerfile` builds the single CPU benchmark image (Ubuntu 24.04,
-Rust stable, Python 3 + venv, OpenBLAS, MKL, AOCL 6.0.0, PyTorch CPU, JAX CPU).
-Source repos are mounted at `/work`, not baked in. Default command is `/bin/bash`
-(`CMD`, not `ENTRYPOINT`, so `docker run <image> bash -lc '...'` works).
+The single CPU benchmark image is defined by [`cpu/Dockerfile` in
+`tensor4all/docker-images`](https://github.com/tensor4all/docker-images/blob/main/cpu/Dockerfile).
+GitHub Actions in `tensor4all/docker-images` builds and pushes the image; this repository does not build it.
 
-Published image: `shinaoka/tenferro-bench-cpu:cpu-20261120`
-(`sha256:739c9caac797ba944b611581ebd3a9c6d82575a55d56bdbcbba2a2e3eade5914`).
+- Published image: `shinaoka/tenferro-bench-cpu:cpu-20261215`
+- Digest (from the [`docker-images` README](https://github.com/tensor4all/docker-images#published-tags-and-digests)): `sha256:49ae13ac96ee130891d455d594ab7178a43fe897de55dbe2122c31335a88fb73`
 
-Build: `docker build -t shinaoka/tenferro-bench-cpu:cpu-20261120 docker/cpu`
+The recipe includes Julia 1.13.5 but no Julia packages. Each benchmark repository
+instantiates its own committed `Manifest.toml`. The image sets
+`JULIA_DEPOT_PATH=/opt/julia-depot:`; mount an external cache at `/opt/julia-depot`
+to persist packages across runs. Mount source repositories at `/work`; they are
+not baked into the image.
 
-Pin only the measured container, never `dockerd`:
+For reproducibility, use the digest rather than the tag. For example, a
+version-only smoke check (not a benchmark):
 
+```bash
+docker run --rm \
+  -v <repo-root>:/work -w /work \
+  -v <julia-depot-cache>:/opt/julia-depot \
+  shinaoka/tenferro-bench-cpu@sha256:49ae13ac96ee130891d455d594ab7178a43fe897de55dbe2122c31335a88fb73 \
+  bash -lc 'cargo --version && rustc --version && julia --version'
 ```
-docker run --rm --cpuset-cpus=4-11 -v <tensor4all>:/work -w /work/colmat-rs <image> \
-  bash -lc 'cargo test -p colmat --lib --release'
-```
 
-Smoke only (not a benchmark run); results recorded in issue #502.
+The historical `cpu-20261120-julia` image predates the version-controlled
+recipe. Do not use it to reproduce benchmark runs.
