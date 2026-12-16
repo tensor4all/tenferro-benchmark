@@ -379,14 +379,15 @@ def torch_case(case):
         x = torch.tensor(_values(l * b, 637), dtype=torch.float64).reshape(b, l).T.contiguous()
         a = torch.tensor(_values(l * r * g, 638), dtype=torch.float64).reshape(g, r, l).permute(2, 1, 0).contiguous()
         g_idx = torch.arange(b, dtype=torch.int64) % g
+        selected_fixed = a[:, :, g_idx]
+        expected = (selected_fixed * x[:, None, :]).sum(dim=0)
 
         def op():
             selected = a.index_select(2, g_idx)
             return torch.einsum("lb,lrb->rb", x, selected)
 
         def check():
-            ref = torch.einsum("lb,lrb->rb", x.double(), a.index_select(2, g_idx).double())
-            return float(((op() - ref).abs() / ref.abs().clamp(min=1.0)).max())
+            return float(((op() - expected).abs() / expected.abs().clamp(min=1.0)).max())
 
         return op, check, r * b * 8, [
             "torch.index_select on A[:, :, g] plus torch.einsum(lb,lrb->rb)",

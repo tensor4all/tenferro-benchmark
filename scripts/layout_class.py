@@ -40,6 +40,7 @@ COL_MAJOR_BACKENDS = frozenset({
     "tenferro-direct",
     "tenferro-eager",
     "tenferro-trace",
+    "tenferro-cuda",
     "tenferro-cuda-direct",
     "tenferro-cuda-eager",
     "tenferro-cuda-trace",
@@ -82,6 +83,7 @@ LAYOUT_PAIRED_SUITES = frozenset({
     "gpu/isolated_ops",
     "gpu/structural",
     "gpu/reuse_contraction",
+    "gpu/perf_issues",
 })
 
 _NOTE_RE = re.compile(r"\blayout_class=(contiguous_axis|strided_axis)\b")
@@ -376,6 +378,36 @@ def check_perf_issue_case(case: dict[str, Any]) -> list[str]:
     return errors
 
 
+def check_gpu_perf_issue_case(case: dict[str, Any]) -> list[str]:
+    """Validate one gpu/perf_issues case's layout_class and native gather axis."""
+    kind = str(case.get("kind") or "")
+    case_id = str(case.get("id") or "<unknown>")
+    if kind != "gather_single_axis":
+        return []
+
+    errors: list[str] = []
+    cls = case.get("layout_class")
+    if cls not in LAYOUT_CLASSES:
+        return [f"case {case_id!r} (gather_single_axis) lacks valid layout_class (expected one of {LAYOUT_CLASSES})"]
+    if infer_from_case_id(case_id) != cls:
+        errors.append(f"case {case_id!r} declares layout_class={cls!r} which is missing from its case id")
+
+    params = case.get("params") or {}
+    if params.get("layout_class") != cls:
+        errors.append(f"case {case_id!r}: params.layout_class={params.get('layout_class')!r} != {cls!r}")
+    shape = params.get("shape") or []
+    backend = str(case.get("backend") or "")
+    layout = native_layout(backend)
+    want_axis = expected_axis("gather", cls, layout, len(shape))
+    got_axis = params.get("axis")
+    if got_axis != want_axis:
+        errors.append(
+            f"case {case_id!r} ({backend}, {layout}): params.axis={got_axis!r} contradicts "
+            f"layout_class={cls!r} (expected {want_axis})"
+        )
+    return errors
+
+
 def _strip_layout_class(case_id: str) -> str:
     for cls in LAYOUT_CLASSES:
         if f"_{cls}_" in case_id:
@@ -407,7 +439,8 @@ def check_paired_classes(cases: list[dict[str, Any]], *, predicate) -> list[str]
 def check_suite(suite: dict[str, Any], root: Path) -> list[str]:
     """Validate layout_class declarations for a benchmark suite YAML and its instances."""
     suite_id = str(suite.get("suite_id") or "")
-    if suite_id not in ("gpu/nn", "gpu/isolated_ops", "gpu/structural", "gpu/reuse_contraction", "cpu/perf_issues"):
+    if suite_id not in ("gpu/nn", "gpu/isolated_ops", "gpu/structural", "gpu/reuse_contraction",
+                        "gpu/perf_issues", "cpu/perf_issues"):
         return []
     problems = suite.get("problems")
     if not isinstance(problems, dict):
@@ -446,6 +479,11 @@ def check_suite(suite: dict[str, Any], root: Path) -> list[str]:
         for case in selected:
             errors.extend(check_perf_issue_case(case))
         errors.extend(check_paired_classes(selected, predicate=lambda c: c.get("kind") == "fft_axis_c2c"))
+    elif suite_id == "gpu/perf_issues":
+        for case in selected:
+            errors.extend(check_gpu_perf_issue_case(case))
+        errors.extend(check_paired_classes(
+            selected, predicate=lambda c: c.get("kind") == "gather_single_axis"))
     return errors
 
 

@@ -182,10 +182,7 @@ def fixture(case, device):
             index = next_index[0]
             next_index[0] += 1
             destination = destinations[index]
-            if beta == 1.0:
-                destination.add_(x, alpha=alpha)
-            else:
-                destination.mul_(beta).add_(x, alpha=alpha)
+            destination.add_(x, alpha=alpha)
             return destination
 
         op.prepare = prepare
@@ -195,16 +192,19 @@ def fixture(case, device):
             torch.testing.assert_close(out, expected, rtol=1e-12, atol=1e-12)
 
         return op, check, n * 8
-    if kind == 'gather_axis0':
+    if kind == 'gather_single_axis':
         rows, cols = (int(v) for v in p['shape'])
+        axis = int(p.get('axis', 0))
         x = values(rows * cols, 3109, torch.float64).reshape(cols, rows).T.contiguous()
-        positions = torch.arange(rows // 2, dtype=torch.int64, device=device) * 2
-        op = lambda: torch.index_select(x, 0, positions)
+        size = x.shape[axis]
+        positions = torch.arange(size // 2, dtype=torch.int64, device=device) * 2
+        op = lambda: torch.index_select(x, axis, positions)
+        expected = x[:, 0::2] if axis == 1 else x[0::2, :]
 
         def check(out):
-            torch.testing.assert_close(out, x[0::2, :], rtol=1e-12, atol=1e-12)
+            torch.testing.assert_close(out, expected, rtol=1e-12, atol=1e-12)
 
-        return op, check, (rows // 2) * cols * 8
+        return op, check, (rows * cols // 2) * 8
     raise ValueError(f'unsupported CUDA reference kind: {kind}')
 
 
@@ -293,6 +293,7 @@ def run(case, config, correctness_only=False, device=0):
     def batch(count):
         if hasattr(op, 'prepare'):
             op.prepare(count)
+            torch.cuda.synchronize(device)
         outputs = [None]*count
         start = time.perf_counter_ns()
         for i in range(count):
@@ -302,14 +303,8 @@ def run(case, config, correctness_only=False, device=0):
         del outputs
         return elapsed
 
-    if hasattr(op, 'prepare'):
-        for _ in range(config['warmups']):
-            op.prepare(1)
-            op()
-            torch.cuda.synchronize(device)
-    else:
-        for _ in range(config['warmups']):
-            batch(1)
+    for _ in range(config['warmups']):
+        batch(1)
     target = int(config['min_runtime_ms']*1_000_000)
     cap = min(1 << 16, max(1, (1 << 30)//max(retained_bytes, 1)))
     iterations = 1

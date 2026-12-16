@@ -5167,11 +5167,11 @@
   "size_elements": 1048576
  },
  {
-  "id": "gather_axis0_f64_n1048576",
+  "id": "gather_contiguous_axis_f64_n1048576",
   "issues": [
    "#638"
   ],
-  "kind": "gather_axis0",
+  "kind": "gather_single_axis",
   "arm": "tenferro",
   "backend": "tenferro-cuda",
   "dtype": "f64",
@@ -5180,8 +5180,9 @@
     1024,
     1024
    ],
-   "axis": 0,
-   "kind": "gather_axis0",
+   "axis": 1,
+   "layout_class": "contiguous_axis",
+   "kind": "gather_single_axis",
    "arm": "tenferro",
    "dtype": "f64"
   },
@@ -5189,16 +5190,17 @@
   "profiles": [
    "nvidia-gpu"
   ],
-  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA gather on collapsed axis 0 selecting the even rows (512 x 1024 result, 4 MiB), using a prepared i64 index tensor and public gather read path. The pytorch-cuda reference is torch.index_select on the identical logical operand and index positions. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
+  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA single-axis gather selecting every other slice (half-size output, 4 MiB), with a prepared i64 index tensor and the public gather read path. The workload is emitted for both layout classes and paired by native memory access pattern (#626): contiguous_axis uses col-major axis 1 against row-major dim 0, strided_axis uses col-major axis 0 against row-major dim 1; the pytorch-cuda reference is torch.index_select on the equivalent native layout. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
   "regime": "throughput",
+  "layout_class": "contiguous_axis",
   "size_elements": 1048576
  },
  {
-  "id": "gather_axis0_f64_n1048576_pytorch",
+  "id": "gather_contiguous_axis_f64_n1048576_pytorch",
   "issues": [
    "#638"
   ],
-  "kind": "gather_axis0",
+  "kind": "gather_single_axis",
   "arm": "pytorch",
   "backend": "pytorch-cuda",
   "dtype": "f64",
@@ -5208,7 +5210,8 @@
     1024
    ],
    "axis": 0,
-   "kind": "gather_axis0",
+   "layout_class": "contiguous_axis",
+   "kind": "gather_single_axis",
    "arm": "pytorch",
    "dtype": "f64"
   },
@@ -5216,9 +5219,69 @@
   "profiles": [
    "nvidia-gpu"
   ],
-  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA gather on collapsed axis 0 selecting the even rows (512 x 1024 result, 4 MiB), using a prepared i64 index tensor and public gather read path. The pytorch-cuda reference is torch.index_select on the identical logical operand and index positions. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
-  "reference_for": "gather_axis0_f64_n1048576",
+  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA single-axis gather selecting every other slice (half-size output, 4 MiB), with a prepared i64 index tensor and the public gather read path. The workload is emitted for both layout classes and paired by native memory access pattern (#626): contiguous_axis uses col-major axis 1 against row-major dim 0, strided_axis uses col-major axis 0 against row-major dim 1; the pytorch-cuda reference is torch.index_select on the equivalent native layout. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
+  "reference_for": "gather_contiguous_axis_f64_n1048576",
   "regime": "throughput",
+  "layout_class": "contiguous_axis",
+  "size_elements": 1048576
+ },
+ {
+  "id": "gather_strided_axis_f64_n1048576",
+  "issues": [
+   "#638"
+  ],
+  "kind": "gather_single_axis",
+  "arm": "tenferro",
+  "backend": "tenferro-cuda",
+  "dtype": "f64",
+  "params": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "axis": 0,
+   "layout_class": "strided_axis",
+   "kind": "gather_single_axis",
+   "arm": "tenferro",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA single-axis gather selecting every other slice (half-size output, 4 MiB), with a prepared i64 index tensor and the public gather read path. The workload is emitted for both layout classes and paired by native memory access pattern (#626): contiguous_axis uses col-major axis 1 against row-major dim 0, strided_axis uses col-major axis 0 against row-major dim 1; the pytorch-cuda reference is torch.index_select on the equivalent native layout. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
+  "regime": "throughput",
+  "layout_class": "strided_axis",
+  "size_elements": 1048576
+ },
+ {
+  "id": "gather_strided_axis_f64_n1048576_pytorch",
+  "issues": [
+   "#638"
+  ],
+  "kind": "gather_single_axis",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "f64",
+  "params": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "axis": 1,
+   "layout_class": "strided_axis",
+   "kind": "gather_single_axis",
+   "arm": "pytorch",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA single-axis gather selecting every other slice (half-size output, 4 MiB), with a prepared i64 index tensor and the public gather read path. The workload is emitted for both layout classes and paired by native memory access pattern (#626): contiguous_axis uses col-major axis 1 against row-major dim 0, strided_axis uses col-major axis 0 against row-major dim 1; the pytorch-cuda reference is torch.index_select on the equivalent native layout. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
+  "reference_for": "gather_strided_axis_f64_n1048576",
+  "regime": "throughput",
+  "layout_class": "strided_axis",
   "size_elements": 1048576
  }
 ]

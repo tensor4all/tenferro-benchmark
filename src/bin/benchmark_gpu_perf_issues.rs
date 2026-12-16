@@ -1472,10 +1472,7 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
     let x = upload_tensor(&rt, &x_host)?;
     let y_seed = upload_tensor(&rt, &y_seed_host)?;
     let bytes = n * 8;
-    let cap = (RETENTION_BUDGET_BYTES / bytes.max(1)).max(1);
-    let mut destinations = (0..cap)
-        .map(|_| Ok(upload_tensor(&rt, &y_seed_host)?))
-        .collect::<Result<Vec<_>>>()?;
+    let mut destinations = vec![upload_tensor(&rt, &y_seed_host)?];
     bk.axpby_read_into_accum(
         ContractionScalar::F64(alpha),
         TensorRead::from_tensor(&x),
@@ -1498,7 +1495,10 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
     let error = check_tol(worst, 1e-12, "axpby_read_into_accum")?;
     let measurement = bk.with_backend_session(|s| -> Result<Measurement> {
         measure(timing, bytes, |iterations| {
-            let count = iterations.min(destinations.len());
+            let count = iterations;
+            while destinations.len() < count {
+                destinations.push(upload_tensor(&rt, &y_seed_host)?);
+            }
             for destination in &mut destinations[..count] {
                 s.copy_read_into(
                     TensorRead::from_tensor(&y_seed),
@@ -1543,47 +1543,64 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
     })
 }
 
-fn gather_axis0(params: &Value, timing: &Timing, device: usize) -> Result<CaseOutcome> {
+fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<CaseOutcome> {
     let shape: Vec<usize> = params["shape"]
         .as_array()
-        .ok_or("gather_axis0 shape missing")?
+        .ok_or("gather_single_axis shape missing")?
         .iter()
         .map(|value| {
             value
                 .as_u64()
                 .map(|v| v as usize)
-                .ok_or_else(|| -> BoxError { "gather_axis0 shape entry is not an integer".into() })
+                .ok_or_else(|| -> BoxError {
+                    "gather_single_axis shape entry is not an integer".into()
+                })
         })
         .collect::<Result<Vec<_>>>()?;
     if shape.len() != 2 {
-        return Err(format!("gather_axis0 expects a rank-2 shape, got {shape:?}").into());
+        return Err(format!("gather_single_axis expects a rank-2 shape, got {shape:?}").into());
     }
-    if param_usize(params, "axis")? != 0 {
-        return Err("gather_axis0 expects axis 0".into());
+    let axis = param_usize(params, "axis")?;
+    if axis >= 2 {
+        return Err(format!("gather_single_axis expects axis 0 or 1, got {axis}").into());
     }
     let (rows, cols) = (shape[0], shape[1]);
     let data = values(rows * cols, 3109);
-    let x_host = host(shape, data.clone())?;
-    let positions: Vec<i64> = (0..rows / 2).map(|index| (2 * index) as i64).collect();
+    // Logical A[row, col] is stored in `data` column-major. Tenferro's
+    // col-major gather uses the reversed axes A^T so the physical access
+    // pattern matches the row-major PyTorch reference of the same layout class.
+    let mut transposed = vec![0.0f64; rows * cols];
+    for row in 0..rows {
+        for col in 0..cols {
+            transposed[col + cols * row] = data[row + rows * col];
+        }
+    }
+    let native_shape = vec![cols, rows];
+    let x_host = host(native_shape.clone(), transposed)?;
+    let index_len = native_shape[axis] / 2;
+    let positions: Vec<i64> = (0..index_len).map(|index| (2 * index) as i64).collect();
     let idx_host = Tensor::from_vec_col_major(vec![positions.len(), 1], positions)?;
     let mut bk = backend(device)?;
     let rt = bk.runtime().clone();
     let x = upload_tensor(&rt, &x_host)?;
     let idx = upload_tensor(&rt, &idx_host)?;
+    let mut slice_sizes = native_shape.clone();
+    slice_sizes[axis] = 1;
     let cfg = GatherConfig {
-        offset_dims: vec![1],
-        collapsed_slice_dims: vec![0],
-        start_index_map: vec![0],
+        offset_dims: vec![1 - axis],
+        collapsed_slice_dims: vec![axis],
+        start_index_map: vec![axis],
         index_vector_dim: 1,
-        slice_sizes: vec![1, cols],
+        slice_sizes,
     };
     let first =
         bk.with_backend_session(|s| -> Result<Tensor> { Ok(s.gather(&x, &idx, &cfg)?) })??;
     rt.synchronize()?;
-    let expected_shape = [rows / 2, cols];
+    let mut expected_shape = native_shape.clone();
+    expected_shape[axis] = index_len;
     if first.shape() != expected_shape {
         return Err(format!(
-            "gather_axis0 output shape {:?} != {:?}",
+            "gather_single_axis output shape {:?} != {:?}",
             first.shape(),
             expected_shape
         )
@@ -1592,17 +1609,29 @@ fn gather_axis0(params: &Value, timing: &Timing, device: usize) -> Result<CaseOu
     let back = download_tensor(&rt, &first)?;
     let got = back.as_slice::<f64>()?;
     let mut worst = 0.0f64;
-    for col in 0..cols {
-        for row in 0..rows / 2 {
-            let expected = data[(2 * row) + rows * col];
-            worst = worst_of(
-                worst,
-                (got[row + (rows / 2) * col] - expected).abs() / expected.abs().max(1.0),
-            );
+    if axis == 0 {
+        for row in 0..rows {
+            for bind in 0..index_len {
+                let expected = data[row + rows * (2 * bind)];
+                worst = worst_of(
+                    worst,
+                    (got[bind + index_len * row] - expected).abs() / expected.abs().max(1.0),
+                );
+            }
+        }
+    } else {
+        for col in 0..cols {
+            for bind in 0..index_len {
+                let expected = data[2 * bind + rows * col];
+                worst = worst_of(
+                    worst,
+                    (got[col + cols * bind] - expected).abs() / expected.abs().max(1.0),
+                );
+            }
         }
     }
-    let error = check_tol(worst, 1e-12, "gather_axis0")?;
-    let out_bytes = (rows / 2) * cols * 8;
+    let error = check_tol(worst, 1e-12, "gather_single_axis")?;
+    let out_bytes = index_len * native_shape[1 - axis] * 8;
     let measurement = bk.with_backend_session(|s| -> Result<Measurement> {
         measure(timing, out_bytes, |iterations| {
             timed(
@@ -1620,14 +1649,14 @@ fn gather_axis0(params: &Value, timing: &Timing, device: usize) -> Result<CaseOu
             "one device synchronize at the batch edge",
         ],
         outside_timer: vec![
-            "fixture construction, index construction and H2D uploads",
+            "fixture construction, transpose, index construction and H2D uploads",
             "engine/runtime initialization",
             "correctness check (download)",
         ],
         extra: json!({
             "shape": [rows, cols],
-            "axis": 0,
-            "indices": rows / 2,
+            "axis": axis,
+            "indices": index_len,
             "output_bytes_per_op": out_bytes,
         }),
     })
@@ -3384,7 +3413,7 @@ fn main() -> Result<()> {
         "eager_op" => eager_op(&params, &timing, device),
         "gather_table" => gather_table(&params, &timing, device),
         "axpby_read_into_accum" => axpby_read_into_accum(&params, &timing, device),
-        "gather_axis0" => gather_axis0(&params, &timing, device),
+        "gather_single_axis" => gather_single_axis(&params, &timing, device),
         "reshape_materialize" => reshape_materialize(&params, &timing, device),
         "vendor_handle" => vendor_handle(&params, &timing, device),
         "vendor_churn" => vendor_churn(&params, device),

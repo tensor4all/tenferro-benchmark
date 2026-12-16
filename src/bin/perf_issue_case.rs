@@ -2093,7 +2093,7 @@ fn sampled_einsum_at(params: &Value, timing: &Timing, threads: usize) -> Result<
         measurement: Some(measurement),
         timer: if arm == "eager-at" {
             vec![
-                "EagerEinsumOps::einsum_at on 1-thread CpuEngine::serial()",
+                "EagerEinsumOps::einsum_at on 1-thread CpuEngine::serial() (one-shot API, including its internal plan preparation)",
                 "intrinsic output allocation",
             ]
         } else {

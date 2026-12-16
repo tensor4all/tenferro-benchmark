@@ -253,5 +253,7 @@ problems:
   - cutensor_workspace_retention_c64_shapes_pytorch
   - axpby_read_into_accum_f64_n1048576
   - axpby_read_into_accum_f64_n1048576_pytorch
-  - gather_axis0_f64_n1048576
-  - gather_axis0_f64_n1048576_pytorch
+  - gather_contiguous_axis_f64_n1048576
+  - gather_contiguous_axis_f64_n1048576_pytorch
+  - gather_strided_axis_f64_n1048576
+  - gather_strided_axis_f64_n1048576_pytorch

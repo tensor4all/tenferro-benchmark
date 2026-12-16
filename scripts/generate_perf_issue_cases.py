@@ -555,7 +555,8 @@ def sampled_einsum_at_cases():
         "via subscripts lb,lrg->rbg on f64 X[24,2048] and A[24,16,32], with samples "
         "(b, g[b]) for b in 0..2048 and g[b] = b % 32 so each selected matrix repeats "
         "64 times across the batch. The primary arm runs the public one-shot "
-        "EagerEinsumOps::einsum_at on CpuEngine::serial() (1 thread); the prepared-plan "
+        "EagerEinsumOps::einsum_at on CpuEngine::serial() (1 thread), including the "
+        "one-shot call's own internal plan preparation; the prepared-plan "
         "arm holds one public SampledEinsumPlan prepared outside the timer and times "
         "execute_eager on the same eager operands. pytorch-cpu is the reference arm on "
         "identical X, A and sample mapping, with the selection and contraction inside "
@@ -1615,26 +1616,36 @@ def gpu_single_axis_ops_cases(gpu):
         rows.append(row)
 
     gather_intent = (
-        "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA gather "
-        "on collapsed axis 0 selecting the even rows (512 x 1024 result, 4 MiB), using "
-        "a prepared i64 index tensor and public gather read path. The pytorch-cuda "
-        "reference is torch.index_select on the identical logical operand and index "
-        "positions. Fixture construction, index construction, H2D uploads, engine "
+        "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA "
+        "single-axis gather selecting every other slice (half-size output, 4 MiB), "
+        "with a prepared i64 index tensor and the public gather read path. The "
+        "workload is emitted for both layout classes and paired by native memory "
+        "access pattern (#626): contiguous_axis uses col-major axis 1 against "
+        "row-major dim 0, strided_axis uses col-major axis 0 against row-major dim 1; "
+        "the pytorch-cuda reference is torch.index_select on the equivalent native "
+        "layout. Fixture construction, index construction, H2D uploads, engine "
         "initialization and correctness checks stay outside the timer; the timed "
         "operation is the single public gather call plus the batch-edge device "
         "synchronization, with outputs retained. Throughput regime: an 8 MiB operand "
         "read and 4 MiB output copy, not a per-call dispatch probe.")
-    gather_params = {"shape": [1024, 1024], "axis": 0}
-    gather_target = "gather_axis0_f64_n1048576"
-    for cid, arm, backend, ref in (
-        (gather_target, "tenferro", "tenferro-cuda", None),
-        (f"{gather_target}_pytorch", "pytorch", "pytorch-cuda", gather_target),
+    for cls, col_axis, row_axis in (
+        ("contiguous_axis", 1, 0),
+        ("strided_axis", 0, 1),
     ):
-        row = case(
-            cid, issues, "gather_axis0", gather_params, arm=arm, backend=backend,
-            dtype="f64", reference_for=ref, profiles=gpu, intent=gather_intent)
-        row.update(regime="throughput", size_elements=1024 * 1024)
-        rows.append(row)
+        gather_params = {"shape": [1024, 1024], "axis": col_axis, "layout_class": cls}
+        gather_target = f"gather_{cls}_f64_n1048576"
+        for arm, backend, axis in (
+            ("tenferro", "tenferro-cuda", col_axis),
+            ("pytorch", "pytorch-cuda", row_axis),
+        ):
+            cid = gather_target if arm == "tenferro" else f"{gather_target}_pytorch"
+            params = dict(gather_params, axis=axis)
+            row = case(
+                cid, issues, "gather_single_axis", params, arm=arm, backend=backend,
+                dtype="f64", reference_for=None if arm == "tenferro" else gather_target,
+                profiles=gpu, intent=gather_intent)
+            row.update(regime="throughput", layout_class=cls, size_elements=1024 * 1024)
+            rows.append(row)
     return rows
 
 
