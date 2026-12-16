@@ -1593,8 +1593,9 @@ fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<
         index_vector_dim: 1,
         slice_sizes,
     };
-    let first =
-        bk.with_backend_session(|s| -> Result<Tensor> { Ok(s.gather(&x, &idx, &cfg)?) })??;
+    let first = bk.with_backend_session(|s| -> Result<Tensor> {
+        Ok(TensorIndexing::gather(s, &x, &idx, &cfg)?)
+    })??;
     rt.synchronize()?;
     let mut expected_shape = native_shape.clone();
     expected_shape[axis] = index_len;
@@ -1636,7 +1637,7 @@ fn gather_single_axis(params: &Value, timing: &Timing, device: usize) -> Result<
         measure(timing, out_bytes, |iterations| {
             timed(
                 iterations,
-                &mut || Ok(s.gather(&x, &idx, &cfg)?),
+                &mut || Ok(TensorIndexing::gather(s, &x, &idx, &cfg)?),
                 &mut || Ok(rt.synchronize()?),
             )
         })
