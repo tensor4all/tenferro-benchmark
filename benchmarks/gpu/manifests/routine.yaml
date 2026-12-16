@@ -30,21 +30,21 @@ issue: 107
 # | gpu/lstsq                        | gpu_public_api  |        1 |        4 |    4 |
 # | gpu/linalg_public_api_throughput | gpu_public_api  |       16 |        4 |   64 |
 # | gpu/fft                          | gpu_public_api  |        4 |        4 |   16 |
-# | gpu/nn                           | gpu_public_api  |       17 |        4 |   68 |
+# | gpu/nn                           | gpu_public_api  |       17 |        5 |   85 |
 # | gpu/structural                   | gpu_public_api  |       20 |        4 |   80 |
 # | gpu/isolated_ops                 | gpu_public_api  |       39 |        4 |  156 |
 # | gpu/reuse_contraction            | gpu_public_api  |       62 |        4 |  248 |
-# | Total                            |                 |      202 |       57 |  805 |
+# | Total                            |                 |      202 |       60 |  822 |
 #
-# Opt-in vendor arms add 164 rows: gpu/dense +21, gpu/einsum +2, gpu/sparse +4,
-# and the second JAX path jax-cuda-jit on the seven public-API families +137,
-# for an 862-row matrix. Rows are problem/backend pairs; each pair is one
+# Opt-in vendor arms add 186 rows: gpu/dense +21, gpu/einsum +2, gpu/sparse +4,
+# and the second JAX path jax-cuda-jit on the seven public-API families +159,
+# for a 1008-row matrix. Rows are problem/backend pairs; each pair is one
 # measured and numerically verified cell, and each backend is a separate
 # process with its own startup and preparation.
 #
 # Order is deliberate: the weekly run collects the manifest in this order, so a
 # night that runs out of budget loses the cheapest-signal-per-row tail last.
-# The tail is gpu/isolated_ops and gpu/reuse_contraction (356 rows of per-op
+# The tail is gpu/isolated_ops and gpu/reuse_contraction (404 rows of per-op
 # API surface). The first complete A100 run measures the real cost; if it does
 # not fit one night, the documented fallback is to drop those two from this
 # manifest and collect them monthly (a manifest edit, not a code path). They
@@ -188,7 +188,7 @@ suites:
     file: benchmarks/gpu/permutation.yaml
     driver: gpu_permutation
     # All ten patterns: the materialize kernel sits under every contraction, and
-    #     this suite's 44 rows once went three weeks without an update. Every pattern
+    #     this suite's 53 rows once went three weeks without an update. Every pattern
     #     is a different index mapping, not a size sweep, so none is dropped.
     #     Its arms are fixed by the two permutation runners (no arm filter exists
     #     there); cuTENSOR is one of them because comparing the materialize kernel
@@ -281,8 +281,8 @@ suites:
   gpu/nn:
     file: benchmarks/gpu/nn.yaml
     driver: gpu_public_api
-    # One case per activation/normalization/softmax operation (11), double
-    #     precision, large size; f32 and the 1k size are sweeps.
+    # Layout-class-paired cases (17) for the activation/normalization/softmax
+    #     operations, double precision, large size; f32 and the 1k size are sweeps.
     problems:
     - sigmoid_f64_n1048576
     - silu_f64_n1048576
@@ -304,6 +304,7 @@ suites:
     backends:
     - tenferro-cuda-direct
     - tenferro-cuda-eager
+    - tenferro-cuda-trace
     - pytorch-cuda
     - jax-cuda
     vendor_backends:
@@ -311,7 +312,7 @@ suites:
   gpu/structural:
     file: benchmarks/gpu/structural.yaml
     driver: gpu_public_api
-    # One case per structural operation (16 of 17; embed_diag only declares the
+    # One case per structural operation (20 cases; embed_diag only declares the
     #     small size), double precision, the largest declared size. Integer and
     #     complex/32-bit variants are dtype sweeps.
     problems:
@@ -345,7 +346,7 @@ suites:
   gpu/isolated_ops:
     file: benchmarks/gpu/isolated_ops.yaml
     driver: gpu_public_api
-    # One case per isolated elementwise/reduction operation (33), double or
+    # One case per isolated elementwise/reduction operation (39), double or
     #     complex precision, large size; the 32-bit and 1k variants are sweeps.
     #     See the header: this suite and gpu/reuse_contraction are the documented
     #     monthly fallback if one night cannot hold the weekly set.
@@ -399,7 +400,7 @@ suites:
   gpu/reuse_contraction:
     file: benchmarks/gpu/reuse_contraction.yaml
     driver: gpu_public_api
-    # One case per reuse/accumulating or strided-read contraction operation (56),
+    # One case per reuse/accumulating or strided-read contraction operation (62),
     #     double or complex precision. This is the output-reuse mechanism comparison
     #     and the largest suite in the set; see the header for the monthly fallback.
     problems:

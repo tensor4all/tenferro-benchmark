@@ -383,6 +383,9 @@ LEGACY_EAGER_BACKWARD_TEXT = (
 def format_table(paths: list[Path]) -> str:
     by_key: dict[tuple[str, str, str, str, str], dict[str, str]] = defaultdict(dict)
     timings: dict[tuple[str, str, str, str, str], dict[str, float]] = defaultdict(dict)
+    trace_launches: dict[tuple[str, str, str, str, str], int] = {}
+    launch_details: dict[tuple[tuple[str, str, str, str, str], str], dict[str, str]] = {}
+    failed_cells: list[tuple[tuple[str, str, str, str, str], str, str, str]] = []
     layout_classes: dict[tuple[str, str, str, str, str], str] = {}
     superseded_entries: list[tuple[str, dict[str, object]]] = []
     batch_timings = {}
@@ -419,39 +422,69 @@ def format_table(paths: list[Path]) -> str:
                 marked = cell_corrections.mark(row, value)
                 median_ms = row_value(row, "median_ms")
                 status = row_value(row, "status")
+                notes = row.get("notes", "")
                 if sup and median_ms and status == "ok":
                     marked = f"{marked} (superseded)"
                     superseded_entries.append((f"{suite}/{benchmark}", sup))
                 by_key[key][backend] = marked
                 if median_ms and status == "ok" and float(median_ms) > 0 and not sup:
                     timings[key][backend] = float(median_ms)
-                    match = re.search(r"operations_per_sample=(\d+)", row.get("notes", ""))
+                    match = re.search(r"operations_per_sample=(\d+)", notes)
                     if match and int(match[1]) > 1:
                         count = int(match[1])
-                        total = re.search(r"median_batch_ms=([0-9.eE+-]+)", row.get("notes", ""))
+                        total = re.search(r"median_batch_ms=([0-9.eE+-]+)", notes)
                         batch_timings[(key, backend)] = (count, float(total[1]) if total else float(median_ms) * count)
+                if status == "ok":
+                    launch_match = re.search(r"launches_per_op=(\d+)", notes)
+                    if launch_match:
+                        launches = int(launch_match[1])
+                        if backend == "tenferro-trace":
+                            trace_launches[key] = launches
+                        cmd_match = re.search(r"execution_command_count=(\d+)", notes)
+                        sub_match = re.search(r"execution_submissions_per_op=(\d+)", notes)
+                        reg_match = re.search(r"elementwise_regions=(\d+)/(\d+)", notes)
+                        fused_match = re.search(r"region_fused_per_op=(\d+)", notes)
+                        fallback_match = re.search(r"region_fallback_per_op=(\d+)", notes)
+                        launch_details[(key, backend)] = {
+                            "launches_per_op": str(launches),
+                            "planned_commands": cmd_match[1] if cmd_match else "-",
+                            "submissions_per_op": sub_match[1] if sub_match else "-",
+                            "planned_regions": f"{reg_match[1]} ({reg_match[2]})" if reg_match else "-",
+                            "fused_per_op": fused_match[1] if fused_match else "-",
+                            "fallback_per_op": fallback_match[1] if fallback_match else "-",
+                        }
+                elif status in {"failed", "error", "runtime_failed", "verification_failed"}:
+                    error_text = (row.get("reason") or notes or status).strip()
+                    failed_cells.append((key, backend, status, error_text))
+
+    show_trace_launches = bool(trace_launches)
+    table_columns: list[tuple[str, str]] = []
+    for b in BACKEND_ORDER:
+        table_columns.append((b, BACKEND_LABELS[b]))
+        if show_trace_launches and b == "tenferro-trace":
+            table_columns.append(("__trace_launches__", "tenferro-rs trace launches/op"))
 
     has_layout_class = bool(layout_classes)
     if has_layout_class:
         header = (
             "| suite | benchmark | layout_class | dtype | threads | shape | "
-            + " | ".join(BACKEND_LABELS[b] for b in BACKEND_ORDER)
+            + " | ".join(label for _col, label in table_columns)
             + " |"
         )
         divider = (
             "|---|---|---|---:|---:|---|"
-            + "|".join("---:" for _ in BACKEND_ORDER)
+            + "|".join("---:" for _ in table_columns)
             + "|"
         )
     else:
         header = (
             "| suite | benchmark | dtype | threads | shape | "
-            + " | ".join(BACKEND_LABELS[b] for b in BACKEND_ORDER)
+            + " | ".join(label for _col, label in table_columns)
             + " |"
         )
         divider = (
             "|---|---|---:|---:|---|"
-            + "|".join("---:" for _ in BACKEND_ORDER)
+            + "|".join("---:" for _ in table_columns)
             + "|"
         )
     lines = [
@@ -481,6 +514,13 @@ def format_table(paths: list[Path]) -> str:
     for key in sorted(by_key):
         suite, benchmark, dtype, threads, shape = key
         values = by_key[key]
+        cells = []
+        for col, _label in table_columns:
+            if col == "__trace_launches__":
+                count = trace_launches.get(key)
+                cells.append(str(count) if count is not None else "-")
+            else:
+                cells.append(values.get(col, "-"))
         if has_layout_class:
             row = [
                 suite,
@@ -489,7 +529,7 @@ def format_table(paths: list[Path]) -> str:
                 dtype,
                 threads,
                 f"`{shape}`",
-                *(values.get(backend, "-") for backend in BACKEND_ORDER),
+                *cells,
             ]
         else:
             row = [
@@ -498,12 +538,47 @@ def format_table(paths: list[Path]) -> str:
                 dtype,
                 threads,
                 f"`{shape}`",
-                *(values.get(backend, "-") for backend in BACKEND_ORDER),
+                *cells,
             ]
         lines.append("| " + " | ".join(row) + " |")
 
     lines.extend(cell_corrections.page_note(rows_by_path))
     lines.extend(superseded_rows.page_note(superseded_entries))
+
+    if launch_details:
+        lines.extend([
+            "",
+            "## Trace launch counts",
+            "",
+            "Per-operation trace launch and elementwise-region counters recorded on a steady-state untimed pass.",
+            "",
+            "| suite | benchmark | dtype | threads | shape | backend | launches/op | planned commands | submissions/op | planned regions (ops) | fused/op | fallback/op |",
+            "|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|",
+        ])
+        for (key, backend), info in sorted(launch_details.items()):
+            suite, benchmark, dtype, threads, shape = key
+            lines.append(
+                f"| {suite} | `{benchmark}` | {dtype} | {threads} | `{shape}` | {BACKEND_LABELS.get(backend, backend)} | "
+                f"{info['launches_per_op']} | {info['planned_commands']} | {info['submissions_per_op']} | "
+                f"{info['planned_regions']} | {info['fused_per_op']} | {info['fallback_per_op']} |"
+            )
+
+    if failed_cells:
+        lines.extend([
+            "",
+            "## Failed cells",
+            "",
+            "Cells that failed to run carry no timing number and report their recorded error here.",
+            "",
+            "| suite | benchmark | dtype | threads | shape | backend | status | error |",
+            "|---|---|---:|---:|---|---|---|---|",
+        ])
+        for key, backend, status_text, error_text in sorted(failed_cells):
+            suite, benchmark, dtype, threads, shape = key
+            safe_error = error_text.replace("|", "/")
+            lines.append(
+                f"| {suite} | `{benchmark}` | {dtype} | {threads} | `{shape}` | {BACKEND_LABELS.get(backend, backend)} | {status_text} | {safe_error} |"
+            )
 
     if batch_timings:
         lines.extend(["", "## Short-operation batches", "",
@@ -610,7 +685,15 @@ def build_summary(
                 iqr=iqr,
                 group=f"suite={suite} / dtype={dtype} / threads={threads} / shape={shape}",
                 verified=status == "ok" and median is not None,
-                reason=row.get("reason") or None,
+                reason=(
+                    row.get("reason")
+                    or (
+                        row.get("notes")
+                        if status in {"failed", "error", "runtime_failed", "verification_failed"}
+                        else None
+                    )
+                    or None
+                ),
                 layout_class=cls,
             )
             rows.append(superseded_rows.apply_to_summary_row(resolved_suite, summary_row))

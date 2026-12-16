@@ -14,7 +14,7 @@ use tenferro_tensor::TensorDot;
 /// synchronisation primitive (the timing rows never call them).
 fn counters(b: &CudaEngine) -> Result<Value> {
     let rt = b.runtime();
-    let s = rt.stats();
+    let s = rt.stats()?;
     Ok(json!({
         "device":{"live_allocations":s.live_allocations,"live_bytes":s.live_bytes,
             "pool_used_bytes":s.pool_used_bytes,"pool_reserved_bytes":s.pool_reserved_bytes,

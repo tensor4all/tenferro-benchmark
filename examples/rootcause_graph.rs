@@ -26,7 +26,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("solve_backward", vec![ga, gb, solve_loss]),
     ] {
         let refs: Vec<&tenferro_runtime::TracedTensor> = outs.iter().collect();
-        let p = GraphCompiler::new().compile_many(&refs)?;
+        let p = GraphCompiler::new().compile(&refs, &[])?;
         println!("GRAPH {label} {} ops", p.program().operations().len());
         for o in p.program().operations() {
             println!("{:?}", o.op());

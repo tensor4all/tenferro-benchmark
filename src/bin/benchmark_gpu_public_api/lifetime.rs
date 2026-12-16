@@ -36,7 +36,7 @@ pub(super) fn snapshot(backend: &mut CudaEngine) -> Result<Value> {
         "benchmark.counter_memory",
         cudarc::driver::result::mem_get_info,
     )??;
-    let stats = rt.stats();
+    let stats = rt.stats()?;
     let extensions = extension_cache(backend);
     let rt = backend.runtime();
     Ok(json!({"driver_free_bytes":free,"driver_total_bytes":total,

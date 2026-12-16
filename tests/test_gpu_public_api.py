@@ -576,5 +576,90 @@ class BatchingComparabilityTest(unittest.TestCase):
         self.assertIn(f"Cases marked {formatter.BATCHING_MARK} (**0** of 1)", report)
 
 
+class TraceLaunchCountRenderingTest(unittest.TestCase):
+    def test_trace_launches_render_next_to_medians_and_in_breakdown_table(self):
+        suite = {
+            "suite_id": "gpu/nn",
+            "backends": ["tenferro-cuda-direct", "tenferro-cuda-eager", "tenferro-cuda-trace", "pytorch-cuda"],
+            "description": "Isolated public APIs.",
+            "cases": [{"id": "gelu_f64_n1048576", "op": "gelu", "dtype": "f64", "shape": [1024, 1024]}],
+        }
+        rows = [
+            {
+                "case_id": "gelu_f64_n1048576", "op": "gelu", "backend": "tenferro-cuda-direct",
+                "status": "ok", "launches_per_op": 1,
+                "timing": {"operations_per_sample": 32, "batch_ms": [0.32, 0.32, 0.32]},
+                "verification": {"max_error_over_tolerance": 0.01},
+            },
+            {
+                "case_id": "gelu_f64_n1048576", "op": "gelu", "backend": "tenferro-cuda-eager",
+                "status": "ok", "launches_per_op": 1,
+                "timing": {"operations_per_sample": 32, "batch_ms": [0.32, 0.32, 0.32]},
+                "verification": {"max_error_over_tolerance": 0.01},
+            },
+            {
+                "case_id": "gelu_f64_n1048576", "op": "gelu", "backend": "tenferro-cuda-trace",
+                "status": "ok", "launches_per_op": 8,
+                "trace_plan": {
+                    "execution_command_count": 5,
+                    "execution_submissions_per_op": 5,
+                    "elementwise_regions_planned": 1,
+                    "elementwise_region_instructions": 4,
+                    "elementwise_regions_fused_per_op": 0,
+                    "elementwise_regions_fallback_per_op": 1,
+                },
+                "timing": {"operations_per_sample": 32, "batch_ms": [2.4, 2.4, 2.4]},
+                "verification": {"max_error_over_tolerance": 0.01},
+            },
+            {
+                "case_id": "gelu_f64_n1048576", "op": "gelu", "backend": "pytorch-cuda",
+                "status": "ok",
+                "timing": {"operations_per_sample": 32, "batch_ms": [0.48, 0.48, 0.48]},
+                "verification": {"max_error_over_tolerance": 0.01},
+            },
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "rows.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            report = formatter.render(suite, [path], {}, "test")
+        self.assertIn(
+            "| Case | tenferro-cuda-direct | tenferro-cuda-direct launches/op | "
+            "tenferro-cuda-trace | tenferro-cuda-trace launches/op | pytorch-cuda |",
+            report,
+        )
+        self.assertIn("| gelu_f64_n1048576 | 10.000 (0.000) | 1 | 75.000 (0.000) | 8 | 15.000 (0.000) |", report)
+        self.assertIn("| Case | tenferro-cuda-eager | tenferro-cuda-eager launches/op |", report)
+        self.assertIn("## Trace launch counts", report)
+        self.assertIn("| gelu_f64_n1048576 | tenferro-cuda-trace | 8 | 5 | 5 | 1 (4) | 0 | 1 |", report)
+
+    def test_failed_trace_arm_is_reported_and_never_silently_dropped(self):
+        suite = {
+            "suite_id": "gpu/nn",
+            "backends": ["tenferro-cuda-direct", "tenferro-cuda-trace"],
+            "description": "Isolated public APIs.",
+            "cases": [{"id": "gelu_f64_n1048576", "op": "gelu", "dtype": "f64", "shape": [1024, 1024]}],
+        }
+        rows = [
+            {
+                "case_id": "gelu_f64_n1048576", "op": "gelu", "backend": "tenferro-cuda-direct",
+                "status": "ok",
+                "timing": {"operations_per_sample": 32, "batch_ms": [0.32]},
+                "verification": {"max_error_over_tolerance": 0.01},
+            },
+            {
+                "case_id": "gelu_f64_n1048576", "op": "gelu", "backend": "tenferro-cuda-trace",
+                "status": "runtime_failed", "reason": "trace compile error", "timing": None,
+            },
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "rows.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            with self.assertRaisesRegex(ValueError, "cannot publish failed measurement"):
+                formatter.render(suite, [path], {}, "test")
+            partial = formatter.render(suite, [path], {}, "test", allow_partial=True)
+        self.assertIn("| gelu_f64_n1048576 | 10.000 (0.000) | runtime_failed |", partial)
+        self.assertIn("trace compile error", partial)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -306,6 +306,177 @@ fn timed(
     }
 }
 
+fn trace_op(
+    op: &str,
+    trace: &TraceContext,
+    shape: &[usize],
+    axis: isize,
+) -> tenferro_runtime::Result<(TracedTensor, Vec<TracedTensor>)> {
+    let x = trace.input_concrete_shape(DType::F32, shape)?;
+    match op {
+        "erf" => Ok((x.erf()?, vec![x])),
+        "sigmoid" => Ok((x.sigmoid()?, vec![x])),
+        "silu" => Ok((x.silu()?, vec![x])),
+        "softplus" => Ok((x.softplus()?, vec![x])),
+        "gelu" => Ok((x.gelu()?, vec![x])),
+        "gelu_tanh" => Ok((x.gelu_tanh()?, vec![x])),
+        "reduce_mean" => Ok((x.reduce_mean(Some(&[axis]))?, vec![x])),
+        "softmax" => Ok((x.softmax(axis)?, vec![x])),
+        "log_softmax" => Ok((x.log_softmax(axis)?, vec![x])),
+        "masked_softmax" => {
+            let mask = trace.input_concrete_shape(DType::Bool, shape)?;
+            let out = x.masked_softmax(&mask, axis)?;
+            Ok((out, vec![x, mask]))
+        }
+        "layer_norm" => Ok((x.layer_norm(axis, None, None, 1e-5)?, vec![x])),
+        "rms_norm" => Ok((x.rms_norm(axis, None, None, 1e-5)?, vec![x])),
+        _ => {
+            let indices = trace.input_concrete_shape(DType::I64, shape)?;
+            let out = x.take_along_axis(&indices, axis)?;
+            Ok((out, vec![x, indices]))
+        }
+    }
+}
+
+fn trace_reads<'a>(fixture: &'a Fixture, name: &str) -> Vec<TensorRead<'a>> {
+    match name {
+        "masked_softmax" => vec![
+            TensorRead::from_tensor(&fixture.x),
+            TensorRead::from_tensor(&fixture.mask),
+        ],
+        "take_along_axis" => vec![
+            TensorRead::from_tensor(&fixture.x),
+            TensorRead::from_tensor(&fixture.indices),
+        ],
+        _ => vec![TensorRead::from_tensor(&fixture.x)],
+    }
+}
+
+struct TraceLaunchCounts {
+    launches_per_op: usize,
+    execution_command_count: usize,
+    execution_submissions_per_op: usize,
+    planned_regions: usize,
+    covered_instructions: usize,
+    fused_regions_per_op: usize,
+    fallback_regions_per_op: usize,
+}
+
+impl TraceLaunchCounts {
+    fn format_notes(&self) -> String {
+        format!(
+            "launches_per_op={}; execution_command_count={}; execution_submissions_per_op={}; elementwise_regions={}/{}; region_fused_per_op={}; region_fallback_per_op={}",
+            self.launches_per_op,
+            self.execution_command_count,
+            self.execution_submissions_per_op,
+            self.planned_regions,
+            self.covered_instructions,
+            self.fused_regions_per_op,
+            self.fallback_regions_per_op,
+        )
+    }
+}
+
+fn run_prepared_output(
+    runtime: &Runtime,
+    engine: &mut CpuEngine,
+    prepared: &tenferro_runtime::Prepared,
+    reads: &[TensorRead<'_>],
+) -> tenferro_runtime::Result<Tensor> {
+    let mut outputs = runtime.run(&mut [engine as &mut dyn ExecutionEngine], prepared, reads)?;
+    let output = outputs.pop().ok_or_else(|| {
+        tenferro_runtime::Error::Internal("prepared trace returned no output".into())
+    })?;
+    output
+        .into_tensor(engine)
+        .map_err(|e| tenferro_runtime::Error::Internal(format!("materialize output: {e}")))
+}
+
+fn run_and_count_trace(
+    runtime: &Runtime,
+    engine: &mut CpuEngine,
+    prepared: &tenferro_runtime::Prepared,
+    reads: &[TensorRead<'_>],
+) -> tenferro_runtime::Result<(Tensor, TraceLaunchCounts)> {
+    let sub_before = prepared.execution_submission_count();
+    let (fused_before, fallback_before) = prepared.elementwise_region_execution_counts();
+    let output = run_prepared_output(runtime, engine, prepared, reads)?;
+    let sub_delta = prepared.execution_submission_count() - sub_before;
+    let (fused_after, fallback_after) = prepared.elementwise_region_execution_counts();
+    let fused_delta = fused_after - fused_before;
+    let fallback_delta = fallback_after - fallback_before;
+    let (planned_regions, covered_instructions) = prepared.elementwise_region_summary();
+    let planned_commands = prepared.execution_command_count();
+
+    // When every planned elementwise region fuses, `sub_delta` equals the exact
+    // number of backend commands launched per call. When every planned region
+    // falls back to per-instruction execution, `execution.rs` records 1
+    // submission for the whole region while running `covered_instructions`
+    // individual commands inside it.
+    let launches_per_op = if fallback_delta == 0 {
+        sub_delta
+    } else if fused_delta == 0 && fallback_delta == planned_regions {
+        sub_delta
+            .saturating_sub(fallback_delta)
+            .saturating_add(covered_instructions)
+    } else {
+        sub_delta
+    };
+
+    Ok((
+        output,
+        TraceLaunchCounts {
+            launches_per_op,
+            execution_command_count: planned_commands,
+            execution_submissions_per_op: sub_delta,
+            planned_regions,
+            covered_instructions,
+            fused_regions_per_op: fused_delta,
+            fallback_regions_per_op: fallback_delta,
+        },
+    ))
+}
+
+fn prepare_and_probe_trace(
+    fixture: &Fixture,
+    op: &str,
+    runtime: &Runtime,
+    engine: &mut CpuEngine,
+) -> BenchResult<(tenferro_runtime::Prepared, Tensor, TraceLaunchCounts)> {
+    let trace = TraceContext::new();
+    let (out, inputs) = trace_op(op, &trace, fixture.x.shape(), fixture.axis)?;
+    let input_refs: Vec<&TracedTensor> = inputs.iter().collect();
+    let program = GraphCompiler::new().compile(&[&out], &input_refs)?;
+    let reads = trace_reads(fixture, op);
+    let target = ExecutionEngine::target(engine);
+    let prepared = runtime.prepare(&program, &reads, std::slice::from_ref(&target))?;
+    let probe = run_prepared_output(runtime, engine, &prepared, &reads)?;
+    let (steady, counts) = run_and_count_trace(runtime, engine, &prepared, &reads)?;
+    drop(probe);
+    Ok((prepared, steady, counts))
+}
+
+fn timed_trace(args: &Args, case: &Case) -> BenchResult<((f64, f64), Option<String>)> {
+    let mut shape = case.shape.split('x').map(str::parse::<usize>);
+    let m = shape.next().unwrap()?;
+    let n = shape.next().unwrap()?;
+    let (op, layout_class) = split_case_name(case.benchmark);
+    let fixture = Fixture::new(m, n, layout_class)?;
+    let expected = fixture.expected(op)?;
+    let count = if m == 1024 { 64 } else { 8 };
+    let (runtime, mut engine) = cpu_trace_runtime()?;
+    let (prepared, output, _probe_counts) =
+        prepare_and_probe_trace(&fixture, op, &runtime, &mut engine)?;
+    validate(&output, &expected)?;
+    let reads = trace_reads(&fixture, op);
+    let stats = candidates::sample_count(args, count, || {
+        run_prepared_output(&runtime, &mut engine, &prepared, &reads)
+    })?;
+    let (final_out, counts) = run_and_count_trace(&runtime, &mut engine, &prepared, &reads)?;
+    validate(&final_out, &expected)?;
+    Ok((stats, Some(counts.format_notes())))
+}
+
 pub(super) fn emit(
     writer: &mut impl Write,
     args: &Args,
@@ -329,7 +500,13 @@ pub(super) fn emit(
         )?;
     }
     if args.execution_filter.runs_trace() {
-        candidates::row(writer,args,case,"tenferro-trace",Err("unsupported: compiled trace cannot borrow the entered session; per-call execution setup excluded".into()))?;
+        candidates::row_with_extra_notes(
+            writer,
+            args,
+            case,
+            "tenferro-trace",
+            timed_trace(args, case),
+        )?;
     }
     Ok(())
 }
@@ -351,5 +528,40 @@ mod tests {
             }
             Ok(())
         })?
+    }
+
+    #[test]
+    fn neural_public_trace_operations_match_references_and_report_launches() -> BenchResult<()> {
+        let mut engine = tenferro_einsum_benchmark::cpu_engine(Some(1))?;
+        let engine_id = tenferro_cpu::runtime_engine_id()?;
+        let mut builder = Runtime::builder();
+        builder.register_engine(tenferro_cpu::runtime_engine_registration(&engine)?)?;
+        builder.install_extension_module(tenferro_linalg::extension_module::<CpuEngine>(engine_id)?)?;
+        let runtime = builder.build()?;
+        let f_ew = Fixture::new(7, 9, None)?;
+        for &op in ELEMENTWISE_NAMES {
+            let (_prepared, output, counts) =
+                prepare_and_probe_trace(&f_ew, op, &runtime, &mut engine)?;
+            validate(&output, &f_ew.expected(op)?)?;
+            assert!(
+                counts.launches_per_op >= 1,
+                "{op}: expected at least 1 launch per op, got {}",
+                counts.launches_per_op
+            );
+            eprintln!("trace {op}: {}", counts.format_notes());
+        }
+        for &(name, op, layout_class) in AXIS_CASES {
+            let f = Fixture::new(7, 9, Some(layout_class))?;
+            let (_prepared, output, counts) =
+                prepare_and_probe_trace(&f, op, &runtime, &mut engine)?;
+            validate(&output, &f.expected(op)?)?;
+            assert!(
+                counts.launches_per_op >= 1,
+                "{name}: expected at least 1 launch per op, got {}",
+                counts.launches_per_op
+            );
+            eprintln!("trace {name}: {}", counts.format_notes());
+        }
+        Ok(())
     }
 }
