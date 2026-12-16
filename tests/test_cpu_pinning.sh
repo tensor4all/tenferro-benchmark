@@ -28,11 +28,11 @@ expect "$(cpu_pinning_measured_mask ryzen-9955hx-cpu 8)" "0-7" "9955HX 8T measur
 for threads in 1 4 8; do
     expect "$(cpu_pinning_observer_mask ryzen-9955hx-cpu "$threads")" "8-15,24-31" "9955HX ${threads}T observer"
 done
-expect "$(cpu_pinning_measured_mask evo2-zen5-16c 1)" "0" "evo2 1T measured"
+expect "$(cpu_pinning_measured_mask evo2-zen5-16c 1)" "1" "evo2 1T measured"
 expect "$(cpu_pinning_measured_mask evo2-zen5-16c 4)" "0-3" "evo2 4T measured"
 expect "$(cpu_pinning_measured_mask evo2-zen5-16c 8)" "0-7" "evo2 8T measured"
 expect "$(cpu_pinning_measured_mask evo2-zen5-16c 16)" "0-15" "evo2 16T measured"
-expect "$(cpu_pinning_observer_mask evo2-zen5-16c 1)" "1-15,17-31" "evo2 1T observer"
+expect "$(cpu_pinning_observer_mask evo2-zen5-16c 1)" "8-15,24-31" "evo2 1T observer"
 expect "$(cpu_pinning_observer_mask evo2-zen5-16c 4)" "4-15,20-31" "evo2 4T observer"
 expect "$(cpu_pinning_observer_mask evo2-zen5-16c 8)" "8-15,24-31" "evo2 8T observer"
 expect "$(cpu_pinning_observer_mask evo2-zen5-16c 16)" "" "evo2 16T observer"

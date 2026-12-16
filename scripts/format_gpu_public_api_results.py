@@ -131,17 +131,34 @@ def mixed_batching_cases(suite, rows):
     return mixed
 
 
+def _launches_per_op(row):
+    value = row.get("launches_per_op")
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    return None
+
+
 def timing_table(cases, backends, rows, mixed, suite_id=""):
+    launch_backends = {
+        backend
+        for backend in backends
+        if any(_launches_per_op(rows[case["id"], backend]) is not None for case in cases)
+    }
+    headers = []
+    for backend in backends:
+        headers.append(backend)
+        if backend in launch_backends:
+            headers.append(f"{backend} launches/op")
     has_layout = any(
         case.get("layout_class") or layout_policy.infer_from_case_id(case["id"])
         for case in cases
     )
     if has_layout:
-        lines = ['| Case | Layout class | ' + ' | '.join(backends) + ' |',
-                 '| --- | --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
+        lines = ['| Case | Layout class | ' + ' | '.join(headers) + ' |',
+                 '| --- | --- | ' + ' | '.join(['---:'] * len(headers)) + ' |']
     else:
-        lines = ['| Case | ' + ' | '.join(backends) + ' |',
-                 '| --- | ' + ' | '.join(['---:'] * len(backends)) + ' |']
+        lines = ['| Case | ' + ' | '.join(headers) + ' |',
+                 '| --- | ' + ' | '.join(['---:'] * len(headers)) + ' |']
     for case in cases:
         case_id = case["id"]
         cls = case.get("layout_class") or layout_policy.infer_from_case_id(case_id)
@@ -160,7 +177,50 @@ def timing_table(cases, backends, rows, mixed, suite_id=""):
                 cells.append(cell)
             else:
                 cells.append(row["status"])
+            if backend in launch_backends:
+                launches = _launches_per_op(row)
+                cells.append(str(launches) if launches is not None else "—")
         lines.append('| ' + ' | '.join(cells) + ' |')
+    return lines + [""]
+
+
+def trace_launch_table(cases, backends, rows):
+    trace_rows = []
+    for case in cases:
+        case_id = case["id"]
+        for backend in backends:
+            row = rows[case_id, backend]
+            plan = row.get("trace_plan")
+            if isinstance(plan, dict):
+                trace_rows.append((case_id, backend, row, plan))
+    if not trace_rows:
+        return []
+    lines = [
+        "## Trace launch counts",
+        "",
+        "Per-operation CUDA kernel launches (`CudaRuntime::stats().retirement.launches`) "
+        "and prepared trace plan counters recorded on a steady-state untimed pass.",
+        "",
+        "| Case | Backend | Launches/op | Planned commands | Submissions/op | Planned regions (ops) | Fused/op | Fallback/op |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for case_id, backend, row, plan in trace_rows:
+        launches = _launches_per_op(row)
+        launches_cell = str(launches) if launches is not None else "—"
+        planned_cmds = plan.get("execution_command_count", "—")
+        submissions = plan.get("execution_submissions_per_op", "—")
+        regions = plan.get("elementwise_regions_planned")
+        covered = plan.get("elementwise_region_instructions")
+        region_cell = (
+            f"{regions} ({covered})"
+            if isinstance(regions, int) and isinstance(covered, int)
+            else "—"
+        )
+        fused = plan.get("elementwise_regions_fused_per_op", "—")
+        fallback = plan.get("elementwise_regions_fallback_per_op", "—")
+        lines.append(
+            f"| {case_id} | {backend} | {launches_cell} | {planned_cmds} | {submissions} | {region_cell} | {fused} | {fallback} |"
+        )
     return lines + [""]
 
 
@@ -227,6 +287,9 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
     if any(case.get("op", "").startswith("einsum_plan") for case in suite["cases"]):
         text += [
             'Prepared einsum uses the public ConcreteEinsumPlan for ik,kj->ij, built once outside execution and sampling. Native matrix multiplication/reuse/accumulation references match the selected mathematical and output-ownership contracts; they do not assert an equivalent prepared-plan interface. Transposed input views/values, read/write handles and accumulation seed restoration are untimed.', ""]
+    if "tenferro-cuda-trace" in backends:
+        text += [
+            'The `tenferro-cuda-trace` arm traces, compiles, and prepares each operation graph once outside timing and times repeated steady-state execution on the caller-held CUDA engine; per-op CUDA kernel launch counts (`launches/op`) are measured on an untimed steady-state pass.', ""]
     if any(case.get("layout_class") or layout_policy.infer_from_case_id(case["id"]) for case in suite["cases"]):
         text += [
             'Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis`) in both the case id and the Layout class column (`tenferro-benchmark#626`). Backends are paired by physical memory access pattern in their native layout (column-major `tenferro-*` vs row-major `pytorch-*`/`jax-*`), and both classes are reported as separate rows.', ""]
@@ -236,6 +299,7 @@ def render(suite, paths, metadata, timestamp, run_path=None, allow_partial=False
     if EAGER_BACKEND in backends:
         text += [f"## {EAGER_SECTION}", "", EAGER_NOTE, ""]
         text += timing_table(suite["cases"], [EAGER_BACKEND], rows, mixed, suite_id=suite["suite_id"])
+    text += trace_launch_table(suite["cases"], backends, rows)
     text += ["## Sampling", "", "| Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     # Sorted, so the page does not depend on the order the backends' files were
     # passed in (the collector starts Rust arms before Python arms).

@@ -1,7 +1,7 @@
 //! Isolated public elementwise, reduction and NN operations for issue #155.
 use super::{Case, Result};
 use tenferro_ad::{EagerSession, EagerTensor};
-use tenferro_runtime::CoreOps;
+use tenferro_runtime::{CoreOps, TracedTensor};
 use tenferro_tensor::{CompareDir, Engine, Tensor};
 
 fn axes(case: &Case) -> Option<Vec<isize>> {
@@ -172,4 +172,109 @@ pub(super) fn eager(
         )?,
         _ => return super::structural::eager(case, inputs, s, args),
     })
+}
+
+pub(super) fn trace(case: &Case, inputs: &[TracedTensor]) -> Result<TracedTensor> {
+    let x = &inputs[0];
+    Ok(match case.op.as_str() {
+        "sigmoid" => x.sigmoid()?,
+        "silu" => x.silu()?,
+        "softplus" => x.softplus()?,
+        "gelu" => x.gelu()?,
+        "gelu_tanh" => x.gelu_tanh()?,
+        "softmax" => x.softmax(case.col_major_axis(1))?,
+        "log_softmax" => x.log_softmax(case.col_major_axis(1))?,
+        "masked_softmax" => x.masked_softmax(&inputs[1], case.col_major_axis(1))?,
+        "masked_log_softmax" => x.masked_log_softmax(&inputs[1], case.col_major_axis(1))?,
+        "layer_norm" => x.layer_norm(
+            case.col_major_axis(1),
+            case.normalization_weight.then(|| &inputs[1]),
+            case.normalization_bias
+                .then(|| &inputs[1 + usize::from(case.normalization_weight)]),
+            1e-5,
+        )?,
+        "rms_norm" => x.rms_norm(
+            case.col_major_axis(1),
+            case.normalization_weight.then(|| &inputs[1]),
+            case.normalization_bias
+                .then(|| &inputs[1 + usize::from(case.normalization_weight)]),
+            1e-5,
+        )?,
+        op => return Err(format!("tenferro-cuda-trace: op={op} not implemented").into()),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tenferro_runtime::{GraphCompiler, TraceContext};
+    use tenferro_tensor::DType;
+
+    fn nn_case(op: &str, weight: bool, bias: bool) -> Case {
+        serde_json::from_value(serde_json::json!({
+            "id": op,
+            "op": op,
+            "n": 64,
+            "inputs": [],
+            "outputs": [],
+            "rtol": 1e-4,
+            "atol": 1e-4,
+            "reference": "numpy",
+            "normalization_weight": weight,
+            "normalization_bias": bias
+        }))
+        .unwrap()
+    }
+
+    #[test]
+    fn gpu_nn_trace_graphs_compile_for_all_ops() -> Result<()> {
+        for op in [
+            "sigmoid",
+            "silu",
+            "softplus",
+            "gelu",
+            "gelu_tanh",
+            "softmax",
+            "log_softmax",
+            "masked_softmax",
+            "masked_log_softmax",
+            "layer_norm",
+            "rms_norm",
+        ] {
+            let trace = TraceContext::new();
+            let x = trace.input_concrete_shape(DType::F64, &[8, 8])?;
+            let inputs = match op {
+                "masked_softmax" | "masked_log_softmax" => {
+                    vec![x, trace.input_concrete_shape(DType::Bool, &[8, 8])?]
+                }
+                _ => vec![x],
+            };
+            let case = nn_case(op, false, false);
+            let out = super::trace(&case, &inputs)?;
+            let refs: Vec<&TracedTensor> = inputs.iter().collect();
+            let program = GraphCompiler::new().compile(&[&out], &refs)?;
+            assert!(
+                program.program().operations().len() > 0,
+                "{op}: compiled graph should contain operations"
+            );
+        }
+        for op in ["layer_norm", "rms_norm"] {
+            for (weight, bias) in [(true, false), (false, true), (true, true)] {
+                let trace = TraceContext::new();
+                let mut inputs = vec![trace.input_concrete_shape(DType::F64, &[8, 8])?];
+                if weight {
+                    inputs.push(trace.input_concrete_shape(DType::F64, &[8])?);
+                }
+                if bias {
+                    inputs.push(trace.input_concrete_shape(DType::F64, &[8])?);
+                }
+                let case = nn_case(op, weight, bias);
+                let out = super::trace(&case, &inputs)?;
+                let refs: Vec<&TracedTensor> = inputs.iter().collect();
+                let program = GraphCompiler::new().compile(&[&out], &refs)?;
+                assert!(program.program().operations().len() > 0);
+            }
+        }
+        Ok(())
+    }
 }

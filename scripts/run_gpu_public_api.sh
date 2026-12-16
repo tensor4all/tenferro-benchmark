@@ -135,7 +135,7 @@ rust_arms=()
 python_arms=()
 for backend in "${api_backends[@]}"; do
     case "$backend" in
-        tenferro-cuda-direct|tenferro-cuda-eager) rust_arms+=("$backend") ;;
+        tenferro-cuda-direct|tenferro-cuda-eager|tenferro-cuda-trace) rust_arms+=("$backend") ;;
         *) python_arms+=("$backend") ;;
     esac
 done

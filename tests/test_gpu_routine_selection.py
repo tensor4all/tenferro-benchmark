@@ -28,7 +28,7 @@ class RoutineSelectionTest(unittest.TestCase):
     def test_one_set_selects_every_routine_suite_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             plan = self.plan(Path(tmp))
-            self.assertEqual(len(plan["selected"]), 805)
+            self.assertEqual(len(plan["selected"]), 822)
             self.assertEqual(plan["expected"], plan["selected"])
             for suite in ("dense", "einsum", "sparse", "tensornetwork", "elementwise",
                           "linalg_ad_latency", "linalg_jvp_vjp", "permutation", "lstsq",
@@ -62,7 +62,7 @@ class RoutineSelectionTest(unittest.TestCase):
     def test_vendor_arms_are_opt_in(self):
         with tempfile.TemporaryDirectory() as tmp:
             plan = self.plan(Path(tmp), vendor_arms=True)
-            self.assertEqual(len(plan["selected"]), 991)
+            self.assertEqual(len(plan["selected"]), 1008)
             self.assertTrue(plan["vendor_arms"])
             dense = [key for key in plan["selected"] if key.startswith("gpu/dense:")]
             self.assertEqual(len(dense), 49)
@@ -164,7 +164,7 @@ class RoutineSelectionTest(unittest.TestCase):
             # The probe's rows join this plan's expected set, so packaging can
             # treat them as planned rather than `unexpected`.
             self.assertEqual([key for key in plan["expected"] if "4096" in key], expected)
-            self.assertEqual(len(plan["expected"]), 805 + len(expected))
+            self.assertEqual(len(plan["expected"]), 822 + len(expected))
             self.assertEqual(plan["problem_filter"], "linalg_ad_large_grad_sum_qr_jvp_f64_4096")
             materialized = yaml.safe_load(Path(plan["suite_files"][0]).read_text())
             self.assertEqual([item["id"] for item in materialized["problems"]],
@@ -192,7 +192,7 @@ class RoutineSelectionTest(unittest.TestCase):
             plan = self.plan(Path(tmp))
             self.assertFalse([key for key in plan["expected"] if key.endswith("_4096")])
             self.assertFalse([key for key in plan["selected"] if key.endswith("_4096")])
-            self.assertEqual(len(plan["selected"]), 805)
+            self.assertEqual(len(plan["selected"]), 822)
 
     def test_a_stale_probe_case_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

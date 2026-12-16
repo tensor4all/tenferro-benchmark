@@ -464,7 +464,9 @@ fn concrete_operation(
         "einsum" => [lhs, rhs].einsum("ij,jk->ik", session)?,
         "solve" => lhs.solve(rhs, session)?,
         "reduce_sum" => session.reduce_sum_read(TensorRead::from_tensor(lhs), &[0])?,
-        "gather" => session.gather(lhs, rhs, gather)?,
+        "gather" => {
+            session.gather_read(TensorRead::from_tensor(lhs), TensorRead::from_tensor(rhs), gather)?
+        }
         _ => return Err(format!("unsupported operation: {operation}").into()),
     })
 }

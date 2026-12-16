@@ -162,7 +162,7 @@ fn trace_measure(
     target: u128,
 ) -> Result<Value> {
     let refs: Vec<_> = outputs.iter().collect();
-    let program = GraphCompiler::new().compile_many(&refs)?;
+    let program = GraphCompiler::new().compile(&refs, &[])?;
     let mut b = cpu_engine(threads)?;
     let engine = tenferro_cpu::runtime_engine_id()?;
     let mut builder = Runtime::builder();
@@ -483,14 +483,34 @@ fn indexing(case: &Value, path: &str, threads: usize, runs: usize, target: u128)
     b.with_backend_session(|s| -> Result<Value> {
         tensor_measure(bytes, runs, target, units, |()| {
             Ok(match op {
-                "gather" => s.gather(&x, &idx, &gather)?,
-                "scatter" => s.scatter(zeros.as_ref().unwrap(), &idx, &y, &scatter)?,
-                "slice" => s.slice(&x, &slice)?,
-                "dynamic_slice" => s.dynamic_slice(&x, &start, &[n / 2])?,
-                "dynamic_update_slice" => s.dynamic_update_slice(&x, &y, &start)?,
-                "pad" => s.pad(&x, &pad)?,
-                "concatenate" => s.concatenate(&[&x, &y], 0)?,
-                "reverse" => s.reverse(&x, &[0])?,
+                "gather" => s.gather_read(
+                    TensorRead::from_tensor(&x),
+                    TensorRead::from_tensor(&idx),
+                    &gather,
+                )?,
+                "scatter" => s.scatter_read(
+                    TensorRead::from_tensor(zeros.as_ref().unwrap()),
+                    TensorRead::from_tensor(&idx),
+                    TensorRead::from_tensor(&y),
+                    &scatter,
+                )?,
+                "slice" => s.slice_read(TensorRead::from_tensor(&x), &slice)?,
+                "dynamic_slice" => s.dynamic_slice_read(
+                    TensorRead::from_tensor(&x),
+                    TensorRead::from_tensor(&start),
+                    &[n / 2],
+                )?,
+                "dynamic_update_slice" => s.dynamic_update_slice_read(
+                    TensorRead::from_tensor(&x),
+                    TensorRead::from_tensor(&y),
+                    TensorRead::from_tensor(&start),
+                )?,
+                "pad" => s.pad_read(TensorRead::from_tensor(&x), &pad)?,
+                "concatenate" => s.concatenate_read(
+                    &[TensorRead::from_tensor(&x), TensorRead::from_tensor(&y)],
+                    0,
+                )?,
+                "reverse" => s.reverse_read(TensorRead::from_tensor(&x), &[0])?,
                 _ => unreachable!(),
             })
         })
@@ -542,12 +562,12 @@ fn structural(
             |n| reads(&x, n),
             |r| {
                 Ok(match op {
-                    "cast_f64_f32" => s.cast(&x, DType::F32)?,
-                    "extract_diagonal" => s.extract_diagonal(&x, 1, 2)?,
+                    "cast_f64_f32" => s.cast_read(r, DType::F32)?,
+                    "extract_diagonal" => s.extract_diagonal_read(r, 1, 2)?,
                     "broadcast_in_dim" => s.broadcast_in_dim_read(r, &[8192, 4096], &[0, 1])?,
                     "transpose" => s.transpose_read(r, &[1, 0])?,
-                    "tril" => s.tril(&x, 0)?,
-                    "triu" => s.triu(&x, 0)?,
+                    "tril" => s.tril_read(r, 0)?,
+                    "triu" => s.triu_read(r, 0)?,
                     _ => unreachable!(),
                 })
             },

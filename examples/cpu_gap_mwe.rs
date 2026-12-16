@@ -153,14 +153,20 @@ pub fn run(
                 Tensor::from_vec_col_major(vec![n], (0..n).map(|i| (i % 17) as f64).collect())?;
             backend.with_backend_session(|s| -> Result<Value> {
                 if operation == "cast" {
-                    let output = s.cast(&input, tenferro_tensor::DType::F32)?;
+                    let output = s.cast_read(
+                        tenferro_tensor::TensorRead::from_tensor(&input),
+                        tenferro_tensor::DType::F32,
+                    )?;
                     assert!(output
                         .as_slice::<f32>()?
                         .iter()
                         .enumerate()
                         .all(|(i, &x)| x == (i % 17) as f32));
                     measure(n * 4, warmups, samples, target_ns, || {
-                        Ok(s.cast(&input, tenferro_tensor::DType::F32)?)
+                        Ok(s.cast_read(
+                            tenferro_tensor::TensorRead::from_tensor(&input),
+                            tenferro_tensor::DType::F32,
+                        )?)
                     })
                 } else {
                     let output = s.reshape_read(
@@ -265,12 +271,17 @@ pub fn run(
             data[3 * n..].fill(2.0);
             let input = Tensor::from_vec_col_major(vec![n, 2, 2], data)?;
             backend.with_backend_session(|s| -> Result<Value> {
-                let output = s.extract_diagonal(&input, 1, 2)?;
+                let output =
+                    s.extract_diagonal_read(tenferro_tensor::TensorRead::from_tensor(&input), 1, 2)?;
                 let got = output.as_slice::<f64>()?;
                 assert!(got[..n].iter().all(|&x| x == 1.0));
                 assert!(got[n..].iter().all(|&x| x == 2.0));
                 measure(n * 16, warmups, samples, target_ns, || {
-                    Ok(s.extract_diagonal(&input, 1, 2)?)
+                    Ok(s.extract_diagonal_read(
+                        tenferro_tensor::TensorRead::from_tensor(&input),
+                        1,
+                        2,
+                    )?)
                 })
             })??
         }

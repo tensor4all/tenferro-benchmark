@@ -5,7 +5,7 @@ use super::*;
 mod alloc_counter;
 use tenferro_einsum::ConcreteEinsumPlan;
 use tenferro_einsum_benchmark::tenferro_compat::LuFactorCompat;
-use tenferro_linalg::LinalgBackend;
+use tenferro_linalg::provider::LinalgBackend;
 use tenferro_runtime::CoreOps;
 use tenferro_tensor::{
     ContractionScalar, Dest, DynRank, Host, Rank, StridedSliceSpec, TensorScalar, TensorViewMut,

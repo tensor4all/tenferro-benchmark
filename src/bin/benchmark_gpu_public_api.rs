@@ -6,8 +6,12 @@ use serde_json::{json, Value};
 use std::{collections::HashMap, fs, hint::black_box, io::Write, path::Path, time::Instant};
 use tenferro_ad::{EagerRuntime, EagerTensor};
 use tenferro_fft::{EagerFftOps, FftExecutor, FftNorm, FftOptions};
-use tenferro_gpu::cuda::{download_tensor, upload_tensor, CudaDeviceId, CudaEngine, CudaRuntime};
-use tenferro_tensor::{DType, Engine, Tensor};
+use tenferro_gpu::cuda::{
+    cuda_runtime_engine_registration, download_tensor, upload_tensor, CudaDeviceId, CudaEngine,
+    CudaRuntime,
+};
+use tenferro_runtime::{ExecutionEngine, GraphCompiler, Runtime, TraceContext, TracedTensor};
+use tenferro_tensor::{DType, Engine, Tensor, TensorRead};
 
 /// What this binary's `compile_time_ms` is, for a reader of a raw arm file.
 ///
@@ -704,16 +708,36 @@ fn eager(
         _ => return runtime_ops::eager(case, inputs, session, args),
     })
 }
+#[derive(Default)]
+struct LaunchMetrics {
+    launches_per_op: Option<u64>,
+    trace_plan: Option<Value>,
+}
+
+fn run_prepared_cuda_tensor(
+    runtime: &Runtime,
+    backend: &mut CudaEngine,
+    prepared: &tenferro_runtime::Prepared,
+    reads: &[TensorRead<'_>],
+) -> Result<Tensor> {
+    let mut outputs =
+        runtime.run(&mut [backend as &mut dyn ExecutionEngine], prepared, reads)?;
+    let output = outputs
+        .pop()
+        .ok_or("prepared trace returned no output tensor")?;
+    Ok(output.into_tensor(backend)?)
+}
+
 fn run(
     root: &Path,
     case: &Case,
     mode: &str,
     settings: &Settings,
     backend: &mut CudaEngine,
-) -> Result<(Option<Value>, f64, PhaseTimings)> {
+) -> Result<(Option<Value>, f64, PhaseTimings, LaunchMetrics)> {
     if case.op.starts_with("einsum_plan") {
         return plan::run(root, case, settings, backend)
-            .map(|(timing, error)| (timing, error, PhaseTimings::default()));
+            .map(|(timing, error)| (timing, error, PhaseTimings::default(), LaunchMetrics::default()));
     }
     if matches!(
         case.op.as_str(),
@@ -723,14 +747,14 @@ fn run(
             | "householder_q_columns"
     ) {
         return state::run(root, case, mode, settings, backend)
-            .map(|(timing, error)| (timing, error, PhaseTimings::default()));
+            .map(|(timing, error)| (timing, error, PhaseTimings::default(), LaunchMetrics::default()));
     }
     if matches!(
         case.op.as_str(),
         "svd_full" | "slogdet" | "householder_qr" | "lu"
     ) {
         return multi::run(root, case, mode, settings, backend)
-            .map(|(timing, error)| (timing, error, PhaseTimings::default()));
+            .map(|(timing, error)| (timing, error, PhaseTimings::default(), LaunchMetrics::default()));
     }
     let fixtures_started = Instant::now();
     let input_host = case
@@ -772,7 +796,9 @@ fn run(
                     settings,
                     bytes,
                 )
-                .map(|(timing, error)| (timing, error, uninstrumented_phases()));
+                .map(|(timing, error)| {
+                    (timing, error, uninstrumented_phases(), LaunchMetrics::default())
+                });
             }
             if case.op.contains("_into") {
                 return reuse::run(
@@ -786,7 +812,9 @@ fn run(
                     None,
                     None,
                 )
-                .map(|(timing, error)| (timing, error, uninstrumented_phases()));
+                .map(|(timing, error)| {
+                    (timing, error, uninstrumented_phases(), LaunchMetrics::default())
+                });
             }
             let probe = direct(
                 case,
@@ -804,7 +832,7 @@ fn run(
             )?;
             drop(probe);
             if settings.verify_only || case.excluded.contains_key(mode) {
-                return Ok((None, error, phases_of(&expected, fixture_ms)));
+                return Ok((None, error, phases_of(&expected, fixture_ms), LaunchMetrics::default()));
             }
             let timing = measure(
                 settings,
@@ -813,6 +841,8 @@ fn run(
                 || structural::prepare_direct(case, &input),
                 |args| direct(case, &input, &mut executor, session, args),
             )?;
+            rt.synchronize()?;
+            let launches_before = rt.stats()?.retirement.launches;
             let final_output = direct(
                 case,
                 &input,
@@ -820,6 +850,12 @@ fn run(
                 session,
                 structural::prepare_direct(case, &input),
             )?;
+            rt.synchronize()?;
+            let launches_per_op = rt
+                .stats()?
+                .retirement
+                .launches
+                .saturating_sub(launches_before);
             let error = error.max(expected.verify(&rt, &final_output)?);
             structural::verify_materialized(
                 case,
@@ -827,8 +863,108 @@ fn run(
                 &final_output,
                 session,
             )?;
-            Ok((Some(timing), error, phases_of(&expected, fixture_ms)))
+            Ok((
+                Some(timing),
+                error,
+                phases_of(&expected, fixture_ms),
+                LaunchMetrics {
+                    launches_per_op: Some(launches_per_op),
+                    trace_plan: None,
+                },
+            ))
         })?
+    } else if mode == "tenferro-cuda-trace" {
+        let trace = TraceContext::new();
+        let traced_inputs = input
+            .iter()
+            .map(|tensor| Ok(trace.input_concrete_shape(tensor.dtype(), tensor.shape())?))
+            .collect::<Result<Vec<TracedTensor>>>()?;
+        let traced_output = runtime_ops::trace(case, &traced_inputs)?;
+        let input_refs: Vec<&TracedTensor> = traced_inputs.iter().collect();
+        let program = GraphCompiler::new().compile(&[&traced_output], &input_refs)?;
+        let mut builder = Runtime::builder();
+        builder.register_engine(cuda_runtime_engine_registration(backend)?)?;
+        let runtime = builder.build()?;
+        let reads: Vec<TensorRead<'_>> = input.iter().map(TensorRead::from_tensor).collect();
+        let target = ExecutionEngine::target(backend);
+        let prepared = runtime.prepare(&program, &reads, std::slice::from_ref(&target))?;
+
+        let probe = run_prepared_cuda_tensor(&runtime, backend, &prepared, &reads)?;
+        let error = expected.verify(&rt, &probe)?;
+        drop(probe);
+        if settings.verify_only || case.excluded.contains_key(mode) {
+            rt.synchronize()?;
+            let launches_before = rt.stats()?.retirement.launches;
+            let sub_before = prepared.execution_submission_count();
+            let (fused_before, fallback_before) = prepared.elementwise_region_execution_counts();
+            let counted = run_prepared_cuda_tensor(&runtime, backend, &prepared, &reads)?;
+            rt.synchronize()?;
+            let launches_per_op = rt
+                .stats()?
+                .retirement
+                .launches
+                .saturating_sub(launches_before);
+            let sub_delta = prepared.execution_submission_count() - sub_before;
+            let (fused_after, fallback_after) = prepared.elementwise_region_execution_counts();
+            let (planned_regions, covered_instructions) = prepared.elementwise_region_summary();
+            let planned_commands = prepared.execution_command_count();
+            drop(counted);
+            return Ok((
+                None,
+                error,
+                phases_of(&expected, fixture_ms),
+                LaunchMetrics {
+                    launches_per_op: Some(launches_per_op),
+                    trace_plan: Some(json!({
+                        "execution_command_count": planned_commands,
+                        "execution_submissions_per_op": sub_delta,
+                        "elementwise_regions_planned": planned_regions,
+                        "elementwise_region_instructions": covered_instructions,
+                        "elementwise_regions_fused_per_op": fused_after - fused_before,
+                        "elementwise_regions_fallback_per_op": fallback_after - fallback_before,
+                    })),
+                },
+            ));
+        }
+        let timing = measure(
+            settings,
+            bytes,
+            &rt,
+            || (),
+            |()| run_prepared_cuda_tensor(&runtime, backend, &prepared, &reads),
+        )?;
+        rt.synchronize()?;
+        let launches_before = rt.stats()?.retirement.launches;
+        let sub_before = prepared.execution_submission_count();
+        let (fused_before, fallback_before) = prepared.elementwise_region_execution_counts();
+        let final_output = run_prepared_cuda_tensor(&runtime, backend, &prepared, &reads)?;
+        rt.synchronize()?;
+        let launches_per_op = rt
+            .stats()?
+            .retirement
+            .launches
+            .saturating_sub(launches_before);
+        let sub_delta = prepared.execution_submission_count() - sub_before;
+        let (fused_after, fallback_after) = prepared.elementwise_region_execution_counts();
+        let (planned_regions, covered_instructions) = prepared.elementwise_region_summary();
+        let planned_commands = prepared.execution_command_count();
+        let error = error.max(expected.verify(&rt, &final_output)?);
+        Ok((
+            Some(timing),
+            error,
+            phases_of(&expected, fixture_ms),
+            LaunchMetrics {
+                launches_per_op: Some(launches_per_op),
+                trace_plan: Some(json!({
+                    "execution_command_count": planned_commands,
+                    "execution_submissions_per_op": sub_delta,
+                    "elementwise_regions_planned": planned_regions,
+                    "elementwise_region_instructions": covered_instructions,
+                    "elementwise_regions_fused_per_op": fused_after - fused_before,
+                    "elementwise_regions_fallback_per_op": fallback_after - fallback_before,
+                })),
+            },
+        ))
     } else {
         // The runtime stores no engine (tenferro-rs #2206); every eager call
         // borrows the caller-held CUDA engine.
@@ -849,7 +985,9 @@ fn run(
                     settings,
                     bytes,
                 )
-                .map(|(timing, error)| (timing, error, uninstrumented_phases()));
+                .map(|(timing, error)| {
+                    (timing, error, uninstrumented_phases(), LaunchMetrics::default())
+                });
             }
             if let Some(op) = reuse::eager_op(&case.op) {
                 return reuse::run_eager(
@@ -862,13 +1000,15 @@ fn run(
                     settings,
                     bytes,
                 )
-                .map(|(timing, error)| (timing, error, uninstrumented_phases()));
+                .map(|(timing, error)| {
+                    (timing, error, uninstrumented_phases(), LaunchMetrics::default())
+                });
             }
             let probe = eager(case, &input, session, structural::prepare(case))?;
             let error = verify_eager_inspected(&rt, session, &probe, &mut expected)?;
             drop(probe);
             if settings.verify_only || case.excluded.contains_key(mode) {
-                return Ok((None, error, phases_of(&expected, fixture_ms)));
+                return Ok((None, error, phases_of(&expected, fixture_ms), LaunchMetrics::default()));
             }
             let timing = measure(
                 settings,
@@ -877,14 +1017,30 @@ fn run(
                 || structural::prepare(case),
                 |args| eager(case, &input, session, args),
             )?;
+            rt.synchronize()?;
+            let launches_before = rt.stats()?.retirement.launches;
             let final_output = eager(case, &input, session, structural::prepare(case))?;
+            rt.synchronize()?;
+            let launches_per_op = rt
+                .stats()?
+                .retirement
+                .launches
+                .saturating_sub(launches_before);
             let error = error.max(verify_eager_inspected(
                 &rt,
                 session,
                 &final_output,
                 &mut expected,
             )?);
-            Ok((Some(timing), error, phases_of(&expected, fixture_ms)))
+            Ok((
+                Some(timing),
+                error,
+                phases_of(&expected, fixture_ms),
+                LaunchMetrics {
+                    launches_per_op: Some(launches_per_op),
+                    trace_plan: None,
+                },
+            ))
         })
     }
 }
@@ -931,7 +1087,9 @@ fn main() -> Result<()> {
     let cases: Vec<Case> = serde_json::from_slice(&fs::read(&manifest)?)?;
     let output = arg("--output")?;
     let mode = arg("--backend")?;
-    if !["tenferro-cuda-direct", "tenferro-cuda-eager"].contains(&mode.as_str()) {
+    if !["tenferro-cuda-direct", "tenferro-cuda-eager", "tenferro-cuda-trace"]
+        .contains(&mode.as_str())
+    {
         return Err("invalid backend".into());
     }
     let settings = Settings {
@@ -975,8 +1133,16 @@ fn main() -> Result<()> {
             "traffic": case.traffic.clone().unwrap_or_else(|| json!({
                 "bytes_per_operation": null,
                 "unknown_reason": "fixture manifest carries no traffic model for this case"})),
-            "device_ordinal":device,"session_policy":"one entered session for initialization, calibration and samples",
-            "setup_policy":"fixtures, H2D, handles, plan initialization and output validation outside timing",
+            "device_ordinal":device,"session_policy":if mode == "tenferro-cuda-trace" {
+                "one prepared graph and caller-held CUDA engine for initialization, calibration and samples"
+            } else {
+                "one entered session for initialization, calibration and samples"
+            },
+            "setup_policy":if mode == "tenferro-cuda-trace" {
+                "fixtures, H2D, graph construction, compilation, prepare and output validation outside timing"
+            } else {
+                "fixtures, H2D, handles, plan initialization and output validation outside timing"
+            },
             "synchronization":"CudaRuntime::synchronize; no D2H in timed region"});
         if let Some(cls) = case.layout_class.as_deref() {
             row["layout_class"] = json!(cls);
@@ -1026,7 +1192,13 @@ fn main() -> Result<()> {
         let case_wall_ms = case_started.elapsed().as_secs_f64() * 1e3;
         let compiled = backend.runtime().compile_attempts() - compiles_before;
         match outcome {
-            Ok((timing, error, phases)) => {
+            Ok((timing, error, phases, launches)) => {
+                if let Some(launches_per_op) = launches.launches_per_op {
+                    row["launches_per_op"] = json!(launches_per_op);
+                }
+                if let Some(trace_plan) = launches.trace_plan {
+                    row["trace_plan"] = trace_plan;
+                }
                 row["status"] = json!(if timing.is_some() {
                     "ok"
                 } else if settings.verify_only && !case.excluded.contains_key(&mode) {

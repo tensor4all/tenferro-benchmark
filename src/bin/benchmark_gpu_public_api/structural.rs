@@ -120,7 +120,7 @@ pub(super) fn direct(
     let x = &inputs[0];
     Ok(match case.op.as_str() {
         "reshape" => x.reshape(&case.output_shape, s)?,
-        "stack" => Tensor::stack(&[x, &inputs[1]], case.col_major_axis(case.axis), s)?,
+        "stack" => tenferro_tensor::backend::stack(s, &[x, &inputs[1]], case.col_major_axis(case.axis))?,
         "pad" => x.pad(args.pad.take().ok_or("missing prepared pad config")?, s)?,
         "slice" => x.slice(args.slice.take().ok_or("missing prepared slice config")?, s)?,
         "reverse" => x.reverse(&[1], s)?,

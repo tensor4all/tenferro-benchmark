@@ -156,6 +156,10 @@ def fold(row, suite_id=None):
     phases = overhead_phases(row)
     if phases:
         notes["overhead"] = phases
+    if isinstance(row.get("launches_per_op"), int) and not isinstance(row.get("launches_per_op"), bool):
+        notes["launches_per_op"] = row["launches_per_op"]
+    if isinstance(row.get("trace_plan"), dict):
+        notes["trace_plan"] = row["trace_plan"]
     record = {
         "schema_version": 1,
         "suite_id": suite_id,
