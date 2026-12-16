@@ -99,7 +99,7 @@ export BENCH_COMMAND="${BENCH_COMMAND:-$(for v in BENCHMARK_TARGET_PROFILE GPU_B
     --tenferro-dir "$PROJECT_DIR/extern/tenferro-rs" --features cuda \
     --cuda-device-ordinal "$PHYSICAL_DEVICE_ORDINAL" --output "$RUN_DIR/run_t1.yaml"
 "$PYTHON" - "$RUN_DIR/run_t1.yaml" <<'PY'
-import os, sys, subprocess, yaml
+import json, os, sys, subprocess, yaml
 from pathlib import Path
 path = Path(sys.argv[1])
 metadata = yaml.safe_load(path.read_text())
@@ -116,7 +116,14 @@ metadata['environment']['gpu_compute_apps_at_start'] = (
     os.environ.get('BENCH_GPU_APPS_START', '').strip().splitlines())
 sys.path.insert(0, 'scripts')
 import benchmark_perf_issues as suite
+import layout_class
 suite_document, _, manifest, coverage, expected, selected, raw = suite.plan('gpu')
+source_cases = {row['id']: row for row in json.loads(Path(suite_document['problems']['source']).read_text())}
+case_classes = {cid: source_cases[cid]['layout_class'] for cid in selected
+                if source_cases.get(cid, {}).get('layout_class')}
+pairing = layout_class.build_run_layout_pairing('gpu/perf_issues', case_classes=case_classes or None)
+if pairing is not None:
+    metadata['layout_pairing'] = pairing
 metadata['collection'] = {
     'command': os.environ.get('BENCH_COMMAND', ''), 'coverage': coverage,
     'manifest_version': manifest['manifest_version'], 'selection_filter': raw,

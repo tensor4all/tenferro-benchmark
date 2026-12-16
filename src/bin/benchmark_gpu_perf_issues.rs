@@ -1495,11 +1495,10 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
     let error = check_tol(worst, 1e-12, "axpby_read_into_accum")?;
     let measurement = bk.with_backend_session(|s| -> Result<Measurement> {
         measure(timing, bytes, |iterations| {
-            let count = iterations;
-            while destinations.len() < count {
+            while destinations.len() < iterations {
                 destinations.push(upload_tensor(&rt, &y_seed_host)?);
             }
-            for destination in &mut destinations[..count] {
+            for destination in &mut destinations[..iterations] {
                 s.copy_read_into(
                     TensorRead::from_tensor(&y_seed),
                     TensorWrite::from_tensor(destination),
@@ -1507,7 +1506,7 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
             }
             rt.synchronize()?;
             let start = Instant::now();
-            for destination in &mut destinations[..count] {
+            for destination in &mut destinations[..iterations] {
                 s.axpby_read_into_accum(
                     ContractionScalar::F64(alpha),
                     TensorRead::from_tensor(&x),
@@ -1517,7 +1516,7 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
             }
             rt.synchronize()?;
             let elapsed = start.elapsed().as_nanos();
-            black_box(&destinations[..count]);
+            black_box(&destinations[..iterations]);
             Ok(elapsed)
         })
     })??;
@@ -1525,11 +1524,11 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
         max_rel_error: error,
         measurement: Some(measurement),
         timer: vec![
-            "Engine::axpby_read_into_accum on a caller-owned 1-D f64 destination",
+            "Engine::axpby_read_into_accum on a caller-owned 1-D f64 destination (including any internal coefficient upload)",
             "one device synchronize at the batch edge",
         ],
         outside_timer: vec![
-            "fixture construction and H2D uploads",
+            "fixture construction and fixture H2D uploads",
             "per-batch destination seeding and restoration",
             "engine/runtime initialization",
             "correctness check (download)",

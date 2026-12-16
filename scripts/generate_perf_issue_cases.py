@@ -1597,10 +1597,10 @@ def gpu_single_axis_ops_cases(gpu):
         "caller-owned destination y <- 0.5*x + y through the public "
         "Engine::axpby_read_into_accum / TensorRead / TensorWrite path. The "
         "pytorch-cuda reference is torch.Tensor.add_ on the identical seeded destination "
-        "and source. Fixture construction, H2D uploads, per-batch destination "
+        "and source. Fixture construction, fixture H2D uploads, per-batch destination "
         "seeding/restoration, engine initialization and correctness checks stay outside "
-        "the timer; the timed operation is the single public call plus the batch-edge "
-        "device synchronization, with outputs retained. Throughput regime: an 8 MiB "
+        "the timer; the timed operation is the single public call (including any internal "
+        "coefficient upload) plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB "
         "bandwidth/launch-path vector update, not a small per-call latency probe.")
     axpby_params = {"n": 1048576, "shape": [1048576], "alpha": 0.5, "beta": 1.0}
     axpby_target = "axpby_read_into_accum_f64_n1048576"

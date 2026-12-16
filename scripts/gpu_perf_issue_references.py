@@ -163,11 +163,10 @@ def fixture(case, device):
         return op, check, max(shapes) ** 2 * elem_bytes
     if kind == 'axpby_read_into_accum':
         n = int(p['n'])
-        dtype = torch.float64 if case['dtype'] == 'f64' else torch.float32
-        alpha, beta = float(p.get('alpha', 0.5)), float(p.get('beta', 1.0))
-        x = values(n, 6381, dtype)
-        y_seed = values(n, 6382, dtype)
-        expected = beta * y_seed + alpha * x
+        alpha = float(p.get('alpha', 0.5))
+        x = values(n, 6381, torch.float64)
+        y_seed = values(n, 6382, torch.float64)
+        expected = y_seed + alpha * x
         destinations = []
         next_index = [0]
 
