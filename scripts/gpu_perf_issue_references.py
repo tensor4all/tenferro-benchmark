@@ -161,6 +161,50 @@ def fixture(case, device):
                 i, j = (t * 37) % n, (t * 91) % n
                 torch.testing.assert_close(gh[i, j], torch.dot(ah[i], bh[:, j]), rtol=1e-10, atol=1e-10)
         return op, check, max(shapes) ** 2 * elem_bytes
+    if kind == 'axpby_read_into_accum':
+        n = int(p['n'])
+        dtype = torch.float64 if case['dtype'] == 'f64' else torch.float32
+        alpha, beta = float(p.get('alpha', 0.5)), float(p.get('beta', 1.0))
+        x = values(n, 6381, dtype)
+        y_seed = values(n, 6382, dtype)
+        expected = beta * y_seed + alpha * x
+        destinations = []
+        next_index = [0]
+
+        def prepare(count):
+            while len(destinations) < count:
+                destinations.append(y_seed.clone())
+            for destination in destinations[:count]:
+                destination.copy_(y_seed)
+            next_index[0] = 0
+
+        def op():
+            index = next_index[0]
+            next_index[0] += 1
+            destination = destinations[index]
+            if beta == 1.0:
+                destination.add_(x, alpha=alpha)
+            else:
+                destination.mul_(beta).add_(x, alpha=alpha)
+            return destination
+
+        op.prepare = prepare
+        prepare(1)
+
+        def check(out):
+            torch.testing.assert_close(out, expected, rtol=1e-12, atol=1e-12)
+
+        return op, check, n * 8
+    if kind == 'gather_axis0':
+        rows, cols = (int(v) for v in p['shape'])
+        x = values(rows * cols, 3109, torch.float64).reshape(cols, rows).T.contiguous()
+        positions = torch.arange(rows // 2, dtype=torch.int64, device=device) * 2
+        op = lambda: torch.index_select(x, 0, positions)
+
+        def check(out):
+            torch.testing.assert_close(out, x[0::2, :], rtol=1e-12, atol=1e-12)
+
+        return op, check, (rows // 2) * cols * 8
     raise ValueError(f'unsupported CUDA reference kind: {kind}')
 
 
@@ -239,12 +283,16 @@ def run(case, config, correctness_only=False, device=0):
     ramp_ms = int(os.environ.get('GPU_BENCH_CLOCK_RAMP_MS', '300'))
     deadline = time.perf_counter() + ramp_ms/1000
     while time.perf_counter() < deadline:
+        if hasattr(op, 'prepare'):
+            op.prepare(1)
         output = op()
         torch.cuda.synchronize(device)
         del output
     row['clock_ramp_ms'] = ramp_ms
 
     def batch(count):
+        if hasattr(op, 'prepare'):
+            op.prepare(count)
         outputs = [None]*count
         start = time.perf_counter_ns()
         for i in range(count):
@@ -254,8 +302,14 @@ def run(case, config, correctness_only=False, device=0):
         del outputs
         return elapsed
 
-    for _ in range(config['warmups']):
-        batch(1)
+    if hasattr(op, 'prepare'):
+        for _ in range(config['warmups']):
+            op.prepare(1)
+            op()
+            torch.cuda.synchronize(device)
+    else:
+        for _ in range(config['warmups']):
+            batch(1)
     target = int(config['min_runtime_ms']*1_000_000)
     cap = min(1 << 16, max(1, (1 << 30)//max(retained_bytes, 1)))
     iterations = 1

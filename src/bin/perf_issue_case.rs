@@ -26,6 +26,7 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use tenferro_ad::{AdContext, EagerRuntime, EagerSession, EagerTensor};
 use tenferro_cpu::{runtime_engine_id, runtime_engine_registration, CpuEngine};
+use tenferro_einsum::{EagerEinsumOps, SampleOptions, SampledEinsumPlan, Samples};
 use tenferro_fft::{FftExecutor, FftNorm, FftOptions};
 use tenferro_linalg::{Eigh, LinalgOps, Lu, Qr, Svd, TracedLinalgOps};
 use tenferro_runtime::{
@@ -1999,6 +2000,117 @@ fn take_along_axis_case(params: &Value, timing: &Timing) -> Result<CaseOutcome> 
 }
 
 // ---------------------------------------------------------------------------
+// #637: CPU eager sampled einsum with repeated matrix selections.
+// Y[r, b] = sum_l X[l, b] A[l, r, g[b]] via "lb,lrg->rbg" with samples
+// (b, g[b]), g[b] = b % G. The one-shot EagerEinsumOps::einsum_at arm and the
+// prepared SampledEinsumPlan::execute_eager arm share the same eager operands
+// and sample mapping; both run on CpuEngine::serial() (1 thread).
+// ---------------------------------------------------------------------------
+
+fn sampled_einsum_at(params: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
+    if threads != 1 {
+        return Err(format!("sampled_einsum_at is a 1-thread case, not {threads}").into());
+    }
+    let (l, r, g, b) = (
+        param_usize(params, "l")?,
+        param_usize(params, "r")?,
+        param_usize(params, "g")?,
+        param_usize(params, "b")?,
+    );
+    let arm = param_str(params, "arm")?;
+    let x_data = values(l * b, 637);
+    let a_data = values(l * r * g, 638);
+    let g_values: Vec<usize> = (0..b).map(|index| index % g).collect();
+    // Samples are column-major [n, labels.len()]: first all b values, then g[b].
+    let mut sample_values = Vec::with_capacity(2 * b);
+    sample_values.extend(0..b);
+    sample_values.extend(g_values.iter().copied());
+    let samples = Samples::new([u32::from(b'b'), u32::from(b'g')], b, sample_values);
+    let x_t = Tensor::from_vec_col_major(vec![l, b], x_data)?;
+    let a_t = Tensor::from_vec_col_major(vec![l, r, g], a_data)?;
+    let x_slice = x_t.as_slice::<f64>()?;
+    let a_slice = a_t.as_slice::<f64>()?;
+    let out_bytes = r * b * 8;
+    let check = |y: &Tensor| -> Result<f64> {
+        if y.shape() != [r, b] {
+            return Err(format!("sampled einsum output shape {:?} != [{r}, {b}]", y.shape()).into());
+        }
+        let got = y.as_slice::<f64>()?;
+        let mut worst = 0.0f64;
+        for sample in 0..b {
+            let selected = g_values[sample];
+            for rr in 0..r {
+                let expected: f64 = (0..l)
+                    .map(|ll| x_slice[ll + l * sample] * a_slice[ll + l * (rr + r * selected)])
+                    .sum();
+                worst = worst.max(rel_error(got[rr + r * sample], expected));
+            }
+        }
+        check_tol(worst, 1e-11, "eager sampled einsum")
+    };
+    let runtime = EagerRuntime::new()?;
+    let mut engine = CpuEngine::serial();
+    let (error, measurement) = match arm {
+        "eager-at" => runtime.with_eager_session(&mut engine, |s| -> Result<(f64, Measurement)> {
+            let xt = s.constant_from(x_t.duplicate()?)?;
+            let at = s.constant_from(a_t.duplicate()?)?;
+            let first = s.einsum_at(&[&xt, &at], "lb,lrg->rbg", &samples)?;
+            let error = check(&s.duplicate_value(&first)?)?;
+            let measurement = measure(timing, out_bytes, || {
+                Ok(s.einsum_at(&[&xt, &at], "lb,lrg->rbg", &samples)?)
+            })?;
+            Ok((error, measurement))
+        })?,
+        "prepared-plan" => {
+            let plan = SampledEinsumPlan::prepare(
+                &[&x_t, &a_t],
+                "lb,lrg->rbg",
+                &samples,
+                &SampleOptions::default(),
+            )?;
+            runtime.with_eager_session(&mut engine, |s| -> Result<(f64, Measurement)> {
+                let xt = s.constant_from(x_t.duplicate()?)?;
+                let at = s.constant_from(a_t.duplicate()?)?;
+                let first = plan.execute_eager(s, &[&xt, &at])?;
+                let error = check(&s.duplicate_value(&first)?)?;
+                let measurement = measure(timing, out_bytes, || {
+                    Ok(plan.execute_eager(s, &[&xt, &at])?)
+                })?;
+                Ok((error, measurement))
+            })?
+        }
+        other => return Err(format!("unknown sampled_einsum_at arm {other}").into()),
+    };
+    Ok(CaseOutcome {
+        max_rel_error: error,
+        measurement: Some(measurement),
+        timer: if arm == "eager-at" {
+            vec![
+                "EagerEinsumOps::einsum_at on 1-thread CpuEngine::serial()",
+                "intrinsic output allocation",
+            ]
+        } else {
+            vec![
+                "SampledEinsumPlan::execute_eager on 1-thread CpuEngine::serial()",
+                "intrinsic output allocation",
+            ]
+        },
+        outside_timer: vec![
+            "fixture construction (X, A, samples)",
+            "eager runtime and session entry",
+            "eager operand registration",
+            "prepared SampledEinsumPlan (prepared-plan arm)",
+            "correctness_check",
+        ],
+        extra: json!({
+            "l": l, "r": r, "g": g, "b": b,
+            "subscripts": "lb,lrg->rbg",
+            "threads": 1,
+        }),
+    })
+}
+
+// ---------------------------------------------------------------------------
 // #1885 §4.1 addendum: one-shot small contraction, default pool vs 1 thread
 // ---------------------------------------------------------------------------
 
@@ -3120,6 +3232,7 @@ fn main() -> Result<()> {
         "softmax_pool" => softmax_pool_case(&params, &timing),
         "reduce_mean" => reduce_mean_case(&params, &timing),
         "take_along_axis" => take_along_axis_case(&params, &timing),
+        "sampled_einsum_at" => sampled_einsum_at(&params, &timing, threads),
         kind if kind.starts_with("umbrella_") => umbrella::run(&params, &timing, threads),
         _ => Err(format!("unknown case kind {kind}").into()),
     }?;

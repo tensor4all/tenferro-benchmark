@@ -5108,5 +5108,117 @@
   "reference_for": "cutensor_workspace_retention_c64_shapes",
   "regime": "latency",
   "execution_path": "pytorch"
+ },
+ {
+  "id": "axpby_read_into_accum_f64_n1048576",
+  "issues": [
+   "#638"
+  ],
+  "kind": "axpby_read_into_accum",
+  "arm": "tenferro",
+  "backend": "tenferro-cuda",
+  "dtype": "f64",
+  "params": {
+   "n": 1048576,
+   "shape": [
+    1048576
+   ],
+   "alpha": 0.5,
+   "beta": 1.0,
+   "kind": "axpby_read_into_accum",
+   "arm": "tenferro",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #638 (tracks #3108): CUDA axpby_read_into_accum with alpha=0.5, beta=1 on contiguous 1-D f64 vectors of length 1,048,576 (8 MiB), updating a caller-owned destination y <- 0.5*x + y through the public Engine::axpby_read_into_accum / TensorRead / TensorWrite path. The pytorch-cuda reference is torch.Tensor.add_ on the identical seeded destination and source. Fixture construction, H2D uploads, per-batch destination seeding/restoration, engine initialization and correctness checks stay outside the timer; the timed operation is the single public call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB bandwidth/launch-path vector update, not a small per-call latency probe.",
+  "regime": "throughput",
+  "size_elements": 1048576
+ },
+ {
+  "id": "axpby_read_into_accum_f64_n1048576_pytorch",
+  "issues": [
+   "#638"
+  ],
+  "kind": "axpby_read_into_accum",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "f64",
+  "params": {
+   "n": 1048576,
+   "shape": [
+    1048576
+   ],
+   "alpha": 0.5,
+   "beta": 1.0,
+   "kind": "axpby_read_into_accum",
+   "arm": "pytorch",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #638 (tracks #3108): CUDA axpby_read_into_accum with alpha=0.5, beta=1 on contiguous 1-D f64 vectors of length 1,048,576 (8 MiB), updating a caller-owned destination y <- 0.5*x + y through the public Engine::axpby_read_into_accum / TensorRead / TensorWrite path. The pytorch-cuda reference is torch.Tensor.add_ on the identical seeded destination and source. Fixture construction, H2D uploads, per-batch destination seeding/restoration, engine initialization and correctness checks stay outside the timer; the timed operation is the single public call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB bandwidth/launch-path vector update, not a small per-call latency probe.",
+  "reference_for": "axpby_read_into_accum_f64_n1048576",
+  "regime": "throughput",
+  "size_elements": 1048576
+ },
+ {
+  "id": "gather_axis0_f64_n1048576",
+  "issues": [
+   "#638"
+  ],
+  "kind": "gather_axis0",
+  "arm": "tenferro",
+  "backend": "tenferro-cuda",
+  "dtype": "f64",
+  "params": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "axis": 0,
+   "kind": "gather_axis0",
+   "arm": "tenferro",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA gather on collapsed axis 0 selecting the even rows (512 x 1024 result, 4 MiB), using a prepared i64 index tensor and public gather read path. The pytorch-cuda reference is torch.index_select on the identical logical operand and index positions. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
+  "regime": "throughput",
+  "size_elements": 1048576
+ },
+ {
+  "id": "gather_axis0_f64_n1048576_pytorch",
+  "issues": [
+   "#638"
+  ],
+  "kind": "gather_axis0",
+  "arm": "pytorch",
+  "backend": "pytorch-cuda",
+  "dtype": "f64",
+  "params": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "axis": 0,
+   "kind": "gather_axis0",
+   "arm": "pytorch",
+   "dtype": "f64"
+  },
+  "measurement_scope": "steady_state",
+  "profiles": [
+   "nvidia-gpu"
+  ],
+  "intent": "tenferro-rs #638 (tracks #3109): public rank-2 [1024, 1024] f64 CUDA gather on collapsed axis 0 selecting the even rows (512 x 1024 result, 4 MiB), using a prepared i64 index tensor and public gather read path. The pytorch-cuda reference is torch.index_select on the identical logical operand and index positions. Fixture construction, index construction, H2D uploads, engine initialization and correctness checks stay outside the timer; the timed operation is the single public gather call plus the batch-edge device synchronization, with outputs retained. Throughput regime: an 8 MiB operand read and 4 MiB output copy, not a per-call dispatch probe.",
+  "reference_for": "gather_axis0_f64_n1048576",
+  "regime": "throughput",
+  "size_elements": 1048576
  }
 ]

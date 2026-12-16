@@ -29,8 +29,8 @@ use tenferro_linalg::{
 };
 use tenferro_runtime::{CoreOps, ExecutionEngine};
 use tenferro_tensor::{
-    AxisVec, DotGeneralConfig, Engine, GatherConfig, Tensor, TensorDot, TensorElementwise,
-    TensorRead, TensorStructural, TensorView, TensorViewMut, TensorWrite,
+    AxisVec, ContractionScalar, DotGeneralConfig, Engine, GatherConfig, Tensor, TensorDot,
+    TensorElementwise, TensorRead, TensorStructural, TensorView, TensorViewMut, TensorWrite,
 };
 
 type BoxError = Box<dyn Error + Send + Sync>;
@@ -1452,6 +1452,184 @@ fn eager_op(params: &Value, timing: &Timing, device: usize) -> Result<CaseOutcom
             "correctness check (download)",
         ],
         extra: json!({"op": op, "output_bytes_per_op": bytes}),
+    })
+}
+
+// ---------------------------------------------------------------------------
+// #638: CUDA by-value axpby_read_into_accum and single-axis rank-2 gather.
+// ---------------------------------------------------------------------------
+
+fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Result<CaseOutcome> {
+    let n = param_usize(params, "n")?;
+    let alpha = params["alpha"].as_f64().unwrap_or(0.5);
+    let beta = params["beta"].as_f64().unwrap_or(1.0);
+    let shape = vec![n];
+    let x_host = host(shape.clone(), values(n, 6381))?;
+    let y_seed_host = host(shape, values(n, 6382))?;
+    let mut bk = backend(device)?;
+    let rt = bk.runtime().clone();
+    let x = upload_tensor(&rt, &x_host)?;
+    let y_seed = upload_tensor(&rt, &y_seed_host)?;
+    let bytes = n * 8;
+    let cap = (RETENTION_BUDGET_BYTES / bytes.max(1)).max(1);
+    let mut destinations = (0..cap)
+        .map(|_| upload_tensor(&rt, &y_seed_host))
+        .collect::<Result<Vec<_>>>()?;
+    bk.axpby_read_into_accum(
+        ContractionScalar::F64(alpha),
+        TensorRead::from_tensor(&x),
+        ContractionScalar::F64(beta),
+        TensorWrite::from_tensor(&mut destinations[0]),
+    )?;
+    rt.synchronize()?;
+    let got_dev = download_tensor(&rt, &destinations[0])?;
+    let got = got_dev.as_slice::<f64>()?;
+    let x_data = x_host.as_slice::<f64>()?;
+    let y_data = y_seed_host.as_slice::<f64>()?;
+    let mut worst = 0.0f64;
+    for index in 0..n {
+        let expected = beta * y_data[index] + alpha * x_data[index];
+        worst = worst_of(
+            worst,
+            (got[index] - expected).abs() / expected.abs().max(1.0),
+        );
+    }
+    let error = check_tol(worst, 1e-12, "axpby_read_into_accum")?;
+    let measurement = bk.with_backend_session(|s| -> Result<Measurement> {
+        measure(timing, bytes, |iterations| {
+            let count = iterations.min(destinations.len());
+            for destination in &mut destinations[..count] {
+                s.copy_read_into(
+                    TensorRead::from_tensor(&y_seed),
+                    TensorWrite::from_tensor(destination),
+                )?;
+            }
+            rt.synchronize()?;
+            let start = Instant::now();
+            for destination in &mut destinations[..count] {
+                s.axpby_read_into_accum(
+                    ContractionScalar::F64(alpha),
+                    TensorRead::from_tensor(&x),
+                    ContractionScalar::F64(beta),
+                    TensorWrite::from_tensor(destination),
+                )?;
+            }
+            rt.synchronize()?;
+            let elapsed = start.elapsed().as_nanos();
+            black_box(&destinations[..count]);
+            Ok(elapsed)
+        })
+    })??;
+    Ok(CaseOutcome {
+        max_rel_error: error,
+        measurement: Some(measurement),
+        timer: vec![
+            "Engine::axpby_read_into_accum on a caller-owned 1-D f64 destination",
+            "one device synchronize at the batch edge",
+        ],
+        outside_timer: vec![
+            "fixture construction and H2D uploads",
+            "per-batch destination seeding and restoration",
+            "engine/runtime initialization",
+            "correctness check (download)",
+        ],
+        extra: json!({
+            "n": n,
+            "alpha": alpha,
+            "beta": beta,
+            "output_bytes_per_op": bytes,
+        }),
+    })
+}
+
+fn gather_axis0(params: &Value, timing: &Timing, device: usize) -> Result<CaseOutcome> {
+    let shape: Vec<usize> = params["shape"]
+        .as_array()
+        .ok_or("gather_axis0 shape missing")?
+        .iter()
+        .map(|value| {
+            value
+                .as_u64()
+                .map(|v| v as usize)
+                .ok_or_else(|| -> BoxError { "gather_axis0 shape entry is not an integer".into() })
+        })
+        .collect::<Result<Vec<_>>>()?;
+    if shape.len() != 2 {
+        return Err(format!("gather_axis0 expects a rank-2 shape, got {shape:?}").into());
+    }
+    if param_usize(params, "axis")? != 0 {
+        return Err("gather_axis0 expects axis 0".into());
+    }
+    let (rows, cols) = (shape[0], shape[1]);
+    let data = values(rows * cols, 3109);
+    let x_host = host(shape, data.clone())?;
+    let positions: Vec<i64> = (0..rows / 2).map(|index| (2 * index) as i64).collect();
+    let idx_host = Tensor::from_vec_col_major(vec![positions.len(), 1], positions)?;
+    let mut bk = backend(device)?;
+    let rt = bk.runtime().clone();
+    let x = upload_tensor(&rt, &x_host)?;
+    let idx = upload_tensor(&rt, &idx_host)?;
+    let cfg = GatherConfig {
+        offset_dims: vec![1],
+        collapsed_slice_dims: vec![0],
+        start_index_map: vec![0],
+        index_vector_dim: 1,
+        slice_sizes: vec![1, cols],
+    };
+    let first = bk.with_backend_session(|s| -> Result<Tensor> {
+        Ok(s.gather(&x, &idx, &cfg)?)
+    })??;
+    rt.synchronize()?;
+    let expected_shape = [rows / 2, cols];
+    if first.shape() != expected_shape {
+        return Err(format!(
+            "gather_axis0 output shape {:?} != {:?}",
+            first.shape(),
+            expected_shape
+        )
+        .into());
+    }
+    let back = download_tensor(&rt, &first)?;
+    let got = back.as_slice::<f64>()?;
+    let mut worst = 0.0f64;
+    for col in 0..cols {
+        for row in 0..rows / 2 {
+            let expected = data[(2 * row) + rows * col];
+            worst = worst_of(
+                worst,
+                (got[row + (rows / 2) * col] - expected).abs() / expected.abs().max(1.0),
+            );
+        }
+    }
+    let error = check_tol(worst, 1e-12, "gather_axis0")?;
+    let out_bytes = (rows / 2) * cols * 8;
+    let measurement = bk.with_backend_session(|s| -> Result<Measurement> {
+        measure(timing, out_bytes, |iterations| {
+            timed(
+                iterations,
+                &mut || Ok(s.gather(&x, &idx, &cfg)?),
+                &mut || Ok(rt.synchronize()?),
+            )
+        })
+    })??;
+    Ok(CaseOutcome {
+        max_rel_error: error,
+        measurement: Some(measurement),
+        timer: vec![
+            "Engine::gather on a rank-2 f64 operand with prepared i64 indices",
+            "one device synchronize at the batch edge",
+        ],
+        outside_timer: vec![
+            "fixture construction, index construction and H2D uploads",
+            "engine/runtime initialization",
+            "correctness check (download)",
+        ],
+        extra: json!({
+            "shape": [rows, cols],
+            "axis": 0,
+            "indices": rows / 2,
+            "output_bytes_per_op": out_bytes,
+        }),
     })
 }
 
@@ -3205,6 +3383,8 @@ fn main() -> Result<()> {
         "raw_scope_entry" => raw_scope_entry(&params, &timing, device),
         "eager_op" => eager_op(&params, &timing, device),
         "gather_table" => gather_table(&params, &timing, device),
+        "axpby_read_into_accum" => axpby_read_into_accum(&params, &timing, device),
+        "gather_axis0" => gather_axis0(&params, &timing, device),
         "reshape_materialize" => reshape_materialize(&params, &timing, device),
         "vendor_handle" => vendor_handle(&params, &timing, device),
         "vendor_churn" => vendor_churn(&params, device),

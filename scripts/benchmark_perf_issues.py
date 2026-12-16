@@ -372,6 +372,26 @@ def torch_case(case):
         def check():
             return 0.0  # the Rust arm checks the values; this arm is timing only
         return op, check, n * n * 8, [f"torch {form} (degenerate dot)", "output_allocation"]
+    if kind == "sampled_einsum_at":
+        # #637: same logical X[L,B], A[L,R,G] and sample mapping g[b] = b % G as
+        # the Rust arms; native row-major operands preserve the logical values.
+        l, r, g, b = p["l"], p["r"], p["g"], p["b"]
+        x = torch.tensor(_values(l * b, 637), dtype=torch.float64).reshape(b, l).T.contiguous()
+        a = torch.tensor(_values(l * r * g, 638), dtype=torch.float64).reshape(g, r, l).permute(2, 1, 0).contiguous()
+        g_idx = torch.arange(b, dtype=torch.int64) % g
+
+        def op():
+            selected = a.index_select(2, g_idx)
+            return torch.einsum("lb,lrb->rb", x, selected)
+
+        def check():
+            ref = torch.einsum("lb,lrb->rb", x.double(), a.index_select(2, g_idx).double())
+            return float(((op() - ref).abs() / ref.abs().clamp(min=1.0)).max())
+
+        return op, check, r * b * 8, [
+            "torch.index_select on A[:, :, g] plus torch.einsum(lb,lrb->rb)",
+            "output_allocation",
+        ]
     if kind == "erased_binary_add":
         # #1766: the Rust arm's fixtures (seeds 60 and 61).
         n = p["n"]
