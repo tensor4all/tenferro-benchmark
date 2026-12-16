@@ -761,13 +761,17 @@ def render_report(run_dir, target, suite_key="cpu"):
                          "faer-direct and host-sgemm write into a preallocated output, the tenferro and "
                          "PyTorch arms allocate their output. The thin_complex_gemm faer-direct arm instead "
                          "allocates its output inside timing to match its product references. ")
+    planning_note = (
+        "Planning intrinsic to a one-shot public API stays inside that call and is named in its "
+        "timer note; "
+        if any(r.get("kind") == "sampled_einsum_at" and r.get("arm") == "eager-at" for r in rows)
+        else "")
     lines += ["## Steady-state operation rows", "",
               "Each batch is one wall-clock interval over many operations; every output is retained until the "
               "clock stops. Median and inclusive IQR are per operation, in nanoseconds; CoV is sample standard "
               "deviation / mean (NOISY means CoV > 10%, a descriptive label only). Setup (inputs, backends, "
-              "runtimes, session entry, tracing/compilation, caller preparation, explicit plan preparation) "
-              "is outside timing; planning intrinsic to a one-shot public API stays inside that call and is "
-              "named in its timer note; " + allocation_policy +
+              "runtimes, session entry, tracing/compilation, preparation) is outside timing; "
+              + planning_note + allocation_policy +
               "`reference_for` in the case file names the case each reference arm is compared with. "
               "GPU batches end with one device synchronize (a per-call synchronize where the transfer is the operation); "
               "the Threads column is the host thread setting.", ""]

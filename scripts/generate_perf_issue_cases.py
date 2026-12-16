@@ -559,8 +559,8 @@ def sampled_einsum_at_cases():
         "one-shot call's own internal plan preparation; the prepared-plan "
         "arm holds one public SampledEinsumPlan prepared outside the timer and times "
         "execute_eager on the same eager operands. pytorch-cpu is the reference arm on "
-        "identical X, A and sample mapping, with the selection and contraction inside "
-        "the public PyTorch op. Fixture construction, sample values, eager runtime and "
+        "identical X, A and sample mapping, timing torch.index_select and torch.einsum "
+        "inside the reference call. Fixture construction, sample values, eager runtime and "
         "session entry, operand registration, any prepared plan and correctness checks "
         "stay outside the timer; every output is retained. Throughput regime: "
         "batch-sized grouped contraction work, not per-call dispatch overhead.")

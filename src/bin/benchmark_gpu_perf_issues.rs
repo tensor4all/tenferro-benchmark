@@ -1495,10 +1495,11 @@ fn axpby_read_into_accum(params: &Value, timing: &Timing, device: usize) -> Resu
     let error = check_tol(worst, 1e-12, "axpby_read_into_accum")?;
     let measurement = bk.with_backend_session(|s| -> Result<Measurement> {
         measure(timing, bytes, |iterations| {
+            let reused = destinations.len();
             while destinations.len() < iterations {
                 destinations.push(upload_tensor(&rt, &y_seed_host)?);
             }
-            for destination in &mut destinations[..iterations] {
+            for destination in &mut destinations[..iterations.min(reused)] {
                 s.copy_read_into(
                     TensorRead::from_tensor(&y_seed),
                     TensorWrite::from_tensor(destination),
