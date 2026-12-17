@@ -11,8 +11,9 @@ Current target profiles:
   `history.html`, and `README.md`)
 - `amd-cpu`, `mac-cpu` (GitHub-hosted nightly/weekly profiles from
   `benchmark-nightly-linux-cpu` and `benchmark-nightly-mac-cpu`: published on
-  Pages in a separate "GitHub-hosted runners (reference only)" section under
-  `hosted/amd-cpu/` and `hosted/mac-cpu/`, never mixed into canonical pages)
+  Pages in a separate "GitHub-hosted runners (reference only)" section, never
+  mixed into canonical pages. Overview and latency overview pages are under
+  `_site/hosted/<profile>/`; suite pages are under `_site/<profile>/cpu/`.)
 - `ryzen-9955hx-cpu` (optional manual reference CPU profile), `zen5-cpu`,
   `mac-gpu` (historical: kept in `result/` and git history, not published on Pages)
 - `linux-cpu` is retired (2026-11-02): kept in `result/linux-cpu/` as history
@@ -252,8 +253,8 @@ deploys Pages (canonical dedicated-hardware profiles `evo2-zen5-16c` and
 `nvidia-gpu`, plus `amd-cpu` and `mac-cpu` in a separate GitHub-hosted
 reference-only section); it has no artifact download or run-discovery stage. Renderer-only
 changes publish directly. Ingestion explicitly triggers Pages after its bot
-commit. The Linux nightly keeps the canonical `amd-cpu` profile; the retired
-`linux-cpu` profile is never written and its reports are history only.
+commit. The Linux nightly writes the hosted reference-only `amd-cpu` profile;
+the retired `linux-cpu` profile is never written and its reports are history only.
 
 Suite pages link the exact accepted run and raw artifact, show its API-recorded
 expiry, and expose the provenance/digests JSON. Raw artifacts can expire without

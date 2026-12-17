@@ -199,8 +199,10 @@ carry two different tenferro revisions); see
 because people mistake old or noisy data for canonical current measurements.
 The GitHub-hosted nightly profiles (`amd-cpu` from `benchmark-nightly-linux-cpu` and
 `mac-cpu` from `benchmark-nightly-mac-cpu`, `HOSTED_REFERENCE_PROFILES`) are published
-in a separate "GitHub-hosted runners (reference only)" section (`hosted/amd-cpu/` and
-`hosted/mac-cpu/`) with an explicit reference-only caveat and are never mixed into the
+in a separate "GitHub-hosted runners (reference only)" section with an explicit
+reference-only caveat. Overview and latency overview pages are under
+`_site/hosted/<profile>/`; suite pages are under `_site/<profile>/cpu/`. Hosted
+results are never mixed into the
 canonical `cpu/` page, `history.html`, or `benchmarks/profiles.yaml` (`maintained`).
 Manual reference (`ryzen-9955hx-cpu`) and older profiles (`zen5-cpu`, `mac-gpu`) stay
 in `result/` and in git history and are not generated into the site. Moving the

@@ -212,8 +212,9 @@ the GitHub-hosted nightlies:
   charts, `history.html`, and the generated `README.md` table cover only the maintained
   dedicated profile (`evo2-zen5-16c`). The GitHub-hosted nightlies (`amd-cpu` and `mac-cpu`)
   are published in a **separate "GitHub-hosted runners (reference only)" section**
-  (`hosted/amd-cpu/` and `hosted/mac-cpu/`) with an explicit reference-only notice, so they
-  stay visible for spot-checks without ever mixing into the canonical dedicated-hardware pages.
+  with an explicit reference-only notice. Overview and latency overview pages are
+  under `_site/hosted/<profile>/`; suite pages are under `_site/<profile>/cpu/`.
+  These results stay separate from the canonical dedicated-hardware pages.
 
 ## Retirement of the HX 470 self-hosted runner (`benchmark-weekly-zen5-cpu.yml`)
 

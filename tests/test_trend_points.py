@@ -271,7 +271,7 @@ class TrendPageTest(Fixture):
             "schema_version: 1\nsuite_id: cpu/overhead_smoke\ndefaults:\n  regime: latency\n"
             f"problems:\n  - id: {OVERHEAD_CASE}\n")
 
-    def site(self, trend_dir: Path | None) -> Path:
+    def site(self, trend_dir: Path | None, *, hosted_profiles=()) -> Path:
         import generate_dashboard as dashboard
 
         site = Path(self.temp.name) / "site"
@@ -279,15 +279,27 @@ class TrendPageTest(Fixture):
             self.repo / "result", site, git_repo=None,
             instances_dir=Path(self.temp.name) / "instances",
             benchmarks_dir=self.repo / "benchmarks",
-            latest_profiles=("zen5-cpu",), trend_dir=trend_dir), 0)
+            latest_profiles=("zen5-cpu",), trend_dir=trend_dir,
+            hosted_profiles=hosted_profiles), 0)
         return site
 
     def test_cpu_pages_embed_and_link_the_rendered_charts(self):
+        self.v2_commit()
+        canonical = self.repo / "result/zen5-cpu/cpu"
+        hosted = self.repo / "result/amd-cpu/cpu"
+        hosted.mkdir(parents=True)
+        (hosted / "einsum.md").write_text((canonical / "einsum.md").read_text())
         trend_dir = Path(self.temp.name) / "site/trend"
         self.assertEqual(trend_points.main([
             "--repo", str(self.repo), "--profile", "zen5-cpu", "--out", str(trend_dir / "points.json"),
             "--render", str(trend_dir)]), 0)
-        site = self.site(trend_dir)
+        points = trend.read_points(trend_dir / "points.json")
+        self.assertEqual(len({point["timestamp"] for point in points if point["suite"] == "cpu/einsum"}), 2)
+        site = self.site(trend_dir, hosted_profiles=("amd-cpu",))
+        for page in ("index.html", "latency/index.html"):
+            html = (site / "hosted/amd-cpu" / page).read_text()
+            self.assertNotIn('<h2>Trend</h2>', html)
+            self.assertNotIn('trend/points.json', html)
 
         throughput = (site / "cpu/index.html").read_text()
         latency = (site / "cpu/latency/index.html").read_text()
