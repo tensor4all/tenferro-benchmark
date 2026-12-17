@@ -46,18 +46,18 @@
     "suite_id": "gpu/structural",
     "target_profile": "nvidia-gpu"
   },
-  "collected_at": "2026-12-12T08:24:47+00:00",
+  "collected_at": "2026-12-17T20:56:58+00:00",
   "files": {
-    "result/nvidia-gpu/gpu/structural.md": "f44b7a446687f2e559f92e1f0921ef10cdbe0c2e39d4797d2eb965d165098855",
-    "result/nvidia-gpu/gpu/structural.summary.json": "e0a538aa05f5328ead9d125fc2b7bce1921bbcc06bdddb1f4cc0a2c33128c2e4"
+    "result/nvidia-gpu/gpu/structural.md": "f6d86fc4126a5850df243a252f1b0c2d408c724c195a3802bfecc045fade162b",
+    "result/nvidia-gpu/gpu/structural.summary.json": "45e7b7b2c38a15cfffce891d3c3f3530aba29f86841d5b0db00482e611e394f1"
   },
   "hardware": {
-    "cpu": "AMD EPYC 9454 48-Core Processor",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
     "gpu": "NVIDIA A100 80GB PCIe",
-    "host": "0f5bbb0879dd"
+    "host": "primerose"
   },
   "schema_version": 1,
   "suite_id": "gpu/structural",
   "target_profile": "nvidia-gpu",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca"
 }

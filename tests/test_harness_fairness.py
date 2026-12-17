@@ -203,18 +203,31 @@ class GpuPermutationAllocationFairnessTests(unittest.TestCase):
         self.assertNotIn("PyTorch CUDA allocating (ms)", reusing)
 
     def test_dashboard_never_pairs_allocating_with_reusing_arms(self) -> None:
-        # Even on the committed pre-refresh summary (no pytorch-cuda-allocating yet),
-        # allocating tenferro arms must NEVER be divided by reusing pytorch-cuda or cutensor.
+        # On the committed summary (now including pytorch-cuda-allocating),
+        # destination-reusing arms pair only with reusing baselines and
+        # allocating arms pair only with pytorch-cuda-allocating.
         doc = json.loads((ROOT / "result/nvidia-gpu/gpu/permutation.summary.json").read_text(encoding="utf-8"))
         ratios = dashboard.suite_ratios(doc, "gpu/permutation")
         self.assertEqual(set(ratios["vs PyTorch"]["arms"]), {"copy_into"})
         self.assertEqual(set(ratios["vs cuTENSOR"]["arms"]), {"copy_into"})
-        self.assertNotIn("vs PyTorch (allocating)", ratios)
+        self.assertEqual(set(ratios["vs PyTorch (allocating)"]["arms"]), {"transpose", "to_contiguous"})
+
+        # Even when pytorch-cuda-allocating is absent (pre-refresh summary),
+        # allocating tenferro arms must NEVER be divided by reusing pytorch-cuda or cutensor.
+        doc_without_alloc = {
+            **doc,
+            "rows": [r for r in doc["rows"] if r["backend"] != "pytorch-cuda-allocating"],
+        }
+        ratios_without_alloc = dashboard.suite_ratios(doc_without_alloc, "gpu/permutation")
+        self.assertEqual(set(ratios_without_alloc["vs PyTorch"]["arms"]), {"copy_into"})
+        self.assertEqual(set(ratios_without_alloc["vs cuTENSOR"]["arms"]), {"copy_into"})
+        self.assertNotIn("vs PyTorch (allocating)", ratios_without_alloc)
 
         # In case_ratio_row (landing chart) and svg_case_chart (suite page),
-        # allocating arms get no ratio against reusing pytorch-cuda.
-        grouped = dashboard.grouped_workloads(doc)
-        by_case = dashboard.case_rows(doc)
+        # allocating arms get no ratio against reusing pytorch-cuda when
+        # pytorch-cuda-allocating is absent.
+        grouped = dashboard.grouped_workloads(doc_without_alloc)
+        by_case = dashboard.case_rows(doc_without_alloc)
         for (case_id, group), rows in grouped.items():
             if case_id == "memcpy_24d_64x2":
                 continue

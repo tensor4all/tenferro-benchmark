@@ -2,12 +2,12 @@
   "schema_version": 1,
   "target_profile": "nvidia-gpu",
   "suite_id": "gpu/fft",
-  "timestamp": "2026-12-12T08:24:47+00:00",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
+  "timestamp": "2026-12-17T20:56:58+00:00",
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca",
   "hardware": {
     "gpu": "NVIDIA A100 80GB PCIe",
-    "cpu": "AMD EPYC 9454 48-Core Processor",
-    "host": "0f5bbb0879dd"
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
+    "host": "primerose"
   },
   "unit": "ms",
   "rows": [
@@ -15,8 +15,8 @@
       "case": "fft_c64_n1048576",
       "group": "fft",
       "backend": "jax-cuda",
-      "median": 0.68125575,
-      "iqr": 0.011935125000000046,
+      "median": 0.585104,
+      "iqr": 0.005843875000000054,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 4
@@ -25,18 +25,18 @@
       "case": "fft_c64_n1048576",
       "group": "fft",
       "backend": "pytorch-cuda",
-      "median": 0.1037515,
-      "iqr": 0.0006780000000000119,
+      "median": 0.100048875,
+      "iqr": 0.00012687499999999852,
       "status": "ok",
       "verified": true,
-      "operations_per_sample": 2
+      "operations_per_sample": 16
     },
     {
       "case": "fft_c64_n1048576",
       "group": "fft",
       "backend": "tenferro-cuda-direct",
-      "median": 0.133079625,
-      "iqr": 0.00047093749999999046,
+      "median": 0.130217375,
+      "iqr": 0.00023784374999999414,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 16
@@ -45,8 +45,8 @@
       "case": "fft_c64_n1048576",
       "group": "fft",
       "backend": "tenferro-cuda-eager",
-      "median": 0.160792,
-      "iqr": 0.00045781249999998774,
+      "median": 0.1599770625,
+      "iqr": 0.0004606562500000244,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 16
@@ -55,8 +55,8 @@
       "case": "ifft_c64_n1048576",
       "group": "ifft",
       "backend": "jax-cuda",
-      "median": 0.744817,
-      "iqr": 0.03131774999999992,
+      "median": 0.60697725,
+      "iqr": 0.012301999999999924,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 4
@@ -65,18 +65,18 @@
       "case": "ifft_c64_n1048576",
       "group": "ifft",
       "backend": "pytorch-cuda",
-      "median": 0.11364175,
-      "iqr": 0.0004273750000000076,
+      "median": 0.1110005,
+      "iqr": 0.00018878125000000578,
       "status": "ok",
       "verified": true,
-      "operations_per_sample": 4
+      "operations_per_sample": 16
     },
     {
       "case": "ifft_c64_n1048576",
       "group": "ifft",
       "backend": "tenferro-cuda-direct",
-      "median": 0.152647375,
-      "iqr": 0.001374375000000011,
+      "median": 0.149211125,
+      "iqr": 0.00043624999999999914,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 8
@@ -85,8 +85,8 @@
       "case": "ifft_c64_n1048576",
       "group": "ifft",
       "backend": "tenferro-cuda-eager",
-      "median": 0.181261625,
-      "iqr": 0.0007019374999999717,
+      "median": 0.17634575,
+      "iqr": 0.000898687499999995,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 8
@@ -95,8 +95,8 @@
       "case": "irfft_c64_n1048576",
       "group": "irfft",
       "backend": "jax-cuda",
-      "median": 0.708239,
-      "iqr": 0.008816375000000098,
+      "median": 0.59701925,
+      "iqr": 0.0033639999999999226,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 4
@@ -105,8 +105,8 @@
       "case": "irfft_c64_n1048576",
       "group": "irfft",
       "backend": "pytorch-cuda",
-      "median": 0.0694258125,
-      "iqr": 9.984375000000878e-05,
+      "median": 0.06983040625,
+      "iqr": 6.8734375000018e-05,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 32
@@ -115,8 +115,8 @@
       "case": "irfft_c64_n1048576",
       "group": "irfft",
       "backend": "tenferro-cuda-direct",
-      "median": 0.09514746875,
-      "iqr": 0.00043157812499999837,
+      "median": 0.09273771875,
+      "iqr": 0.0002623437499999909,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 32
@@ -125,8 +125,8 @@
       "case": "irfft_c64_n1048576",
       "group": "irfft",
       "backend": "tenferro-cuda-eager",
-      "median": 0.11081771875,
-      "iqr": 0.000503125000000007,
+      "median": 0.1094416875,
+      "iqr": 0.0003043906250000117,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 32
@@ -135,8 +135,8 @@
       "case": "rfft_f64_n1048576",
       "group": "rfft",
       "backend": "jax-cuda",
-      "median": 0.69743125,
-      "iqr": 0.017322750000000164,
+      "median": 0.5869215,
+      "iqr": 0.004846499999999976,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 4
@@ -145,8 +145,8 @@
       "case": "rfft_f64_n1048576",
       "group": "rfft",
       "backend": "pytorch-cuda",
-      "median": 0.04999693548387097,
-      "iqr": 9.87096774193591e-05,
+      "median": 0.04984745161290323,
+      "iqr": 7.15967741935497e-05,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 31
@@ -155,8 +155,8 @@
       "case": "rfft_f64_n1048576",
       "group": "rfft",
       "backend": "tenferro-cuda-direct",
-      "median": 0.07834706451612902,
-      "iqr": 0.00024129032258064786,
+      "median": 0.07722025806451613,
+      "iqr": 0.000326758064516125,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 31
@@ -165,8 +165,8 @@
       "case": "rfft_f64_n1048576",
       "group": "rfft",
       "backend": "tenferro-cuda-eager",
-      "median": 0.09393893548387096,
-      "iqr": 0.0005271129032258237,
+      "median": 0.09355625806451612,
+      "iqr": 0.00018451612903226666,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 31

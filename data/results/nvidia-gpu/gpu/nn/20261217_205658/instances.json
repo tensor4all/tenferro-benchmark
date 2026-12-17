@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "suite_id": "gpu/nn",
+  "backends": [
+    "tenferro-cuda-direct",
+    "tenferro-cuda-eager",
+    "tenferro-cuda-trace",
+    "pytorch-cuda",
+    "jax-cuda"
+  ],
+  "cases": [
+    {
+      "id": "sigmoid_f64_n1048576",
+      "op": "sigmoid",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {}
+    },
+    {
+      "id": "silu_f64_n1048576",
+      "op": "silu",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {}
+    },
+    {
+      "id": "softplus_f64_n1048576",
+      "op": "softplus",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "perf_issues": [
+        2530
+      ],
+      "excluded": {}
+    },
+    {
+      "id": "gelu_f64_n1048576",
+      "op": "gelu",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {}
+    },
+    {
+      "id": "gelu_tanh_f64_n1048576",
+      "op": "gelu_tanh",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {}
+    },
+    {
+      "id": "softmax_contiguous_axis_f64_n1048576",
+      "op": "softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "softmax_strided_axis_f64_n1048576",
+      "op": "softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "log_softmax_contiguous_axis_f64_n1048576",
+      "op": "log_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "log_softmax_strided_axis_f64_n1048576",
+      "op": "log_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_softmax_contiguous_axis_f64_n1048576",
+      "op": "masked_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_softmax_strided_axis_f64_n1048576",
+      "op": "masked_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_log_softmax_contiguous_axis_f64_n1048576",
+      "op": "masked_log_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "masked_log_softmax_strided_axis_f64_n1048576",
+      "op": "masked_log_softmax",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "pytorch-cuda": "No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_contiguous_axis_f64_n1048576",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "layer_norm_strided_axis_f64_n1048576",
+      "op": "layer_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {},
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_contiguous_axis_f64_n1048576",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "layout_class": "contiguous_axis",
+      "axis_by_layout": {
+        "col_major": 0,
+        "row_major": 1
+      },
+      "tenferro_reverse_axes": true
+    },
+    {
+      "id": "rms_norm_strided_axis_f64_n1048576",
+      "op": "rms_norm",
+      "dtype": "f64",
+      "n": 1048576,
+      "shape": [
+        1024,
+        1024
+      ],
+      "issue": 155,
+      "excluded": {
+        "jax-cuda": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API.",
+        "jax-cuda-jit": "No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API."
+      },
+      "layout_class": "strided_axis",
+      "axis_by_layout": {
+        "col_major": 1,
+        "row_major": 0
+      },
+      "tenferro_reverse_axes": true
+    }
+  ],
+  "description": "Isolated public APIs and explicit unsupported timing contracts. Issue 155."
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "target_profile": "nvidia-gpu",
+  "suite_id": "gpu/lstsq",
+  "timestamp": "2026-12-17T20:56:58+00:00",
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca",
+  "hardware": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
+    "host": "primerose"
+  },
+  "unit": "ms",
+  "rows": [
+    {
+      "case": "lstsq_tall_f64_s256_rhs8",
+      "group": "lstsq",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public solution-only least-squares API with the same requested outputs; native candidate APIs also return residual/rank/singular-value outputs."
+    },
+    {
+      "case": "lstsq_tall_f64_s256_rhs8",
+      "group": "lstsq",
+      "backend": "pytorch-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public solution-only least-squares API with the same requested outputs; native candidate APIs also return residual/rank/singular-value outputs."
+    },
+    {
+      "case": "lstsq_tall_f64_s256_rhs8",
+      "group": "lstsq",
+      "backend": "tenferro-cuda-direct",
+      "median": 1.6546585,
+      "iqr": 0.008575,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "lstsq_tall_f64_s256_rhs8",
+      "group": "lstsq",
+      "backend": "tenferro-cuda-eager",
+      "median": 1.7437815,
+      "iqr": 0.0039199999999999235,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    }
+  ]
+}

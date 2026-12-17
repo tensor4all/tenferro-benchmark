@@ -1,0 +1,11 @@
+{
+  "phases_seconds": {
+    "rust_build": 0.171,
+    "copy_calibration": 1.659,
+    "fixtures": 1.008,
+    "arm_prepare": 0.135,
+    "normalize_and_summary": 0.11,
+    "report": 0.172
+  },
+  "scope": "wall clock of the stages a suite runs outside its backend processes: fixture preparation, builds, separate verification passes and report generation"
+}
