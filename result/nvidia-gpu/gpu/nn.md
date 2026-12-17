@@ -1,6 +1,6 @@
 # gpu/nn: CUDA public API benchmark
 
-Measured cells: **79**. Unsupported cells: **6**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
+Measured cells: **79**. Unsupported cells: **6**, including **0** numerically verified but timing-excluded cells. Historical cells: **24** (status `superseded`, excluded from the current counts above and listed under Superseded rows). Unsupported and historical cells do not count as measured coverage.
 
 Logical traffic: this run measured a plain device copy of 67108864 bytes at **1422.1 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
@@ -35,16 +35,16 @@ Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis
 | log_softmax_f64_n1048576 | — | 92.765 (0.097) (superseded) | — | — | — | 12.878 (0.025) (superseded) | 38.714 (1.147) (superseded) |
 | log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 91.750 (0.106) | 10 | 268.229 (1.006) | 14 | 13.019 (0.043) | 33.029 (0.242) |
 | log_softmax_strided_axis_f64_n1048576 † | strided_axis | 88.862 (0.101) | 10 | 258.641 (0.486) | 14 | 908.587 (0.466) | 41.272 (0.294) |
-| masked_softmax_f64_n1048576 † | — | 116.282 (0.123) (superseded) | — | — | — | unsupported | 530.866 (11.516) (superseded) |
+| masked_softmax_f64_n1048576 † | — | 116.282 (0.123) (superseded) | — | — | — | unsupported (superseded) | 530.866 (11.516) (superseded) |
 | masked_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 117.907 (0.154) | 10 | 325.976 (0.972) | 15 | unsupported | 398.660 (4.900) |
 | masked_softmax_strided_axis_f64_n1048576 † | strided_axis | 114.895 (0.142) | 10 | 313.389 (0.549) | 15 | unsupported | 492.222 (3.200) |
-| masked_log_softmax_f64_n1048576 | — | 114.346 (0.149) (superseded) | — | — | — | unsupported | 39.287 (1.342) (superseded) |
+| masked_log_softmax_f64_n1048576 | — | 114.346 (0.149) (superseded) | — | — | — | unsupported (superseded) | 39.287 (1.342) (superseded) |
 | masked_log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 115.995 (0.103) | 11 | 329.086 (1.204) | 16 | unsupported | 34.428 (6.003) |
 | masked_log_softmax_strided_axis_f64_n1048576 † | strided_axis | 112.834 (0.082) | 11 | 316.593 (0.459) | 16 | unsupported | 51.901 (0.091) |
 | layer_norm_f64_n1048576 | — | 87.836 (0.101) (superseded) | — | — | — | 30.616 (0.047) (superseded) | 103.348 (4.837) (superseded) |
 | layer_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 81.684 (0.186) | 10 | 273.509 (0.791) | 15 | 30.770 (0.048) | 65.229 (5.437) |
 | layer_norm_strided_axis_f64_n1048576 † | strided_axis | 81.066 (0.045) | 10 | 263.256 (0.596) | 15 | 47.979 (0.070) | 67.203 (0.243) |
-| rms_norm_f64_n1048576 | — | 48.772 (0.076) (superseded) | — | — | — | 30.500 (0.063) (superseded) | unsupported |
+| rms_norm_f64_n1048576 | — | 48.772 (0.076) (superseded) | — | — | — | 30.500 (0.063) (superseded) | unsupported (superseded) |
 | rms_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 43.502 (0.045) | 6 | 153.226 (2.551) | 9 | 30.761 (0.056) | unsupported |
 | rms_norm_strided_axis_f64_n1048576 † | strided_axis | 44.342 (0.069) | 6 | 152.739 (0.682) | 9 | 47.831 (0.065) | unsupported |
 
