@@ -56,8 +56,12 @@ cells timed two forward passes; the 256x256 4T `grad_sum_svd_s_vjp` and `grad_su
 read as a ~1.95x slowdown that a single-pass re-measurement does not reproduce (tenferro-benchmark
 #517). Through `benchmarks/cell-corrections.yaml`, `grad_sum_svd_s_vjp` is withdrawn (not
 distinguishable from the 2026-11-12 cell) and `grad_sum_eigh_vjp` prints its single-pass
-re-measurement. The other eager JVP/VJP cells of those runs carry the same second forward and were
-not re-measured; re-collecting them is a separate task.
+re-measurement. The other eager JVP/VJP cells of those runs carry the same second forward.
+They are historical: the maintained `evo2-zen5-16c` baseline recorded on 2026-12-12 at pin
+`d87a554b` re-collected all 240 `cpu/linalg_jvp_vjp` cells (10 cases x 8 sizes x 1/4/8T)
+with the corrected `eager_session_policy`, and `#612` pinned that one-forward harness across
+the full 80-cell registration grid; read the maintained evo2 page instead of those old
+zen5-cpu eager JVP/VJP rows.
 
 The eager call also carries the AD preparation it performs itself (the eager VJP caches its prepared
 derivative, the eager JVP re-prepares per call), because the public eager API exposes no separate
