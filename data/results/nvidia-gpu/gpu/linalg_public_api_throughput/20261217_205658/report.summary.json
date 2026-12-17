@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "target_profile": "nvidia-gpu",
+  "suite_id": "gpu/linalg_public_api_throughput",
+  "timestamp": "2026-12-17T20:56:58+00:00",
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca",
+  "hardware": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
+    "host": "primerose"
+  },
+  "unit": "ms",
+  "rows": [
+    {
+      "case": "cholesky_f64_512x512",
+      "group": "cholesky",
+      "backend": "jax-cuda",
+      "median": 0.29996975,
+      "iqr": 0.0014525624999999764,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 8
+    },
+    {
+      "case": "cholesky_f64_512x512",
+      "group": "cholesky",
+      "backend": "pytorch-cuda",
+      "median": 0.3227455,
+      "iqr": 0.0009082499999999993,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 8
+    },
+    {
+      "case": "cholesky_f64_512x512",
+      "group": "cholesky",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.32013675,
+      "iqr": 0.0017256875000000171,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 8
+    },
+    {
+      "case": "cholesky_f64_512x512",
+      "group": "cholesky",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.3392585,
+      "iqr": 0.0013050624999999538,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 8
+    },
+    {
+      "case": "det_f64_512x512",
+      "group": "det",
+      "backend": "jax-cuda",
+      "median": 1.3764145,
+      "iqr": 0.01325299999999996,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "det_f64_512x512",
+      "group": "det",
+      "backend": "pytorch-cuda",
+      "median": 1.3088825,
+      "iqr": 0.0037402499999998895,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "det_f64_512x512",
+      "group": "det",
+      "backend": "tenferro-cuda-direct",
+      "median": 1.5830915,
+      "iqr": 0.006702500000000056,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "det_f64_512x512",
+      "group": "det",
+      "backend": "tenferro-cuda-eager",
+      "median": 1.594702,
+      "iqr": 0.004429750000000343,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "eigvalsh_f64_512x512",
+      "group": "eigvalsh",
+      "backend": "jax-cuda",
+      "median": 6.058817,
+      "iqr": 0.054686000000000234,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "eigvalsh_f64_512x512",
+      "group": "eigvalsh",
+      "backend": "pytorch-cuda",
+      "median": 5.599651,
+      "iqr": 0.012675500000000284,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "eigvalsh_f64_512x512",
+      "group": "eigvalsh",
+      "backend": "tenferro-cuda-direct",
+      "median": 5.558731,
+      "iqr": 0.00856549999999956,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "eigvalsh_f64_512x512",
+      "group": "eigvalsh",
+      "backend": "tenferro-cuda-eager",
+      "median": 5.581641,
+      "iqr": 0.006320499999999285,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "householder_append_default_f64_512x256",
+      "group": "householder_append",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted."
+    },
+    {
+      "case": "householder_append_default_f64_512x256",
+      "group": "householder_append",
+      "backend": "pytorch-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted."
+    },
+    {
+      "case": "householder_append_default_f64_512x256",
+      "group": "householder_append",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.7679475,
+      "iqr": 0.0030575000000000463,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "householder_append_default_f64_512x256",
+      "group": "householder_append",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.8126215,
+      "iqr": 0.002247499999999958,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "householder_from_factors_default_f64_512x256",
+      "group": "householder_from_factors",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted."
+    },
+    {
+      "case": "householder_from_factors_default_f64_512x256",
+      "group": "householder_from_factors",
+      "backend": "pytorch-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted."
+    },
+    {
+      "case": "householder_from_factors_default_f64_512x256",
+      "group": "householder_from_factors",
+      "backend": "tenferro-cuda-direct",
+      "median": 1.4934885,
+      "iqr": 0.01676549999999999,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "householder_from_factors_default_f64_512x256",
+      "group": "householder_from_factors",
+      "backend": "tenferro-cuda-eager",
+      "median": 1.5446105,
+      "iqr": 0.006572750000000127,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "householder_q_columns_prefix_f64_512x256",
+      "group": "householder_q_columns",
+      "backend": "jax-cuda",
+      "median": 0.10845290625,
+      "iqr": 0.00034767187500001073,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "householder_q_columns_prefix_f64_512x256",
+      "group": "householder_q_columns",
+      "backend": "pytorch-cuda",
+      "median": 0.060810875,
+      "iqr": 0.00012711718750000461,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "householder_q_columns_prefix_f64_512x256",
+      "group": "householder_q_columns",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.151303,
+      "iqr": 0.0001275000000000026,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "householder_q_columns_prefix_f64_512x256",
+      "group": "householder_q_columns",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.1556431875,
+      "iqr": 0.0004819062499999971,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "householder_qr_tall_f64_512x256",
+      "group": "householder_qr",
+      "backend": "jax-cuda",
+      "median": 1.393875,
+      "iqr": 0.0217480000000001,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "householder_qr_tall_f64_512x256",
+      "group": "householder_qr",
+      "backend": "pytorch-cuda",
+      "median": 1.332588,
+      "iqr": 0.003494749999999991,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "householder_qr_tall_f64_512x256",
+      "group": "householder_qr",
+      "backend": "tenferro-cuda-direct",
+      "median": 1.356674,
+      "iqr": 0.003090250000000072,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "householder_qr_tall_f64_512x256",
+      "group": "householder_qr",
+      "backend": "tenferro-cuda-eager",
+      "median": 1.3987855,
+      "iqr": 0.00738525000000001,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "householder_r_default_f64_512x256",
+      "group": "householder_r",
+      "backend": "jax-cuda",
+      "median": 0.033877671875,
+      "iqr": 0.0011381640625000022,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "householder_r_default_f64_512x256",
+      "group": "householder_r",
+      "backend": "pytorch-cuda",
+      "median": 0.0046343671875,
+      "iqr": 1.0425781250000127e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "householder_r_default_f64_512x256",
+      "group": "householder_r",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0142545234375,
+      "iqr": 3.374609375000025e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "householder_r_default_f64_512x256",
+      "group": "householder_r",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.018875296875,
+      "iqr": 0.00011938281249999905,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "inv_f64_512x512",
+      "group": "inv",
+      "backend": "jax-cuda",
+      "median": 1.83972,
+      "iqr": 0.00841499999999984,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "inv_f64_512x512",
+      "group": "inv",
+      "backend": "pytorch-cuda",
+      "median": 1.785448,
+      "iqr": 0.0041202500000001585,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "inv_f64_512x512",
+      "group": "inv",
+      "backend": "tenferro-cuda-direct",
+      "median": 1.898127,
+      "iqr": 0.003022999999999998,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "inv_f64_512x512",
+      "group": "inv",
+      "backend": "tenferro-cuda-eager",
+      "median": 1.9282575,
+      "iqr": 0.004812749999999921,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 2
+    },
+    {
+      "case": "lu_tall_f64_s256",
+      "group": "lu",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public API returns the matching P/L/U/parity contract; three-output LU plus parity computation is a different operation."
+    },
+    {
+      "case": "lu_tall_f64_s256",
+      "group": "lu",
+      "backend": "pytorch-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single public API returns the matching P/L/U/parity contract; three-output LU plus parity computation is a different operation."
+    },
+    {
+      "case": "lu_tall_f64_s256",
+      "group": "lu",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.79533325,
+      "iqr": 0.00173737499999993,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "lu_tall_f64_s256",
+      "group": "lu",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.81474625,
+      "iqr": 0.0014012500000000205,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "norm_f64_512x512",
+      "group": "norm",
+      "backend": "jax-cuda",
+      "median": 0.038038578125,
+      "iqr": 0.000811515624999995,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "norm_f64_512x512",
+      "group": "norm",
+      "backend": "pytorch-cuda",
+      "median": 0.00928162890625,
+      "iqr": 1.048828125000019e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "norm_f64_512x512",
+      "group": "norm",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.014902671875,
+      "iqr": 1.3535156249999333e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "norm_f64_512x512",
+      "group": "norm",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01523241015625,
+      "iqr": 1.6542968749999956e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "pinv_f64_512x512",
+      "group": "pinv",
+      "backend": "jax-cuda",
+      "median": 78.017175,
+      "iqr": 0.024699999999995725,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "pinv_f64_512x512",
+      "group": "pinv",
+      "backend": "pytorch-cuda",
+      "median": 84.525516,
+      "iqr": 0.03264600000001394,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "pinv_f64_512x512",
+      "group": "pinv",
+      "backend": "tenferro-cuda-direct",
+      "median": 77.788357,
+      "iqr": 0.0362764999999996,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "pinv_f64_512x512",
+      "group": "pinv",
+      "backend": "tenferro-cuda-eager",
+      "median": 78.162689,
+      "iqr": 0.021786000000005856,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "slogdet_positive_f64_256x256",
+      "group": "slogdet",
+      "backend": "jax-cuda",
+      "median": 0.57186875,
+      "iqr": 0.0017763750000000522,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "slogdet_positive_f64_256x256",
+      "group": "slogdet",
+      "backend": "pytorch-cuda",
+      "median": 0.566846,
+      "iqr": 0.0010387500000000882,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "slogdet_positive_f64_256x256",
+      "group": "slogdet",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.6494535,
+      "iqr": 0.001778999999999975,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "slogdet_positive_f64_256x256",
+      "group": "slogdet",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.6661115,
+      "iqr": 0.002412375000000022,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "svd_full_tall_f64_512x256",
+      "group": "svd_full",
+      "backend": "jax-cuda",
+      "median": 19.569886,
+      "iqr": 0.04877050000000338,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "svd_full_tall_f64_512x256",
+      "group": "svd_full",
+      "backend": "pytorch-cuda",
+      "median": 19.818754,
+      "iqr": 0.010159999999999059,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "svd_full_tall_f64_512x256",
+      "group": "svd_full",
+      "backend": "tenferro-cuda-direct",
+      "median": 19.530085,
+      "iqr": 0.010684999999998723,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "svd_full_tall_f64_512x256",
+      "group": "svd_full",
+      "backend": "tenferro-cuda-eager",
+      "median": 19.68583,
+      "iqr": 0.012235499999999178,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "svdvals_f64_512x512",
+      "group": "svdvals",
+      "backend": "jax-cuda",
+      "median": 77.692205,
+      "iqr": 0.016895499999989738,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "svdvals_f64_512x512",
+      "group": "svdvals",
+      "backend": "pytorch-cuda",
+      "median": 84.33806,
+      "iqr": 0.020915499999986764,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "svdvals_f64_512x512",
+      "group": "svdvals",
+      "backend": "tenferro-cuda-direct",
+      "median": 77.449787,
+      "iqr": 0.016950500000007196,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "svdvals_f64_512x512",
+      "group": "svdvals",
+      "backend": "tenferro-cuda-eager",
+      "median": 77.883151,
+      "iqr": 0.017605499999987728,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "triangular_solve_f64_512x512",
+      "group": "triangular_solve",
+      "backend": "jax-cuda",
+      "median": 0.216340125,
+      "iqr": 0.004987656250000028,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "triangular_solve_f64_512x512",
+      "group": "triangular_solve",
+      "backend": "pytorch-cuda",
+      "median": 0.307305,
+      "iqr": 0.00013187500000000352,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 8
+    },
+    {
+      "case": "triangular_solve_f64_512x512",
+      "group": "triangular_solve",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.1944931875,
+      "iqr": 0.000521875000000005,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "triangular_solve_f64_512x512",
+      "group": "triangular_solve",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.2102230625,
+      "iqr": 0.00029562499999996605,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    }
+  ]
+}

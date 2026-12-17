@@ -68,18 +68,18 @@
     "suite_id": "gpu/reuse_contraction",
     "target_profile": "nvidia-gpu"
   },
-  "collected_at": "2026-12-12T08:24:47+00:00",
+  "collected_at": "2026-12-17T20:56:58+00:00",
   "files": {
-    "result/nvidia-gpu/gpu/reuse_contraction.md": "efa34e124c21e718a6706f1d3dfdae28fde84d82e15bc46279b2eb0e127f9cdf",
-    "result/nvidia-gpu/gpu/reuse_contraction.summary.json": "d194c2bfe6d43f7517156abe90ba922de7f1b30bdb48723dab4ca5e0b266edec"
+    "result/nvidia-gpu/gpu/reuse_contraction.md": "2bc0edc7252fae4e8a851a20aec5c2b72b55adf3c5f573a51149d05fcced75d3",
+    "result/nvidia-gpu/gpu/reuse_contraction.summary.json": "01f37fbbdc66704ddf637261c2a1bd393c56e103d0cf10ff7f2db416d3769496"
   },
   "hardware": {
-    "cpu": "AMD EPYC 9454 48-Core Processor",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
     "gpu": "NVIDIA A100 80GB PCIe",
-    "host": "0f5bbb0879dd"
+    "host": "primerose"
   },
   "schema_version": 1,
   "suite_id": "gpu/reuse_contraction",
   "target_profile": "nvidia-gpu",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca"
 }

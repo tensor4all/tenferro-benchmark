@@ -1,72 +1,62 @@
 {
-  "case_outcomes": {
-    "failed": {
-      "cases": [],
-      "count": 0
+  "campaign": {
+    "case_outcomes": {
+      "failed": {
+        "cases": [],
+        "count": 0
+      },
+      "skipped": {
+        "cases": [],
+        "count": 0
+      },
+      "unsupported": {
+        "cases": [
+          "householder_append_default_f64_512x256",
+          "householder_from_factors_default_f64_512x256",
+          "lu_tall_f64_s256"
+        ],
+        "count": 3
+      }
     },
-    "skipped": {
-      "cases": [],
-      "count": 0
+    "collected_at": "2026-12-12T08:24:47+00:00",
+    "harness_commit": "28607cc2770db1f0a48a5a739e9d03b74038b08e",
+    "missing_suites": [],
+    "schema_version": 1,
+    "source": {
+      "artifact_id": 16607374503,
+      "artifact_kind": "results",
+      "artifact_name": "runpod-gpu-benchmark-48950685425-attempt1",
+      "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/48950685425/artifacts/16607374503",
+      "conclusion": "success",
+      "created_at": "2026-12-12T08:37:58Z",
+      "digest": "sha256:7e306df32608aaa875e2bab2583d16fba57801d32bb351e9c0d7c289cba81f4c",
+      "event": "schedule",
+      "expires_at": "2027-03-12T08:09:07Z",
+      "head_branch": "main",
+      "head_sha": "28607cc2770db1f0a48a5a739e9d03b74038b08e",
+      "repository": "tensor4all/tenferro-benchmark",
+      "run_attempt": 1,
+      "run_id": 48950685425,
+      "run_started_at": "2026-12-12T08:09:07Z",
+      "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/48950685425",
+      "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
     },
-    "unsupported": {
-      "cases": [
-        "householder_append_default_f64_512x256",
-        "householder_from_factors_default_f64_512x256",
-        "lu_tall_f64_s256"
-      ],
-      "count": 3
-    }
+    "status": "partial",
+    "suite_id": "gpu/linalg_public_api_throughput",
+    "target_profile": "nvidia-gpu"
   },
-  "collected_at": "2026-12-12T08:24:47+00:00",
+  "collected_at": "2026-12-17T20:56:58+00:00",
   "files": {
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/arms/jax-cuda.json": "ced8f49487065d4d043b48770f2bdfb8b9173d9b8fbc535e8132620147475cb9",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/arms/pytorch-cuda.json": "db571d3f613be759e1f342aabf6db4ced2a05ccafd6ebfc7d1c4e6880b0f6dc5",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/arms/tenferro-cuda-direct.json": "33b70fcf3dce4939655ce1de4dae80f8c75fe9aaea223d60164bb255baa69c8b",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/arms/tenferro-cuda-eager.json": "bccce0d125be37255854eb7e1b6014310c79cfc0a15c6b58eb09d0da7d0096ba",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/instances.json": "2496f9bd280a6b4dde13731a6ae967c3d9d54ddd33ced6fd280343c96362d6db",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/jax-cuda.jsonl": "d6ab07fcdf4389e4ce03c57e7553decef482305afaf6d85d8c290764a94804d6",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/pytorch-cuda.jsonl": "410d3faa631379b59068da4438f4754584635778f125d8629905c0b82bd8d50c",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/records.jsonl": "4e099c048f07e811cedbc0ae93c820171004285811314543808a0772839a2126",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/report.md": "b83190ca7096da24e14d6adddd55624fe495877673ac3b1f57ddafb59656f9bd",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/report.summary.json": "eea6199ca07e2495618888e9500e34b4772944c5ade54d1a2589c1419752eeb1",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/run.yaml": "c18a0853c9c8c351778ad5b1a832ebe426eb5a3ea0c47f65acf9a216d54d90e5",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/tenferro-cuda-direct.jsonl": "fea3c6b95cd0324d7d32743d3e8809aef7fb709c0a9fe228af3da7ed019b0ca1",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/tenferro-cuda-eager.jsonl": "8edd124b9a806935434f71b8ab88edff6d24e831f4c64e4a2996307732f23658",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/wall_backends.jsonl": "48eb994a405cebeb0e1586ec205462abc48755535c1442993ff916d86de6c4d9",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/wall_command.json": "fe2b72a6a80711198d09b42dec51b2dfdc81522f12cb123829eebc6087b1d26c",
-    "data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261212_082447/wall_phases.json": "4ea864546aca0ab2b9034744ea53e2e78d887031817703c528fa4c08f2c46fb2",
-    "result/nvidia-gpu/gpu/linalg_public_api_throughput.md": "b83190ca7096da24e14d6adddd55624fe495877673ac3b1f57ddafb59656f9bd",
-    "result/nvidia-gpu/gpu/linalg_public_api_throughput.summary.json": "eea6199ca07e2495618888e9500e34b4772944c5ade54d1a2589c1419752eeb1"
+    "result/nvidia-gpu/gpu/linalg_public_api_throughput.md": "ccba88b83018b0d10c8cdb9d525988e311ee74d2ce37551e864625f7a7b2ac8a",
+    "result/nvidia-gpu/gpu/linalg_public_api_throughput.summary.json": "965f8ba7adaf5a57b10c4cf7dfdcb3ca1c68052649ba7793c179584c0a9cfa1e"
   },
   "hardware": {
-    "cpu": "AMD EPYC 9454 48-Core Processor",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
     "gpu": "NVIDIA A100 80GB PCIe",
-    "host": "0f5bbb0879dd"
+    "host": "primerose"
   },
-  "harness_commit": "28607cc2770db1f0a48a5a739e9d03b74038b08e",
-  "missing_suites": [],
   "schema_version": 1,
-  "source": {
-    "artifact_id": 16607374503,
-    "artifact_kind": "results",
-    "artifact_name": "runpod-gpu-benchmark-48950685425-attempt1",
-    "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/48950685425/artifacts/16607374503",
-    "conclusion": "success",
-    "created_at": "2026-12-12T08:37:58Z",
-    "digest": "sha256:7e306df32608aaa875e2bab2583d16fba57801d32bb351e9c0d7c289cba81f4c",
-    "event": "schedule",
-    "expires_at": "2027-03-12T08:09:07Z",
-    "head_branch": "main",
-    "head_sha": "28607cc2770db1f0a48a5a739e9d03b74038b08e",
-    "repository": "tensor4all/tenferro-benchmark",
-    "run_attempt": 1,
-    "run_id": 48950685425,
-    "run_started_at": "2026-12-12T08:09:07Z",
-    "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/48950685425",
-    "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
-  },
-  "status": "partial",
   "suite_id": "gpu/linalg_public_api_throughput",
   "target_profile": "nvidia-gpu",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca"
 }

@@ -1,84 +1,64 @@
 {
-  "case_outcomes": {
-    "failed": {
-      "cases": [],
-      "count": 0
+  "campaign": {
+    "case_outcomes": {
+      "failed": {
+        "cases": [],
+        "count": 0
+      },
+      "skipped": {
+        "cases": [],
+        "count": 0
+      },
+      "unsupported": {
+        "cases": [
+          "masked_log_softmax_contiguous_axis_f64_n1048576",
+          "masked_log_softmax_strided_axis_f64_n1048576",
+          "masked_softmax_contiguous_axis_f64_n1048576",
+          "masked_softmax_strided_axis_f64_n1048576",
+          "rms_norm_contiguous_axis_f64_n1048576",
+          "rms_norm_strided_axis_f64_n1048576"
+        ],
+        "count": 6
+      }
     },
-    "skipped": {
-      "cases": [],
-      "count": 0
+    "collected_at": "2026-12-15T22:09:47+00:00",
+    "harness_commit": "1e8ad9484e7899be658f10438e27ca3775d0f338",
+    "missing_suites": [],
+    "schema_version": 1,
+    "source": {
+      "artifact_id": 16937303296,
+      "artifact_kind": "results",
+      "artifact_name": "runpod-gpu-benchmark-49656676094-attempt1",
+      "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/49656676094/artifacts/16937303296",
+      "conclusion": "success",
+      "created_at": "2026-12-15T22:18:28Z",
+      "digest": "sha256:d515fcc906dd228b6d8cc4c8c808a545f5b56b0110d2391d1bad79caae95a4c0",
+      "event": "workflow_dispatch",
+      "expires_at": "2027-03-15T21:53:14Z",
+      "head_branch": "feat/nn-trace-arm-launches",
+      "head_sha": "1e8ad9484e7899be658f10438e27ca3775d0f338",
+      "repository": "tensor4all/tenferro-benchmark",
+      "run_attempt": 1,
+      "run_id": 49656676094,
+      "run_started_at": "2026-12-15T21:53:13Z",
+      "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/49656676094",
+      "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
     },
-    "unsupported": {
-      "cases": [
-        "masked_log_softmax_contiguous_axis_f64_n1048576",
-        "masked_log_softmax_strided_axis_f64_n1048576",
-        "masked_softmax_contiguous_axis_f64_n1048576",
-        "masked_softmax_strided_axis_f64_n1048576",
-        "rms_norm_contiguous_axis_f64_n1048576",
-        "rms_norm_strided_axis_f64_n1048576"
-      ],
-      "count": 6
-    }
+    "status": "partial",
+    "suite_id": "gpu/nn",
+    "target_profile": "nvidia-gpu"
   },
-  "collected_at": "2026-12-15T22:09:47+00:00",
+  "collected_at": "2026-12-17T20:56:58+00:00",
   "files": {
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/arms/jax-cuda.json": "d3d9c2c8f11ef7d3bb3e1522d39716b7e9737bc7f080b54b4d8ccb7b2c292078",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/arms/pytorch-cuda.json": "39e96818fc060dbca142da285fb161062b0ff11b59627f43c7edb4ab7e94eba2",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/arms/tenferro-cuda-direct.json": "845abae20809ff5ed135e34e77c9010a9b1912f4cfe23f9e56599dfd76322f8c",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/arms/tenferro-cuda-eager.json": "10cd8697a424ab7b33762e55dc4f67c63687ef66271dd6ca9aded48d94472202",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/arms/tenferro-cuda-trace.json": "d0178fcf19879f9108e679c2e20ef44d808f5fdd061835fffbb1dcef3ad82e0e",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/instances.json": "5180530c1a6f8319cec8f608b9bc270bedd8dc57d46bd24085f6890d9e15faaf",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/jax-cuda.jsonl": "b0b8a1dbd93fa035837d0604bec71908f28e7f52a65cc28f4b7024796b8eff15",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/pytorch-cuda.jsonl": "eceadb56a71cd1cc0bd29061e6cbeff4f31ababfb3903659356a9caeaf689f93",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/records.jsonl": "c0a3d85201376ad07ccc9157ae2dfd48568f831da4b9aa05275b0ebe7150e125",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/report.md": "5e68a7baaecb37bed8e1bc76adbdc831c9b22ffb4fa181e560da860143327377",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/report.summary.json": "1d3be4458454e35eb47a3dc601455e1804e19d9f9acb192d1c20d9bdf43cc473",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/run.yaml": "276997d445384568896a82deb84add4978952bf1ec741497ca09e657bac8b397",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/tenferro-cuda-direct.jsonl": "94fa9dc751ab9098aec7bbfc0bf22f07a6ca799df1cdb4ccfbae5af2e486cd31",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/tenferro-cuda-eager.jsonl": "5e3c631765dc527c092a92b37977d958e31d841b1f937885498807ef59a378eb",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/tenferro-cuda-trace.jsonl": "9b8576b4bb819d836dc722b5ea55bc89e7225ee0d7aabde990586f585f45541b",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/wall_backends.jsonl": "089e166b0ce899c25d5837feccfa6ce4f867b77b8ebeb165f0bb5879e2ce7d3b",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/wall_command.json": "151616764537e4bc98a4a63651cfb427a55410d8e588ecae1da61c795778f7c7",
-    "data/results/nvidia-gpu/gpu/nn/20261215_220947/wall_phases.json": "c23fb91ccd38c9a837b9c71d6f7fff8d2baa1fe89c447dccf2ed747c6b2c32a7",
-    "result/nvidia-gpu/gpu/nn.md": "ef603ba01b18437931eed0ffb2b0b035d03dbcb631048bb54d978509fdc792a4",
-    "result/nvidia-gpu/gpu/nn.summary.json": "2ae2c0c5ed3957be6eab0860d3fa9e437e5d4eac043fad6c71b98f2c37828d3e"
+    "result/nvidia-gpu/gpu/nn.md": "49d83eee528e87845f6f25349d1a0f5739d517acf48ffa00359fe4dffc7285ce",
+    "result/nvidia-gpu/gpu/nn.summary.json": "00f25f4a16db94a74b63c49416f02b5c011a07292a935a08e2278e9f99e9f9a9"
   },
   "hardware": {
-    "cpu": "AMD EPYC 9554 64-Core Processor",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
     "gpu": "NVIDIA A100 80GB PCIe",
-    "host": "b0d1d14f6a95"
-  },
-  "harness_commit": "1e8ad9484e7899be658f10438e27ca3775d0f338",
-  "harness_commit_note": "harness_commit is the verified source run head SHA per docs/result-ingestion.md; RunPod run 49656676094 was dispatched from 1e8ad9484e7899be658f10438e27ca3775d0f338. The accepted result files were committed afterwards at ce2710eb37841ba440a44f14976d00f611db41c8. The `files` digests were re-verified in the tree that carries this note: every one matches, so the published page and summary are still the run's own output. Between 1e8ad94 and that tree, the only change under the run's own inputs is comment text in `benchmarks/gpu/manifests/routine.yaml`; `src/bin/benchmark_gpu_public_api*`, `scripts/format_gpu_public_api_results.py` and `scripts/run_gpu_public_api.sh` are unchanged, so the collector and formatter that produced these files are the recorded ones.",
-  "missing_suites": [],
-  "pin_recorded_gate": {
-    "command": "uv run campaign-check-pin-recorded --pin pins/tenferro-rs.rev --evidence 'result/*/*/*.summary.json' --commit-field tenferro_commit",
-    "output": "every pin has a current recording, and the newest publication is at the pins",
-    "pin": "6ce8cc43bf5d78624d900c767fea7bc15be56bca",
-    "status": "ok"
+    "host": "primerose"
   },
   "schema_version": 1,
-  "source": {
-    "artifact_id": 16937303296,
-    "artifact_kind": "results",
-    "artifact_name": "runpod-gpu-benchmark-49656676094-attempt1",
-    "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/49656676094/artifacts/16937303296",
-    "conclusion": "success",
-    "created_at": "2026-12-15T22:18:28Z",
-    "digest": "sha256:d515fcc906dd228b6d8cc4c8c808a545f5b56b0110d2391d1bad79caae95a4c0",
-    "event": "workflow_dispatch",
-    "expires_at": "2027-03-15T21:53:14Z",
-    "head_branch": "feat/nn-trace-arm-launches",
-    "head_sha": "1e8ad9484e7899be658f10438e27ca3775d0f338",
-    "repository": "tensor4all/tenferro-benchmark",
-    "run_attempt": 1,
-    "run_id": 49656676094,
-    "run_started_at": "2026-12-15T21:53:13Z",
-    "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/49656676094",
-    "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
-  },
-  "status": "partial",
-  "status_basis": "partial: 6 declared unsupported cases, 0 failed, 0 skipped, 0 missing suites; source workflow conclusion success",
   "suite_id": "gpu/nn",
   "target_profile": "nvidia-gpu",
   "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca"
