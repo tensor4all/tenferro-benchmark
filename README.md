@@ -15,7 +15,8 @@ The canonical published CPU and GPU profiles are **`evo2-zen5-16c`** (AMD Ryzen 
 (NVIDIA A100). The automated GitHub-hosted CPU workflows (`benchmark-nightly-linux-cpu`
 -> **`amd-cpu`**, `benchmark-nightly-mac-cpu` -> **`mac-cpu`**) are published on
 GitHub Pages in a separate **"GitHub-hosted runners (reference only)"** section
-(`hosted/amd-cpu/` and `hosted/mac-cpu/`) and are kept separate from the canonical
+(overview and latency overview pages under `hosted/<profile>/`, suite pages under
+`<profile>/cpu/`) and are kept separate from the canonical
 dedicated-hardware pages and this README table. **`ryzen-9955hx-cpu`** (AMD Ryzen 9
 9955HX, pinned 1/4/8-thread rows; [docs/9955hx-cpu.md](docs/9955hx-cpu.md)) is kept
 under [`result/ryzen-9955hx-cpu/`](result/ryzen-9955hx-cpu/) as a manual reference
