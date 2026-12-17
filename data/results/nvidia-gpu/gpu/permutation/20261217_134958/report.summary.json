@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "target_profile": "nvidia-gpu",
+  "suite_id": "gpu/permutation",
+  "timestamp": "2026-12-17T13:49:58+00:00",
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca",
+  "hardware": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
+    "host": "primerose"
+  },
+  "unit": "ms",
+  "rows": [
+    {
+      "case": "cyclic_18d_3",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 6.159903000000001,
+      "iqr": 0.2628579999999996,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "cyclic_18d_3",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 7.352531887590885,
+      "iqr": 0.004959292709827423,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "cyclic_18d_3",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 7.357602007687092,
+      "iqr": 0.008561648428440094,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "cyclic_18d_3",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 9.792743,
+      "iqr": 0.000560000000000116,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "cyclic_18d_3",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 9.789442000000001,
+      "iqr": 0.0005489999999994666,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "cyclic_18d_3",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 9.789222,
+      "iqr": 0.0007210000000004158,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "memcpy_24d_64x2",
+      "group": "permutation",
+      "backend": "memcpy-d2d",
+      "median": 5.136149004101753,
+      "iqr": 0.004759989678859711,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_18d_3",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 8.612003999999999,
+      "iqr": 0.09530299999999947,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_18d_3",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 33.1965321674943,
+      "iqr": 0.005519948899745941,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_18d_3",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 33.19877292960882,
+      "iqr": 0.009189359843730927,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_18d_3",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 8.619043999999999,
+      "iqr": 0.24291799999999952,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_18d_3",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 10.238176999999999,
+      "iqr": 0.00790100000000038,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_18d_3",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 10.154884,
+      "iqr": 0.1016629999999985,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_23d_128x2",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 7.553879,
+      "iqr": 0.0005299999999994753,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_23d_128x2",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 45.67347466945648,
+      "iqr": 0.009111128747463226,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_23d_128x2",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 45.678284019231796,
+      "iqr": 0.007080845534801483,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_23d_128x2",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 7.561598999999999,
+      "iqr": 0.001280000000000392,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_23d_128x2",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 9.934757000000001,
+      "iqr": 0.003959999999999297,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "reverse_23d_128x2",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 9.959288,
+      "iqr": 0.008450000000001623,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "rotation_6d_64_32_32_32_16_16",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 5.336075,
+      "iqr": 0.00804999999999989,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "rotation_6d_64_32_32_32_16_16",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 5.929284729063511,
+      "iqr": 0.01080147922039032,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "rotation_6d_64_32_32_32_16_16",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 5.935114808380604,
+      "iqr": 0.009540468454360962,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "rotation_6d_64_32_32_32_16_16",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 7.184547,
+      "iqr": 0.15869399999999967,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "rotation_6d_64_32_32_32_16_16",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 7.191427,
+      "iqr": 0.006850000000000023,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "rotation_6d_64_32_32_32_16_16",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 7.185687,
+      "iqr": 0.18449600000000022,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_contiguous_same_perm_gpu",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 5.5111609999999995,
+      "iqr": 0.14780499999999996,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_contiguous_same_perm_gpu",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 5.257823504507542,
+      "iqr": 0.00360049307346344,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_contiguous_same_perm_gpu",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 5.257993936538696,
+      "iqr": 0.004019588232040405,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_contiguous_same_perm_gpu",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 6.08866,
+      "iqr": 0.08859200000000023,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_contiguous_same_perm_gpu",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 6.1325709999999996,
+      "iqr": 0.036582000000000114,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_contiguous_same_perm_gpu",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 6.0699,
+      "iqr": 0.08394199999999952,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_scattered_to_colmajor_gpu",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 5.5126919999999995,
+      "iqr": 0.09904400000000013,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_scattered_to_colmajor_gpu",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 5.39780780673027,
+      "iqr": 0.008050352334976196,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_scattered_to_colmajor_gpu",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 5.399228073656559,
+      "iqr": 0.004959292709827423,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "tn_light_415_24d_scattered_to_colmajor_gpu",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 7.605791,
+      "iqr": 0.0003399999999995629,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_2d_32768_16384",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 5.518351,
+      "iqr": 0.01593199999999939,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_2d_32768_16384",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 20.758993923664093,
+      "iqr": 0.0027203932404518127,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_2d_32768_16384",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 20.76268382370472,
+      "iqr": 0.003659166395664215,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_2d_32768_16384",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 5.5683929999999995,
+      "iqr": 0.0048000000000003595,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_2d_32768_16384",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 5.5698739999999995,
+      "iqr": 0.008248999999999285,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_2d_32768_16384",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 5.576594,
+      "iqr": 0.0072510000000001185,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_102",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 5.233802,
+      "iqr": 0.004850000000000243,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_102",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 7.402673363685608,
+      "iqr": 0.012550503015518188,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_102",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 7.406293414533138,
+      "iqr": 0.011032447218894958,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_102",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 5.262003,
+      "iqr": 0.005749999999999922,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_102",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 5.256552999999999,
+      "iqr": 0.008240000000000691,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_102",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 5.275114,
+      "iqr": 0.010079999999999423,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_201",
+      "group": "permutation",
+      "backend": "cutensor",
+      "median": 5.3210749999999996,
+      "iqr": 0.010229999999999961,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_201",
+      "group": "permutation",
+      "backend": "pytorch-cuda",
+      "median": 27.389652095735073,
+      "iqr": 0.0038798898458480835,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_201",
+      "group": "permutation",
+      "backend": "pytorch-cuda-allocating",
+      "median": 27.40511205047369,
+      "iqr": 0.004019588232040405,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_201",
+      "group": "permutation",
+      "backend": "tenferro-cuda-destination-reuse",
+      "median": 5.173881,
+      "iqr": 0.00650100000000009,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_201",
+      "group": "permutation",
+      "backend": "tenferro-cuda-to-contiguous",
+      "median": 5.1719,
+      "iqr": 0.0063990000000000435,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    },
+    {
+      "case": "transpose_3d_1024_1024_512_201",
+      "group": "permutation",
+      "backend": "tenferro-cuda-transpose",
+      "median": 5.201341,
+      "iqr": 0.006649999999999601,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 1
+    }
+  ]
+}

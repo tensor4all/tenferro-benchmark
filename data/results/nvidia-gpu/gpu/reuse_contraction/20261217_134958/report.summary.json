@@ -1,0 +1,2508 @@
+{
+  "schema_version": 1,
+  "target_profile": "nvidia-gpu",
+  "suite_id": "gpu/reuse_contraction",
+  "timestamp": "2026-12-17T13:49:58+00:00",
+  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca",
+  "hardware": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "cpu": "AMD EPYC 7713P 64-Core Processor",
+    "host": "primerose"
+  },
+  "unit": "ms",
+  "rows": [
+    {
+      "case": "abs_strided_read_f64_n1048576",
+      "group": "abs_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.03371484375,
+      "iqr": 0.0020095937500000105,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "abs_strided_read_f64_n1048576",
+      "group": "abs_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0077999375,
+      "iqr": 8.843749999999997e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "abs_strided_read_f64_n1048576",
+      "group": "abs_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01490175,
+      "iqr": 4.953124999999836e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "abs_strided_read_f64_n1048576",
+      "group": "abs_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.015049875,
+      "iqr": 2.6718750000001568e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_into_f64_n1048576",
+      "group": "add_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "add_into_f64_n1048576",
+      "group": "add_into",
+      "backend": "pytorch-cuda",
+      "median": 0.01213478125,
+      "iqr": 0.00015142187499999835,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_into_f64_n1048576",
+      "group": "add_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.013257625,
+      "iqr": 0.00040221875000000067,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_into_f64_n1048576",
+      "group": "add_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0131260625,
+      "iqr": 0.00028203125000000016,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_read_into_f64_n1048576",
+      "group": "add_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "add_read_into_f64_n1048576",
+      "group": "add_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.01184725,
+      "iqr": 0.0002087500000000006,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_read_into_f64_n1048576",
+      "group": "add_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.013068875,
+      "iqr": 0.00013481249999999952,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_read_into_f64_n1048576",
+      "group": "add_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0131585625,
+      "iqr": 0.00013593750000000064,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_strided_read_f64_n1048576",
+      "group": "add_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.05046040625,
+      "iqr": 0.000296406249999992,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_strided_read_f64_n1048576",
+      "group": "add_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.01207353125,
+      "iqr": 0.00012454687500000096,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_strided_read_f64_n1048576",
+      "group": "add_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02581959375,
+      "iqr": 9.546874999999747e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "add_strided_read_f64_n1048576",
+      "group": "add_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02620775,
+      "iqr": 0.0001235937500000013,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "axpby_read_into_accum_f64_n1048576",
+      "group": "axpby_read_into_accum",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No verified single-call scaled Ref update for alpha=0.5/beta=1; public Ref.addupdate has no alpha parameter."
+    },
+    {
+      "case": "axpby_read_into_accum_f64_n1048576",
+      "group": "axpby_read_into_accum",
+      "backend": "pytorch-cuda",
+      "median": 0.01649053125,
+      "iqr": 0.0001795625000000009,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "axpby_read_into_accum_f64_n1048576",
+      "group": "axpby_read_into_accum",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.1274523125,
+      "iqr": 0.000540937500000005,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "axpby_read_into_accum_f64_n1048576",
+      "group": "axpby_read_into_accum",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching public caller-owned accumulating output API; donation is not output reuse."
+    },
+    {
+      "case": "conj_into_c64_n1048576",
+      "group": "conj_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "conj_into_c64_n1048576",
+      "group": "conj_into",
+      "backend": "pytorch-cuda",
+      "median": 0.025130875,
+      "iqr": 0.0002509375000000029,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_into_c64_n1048576",
+      "group": "conj_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0250751875,
+      "iqr": 0.00016968750000000143,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_into_c64_n1048576",
+      "group": "conj_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0251301875,
+      "iqr": 0.00022315624999999853,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_read_into_c64_n1048576",
+      "group": "conj_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "conj_read_into_c64_n1048576",
+      "group": "conj_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.0252583125,
+      "iqr": 0.00034624999999999934,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_read_into_c64_n1048576",
+      "group": "conj_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02503525,
+      "iqr": 0.000222499999999997,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_read_into_c64_n1048576",
+      "group": "conj_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0250745625,
+      "iqr": 0.00012687499999999852,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_strided_read_c64_n1048576",
+      "group": "conj_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.0353605,
+      "iqr": 0.0018072500000000033,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_strided_read_c64_n1048576",
+      "group": "conj_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0253451875,
+      "iqr": 0.0003491250000000022,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_strided_read_c64_n1048576",
+      "group": "conj_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.027354,
+      "iqr": 0.00027006249999999773,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "conj_strided_read_c64_n1048576",
+      "group": "conj_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02736525,
+      "iqr": 0.0001518750000000027,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "cos_strided_read_f64_n1048576",
+      "group": "cos_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.03441865625,
+      "iqr": 0.0007433125000000027,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "cos_strided_read_f64_n1048576",
+      "group": "cos_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.01099159375,
+      "iqr": 6.748437500000114e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "cos_strided_read_f64_n1048576",
+      "group": "cos_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0188078125,
+      "iqr": 3.564062500000312e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "cos_strided_read_f64_n1048576",
+      "group": "cos_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01896,
+      "iqr": 4.0624999999995526e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_into_f64_n1048576",
+      "group": "div_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "div_into_f64_n1048576",
+      "group": "div_into",
+      "backend": "pytorch-cuda",
+      "median": 0.01323478125,
+      "iqr": 0.00013593750000000064,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_into_f64_n1048576",
+      "group": "div_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0130723125,
+      "iqr": 0.0002722031249999986,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_into_f64_n1048576",
+      "group": "div_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01310228125,
+      "iqr": 0.0002615781250000018,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_read_into_f64_n1048576",
+      "group": "div_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "div_read_into_f64_n1048576",
+      "group": "div_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.013222625,
+      "iqr": 0.00015095312500000221,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_read_into_f64_n1048576",
+      "group": "div_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01296325,
+      "iqr": 0.00016221875000000004,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_read_into_f64_n1048576",
+      "group": "div_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0131729375,
+      "iqr": 0.0001936093749999989,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_strided_read_f64_n1048576",
+      "group": "div_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.0346970625,
+      "iqr": 0.0006956406250000005,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_strided_read_f64_n1048576",
+      "group": "div_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0132623125,
+      "iqr": 0.00017110937499999895,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_strided_read_f64_n1048576",
+      "group": "div_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02741934375,
+      "iqr": 9.031250000000185e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "div_strided_read_f64_n1048576",
+      "group": "div_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02761278125,
+      "iqr": 5.642187500000048e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "dot_conj_l0r0_c64_n262144",
+      "group": "dot_general_conj",
+      "backend": "jax-cuda",
+      "median": 0.040249140625,
+      "iqr": 0.0002908593750000077,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "dot_conj_l0r0_c64_n262144",
+      "group": "dot_general_conj",
+      "backend": "pytorch-cuda",
+      "median": 0.0129945703125,
+      "iqr": 1.2499999999998623e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "dot_conj_l0r0_c64_n262144",
+      "group": "dot_general_conj",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0279070078125,
+      "iqr": 1.0355468750000707e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "dot_conj_l0r0_c64_n262144",
+      "group": "dot_general_conj",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02821803125,
+      "iqr": 1.6601562499999473e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "dot_general_batch_contiguous_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "contiguous_axis",
+      "backend": "jax-cuda",
+      "median": 0.06458025,
+      "iqr": 0.00020249999999999435,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "dot_general_batch_contiguous_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "contiguous_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.01190406626506024,
+      "iqr": 1.1656626506022921e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 166
+    },
+    {
+      "case": "dot_general_batch_contiguous_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.011780084337349398,
+      "iqr": 1.891867469879481e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 166
+    },
+    {
+      "case": "dot_general_batch_contiguous_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.012254078313253014,
+      "iqr": 0.0003061536144578318,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 166
+    },
+    {
+      "case": "dot_general_batch_strided_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "strided_axis",
+      "backend": "jax-cuda",
+      "median": 0.0652686875,
+      "iqr": 0.0006287656249999996,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "dot_general_batch_strided_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "strided_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.01697165625,
+      "iqr": 0.00010097265625000004,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "dot_general_batch_strided_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0290807265625,
+      "iqr": 1.5078124999998166e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "dot_general_batch_strided_axis_f64_s256",
+      "group": "dot_general_axes",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.029274484375,
+      "iqr": 2.9804687499999233e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "dot_general_read_into_accum_cached_f64_s256",
+      "group": "dot_general_read_into_accum_cached",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching public caller-owned output API; allocation-returning dot and donation are different contracts."
+    },
+    {
+      "case": "dot_general_read_into_accum_cached_f64_s256",
+      "group": "dot_general_read_into_accum_cached",
+      "backend": "pytorch-cuda",
+      "median": 0.00877759375,
+      "iqr": 1.76953124999997e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "dot_general_read_into_accum_cached_f64_s256",
+      "group": "dot_general_read_into_accum_cached",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0087847421875,
+      "iqr": 1.3613281249999845e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "dot_general_read_into_accum_cached_f64_s256",
+      "group": "dot_general_read_into_accum_cached",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching public caller-owned output API; allocation-returning dot and donation are different contracts."
+    },
+    {
+      "case": "dot_general_read_into_accum_f64_s256",
+      "group": "dot_general_read_into_accum",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching public caller-owned output API; allocation-returning dot and donation are different contracts."
+    },
+    {
+      "case": "dot_general_read_into_accum_f64_s256",
+      "group": "dot_general_read_into_accum",
+      "backend": "pytorch-cuda",
+      "median": 0.0087743125,
+      "iqr": 2.4238281249998328e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "dot_general_read_into_accum_f64_s256",
+      "group": "dot_general_read_into_accum",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0087873984375,
+      "iqr": 1.0429687500000673e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "dot_general_read_into_accum_f64_s256",
+      "group": "dot_general_read_into_accum",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching public caller-owned output API; allocation-returning dot and donation are different contracts."
+    },
+    {
+      "case": "dot_general_read_into_f64_s256",
+      "group": "dot_general_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching public caller-owned output API; allocation-returning dot and donation are different contracts."
+    },
+    {
+      "case": "dot_general_read_into_f64_s256",
+      "group": "dot_general_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.00821452734375,
+      "iqr": 0.0009190937499999989,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "dot_general_read_into_f64_s256",
+      "group": "dot_general_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0074820234375,
+      "iqr": 7.364257812499803e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 512
+    },
+    {
+      "case": "dot_general_read_into_f64_s256",
+      "group": "dot_general_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching public caller-owned output API; allocation-returning dot and donation are different contracts."
+    },
+    {
+      "case": "einsum_plan_into_f64_s256",
+      "group": "einsum_plan_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching single public matrix multiplication with caller-owned output; Ref.set(matmul(...)) and donation change the operation."
+    },
+    {
+      "case": "einsum_plan_into_f64_s256",
+      "group": "einsum_plan_into",
+      "backend": "pytorch-cuda",
+      "median": 0.00794463671875,
+      "iqr": 4.824218749999512e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_into_f64_s256",
+      "group": "einsum_plan_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.007076096385542169,
+      "iqr": 0.0009816285140562247,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 498
+    },
+    {
+      "case": "einsum_plan_into_f64_s256",
+      "group": "einsum_plan_into",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "einsum_plan_owned_f64_s256",
+      "group": "einsum_plan_owned",
+      "backend": "jax-cuda",
+      "median": 0.0343733125,
+      "iqr": 0.0002864999999999951,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "einsum_plan_owned_f64_s256",
+      "group": "einsum_plan_owned",
+      "backend": "pytorch-cuda",
+      "median": 0.00862493359375,
+      "iqr": 5.080273437500088e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_owned_f64_s256",
+      "group": "einsum_plan_owned",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01034940625,
+      "iqr": 0.00021297460937499957,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_owned_f64_s256",
+      "group": "einsum_plan_owned",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "einsum_plan_read_f64_s256",
+      "group": "einsum_plan_read",
+      "backend": "jax-cuda",
+      "median": 0.03506459375,
+      "iqr": 0.0003200781249999979,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "einsum_plan_read_f64_s256",
+      "group": "einsum_plan_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0085891484375,
+      "iqr": 8.131054687499778e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_read_f64_s256",
+      "group": "einsum_plan_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0106101953125,
+      "iqr": 0.0005884199218750014,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_read_f64_s256",
+      "group": "einsum_plan_read",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "einsum_plan_read_into_accum_f64_s256",
+      "group": "einsum_plan_read_into_accum",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching single public matrix multiplication with caller-owned output; Ref.set(matmul(...)) and donation change the operation."
+    },
+    {
+      "case": "einsum_plan_read_into_accum_f64_s256",
+      "group": "einsum_plan_read_into_accum",
+      "backend": "pytorch-cuda",
+      "median": 0.00906959375,
+      "iqr": 1.0835937500000212e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_read_into_accum_f64_s256",
+      "group": "einsum_plan_read_into_accum",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.007284658634538152,
+      "iqr": 8.614457831325473e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 498
+    },
+    {
+      "case": "einsum_plan_read_into_accum_f64_s256",
+      "group": "einsum_plan_read_into_accum",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "einsum_plan_read_into_f64_s256",
+      "group": "einsum_plan_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching single public matrix multiplication with caller-owned output; Ref.set(matmul(...)) and donation change the operation."
+    },
+    {
+      "case": "einsum_plan_read_into_f64_s256",
+      "group": "einsum_plan_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.00794045703125,
+      "iqr": 6.619140625000602e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_read_into_f64_s256",
+      "group": "einsum_plan_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.007070875502008032,
+      "iqr": 0.0003306325301204822,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 498
+    },
+    {
+      "case": "einsum_plan_read_into_f64_s256",
+      "group": "einsum_plan_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "einsum_plan_strided_read_f64_s256",
+      "group": "einsum_plan_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.03500475,
+      "iqr": 0.0004846328125000035,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "einsum_plan_strided_read_f64_s256",
+      "group": "einsum_plan_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0087532578125,
+      "iqr": 8.756054687500056e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_strided_read_f64_s256",
+      "group": "einsum_plan_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.025553265625,
+      "iqr": 0.0005154062499999994,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "einsum_plan_strided_read_f64_s256",
+      "group": "einsum_plan_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "einsum_plan_strided_read_into_accum_f64_s256",
+      "group": "einsum_plan_strided_read_into_accum",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching single public matrix multiplication with caller-owned output; Ref.set(matmul(...)) and donation change the operation."
+    },
+    {
+      "case": "einsum_plan_strided_read_into_accum_f64_s256",
+      "group": "einsum_plan_strided_read_into_accum",
+      "backend": "pytorch-cuda",
+      "median": 0.008952796875,
+      "iqr": 2.416015624999955e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "einsum_plan_strided_read_into_accum_f64_s256",
+      "group": "einsum_plan_strided_read_into_accum",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.022325578125,
+      "iqr": 0.0002653632812500001,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "einsum_plan_strided_read_into_accum_f64_s256",
+      "group": "einsum_plan_strided_read_into_accum",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "einsum_plan_strided_read_into_f64_s256",
+      "group": "einsum_plan_strided_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching single public matrix multiplication with caller-owned output; Ref.set(matmul(...)) and donation change the operation."
+    },
+    {
+      "case": "einsum_plan_strided_read_into_f64_s256",
+      "group": "einsum_plan_strided_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.007779192771084338,
+      "iqr": 4.5672690763051e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 498
+    },
+    {
+      "case": "einsum_plan_strided_read_into_f64_s256",
+      "group": "einsum_plan_strided_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.020903890625,
+      "iqr": 0.00023000781249999866,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "einsum_plan_strided_read_into_f64_s256",
+      "group": "einsum_plan_strided_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "ConcreteEinsumPlan accepts concrete Tensor/TensorRead; no equivalent public prepared EagerTensor plan execution API is established."
+    },
+    {
+      "case": "erf_strided_read_f64_n1048576",
+      "group": "erf_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.0528939375,
+      "iqr": 0.0003520312500000025,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "erf_strided_read_f64_n1048576",
+      "group": "erf_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.01426859375,
+      "iqr": 6.078125000000094e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "erf_strided_read_f64_n1048576",
+      "group": "erf_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02137478125,
+      "iqr": 4.35625000000002e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "erf_strided_read_f64_n1048576",
+      "group": "erf_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0215388125,
+      "iqr": 1.9999999999999185e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "exp_strided_read_f64_n1048576",
+      "group": "exp_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.034363,
+      "iqr": 0.0025443124999999928,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "exp_strided_read_f64_n1048576",
+      "group": "exp_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0080605625,
+      "iqr": 6.092187499999978e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "exp_strided_read_f64_n1048576",
+      "group": "exp_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01673025,
+      "iqr": 3.468750000000173e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "exp_strided_read_f64_n1048576",
+      "group": "exp_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0168774375,
+      "iqr": 1.9531249999999584e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "expm1_strided_read_f64_n1048576",
+      "group": "expm1_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.03450615625,
+      "iqr": 0.00033346875000000303,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "expm1_strided_read_f64_n1048576",
+      "group": "expm1_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.00971628125,
+      "iqr": 6.720312499999999e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "expm1_strided_read_f64_n1048576",
+      "group": "expm1_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01849121875,
+      "iqr": 3.0812499999997855e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "expm1_strided_read_f64_n1048576",
+      "group": "expm1_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01870375,
+      "iqr": 3.704687499999845e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log1p_strided_read_f64_n1048576",
+      "group": "log1p_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.03333765625,
+      "iqr": 0.00045298437499999983,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log1p_strided_read_f64_n1048576",
+      "group": "log1p_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0128948125,
+      "iqr": 6.907812500000013e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log1p_strided_read_f64_n1048576",
+      "group": "log1p_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02006753125,
+      "iqr": 1.8281249999998334e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log1p_strided_read_f64_n1048576",
+      "group": "log1p_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02027225,
+      "iqr": 4.8437499999998135e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log_strided_read_f64_n1048576",
+      "group": "log_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.03390175,
+      "iqr": 0.004313437500000003,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log_strided_read_f64_n1048576",
+      "group": "log_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.01234353125,
+      "iqr": 4.0624999999998995e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log_strided_read_f64_n1048576",
+      "group": "log_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01994690625,
+      "iqr": 2.765625000000077e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "log_strided_read_f64_n1048576",
+      "group": "log_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02016221875,
+      "iqr": 4.3125000000001495e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "maximum_strided_read_f64_n1048576",
+      "group": "maximum_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.0405431875,
+      "iqr": 0.0004318906250000004,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "maximum_strided_read_f64_n1048576",
+      "group": "maximum_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.01201290625,
+      "iqr": 0.00025201562500000094,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "maximum_strided_read_f64_n1048576",
+      "group": "maximum_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0268243125,
+      "iqr": 6.390624999999886e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "maximum_strided_read_f64_n1048576",
+      "group": "maximum_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0268815,
+      "iqr": 0.00012032812499999934,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "minimum_strided_read_f64_n1048576",
+      "group": "minimum_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.04036884375,
+      "iqr": 0.0003824843749999987,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "minimum_strided_read_f64_n1048576",
+      "group": "minimum_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0121125625,
+      "iqr": 0.00018437499999999878,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "minimum_strided_read_f64_n1048576",
+      "group": "minimum_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02675278125,
+      "iqr": 4.625000000000115e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "minimum_strided_read_f64_n1048576",
+      "group": "minimum_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02688246875,
+      "iqr": 7.718749999999913e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_into_f64_n1048576",
+      "group": "mul_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "mul_into_f64_n1048576",
+      "group": "mul_into",
+      "backend": "pytorch-cuda",
+      "median": 0.0118494375,
+      "iqr": 0.00019453125000000113,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_into_f64_n1048576",
+      "group": "mul_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0130595,
+      "iqr": 0.00022467187499999874,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_into_f64_n1048576",
+      "group": "mul_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.013195125,
+      "iqr": 0.00022296875000000008,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_read_into_f64_n1048576",
+      "group": "mul_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "mul_read_into_f64_n1048576",
+      "group": "mul_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.01213290625,
+      "iqr": 0.00020856250000000215,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_read_into_f64_n1048576",
+      "group": "mul_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01299196875,
+      "iqr": 0.00019998437500000008,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_read_into_f64_n1048576",
+      "group": "mul_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0130945,
+      "iqr": 0.000281421875,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_strided_read_f64_n1048576",
+      "group": "mul_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.04007946875,
+      "iqr": 0.00037970312499999853,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_strided_read_f64_n1048576",
+      "group": "mul_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.01197475,
+      "iqr": 0.0002381562500000014,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_strided_read_f64_n1048576",
+      "group": "mul_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02606834375,
+      "iqr": 5.765625000000302e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "mul_strided_read_f64_n1048576",
+      "group": "mul_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0262265,
+      "iqr": 9.579687499999823e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_into_f64_n1048576",
+      "group": "neg_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "neg_into_f64_n1048576",
+      "group": "neg_into",
+      "backend": "pytorch-cuda",
+      "median": 0.0076224375,
+      "iqr": 6.625000000000034e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_into_f64_n1048576",
+      "group": "neg_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.00864528125,
+      "iqr": 2.4687500000000404e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_into_f64_n1048576",
+      "group": "neg_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.00865715625,
+      "iqr": 3.843750000000028e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_read_into_f64_n1048576",
+      "group": "neg_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "neg_read_into_f64_n1048576",
+      "group": "neg_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.0076665,
+      "iqr": 7.906250000000014e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_read_into_f64_n1048576",
+      "group": "neg_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.00862153125,
+      "iqr": 4.8906250000001206e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_read_into_f64_n1048576",
+      "group": "neg_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.008710625,
+      "iqr": 6.984375000000133e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_strided_read_f64_n1048576",
+      "group": "neg_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.04011821875,
+      "iqr": 0.0007629999999999998,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_strided_read_f64_n1048576",
+      "group": "neg_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.00773025,
+      "iqr": 3.2796875000000274e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_strided_read_f64_n1048576",
+      "group": "neg_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0150370625,
+      "iqr": 3.51562499999996e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "neg_strided_read_f64_n1048576",
+      "group": "neg_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0151776875,
+      "iqr": 3.140625000000105e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "norm_squared_read_f64_n262144",
+      "group": "norm_squared_read",
+      "backend": "jax-cuda",
+      "median": 0.046995609375,
+      "iqr": 0.00041774218750000036,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "norm_squared_read_f64_n262144",
+      "group": "norm_squared_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0094573828125,
+      "iqr": 9.587890624999235e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "norm_squared_read_f64_n262144",
+      "group": "norm_squared_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01079789453125,
+      "iqr": 6.785351562500069e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "norm_squared_read_f64_n262144",
+      "group": "norm_squared_read",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching immediate EagerSession reduction method; the direct BackendSession API is measured separately."
+    },
+    {
+      "case": "pow_strided_read_f64_n1048576",
+      "group": "pow_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.04324203125,
+      "iqr": 0.0008469062499999944,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "pow_strided_read_f64_n1048576",
+      "group": "pow_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.02922284375,
+      "iqr": 6.859375000000181e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "pow_strided_read_f64_n1048576",
+      "group": "pow_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.04105915625,
+      "iqr": 7.173437500000712e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "pow_strided_read_f64_n1048576",
+      "group": "pow_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.04115884375,
+      "iqr": 5.7968749999998126e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "reduce_max_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "jax-cuda",
+      "median": 0.038535015625,
+      "iqr": 0.00033032031249999316,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_max_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.00928554296875,
+      "iqr": 8.107421875000465e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_max_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.03621290625,
+      "iqr": 5.6398437500000675e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_max_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.03610478125,
+      "iqr": 3.4062500000001106e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_max_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "jax-cuda",
+      "median": 0.03700153125,
+      "iqr": 0.0003459453124999984,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_max_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.013386296875,
+      "iqr": 1.8849609374999715e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_max_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02529153125,
+      "iqr": 2.246484375000024e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_max_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_max_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.025585609375,
+      "iqr": 2.7351562499999815e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_min_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "jax-cuda",
+      "median": 0.038252671875,
+      "iqr": 0.0003575937500000029,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_min_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.009277921875,
+      "iqr": 8.24218750000022e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_min_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.03611821875,
+      "iqr": 5.312500000000109e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_min_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.03591603125,
+      "iqr": 4.734374999999791e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_min_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "jax-cuda",
+      "median": 0.03703903125,
+      "iqr": 0.00014414843749999823,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_min_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.0133912578125,
+      "iqr": 1.095703124999979e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_min_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02514028125,
+      "iqr": 1.703515624999763e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_min_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_min_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0253899765625,
+      "iqr": 2.6949218749999088e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_prod_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "jax-cuda",
+      "median": 0.038179390625,
+      "iqr": 0.0002942343749999937,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_prod_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.0090383828125,
+      "iqr": 6.9902343750004314e-06,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_prod_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.035577265625,
+      "iqr": 5.602343749999683e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_prod_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.035385375,
+      "iqr": 6.429687499999448e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_prod_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "jax-cuda",
+      "median": 0.036879015625,
+      "iqr": 0.00037400000000000627,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_prod_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.01322719140625,
+      "iqr": 1.8478515624999886e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_prod_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.025362859375,
+      "iqr": 3.0351562500002816e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_prod_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_prod_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.025245515625,
+      "iqr": 2.574609375000092e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "jax-cuda",
+      "median": 0.65807175,
+      "iqr": 0.003813999999999984,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.0177686328125,
+      "iqr": 1.5039062499999645e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.035857734375,
+      "iqr": 4.163281250000456e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.03576165625,
+      "iqr": 4.60937500000036e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "jax-cuda",
+      "median": 0.664557,
+      "iqr": 0.13366812500000003,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 4
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.0210475703125,
+      "iqr": 3.1292968749999095e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0240717265625,
+      "iqr": 2.4609375000001626e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_sum_squares_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_squares_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.024207671875,
+      "iqr": 2.7890624999998836e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_sum_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "jax-cuda",
+      "median": 0.038538296875,
+      "iqr": 0.0002979687499999953,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_sum_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.00887697265625,
+      "iqr": 1.1039062499999114e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_sum_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.03602728125,
+      "iqr": 3.5945312499993665e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_sum_strided_read_contiguous_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "contiguous_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.035700390625,
+      "iqr": 4.4453125000010196e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_sum_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "jax-cuda",
+      "median": 0.0368735625,
+      "iqr": 0.00035971093750000044,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "reduce_sum_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "pytorch-cuda",
+      "median": 0.0133245390625,
+      "iqr": 1.4669921875000089e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "reduce_sum_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.024540109375,
+      "iqr": 1.0855468750001207e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "reduce_sum_strided_read_strided_axis_f64_n1048576",
+      "group": "reduce_sum_strided_read",
+      "layout_class": "strided_axis",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02426415625,
+      "iqr": 2.882812500000151e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "rem_strided_read_f64_n1048576",
+      "group": "rem_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.034353,
+      "iqr": 0.0004242187500000036,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "rem_strided_read_f64_n1048576",
+      "group": "rem_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.01246009375,
+      "iqr": 0.00019171875000000178,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "rem_strided_read_f64_n1048576",
+      "group": "rem_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02720371875,
+      "iqr": 8.921875000000162e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "rem_strided_read_f64_n1048576",
+      "group": "rem_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02734746875,
+      "iqr": 9.951562500000108e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "rsqrt_strided_read_f64_n1048576",
+      "group": "rsqrt_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.0519366875,
+      "iqr": 0.0016123749999999992,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "rsqrt_strided_read_f64_n1048576",
+      "group": "rsqrt_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.007688375,
+      "iqr": 7.562500000000104e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "rsqrt_strided_read_f64_n1048576",
+      "group": "rsqrt_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01620178125,
+      "iqr": 1.5937500000000326e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "rsqrt_strided_read_f64_n1048576",
+      "group": "rsqrt_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01635803125,
+      "iqr": 3.26562500000023e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sign_strided_read_f64_n1048576",
+      "group": "sign_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.0342808125,
+      "iqr": 0.0003923593749999982,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sign_strided_read_f64_n1048576",
+      "group": "sign_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0076261875,
+      "iqr": 3.0468750000000114e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sign_strided_read_f64_n1048576",
+      "group": "sign_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0157401875,
+      "iqr": 2.3281249999996395e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sign_strided_read_f64_n1048576",
+      "group": "sign_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01584175,
+      "iqr": 3.703124999999974e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sin_strided_read_f64_n1048576",
+      "group": "sin_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.034697375,
+      "iqr": 0.004963750000000003,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sin_strided_read_f64_n1048576",
+      "group": "sin_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0109325625,
+      "iqr": 3.985937499999953e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sin_strided_read_f64_n1048576",
+      "group": "sin_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.018574375,
+      "iqr": 2.590624999999902e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sin_strided_read_f64_n1048576",
+      "group": "sin_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01871653125,
+      "iqr": 2.9374999999998153e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sqrt_strided_read_f64_n1048576",
+      "group": "sqrt_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.0336605,
+      "iqr": 0.0005612656249999945,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sqrt_strided_read_f64_n1048576",
+      "group": "sqrt_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0078018125,
+      "iqr": 6.842187499999947e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sqrt_strided_read_f64_n1048576",
+      "group": "sqrt_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01654525,
+      "iqr": 3.5453125000001195e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sqrt_strided_read_f64_n1048576",
+      "group": "sqrt_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.016719,
+      "iqr": 1.9218749999997536e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_into_f64_n1048576",
+      "group": "sub_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "sub_into_f64_n1048576",
+      "group": "sub_into",
+      "backend": "pytorch-cuda",
+      "median": 0.0117056875,
+      "iqr": 0.0001408125000000003,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_into_f64_n1048576",
+      "group": "sub_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0131216875,
+      "iqr": 0.00019421875000000081,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_into_f64_n1048576",
+      "group": "sub_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0130448125,
+      "iqr": 0.0002546874999999997,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_read_into_f64_n1048576",
+      "group": "sub_read_into",
+      "backend": "jax-cuda",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No equivalent public output-reuse API; allocation-returning operations and JAX donation are not substitutes."
+    },
+    {
+      "case": "sub_read_into_f64_n1048576",
+      "group": "sub_read_into",
+      "backend": "pytorch-cuda",
+      "median": 0.0117806875,
+      "iqr": 0.00023314062500000114,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_read_into_f64_n1048576",
+      "group": "sub_read_into",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01303759375,
+      "iqr": 0.00027171875000000026,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_read_into_f64_n1048576",
+      "group": "sub_read_into",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.01300259375,
+      "iqr": 0.00022078125000000136,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_strided_read_f64_n1048576",
+      "group": "sub_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.04035946875,
+      "iqr": 0.000670156249999998,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_strided_read_f64_n1048576",
+      "group": "sub_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.0121131875,
+      "iqr": 0.0001459374999999985,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_strided_read_f64_n1048576",
+      "group": "sub_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.02596490625,
+      "iqr": 7.35937499999964e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "sub_strided_read_f64_n1048576",
+      "group": "sub_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.02609928125,
+      "iqr": 0.00012189062499999917,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "tanh_strided_read_f64_n1048576",
+      "group": "tanh_strided_read",
+      "backend": "jax-cuda",
+      "median": 0.03451021875,
+      "iqr": 0.002330703125,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "tanh_strided_read_f64_n1048576",
+      "group": "tanh_strided_read",
+      "backend": "pytorch-cuda",
+      "median": 0.00807465625,
+      "iqr": 4.0640624999999445e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "tanh_strided_read_f64_n1048576",
+      "group": "tanh_strided_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.016993375,
+      "iqr": 7.032812499999791e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "tanh_strided_read_f64_n1048576",
+      "group": "tanh_strided_read",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0171368125,
+      "iqr": 3.656249999999667e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 32
+    },
+    {
+      "case": "tensordot_f64_n262144",
+      "group": "tensordot",
+      "backend": "jax-cuda",
+      "median": 0.12544475,
+      "iqr": 0.001636343750000005,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 16
+    },
+    {
+      "case": "tensordot_f64_n262144",
+      "group": "tensordot",
+      "backend": "pytorch-cuda",
+      "median": 0.0253677109375,
+      "iqr": 0.0008917148437499987,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "tensordot_f64_n262144",
+      "group": "tensordot",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.0280718671875,
+      "iqr": 0.00020255078125000145,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "tensordot_f64_n262144",
+      "group": "tensordot",
+      "backend": "tenferro-cuda-eager",
+      "median": 0.0282271796875,
+      "iqr": 0.00019211718750000023,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 128
+    },
+    {
+      "case": "vdot_read_f64_n262144",
+      "group": "vdot_read",
+      "backend": "jax-cuda",
+      "median": 0.04727703125,
+      "iqr": 0.0004840781250000023,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 64
+    },
+    {
+      "case": "vdot_read_f64_n262144",
+      "group": "vdot_read",
+      "backend": "pytorch-cuda",
+      "median": 0.00992255078125,
+      "iqr": 0.00010508203125000025,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "vdot_read_f64_n262144",
+      "group": "vdot_read",
+      "backend": "tenferro-cuda-direct",
+      "median": 0.01134298828125,
+      "iqr": 1.1582031250000416e-05,
+      "status": "ok",
+      "verified": true,
+      "operations_per_sample": 256
+    },
+    {
+      "case": "vdot_read_f64_n262144",
+      "group": "vdot_read",
+      "backend": "tenferro-cuda-eager",
+      "median": null,
+      "status": "unsupported",
+      "verified": false,
+      "reason": "No matching immediate EagerSession reduction method; the direct BackendSession API is measured separately."
+    }
+  ]
+}
