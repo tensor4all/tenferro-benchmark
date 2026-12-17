@@ -3,13 +3,13 @@
 - Target profile: `amd-cpu`
 - Suite: `cpu/permutation`
 - Suite file: `benchmarks/cpu/permutation.yaml`
-- Timestamp: `2026-12-16T19:15:00.843351+00:00`
+- Timestamp: `2026-12-17T19:28:14.693517+00:00`
 - tenferro-rs commit: `6ce8cc43bf5d78624d900c767fea7bc15be56bca`
 
 ## CPU Information
 
-- Model: `AMD EPYC 9V45 96-Core Processor`
-- Vendor: `AuthenticAMD`
+- Model: `Intel(R) Xeon(R) 6973P-C`
+- Vendor: `GenuineIntel`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -31,16 +31,16 @@ Median (p25 / p75) in ms. Missing backends are shown as `-`; the fastest backend
 
 | pattern | label | tenferro-rs (ms) | HPTT (ms) | strided-rs (ms) | Julia Base (ms) | Strided.jl (ms) | memcpy (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | 47.713 (46.660 / 48.223) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **47.107 (47.024 / 47.511)** | 57.668 (56.568 / 78.229) | 56.570 (54.776 / 72.537) | - |
-| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | 51.598 (51.183 / 52.400) | - | - | **51.144 (50.752 / 51.531)** |
-| `reverse_15d_3` | 15D 3^15 reverse | 81.711 (80.748 / 86.056) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **72.224 (70.726 / 73.873)** | 254.549 (251.468 / 276.676) | 111.127 (107.782 / 126.076) | - |
-| `reverse_23d_2` | 23D 2^23 reverse | **17.257 (17.047 / 17.682)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 39.270 (39.090 / 39.554) | 225.836 (223.906 / 243.164) | 61.643 (61.027 / 63.315) | - |
-| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | **854.386 (848.499 / 884.442)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 972.088 (944.101 / 980.693) | 1276.484 (1173.294 / 1301.293) | 1156.547 (1145.697 / 1164.882) | - |
-| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | **48.147 (47.648 / 48.516)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 50.141 (49.853 / 50.437) | 82.431 (81.808 / 82.753) | 79.800 (79.255 / 80.547) | - |
-| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | 50.609 (49.975 / 50.818) | - | **49.498 (49.311 / 50.120)** | 193.537 (192.628 / 196.596) | 83.077 (81.503 / 83.854) | - |
-| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | **6.339 (6.236 / 6.448)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 14.725 (14.625 / 14.847) | 38.082 (37.166 / 38.783) | 23.927 (23.690 / 24.234) | - |
-| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | **52.607 (52.165 / 53.116)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 52.755 (52.456 / 53.175) | 69.838 (67.857 / 70.410) | 69.239 (67.673 / 70.043) | - |
-| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | **63.313 (62.597 / 65.123)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 64.650 (64.224 / 65.095) | 124.164 (122.285 / 124.565) | 86.481 (84.843 / 87.367) | - |
+| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | **49.316 (49.306 / 49.426)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 51.839 (51.635 / 51.978) | 82.263 (74.570 / 83.940) | 53.697 (52.964 / 64.815) | - |
+| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | 56.508 (56.439 / 56.613) | - | - | **56.323 (56.160 / 59.197)** |
+| `reverse_15d_3` | 15D 3^15 reverse | 88.939 (88.611 / 89.203) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **74.968 (74.019 / 75.422)** | 238.817 (235.171 / 244.116) | 110.159 (109.322 / 120.560) | - |
+| `reverse_23d_2` | 23D 2^23 reverse | **26.713 (26.578 / 27.098)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 47.429 (46.593 / 48.068) | 179.806 (170.049 / 187.926) | 80.032 (77.812 / 89.149) | - |
+| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | **910.863 (909.403 / 916.471)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 1029.216 (1023.931 / 1035.519) | 1531.241 (1516.746 / 1546.862) | 1090.835 (1085.669 / 1101.254) | - |
+| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | 48.435 (47.813 / 50.904) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **48.278 (48.174 / 48.564)** | 96.556 (92.804 / 100.570) | 70.625 (66.110 / 71.788) | - |
+| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | 50.044 (49.067 / 51.022) | - | **49.590 (49.367 / 49.833)** | 209.958 (207.498 / 213.680) | 67.891 (67.079 / 68.941) | - |
+| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | **7.362 (7.235 / 7.815)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 14.699 (14.471 / 15.106) | 41.919 (41.216 / 42.499) | 19.308 (18.743 / 19.875) | - |
+| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | **57.050 (56.819 / 57.152)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 57.435 (57.265 / 57.532) | 71.421 (69.853 / 71.871) | 73.867 (72.893 / 75.715) | - |
+| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | 101.007 (99.560 / 103.021) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 166.798 (160.117 / 170.530) | 80.605 (77.971 / 86.321) | **72.532 (71.838 / 73.186)** | - |
 
 ## Threads: 4
 
@@ -48,13 +48,13 @@ Median (p25 / p75) in ms. Missing backends are shown as `-`; the fastest backend
 
 | pattern | label | tenferro-rs (ms) | HPTT (ms) | strided-rs (ms) | Julia Base (ms) | Strided.jl (ms) | memcpy (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | 16.638 (16.518 / 16.863) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **15.294 (15.012 / 15.406)** | 57.894 (57.327 / 77.717) | 19.228 (18.556 / 40.491) | - |
-| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | **51.464 (51.138 / 51.973)** | - | - | 52.987 (52.626 / 53.296) |
-| `reverse_15d_3` | 15D 3^15 reverse | 43.929 (43.436 / 45.375) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **41.468 (40.491 / 42.955)** | 257.709 (251.013 / 276.451) | 59.893 (50.516 / 82.785) | - |
-| `reverse_23d_2` | 23D 2^23 reverse | **16.470 (15.757 / 17.112)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 29.444 (29.159 / 32.418) | 224.936 (224.035 / 225.855) | 25.812 (24.970 / 27.593) | - |
-| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | **337.141 (313.312 / 352.290)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 348.485 (337.150 / 419.972) | 1225.275 (1186.506 / 1259.181) | 569.502 (491.706 / 597.342) | - |
-| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | **16.913 (16.631 / 17.110)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 17.266 (17.146 / 17.891) | 87.193 (84.502 / 88.707) | 37.170 (34.524 / 37.399) | - |
-| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | **25.767 (25.610 / 26.152)** | - | 26.329 (25.721 / 26.459) | 192.105 (190.939 / 193.913) | 41.867 (37.313 / 42.656) | - |
-| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | **2.605 (2.532 / 2.689)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 5.922 (5.817 / 6.076) | 38.503 (37.424 / 39.457) | 11.464 (11.089 / 11.911) | - |
-| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | 17.614 (17.428 / 17.899) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **17.464 (17.105 / 17.868)** | 72.126 (68.063 / 72.851) | 33.311 (29.654 / 33.778) | - |
-| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | **21.503 (21.194 / 21.847)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 21.662 (21.570 / 22.439) | 125.889 (124.215 / 126.409) | 46.521 (43.294 / 46.874) | - |
+| `cyclic_15d_3` | 15D 3^15 cyclic [1,2,...,0] | 20.020 (19.704 / 20.354) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **18.938 (18.789 / 19.220)** | 83.173 (81.704 / 98.520) | 20.789 (19.939 / 34.002) | - |
+| `memcpy_24d_contiguous` | memcpy baseline (24D 2^24) | - | - | **58.127 (57.716 / 59.657)** | - | - | 59.533 (59.282 / 59.988) |
+| `reverse_15d_3` | 15D 3^15 reverse | 54.915 (53.319 / 56.550) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 52.708 (51.775 / 56.248) | 244.965 (242.787 / 254.901) | **47.045 (42.242 / 58.137)** | - |
+| `reverse_23d_2` | 23D 2^23 reverse | **24.161 (23.663 / 24.424)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 38.423 (37.424 / 38.951) | 200.999 (192.634 / 207.309) | 28.264 (26.301 / 28.950) | - |
+| `rotation_6d_32_32_32_32_16_16` | 6D 32^4x16x16 rotation [5,0,4,1,3,2] | **390.765 (387.935 / 422.407)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 429.631 (415.938 / 456.042) | 1533.325 (1522.502 / 1540.798) | 493.677 (463.670 / 508.074) | - |
+| `tn_light_415_24d_contiguous_same_perm` | 24D contiguous source, TN light 415 late-step permutation | 19.632 (19.598 / 19.727) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **19.370 (19.204 / 19.484)** | 92.301 (88.431 / 93.846) | 32.082 (28.898 / 33.294) | - |
+| `tn_light_415_24d_scattered_to_colmajor` | 24D scattered -> col-major | 20.862 (20.717 / 21.142) | - | **20.531 (20.352 / 20.903)** | 237.235 (232.223 / 238.505) | 34.910 (33.826 / 35.321) | - |
+| `transpose_2d_2048` | 2D 2048^2 transpose [1,0] | **2.550 (2.510 / 2.591)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 6.318 (6.264 / 6.648) | 43.546 (42.606 / 44.237) | 10.022 (9.838 / 10.129) | - |
+| `transpose_3d_256_102` | 3D 256^3 transpose [1,0,2] | 26.429 (26.163 / 26.885) | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | **26.416 (26.316 / 26.619)** | 72.475 (71.757 / 73.040) | 37.063 (35.815 / 38.831) | - |
+| `transpose_3d_256_201` | 3D 256^3 transpose [2,0,1] | **26.271 (25.959 / 26.604)** | skipped (hptt crate exposes only one-shot transpose with per-call plan construction; no prepared-plan API for operation-only timing) | 27.906 (27.875 / 28.346) | 94.297 (92.663 / 98.956) | 38.419 (37.230 / 38.517) | - |
