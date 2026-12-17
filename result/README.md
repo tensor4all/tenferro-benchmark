@@ -56,7 +56,7 @@ fast an operation is.
 - [cpu_ops](zen5-cpu/cpu/cpu_ops.md) — CPU Eager and Prepared Operation Comparisons
 - [einsum](zen5-cpu/cpu/einsum.md) — CPU Einsum Benchmarks
 - [fft](zen5-cpu/cpu/fft.md) — CPU FFT Benchmarks
-- [linalg_jvp_vjp](zen5-cpu/cpu/linalg_jvp_vjp.md)
+- [linalg_jvp_vjp](zen5-cpu/cpu/linalg_jvp_vjp.md) — Legacy: Measured 2026-11-24 with benchmark commit `bb986953` and the pre-#518 harness. See the current report at [`result/evo2-zen5-16c/cpu/linalg_jvp_vjp.md`](evo2-zen5-16c/cpu/linalg_jvp_vjp.md). The `zen5-cpu` profile is optional and excluded from remeasurement.
 - [permutation](zen5-cpu/cpu/permutation.md) — CPU Permutation / Materialize Benchmarks
 - [public_api](zen5-cpu/cpu/public_api.md) — CPU Public API Coverage Benchmarks
 

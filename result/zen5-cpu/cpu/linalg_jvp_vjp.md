@@ -1,3 +1,5 @@
+> Legacy: Measured 2026-11-24 with benchmark commit `bb986953` and the pre-#518 harness. See the current report at [`result/evo2-zen5-16c/cpu/linalg_jvp_vjp.md`](../../evo2-zen5-16c/cpu/linalg_jvp_vjp.md). The `zen5-cpu` profile is optional and excluded from remeasurement.
+
 # CPU Linalg JVP/VJP Benchmark Results
 
 - Target profile: `zen5-cpu`
