@@ -43,7 +43,8 @@ source commit. No artifact is executed, imported as Python, or sourced as shell.
 Reject traversal, absolute paths and symbolic links in bundles. Do not check
 out or execute the source run's code in the privileged ingestion job.
 
-Keep `amd-cpu` as the Linux nightly's identity. The `linux-cpu` profile is
+The Linux nightly writes `amd-cpu`, a hosted reference-only profile.
+The `linux-cpu` profile is
 retired (2026-11-02): a bundle whose `ingestion.json` declares `linux-cpu` is
 rejected (`Retired target profile`) instead of published, and existing reports
 under `result/linux-cpu/` stay as history (see `result/linux-cpu/RETIRED.md`).

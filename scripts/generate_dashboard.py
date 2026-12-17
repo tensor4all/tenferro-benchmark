@@ -3169,7 +3169,7 @@ def render_top(
     )
     if latest:
         intro += (
-            " Only the latest hardware generation is published here ("
+            " The canonical results cover these hardware profiles ("
             + ", ".join(f"<code>{esc(profile)}</code>" for profile in latest)
             + "); older generations stay in the repository and its git history."
         )

@@ -198,8 +198,17 @@ jobs:
           test -f _site/hosted/amd-cpu/index.html && test -f _site/hosted/amd-cpu/latency/index.html
           test -f _site/hosted/mac-cpu/index.html && test -f _site/hosted/mac-cpu/latency/index.html
           test ! -e _site/linux-cpu && test ! -e _site/mac-gpu && test ! -e _site/zen5-cpu && test ! -e _site/ryzen-9955hx-cpu
-          if grep -rlE 'amd-cpu|linux-cpu|mac-cpu|mac-gpu|zen5-cpu|ryzen-9955hx-cpu' _site/cpu _site/gpu _site/history.html; then
+          test -d _site/evo2-zen5-16c
+          test -d _site/nvidia-gpu
+          if grep -rlE 'amd-cpu|linux-cpu|mac-cpu|mac-gpu|zen5-cpu|ryzen-9955hx-cpu' \
+            _site/cpu _site/gpu _site/evo2-zen5-16c _site/nvidia-gpu _site/history.html; then
             echo "ERROR: canonical pages mention a hosted or older hardware profile" >&2
+            exit 1
+          fi
+          test -d _site/amd-cpu/cpu
+          test -d _site/mac-cpu/cpu
+          if grep -rlE 'evo2-zen5-16c|nvidia-gpu' _site/hosted _site/amd-cpu _site/mac-cpu; then
+            echo "ERROR: hosted pages mention a canonical hardware profile" >&2
             exit 1
           fi
           if grep -rlE 'mac-gpu|zen5-cpu|ryzen-9955hx-cpu' _site; then
