@@ -21,28 +21,28 @@
         "count": 6
       }
     },
-    "collected_at": "2026-12-15T22:09:47+00:00",
-    "harness_commit": "1e8ad9484e7899be658f10438e27ca3775d0f338",
+    "collected_at": "2026-12-17T20:56:58+00:00",
+    "harness_commit": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
     "missing_suites": [],
     "schema_version": 1,
     "source": {
-      "artifact_id": 16937303296,
-      "artifact_kind": "results",
-      "artifact_name": "runpod-gpu-benchmark-49656676094-attempt1",
-      "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/49656676094/artifacts/16937303296",
-      "conclusion": "success",
-      "created_at": "2026-12-15T22:18:28Z",
-      "digest": "sha256:d515fcc906dd228b6d8cc4c8c808a545f5b56b0110d2391d1bad79caae95a4c0",
-      "event": "workflow_dispatch",
-      "expires_at": "2027-03-15T21:53:14Z",
-      "head_branch": "feat/nn-trace-arm-launches",
-      "head_sha": "1e8ad9484e7899be658f10438e27ca3775d0f338",
-      "repository": "tensor4all/tenferro-benchmark",
-      "run_attempt": 1,
-      "run_id": 49656676094,
-      "run_started_at": "2026-12-15T21:53:13Z",
-      "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/49656676094",
-      "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
+      "artifact_id": null,
+      "artifact_kind": null,
+      "artifact_name": null,
+      "artifact_url": null,
+      "conclusion": null,
+      "created_at": null,
+      "digest": null,
+      "event": "slurm",
+      "expires_at": null,
+      "head_branch": null,
+      "head_sha": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
+      "repository": null,
+      "run_attempt": null,
+      "run_id": 13724,
+      "run_started_at": null,
+      "run_url": null,
+      "workflow_path": null
     },
     "status": "partial",
     "suite_id": "gpu/nn",
@@ -50,12 +50,12 @@
   },
   "collected_at": "2026-12-17T20:56:58+00:00",
   "files": {
-    "result/nvidia-gpu/gpu/nn.md": "49d83eee528e87845f6f25349d1a0f5739d517acf48ffa00359fe4dffc7285ce",
-    "result/nvidia-gpu/gpu/nn.summary.json": "00f25f4a16db94a74b63c49416f02b5c011a07292a935a08e2278e9f99e9f9a9"
+    "result/nvidia-gpu/gpu/nn.md": "07a4ce27927d57c72c03d22a70ed183fa5678214e9bdcb9e7b976248c7f97171",
+    "result/nvidia-gpu/gpu/nn.summary.json": "a3812285d9009209c372401a8fb9bb738400d3658491f434dd8c84593939d9dc"
   },
   "hardware": {
     "cpu": "AMD EPYC 7713P 64-Core Processor",
-    "gpu": "NVIDIA A100 80GB PCIe",
+    "gpu": "NVIDIA A100 80GB PCIe (GPU-530977e1-4968-9283-4129-9fbec3e66542, ordinal 0)",
     "host": "primerose"
   },
   "schema_version": 1,

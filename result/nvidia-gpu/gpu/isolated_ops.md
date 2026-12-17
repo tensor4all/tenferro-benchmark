@@ -59,7 +59,7 @@ Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis
 | reduce_min_f64_n1048576 † | — | 15.681 (0.019) (superseded) | — | 7.218 (0.015) (superseded) | 76.168 (4.853) (superseded) |
 | reduce_min_contiguous_axis_f64_n1048576 † | contiguous_axis | 13.456 (0.016) | 2 | 7.044 (0.005) | 37.751 (0.291) |
 | reduce_min_strided_axis_f64_n1048576 † | strided_axis | 14.903 (0.008) | 2 | 12.836 (0.010) | 36.736 (0.344) |
-| reduce_sum_squares_f64_n1048576 | — | 14.691 (0.006) (superseded) | — | unsupported | unsupported |
+| reduce_sum_squares_f64_n1048576 | — | 14.691 (0.006) (superseded) | — | unsupported (superseded) | unsupported (superseded) |
 | reduce_sum_squares_contiguous_axis_f64_n1048576 | contiguous_axis | 12.302 (0.010) | 2 | unsupported | unsupported |
 | reduce_sum_squares_strided_axis_f64_n1048576 | strided_axis | 13.970 (0.008) | 2 | unsupported | unsupported |
 | reduce_mean_f64_n1048576 † | — | 20.595 (0.011) (superseded) | — | 7.080 (0.019) (superseded) | 76.979 (14.570) (superseded) |
