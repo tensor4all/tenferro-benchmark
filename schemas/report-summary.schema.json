@@ -51,6 +51,11 @@
           "backend": { "type": "string", "minLength": 1 },
           "median": { "type": ["number", "null"] },
           "iqr": { "type": ["number", "null"] },
+          "launches_per_op": {
+            "description": "Per-operation kernel/command launch count measured on an untimed steady-state pass (e.g. tenferro-cuda-trace or tenferro-trace).",
+            "type": ["integer", "null"],
+            "minimum": 0
+          },
           "status": { "type": "string", "minLength": 1 },
           "verified": { "type": "boolean" },
           "verification": {

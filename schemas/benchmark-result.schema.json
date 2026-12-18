@@ -95,6 +95,11 @@
         "min_ms": { "type": ["number", "null"], "minimum": 0 },
         "p95_ms": { "type": ["number", "null"], "minimum": 0 },
         "iqr_ms": { "type": ["number", "null"], "minimum": 0 },
+        "launches_per_op": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Per-operation kernel/command launch count measured on an untimed steady-state pass (for arms that report launches, e.g. tenferro-cuda-trace)."
+        },
         "timing_scope": {
           "enum": [
             "steady_state_host_api",

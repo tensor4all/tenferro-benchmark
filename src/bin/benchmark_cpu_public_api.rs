@@ -193,7 +193,7 @@ fn main() -> BenchResult<()> {
     if !append {
         writeln!(
             writer,
-            "suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,status,notes"
+            "suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,launches_per_op,status,notes"
         )?;
     }
 
@@ -1029,7 +1029,7 @@ fn emit_case(
             Ok((median_ms, iqr_ms)) => {
                 writeln!(
                     writer,
-                    "{},{},{},{},\"{}\",{},{median_ms:.6},{iqr_ms:.6},ok,\"{}\"",
+                    "{},{},{},{},\"{}\",{},{median_ms:.6},{iqr_ms:.6},,ok,\"{}\"",
                     case.suite,
                     case.benchmark,
                     case.dtype,
@@ -1051,7 +1051,7 @@ fn emit_case(
                 let status = error_status(&err.to_string());
                 writeln!(
                     writer,
-                    "{},{},{},{},\"{}\",{},,,{status},\"{}\"",
+                    "{},{},{},{},\"{}\",{},,,,{status},\"{}\"",
                     case.suite,
                     case.benchmark,
                     case.dtype,
@@ -1082,7 +1082,7 @@ fn emit_trace_case(
     if case.suite == "cpu/view_metadata" {
         writeln!(
             writer,
-            "{},{},{},{},\"{}\",tenferro-trace,,,unsupported,\"{}\"",
+            "{},{},{},{},\"{}\",tenferro-trace,,,,unsupported,\"{}\"",
             case.suite,
             case.benchmark,
             case.dtype,
@@ -1095,7 +1095,7 @@ fn emit_trace_case(
     if case.suite == "cpu/output_reuse" {
         writeln!(
             writer,
-            "{},{},{},{},\"{}\",tenferro-trace,,,unsupported,\"{}\"",
+            "{},{},{},{},\"{}\",tenferro-trace,,,,unsupported,\"{}\"",
             case.suite,
             case.benchmark,
             case.dtype,
@@ -1108,7 +1108,7 @@ fn emit_trace_case(
     if case.suite == "cpu/einsum_concrete" {
         writeln!(
             writer,
-            "{},{},{},{},\"{}\",tenferro-trace,,,unsupported,\"{}\"",
+            "{},{},{},{},\"{}\",tenferro-trace,,,,unsupported,\"{}\"",
             case.suite,
             case.benchmark,
             case.dtype,
@@ -1121,7 +1121,7 @@ fn emit_trace_case(
     if case.suite == "cpu/complex" && case.benchmark == "dot_general_with_conj" {
         writeln!(
             writer,
-            "{},{},{},{},\"{}\",tenferro-trace,,,unsupported,\"{}\"",
+            "{},{},{},{},\"{}\",tenferro-trace,,,,unsupported,\"{}\"",
             case.suite,
             case.benchmark,
             case.dtype,
@@ -1136,7 +1136,7 @@ fn emit_trace_case(
     {
         writeln!(
             writer,
-            "{},{},{},{},\"{}\",tenferro-trace,,,unsupported,\"{}\"",
+            "{},{},{},{},\"{}\",tenferro-trace,,,,unsupported,\"{}\"",
             case.suite,
             case.benchmark,
             case.dtype,
@@ -1149,7 +1149,7 @@ fn emit_trace_case(
     if case.suite == BATCH_FAMILY_SUITE && case.benchmark == "batched_svdvals" {
         writeln!(
             writer,
-            "{},{},{},{},\"{}\",tenferro-trace,,,unsupported,\"{}\"",
+            "{},{},{},{},\"{}\",tenferro-trace,,,,unsupported,\"{}\"",
             case.suite,
             case.benchmark,
             case.dtype,
@@ -1162,7 +1162,7 @@ fn emit_trace_case(
     if case.suite == "cpu/indexing_layout" && case.benchmark == "dynamic_update_slice" {
         writeln!(
             writer,
-            "{},{},{},{},\"{}\",tenferro-trace,,,unsupported,\"{}\"",
+            "{},{},{},{},\"{}\",tenferro-trace,,,,unsupported,\"{}\"",
             case.suite,
             case.benchmark,
             case.dtype,
@@ -1177,7 +1177,7 @@ fn emit_trace_case(
         Ok((median_ms, iqr_ms)) => {
             writeln!(
                 writer,
-                "{},{},{},{},\"{}\",tenferro-trace,{median_ms:.6},{iqr_ms:.6},ok,\"{}\"",
+                "{},{},{},{},\"{}\",tenferro-trace,{median_ms:.6},{iqr_ms:.6},,ok,\"{}\"",
                 case.suite,
                 case.benchmark,
                 case.dtype,
@@ -1198,7 +1198,7 @@ fn emit_trace_case(
             let status = error_status(&err.to_string());
             writeln!(
                 writer,
-                "{},{},{},{},\"{}\",tenferro-trace,,,{status},\"{}\"",
+                "{},{},{},{},\"{}\",tenferro-trace,,,,{status},\"{}\"",
                 case.suite,
                 case.benchmark,
                 case.dtype,

@@ -380,6 +380,14 @@ LEGACY_EAGER_BACKWARD_TEXT = (
 )
 
 
+def _launches_per_op(row: dict[str, str]) -> int | None:
+    raw = (row.get("launches_per_op") or "").strip()
+    if raw.isdigit():
+        return int(raw)
+    match = re.search(r"launches_per_op=(\d+)", row.get("notes", ""))
+    return int(match[1]) if match else None
+
+
 def format_table(paths: list[Path]) -> str:
     by_key: dict[tuple[str, str, str, str, str], dict[str, str]] = defaultdict(dict)
     timings: dict[tuple[str, str, str, str, str], dict[str, float]] = defaultdict(dict)
@@ -435,9 +443,8 @@ def format_table(paths: list[Path]) -> str:
                         total = re.search(r"median_batch_ms=([0-9.eE+-]+)", notes)
                         batch_timings[(key, backend)] = (count, float(total[1]) if total else float(median_ms) * count)
                 if status == "ok":
-                    launch_match = re.search(r"launches_per_op=(\d+)", notes)
-                    if launch_match:
-                        launches = int(launch_match[1])
+                    launches = _launches_per_op(row)
+                    if launches is not None:
                         if backend == "tenferro-trace":
                             trace_launches[key] = launches
                         cmd_match = re.search(r"execution_command_count=(\d+)", notes)
@@ -677,12 +684,14 @@ def build_summary(
             if threads.isdigit():
                 threads_seen.add(int(threads))
             cls = layout_policy.row_layout_class(row) or layout_policy.infer_from_case_id(benchmark)
+            launches = _launches_per_op(row) if status == "ok" else None
             summary_row = report_summary.make_row(
                 benchmark,
                 backend,
                 median,
                 status=status,
                 iqr=iqr,
+                launches_per_op=launches,
                 group=f"suite={suite} / dtype={dtype} / threads={threads} / shape={shape}",
                 verified=status == "ok" and median is not None,
                 reason=(

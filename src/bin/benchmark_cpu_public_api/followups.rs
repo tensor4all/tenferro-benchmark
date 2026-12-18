@@ -456,7 +456,7 @@ fn prepare_and_probe_trace(
     Ok((prepared, steady, counts))
 }
 
-fn timed_trace(args: &Args, case: &Case) -> BenchResult<((f64, f64), Option<String>)> {
+fn timed_trace(args: &Args, case: &Case) -> BenchResult<((f64, f64), Option<usize>, Option<String>)> {
     let mut shape = case.shape.split('x').map(str::parse::<usize>);
     let m = shape.next().unwrap()?;
     let n = shape.next().unwrap()?;
@@ -474,7 +474,7 @@ fn timed_trace(args: &Args, case: &Case) -> BenchResult<((f64, f64), Option<Stri
     })?;
     let (final_out, counts) = run_and_count_trace(&runtime, &mut engine, &prepared, &reads)?;
     validate(&final_out, &expected)?;
-    Ok((stats, Some(counts.format_notes())))
+    Ok((stats, Some(counts.launches_per_op), Some(counts.format_notes())))
 }
 
 pub(super) fn emit(
@@ -500,7 +500,7 @@ pub(super) fn emit(
         )?;
     }
     if args.execution_filter.runs_trace() {
-        candidates::row_with_extra_notes(
+        candidates::row_with_launch_counts(
             writer,
             args,
             case,
@@ -562,6 +562,54 @@ mod tests {
             );
             eprintln!("trace {name}: {}", counts.format_notes());
         }
+        Ok(())
+    }
+
+    #[test]
+    fn csv_record_writes_launches_per_op_column_next_to_medians() -> BenchResult<()> {
+        let args = Args {
+            output: PathBuf::from("unused.csv"),
+            attribution_output: None,
+            num_threads: 4,
+            runs: 1,
+            warmups: 0,
+            execution_filter: ExecutionFilter::Both,
+        };
+        let case = Case {
+            suite: SUITE,
+            benchmark: "gelu",
+            dtype: "f32",
+            shape: "1024x64",
+            notes: "public session API",
+            run: unused,
+        };
+        let mut buf = Vec::new();
+        candidates::row(&mut buf, &args, &case, "tenferro-direct", Ok((0.011, 0.001)))?;
+        candidates::row_with_launch_counts(
+            &mut buf,
+            &args,
+            &case,
+            "tenferro-trace",
+            Ok(((0.040, 0.002), Some(1), Some("launches_per_op=1".to_string()))),
+        )?;
+        let text = String::from_utf8(buf)?;
+        let lines: Vec<&str> = text.lines().collect();
+        assert_eq!(lines.len(), 2);
+        // Header: suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,launches_per_op,status,notes
+        assert!(
+            lines[0].starts_with(
+                "cpu/neural_public_api,gelu,f32,4,\"1024x64\",tenferro-direct,0.011000,0.001000,,ok,"
+            ),
+            "unexpected direct row: {}",
+            lines[0]
+        );
+        assert!(
+            lines[1].starts_with(
+                "cpu/neural_public_api,gelu,f32,4,\"1024x64\",tenferro-trace,0.040000,0.002000,1,ok,"
+            ),
+            "unexpected trace row: {}",
+            lines[1]
+        );
         Ok(())
     }
 }
