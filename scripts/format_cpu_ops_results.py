@@ -388,7 +388,7 @@ def _launches_per_op(row: dict[str, str]) -> int | None:
     return int(match[1]) if match else None
 
 
-def format_table(paths: list[Path]) -> str:
+def format_table(paths: list[Path], *, include_retained: bool = False) -> str:
     by_key: dict[tuple[str, str, str, str, str], dict[str, str]] = defaultdict(dict)
     timings: dict[tuple[str, str, str, str, str], dict[str, float]] = defaultdict(dict)
     trace_launches: dict[tuple[str, str, str, str, str], int] = {}
@@ -411,12 +411,13 @@ def format_table(paths: list[Path]) -> str:
             path_key, path_backend, _path_value = normalize_row(row)
             if path_backend:
                 seen_cells.add((path_key, path_backend))
-    for row in superseded_rows.retained_rows_for_paths(paths):
-        retained_key, retained_backend, _retained_value = normalize_row(row)
-        if not retained_backend or (retained_key, retained_backend) in seen_cells:
-            continue
-        seen_cells.add((retained_key, retained_backend))
-        all_rows.append(row)
+    if include_retained:
+        for row in superseded_rows.retained_rows_for_paths(paths):
+            retained_key, retained_backend, _retained_value = normalize_row(row)
+            if not retained_backend or (retained_key, retained_backend) in seen_cells:
+                continue
+            seen_cells.add((retained_key, retained_backend))
+            all_rows.append(row)
     for row in all_rows:
         key, backend, value = normalize_row(row)
         if backend:
@@ -663,6 +664,7 @@ def build_summary(
     suite_id: str | None = None,
     run_dir: Path | None = None,
     cpu_model: str | None = None,
+    include_retained: bool = False,
 ) -> dict:
     """Machine-readable sidecar for the same CSV rows the table is built from."""
     header = report_summary.metadata_from_run_metadata(run_metadata)
@@ -685,12 +687,13 @@ def build_summary(
             path_key, path_backend, _path_value = normalize_row(row)
             if path_backend:
                 seen_cells.add((path_key, path_backend))
-    for row in superseded_rows.retained_rows_for_paths(paths, suite_id=resolved_suite):
-        retained_key, retained_backend, _retained_value = normalize_row(row)
-        if not retained_backend or (retained_key, retained_backend) in seen_cells:
-            continue
-        seen_cells.add((retained_key, retained_backend))
-        all_rows.append(row)
+    if include_retained:
+        for row in superseded_rows.retained_rows_for_paths(paths, suite_id=resolved_suite):
+            retained_key, retained_backend, _retained_value = normalize_row(row)
+            if not retained_backend or (retained_key, retained_backend) in seen_cells:
+                continue
+            seen_cells.add((retained_key, retained_backend))
+            all_rows.append(row)
     for row in all_rows:
         key, backend, _value = normalize_row(row)
         if not backend:

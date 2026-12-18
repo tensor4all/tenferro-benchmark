@@ -143,7 +143,9 @@ def retained_rows(
         return []
     run_dir = Path(root) / "data" / "results" / str(run).strip("/")
     if not run_dir.is_dir():
-        return []
+        raise FileNotFoundError(
+            f"{path}: retained run {run_dir} for {profile} {suite_id} is missing"
+        )
     from cell_corrections import read_rows
 
     rows: list[dict[str, str]] = []
@@ -158,6 +160,11 @@ def retained_rows(
             )
             if spec is not None:
                 rows.append(row)
+    if not rows:
+        raise ValueError(
+            f"{path}: retained run {run_dir} for {profile} {suite_id} has no "
+            "superseded rows to carry"
+        )
     return rows
 
 

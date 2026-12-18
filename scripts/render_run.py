@@ -569,7 +569,9 @@ def render_linalg_jvp_vjp(run_dir: Path, out_dir: Path) -> list[Path]:
     )
 
 
-def render_public_api(run_dir: Path, out_dir: Path) -> list[Path]:
+def render_public_api(
+    run_dir: Path, out_dir: Path, *, include_retained: bool = False
+) -> list[Path]:
     import format_cpu_ops_results
 
     csvs = sorted(Path(run_dir).glob("cpu_public_api_t*.csv"))
@@ -578,12 +580,22 @@ def render_public_api(run_dir: Path, out_dir: Path) -> list[Path]:
     metadata, metadata_path = load_metadata(run_dir)
     target = metadata.get("target_profile") or "unknown"
     threads = recorded_threads(run_dir, metadata)
-    table = format_cpu_ops_results.format_table(csvs)
-    cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
-    suite_id = metadata.get("suite_id") or "cpu/public_api"
-    summary = format_cpu_ops_results.build_summary(
-        csvs, metadata, suite_id=suite_id, run_dir=run_dir, cpu_model=cpu_model
-    )
+    try:
+        table = format_cpu_ops_results.format_table(
+            csvs, include_retained=include_retained
+        )
+        cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
+        suite_id = metadata.get("suite_id") or "cpu/public_api"
+        summary = format_cpu_ops_results.build_summary(
+            csvs,
+            metadata,
+            suite_id=suite_id,
+            run_dir=run_dir,
+            cpu_model=cpu_model,
+            include_retained=include_retained,
+        )
+    except (FileNotFoundError, ValueError) as error:
+        raise RenderError(str(error)) from None
     name = suite_id.split("/")[-1]
     lines = run_header(
         title="CPU Public API Benchmark Results",
@@ -1001,7 +1013,9 @@ def detect_suite(run_dir: Path, metadata: dict[str, Any]) -> str:
     raise RenderError(f"{run_dir}: cannot determine the suite to render")
 
 
-def render(run_dir: Path, out_dir: Path | None = None) -> list[Path]:
+def render(
+    run_dir: Path, out_dir: Path | None = None, *, include_retained: bool = False
+) -> list[Path]:
     """Render every report a run directory can produce; deterministic in its inputs."""
     run_dir = Path(run_dir).resolve()
     if not run_dir.is_dir():
@@ -1009,7 +1023,12 @@ def render(run_dir: Path, out_dir: Path | None = None) -> list[Path]:
     out_dir = Path(out_dir).resolve() if out_dir is not None else run_dir
     metadata, _ = load_metadata(run_dir)
     suite_id = detect_suite(run_dir, metadata)
-    written = RENDERERS[suite_id](run_dir, out_dir)
+    if suite_id == "cpu/public_api":
+        written = render_public_api(
+            run_dir, out_dir, include_retained=include_retained
+        )
+    else:
+        written = RENDERERS[suite_id](run_dir, out_dir)
     for extra in EXTRA_RENDERERS.get(suite_id, ()):
         written.extend(extra(run_dir, out_dir))
     return written

@@ -355,7 +355,7 @@ def _render_runs(run_dirs: list[Path], work: Path, root: Path) -> list[Path]:
     for run_dir in run_dirs:
         out = work / _repo_relative(run_dir, root)
         try:
-            render_run.render(run_dir, out)
+            render_run.render(run_dir, out, include_retained=True)
         except render_run.RenderError as error:
             raise PublishError(str(error)) from None
         metadata = run_dir / "run.yaml"
