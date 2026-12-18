@@ -162,6 +162,8 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/elementwise_reduction | `log` | - | f64 | 8 | `8388608` | 1.803 ± 0.440 | - | 1.816 ± 0.262 | - | 5.462 ± 0.353 | 12.525 ± 0.175 | 50.716 ± 5.871 | 8.422 ± 9.330 |
 | cpu/elementwise_reduction | `log1p` | - | f64 | 4 | `4194304` | 1.575 ± 0.011 | - | 1.581 ± 0.008 | - | 4.072 ± 0.353 | 6.341 ± 0.241 | 29.575 ± 3.977 | 8.541 ± 5.305 |
 | cpu/elementwise_reduction | `log1p` | - | f64 | 8 | `4194304` | 0.825 ± 0.065 | - | 0.857 ± 0.089 | - | 2.048 ± 0.383 | 6.368 ± 0.425 | 29.799 ± 4.581 | 4.479 ± 2.130 |
+| cpu/elementwise_reduction | `masked_log_softmax_axis1` | - | f64 | 4 | `1024x64` | 0.097 ± 0.001 (superseded) | 0.111 ± 0.001 (superseded) | unsupported | - | unsupported | 0.103 ± 0.005 (superseded) | - | - |
+| cpu/elementwise_reduction | `masked_log_softmax_axis1` | - | f64 | 8 | `1024x64` | 0.093 ± 0.001 (superseded) | 0.110 ± 0.001 (superseded) | unsupported | - | unsupported | 0.148 ± 0.003 (superseded) | - | - |
 | cpu/elementwise_reduction | `masked_log_softmax_contiguous_axis` | contiguous_axis | f64 | 4 | `1024x64` | 0.095 ± 0.000 | 0.099 ± 0.002 | unsupported | - | unsupported | 0.152 ± 0.006 | - | - |
 | cpu/elementwise_reduction | `masked_log_softmax_contiguous_axis` | contiguous_axis | f64 | 8 | `1024x64` | 0.087 ± 0.001 | 0.090 ± 0.001 | unsupported | - | unsupported | 0.210 ± 0.035 | - | - |
 | cpu/elementwise_reduction | `masked_log_softmax_strided_axis` | strided_axis | f64 | 4 | `1024x64` | 0.096 ± 0.001 | 0.099 ± 0.002 | unsupported | - | unsupported | 0.130 ± 0.011 | - | - |
@@ -178,26 +180,44 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/elementwise_reduction | `pow` | - | f64 | 8 | `4194304` | 6.223 ± 0.051 | - | 6.186 ± 0.019 | - | 4.362 ± 0.215 | 15.058 ± 0.345 | 125.637 ± 5.336 | 11.654 ± 0.193 |
 | cpu/elementwise_reduction | `reduce_max_all` | - | f64 | 4 | `8192x4096` | 4.306 ± 0.022 | - | 4.275 ± 0.035 | - | 4.232 ± 0.016 | 16.992 ± 0.040 | 11.508 ± 0.241 | - |
 | cpu/elementwise_reduction | `reduce_max_all` | - | f64 | 8 | `8192x4096` | 4.217 ± 0.023 | - | 4.243 ± 0.009 | - | 4.191 ± 0.007 | 16.958 ± 0.070 | 11.083 ± 0.304 | - |
+| cpu/elementwise_reduction | `reduce_max_axis0` | - | f64 | 4 | `2048x2048` | 0.504 ± 0.014 (superseded) | - | 0.507 ± 0.027 (superseded) | - | 8.231 ± 0.059 (superseded) | 0.462 ± 0.021 (superseded) | 1.124 ± 0.131 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_max_axis0` | - | f64 | 8 | `2048x2048` | 0.253 ± 0.003 (superseded) | - | 0.259 ± 0.012 (superseded) | - | 5.639 ± 0.029 (superseded) | 0.452 ± 0.063 (superseded) | 1.214 ± 0.067 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_max_axis1` | - | f64 | 4 | `2048x2048` | 0.460 ± 0.009 (superseded) | - | 0.471 ± 0.007 (superseded) | - | 0.787 ± 0.012 (superseded) | 1.171 ± 0.040 (superseded) | 0.622 ± 0.036 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_max_axis1` | - | f64 | 8 | `2048x2048` | 0.332 ± 0.003 (superseded) | - | 0.273 ± 0.005 (superseded) | - | 0.397 ± 0.008 (superseded) | 1.180 ± 0.037 (superseded) | 0.594 ± 0.020 (superseded) | - |
 | cpu/elementwise_reduction | `reduce_max_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.500 ± 0.031 | - | 0.511 ± 0.029 | - | 0.210 ± 0.014 | 1.184 ± 0.036 | 1.097 ± 0.126 | - |
 | cpu/elementwise_reduction | `reduce_max_contiguous_axis` | contiguous_axis | f64 | 8 | `2048x2048` | 0.255 ± 0.006 | - | 0.259 ± 0.012 | - | 0.110 ± 0.012 | 1.174 ± 0.018 | 1.152 ± 0.185 | - |
 | cpu/elementwise_reduction | `reduce_max_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 0.402 ± 0.011 | - | 0.405 ± 0.007 | - | 0.624 ± 0.010 | 0.463 ± 0.007 | 0.567 ± 0.030 | - |
 | cpu/elementwise_reduction | `reduce_max_strided_axis` | strided_axis | f64 | 8 | `2048x2048` | 0.236 ± 0.005 | - | 0.232 ± 0.005 | - | 0.400 ± 0.008 | 0.469 ± 0.041 | 0.588 ± 0.017 | - |
 | cpu/elementwise_reduction | `reduce_min_all` | - | f64 | 4 | `8192x4096` | 4.309 ± 0.012 | - | 4.294 ± 0.036 | - | 4.224 ± 0.011 | 16.968 ± 0.039 | 12.695 ± 0.029 | - |
 | cpu/elementwise_reduction | `reduce_min_all` | - | f64 | 8 | `8192x4096` | 4.211 ± 0.032 | - | 4.243 ± 0.009 | - | 4.178 ± 0.020 | 16.981 ± 0.053 | 12.563 ± 0.054 | - |
+| cpu/elementwise_reduction | `reduce_min_axis0` | - | f64 | 4 | `2048x2048` | 0.483 ± 0.024 (superseded) | - | 0.522 ± 0.066 (superseded) | - | 8.177 ± 0.144 (superseded) | 0.485 ± 0.056 (superseded) | 1.109 ± 0.084 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_min_axis0` | - | f64 | 8 | `2048x2048` | 0.237 ± 0.004 (superseded) | - | 0.240 ± 0.006 (superseded) | - | 6.321 ± 0.025 (superseded) | 0.531 ± 0.030 (superseded) | 1.121 ± 0.127 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_min_axis1` | - | f64 | 4 | `4096x4096` | 2.525 ± 0.039 (superseded) | - | 2.583 ± 0.022 (superseded) | - | 2.915 ± 0.014 (superseded) | 4.541 ± 0.103 (superseded) | 4.537 ± 0.079 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_min_axis1` | - | f64 | 8 | `4096x4096` | 2.091 ± 0.011 (superseded) | - | 2.134 ± 0.026 (superseded) | - | 1.941 ± 0.016 (superseded) | 4.549 ± 0.093 (superseded) | 4.500 ± 0.042 (superseded) | - |
 | cpu/elementwise_reduction | `reduce_min_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.493 ± 0.042 | - | 0.468 ± 0.032 | - | 0.197 ± 0.012 | 1.191 ± 0.031 | 1.054 ± 0.121 | - |
 | cpu/elementwise_reduction | `reduce_min_contiguous_axis` | contiguous_axis | f64 | 8 | `2048x2048` | 0.244 ± 0.012 | - | 0.239 ± 0.006 | - | 0.110 ± 0.004 | 1.180 ± 0.032 | 1.115 ± 0.160 | - |
 | cpu/elementwise_reduction | `reduce_min_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 0.392 ± 0.014 | - | 0.396 ± 0.012 | - | 0.625 ± 0.011 | 0.499 ± 0.008 | 0.559 ± 0.035 | - |
 | cpu/elementwise_reduction | `reduce_min_strided_axis` | strided_axis | f64 | 8 | `2048x2048` | 0.236 ± 0.004 | - | 0.229 ± 0.004 | - | 0.400 ± 0.006 | 0.458 ± 0.022 | 0.578 ± 0.023 | - |
 | cpu/elementwise_reduction | `reduce_prod_all` | - | f64 | 4 | `8192x4096` | 4.933 ± 0.016 | - | 4.946 ± 0.013 | - | 4.143 ± 0.008 | 8.315 ± 0.061 | 6.614 ± 0.158 | - |
 | cpu/elementwise_reduction | `reduce_prod_all` | - | f64 | 8 | `8192x4096` | 4.674 ± 0.004 | - | 4.683 ± 0.004 | - | 4.157 ± 0.019 | 8.292 ± 0.028 | 6.810 ± 0.132 | - |
+| cpu/elementwise_reduction | `reduce_prod_axis0` | - | f64 | 4 | `2048x2048` | 0.178 ± 0.008 (superseded) | - | 0.170 ± 0.005 (superseded) | - | 0.684 ± 0.025 (superseded) | 0.428 ± 0.045 (superseded) | 0.590 ± 0.021 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_prod_axis0` | - | f64 | 8 | `2048x2048` | 0.094 ± 0.005 (superseded) | - | 0.099 ± 0.004 (superseded) | - | 0.570 ± 0.005 (superseded) | 0.442 ± 0.074 (superseded) | 0.611 ± 0.045 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_prod_axis1` | - | f64 | 4 | `2048x2048` | 0.413 ± 0.006 (superseded) | - | 0.415 ± 0.006 (superseded) | - | 0.168 ± 0.008 (superseded) | 0.368 ± 0.064 (superseded) | 0.569 ± 0.063 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_prod_axis1` | - | f64 | 8 | `2048x2048` | 0.239 ± 0.004 (superseded) | - | 0.240 ± 0.004 (superseded) | - | 0.096 ± 0.009 (superseded) | 0.367 ± 0.050 (superseded) | 0.591 ± 0.030 (superseded) | - |
 | cpu/elementwise_reduction | `reduce_prod_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.177 ± 0.007 | - | 0.173 ± 0.006 | - | 0.179 ± 0.010 | 0.379 ± 0.045 | 0.591 ± 0.042 | - |
 | cpu/elementwise_reduction | `reduce_prod_contiguous_axis` | contiguous_axis | f64 | 8 | `2048x2048` | 0.098 ± 0.005 | - | 0.098 ± 0.002 | - | 0.094 ± 0.007 | 0.337 ± 0.020 | 0.579 ± 0.014 | - |
 | cpu/elementwise_reduction | `reduce_prod_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 0.410 ± 0.007 | - | 0.412 ± 0.006 | - | 0.657 ± 0.015 | 0.435 ± 0.078 | 0.586 ± 0.015 | - |
 | cpu/elementwise_reduction | `reduce_prod_strided_axis` | strided_axis | f64 | 8 | `2048x2048` | 0.238 ± 0.005 | - | 0.242 ± 0.004 | - | 0.449 ± 0.006 | 0.396 ± 0.120 | 0.573 ± 0.039 | - |
 | cpu/elementwise_reduction | `reduce_sum_all` | - | f64 | 4 | `8192x4096` | 4.940 ± 0.017 | - | 4.936 ± 0.013 | - | 4.224 ± 0.041 | 5.868 ± 0.148 | 7.194 ± 0.261 | - |
 | cpu/elementwise_reduction | `reduce_sum_all` | - | f64 | 8 | `8192x4096` | 4.672 ± 0.002 | - | 4.682 ± 0.005 | - | 4.217 ± 0.078 | 6.105 ± 0.095 | 6.962 ± 0.050 | - |
+| cpu/elementwise_reduction | `reduce_sum_axis0` | - | f64 | 4 | `2048x2048` | 0.181 ± 0.007 (superseded) | - | 0.174 ± 0.015 (superseded) | - | 0.647 ± 0.010 (superseded) | 0.454 ± 0.054 (superseded) | 0.656 ± 0.072 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_sum_axis0` | - | f64 | 8 | `2048x2048` | 0.089 ± 0.005 (superseded) | - | 0.098 ± 0.004 (superseded) | - | 0.431 ± 0.006 (superseded) | 0.426 ± 0.059 (superseded) | 0.573 ± 0.028 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_sum_axis1` | - | f64 | 4 | `2048x2048` | 0.410 ± 0.008 (superseded) | - | 0.413 ± 0.006 (superseded) | - | 0.181 ± 0.014 (superseded) | 0.329 ± 0.032 (superseded) | 0.577 ± 0.021 (superseded) | - |
+| cpu/elementwise_reduction | `reduce_sum_axis1` | - | f64 | 8 | `2048x2048` | 0.240 ± 0.003 (superseded) | - | 0.246 ± 0.004 (superseded) | - | 0.093 ± 0.003 (superseded) | 0.304 ± 0.045 (superseded) | 0.591 ± 0.048 (superseded) | - |
 | cpu/elementwise_reduction | `reduce_sum_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.178 ± 0.013 | - | 0.183 ± 0.010 | - | 0.167 ± 0.009 | 0.326 ± 0.038 | 0.530 ± 0.029 | - |
 | cpu/elementwise_reduction | `reduce_sum_contiguous_axis` | contiguous_axis | f64 | 8 | `2048x2048` | 0.103 ± 0.005 | - | 0.101 ± 0.005 | - | 0.099 ± 0.008 | 0.336 ± 0.031 | 0.529 ± 0.010 | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | - | f64 | 4 | `2048x2048` | 0.172 ± 0.002 (superseded) | 0.166 ± 0.002 (superseded) | unsupported | - | unsupported | unsupported | - | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | - | f64 | 8 | `2048x2048` | 0.088 ± 0.001 (superseded) | 0.085 ± 0.004 (superseded) | unsupported | - | unsupported | unsupported | - | - |
 | cpu/elementwise_reduction | `reduce_sum_squares_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.173 ± 0.002 | 0.169 ± 0.002 | unsupported | - | unsupported | unsupported | - | - |
 | cpu/elementwise_reduction | `reduce_sum_squares_contiguous_axis` | contiguous_axis | f64 | 8 | `2048x2048` | 0.086 ± 0.001 | 0.086 ± 0.002 | unsupported | - | unsupported | unsupported | - | - |
 | cpu/elementwise_reduction | `reduce_sum_squares_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 0.394 ± 0.003 | 0.399 ± 0.002 | unsupported | - | unsupported | unsupported | - | - |
@@ -704,6 +724,10 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `gelu_tanh` | - | f32 | 4 | `4096x256` | 0.414 ± 0.003 | 0.420 ± 0.003 | 0.421 ± 0.002 | 1 | 0.575 ± 0.021 | 0.356 ± 0.032 | - | - |
 | cpu/neural_public_api | `gelu_tanh` | - | f32 | 8 | `1024x64` | 0.017 ± 0.000 | 0.017 ± 0.000 | 0.018 ± 0.000 | 1 | 0.025 ± 0.001 | 0.059 ± 0.010 | - | - |
 | cpu/neural_public_api | `gelu_tanh` | - | f32 | 8 | `4096x256` | 0.209 ± 0.001 | 0.213 ± 0.001 | 0.214 ± 0.002 | 1 | 0.302 ± 0.016 | 0.364 ± 0.017 | - | - |
+| cpu/neural_public_api | `layer_norm` | - | f32 | 4 | `1024x64` | 0.050 ± 0.000 (superseded) | 0.063 ± 0.001 (superseded) | unsupported | - | 0.037 ± 0.001 (superseded) | 0.084 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `layer_norm` | - | f32 | 4 | `4096x256` | 0.213 ± 0.006 (superseded) | 0.230 ± 0.005 (superseded) | unsupported | - | 0.224 ± 0.004 (superseded) | 0.404 ± 0.016 (superseded) | - | - |
+| cpu/neural_public_api | `layer_norm` | - | f32 | 8 | `1024x64` | 0.051 ± 0.001 (superseded) | 0.063 ± 0.000 (superseded) | unsupported | - | 0.023 ± 0.001 (superseded) | 0.083 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `layer_norm` | - | f32 | 8 | `4096x256` | 0.199 ± 0.005 (superseded) | 0.212 ± 0.004 (superseded) | unsupported | - | 0.192 ± 0.010 (superseded) | 0.550 ± 0.141 (superseded) | - | - |
 | cpu/neural_public_api | `layer_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.052 ± 0.000 | 0.055 ± 0.001 | 0.055 ± 0.001 | 11 | 0.037 ± 0.003 | 0.087 ± 0.005 | - | - |
 | cpu/neural_public_api | `layer_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.327 ± 0.003 | 0.334 ± 0.006 | 0.334 ± 0.006 | 11 | 0.227 ± 0.009 | 0.411 ± 0.028 | - | - |
 | cpu/neural_public_api | `layer_norm_contiguous_axis` | contiguous_axis | f32 | 8 | `1024x64` | 0.046 ± 0.000 | 0.050 ± 0.001 | 0.049 ± 0.001 | 11 | 0.025 ± 0.001 | 0.084 ± 0.003 | - | - |
@@ -712,6 +736,10 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `layer_norm_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.204 ± 0.002 | 0.205 ± 0.007 | 0.218 ± 0.006 | 11 | 0.775 ± 0.021 | 0.371 ± 0.018 | - | - |
 | cpu/neural_public_api | `layer_norm_strided_axis` | strided_axis | f32 | 8 | `1024x64` | 0.048 ± 0.001 | 0.051 ± 0.001 | 0.051 ± 0.000 | 11 | 0.071 ± 0.002 | 0.067 ± 0.005 | - | - |
 | cpu/neural_public_api | `layer_norm_strided_axis` | strided_axis | f32 | 8 | `4096x256` | 0.196 ± 0.006 | 0.204 ± 0.002 | 0.210 ± 0.002 | 11 | 0.836 ± 0.066 | 0.369 ± 0.040 | - | - |
+| cpu/neural_public_api | `log_softmax` | - | f32 | 4 | `1024x64` | 0.060 ± 0.002 (superseded) | 0.070 ± 0.001 (superseded) | unsupported | - | 0.021 ± 0.000 (superseded) | 0.151 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `log_softmax` | - | f32 | 4 | `4096x256` | 0.256 ± 0.005 (superseded) | 0.278 ± 0.001 (superseded) | unsupported | - | 0.139 ± 0.003 (superseded) | 0.675 ± 0.019 (superseded) | - | - |
+| cpu/neural_public_api | `log_softmax` | - | f32 | 8 | `1024x64` | 0.060 ± 0.001 (superseded) | 0.069 ± 0.001 (superseded) | unsupported | - | 0.018 ± 0.001 (superseded) | 0.147 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `log_softmax` | - | f32 | 8 | `4096x256` | 0.238 ± 0.008 (superseded) | 0.242 ± 0.010 (superseded) | unsupported | - | 0.155 ± 0.021 (superseded) | 0.855 ± 0.037 (superseded) | - | - |
 | cpu/neural_public_api | `log_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.067 ± 0.000 | 0.071 ± 0.001 | 0.070 ± 0.000 | 10 | 0.023 ± 0.004 | 0.148 ± 0.004 | - | - |
 | cpu/neural_public_api | `log_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.409 ± 0.004 | 0.492 ± 0.009 | 0.408 ± 0.010 | 10 | 0.139 ± 0.002 | 0.702 ± 0.033 | - | - |
 | cpu/neural_public_api | `log_softmax_contiguous_axis` | contiguous_axis | f32 | 8 | `1024x64` | 0.061 ± 0.000 | 0.063 ± 0.000 | 0.063 ± 0.000 | 10 | 0.019 ± 0.002 | 0.148 ± 0.005 | - | - |
@@ -720,6 +748,10 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `log_softmax_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.256 ± 0.004 | 0.293 ± 0.011 | 0.267 ± 0.005 | 10 | 0.196 ± 0.001 | 0.474 ± 0.038 | - | - |
 | cpu/neural_public_api | `log_softmax_strided_axis` | strided_axis | f32 | 8 | `1024x64` | 0.059 ± 0.000 | 0.060 ± 0.000 | 0.060 ± 0.000 | 10 | 0.044 ± 0.000 | 0.084 ± 0.004 | - | - |
 | cpu/neural_public_api | `log_softmax_strided_axis` | strided_axis | f32 | 8 | `4096x256` | 0.232 ± 0.007 | 0.265 ± 0.006 | 0.248 ± 0.013 | 10 | 0.452 ± 0.010 | 0.476 ± 0.031 | - | - |
+| cpu/neural_public_api | `masked_softmax` | - | f32 | 4 | `1024x64` | 0.074 ± 0.001 (superseded) | 0.086 ± 0.001 (superseded) | unsupported | - | unsupported | 0.166 ± 0.004 (superseded) | - | - |
+| cpu/neural_public_api | `masked_softmax` | - | f32 | 4 | `4096x256` | 0.353 ± 0.005 (superseded) | 0.371 ± 0.012 (superseded) | unsupported | - | unsupported | 0.849 ± 0.033 (superseded) | - | - |
+| cpu/neural_public_api | `masked_softmax` | - | f32 | 8 | `1024x64` | 0.074 ± 0.001 (superseded) | 0.087 ± 0.001 (superseded) | unsupported | - | unsupported | 0.168 ± 0.062 (superseded) | - | - |
+| cpu/neural_public_api | `masked_softmax` | - | f32 | 8 | `4096x256` | 0.329 ± 0.010 (superseded) | 0.340 ± 0.011 (superseded) | unsupported | - | unsupported | 0.888 ± 0.228 (superseded) | - | - |
 | cpu/neural_public_api | `masked_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.076 ± 0.000 | 0.079 ± 0.001 | 0.079 ± 0.000 | 11 | unsupported | 0.171 ± 0.009 | - | - |
 | cpu/neural_public_api | `masked_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.561 ± 0.002 | 0.578 ± 0.005 | 0.586 ± 0.004 | 11 | unsupported | 0.903 ± 0.027 | - | - |
 | cpu/neural_public_api | `masked_softmax_contiguous_axis` | contiguous_axis | f32 | 8 | `1024x64` | 0.070 ± 0.000 | 0.075 ± 0.002 | 0.074 ± 0.002 | 11 | unsupported | 0.170 ± 0.005 | - | - |
@@ -728,6 +760,10 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `masked_softmax_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.352 ± 0.001 | 0.353 ± 0.010 | 0.366 ± 0.006 | 11 | unsupported | 0.604 ± 0.017 | - | - |
 | cpu/neural_public_api | `masked_softmax_strided_axis` | strided_axis | f32 | 8 | `1024x64` | 0.073 ± 0.001 | 0.075 ± 0.004 | 0.075 ± 0.002 | 11 | unsupported | 0.140 ± 0.006 | - | - |
 | cpu/neural_public_api | `masked_softmax_strided_axis` | strided_axis | f32 | 8 | `4096x256` | 0.333 ± 0.010 | 0.337 ± 0.010 | 0.343 ± 0.008 | 11 | unsupported | 0.652 ± 0.040 | - | - |
+| cpu/neural_public_api | `reduce_mean` | - | f32 | 4 | `1024x64` | 0.010 ± 0.000 (superseded) | 0.012 ± 0.001 (superseded) | unsupported | - | 0.007 ± 0.000 (superseded) | 0.022 ± 0.000 (superseded) | - | - |
+| cpu/neural_public_api | `reduce_mean` | - | f32 | 4 | `4096x256` | 0.033 ± 0.001 (superseded) | 0.033 ± 0.000 (superseded) | unsupported | - | 0.019 ± 0.000 (superseded) | 0.076 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `reduce_mean` | - | f32 | 8 | `1024x64` | 0.010 ± 0.000 (superseded) | 0.012 ± 0.000 (superseded) | unsupported | - | 0.006 ± 0.000 (superseded) | 0.022 ± 0.000 (superseded) | - | - |
+| cpu/neural_public_api | `reduce_mean` | - | f32 | 8 | `4096x256` | 0.023 ± 0.001 (superseded) | 0.026 ± 0.000 (superseded) | unsupported | - | 0.012 ± 0.000 (superseded) | 0.078 ± 0.002 (superseded) | - | - |
 | cpu/neural_public_api | `reduce_mean_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.009 ± 0.000 | 0.010 ± 0.000 | 0.010 ± 0.000 | 3 | 0.006 ± 0.000 | 0.022 ± 0.000 | - | - |
 | cpu/neural_public_api | `reduce_mean_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.027 ± 0.001 | 0.024 ± 0.001 | 0.028 ± 0.001 | 3 | 0.020 ± 0.002 | 0.076 ± 0.001 | - | - |
 | cpu/neural_public_api | `reduce_mean_contiguous_axis` | contiguous_axis | f32 | 8 | `1024x64` | 0.009 ± 0.000 | 0.010 ± 0.000 | 0.010 ± 0.000 | 3 | 0.006 ± 0.000 | 0.022 ± 0.000 | - | - |
@@ -736,6 +772,10 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `reduce_mean_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.028 ± 0.000 | 0.035 ± 0.000 | 0.032 ± 0.003 | 3 | 0.059 ± 0.001 | 0.055 ± 0.012 | - | - |
 | cpu/neural_public_api | `reduce_mean_strided_axis` | strided_axis | f32 | 8 | `1024x64` | 0.009 ± 0.000 | 0.010 ± 0.000 | 0.010 ± 0.000 | 3 | 0.006 ± 0.000 | 0.025 ± 0.002 | - | - |
 | cpu/neural_public_api | `reduce_mean_strided_axis` | strided_axis | f32 | 8 | `4096x256` | 0.023 ± 0.001 | 0.023 ± 0.000 | 0.026 ± 0.001 | 3 | 0.038 ± 0.001 | 0.055 ± 0.020 | - | - |
+| cpu/neural_public_api | `rms_norm` | - | f32 | 4 | `1024x64` | 0.026 ± 0.000 (superseded) | 0.033 ± 0.000 (superseded) | unsupported | - | 0.040 ± 0.002 (superseded) | 0.072 ± 0.003 (superseded) | - | - |
+| cpu/neural_public_api | `rms_norm` | - | f32 | 4 | `4096x256` | 0.111 ± 0.003 (superseded) | 0.121 ± 0.003 (superseded) | unsupported | - | 0.105 ± 0.001 (superseded) | 0.384 ± 0.027 (superseded) | - | - |
+| cpu/neural_public_api | `rms_norm` | - | f32 | 8 | `1024x64` | 0.026 ± 0.001 (superseded) | 0.033 ± 0.000 (superseded) | unsupported | - | 0.040 ± 0.002 (superseded) | 0.075 ± 0.006 (superseded) | - | - |
+| cpu/neural_public_api | `rms_norm` | - | f32 | 8 | `4096x256` | 0.103 ± 0.003 (superseded) | 0.110 ± 0.002 (superseded) | unsupported | - | 0.146 ± 0.010 (superseded) | 0.494 ± 0.048 (superseded) | - | - |
 | cpu/neural_public_api | `rms_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.028 ± 0.000 | 0.029 ± 0.000 | 0.029 ± 0.000 | 7 | 0.041 ± 0.003 | 0.077 ± 0.005 | - | - |
 | cpu/neural_public_api | `rms_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.184 ± 0.003 | 0.187 ± 0.004 | 0.192 ± 0.009 | 7 | 0.107 ± 0.002 | 0.524 ± 0.016 | - | - |
 | cpu/neural_public_api | `rms_norm_contiguous_axis` | contiguous_axis | f32 | 8 | `1024x64` | 0.025 ± 0.000 | 0.026 ± 0.000 | 0.026 ± 0.000 | 7 | 0.041 ± 0.002 | 0.075 ± 0.004 | - | - |
@@ -752,6 +792,10 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `silu` | - | f32 | 4 | `4096x256` | 0.087 ± 0.001 | 0.091 ± 0.001 | 0.093 ± 0.002 | 1 | 0.227 ± 0.014 | 0.318 ± 0.016 | - | - |
 | cpu/neural_public_api | `silu` | - | f32 | 8 | `1024x64` | 0.007 ± 0.000 | 0.007 ± 0.000 | 0.008 ± 0.000 | 1 | 0.028 ± 0.003 | 0.052 ± 0.004 | - | - |
 | cpu/neural_public_api | `silu` | - | f32 | 8 | `4096x256` | 0.047 ± 0.002 | 0.049 ± 0.001 | 0.050 ± 0.002 | 1 | 0.136 ± 0.012 | 0.326 ± 0.021 | - | - |
+| cpu/neural_public_api | `softmax` | - | f32 | 4 | `1024x64` | 0.059 ± 0.000 (superseded) | 0.070 ± 0.001 (superseded) | unsupported | - | 0.025 ± 0.001 (superseded) | 0.145 ± 0.003 (superseded) | - | - |
+| cpu/neural_public_api | `softmax` | - | f32 | 4 | `4096x256` | 0.256 ± 0.003 (superseded) | 0.276 ± 0.004 (superseded) | unsupported | - | 0.171 ± 0.003 (superseded) | 0.666 ± 0.025 (superseded) | - | - |
+| cpu/neural_public_api | `softmax` | - | f32 | 8 | `1024x64` | 0.059 ± 0.000 (superseded) | 0.071 ± 0.000 (superseded) | unsupported | - | 0.017 ± 0.000 (superseded) | 0.144 ± 0.005 (superseded) | - | - |
+| cpu/neural_public_api | `softmax` | - | f32 | 8 | `4096x256` | 0.239 ± 0.015 (superseded) | 0.247 ± 0.011 (superseded) | unsupported | - | 0.089 ± 0.002 (superseded) | 0.860 ± 0.027 (superseded) | - | - |
 | cpu/neural_public_api | `softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.014 ± 0.000 | 0.014 ± 0.000 | 0.069 ± 0.000 | 9 | 0.025 ± 0.001 | 0.147 ± 0.008 | - | - |
 | cpu/neural_public_api | `softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.121 ± 0.001 | 0.121 ± 0.001 | 0.447 ± 0.007 | 9 | 0.170 ± 0.003 | 0.665 ± 0.042 | - | - |
 | cpu/neural_public_api | `softmax_contiguous_axis` | contiguous_axis | f32 | 8 | `1024x64` | 0.014 ± 0.000 | 0.014 ± 0.000 | 0.062 ± 0.000 | 9 | 0.018 ± 0.001 | 0.146 ± 0.006 | - | - |
@@ -764,6 +808,10 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/neural_public_api | `softplus` | - | f32 | 4 | `4096x256` | 0.364 ± 0.003 | 0.369 ± 0.003 | 0.370 ± 0.003 | 1 | 0.532 ± 0.019 | 0.939 ± 0.023 | - | - |
 | cpu/neural_public_api | `softplus` | - | f32 | 8 | `1024x64` | 0.015 ± 0.000 | 0.015 ± 0.000 | 0.016 ± 0.000 | 1 | 0.066 ± 0.002 | 0.123 ± 0.005 | - | - |
 | cpu/neural_public_api | `softplus` | - | f32 | 8 | `4096x256` | 0.185 ± 0.001 | 0.187 ± 0.001 | 0.190 ± 0.003 | 1 | 0.283 ± 0.013 | 0.926 ± 0.025 | - | - |
+| cpu/neural_public_api | `take_along_axis` | - | f32 | 4 | `1024x64` | 0.240 ± 0.003 (superseded) | 0.565 ± 0.010 (superseded) | unsupported | - | 0.116 ± 0.002 (superseded) | 0.041 ± 0.002 (superseded) | - | - |
+| cpu/neural_public_api | `take_along_axis` | - | f32 | 4 | `4096x256` | 3.178 ± 0.027 (superseded) | 8.718 ± 0.122 (superseded) | unsupported | - | 1.089 ± 0.017 (superseded) | 0.311 ± 0.021 (superseded) | - | - |
+| cpu/neural_public_api | `take_along_axis` | - | f32 | 8 | `1024x64` | 0.244 ± 0.003 (superseded) | 0.561 ± 0.003 (superseded) | unsupported | - | 0.116 ± 0.002 (superseded) | 0.055 ± 0.007 (superseded) | - | - |
+| cpu/neural_public_api | `take_along_axis` | - | f32 | 8 | `4096x256` | 2.475 ± 0.017 (superseded) | 8.023 ± 0.031 (superseded) | unsupported | - | 0.637 ± 0.016 (superseded) | 0.320 ± 0.036 (superseded) | - | - |
 | cpu/neural_public_api | `take_along_axis_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.245 ± 0.002 | 0.252 ± 0.002 | 0.245 ± 0.004 | 43 | 0.118 ± 0.004 | 0.043 ± 0.003 | - | - |
 | cpu/neural_public_api | `take_along_axis_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 3.190 ± 0.032 | 3.532 ± 0.066 | 3.521 ± 0.029 | 49 | 1.234 ± 0.031 | 0.326 ± 0.019 | - | - |
 | cpu/neural_public_api | `take_along_axis_contiguous_axis` | contiguous_axis | f32 | 8 | `1024x64` | 0.238 ± 0.004 | 0.253 ± 0.002 | 0.246 ± 0.004 | 43 | 0.132 ± 0.005 | 0.047 ± 0.004 | - | - |
@@ -818,6 +866,28 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 | cpu/view_metadata | `slice_view` | - | f64 | 8 | `4194304 -> 2096128` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
 | cpu/view_metadata | `transpose_view` | - | f64 | 4 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
 | cpu/view_metadata | `transpose_view` | - | f64 | 8 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `cpu/elementwise_reduction/masked_log_softmax_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_log_softmax_contiguous_axis`, `masked_log_softmax_strided_axis`.
+- `cpu/elementwise_reduction/reduce_max_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_max_contiguous_axis`, `reduce_max_strided_axis`.
+- `cpu/elementwise_reduction/reduce_max_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_max_contiguous_axis`, `reduce_max_strided_axis`.
+- `cpu/elementwise_reduction/reduce_min_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_min_contiguous_axis`, `reduce_min_strided_axis`.
+- `cpu/elementwise_reduction/reduce_min_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_min_contiguous_axis`, `reduce_min_strided_axis`.
+- `cpu/elementwise_reduction/reduce_prod_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_prod_contiguous_axis`, `reduce_prod_strided_axis`.
+- `cpu/elementwise_reduction/reduce_prod_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_prod_contiguous_axis`, `reduce_prod_strided_axis`.
+- `cpu/elementwise_reduction/reduce_sum_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_contiguous_axis`, `reduce_sum_strided_axis`.
+- `cpu/elementwise_reduction/reduce_sum_axis1` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_contiguous_axis`, `reduce_sum_strided_axis`.
+- `cpu/elementwise_reduction/reduce_sum_squares_axis0` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_sum_squares_contiguous_axis`, `reduce_sum_squares_strided_axis`.
+- `cpu/neural_public_api/layer_norm` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `layer_norm_contiguous_axis`, `layer_norm_strided_axis`.
+- `cpu/neural_public_api/log_softmax` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `log_softmax_contiguous_axis`, `log_softmax_strided_axis`.
+- `cpu/neural_public_api/masked_softmax` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_softmax_contiguous_axis`, `masked_softmax_strided_axis`.
+- `cpu/neural_public_api/reduce_mean` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `reduce_mean_contiguous_axis`, `reduce_mean_strided_axis`.
+- `cpu/neural_public_api/rms_norm` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `rms_norm_contiguous_axis`, `rms_norm_strided_axis`.
+- `cpu/neural_public_api/softmax` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `softmax_contiguous_axis`, `softmax_strided_axis`.
+- `cpu/neural_public_api/take_along_axis` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `take_along_axis_contiguous_axis`, `take_along_axis_strided_axis`.
 
 ## Trace launch counts
 
