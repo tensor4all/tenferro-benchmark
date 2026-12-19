@@ -23,6 +23,7 @@ backend set of a committed `result/<profile>/cpu/<suite>.summary.json`.
 | `cpu/small_work`, `cpu/overhead_smoke` | `tenferro-rs` | 0 | **not applicable** |
 | `cpu/perf_issues` | per-case references (`benchmarks/cpu/perf_issues.yaml`) | 0 | **not applicable** |
 | `cpu/libtorch_reference` (ad-hoc, not a target profile) | `tenferro-rs, libtorch-cpp` | 0 (never ingested) | **not applicable**: same-host ratio against one C++ ATen reference |
+| `cpu/latency` (evo2 maintained, first recording pending) | `tenferro-rs, libtorch-cpp` | 0 (first recording is a separate records PR) | **not applicable**: four fixed `exp` arms at 1T/8T against the LibTorch C++ CPU reference |
 
 The eager/trace axis exists only in `cpu/einsum`, `cpu/cpu_ops` (+ its derived `linalg_jvp_vjp`
 page) and `cpu/public_api`. In the other suites the "missing eager bar" is not a missing arm: those

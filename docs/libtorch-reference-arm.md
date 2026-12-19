@@ -154,3 +154,38 @@ Conditions of this run (2026-12-06):
   features that `Cargo.toml` (`default-features = false`) does not enable, and after enabling them
   `tenferro-cpu` needs an `elem-simd-math` version that conflicts with the locked set.
 - LibTorch `2.12.0+cpu` (C++ arm, `InferenceMode`, one thread); benchmark commit `a13e4a006bc0`.
+
+## cpu/latency: fixed eager per-op overhead case (#614)
+
+`cpu/latency` is a maintained fixed case built on the same LibTorch C++ reference
+arm and report-only ratio gate mechanism. It is the f32 `[2,2]` `exp` chain of
+tenferro-rs #2775/#3082: N forward calls (N = 10 and 100) and a separate backward
+arm, at threads 1 and 8, four arms:
+
+| arm | tenferro-rs | LibTorch C++ |
+|---|---|---|
+| `forward_compute_only` | concrete `TensorAnalytic::exp_read` | `at::exp` under `torch::NoGradGuard` |
+| `forward_eager_untracked` | `EagerSession::exp` on a `constant_from` leaf | `at::exp` on a plain tensor |
+| `forward_eager_tracked` | `EagerSession::exp` on a `variable_from` leaf | `at::exp` on a `requires_grad=true` tensor |
+| `backward` | one `EagerSession::backward` over the untimed N-exp graph | one `Tensor::backward` over the untimed N-exp graph |
+
+Per-op microseconds are the slope across N = 10 -> 100 (`(t100 - t10) / 90`),
+never one N. Inputs, engines, thread pools, eager runtimes and the backward
+forward graph are created outside the timer; returned outputs are retained until
+the clock stops. The backends alternate inside the same job for at least 3
+rounds per case, thread count and N. `scripts/generate_cpu_latency_cases.py`
+generates `benchmarks/cpu/latency.yaml` and `data/instances/cpu_latency.json`
+(`--check` guards drift).
+
+Every arm x thread row carries a report-only `<= 1.0` tenferro/LibTorch gate
+from #2775; no row blocks. The run record (`run.yaml` `collection`) records the
+LibTorch version, its CPU build settings, `at::set_num_threads`, the tenferro
+thread budget and the tenferro commit pin. The evo2 cell is `latency` (partition
+`perf`, 1 cell = 1 job) via `scripts/run_cpu_latency.sh`; the runner accepts the
+official libtorch CPU zip through `LIBTORCH_CPU_ZIP`. The first recording is a
+separate records PR on evo2.
+
+The published page is `result/<profile>/cpu/latency.md` (suite page) and, because
+the suite declares `defaults.regime: latency`, the dashboard publishes its cases
+on the dedicated latency page `_site/<profile>/cpu/latency/` (AGENTS.md). Both
+carry per-op µs per arm x threads and the tenferro/LibTorch ratio.

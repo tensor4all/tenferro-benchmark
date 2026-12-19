@@ -40,7 +40,7 @@
 #     (`RUN_PERMUTATION_SUITE=1`).
 #
 # Modes (single-job fallback). Optional positional argument (default: `all`):
-#   all | main | public_api | perf_issues | permutation | fft |
+#   all | main | public_api | perf_issues | latency | permutation | fft |
 #   session_matrix | small_work | overhead_smoke
 #
 # Per-cell mode (the weekly set split into one Slurm job per cell):
@@ -309,7 +309,8 @@ evo2_cells_tsv() {
         "session_matrix" "session_matrix" "1 4 8" "cpu/session_matrix" "20" \
         "overhead_smoke" "overhead_smoke" "" "cpu/overhead_smoke" "10" \
         "public_api" "public_api" "4 8" "cpu/public_api" "35" \
-        "perf_issues" "perf_issues" "1 4 8" "cpu/perf_issues" "35"
+        "perf_issues" "perf_issues" "1 4 8" "cpu/perf_issues" "35" \
+        "latency" "latency" "1 8" "cpu/latency" "15"
 }
 
 evo2_cell_row() {   # <cell> -> that cell's table row; exits 1 when unknown
@@ -451,6 +452,7 @@ run_cell() {   # <cell> <group> <marker> [thread counts...]
         overhead_smoke) ./scripts/run_overhead_smoke.sh ;;
         public_api) ./scripts/run_cpu_public_api.sh "${thread_list[@]}" ;;
         perf_issues) run_perf_issues_checked "$marker" "${thread_list[@]}" ;;
+        latency) ./scripts/run_cpu_latency.sh "${thread_list[@]}" ;;
         *)
             echo "ERROR: cell '$cell' names an unknown runner group '$group'" >&2
             return 2
@@ -768,6 +770,7 @@ main() {
                 ./scripts/run_small_work.sh "${thread_list[@]}"
                 ./scripts/run_cpu_session.sh "${thread_list[@]}"
                 ./scripts/run_overhead_smoke.sh
+                ./scripts/run_cpu_latency.sh 1 8
                 if [[ "$mode" == "all" ]]; then
                     ./scripts/run_cpu_public_api.sh "${public_api_thread_list[@]}"
                     run_perf_issues_checked "$marker" "${thread_list[@]}"
@@ -798,7 +801,7 @@ main() {
                 ./scripts/run_overhead_smoke.sh
                 ;;
             *)
-                echo "ERROR: unknown mode '$mode' (expected: all|main|public_api|perf_issues|permutation|fft|session_matrix|small_work|overhead_smoke, or --cell <cell>)" >&2
+                echo "ERROR: unknown mode '$mode' (expected: all|main|public_api|perf_issues|latency|permutation|fft|session_matrix|small_work|overhead_smoke, or --cell <cell>)" >&2
                 exit 2
                 ;;
         esac

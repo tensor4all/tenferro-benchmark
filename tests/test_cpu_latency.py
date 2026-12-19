@@ -1,0 +1,341 @@
+"""cpu/latency fixed case: generator, slope, ratio gate, renderer and evo2 cell."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import jsonschema
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import benchmark_libtorch_reference as latency  # noqa: E402
+import render_run  # noqa: E402
+import report_summary  # noqa: E402
+
+
+def load_generator():
+    path = ROOT / "scripts/generate_cpu_latency_cases.py"
+    spec = importlib.util.spec_from_file_location("generate_cpu_latency_cases", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def fixed_records(cases, per_op):
+    """Deterministic records: elapsed = fixed base + per_op * N, 9 samples."""
+    records = []
+    for case in cases:
+        for backend in latency.LATENCY_ARMS:
+            for round_index in range(3):
+                for n in case["n_values"]:
+                    total = 2000.0 + per_op[backend] * n
+                    records.append(
+                        {
+                            "suite_id": "cpu/latency",
+                            "case_id": case["id"],
+                            "arm": case["arm"],
+                            "backend": backend,
+                            "threads": case["threads"],
+                            "n": n,
+                            "round": round_index,
+                            "threads_actual": case["threads"],
+                            "backend_thread_budget": case["threads"],
+                            "validation_kind": "single_step_exp",
+                            "correctness_status": "passed",
+                            "samples_ns": [total] * 9,
+                        }
+                    )
+    return records
+
+
+class CpuLatencyPlanTest(unittest.TestCase):
+    def test_generator_matches_checked_in_suite_and_instances(self):
+        module = load_generator()
+        self.assertEqual(module.main(["--check"]), 0)
+        suite, cases = latency.load_latency_plan()
+        self.assertEqual(suite["suite_id"], "cpu/latency")
+        self.assertEqual(suite["defaults"]["regime"], "latency")
+        self.assertEqual(len(cases), 8)
+        self.assertEqual(
+            {(case["arm"], case["threads"]) for case in cases},
+            {
+                (arm, threads)
+                for arm in (
+                    "forward_compute_only",
+                    "forward_eager_untracked",
+                    "forward_eager_tracked",
+                    "backward",
+                )
+                for threads in (1, 8)
+            },
+        )
+        for case in cases:
+            self.assertEqual(case["dtype"], "f32")
+            self.assertEqual(case["shape"], [2, 2])
+            self.assertEqual(case["input"], [0.1, 0.2, 0.3, 0.4])
+            self.assertEqual(case["n_values"], [10, 100])
+            self.assertEqual(case["at_set_num_threads"], case["threads"])
+            self.assertEqual(case["backend_thread_budget"], case["threads"])
+
+    def test_slope_is_exact_across_n_and_ratio_is_tenferro_over_torch(self):
+        _, cases = latency.load_latency_plan()
+        records = fixed_records(cases, {"tenferro-rs": 1000.0, "libtorch-cpp": 500.0})
+        rows = latency.latency_slopes(records, cases)
+        self.assertEqual(len(rows), 16)
+        for row in rows:
+            expected = 1.0 if row["backend"] == "tenferro-rs" else 0.5
+            self.assertAlmostEqual(row["per_op_us"], expected, places=12)
+            self.assertEqual(row["rounds"], 3)
+            self.assertEqual(row["median_ns_by_n"], {
+                "10": 2000.0 + (10000.0 if row["backend"] == "tenferro-rs" else 5000.0),
+                "100": 2000.0 + (100000.0 if row["backend"] == "tenferro-rs" else 50000.0),
+            })
+        ratio = latency.latency_ratio_rows(rows, cases)
+        self.assertEqual(len(ratio), 8)
+        for row in ratio:
+            self.assertAlmostEqual(row["tenferro_us"], 1.0, places=12)
+            self.assertAlmostEqual(row["libtorch_us"], 0.5, places=12)
+            self.assertAlmostEqual(row["ratio"], 2.0, places=12)
+        gates = latency.latency_gate_rows(ratio)
+        self.assertEqual(len(gates), 8)
+        for gate in gates:
+            self.assertFalse(gate["blocking"])
+            self.assertEqual(gate["max_ratio"], 1.0)
+            self.assertEqual(gate["status"], "above_target")
+            self.assertEqual(gate["measured_ratio"], 2.0)
+
+    def test_backends_alternate_inside_one_job_for_at_least_three_rounds(self):
+        _, cases = latency.load_latency_plan()
+        cases = cases[:1]
+        commands = []
+
+        def fake_run_one(command, _env):
+            commands.append(command)
+            case_id = command[command.index("--case-id") + 1] if "--case-id" in command else command[command.index("--case") + 1]
+            case = next(
+                c for c in cases
+                if case_id.startswith(c["id"] + "_n")
+            )
+            n = int(case_id.rsplit("_n", 1)[1])
+            return {
+                "correctness_status": "passed",
+                "threads_actual": int(command[command.index("--threads") + 1]),
+                "backend_thread_budget": int(command[command.index("--threads") + 1]),
+                "validation_kind": "single_step_exp",
+                "max_rel_error": 0.0,
+                "samples": [{"elapsed_ns": 1000 * n + 1000, "iterations": 1}],
+            }
+
+        with mock.patch.object(latency, "run_one", side_effect=fake_run_one), \
+                mock.patch.object(latency, "print"):
+            records = latency.collect_latency(
+                cases,
+                Path("perf_issue_case"),
+                Path("benchmark_libtorch_reference"),
+                {},
+                cpu=None,
+                threads_list=[1, 8],
+                rounds=3,
+                warmups=0,
+                samples=1,
+                target_ns=1000,
+            )
+        # 2 threads x 3 rounds x 2 N x 2 backends = 24 processes.
+        self.assertEqual(len(commands), 24)
+        for threads in (1, 8):
+            self.assertEqual(
+                sum(1 for record in records if record["threads"] == threads), 12
+            )
+        for case_id in {record["case_id"] for record in records}:
+            self.assertEqual(
+                {record["round"] for record in records if record["case_id"] == case_id},
+                {0, 1, 2},
+            )
+        # Round 0 tenferro first, round 1 libtorch first: genuine alternation.
+        first_round = [r["backend"] for r in records if r["threads"] == 1 and r["round"] == 0]
+        second_round = [r["backend"] for r in records if r["threads"] == 1 and r["round"] == 1]
+        self.assertEqual(first_round[:2], ["tenferro-rs", "libtorch-cpp"])
+        self.assertEqual(second_round[:2], ["libtorch-cpp", "tenferro-rs"])
+
+    def test_report_carries_libtorch_build_threads_and_tenferro_pin(self):
+        _, cases = latency.load_latency_plan()
+        records = fixed_records(cases, {"tenferro-rs": 800.0, "libtorch-cpp": 1000.0})
+        rows = latency.latency_slopes(records, cases)
+        ratio = latency.latency_ratio_rows(rows, cases)
+        gates = latency.latency_gate_rows(ratio)
+        host = {
+            "hostname": "evo2",
+            "cpu_model": "AMD Ryzen AI MAX+ 395",
+            "scaling_governors": ["performance"],
+            "boost": "disabled",
+        }
+        metadata = {
+            "threads": [1, 8],
+            "tenferro_commit": "a" * 40,
+            "torch_version": "2.7.0+cpu",
+            "libtorch": {"version": "2.7.0+cpu", "build": "cpu"},
+            "rounds": 3,
+        }
+        report = latency.render_latency_report(ratio, gates, host, metadata, ROOT / "run")
+        self.assertIn("LibTorch: `2.7.0+cpu` (build: `cpu`)", report)
+        self.assertIn("- tenferro-rs: `" + "a" * 40 + "`", report)
+        self.assertIn("| `forward_compute_only` | 1 | 0.800 | 1.000 | 0.800× | 3 |", report)
+        self.assertIn("| `backward` | 8 | 0.800 | 1.000 | 0.800× | 3 |", report)
+        self.assertIn("| `forward_compute_only_t1` | 1.00× | 0.80× | `met` |", report)
+
+
+class CpuLatencyRenderTest(unittest.TestCase):
+    def test_render_run_emits_v2_summary_and_per_op_rows(self):
+        _, cases = latency.load_latency_plan()
+        records = fixed_records(cases, {"tenferro-rs": 1200.0, "libtorch-cpp": 600.0})
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory) / "data/results/evo2-zen5-16c/cpu/latency/20260101_000000"
+            run_dir.mkdir(parents=True)
+            (run_dir / "samples.jsonl").write_text(
+                "".join(json.dumps(record) + "\n" for record in records)
+            )
+            (run_dir / "run.yaml").write_text(
+                yaml.safe_dump(
+                    {
+                        "schema_version": 1,
+                        "target_profile": "evo2-zen5-16c",
+                        "suite_id": "cpu/latency",
+                        "suite_file": "benchmarks/cpu/latency.yaml",
+                        "timestamp": "2026-01-01T00:00:00Z",
+                        "tenferro_rs": {
+                            "path": "extern/tenferro-rs",
+                            "commit": "b" * 40,
+                            "dirty": False,
+                            "features": ["native"],
+                        },
+                        "environment": {"hostname": "evo2"},
+                        "collection": {
+                            "libtorch": {
+                                "version": "2.7.0+cpu",
+                                "build": "cpu",
+                                "at_set_num_threads": [1, 8],
+                            },
+                            "rounds": 3,
+                        },
+                    },
+                    sort_keys=False,
+                )
+            )
+            (run_dir / "host.yaml").write_text(
+                yaml.safe_dump(
+                    {
+                        "hostname": "evo2",
+                        "cpu_model": "AMD Ryzen AI MAX+ 395",
+                        "scaling_governors": ["performance"],
+                        "boost": "disabled",
+                    },
+                    sort_keys=False,
+                )
+            )
+            out = Path(directory) / "out"
+            render_run.render(run_dir, out)
+            document = json.loads((out / "latency.summary.json").read_text())
+            schema = json.loads((ROOT / "schemas/report-summary.schema.json").read_text())
+            jsonschema.validate(document, schema)
+            self.assertEqual(document["schema_version"], 2)
+            self.assertEqual(document["unit"], "µs/op")
+            self.assertEqual(document["hardware"]["threads"], [1, 8])
+            self.assertEqual(
+                document["hardware"]["libtorch"]["version"], "2.7.0+cpu"
+            )
+            rows = {
+                (row["case"], row["backend"]): row for row in document["rows"]
+            }
+            self.assertEqual(
+                rows[("forward_compute_only_t1", "tenferro-rs")]["median"], 1.2
+            )
+            self.assertEqual(
+                rows[("forward_compute_only_t1", "libtorch-cpp")]["median"], 0.6
+            )
+            self.assertEqual(
+                rows[("backward_t8", "tenferro-rs")]["group"],
+                "arm=backward / threads=8",
+            )
+            report = (out / "report.md").read_text()
+            self.assertIn("tenferro / LibTorch", report)
+            self.assertIn("`forward_compute_only_t1`", report)
+
+
+class Evo2LatencyCellTest(unittest.TestCase):
+    def test_latency_cell_is_wired_to_perf_with_one_job_and_threads_1_and_8(self):
+        listed = subprocess.run(
+            ["bash", str(ROOT / "scripts/evo2/run.sbatch"), "--list-cells"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        rows = {
+            parts[0]: parts
+            for line in listed.splitlines()
+            if line.strip()
+            for parts in [line.split("\t")]
+        }
+        self.assertIn("latency", rows)
+        cell, group, threads, suites, budget = rows["latency"]
+        self.assertEqual((cell, group, threads, suites), (
+            "latency", "latency", "1 8", "cpu/latency"
+        ))
+        self.assertLessEqual(int(budget), 30)
+        text = (ROOT / "scripts/evo2/run.sbatch").read_text()
+        self.assertIn('latency) ./scripts/run_cpu_latency.sh "${thread_list[@]}" ;;', text)
+
+    def test_shell_runner_records_libtorch_zip_build_and_pins(self):
+        script = (ROOT / "scripts/run_cpu_latency.sh").read_text()
+        for token in (
+            "LIBTORCH_CPU_ZIP",
+            "TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR",
+            "at_set_num_threads",
+            "tenferro_thread_budget",
+            "generate_cpu_latency_cases.py --check",
+            "--suite cpu/latency",
+        ):
+            self.assertIn(token, script)
+        self.assertEqual(
+            subprocess.run(
+                ["bash", "-n", str(ROOT / "scripts/run_cpu_latency.sh")]
+            ).returncode,
+            0,
+        )
+
+    def test_suite_declares_report_only_gates_against_libtorch(self):
+        ratio = [
+            {
+                "case_id": "forward_compute_only_t1",
+                "arm": "forward_compute_only",
+                "threads": 1,
+                "ratio": 0.79,
+            },
+            {
+                "case_id": "backward_t8",
+                "arm": "backward",
+                "threads": 8,
+                "ratio": 1.2,
+            },
+        ]
+        gates = latency.latency_gate_rows(ratio)
+        self.assertEqual(
+            [(gate["case_id"], gate["status"], gate["blocking"]) for gate in gates],
+            [
+                ("backward_t8", "above_target", False),
+                ("forward_compute_only_t1", "met", False),
+            ],
+        )
+        self.assertTrue(all(gate["source"] == "tenferro-rs#2775" for gate in gates))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -29,6 +29,7 @@ WEEKLY_SUITES = {
     "cpu/overhead_smoke",
     "cpu/public_api",
     "cpu/perf_issues",
+    "cpu/latency",
 }
 
 FAKE_SBATCH = r"""#!/usr/bin/env bash
@@ -511,7 +512,7 @@ class SubmitCellsTest(FakeClusterTest):
         self.assertEqual(len(rows), len(worker_cells()))
         self.assertEqual(rows[0][0], "einsum-t1")
         self.assertEqual((rows[0][2], rows[0][3]), ("bench", "00:55:00"))
-        self.assertEqual(rows[-1][0], "perf_issues")
+        self.assertEqual(rows[-1][0], "latency")
         self.assertIn("--partition=perf", argv_list[3])  # fft: the first perf cell
         self.assertIn("--time=00:30:00", argv_list[3])
 
@@ -1096,6 +1097,7 @@ class WorkerCellModeTest(FakeClusterTest):
         self._write_runner("run_cpu_session.sh", "cpu/session_matrix")
         self._write_runner("run_cpu_public_api.sh", "cpu/public_api")
         self._write_runner("run_perf_issues.sh", "cpu/perf_issues")
+        self._write_runner("run_cpu_latency.sh", "cpu/latency")
         (self.repo / "scripts/run_cpu_followup.sh").write_text(
             "#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
         (self.repo / "scripts/run_cpu_followup.sh").chmod(0o755)
@@ -1319,6 +1321,7 @@ sleep 0.01
             "overhead_smoke": "run_overhead_smoke.sh",
             "public_api": "run_cpu_public_api.sh",
             "perf_issues": "run_perf_issues.sh",
+            "latency": "run_cpu_latency.sh",
         }
         cells = {}
         for _cell, group, threads, _suites, _budget in worker_cells():
