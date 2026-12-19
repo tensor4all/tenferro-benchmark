@@ -166,27 +166,36 @@ def torch_library_dir() -> Path | None:
     return candidate if candidate.is_dir() else None
 
 
-def torch_version(torch: Path) -> str:
-    """The version of the torch package the resolved CMake dir belongs to.
+def torch_library_dir_for(torch: Path) -> Path | None:
+    """The library dir of the selected distribution (not the Python wheel)."""
+    if len(torch.parents) < 3:
+        return None
+    candidate = torch.parents[2] / "lib"
+    return candidate if candidate.is_dir() else None
 
-    ``--torch-dir`` may point at a distribution the Python ``torch`` package in
-    this environment does not own (for example a CPU wheel in another venv), so
-    the imported package's version is only recorded when its prefix matches.
+
+def torch_version(torch: Path) -> str:
+    """The version of the LibTorch distribution in ``torch`` (CMake dir).
+
+    The selected distribution is read first (``TorchConfig.cmake`` or
+    ``build-version``), so an official C++ zip works without Python torch. The
+    imported Python package is only a fallback when it owns the same prefix.
     """
+    config = torch / "TorchConfig.cmake"
+    if config.is_file():
+        match = re.search(r"set\(TORCH_VERSION\s+([^)\s]+)\)", config.read_text())
+        if match:
+            return match.group(1).strip('"')
+    if len(torch.parents) >= 3:
+        build_version = torch.parents[2] / "build-version"
+        if build_version.is_file():
+            return build_version.read_text().strip()
     try:
         import torch as package
     except ImportError:
         return "unrecorded (torch Python package not importable)"
     prefix = Path(package.__file__).resolve().parent
     if not torch.is_relative_to(prefix):
-        config = torch / "TorchConfig.cmake"
-        if config.is_file():
-            match = re.search(r"set\(TORCH_VERSION\s+([^)\s]+)\)", config.read_text())
-            if match:
-                return match.group(1).strip('"')
-        build_version = torch.parents[2] / "build-version"
-        if build_version.is_file():
-            return build_version.read_text().strip()
         return "unrecorded (--torch-dir build)"
     return str(package.__version__)
 
@@ -895,6 +904,8 @@ def collect_latency(
             ordered = cases if round_index % 2 == 0 else list(reversed(cases))
             arms = LATENCY_ARMS if round_index % 2 == 0 else tuple(reversed(LATENCY_ARMS))
             for case in ordered:
+                if int(case["threads"]) != threads:
+                    continue
                 n_values = list(case["n_values"])
                 if round_index % 2 == 1:
                     n_values.reverse()
@@ -1011,6 +1022,7 @@ def latency_slopes(
         entries.sort()
         values = [slope for _, slope in entries]
         med = statistics.median(values)
+        measurable = med > 0
         q = (
             statistics.quantiles(values, n=4, method="inclusive")
             if len(values) > 1
@@ -1043,10 +1055,11 @@ def latency_slopes(
                 "shape": [2, 2],
                 "n_values": n_values,
                 "rounds": len(values),
-                "per_op_ns": med,
-                "per_op_us": med / 1000.0,
-                "iqr_ns": q[2] - q[0],
-                "iqr_us": (q[2] - q[0]) / 1000.0,
+                "per_op_ns": med if measurable else None,
+                "per_op_us": med / 1000.0 if measurable else None,
+                "iqr_ns": (q[2] - q[0]) if measurable else None,
+                "iqr_us": (q[2] - q[0]) / 1000.0 if measurable else None,
+                "measurement_status": "ok" if measurable else "unmeasurable_nonpositive_slope",
                 "slopes_ns_per_op": values,
                 "median_ns_by_n": medians_by_n,
                 "validation_kind": validation,
@@ -1067,6 +1080,8 @@ def latency_ratio_rows(
         if tenferro is None and reference is None:
             continue
         anchor = tenferro if tenferro is not None else reference
+        tenferro_us = None if tenferro is None else tenferro["per_op_us"]
+        libtorch_us = None if reference is None else reference["per_op_us"]
         result.append(
             {
                 "case_id": case_id,
@@ -1074,14 +1089,14 @@ def latency_ratio_rows(
                 "label": case.get("label"),
                 "threads": int(case["threads"]),
                 "n_values": sorted(int(n) for n in case["n_values"]),
-                "tenferro_us": None if tenferro is None else tenferro["per_op_us"],
-                "libtorch_us": None if reference is None else reference["per_op_us"],
+                "tenferro_us": tenferro_us,
+                "libtorch_us": libtorch_us,
                 "tenferro_iqr_us": None if tenferro is None else tenferro["iqr_us"],
                 "libtorch_iqr_us": None if reference is None else reference["iqr_us"],
                 "ratio": (
-                    None
-                    if tenferro is None or reference is None
-                    else tenferro["per_op_us"] / reference["per_op_us"]
+                    tenferro_us / libtorch_us
+                    if tenferro_us is not None and libtorch_us is not None and libtorch_us > 0
+                    else None
                 ),
                 "rounds": min(
                     row["rounds"] for row in (tenferro, reference) if row is not None
@@ -1222,7 +1237,7 @@ def _build_latency_env(torch: Path, base: dict[str, str]) -> dict[str, str]:
     environment["TENFERRO_BENCHMARK_TARGET_PROFILE"] = environment.get(
         "BENCHMARK_TARGET_PROFILE", "local-latency"
     )
-    library_dir = torch_library_dir()
+    library_dir = torch_library_dir_for(torch)
     if library_dir is not None:
         previous = environment.get("LD_LIBRARY_PATH")
         environment["LD_LIBRARY_PATH"] = str(library_dir) + (":" + previous if previous else "")
@@ -1235,6 +1250,7 @@ def _latency_run_yaml(
     target_profile: str,
     timestamp: str,
     metadata: dict[str, Any],
+    host: dict[str, Any],
 ) -> dict[str, Any]:
     path = run_dir / "run.yaml"
     existing = yaml.safe_load(path.read_text()) if path.is_file() else None
@@ -1270,8 +1286,8 @@ def _latency_run_yaml(
                 "features": ["native"],
             },
             "environment": {
-                "hostname": metadata["host"].get("hostname"),
-                "cpu": metadata["host"].get("cpu_model"),
+                "hostname": host.get("hostname"),
+                "cpu": host.get("cpu_model"),
             },
             "timing_policy": {
                 "version": 2,
@@ -1310,8 +1326,6 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
         rounds = args.rounds
     if rounds < 3:
         raise SystemExit("cpu/latency requires at least 3 rounds per arm and backend")
-    if args.rounds is not None and args.rounds < 1:
-        raise SystemExit("invalid sampling arguments")
 
     host = host_metadata()
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -1420,6 +1434,7 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
             target_profile=target_profile,
             timestamp=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             metadata=metadata,
+            host=host,
         )
         report = render_latency_report(ratio, gates, host, metadata, run_dir)
         (run_dir / "report.md").write_text(report)
@@ -1475,8 +1490,6 @@ def main() -> int:
     if not threads_list or any(value < 1 for value in threads_list):
         raise SystemExit("invalid --threads value")
     if args.suite == "cpu/latency":
-        if args.rounds is not None and args.rounds < 1:
-            raise SystemExit("invalid sampling arguments")
         if args.samples < 1 or args.warmups < 0:
             raise SystemExit("invalid sampling arguments")
         return main_latency(args, threads_list)

@@ -800,6 +800,9 @@ main() {
             overhead_smoke)
                 ./scripts/run_overhead_smoke.sh
                 ;;
+            latency)
+                ./scripts/run_cpu_latency.sh 1 8
+                ;;
             *)
                 echo "ERROR: unknown mode '$mode' (expected: all|main|public_api|perf_issues|latency|permutation|fft|session_matrix|small_work|overhead_smoke, or --cell <cell>)" >&2
                 exit 2

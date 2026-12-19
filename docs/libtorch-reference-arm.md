@@ -185,7 +185,9 @@ thread budget and the tenferro commit pin. The evo2 cell is `latency` (partition
 official libtorch CPU zip through `LIBTORCH_CPU_ZIP`. The first recording is a
 separate records PR on evo2.
 
-The published page is `result/<profile>/cpu/latency.md` (suite page) and, because
-the suite declares `defaults.regime: latency`, the dashboard publishes its cases
-on the dedicated latency page `_site/<profile>/cpu/latency/` (AGENTS.md). Both
-carry per-op µs per arm x threads and the tenferro/LibTorch ratio.
+The published page is `result/<profile>/cpu/latency.md` (suite page), rendered
+by the dashboard as `_site/<profile>/cpu/latency.html`. Because the suite
+declares `defaults.regime: latency`, the dashboard also publishes its cases on
+the dedicated CPU latency family overview `_site/cpu/latency/index.html`
+(`hosted/<profile>/latency/index.html` for hosted profiles), per AGENTS.md.
+Both carry per-op µs per arm x threads and the tenferro/LibTorch ratio.

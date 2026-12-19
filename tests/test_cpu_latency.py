@@ -115,7 +115,9 @@ class CpuLatencyPlanTest(unittest.TestCase):
 
     def test_backends_alternate_inside_one_job_for_at_least_three_rounds(self):
         _, cases = latency.load_latency_plan()
-        cases = cases[:1]
+        # One 1T case and one 8T case: collection must not run a thread-specific
+        # case at every requested thread count.
+        cases = [cases[0], cases[1]]
         commands = []
 
         def fake_run_one(command, _env):
@@ -155,6 +157,9 @@ class CpuLatencyPlanTest(unittest.TestCase):
             self.assertEqual(
                 sum(1 for record in records if record["threads"] == threads), 12
             )
+        for record in records:
+            expected_threads = int(record["case_id"].rsplit("_t", 1)[1])
+            self.assertEqual(record["threads"], expected_threads)
         for case_id in {record["case_id"] for record in records}:
             self.assertEqual(
                 {record["round"] for record in records if record["case_id"] == case_id},
@@ -165,6 +170,38 @@ class CpuLatencyPlanTest(unittest.TestCase):
         second_round = [r["backend"] for r in records if r["threads"] == 1 and r["round"] == 1]
         self.assertEqual(first_round[:2], ["tenferro-rs", "libtorch-cpp"])
         self.assertEqual(second_round[:2], ["libtorch-cpp", "tenferro-rs"])
+
+    def test_nonpositive_slope_is_not_published_as_a_measured_ratio(self):
+        _, cases = latency.load_latency_plan()
+        case = cases[0]
+        records = []
+        for backend in latency.LATENCY_ARMS:
+            for round_index in range(3):
+                for n, total in ((10, 5000.0), (100, 5000.0)):
+                    records.append({
+                        "case_id": case["id"], "arm": case["arm"], "backend": backend,
+                        "threads": case["threads"], "n": n, "round": round_index,
+                        "samples_ns": [total] * 9, "validation_kind": "single_step_exp",
+                    })
+        rows = latency.latency_slopes(records, [case])
+        for row in rows:
+            self.assertIsNone(row["per_op_us"])
+            self.assertEqual(row["measurement_status"], "unmeasurable_nonpositive_slope")
+        ratio = latency.latency_ratio_rows(rows, [case])
+        self.assertIsNone(ratio[0]["ratio"])
+        gate = latency.latency_gate_rows(ratio)[0]
+        self.assertEqual(gate["status"], "not_measured")
+
+    def test_torch_version_reads_selected_distribution_without_python_torch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            torch = Path(directory) / "libtorch/share/cmake/Torch"
+            torch.mkdir(parents=True)
+            (torch / "TorchConfig.cmake").write_text('set(TORCH_VERSION 2.7.0)\n')
+            with mock.patch.dict(sys.modules, {"torch": None}):
+                self.assertEqual(latency.torch_version(torch), "2.7.0")
+            info = latency.torch_build_info(torch, "/tmp/libtorch-cpu.zip")
+            self.assertEqual(info["build"], "unknown")
+            self.assertEqual(info["zip"], "/tmp/libtorch-cpu.zip")
 
     def test_report_carries_libtorch_build_threads_and_tenferro_pin(self):
         _, cases = latency.load_latency_plan()

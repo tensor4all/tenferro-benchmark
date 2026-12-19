@@ -65,8 +65,8 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
             let error = check_exp(single.as_slice::<f32>()?)?;
             drop(single);
             let measurement = measure(timing, retained_bytes, || {
-                let mut cur = input.duplicate()?;
-                for _ in 0..n {
+                let mut cur = engine.exp_read(TensorRead::from_tensor(&input))?;
+                for _ in 1..n {
                     cur = engine.exp_read(TensorRead::from_tensor(&cur))?;
                 }
                 Ok(cur)

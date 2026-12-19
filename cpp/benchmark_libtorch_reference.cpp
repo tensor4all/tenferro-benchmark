@@ -364,7 +364,7 @@ std::string render_exp_chain(
     return out.str();
 }
 
-std::string run_exp_chain(const Args& args) {
+int run_exp_chain(const Args& args) {
     const std::int64_t n = args.n;
     if (n < 1) {
         usage_error("--n must be positive");

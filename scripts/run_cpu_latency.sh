@@ -36,17 +36,24 @@ LIBTORCH_CPU_ZIP="${LIBTORCH_CPU_ZIP:-$HOME/libtorch/libtorch-cxx11-abi-shared-w
 TORCH_DIR="${TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR:-}"
 if [[ -z "$TORCH_DIR" ]]; then
     local_extract="$PROJECT_DIR/build/libtorch-cpu"
-    if [[ -d "$local_extract/libtorch/share/cmake/Torch" ]]; then
-        TORCH_DIR="$local_extract/libtorch/share/cmake/Torch"
-    elif [[ -f "$LIBTORCH_CPU_ZIP" ]]; then
-        command -v unzip >/dev/null 2>&1 || { echo "ERROR: unzip is required to extract $LIBTORCH_CPU_ZIP" >&2; exit 2; }
-        mkdir -p "$local_extract"
-        unzip -q -o "$LIBTORCH_CPU_ZIP" -d "$local_extract"
-        TORCH_DIR="$local_extract/libtorch/share/cmake/Torch"
-    else
+    marker="$local_extract/.zip-identity"
+    if [[ ! -f "$LIBTORCH_CPU_ZIP" ]]; then
         echo "ERROR: no LibTorch CPU distribution: set LIBTORCH_CPU_ZIP to the official zip or TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR to an extracted Torch CMake dir (looked for $LIBTORCH_CPU_ZIP)" >&2
         exit 2
     fi
+    if command -v sha256sum >/dev/null 2>&1; then
+        zip_identity="$(sha256sum "$LIBTORCH_CPU_ZIP" | cut -d' ' -f1)"
+    else
+        zip_identity="$(stat -c '%s:%Y' "$LIBTORCH_CPU_ZIP"):$LIBTORCH_CPU_ZIP"
+    fi
+    if [[ ! -d "$local_extract/libtorch/share/cmake/Torch" || ! -f "$marker" || "$(cat "$marker")" != "$zip_identity" ]]; then
+        command -v unzip >/dev/null 2>&1 || { echo "ERROR: unzip is required to extract $LIBTORCH_CPU_ZIP" >&2; exit 2; }
+        rm -rf "$local_extract"
+        mkdir -p "$local_extract"
+        unzip -q -o "$LIBTORCH_CPU_ZIP" -d "$local_extract"
+        printf '%s\n' "$zip_identity" > "$marker"
+    fi
+    TORCH_DIR="$local_extract/libtorch/share/cmake/Torch"
 fi
 export LIBTORCH_CPU_ZIP LIBTORCH_VERSION
 export TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR="$TORCH_DIR"
