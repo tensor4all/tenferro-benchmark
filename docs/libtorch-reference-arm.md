@@ -166,14 +166,15 @@ with three published arms (tenferro-benchmark #654):
 |---|---|---|
 | `forward_direct_vs_inference` | concrete `TensorAnalytic::exp_read` | `at::exp` under `c10::InferenceMode` |
 | `forward_eager_untracked` | `EagerSession::exp` on a `constant_from` leaf | `at::exp` on a plain tensor |
-| `forward_eager_tracked` | `EagerSession::exp` on a `variable_from` leaf | `at::exp` on a `requires_grad=true` tensor |
+| `forward_backward_eager_tracked` | `EagerSession::exp` on a `variable_from` leaf, then `reduce_sum` and `backward` | `at::exp` on a `requires_grad=true` tensor, then `sum` and `backward` |
 
 The raw `backward` record measures one `EagerSession::backward` or
 `Tensor::backward` over the untimed N-exp graph. The public report shows it
 only as a breakdown note (not an arm), including when re-rendering old
-four-scope raw runs. All three forward arms are timed; only the forward graph
-built for the separate backward sample is untimed. Backward is not added to
-tracked-forward time.
+four-scope raw runs. The tracked arm directly times forward, scalar loss and
+backward together, using fresh tracked leaves prepared before the clock starts.
+The backward-only diagnostic is not added to any arm. Historical
+`forward_eager_tracked` rows timed forward only.
 
 Inference mode skips view tracking and version-counter bumps, but still uses
 allocating ATen eager dispatch; this is an API-path ratio, not compute parity.

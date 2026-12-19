@@ -852,6 +852,13 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
     if not records:
         raise RenderError(f"{run_dir}: samples.jsonl is empty")
     _, cases = latency.load_latency_plan()
+    recorded_ids = {record["case_id"] for record in records}
+    cases += [
+        {**case, "id": old_id, "arm": "forward_eager_tracked", "label": "forward, eager tracked"}
+        for case in cases
+        if case["arm"] == "forward_backward_eager_tracked"
+        and (old_id := f"forward_eager_tracked_t{case['threads']}") in recorded_ids
+    ]
     rows = latency.latency_slopes(records, cases)
     ratio = latency.latency_ratio_rows(rows, cases)
     gates = latency.latency_gate_rows(ratio)

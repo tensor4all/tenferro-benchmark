@@ -719,7 +719,8 @@ main() {
 
     local latency_run=""
     if [[ "$cell_group" == latency || "$mode" == latency || "$mode" == main || "$mode" == all ]]; then
-        latency_run="${BENCH_RUN_DIR:-$HOME/work/tenferro-latency/data/results/$BENCHMARK_TARGET_PROFILE/cpu/latency/$SLURM_JOB_ID}"
+        local latency_root="${EVO2_RUN_DIR:-$HOME/work/tenferro-latency}"
+        latency_run="${BENCH_RUN_DIR:-$latency_root/data/results/$BENCHMARK_TARGET_PROFILE/cpu/latency/$SLURM_JOB_ID}"
         latency_run="$(realpath -m -- "${latency_run/#\~\//$HOME/}")"
         if [[ "$latency_run" != */data/results/"$BENCHMARK_TARGET_PROFILE"/cpu/latency/* ]]; then
             echo "ERROR: evo2 latency destination must retain the data/results/<profile>/cpu/latency/<run> layout for aggregation" >&2
