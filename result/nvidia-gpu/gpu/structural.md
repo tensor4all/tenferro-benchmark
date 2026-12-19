@@ -1,6 +1,6 @@
 # gpu/structural: CUDA public API benchmark
 
-Measured cells: **76**. Unsupported cells: **4**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
+Measured cells: **76**. Unsupported cells: **4**, including **0** numerically verified but timing-excluded cells. Historical cells: **16** (status `superseded`, excluded from the current counts above and listed under Superseded rows). Unsupported and historical cells do not count as measured coverage.
 
 Logical traffic: this run measured a plain device copy of 67108864 bytes at **1444.3 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
@@ -29,21 +29,25 @@ Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis
 | pad_default_f64_n1048576 † | — | 33.749 (0.042) | 1 | 20.530 (0.780) | 86.061 (3.076) |
 | slice_default_f64_n1048576 † | — | 15.077 (0.049) | 1 | 8.519 (0.183) | 83.249 (1.630) |
 | reverse_default_f64_n1048576 | — | 10.816 (0.057) | 1 | 10.579 (0.078) | 65.238 (1.370) |
+| concatenate_default_f64_n1048576 | — | 36.772 (0.116) (superseded) | — | 24.374 (0.203) (superseded) | 57.874 (2.272) (superseded) |
 | concatenate_contiguous_axis_f64_n1048576 | contiguous_axis | 36.759 (0.171) | 2 | 24.031 (0.195) | 101.953 (1.294) |
 | concatenate_strided_axis_f64_n1048576 | strided_axis | 39.579 (0.061) | 2 | 24.540 (0.094) | 99.969 (2.687) |
 | extract_diag_default_f64_n1048576 † | — | 8.068 (0.030) | 1 | 6.701 (0.121) | 65.446 (1.796) |
 | embed_diag_default_f64_n1024 | — | 11.300 (0.037) | 1 | 11.310 (0.258) | 66.431 (1.363) |
 | tril_default_f64_n1048576 | — | 15.597 (0.032) | 1 | 10.839 (0.033) | 60.822 (1.145) |
 | triu_default_f64_n1048576 | — | 15.556 (0.029) | 1 | 10.974 (0.058) | 61.209 (2.700) |
+| take_along_axis_broadcast_indices_f64_n1048576 | — | 36.004 (0.052) (superseded) | — | 15.641 (0.032) (superseded) | 28.708 (0.951) (superseded) |
 | take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576 † | contiguous_axis | 15.515 (0.121) | 2 | 15.970 (0.360) | 67.328 (1.211) |
 | take_along_axis_broadcast_indices_strided_axis_f64_n1048576 † | strided_axis | 14.625 (0.309) | 2 | 15.499 (0.252) | 63.851 (1.262) |
 | scatter_default_f64_n1048576 | — | 31.477 (0.095) | 2 | 22.599 (0.097) | 113.435 (4.061) |
 | cast_default_f64_n1048576 † | — | 12.516 (0.032) | 1 | 9.046 (0.038) | 94.848 (2.446) |
 | broadcast_in_dim_f64_n1048576 | — | 54.177 (0.051) | 1 | 7.602 (0.195) | 81.536 (2.248) |
 | dynamic_slice_in_bounds_f64_n1048576 † | — | 11.204 (0.011) | 1 | unsupported | 101.895 (2.295) |
+| gather_axis0_f64_n1048576 | — | 29.818 (0.019) (superseded) | — | 6.759 (0.126) (superseded) | 45.126 (1.238) (superseded) |
 | gather_contiguous_axis_f64_n1048576 † | contiguous_axis | 7.275 (0.013) | 1 | 9.283 (0.260) | 86.028 (1.061) |
 | gather_strided_axis_f64_n1048576 † | strided_axis | 9.076 (0.020) | 1 | 9.214 (0.192) | 93.571 (2.594) |
 | reshape_copy_f64_n1048576 | — | 14.589 (0.053) | 1 | 8.802 (0.097) | unsupported |
+| stack_axis0_f64_n1048576 | — | 75.019 (0.185) (superseded) | — | 24.025 (0.237) (superseded) | 59.461 (1.637) (superseded) |
 | stack_contiguous_axis_f64_n1048576 | contiguous_axis | 71.019 (5.668) | 4 | 24.257 (0.150) | 104.584 (1.466) |
 | stack_strided_axis_f64_n1048576 | strided_axis | 73.229 (0.158) | 4 | 44.764 (0.175) | 106.548 (1.505) |
 
@@ -56,21 +60,25 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | pad_default_f64_n1048576 † | — | 33.955 (0.046) | 1 |
 | slice_default_f64_n1048576 † | — | unsupported | — |
 | reverse_default_f64_n1048576 | — | 10.923 (0.042) | 1 |
+| concatenate_default_f64_n1048576 | — | 36.951 (0.156) (superseded) | — |
 | concatenate_contiguous_axis_f64_n1048576 | contiguous_axis | 37.008 (0.139) | 2 |
 | concatenate_strided_axis_f64_n1048576 | strided_axis | 40.041 (0.142) | 2 |
 | extract_diag_default_f64_n1048576 † | — | 8.524 (0.060) | 1 |
 | embed_diag_default_f64_n1024 | — | 11.474 (0.048) | 1 |
 | tril_default_f64_n1048576 | — | 15.748 (0.055) | 1 |
 | triu_default_f64_n1048576 | — | 15.769 (0.053) | 1 |
+| take_along_axis_broadcast_indices_f64_n1048576 | — | 34.829 (0.078) (superseded) | — |
 | take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576 † | contiguous_axis | 9.180 (0.026) | 1 |
 | take_along_axis_broadcast_indices_strided_axis_f64_n1048576 † | strided_axis | 8.592 (0.214) | 1 |
 | scatter_default_f64_n1048576 | — | 31.765 (0.072) | 2 |
 | cast_default_f64_n1048576 † | — | 21.291 (0.028) | 2 |
 | broadcast_in_dim_f64_n1048576 | — | unsupported | — |
 | dynamic_slice_in_bounds_f64_n1048576 † | — | 11.389 (0.071) | 1 |
+| gather_axis0_f64_n1048576 | — | 29.888 (0.021) (superseded) | — |
 | gather_contiguous_axis_f64_n1048576 † | contiguous_axis | 7.386 (0.042) | 1 |
 | gather_strided_axis_f64_n1048576 † | strided_axis | 9.149 (0.023) | 1 |
 | reshape_copy_f64_n1048576 | — | 0.767 (0.005) | 0 |
+| stack_axis0_f64_n1048576 | — | 68.763 (0.382) (superseded) | — |
 | stack_contiguous_axis_f64_n1048576 | contiguous_axis | 37.133 (0.125) | 2 |
 | stack_strided_axis_f64_n1048576 | strided_axis | 40.411 (0.218) | 2 |
 
@@ -158,6 +166,15 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | triu_default_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.351 | 16777216 | 1.059 | 0 |
 | triu_default_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.498 | 16777216 | 0.747 | 0 |
 | triu_default_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.505 | 16777216 | 0.737 | 0 |
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `concatenate_default_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `concatenate_contiguous_axis_f64_n1048576`, `concatenate_strided_axis_f64_n1048576`.
+- `gather_axis0_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `gather_contiguous_axis_f64_n1048576`, `gather_strided_axis_f64_n1048576`.
+- `stack_axis0_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `stack_contiguous_axis_f64_n1048576`, `stack_strided_axis_f64_n1048576`.
+- `take_along_axis_broadcast_indices_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `take_along_axis_broadcast_indices_contiguous_axis_f64_n1048576`, `take_along_axis_broadcast_indices_strided_axis_f64_n1048576`.
 
 ## Run metadata
 

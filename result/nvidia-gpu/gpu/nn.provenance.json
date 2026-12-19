@@ -40,8 +40,8 @@
     "data/results/nvidia-gpu/gpu/nn/20261219_082511/wall_backends.jsonl": "0769267946959119ddaffb811203068a420734082577fe34a265ffca010451f7",
     "data/results/nvidia-gpu/gpu/nn/20261219_082511/wall_command.json": "9499dd468939aa0e8930df94498ae2df0fcd6927fc75f3f45320f65580a3fe16",
     "data/results/nvidia-gpu/gpu/nn/20261219_082511/wall_phases.json": "0b9fb0bdd86b0ebe4542557d08de14264c06b439991e5302e54889e577a91e5c",
-    "result/nvidia-gpu/gpu/nn.md": "a565ed3a4f24ee8fff30e996ae9e4b85902682c2dbf5a0507b7d755871e3f9e7",
-    "result/nvidia-gpu/gpu/nn.summary.json": "c3986a20a8fb0f2448cfb84bd1b94a12d0f88ea7a265fdeb7b77283b99e558e0"
+    "result/nvidia-gpu/gpu/nn.md": "6e4c390b28efb4d074d61760e2ca8802454543ca1854dbe8bcc58e8367e45906",
+    "result/nvidia-gpu/gpu/nn.summary.json": "32b0086f62ab304972dbad6837df82bcb259e0cb9bc0f70e20dd79e5f1ff3b87"
   },
   "hardware": {
     "cpu": "AMD EPYC 7543 32-Core Processor",

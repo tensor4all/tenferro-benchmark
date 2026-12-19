@@ -58,8 +58,8 @@
     "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/wall_backends.jsonl": "c6acc9ffffefa1fd90818b83fe7e43e58a0eabf89e2c861cc7ab6f9fe8971dd5",
     "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/wall_command.json": "d71798dfbe15966507bdeebdd5ef0a6c51a40f7d67354b682e183be2838f304a",
     "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/wall_phases.json": "d51fbfbc0c2ffbff5e071e3a66895b9bef380dae34ff6a0b82ef841564b4fa74",
-    "result/nvidia-gpu/gpu/reuse_contraction.md": "10ad26e3d4425029b5bb8e79c267c4d78dd0c59e9f3764fbffe14c28dc767718",
-    "result/nvidia-gpu/gpu/reuse_contraction.summary.json": "58a5af902bd508ded842d42e3fb5eadc18307ad108344a88266fe7acdb026061"
+    "result/nvidia-gpu/gpu/reuse_contraction.md": "f592062ca0ecf2105dc58febc9de54f3ec08dfb453a5d4b492ae4d641c49bbb3",
+    "result/nvidia-gpu/gpu/reuse_contraction.summary.json": "1accd5174c92fc25592eb90689d2494f8882b175f098582563895ca6c174995b"
   },
   "hardware": {
     "cpu": "AMD EPYC 7543 32-Core Processor",

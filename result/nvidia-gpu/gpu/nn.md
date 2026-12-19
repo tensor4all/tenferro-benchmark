@@ -1,6 +1,6 @@
 # gpu/nn: CUDA public API benchmark
 
-Measured cells: **79**. Unsupported cells: **6**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
+Measured cells: **79**. Unsupported cells: **6**, including **0** numerically verified but timing-excluded cells. Historical cells: **24** (status `superseded`, excluded from the current counts above and listed under Superseded rows). Unsupported and historical cells do not count as measured coverage.
 
 Logical traffic: this run measured a plain device copy of 67108864 bytes at **1448.8 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
@@ -29,16 +29,22 @@ Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis
 | softplus_f64_n1048576 | — | 28.209 (0.028) | 1 | 38.864 (0.253) | 1 | 25.719 (0.067) | 50.560 (1.658) |
 | gelu_f64_n1048576 † | — | 20.851 (0.033) | 1 | 31.627 (0.250) | 1 | 15.070 (0.038) | 616.581 (108.316) |
 | gelu_tanh_f64_n1048576 † | — | 15.654 (0.032) | 1 | 26.185 (0.314) | 1 | 9.485 (0.037) | 943.443 (23.851) |
+| softmax_f64_n1048576 † | — | 90.839 (0.071) (superseded) | — | — | — | 16.503 (0.034) (superseded) | 308.466 (8.197) (superseded) |
 | softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 88.199 (0.227) | 9 | 267.871 (0.966) | 13 | 16.469 (0.031) | 441.295 (14.691) |
 | softmax_strided_axis_f64_n1048576 † | strided_axis | 85.727 (0.062) | 9 | 259.463 (0.614) | 13 | 1429.406 (1.045) | 459.157 (41.825) |
+| log_softmax_f64_n1048576 | — | 92.765 (0.097) (superseded) | — | — | — | 12.878 (0.025) (superseded) | 38.714 (1.147) (superseded) |
 | log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 89.855 (0.111) | 10 | 271.157 (0.966) | 14 | 12.871 (0.074) | 51.664 (1.264) |
 | log_softmax_strided_axis_f64_n1048576 † | strided_axis | 87.153 (0.113) | 10 | 264.070 (1.018) | 14 | 917.023 (0.504) | 59.904 (1.804) |
+| masked_softmax_f64_n1048576 † | — | 116.282 (0.123) (superseded) | — | — | — | unsupported (superseded) | 530.866 (11.516) (superseded) |
 | masked_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 116.220 (0.135) | 10 | 326.129 (0.869) | 15 | unsupported | 767.128 (34.198) |
 | masked_softmax_strided_axis_f64_n1048576 † | strided_axis | 113.078 (0.084) | 10 | 316.787 (0.928) | 15 | unsupported | 736.001 (94.200) |
+| masked_log_softmax_f64_n1048576 | — | 114.346 (0.149) (superseded) | — | — | — | unsupported (superseded) | 39.287 (1.342) (superseded) |
 | masked_log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 114.409 (0.153) | 11 | 326.704 (0.732) | 16 | unsupported | 53.038 (0.825) |
 | masked_log_softmax_strided_axis_f64_n1048576 † | strided_axis | 111.261 (0.109) | 11 | 316.686 (0.825) | 16 | unsupported | 70.783 (1.673) |
+| layer_norm_f64_n1048576 | — | 87.836 (0.101) (superseded) | — | — | — | 30.616 (0.047) (superseded) | 103.348 (4.837) (superseded) |
 | layer_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 80.746 (0.101) | 10 | 270.415 (0.449) | 15 | 30.765 (0.092) | 147.130 (11.171) |
 | layer_norm_strided_axis_f64_n1048576 † | strided_axis | 80.493 (0.108) | 10 | 262.253 (0.861) | 15 | 48.243 (0.070) | 132.493 (2.708) |
+| rms_norm_f64_n1048576 | — | 48.772 (0.076) (superseded) | — | — | — | 30.500 (0.063) (superseded) | unsupported (superseded) |
 | rms_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 42.896 (0.093) | 6 | 150.210 (1.167) | 9 | 30.600 (0.066) | unsupported |
 | rms_norm_strided_axis_f64_n1048576 † | strided_axis | 43.931 (0.047) | 6 | 149.032 (1.012) | 9 | 48.053 (0.085) | unsupported |
 
@@ -53,16 +59,22 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | softplus_f64_n1048576 | — | 28.054 (0.034) | 1 |
 | gelu_f64_n1048576 † | — | 20.805 (0.052) | 1 |
 | gelu_tanh_f64_n1048576 † | — | 15.508 (0.061) | 1 |
+| softmax_f64_n1048576 † | — | 90.999 (0.090) (superseded) | — |
 | softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 87.899 (0.243) | 9 |
 | softmax_strided_axis_f64_n1048576 † | strided_axis | 84.810 (0.144) | 9 |
+| log_softmax_f64_n1048576 | — | 92.682 (0.106) (superseded) | — |
 | log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 90.034 (0.227) | 10 |
 | log_softmax_strided_axis_f64_n1048576 † | strided_axis | 86.991 (0.098) | 10 |
+| masked_softmax_f64_n1048576 † | — | 116.732 (0.137) (superseded) | — |
 | masked_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 116.250 (0.215) | 10 |
 | masked_softmax_strided_axis_f64_n1048576 † | strided_axis | 113.737 (0.120) | 10 |
+| masked_log_softmax_f64_n1048576 | — | 114.632 (0.096) (superseded) | — |
 | masked_log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 113.634 (0.152) | 11 |
 | masked_log_softmax_strided_axis_f64_n1048576 † | strided_axis | 110.523 (0.060) | 11 |
+| layer_norm_f64_n1048576 | — | 87.597 (0.173) (superseded) | — |
 | layer_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 79.848 (0.153) | 10 |
 | layer_norm_strided_axis_f64_n1048576 † | strided_axis | 80.274 (0.127) | 10 |
+| rms_norm_f64_n1048576 | — | 48.623 (0.117) (superseded) | — |
 | rms_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 42.615 (0.160) | 6 |
 | rms_norm_strided_axis_f64_n1048576 † | strided_axis | 43.894 (0.245) | 6 |
 
@@ -179,6 +191,17 @@ Per-operation CUDA kernel launches (`CudaRuntime::stats().retirement.launches`) 
 | softplus_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.903 | 16777216 | 0.411 | 1.467e-07 |
 | softplus_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.898 | 16777216 | 0.413 | 1.467e-07 |
 | softplus_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 1.244 | 16777216 | 0.298 | 1.467e-07 |
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `layer_norm_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `layer_norm_contiguous_axis_f64_n1048576`, `layer_norm_strided_axis_f64_n1048576`.
+- `log_softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `log_softmax_contiguous_axis_f64_n1048576`, `log_softmax_strided_axis_f64_n1048576`.
+- `masked_log_softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_log_softmax_contiguous_axis_f64_n1048576`, `masked_log_softmax_strided_axis_f64_n1048576`.
+- `masked_softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `masked_softmax_contiguous_axis_f64_n1048576`, `masked_softmax_strided_axis_f64_n1048576`.
+- `rms_norm_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `rms_norm_contiguous_axis_f64_n1048576`, `rms_norm_strided_axis_f64_n1048576`.
+- `softmax_f64_n1048576` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `softmax_contiguous_axis_f64_n1048576`, `softmax_strided_axis_f64_n1048576`.
 
 ## Run metadata
 

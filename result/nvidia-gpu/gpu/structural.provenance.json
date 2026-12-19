@@ -36,8 +36,8 @@
     "data/results/nvidia-gpu/gpu/structural/20261219_082511/wall_backends.jsonl": "2144f8358b2b005c47265dffd7ded37c969e35c8575583cd13d1ea6f9c5c17fb",
     "data/results/nvidia-gpu/gpu/structural/20261219_082511/wall_command.json": "284bb54020b70891cdbaa40279d95df7ac03f23fa47ceb5ba0346f6aca22fc17",
     "data/results/nvidia-gpu/gpu/structural/20261219_082511/wall_phases.json": "129353a8f2a8db9d9fa6f781a98c1d1b7ff6fc75087c76cf9606268207c0e378",
-    "result/nvidia-gpu/gpu/structural.md": "5116a7f270f1da54a2198f4a7007c08ffd909c63f663d21d03db1071cb9f1ef5",
-    "result/nvidia-gpu/gpu/structural.summary.json": "fbf26f214fb33579906ee445b82262bfa1924fe830c345cf613d703941c0b98f"
+    "result/nvidia-gpu/gpu/structural.md": "8e5c8d691c57b46f378149bc312b26c4bf281ed27e20f899b5c511fb3eff15ab",
+    "result/nvidia-gpu/gpu/structural.summary.json": "356e9b5da142ac32a9ae1dc4171e52684d150ccd2b14895c51af198bf85aeac3"
   },
   "hardware": {
     "cpu": "AMD EPYC 7543 32-Core Processor",
