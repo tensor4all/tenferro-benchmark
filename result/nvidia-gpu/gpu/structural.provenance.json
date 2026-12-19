@@ -1,63 +1,73 @@
 {
-  "campaign": {
-    "case_outcomes": {
-      "failed": {
-        "cases": [],
-        "count": 0
-      },
-      "skipped": {
-        "cases": [],
-        "count": 0
-      },
-      "unsupported": {
-        "cases": [
-          "broadcast_in_dim_f64_n1048576",
-          "dynamic_slice_in_bounds_f64_n1048576",
-          "reshape_copy_f64_n1048576",
-          "slice_default_f64_n1048576"
-        ],
-        "count": 4
-      }
+  "case_outcomes": {
+    "failed": {
+      "cases": [],
+      "count": 0
     },
-    "collected_at": "2026-12-17T20:56:58+00:00",
-    "harness_commit": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
-    "missing_suites": [],
-    "schema_version": 1,
-    "source": {
-      "artifact_id": null,
-      "artifact_kind": null,
-      "artifact_name": null,
-      "artifact_url": null,
-      "conclusion": null,
-      "created_at": null,
-      "digest": null,
-      "event": "slurm",
-      "expires_at": null,
-      "head_branch": null,
-      "head_sha": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
-      "repository": null,
-      "run_attempt": null,
-      "run_id": 13724,
-      "run_started_at": null,
-      "run_url": null,
-      "workflow_path": null
+    "skipped": {
+      "cases": [],
+      "count": 0
     },
-    "status": "partial",
-    "suite_id": "gpu/structural",
-    "target_profile": "nvidia-gpu"
+    "unsupported": {
+      "cases": [
+        "broadcast_in_dim_f64_n1048576",
+        "dynamic_slice_in_bounds_f64_n1048576",
+        "reshape_copy_f64_n1048576",
+        "slice_default_f64_n1048576"
+      ],
+      "count": 4
+    }
   },
-  "collected_at": "2026-12-17T20:56:58+00:00",
+  "collected_at": "2026-12-19T08:25:11+00:00",
   "files": {
-    "result/nvidia-gpu/gpu/structural.md": "f6d86fc4126a5850df243a252f1b0c2d408c724c195a3802bfecc045fade162b",
-    "result/nvidia-gpu/gpu/structural.summary.json": "45e7b7b2c38a15cfffce891d3c3f3530aba29f86841d5b0db00482e611e394f1"
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/arms/jax-cuda.json": "8a4f2c3013a3374b4be7bf2f6fa523600be13d9675b5c7062af5e9049e104dca",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/arms/pytorch-cuda.json": "36aa6ab63ba9d63f28e6d75556d7b7713606fb444f0d0018ee8369a73e3bbef1",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/arms/tenferro-cuda-direct.json": "7dbf8c3e79cd2ca026e2c7d545a30fa7a6370efbd44e019cae4bb932b3cba475",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/arms/tenferro-cuda-eager.json": "4e12d70bf951c4c2f7fb1d5fcf1c35170741fddbe062de27b1c6747dba09f91c",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/instances.json": "257c770cfc2952bcc80609a0b63aaa381f1ba1161c42015e1350177bd85b7b7c",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/jax-cuda.jsonl": "093feb41489b637f7c5cec51fd5b6c1df711d2fdc8e13e57e6e22c7f8ef22508",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/pytorch-cuda.jsonl": "00e0132f4cee663157634d12aa51cc86da8a1ca2d072c63c76f00930f28ce275",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/records.jsonl": "6d9bd2dd0cb3aab4fb758e7b430c144db59837022efb77448bc2780498abebc4",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/report.md": "5116a7f270f1da54a2198f4a7007c08ffd909c63f663d21d03db1071cb9f1ef5",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/report.summary.json": "fbf26f214fb33579906ee445b82262bfa1924fe830c345cf613d703941c0b98f",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/run.yaml": "f58378f476c5c48b9b8f716262d5be1be2e04f15a27c9f75a39e5b9f514c2e70",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/tenferro-cuda-direct.jsonl": "1e30584fb39a47a155550c09546565cee98f8b54f688aabd3252da15cfe5be8e",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/tenferro-cuda-eager.jsonl": "d784b62fb1eca30cc4336e2744285f7503465ef9b098e3dfc5f5412c06bdbae7",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/wall_backends.jsonl": "2144f8358b2b005c47265dffd7ded37c969e35c8575583cd13d1ea6f9c5c17fb",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/wall_command.json": "284bb54020b70891cdbaa40279d95df7ac03f23fa47ceb5ba0346f6aca22fc17",
+    "data/results/nvidia-gpu/gpu/structural/20261219_082511/wall_phases.json": "129353a8f2a8db9d9fa6f781a98c1d1b7ff6fc75087c76cf9606268207c0e378",
+    "result/nvidia-gpu/gpu/structural.md": "5116a7f270f1da54a2198f4a7007c08ffd909c63f663d21d03db1071cb9f1ef5",
+    "result/nvidia-gpu/gpu/structural.summary.json": "fbf26f214fb33579906ee445b82262bfa1924fe830c345cf613d703941c0b98f"
   },
   "hardware": {
-    "cpu": "AMD EPYC 7713P 64-Core Processor",
-    "gpu": "NVIDIA A100 80GB PCIe (GPU-530977e1-4968-9283-4129-9fbec3e66542, ordinal 0)",
-    "host": "primerose"
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "host": "ca2800b35361"
   },
+  "harness_commit": "77af770a4a1ae9ed48b6629a5ccb59e012cb226a",
+  "missing_suites": [],
   "schema_version": 1,
+  "source": {
+    "artifact_id": 17301590504,
+    "artifact_kind": "results",
+    "artifact_name": "runpod-gpu-benchmark-50463322608-attempt1",
+    "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/50463322608/artifacts/17301590504",
+    "conclusion": "success",
+    "created_at": "2026-12-19T08:40:50Z",
+    "digest": "sha256:b46e8824d686cf6b0ba25c56e166392081ad582fa0ce5784262c73a78ba7b4b5",
+    "event": "schedule",
+    "expires_at": "2027-03-19T08:06:17Z",
+    "head_branch": "main",
+    "head_sha": "77af770a4a1ae9ed48b6629a5ccb59e012cb226a",
+    "repository": "tensor4all/tenferro-benchmark",
+    "run_attempt": 1,
+    "run_id": 50463322608,
+    "run_started_at": "2026-12-19T08:06:16Z",
+    "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/50463322608",
+    "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
+  },
+  "status": "partial",
   "suite_id": "gpu/structural",
   "target_profile": "nvidia-gpu",
-  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca"
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2"
 }
