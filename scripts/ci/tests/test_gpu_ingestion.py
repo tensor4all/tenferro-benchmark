@@ -120,5 +120,88 @@ class GPUIngestionTest(unittest.TestCase):
                     path.write_bytes(content)
 
 
+class GPUSupersededCarryTest(unittest.TestCase):
+    def test_ingesting_a_new_gpu_page_keeps_published_superseded_rows(self):
+        import hashlib
+        from scripts.ci.result_ingestion import validate_bundle
+        fixture = GPUIngestionTest()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        new_markdown = (
+            '# GPU Benchmark Results\n\n'
+            'Measured cells: **1**. Unsupported cells: **0**. '
+            'Unsupported cells do not count as measured coverage.\n\n'
+            '| Case | Layout class | tenferro-cuda-trace | tenferro-cuda-trace launches/op |\n'
+            '| --- | --- | ---: | ---: |\n'
+            '| matmul | — | 1.000 | 1 |\n\n'
+            '## Run metadata\n\n```yaml\nfixture: true\n```\n'
+        )
+        publication_path = fixture.bundle / 'publication.json'
+        publication = json.loads(publication_path.read_text())
+        for relative in ('result/nvidia-gpu/gpu/dense.md',
+                         'data/results/nvidia-gpu/gpu/dense/20261018_000000/report.md'):
+            (fixture.bundle / relative).write_text(new_markdown)
+            publication['suites'][0]['files'][relative] = digest(
+                fixture.bundle / relative
+            )
+        publication_path.write_text(json.dumps(publication))
+        validated = fixture.validate()
+        repo = fixture.root / 'repository'
+        summary_path = repo / 'result/nvidia-gpu/gpu/dense.summary.json'
+        report_path = repo / 'result/nvidia-gpu/gpu/dense.md'
+        summary_path.parent.mkdir(parents=True)
+        previous = {
+            'schema_version': 1, 'target_profile': 'nvidia-gpu', 'suite_id': 'gpu/dense',
+            'timestamp': '2026-10-17T00:00:00+00:00', 'tenferro_commit': 'b'*40,
+            'hardware': {'gpu': 'NVIDIA A100 80GB PCIe'}, 'unit': 'ms',
+            'rows': [{
+                'case': 'matmul_axis0', 'group': 'matmul', 'backend': 'tenferro-cuda-trace',
+                'median': 2.0, 'iqr': 0.2, 'status': 'superseded', 'verified': True,
+                'reason': 'tenferro-benchmark#626: legacy',
+                'superseded_ref': 'tenferro-benchmark#626',
+                'replaced_by': ['matmul'],
+            }],
+        }
+        summary_path.write_text(json.dumps(previous, indent=2) + '\n')
+        report_path.write_text(
+            '# GPU Benchmark Results\n\n'
+            'Measured cells: **1**. Unsupported cells: **0**. '
+            'Unsupported cells do not count as measured coverage.\n\n'
+            '| Case | Layout class | tenferro-cuda-trace |\n'
+            '| --- | --- | ---: |\n'
+            '| matmul_axis0 † | — | 2.000 (0.200) (superseded) |\n'
+            '| matmul | — | 1.000 |\n\n'
+            '## Superseded rows\n\n'
+            '- `matmul_axis0` (tenferro-benchmark#626): legacy. '
+            'Replaced by: `matmul`.\n\n'
+            '## Run metadata\n\n```yaml\nfixture: true\n```\n'
+        )
+        updates, decisions = plan_updates(repo, validated)
+        self.assertEqual(decisions, {'gpu/dense': 'accepted'})
+        document = json.loads(updates['result/nvidia-gpu/gpu/dense.summary.json'])
+        carried = [row for row in document['rows'] if row['case'] == 'matmul_axis0']
+        self.assertEqual(len(carried), 1)
+        self.assertEqual(carried[0]['status'], 'superseded')
+        markdown = updates['result/nvidia-gpu/gpu/dense.md'].decode()
+        self.assertIn('Historical cells: **1**', markdown)
+        self.assertIn('| matmul_axis0 † | — | 2.000 (0.200) (superseded) | — |', markdown)
+        self.assertIn('## Superseded rows', markdown)
+        receipt = json.loads(updates['result/nvidia-gpu/gpu/dense.provenance.json'])
+        self.assertEqual(
+            receipt['files']['result/nvidia-gpu/gpu/dense.summary.json'],
+            hashlib.sha256(updates['result/nvidia-gpu/gpu/dense.summary.json']).hexdigest(),
+        )
+        self.assertEqual(
+            receipt['files']['result/nvidia-gpu/gpu/dense.md'],
+            hashlib.sha256(updates['result/nvidia-gpu/gpu/dense.md']).hexdigest(),
+        )
+        for relative, value in updates.items():
+            path = repo / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(value)
+        # Replaying the same accepted bundle still sees a duplicate, not a divergence.
+        self.assertEqual(plan_updates(repo, validated), ({}, {'gpu/dense': 'duplicate'}))
+
+
 if __name__ == '__main__':
     unittest.main()
