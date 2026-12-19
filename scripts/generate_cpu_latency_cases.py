@@ -3,8 +3,8 @@
 
 The case is the f32 ``[2,2]`` ``exp`` eager per-op overhead measurement of
 tenferro-rs #2775 / #3082: a chain of N forward ``exp`` calls (N = 10 and 100)
-and a separate backward arm. Per-op time is the slope between N = 10 and N =
-100, for four arms at threads 1 and 8, against the LibTorch C++ CPU reference
+with backward for tracked inputs and a separate backward-only diagnostic.
+Per-op time is the slope between N = 10 and N = 100, for three arms at threads 1 and 8, against the LibTorch C++ CPU reference
 arm introduced in tenferro-benchmark #548.
 
 Run ``python3 scripts/generate_cpu_latency_cases.py`` after editing either the
@@ -46,11 +46,11 @@ ARMS = (
         "N chained exp on f32 [2,2]; inputs do not track a derivative",
     ),
     (
-        "forward_eager_tracked",
-        "forward, eager tracked",
-        "EagerSession::exp on a variable_from leaf",
-        "at::exp on a requires_grad=true tensor",
-        "N chained exp on f32 [2,2]; every op is recorded for backward",
+        "forward_backward_eager_tracked",
+        "forward + backward, eager tracked",
+        "EagerSession::exp on a variable_from leaf followed by reduce_sum and backward",
+        "at::exp on a requires_grad=true tensor followed by sum and backward",
+        "One interval covers forward, scalar loss and backward on a fresh tracked leaf",
     ),
     (
         "backward",
@@ -63,7 +63,7 @@ ARMS = (
 
 DESCRIPTION = (
     "Fixed eager per-op overhead case from tenferro-rs #2775/#3082: f32 [2,2] "
-    "exp applied N times (N = 10 and 100) forward, plus a separate backward arm, "
+    "exp applied N times (N = 10 and 100), with backward included for tracked inputs and a separate backward-only diagnostic, "
     "at threads 1 and 8 against the LibTorch C++ CPU reference arm of #548. Per-op "
     "microseconds are the slope across N = 10 -> 100, never one N. Inputs, engines, "
     "thread pools, eager runtimes and (for backward) the forward graph are outside "

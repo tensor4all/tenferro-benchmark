@@ -1,0 +1,134 @@
+{
+  "collected_at": "2026-12-19T12:24:42Z",
+  "files": {
+    "result/evo2-zen5-16c/cpu/latency.md": "55191ad66da90caa4fa48c82c0e2934a4f1336e2427fae183d9b0dc95086babf",
+    "result/evo2-zen5-16c/cpu/latency.summary.json": "f7a1de58002989c4d9c28ac1550b3a4d09bc864c5e3dfd16b79dc71bfb0ad928"
+  },
+  "hardware": {
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "host": "EVO-X2",
+    "libtorch": {
+      "at_set_num_threads": [
+        1,
+        8
+      ],
+      "build": "cpu",
+      "version": "2.7.0+cpu"
+    },
+    "observed_cpu_mhz_after": {
+      "1": {
+        "active_frequency_check": {
+          "active_mhz": {
+            "max_mhz": 2979.122,
+            "median_mhz": 2975.1125,
+            "min_mhz": 2970.202,
+            "samples": 48
+          },
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "scaling_min_khz": 2000000,
+          "status": "pass",
+          "threshold_khz": 2850000
+        },
+        "all_mhz": {
+          "max_mhz": 2999.263,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 768
+        },
+        "cpu_set": [
+          0
+        ],
+        "measured_mhz": {
+          "max_mhz": 2979.122,
+          "median_mhz": 2975.1125,
+          "min_mhz": 2970.202,
+          "samples": 48
+        },
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "observer_mhz": {
+          "max_mhz": 2999.263,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 384
+        },
+        "records": 48
+      },
+      "8": {
+        "active_frequency_check": {
+          "active_mhz": {
+            "max_mhz": 2979.989,
+            "median_mhz": 2959.786,
+            "min_mhz": 2934.513,
+            "samples": 193
+          },
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 191,
+          "scaling_min_khz": 2000000,
+          "status": "pass",
+          "threshold_khz": 2850000
+        },
+        "all_mhz": {
+          "max_mhz": 2998.314,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 768
+        },
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "measured_mhz": {
+          "max_mhz": 2979.989,
+          "median_mhz": 2935.8135,
+          "min_mhz": 2000.0,
+          "samples": 384
+        },
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "observer_mhz": {
+          "max_mhz": 2998.314,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 384
+        },
+        "records": 48
+      }
+    },
+    "tenferro_thread_budget": [
+      1,
+      8
+    ],
+    "threads": [
+      1,
+      8
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/latency",
+  "target_profile": "evo2-zen5-16c",
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2"
+}

@@ -160,7 +160,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
                 for arm in (
                     "forward_direct_vs_inference",
                     "forward_eager_untracked",
-                    "forward_eager_tracked",
+                    "forward_backward_eager_tracked",
                     "backward",
                 )
                 for threads in (1, 8)
@@ -407,11 +407,11 @@ class CpuLatencyRenderTest(unittest.TestCase):
             )
             self.assertEqual(set(rows), {
                 (f"{arm}_t{threads}", backend)
-                for arm in ("forward_direct_vs_inference", "forward_eager_untracked", "forward_eager_tracked")
+                for arm in ("forward_direct_vs_inference", "forward_eager_untracked", "forward_backward_eager_tracked")
                 for threads in (1, 8)
                 for backend in ("tenferro-rs", "libtorch-cpp")
             })
-            self.assertEqual(rows[("forward_eager_tracked_t8", "tenferro-rs")]["median"], 1.2)
+            self.assertEqual(rows[("forward_backward_eager_tracked_t8", "tenferro-rs")]["median"], 1.2)
             self.assertIn("observed_cpu_mhz_after", document["hardware"])
             self.assertEqual(
                 sorted(document["hardware"]["observed_cpu_mhz_after"], key=int),

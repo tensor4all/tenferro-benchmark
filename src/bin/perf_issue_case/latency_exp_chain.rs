@@ -3,8 +3,10 @@
 //! One process measures one arm at one thread count and one chain length N on
 //! f32 `[2,2]` `exp`. The four arms are the concrete `exp_read` chain, the
 //! eager chain on an untracked constant leaf, the eager chain on a tracked
-//! variable leaf, and one backward over an untimed N-exp graph. Per-op time is
+//! variable leaf with backward, and a backward-only diagnostic. Per-op time is
 //! the slope across N = 10 and N = 100 in the runner, never a single N.
+//! The legacy tracked-forward-only selector remains for replaying historical commands;
+//! the current generated plan selects tracked forward plus backward instead.
 
 use super::*;
 use tenferro_ad::EagerSession;
@@ -128,6 +130,56 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
                 ],
             )
         }
+        "forward_backward_eager_tracked" => {
+            let runtime = EagerRuntime::new()?;
+            let (error, measurement) = runtime.with_eager_session(
+                &mut engine,
+                |s: &mut EagerSession<'_>| -> Result<(f64, Measurement)> {
+                    let leaf = s.variable_from(input_tensor()?)?;
+                    let mut step = |leaf: &EagerTensor, n: usize| -> Result<_> {
+                        let mut cur = s.exp(leaf)?;
+                        for _ in 1..n {
+                            cur = s.exp(&cur)?;
+                        }
+                        let loss = s.reduce_sum(&cur, None)?;
+                        s.backward(&loss)?;
+                        Ok((cur, loss))
+                    };
+                    drop(step(&leaf, 1)?);
+                    let grad = leaf.grad()?.ok_or("latency_exp_chain: missing gradient")?;
+                    let error = check_grad(grad.as_slice::<f32>()?)?;
+                    let mut batch = |iterations: usize| -> Result<u128> {
+                        let leaves = (0..iterations)
+                            .map(|_| Ok(runtime.variable_from(input_tensor()?)?))
+                            .collect::<Result<Vec<_>>>()?;
+                        let mut outputs = Vec::with_capacity(iterations);
+                        let start = Instant::now();
+                        for leaf in &leaves {
+                            outputs.push(step(leaf, n)?);
+                        }
+                        let elapsed = start.elapsed().as_nanos();
+                        black_box((&leaves, &outputs));
+                        Ok(elapsed)
+                    };
+                    if timing.samples != 0 {
+                        batch(1)?;
+                    }
+                    Ok((
+                        error,
+                        measure_batches(timing, n.saturating_mul(256), batch)?,
+                    ))
+                },
+            )?;
+            (
+                error,
+                measurement,
+                vec!["N chained EagerSession::exp calls, scalar reduce_sum, and backward"],
+                vec![
+                    "engine/thread-pool, eager runtime/session, and fresh tracked leaves",
+                    "single-step gradient correctness check",
+                ],
+            )
+        }
         "backward" => {
             let runtime = EagerRuntime::new()?;
             let (error, measurement) = runtime.with_eager_session(
@@ -196,7 +248,7 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
             "threads_requested": threads,
             "threads_actual": threads_actual,
             "backend_thread_budget": threads_actual,
-            "validation_kind": if arm == "backward" { "single_step_gradient" } else { "single_step_exp" },
+            "validation_kind": if matches!(arm, "backward" | "forward_backward_eager_tracked") { "single_step_gradient" } else { "single_step_exp" },
         }),
     })
 }

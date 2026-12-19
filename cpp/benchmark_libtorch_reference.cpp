@@ -373,7 +373,8 @@ int run_exp_chain(const Args& args) {
     const std::size_t bytes = 4 * sizeof(float);
     double max_rel_error = 0.0;
     std::string validation_kind =
-        args.arm == "backward" ? "single_step_gradient" : "single_step_exp";
+        (args.arm == "backward" || args.arm == "forward_backward_eager_tracked")
+            ? "single_step_gradient" : "single_step_exp";
     Measurement measurement;
 
     if (args.arm == "forward_direct_vs_inference") {
@@ -407,6 +408,38 @@ int run_exp_chain(const Args& args) {
             return cur;
         };
         measurement = measure_allocating(args, bytes, op);
+    } else if (args.arm == "forward_backward_eager_tracked") {
+        const auto step = [](const torch::Tensor& leaf, std::int64_t count) {
+            auto cur = at::exp(leaf);
+            for (std::int64_t i = 1; i < count; ++i) {
+                cur = at::exp(cur);
+            }
+            auto loss = cur.sum();
+            loss.backward();
+            return std::make_pair(std::move(cur), std::move(loss));
+        };
+        const auto leaf = f32_data().requires_grad_(true);
+        step(leaf, 1);
+        max_rel_error = max_relative_error_f32(leaf.grad(), want);
+        const auto batch = [&](std::size_t iterations) -> uint64_t {
+            std::vector<torch::Tensor> leaves;
+            std::vector<std::pair<torch::Tensor, torch::Tensor>> outputs;
+            leaves.reserve(iterations);
+            outputs.reserve(iterations);
+            for (std::size_t i = 0; i < iterations; ++i) {
+                leaves.push_back(f32_data().requires_grad_(true));
+            }
+            const auto start = std::chrono::steady_clock::now();
+            for (const auto& input : leaves) {
+                outputs.push_back(step(input, n));
+            }
+            return std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now() - start).count();
+        };
+        batch(1);
+        // Budget estimated retained memory, not operations: 256 bytes per exp node.
+        const auto retained_bytes = static_cast<std::size_t>(n) * 256;
+        measurement = measure_batches(args, retained_bytes, batch);
     } else if (args.arm == "backward") {
         {
             auto leaf = f32_data().requires_grad_(true);

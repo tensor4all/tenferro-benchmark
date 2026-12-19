@@ -200,14 +200,14 @@
   }
  },
  {
-  "id": "forward_eager_tracked_t1",
+  "id": "forward_backward_eager_tracked_t1",
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
    "tenferro-benchmark#614"
   ],
-  "arm": "forward_eager_tracked",
-  "label": "forward, eager tracked",
+  "arm": "forward_backward_eager_tracked",
+  "label": "forward + backward, eager tracked",
   "backend": "tenferro-rs",
   "op": "exp_chain",
   "libtorch_op": "exp_chain",
@@ -229,13 +229,13 @@
    0.3,
    0.4
   ],
-  "tenferro_side": "EagerSession::exp on a variable_from leaf",
-  "libtorch_side": "at::exp on a requires_grad=true tensor",
-  "intent": "tenferro-rs #2775/#3082 fixed case: forward, eager tracked, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
-  "note": "N chained exp on f32 [2,2]; every op is recorded for backward",
+  "tenferro_side": "EagerSession::exp on a variable_from leaf followed by reduce_sum and backward",
+  "libtorch_side": "at::exp on a requires_grad=true tensor followed by sum and backward",
+  "intent": "tenferro-rs #2775/#3082 fixed case: forward + backward, eager tracked, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
+  "note": "One interval covers forward, scalar loss and backward on a fresh tracked leaf",
   "params": {
    "kind": "cpu_latency_exp_chain",
-   "arm": "forward_eager_tracked",
+   "arm": "forward_backward_eager_tracked",
    "dtype": "f32",
    "shape": [
     2,
@@ -250,14 +250,14 @@
   }
  },
  {
-  "id": "forward_eager_tracked_t8",
+  "id": "forward_backward_eager_tracked_t8",
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
    "tenferro-benchmark#614"
   ],
-  "arm": "forward_eager_tracked",
-  "label": "forward, eager tracked",
+  "arm": "forward_backward_eager_tracked",
+  "label": "forward + backward, eager tracked",
   "backend": "tenferro-rs",
   "op": "exp_chain",
   "libtorch_op": "exp_chain",
@@ -279,13 +279,13 @@
    0.3,
    0.4
   ],
-  "tenferro_side": "EagerSession::exp on a variable_from leaf",
-  "libtorch_side": "at::exp on a requires_grad=true tensor",
-  "intent": "tenferro-rs #2775/#3082 fixed case: forward, eager tracked, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
-  "note": "N chained exp on f32 [2,2]; every op is recorded for backward",
+  "tenferro_side": "EagerSession::exp on a variable_from leaf followed by reduce_sum and backward",
+  "libtorch_side": "at::exp on a requires_grad=true tensor followed by sum and backward",
+  "intent": "tenferro-rs #2775/#3082 fixed case: forward + backward, eager tracked, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
+  "note": "One interval covers forward, scalar loss and backward on a fresh tracked leaf",
   "params": {
    "kind": "cpu_latency_exp_chain",
-   "arm": "forward_eager_tracked",
+   "arm": "forward_backward_eager_tracked",
    "dtype": "f32",
    "shape": [
     2,
