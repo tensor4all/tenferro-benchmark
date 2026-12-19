@@ -28,6 +28,23 @@ class PartialWorkflowTest(unittest.TestCase):
                 self.assertNotIn('continue-on-error',collect)
                 self.assertTrue(any(step.get('if')=='failure()' and 'diagnostics' in step.get('with',{}).get('name','') for step in steps))
 
+    def test_linux_cpu_packaging_does_not_download_uv_after_collection(self):
+        # Run 50353359532 lost a completed collection because setup-uv could not
+        # reach github.com from the host runner. The devcontainer already has the
+        # prepared .venv, so packaging runs there instead.
+        steps = self.workflow('benchmark-nightly-linux-cpu')['jobs']['linux-cpu']['steps']
+        self.assertFalse([step for step in steps if str(step.get('uses', '')).startswith('astral-sh/setup-uv')])
+        package = next(step for step in steps if step.get('name') == "Package this collection's CPU results")
+        self.assertIn('devcontainer exec', package['run'])
+        self.assertIn('.venv/bin/python', package['run'])
+
+    def test_ingest_checkout_does_not_fetch_every_branch_and_tag(self):
+        # Run 50378341899 died mid-transfer fetching all refs; the driver only
+        # commits on top of a freshly fetched origin/main.
+        steps = self.workflow('ingest-results')['jobs']['ingest']['steps']
+        checkout = next(step for step in steps if step.get('name') == 'Checkout trusted ingestion implementation')
+        self.assertEqual(checkout['with']['fetch-depth'], 1)
+
     def test_gpu_packaging_is_a_separate_always_step_and_diagnostics_stay(self):
         workflow=self.workflow('benchmark-runpod-gpu')
         steps=workflow['jobs']['run-gpu-benchmark']['steps']

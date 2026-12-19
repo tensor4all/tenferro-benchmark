@@ -58,7 +58,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          # The driver only commits on top of a freshly fetched origin/main and
+          # never reads history, so a shallow checkout is enough. `fetch-depth: 0`
+          # fetched every branch and tag of the repository (87 MB), which took
+          # down run 50378341899 mid-transfer during a GitHub network outage.
+          fetch-depth: 1
           # Needed only for the driver's restricted ingest/ branch push.
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: true
