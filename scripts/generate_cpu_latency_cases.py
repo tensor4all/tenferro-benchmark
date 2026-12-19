@@ -32,11 +32,11 @@ REFS = ["tenferro-rs#2775", "tenferro-rs#3082", "tenferro-benchmark#614"]
 # (arm id, human label, tenferro side, LibTorch side, note)
 ARMS = (
     (
-        "forward_compute_only",
-        "forward, compute only",
+        "forward_direct_vs_inference",
+        "forward, direct vs inference",
         "concrete TensorAnalytic::exp_read",
-        "at::exp under torch::NoGradGuard",
-        "N chained exp on f32 [2,2]; no eager/AD wrapper",
+        "at::exp under c10::InferenceMode",
+        "Allocating exp chain; distinct API paths, not compute-only parity",
     ),
     (
         "forward_eager_untracked",

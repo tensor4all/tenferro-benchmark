@@ -376,10 +376,12 @@ int run_exp_chain(const Args& args) {
         args.arm == "backward" ? "single_step_gradient" : "single_step_exp";
     Measurement measurement;
 
-    if (args.arm == "forward_compute_only") {
+    if (args.arm == "forward_direct_vs_inference") {
+        // Inference mode removes autograd view tracking and version-counter bumps,
+        // not ATen eager dispatch or allocation.
+        c10::InferenceMode inference_mode(true);
         const auto x = f32_data();
         {
-            torch::NoGradGuard no_grad;
             max_rel_error = max_relative_error_f32(at::exp(x), want);
             const auto op = [&]() {
                 auto cur = x;
@@ -388,7 +390,7 @@ int run_exp_chain(const Args& args) {
                 }
                 return cur;
             };
-            // The guard spans calibration and samples; the timer covers only op().
+            // The guard is installed outside calibration and timing.
             measurement = measure_allocating(args, bytes, op);
         }
     } else if (args.arm == "forward_eager_untracked" || args.arm == "forward_eager_tracked") {

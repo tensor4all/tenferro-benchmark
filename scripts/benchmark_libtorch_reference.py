@@ -41,6 +41,11 @@ from typing import Any
 
 import yaml
 
+if __package__:
+    from .benchmark_layout import latency_record_dir
+else:
+    from benchmark_layout import latency_record_dir
+
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT / "benchmarks/cpu/libtorch_reference.yaml"
 SUITE_ID = "cpu/libtorch_reference"
@@ -394,7 +399,7 @@ def run_one(command: list[str], environment: dict[str, str]) -> dict[str, Any]:
     return document
 
 
-def command_prefix(cpu: int | None) -> list[str]:
+def command_prefix(cpu: int | str | None) -> list[str]:
     if cpu is None:
         return []
     taskset = shutil.which("taskset")
@@ -882,6 +887,37 @@ def latency_environment(base: dict[str, str], threads: int) -> dict[str, str]:
     return environment
 
 
+def latency_cpus(threads: int, cpu: int | None) -> tuple[list[int], list[int]]:
+    allowed = sorted(os.sched_getaffinity(0))
+    domains: dict[str, dict[str, int]] = {}
+    for core in allowed:
+        path = Path(f"/sys/devices/system/cpu/cpu{core}")
+        domain = (path / "cache/index3/shared_cpu_list").read_text().strip()
+        siblings = (path / "topology/thread_siblings_list").read_text().strip()
+        cores = domains.setdefault(domain, {})
+        if core == cpu or siblings not in cores:
+            cores[siblings] = core
+    for domain, cores in domains.items():
+        candidates = sorted(cores.values(), key=lambda core: (core != cpu, core))
+        observer = sorted({core for other, group in domains.items() if other != domain for core in group.values()})
+        if observer and 0 < threads <= len(candidates) and (cpu is None or cpu in candidates):
+            return candidates[:threads], observer
+    raise RunError(f"need {threads} distinct allowed cores in one L3 domain and an observer outside it (anchor={cpu})")
+
+
+def observed_cpu_mhz(cpus: list[int]) -> dict[int, float]:
+    readings = {}
+    for block in Path("/proc/cpuinfo").read_text().split("\n\n"):
+        fields = dict((k.strip(), v.strip()) for k, sep, v in
+                      (line.partition(":") for line in block.splitlines()) if sep)
+        if "processor" in fields and "cpu MHz" in fields:
+            processor = int(fields["processor"])
+            readings[processor] = float(fields["cpu MHz"])
+    if missing := [cpu for cpu in cpus if not readings.get(cpu, 0) > 0]:
+        raise RunError(f"missing observed /proc/cpuinfo MHz for CPUs {missing}")
+    return {cpu: readings[cpu] for cpu in cpus}
+
+
 def collect_latency(
     cases: list[dict[str, Any]],
     rust_binary: Path,
@@ -897,8 +933,10 @@ def collect_latency(
 ) -> list[dict[str, Any]]:
     """Run both backends alternating inside one job, >=3 repeats per arm."""
     records: list[dict[str, Any]] = []
-    prefix = command_prefix(cpu)
+    allocated = sorted(os.sched_getaffinity(0))
     for threads in threads_list:
+        cpu_set, observer_cpus = latency_cpus(threads, cpu)
+        prefix = command_prefix(",".join(map(str, cpu_set)))
         env = latency_environment(environment, threads)
         for round_index in range(rounds):
             ordered = cases if round_index % 2 == 0 else list(reversed(cases))
@@ -945,7 +983,15 @@ def collect_latency(
                                 str(n),
                                 *common,
                             ]
-                        document = run_one(command, env)
+                        # taskset gives the child its measured mask within the Slurm cpuset.
+                        os.sched_setaffinity(0, observer_cpus)
+                        try:
+                            if os.sched_getaffinity(0) != set(observer_cpus):
+                                raise RunError("observer CPU affinity did not take effect")
+                            document = run_one(command, env)
+                            mhz_after = observed_cpu_mhz(allocated)
+                        finally:
+                            os.sched_setaffinity(0, allocated)
                         values = normalize_samples(document)
                         records.append(
                             {
@@ -966,6 +1012,9 @@ def collect_latency(
                                 "round": round_index,
                                 "regime": "latency",
                                 "command": command,
+                                "cpu_set": cpu_set,
+                                "observer_cpu_set": observer_cpus,
+                                "observed_cpu_mhz_after": mhz_after,
                                 "correctness_status": document["correctness_status"],
                                 "validation_kind": document.get("validation_kind"),
                                 "max_rel_error": document.get("max_rel_error"),
@@ -1330,11 +1379,13 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
     host = host_metadata()
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     target_profile = os.environ.get("BENCHMARK_TARGET_PROFILE", "amd-cpu")
-    run_dir = (
-        args.output_dir
-        if args.output_dir is not None
-        else ROOT / "data" / "results" / target_profile / "cpu" / "latency" / timestamp
-    )
+    try:
+        run_dir = latency_record_dir(
+            args.output_dir or Path.home() / "work" / "tenferro-latency" / target_profile / timestamp,
+            ROOT,
+        )
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     try:
         torch = torch_dir(args.torch_dir)
         if args.skip_build:

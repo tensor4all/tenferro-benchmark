@@ -35,6 +35,22 @@ def safe_target_profile(target_profile: str) -> str:
     return target_profile
 
 
+def latency_record_dir(path: Path, checkout: Path) -> Path:
+    """Resolve the recording destination on the host that writes it."""
+    home = Path.home().resolve()
+    work = home / "work"
+    checkout = checkout.resolve()
+    resolved = path.expanduser().resolve()
+    # Do not accept a ~/work symlink that redirects the recording boundary.
+    if (
+        work not in resolved.parents
+        or resolved.is_relative_to(checkout)
+        or resolved.is_relative_to(checkout.parent) and checkout.parent.parent.name == "workers"
+    ):
+        raise ValueError(f"latency record must be under {work}/<campaign> and outside the worker checkout: {resolved}")
+    return resolved
+
+
 def paths_for_suite_run(
     project_dir: Path,
     suite_id: str,

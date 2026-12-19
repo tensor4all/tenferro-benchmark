@@ -30,8 +30,8 @@ backends:
 problems:
   source: data/instances/cpu_latency.json
   include:
-  - forward_compute_only_t1
-  - forward_compute_only_t8
+  - forward_direct_vs_inference_t1
+  - forward_direct_vs_inference_t8
   - forward_eager_untracked_t1
   - forward_eager_untracked_t8
   - forward_eager_tracked_t1

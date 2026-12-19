@@ -59,7 +59,7 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
     let threads_actual = engine.num_threads();
 
     let (error, measurement, timer, outside) = match arm {
-        "forward_compute_only" => {
+        "forward_direct_vs_inference" => {
             let input = input_tensor()?;
             let single = engine.exp_read(TensorRead::from_tensor(&input))?;
             let error = check_exp(single.as_slice::<f32>()?)?;

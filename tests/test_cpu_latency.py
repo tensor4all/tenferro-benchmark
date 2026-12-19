@@ -22,6 +22,23 @@ import render_run  # noqa: E402
 import report_summary  # noqa: E402
 
 
+class LatencyRecordDirTest(unittest.TestCase):
+    def test_resolves_campaign_paths_and_rejects_escapes_and_worker_slot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            work = home / "work"
+            work.mkdir()
+            (work / "escape").symlink_to(home)
+            slot = work / "workers" / "slot"
+            checkout = slot / "repo"
+            with mock.patch.object(Path, "home", return_value=home):
+                self.assertEqual(latency.latency_record_dir(work / "campaign" / "run", checkout),
+                                 work / "campaign" / "run")
+                for path in (work, work / "escape" / "run", checkout / "run", slot / "output"):
+                    with self.subTest(path=path), self.assertRaises(ValueError):
+                        latency.latency_record_dir(path, checkout)
+
+
 def load_generator():
     path = ROOT / "scripts/generate_cpu_latency_cases.py"
     spec = importlib.util.spec_from_file_location("generate_cpu_latency_cases", path)
@@ -70,7 +87,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
             {
                 (arm, threads)
                 for arm in (
-                    "forward_compute_only",
+                    "forward_direct_vs_inference",
                     "forward_eager_untracked",
                     "forward_eager_tracked",
                     "backward",
@@ -138,6 +155,10 @@ class CpuLatencyPlanTest(unittest.TestCase):
             }
 
         with mock.patch.object(latency, "run_one", side_effect=fake_run_one), \
+                mock.patch.object(latency, "latency_cpus", side_effect=lambda n, _: (list(range(n)), [8])), \
+                mock.patch.object(latency.os, "sched_setaffinity") as set_affinity, \
+                mock.patch.object(latency.os, "sched_getaffinity", side_effect=[set(range(9))] + [{8}] * 24), \
+                mock.patch.object(latency, "observed_cpu_mhz", return_value={i: 4000.0 for i in range(8)}), \
                 mock.patch.object(latency, "print"):
             records = latency.collect_latency(
                 cases,
@@ -153,6 +174,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
             )
         # 2 threads x 3 rounds x 2 N x 2 backends = 24 processes.
         self.assertEqual(len(commands), 24)
+        self.assertEqual(set_affinity.call_args_list, [mock.call(0, [8]), mock.call(0, list(range(9)))] * 24)
         for threads in (1, 8):
             self.assertEqual(
                 sum(1 for record in records if record["threads"] == threads), 12
@@ -160,6 +182,9 @@ class CpuLatencyPlanTest(unittest.TestCase):
         for record in records:
             expected_threads = int(record["case_id"].rsplit("_t", 1)[1])
             self.assertEqual(record["threads"], expected_threads)
+            self.assertEqual(record["cpu_set"], list(range(expected_threads)))
+            self.assertEqual(record["command"][1:3], ["-c", ",".join(map(str, range(expected_threads)))])
+            self.assertEqual(len(record["observed_cpu_mhz_after"]), 8)
         for case_id in {record["case_id"] for record in records}:
             self.assertEqual(
                 {record["round"] for record in records if record["case_id"] == case_id},
@@ -225,9 +250,9 @@ class CpuLatencyPlanTest(unittest.TestCase):
         report = latency.render_latency_report(ratio, gates, host, metadata, ROOT / "run")
         self.assertIn("LibTorch: `2.7.0+cpu` (build: `cpu`)", report)
         self.assertIn("- tenferro-rs: `" + "a" * 40 + "`", report)
-        self.assertIn("| `forward_compute_only` | 1 | 0.800 | 1.000 | 0.800× | 3 |", report)
+        self.assertIn("| `forward_direct_vs_inference` | 1 | 0.800 | 1.000 | 0.800× | 3 |", report)
         self.assertIn("| `backward` | 8 | 0.800 | 1.000 | 0.800× | 3 |", report)
-        self.assertIn("| `forward_compute_only_t1` | 1.00× | 0.80× | `met` |", report)
+        self.assertIn("| `forward_direct_vs_inference_t1` | 1.00× | 0.80× | `met` |", report)
 
 
 class CpuLatencyRenderTest(unittest.TestCase):
@@ -293,10 +318,10 @@ class CpuLatencyRenderTest(unittest.TestCase):
                 (row["case"], row["backend"]): row for row in document["rows"]
             }
             self.assertEqual(
-                rows[("forward_compute_only_t1", "tenferro-rs")]["median"], 1.2
+                rows[("forward_direct_vs_inference_t1", "tenferro-rs")]["median"], 1.2
             )
             self.assertEqual(
-                rows[("forward_compute_only_t1", "libtorch-cpp")]["median"], 0.6
+                rows[("forward_direct_vs_inference_t1", "libtorch-cpp")]["median"], 0.6
             )
             self.assertEqual(
                 rows[("backward_t8", "tenferro-rs")]["group"],
@@ -304,7 +329,7 @@ class CpuLatencyRenderTest(unittest.TestCase):
             )
             report = (out / "report.md").read_text()
             self.assertIn("tenferro / LibTorch", report)
-            self.assertIn("`forward_compute_only_t1`", report)
+            self.assertIn("`forward_direct_vs_inference_t1`", report)
 
 
 class Evo2LatencyCellTest(unittest.TestCase):
@@ -328,7 +353,7 @@ class Evo2LatencyCellTest(unittest.TestCase):
         ))
         self.assertLessEqual(int(budget), 30)
         text = (ROOT / "scripts/evo2/run.sbatch").read_text()
-        self.assertIn('latency) ./scripts/run_cpu_latency.sh "${thread_list[@]}" ;;', text)
+        self.assertIn('latency) BENCH_RUN_DIR="$latency_run" ./scripts/run_cpu_latency.sh "${thread_list[@]}" ;;', text)
 
     def test_shell_runner_records_libtorch_zip_build_and_pins(self):
         script = (ROOT / "scripts/run_cpu_latency.sh").read_text()
@@ -351,8 +376,8 @@ class Evo2LatencyCellTest(unittest.TestCase):
     def test_suite_declares_report_only_gates_against_libtorch(self):
         ratio = [
             {
-                "case_id": "forward_compute_only_t1",
-                "arm": "forward_compute_only",
+                "case_id": "forward_direct_vs_inference_t1",
+                "arm": "forward_direct_vs_inference",
                 "threads": 1,
                 "ratio": 0.79,
             },
@@ -368,7 +393,7 @@ class Evo2LatencyCellTest(unittest.TestCase):
             [(gate["case_id"], gate["status"], gate["blocking"]) for gate in gates],
             [
                 ("backward_t8", "above_target", False),
-                ("forward_compute_only_t1", "met", False),
+                ("forward_direct_vs_inference_t1", "met", False),
             ],
         )
         self.assertTrue(all(gate["source"] == "tenferro-rs#2775" for gate in gates))

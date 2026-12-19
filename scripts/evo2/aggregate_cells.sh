@@ -167,6 +167,9 @@ main() {
                 local rel local_run
                 rel="$(relative_result_path "$run")"
                 local_run="$repo_real/$rel"
+                if [[ "$cell" == latency ]]; then
+                    local_run="$HOME/work/tenferro-latency-import/$rel"
+                fi
                 fetch_remote_run_dir "$run" "$local_run"
                 run_dirs+=("$local_run")
             done <<< "$runs_text"
@@ -188,6 +191,10 @@ main() {
                     die "recorded run directory '$run' does not exist locally (shared checkout path required without EVO2_SSH; set EVO2_SSH to fetch from the cluster)"
                 fi
                 resolved="$(cd "$candidate" && pwd -P)"
+                if [[ "$cell" == latency && "$resolved" == "$(realpath -m -- "$HOME")/work/"*/data/results/*/cpu/latency/* ]]; then
+                    run_dirs+=("$resolved")
+                    continue
+                fi
                 if [[ "$resolved" != "$repo_real/"* ]]; then
                     die "recorded run directory '$run' is outside local repo '$repo_real' (shared checkout path required without EVO2_SSH; set EVO2_SSH to fetch from the cluster)"
                 fi

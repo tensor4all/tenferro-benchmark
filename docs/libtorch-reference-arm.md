@@ -164,10 +164,18 @@ arm, at threads 1 and 8, four arms:
 
 | arm | tenferro-rs | LibTorch C++ |
 |---|---|---|
-| `forward_compute_only` | concrete `TensorAnalytic::exp_read` | `at::exp` under `torch::NoGradGuard` |
+| `forward_direct_vs_inference` | concrete `TensorAnalytic::exp_read` | `at::exp` under `c10::InferenceMode` |
 | `forward_eager_untracked` | `EagerSession::exp` on a `constant_from` leaf | `at::exp` on a plain tensor |
 | `forward_eager_tracked` | `EagerSession::exp` on a `variable_from` leaf | `at::exp` on a `requires_grad=true` tensor |
 | `backward` | one `EagerSession::backward` over the untimed N-exp graph | one `Tensor::backward` over the untimed N-exp graph |
+
+Inference mode skips view tracking and version-counter bumps, but still uses
+allocating ATen eager dispatch; this is an API-path ratio, not compute parity.
+Both backends use the same explicit `cpu_set` for each thread count; the
+recorder uses `observer_cpu_set` outside the measured L3 domain. Each entry in
+`samples.jsonl` records `observed_cpu_mhz_after` from `/proc/cpuinfo` for all
+allocated CPUs after the subprocess exits, not during timing. Latency raw
+records stay under `~/work/<campaign>/` rather than using `/bench-ram`.
 
 Per-op microseconds are the slope across N = 10 -> 100 (`(t100 - t10) / 90`),
 never one N. Inputs, engines, thread pools, eager runtimes and the backward

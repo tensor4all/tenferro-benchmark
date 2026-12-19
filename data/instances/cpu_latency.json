@@ -1,13 +1,13 @@
 [
  {
-  "id": "forward_compute_only_t1",
+  "id": "forward_direct_vs_inference_t1",
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
    "tenferro-benchmark#614"
   ],
-  "arm": "forward_compute_only",
-  "label": "forward, compute only",
+  "arm": "forward_direct_vs_inference",
+  "label": "forward, direct vs inference",
   "backend": "tenferro-rs",
   "op": "exp_chain",
   "libtorch_op": "exp_chain",
@@ -30,12 +30,12 @@
    0.4
   ],
   "tenferro_side": "concrete TensorAnalytic::exp_read",
-  "libtorch_side": "at::exp under torch::NoGradGuard",
-  "intent": "tenferro-rs #2775/#3082 fixed case: forward, compute only, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
-  "note": "N chained exp on f32 [2,2]; no eager/AD wrapper",
+  "libtorch_side": "at::exp under c10::InferenceMode",
+  "intent": "tenferro-rs #2775/#3082 fixed case: forward, direct vs inference, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
+  "note": "Allocating exp chain; distinct API paths, not compute-only parity",
   "params": {
    "kind": "cpu_latency_exp_chain",
-   "arm": "forward_compute_only",
+   "arm": "forward_direct_vs_inference",
    "dtype": "f32",
    "shape": [
     2,
@@ -50,14 +50,14 @@
   }
  },
  {
-  "id": "forward_compute_only_t8",
+  "id": "forward_direct_vs_inference_t8",
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
    "tenferro-benchmark#614"
   ],
-  "arm": "forward_compute_only",
-  "label": "forward, compute only",
+  "arm": "forward_direct_vs_inference",
+  "label": "forward, direct vs inference",
   "backend": "tenferro-rs",
   "op": "exp_chain",
   "libtorch_op": "exp_chain",
@@ -80,12 +80,12 @@
    0.4
   ],
   "tenferro_side": "concrete TensorAnalytic::exp_read",
-  "libtorch_side": "at::exp under torch::NoGradGuard",
-  "intent": "tenferro-rs #2775/#3082 fixed case: forward, compute only, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
-  "note": "N chained exp on f32 [2,2]; no eager/AD wrapper",
+  "libtorch_side": "at::exp under c10::InferenceMode",
+  "intent": "tenferro-rs #2775/#3082 fixed case: forward, direct vs inference, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
+  "note": "Allocating exp chain; distinct API paths, not compute-only parity",
   "params": {
    "kind": "cpu_latency_exp_chain",
-   "arm": "forward_compute_only",
+   "arm": "forward_direct_vs_inference",
    "dtype": "f32",
    "shape": [
     2,

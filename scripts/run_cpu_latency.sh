@@ -26,6 +26,9 @@ source "$SCRIPT_DIR/publish_run.sh"
 export BENCHMARK_TARGET_PROFILE="${BENCHMARK_TARGET_PROFILE:-amd-cpu}"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 [[ -x "$PYTHON" ]] || PYTHON=python3
+TIMESTAMP="${BENCHMARK_TIMESTAMP:-$(date -u +%Y%m%d_%H%M%S)}"
+RUN_DIR="$($PYTHON -c 'from pathlib import Path; from scripts.benchmark_layout import latency_record_dir; import sys; print(latency_record_dir(Path(sys.argv[1]), Path.cwd()))' \
+    "${BENCH_RUN_DIR:-$HOME/work/tenferro-latency/$BENCHMARK_TARGET_PROFILE/$TIMESTAMP}")"
 if [[ $# -gt 0 ]]; then
     THREAD_COUNTS=("$@")
 else
@@ -66,8 +69,6 @@ fi
 "$PYTHON" scripts/generate_cpu_latency_cases.py --check
 "$PYTHON" scripts/validate_benchmark_suite.py benchmarks/cpu/latency.yaml
 "$PYTHON" -c 'from scripts.benchmark_layout import safe_target_profile; import sys; safe_target_profile(sys.argv[1])' "$BENCHMARK_TARGET_PROFILE"
-TIMESTAMP="${BENCHMARK_TIMESTAMP:-$(date -u +%Y%m%d_%H%M%S)}"
-RUN_DIR="${BENCH_RUN_DIR:-$PROJECT_DIR/data/results/$BENCHMARK_TARGET_PROFILE/cpu/latency/$TIMESTAMP}"
 mkdir -p "$RUN_DIR"
 "$PYTHON" "$SCRIPT_DIR/collect_cpu_info.py" --markdown > "$RUN_DIR/cpu_info.md"
 export BENCH_COMMAND="${BENCH_COMMAND:-$(for v in BENCHMARK_TARGET_PROFILE BENCHMARK_LATENCY_ROUNDS LIBTORCH_VERSION LIBTORCH_CPU_ZIP; do if [[ -n "${!v:-}" ]]; then printf '%s=%q ' "$v" "${!v}"; fi; done)$(printf '%q ' "$0" "$@")}"

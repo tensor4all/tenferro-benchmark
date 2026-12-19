@@ -1164,8 +1164,10 @@ class WorkerCellModeTest(FakeClusterTest):
 set -euo pipefail
 printf '%s %s\\n' "{name}" "$*" >> "$RUNS_LOG"
 run_dir="$PWD/data/results/evo2-zen5-16c/{suite}/$(date +%Y%m%d_%H%M%S)_$$"
+if [[ "{suite}" == cpu/latency ]]; then run_dir="$BENCH_RUN_DIR"; fi
 mkdir -p "$run_dir"
 printf 'suite: {suite}\\n' > "$run_dir/run.yaml"
+printf '{{}}\\n' > "$run_dir/samples.jsonl"
 sleep 0.01
 """
         if suite_name == "einsum":
@@ -1333,6 +1335,16 @@ sleep 0.01
             self.assertIn(runner, cells, runner)
             self.assertEqual(cells[runner], set(args.split()), runner)
         self.assertEqual(fallback["run_cpu_fft.sh"], "1 4")
+
+    def test_latency_records_under_work_even_when_ram_staging_is_available(self):
+        bench_ram = self.tmp / "bench-ram"
+        bench_ram.mkdir()
+        result = self.run_worker("--cell", "latency", extra_env={"EVO2_BENCH_RAM_ROOT": str(bench_ram)})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        run = Path((self.worker_run_dir / "cells/latency.runs").read_text().strip())
+        self.assertEqual(run, Path(self.env["HOME"]) / "work/tenferro-latency/data/results/evo2-zen5-16c/cpu/latency/4242")
+        self.assertTrue((run / "samples.jsonl").is_file())
+        self.assertEqual(list(bench_ram.iterdir()), [])
 
     def test_cell_stages_raw_output_in_bench_ram_and_keeps_checkout_clean(self):
         bench_ram = self.tmp / "bench-ram"
