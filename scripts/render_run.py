@@ -879,6 +879,8 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
     }
     summary_rows = []
     for row in ratio:
+        if row["arm"] == "backward":
+            continue  # Published only as a Markdown breakdown; raw data is retained.
         group = f"arm={row['arm']} / threads={row['threads']}"
         for backend, value, iqr in (
             ("tenferro-rs", row["tenferro_us"], row["tenferro_iqr_us"]),

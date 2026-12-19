@@ -159,15 +159,18 @@ Conditions of this run (2026-12-06):
 
 `cpu/latency` is a maintained fixed case built on the same LibTorch C++ reference
 arm and report-only ratio gate mechanism. It is the f32 `[2,2]` `exp` chain of
-tenferro-rs #2775/#3082: N forward calls (N = 10 and 100) and a separate backward
-arm, at threads 1 and 8, four arms:
+tenferro-rs #2775/#3082: N forward calls (N = 10 and 100), at threads 1 and 8,
+with three published arms (tenferro-benchmark #654):
 
 | arm | tenferro-rs | LibTorch C++ |
 |---|---|---|
 | `forward_direct_vs_inference` | concrete `TensorAnalytic::exp_read` | `at::exp` under `c10::InferenceMode` |
 | `forward_eager_untracked` | `EagerSession::exp` on a `constant_from` leaf | `at::exp` on a plain tensor |
 | `forward_eager_tracked` | `EagerSession::exp` on a `variable_from` leaf | `at::exp` on a `requires_grad=true` tensor |
-| `backward` | one `EagerSession::backward` over the untimed N-exp graph | one `Tensor::backward` over the untimed N-exp graph |
+
+The raw `backward` record measures one `EagerSession::backward` or
+`Tensor::backward` over the untimed N-exp graph. The public report shows it
+only as a breakdown note (not an arm); it is not added to tracked-forward time.
 
 Inference mode skips view tracking and version-counter bumps, but still uses
 allocating ATen eager dispatch; this is an API-path ratio, not compute parity.

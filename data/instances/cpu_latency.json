@@ -4,8 +4,7 @@
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
-   "tenferro-benchmark#614",
-   "tenferro-benchmark#654"
+   "tenferro-benchmark#614"
   ],
   "arm": "forward_direct_vs_inference",
   "label": "forward, direct vs inference",
@@ -33,7 +32,7 @@
   "tenferro_side": "concrete TensorAnalytic::exp_read",
   "libtorch_side": "at::exp under c10::InferenceMode",
   "intent": "tenferro-rs #2775/#3082 fixed case: forward, direct vs inference, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
-  "note": "LibTorch inference-mode op calls include ATen dispatch and allocation; the ratio is end-to-end.",
+  "note": "Allocating exp chain; distinct API paths, not compute-only parity",
   "params": {
    "kind": "cpu_latency_exp_chain",
    "arm": "forward_direct_vs_inference",
@@ -55,8 +54,7 @@
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
-   "tenferro-benchmark#614",
-   "tenferro-benchmark#654"
+   "tenferro-benchmark#614"
   ],
   "arm": "forward_direct_vs_inference",
   "label": "forward, direct vs inference",
@@ -84,7 +82,7 @@
   "tenferro_side": "concrete TensorAnalytic::exp_read",
   "libtorch_side": "at::exp under c10::InferenceMode",
   "intent": "tenferro-rs #2775/#3082 fixed case: forward, direct vs inference, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
-  "note": "LibTorch inference-mode op calls include ATen dispatch and allocation; the ratio is end-to-end.",
+  "note": "Allocating exp chain; distinct API paths, not compute-only parity",
   "params": {
    "kind": "cpu_latency_exp_chain",
    "arm": "forward_direct_vs_inference",
@@ -106,8 +104,7 @@
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
-   "tenferro-benchmark#614",
-   "tenferro-benchmark#654"
+   "tenferro-benchmark#614"
   ],
   "arm": "forward_eager_untracked",
   "label": "forward, eager untracked",
@@ -157,8 +154,7 @@
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
-   "tenferro-benchmark#614",
-   "tenferro-benchmark#654"
+   "tenferro-benchmark#614"
   ],
   "arm": "forward_eager_untracked",
   "label": "forward, eager untracked",
@@ -204,15 +200,14 @@
   }
  },
  {
-  "id": "eager_tracked_forward_backward_t1",
+  "id": "forward_eager_tracked_t1",
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
-   "tenferro-benchmark#614",
-   "tenferro-benchmark#654"
+   "tenferro-benchmark#614"
   ],
-  "arm": "eager_tracked_forward_backward",
-  "label": "eager tracked, forward + backward",
+  "arm": "forward_eager_tracked",
+  "label": "forward, eager tracked",
   "backend": "tenferro-rs",
   "op": "exp_chain",
   "libtorch_op": "exp_chain",
@@ -234,13 +229,13 @@
    0.3,
    0.4
   ],
-  "tenferro_side": "EagerSession::exp on a variable_from leaf, then backward",
-  "libtorch_side": "at::exp on a requires_grad=true tensor, then backward",
-  "intent": "tenferro-rs #2775/#3082 fixed case: eager tracked, forward + backward, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
-  "note": "N timed tracked exp calls, scalar sum and one backward; normalized per exp",
+  "tenferro_side": "EagerSession::exp on a variable_from leaf",
+  "libtorch_side": "at::exp on a requires_grad=true tensor",
+  "intent": "tenferro-rs #2775/#3082 fixed case: forward, eager tracked, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
+  "note": "N chained exp on f32 [2,2]; every op is recorded for backward",
   "params": {
    "kind": "cpu_latency_exp_chain",
-   "arm": "eager_tracked_forward_backward",
+   "arm": "forward_eager_tracked",
    "dtype": "f32",
    "shape": [
     2,
@@ -255,15 +250,14 @@
   }
  },
  {
-  "id": "eager_tracked_forward_backward_t8",
+  "id": "forward_eager_tracked_t8",
   "refs": [
    "tenferro-rs#2775",
    "tenferro-rs#3082",
-   "tenferro-benchmark#614",
-   "tenferro-benchmark#654"
+   "tenferro-benchmark#614"
   ],
-  "arm": "eager_tracked_forward_backward",
-  "label": "eager tracked, forward + backward",
+  "arm": "forward_eager_tracked",
+  "label": "forward, eager tracked",
   "backend": "tenferro-rs",
   "op": "exp_chain",
   "libtorch_op": "exp_chain",
@@ -285,13 +279,113 @@
    0.3,
    0.4
   ],
-  "tenferro_side": "EagerSession::exp on a variable_from leaf, then backward",
-  "libtorch_side": "at::exp on a requires_grad=true tensor, then backward",
-  "intent": "tenferro-rs #2775/#3082 fixed case: eager tracked, forward + backward, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
-  "note": "N timed tracked exp calls, scalar sum and one backward; normalized per exp",
+  "tenferro_side": "EagerSession::exp on a variable_from leaf",
+  "libtorch_side": "at::exp on a requires_grad=true tensor",
+  "intent": "tenferro-rs #2775/#3082 fixed case: forward, eager tracked, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
+  "note": "N chained exp on f32 [2,2]; every op is recorded for backward",
   "params": {
    "kind": "cpu_latency_exp_chain",
-   "arm": "eager_tracked_forward_backward",
+   "arm": "forward_eager_tracked",
+   "dtype": "f32",
+   "shape": [
+    2,
+    2
+   ],
+   "input": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+   ]
+  }
+ },
+ {
+  "id": "backward_t1",
+  "refs": [
+   "tenferro-rs#2775",
+   "tenferro-rs#3082",
+   "tenferro-benchmark#614"
+  ],
+  "arm": "backward",
+  "label": "backward",
+  "backend": "tenferro-rs",
+  "op": "exp_chain",
+  "libtorch_op": "exp_chain",
+  "dtype": "f32",
+  "shape": [
+   2,
+   2
+  ],
+  "n_values": [
+   10,
+   100
+  ],
+  "threads": 1,
+  "backend_thread_budget": 1,
+  "at_set_num_threads": 1,
+  "input": [
+   0.1,
+   0.2,
+   0.3,
+   0.4
+  ],
+  "tenferro_side": "EagerSession::backward after the N-exp forward graph",
+  "libtorch_side": "Tensor::backward after the N-exp forward graph",
+  "intent": "tenferro-rs #2775/#3082 fixed case: backward, f32 [2,2] exp chain N=10/100, threads=1, slope per op.",
+  "note": "untimed N-exp graph plus scalar loss, one timed backward",
+  "params": {
+   "kind": "cpu_latency_exp_chain",
+   "arm": "backward",
+   "dtype": "f32",
+   "shape": [
+    2,
+    2
+   ],
+   "input": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+   ]
+  }
+ },
+ {
+  "id": "backward_t8",
+  "refs": [
+   "tenferro-rs#2775",
+   "tenferro-rs#3082",
+   "tenferro-benchmark#614"
+  ],
+  "arm": "backward",
+  "label": "backward",
+  "backend": "tenferro-rs",
+  "op": "exp_chain",
+  "libtorch_op": "exp_chain",
+  "dtype": "f32",
+  "shape": [
+   2,
+   2
+  ],
+  "n_values": [
+   10,
+   100
+  ],
+  "threads": 8,
+  "backend_thread_budget": 8,
+  "at_set_num_threads": 8,
+  "input": [
+   0.1,
+   0.2,
+   0.3,
+   0.4
+  ],
+  "tenferro_side": "EagerSession::backward after the N-exp forward graph",
+  "libtorch_side": "Tensor::backward after the N-exp forward graph",
+  "intent": "tenferro-rs #2775/#3082 fixed case: backward, f32 [2,2] exp chain N=10/100, threads=8, slope per op.",
+  "note": "untimed N-exp graph plus scalar loss, one timed backward",
+  "params": {
+   "kind": "cpu_latency_exp_chain",
+   "arm": "backward",
    "dtype": "f32",
    "shape": [
     2,

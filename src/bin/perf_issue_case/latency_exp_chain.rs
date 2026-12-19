@@ -1,8 +1,10 @@
 //! Fixed cpu/latency case (tenferro-benchmark#614, tenferro-rs#2775/#3082).
 //!
 //! One process measures one arm at one thread count and one chain length N on
-//! f32 `[2,2]` `exp`: direct, eager untracked, or eager tracked with backward.
-//! Per-op time is the slope between N = 10 and N = 100.
+//! f32 `[2,2]` `exp`. The four arms are the concrete `exp_read` chain, the
+//! eager chain on an untracked constant leaf, the eager chain on a tracked
+//! variable leaf, and one backward over an untimed N-exp graph. Per-op time is
+//! the slope across N = 10 and N = 100 in the runner, never a single N.
 
 use super::*;
 use tenferro_ad::EagerSession;
@@ -83,11 +85,17 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
                 ],
             )
         }
-        "forward_eager_untracked" => {
+        "forward_eager_untracked" | "forward_eager_tracked" => {
+            let tracked = arm == "forward_eager_tracked";
             let runtime = EagerRuntime::new()?;
-            let x = runtime.constant_from(input_tensor()?)?;
-            if x.tracks_grad() {
-                return Err("latency_exp_chain: constant unexpectedly tracks gradients".into());
+            let input = input_tensor()?;
+            let x = if tracked {
+                runtime.variable_from(input)?
+            } else {
+                runtime.constant_from(input)?
+            };
+            if x.tracks_grad() != tracked {
+                return Err(format!("latency_exp_chain: tracks_grad mismatch for {arm}").into());
             }
             let (error, measurement) = runtime.with_eager_session(
                 &mut engine,
@@ -120,7 +128,7 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
                 ],
             )
         }
-        "eager_tracked_forward_backward" => {
+        "backward" => {
             let runtime = EagerRuntime::new()?;
             let (error, measurement) = runtime.with_eager_session(
                 &mut engine,
@@ -138,25 +146,21 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
                     drop(y);
                     drop(leaf);
 
-                    let measurement = measure_batches(timing, n * 1024, |iterations| {
-                        let leaves = (0..iterations)
-                            .map(|_| Ok(s.variable_from(input_tensor()?)?))
-                            .collect::<Result<Vec<_>>>()?;
-                        let mut outputs = Vec::with_capacity(iterations);
-                        let start = Instant::now();
-                        for leaf in &leaves {
-                            let mut cur = s.exp(leaf)?;
-                            for _ in 1..n {
-                                cur = s.exp(&cur)?;
-                            }
-                            let loss = s.reduce_sum(&cur, None)?;
-                            s.backward(&loss)?;
-                            outputs.push((cur, loss));
-                        }
-                        let elapsed = start.elapsed().as_nanos();
-                        black_box(&outputs);
-                        Ok(elapsed)
+                    // The N-exp forward graph is built once, outside the clock;
+                    // the timed operation is the backward pass only.
+                    let leaf = s.variable_from(input_tensor()?)?;
+                    let mut cur = s.exp(&leaf)?;
+                    for _ in 1..n {
+                        cur = s.exp(&cur)?;
+                    }
+                    let loss = s.reduce_sum(&cur, None)?;
+                    drop(cur);
+                    let measurement = measure(timing, n.max(1) * 256, || {
+                        s.backward(&loss)?;
+                        Ok(())
                     })?;
+                    drop(loss);
+                    drop(leaf);
                     Ok((error, measurement))
                 },
             )?;
@@ -164,12 +168,13 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
                 error,
                 measurement,
                 vec![
-                    "N tracked EagerSession::exp calls, scalar loss and one backward",
+                    "one EagerSession::backward over the prepared N-exp graph",
                     "gradient accumulation into the leaf",
                 ],
                 vec![
                     "engine/thread-pool and eager runtime construction",
-                    "fresh tracked leaves (no accumulated gradients)",
+                    "N-exp forward graph construction (untimed)",
+                    "scalar loss reduce_sum (untimed)",
                     "eager session entry",
                     "single-step gradient correctness check",
                 ],
@@ -191,7 +196,7 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
             "threads_requested": threads,
             "threads_actual": threads_actual,
             "backend_thread_budget": threads_actual,
-            "validation_kind": if arm == "eager_tracked_forward_backward" { "single_step_gradient" } else { "single_step_exp" },
+            "validation_kind": if arm == "backward" { "single_step_gradient" } else { "single_step_exp" },
         }),
     })
 }

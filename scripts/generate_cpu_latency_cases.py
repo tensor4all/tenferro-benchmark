@@ -3,8 +3,8 @@
 
 The case is the f32 ``[2,2]`` ``exp`` eager per-op overhead measurement of
 tenferro-rs #2775 / #3082: a chain of N forward ``exp`` calls (N = 10 and 100)
-with backward included in the tracked arm. Per-op time is the slope between
-N = 10 and N = 100, for three arms at threads 1 and 8, against the LibTorch C++ CPU reference
+and a separate backward arm. Per-op time is the slope between N = 10 and N =
+100, for four arms at threads 1 and 8, against the LibTorch C++ CPU reference
 arm introduced in tenferro-benchmark #548.
 
 Run ``python3 scripts/generate_cpu_latency_cases.py`` after editing either the
@@ -27,7 +27,7 @@ SUITE_ID = "cpu/latency"
 THREADS = (1, 8)
 N_VALUES = (10, 100)
 INPUT = [0.1, 0.2, 0.3, 0.4]
-REFS = ["tenferro-rs#2775", "tenferro-rs#3082", "tenferro-benchmark#614", "tenferro-benchmark#654"]
+REFS = ["tenferro-rs#2775", "tenferro-rs#3082", "tenferro-benchmark#614"]
 
 # (arm id, human label, tenferro side, LibTorch side, note)
 ARMS = (
@@ -36,7 +36,7 @@ ARMS = (
         "forward, direct vs inference",
         "concrete TensorAnalytic::exp_read",
         "at::exp under c10::InferenceMode",
-        "LibTorch inference-mode op calls include ATen dispatch and allocation; the ratio is end-to-end.",
+        "Allocating exp chain; distinct API paths, not compute-only parity",
     ),
     (
         "forward_eager_untracked",
@@ -46,20 +46,27 @@ ARMS = (
         "N chained exp on f32 [2,2]; inputs do not track a derivative",
     ),
     (
-        "eager_tracked_forward_backward",
-        "eager tracked, forward + backward",
-        "EagerSession::exp on a variable_from leaf, then backward",
-        "at::exp on a requires_grad=true tensor, then backward",
-        "N timed tracked exp calls, scalar sum and one backward; normalized per exp",
+        "forward_eager_tracked",
+        "forward, eager tracked",
+        "EagerSession::exp on a variable_from leaf",
+        "at::exp on a requires_grad=true tensor",
+        "N chained exp on f32 [2,2]; every op is recorded for backward",
+    ),
+    (
+        "backward",
+        "backward",
+        "EagerSession::backward after the N-exp forward graph",
+        "Tensor::backward after the N-exp forward graph",
+        "untimed N-exp graph plus scalar loss, one timed backward",
     ),
 )
 
 DESCRIPTION = (
     "Fixed eager per-op overhead case from tenferro-rs #2775/#3082: f32 [2,2] "
-    "exp applied N times (N = 10 and 100), with backward in the tracked arm, "
+    "exp applied N times (N = 10 and 100) forward, plus a separate backward arm, "
     "at threads 1 and 8 against the LibTorch C++ CPU reference arm of #548. Per-op "
     "microseconds are the slope across N = 10 -> 100, never one N. Inputs, engines, "
-    "thread pools, eager runtimes and fresh tracked leaves are outside "
+    "thread pools, eager runtimes and (for backward) the forward graph are outside "
     "the timer. The ratio tenferro/libtorch is report-only: every arm x thread row "
     "names the #2775 goal of <= 1.0 and never fails the run. The first recording is "
     "a separate records PR on evo2."
