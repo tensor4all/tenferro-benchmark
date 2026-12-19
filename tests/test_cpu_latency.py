@@ -324,14 +324,22 @@ class CpuLatencyPlanTest(unittest.TestCase):
         self.assertIn("LibTorch: `2.7.0+cpu` (build: `cpu`)", report)
         self.assertIn("- tenferro-rs: `" + "a" * 40 + "`", report)
         self.assertIn("| `forward_direct_vs_inference` | 1 | 0.800 | 1.000 | 0.800× | 3 |", report)
-        self.assertIn("| `backward` | 8 | 0.800 | 1.000 | 0.800× | 3 |", report)
+        self.assertNotIn("| `backward", report)
+        self.assertIn("Backward breakdown (not an arm), 8T: tenferro 0.800 µs/op", report)
+        self.assertIn("ATen dispatch and allocation; its ratio is end-to-end", report)
         self.assertIn("| `forward_direct_vs_inference_t1` | 1.00× | 0.80× | `met` |", report)
 
 
 class CpuLatencyRenderTest(unittest.TestCase):
     def test_render_run_emits_v2_summary_and_per_op_rows(self):
         _, cases = latency.load_latency_plan()
-        records = fixed_records(cases, {"tenferro-rs": 1200.0, "libtorch-cpp": 600.0})
+        records = fixed_records(
+            [case for case in cases if case["arm"] != "backward"],
+            {"tenferro-rs": 1200.0, "libtorch-cpp": 600.0},
+        ) + fixed_records(
+            [case for case in cases if case["arm"] == "backward"],
+            {"tenferro-rs": 3400.0, "libtorch-cpp": 1700.0},
+        )
         add_observed_mhz(records)
         with tempfile.TemporaryDirectory() as directory:
             run_dir = Path(directory) / "data/results/evo2-zen5-16c/cpu/latency/20260101_000000"
@@ -397,10 +405,13 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertEqual(
                 rows[("forward_direct_vs_inference_t1", "libtorch-cpp")]["median"], 0.6
             )
-            self.assertEqual(
-                rows[("backward_t8", "tenferro-rs")]["group"],
-                "arm=backward / threads=8",
-            )
+            self.assertEqual(set(rows), {
+                (f"{arm}_t{threads}", backend)
+                for arm in ("forward_direct_vs_inference", "forward_eager_untracked", "forward_eager_tracked")
+                for threads in (1, 8)
+                for backend in ("tenferro-rs", "libtorch-cpp")
+            })
+            self.assertEqual(rows[("forward_eager_tracked_t8", "tenferro-rs")]["median"], 1.2)
             self.assertIn("observed_cpu_mhz_after", document["hardware"])
             self.assertEqual(
                 sorted(document["hardware"]["observed_cpu_mhz_after"], key=int),
@@ -416,6 +427,12 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertIn("`forward_direct_vs_inference_t1`", report)
             self.assertIn("## Observed CPU MHz after subprocess", report)
             self.assertIn("| 1 | 48 | `[0]` |", report)
+            for threads in (1, 8):
+                self.assertIn(
+                    f"Backward breakdown (not an arm), {threads}T: tenferro 3.400 µs/op, "
+                    "LibTorch C++ 1.700 µs/op", report,
+                )
+            self.assertNotIn("| `backward", report)
 
 
 class CpuLatencyPublishTest(unittest.TestCase):

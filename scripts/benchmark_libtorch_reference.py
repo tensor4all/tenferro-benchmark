@@ -1297,6 +1297,11 @@ def render_latency_report(
     def value(value: float | None, suffix: str = "") -> str:
         return "—" if value is None else f"{value:.3f}{suffix}"
 
+    backward = [row for row in ratio if row["arm"] == "backward"]
+    backward_ids = {row["case_id"] for row in backward}
+    ratio = [row for row in ratio if row["arm"] != "backward"]
+    gates = [gate for gate in gates if gate["case_id"] not in backward_ids]
+
     lines = [
         "# CPU latency: eager per-op overhead, f32 [2,2] exp vs LibTorch C++",
         "",
@@ -1318,6 +1323,8 @@ def render_latency_report(
         "Ratios are same-host only. N-exp f32 values overflow; validation checks one exp (and "
         "the one-op grad) on the fixed input.",
         "",
+        "The LibTorch inference-mode op call includes ATen dispatch and allocation; its ratio is end-to-end.",
+        "",
         "| arm | threads | tenferro µs/op | LibTorch C++ µs/op | tenferro / LibTorch | rounds |",
         "|---|---:|---:|---:|---:|---:|",
     ]
@@ -1326,6 +1333,15 @@ def render_latency_report(
             f"| `{row['arm']}` | {row['threads']} | {value(row['tenferro_us'])} | "
             f"{value(row['libtorch_us'])} | {value(row['ratio'], '×')} | {row['rounds']} |"
         )
+    for row in backward:
+        lines += [
+            "",
+            f"Backward breakdown (not an arm), {row['threads']}T: "
+            f"tenferro {value(row['tenferro_us'])} µs/op, "
+            f"LibTorch C++ {value(row['libtorch_us'])} µs/op, "
+            f"tenferro / LibTorch {value(row['ratio'], '×')}. "
+            "This backward-only slope is not included in the tracked-forward arm.",
+        ]
     lines += [
         "",
         "## Report-only ratio gates",
@@ -1370,7 +1386,7 @@ def render_latency_report(
             )
     lines += [
         "",
-        "## Per-N medians (ns per chain / backward call)",
+        "## Per-N forward medians (ns per chain)",
         "",
         "| arm | threads | backend | N=10 | N=100 |",
         "|---|---:|---|---:|---:|",
