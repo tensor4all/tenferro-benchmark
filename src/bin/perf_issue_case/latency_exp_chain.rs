@@ -5,6 +5,8 @@
 //! eager chain on an untracked constant leaf, the eager chain on a tracked
 //! variable leaf with backward, and a backward-only diagnostic. Per-op time is
 //! the slope across N = 10 and N = 100 in the runner, never a single N.
+//! The legacy tracked-forward-only selector remains for replaying historical commands;
+//! the current generated plan selects tracked forward plus backward instead.
 
 use super::*;
 use tenferro_ad::EagerSession;

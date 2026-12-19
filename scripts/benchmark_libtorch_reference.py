@@ -941,6 +941,7 @@ def summarize_observed_cpu_mhz(
     case_id: str | None = None,
     backend: str | None = None,
     threads: int | None = None,
+    frequency_rule: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """Summarize raw ``observed_cpu_mhz_after`` readings for selected records."""
     matched: list[tuple[dict[str, Any], dict[Any, Any]]] = []
@@ -989,6 +990,21 @@ def summarize_observed_cpu_mhz(
         "measured_mhz": _mhz_stats(measured),
         "observer_mhz": _mhz_stats(observer),
         "all_mhz": _mhz_stats(all_values),
+        **(_active_frequency_check(measured, frequency_rule) if frequency_rule else {}),
+    }
+
+
+def _active_frequency_check(measured: list[float], rule: dict[str, int]) -> dict[str, Any]:
+    active = [value for value in measured if value * 1000 != rule["scaling_min_khz"]]
+    return {
+        "active_frequency_check": {
+            **rule,
+            "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+            "excluded_idle_readings": len(measured) - len(active),
+            "active_mhz": _mhz_stats(active),
+            "status": ("inconclusive" if not active else
+                       "pass" if min(active) * 1000 >= rule["threshold_khz"] else "fail"),
+        },
     }
 
 
@@ -1385,6 +1401,27 @@ def render_latency_report(
                 f"{triple(summary.get('measured_mhz'))} | "
                 f"{triple(summary.get('observer_mhz'))} |"
             )
+        checks = [(thread, summary["active_frequency_check"])
+                  for thread, summary in observed_cpu_mhz.items()
+                  if "active_frequency_check" in summary]
+        if checks:
+            rule = checks[0][1]
+            lines += [
+                "",
+                f"Offline active-only check: threshold **{rule['threshold_khz']:,} kHz**. "
+                f"Exact {rule['scaling_min_khz']:,} kHz (`scaling_min_freq`) readings in the "
+                "raw thread and backend rows are treated as idle inspection samples, not failures. "
+                "The count can vary per subprocess. This is a post-exit inference, not an in-timer clock measurement.",
+                "",
+                "| threads | active readings | excluded idle readings | active min / median / max MHz | status |",
+                "|---:|---:|---:|---|---|",
+            ]
+            for thread, check in checks:
+                stats = check['active_mhz']
+                lines.append(
+                    f"| {thread} | {(stats or {}).get('samples', 0)} | {check['excluded_idle_readings']} | "
+                    f"{triple(stats)} | {check['status']} |"
+                )
     lines += [
         "",
         "## Per-N medians (ns per chain)",

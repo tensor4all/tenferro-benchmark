@@ -876,7 +876,13 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         "libtorch": libtorch,
         "rounds": collection.get("rounds") or max((row["rounds"] for row in ratio), default=0),
     }
-    observed_mhz = latency.observed_cpu_mhz_by_threads(records, threads)
+    frequency_rule = collection.get("offline_frequency_check")
+    observed_mhz = {
+        str(thread): stats for thread in threads
+        if (stats := latency.summarize_observed_cpu_mhz(
+            records, threads=thread, frequency_rule=frequency_rule
+        ))
+    }
     text = latency.render_latency_report(
         ratio, gates, host, report_meta, run_dir, observed_cpu_mhz=observed_mhz
     )
@@ -906,6 +912,11 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
             observed = (slope_rows.get((row["case_id"], backend)) or {}).get(
                 "observed_cpu_mhz_after"
             )
+            if frequency_rule:
+                observed = latency.summarize_observed_cpu_mhz(
+                    records, case_id=row["case_id"], backend=backend,
+                    frequency_rule=frequency_rule,
+                )
             if observed:
                 summary_row["observed_cpu_mhz_after"] = observed
             summary_rows.append(summary_row)
@@ -932,6 +943,7 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         out_dir,
         {
             "report.md": text,
+            # Keep the suite-specific artifact and the generic publication input in sync.
             "latency.summary.json": document,
             "report.summary.json": document,
         },

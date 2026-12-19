@@ -437,7 +437,9 @@ int run_exp_chain(const Args& args) {
                 std::chrono::steady_clock::now() - start).count();
         };
         batch(1);
-        measurement = measure_batches(args, static_cast<std::size_t>(n) * 256, batch);
+        // Budget estimated retained memory, not operations: 256 bytes per exp node.
+        const auto retained_bytes = static_cast<std::size_t>(n) * 256;
+        measurement = measure_batches(args, retained_bytes, batch);
     } else if (args.arm == "backward") {
         {
             auto leaf = f32_data().requires_grad_(true);

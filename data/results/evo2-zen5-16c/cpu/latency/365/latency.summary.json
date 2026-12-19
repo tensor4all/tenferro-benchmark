@@ -56,6 +56,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2999.263
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 48,
+            "min_mhz": 2970.202,
+            "median_mhz": 2975.1125,
+            "max_mhz": 2979.122
+          },
+          "status": "pass"
         }
       },
       "8": {
@@ -97,6 +110,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2998.314
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 191,
+          "active_mhz": {
+            "samples": 193,
+            "min_mhz": 2934.513,
+            "median_mhz": 2959.786,
+            "max_mhz": 2979.989
+          },
+          "status": "pass"
         }
       }
     }
@@ -143,6 +169,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2996.591
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2975.008,
+            "median_mhz": 2976.3545,
+            "max_mhz": 2977.835
+          },
+          "status": "pass"
         }
       }
     },
@@ -186,6 +225,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2998.677
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2970.865,
+            "median_mhz": 2973.4025,
+            "max_mhz": 2974.346
+          },
+          "status": "pass"
         }
       }
     },
@@ -236,6 +288,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2997.829
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 42,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2977.803,
+            "median_mhz": 2978.7725,
+            "max_mhz": 2979.481
+          },
+          "status": "pass"
         }
       }
     },
@@ -286,6 +351,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2997.111
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 9,
+          "active_mhz": {
+            "samples": 39,
+            "min_mhz": 2937.592,
+            "median_mhz": 2960.115,
+            "max_mhz": 2973.677
+          },
+          "status": "pass"
         }
       }
     },
@@ -329,6 +407,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2996.565
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2975.728,
+            "median_mhz": 2977.9875,
+            "max_mhz": 2979.122
+          },
+          "status": "pass"
         }
       }
     },
@@ -372,6 +463,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2997.063
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2972.079,
+            "median_mhz": 2973.728,
+            "max_mhz": 2975.217
+          },
+          "status": "pass"
         }
       }
     },
@@ -422,6 +526,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2997.503
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 40,
+          "active_mhz": {
+            "samples": 8,
+            "min_mhz": 2951.892,
+            "median_mhz": 2976.183,
+            "max_mhz": 2979.989
+          },
+          "status": "pass"
         }
       }
     },
@@ -472,6 +589,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2996.229
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 9,
+          "active_mhz": {
+            "samples": 39,
+            "min_mhz": 2934.513,
+            "median_mhz": 2953.645,
+            "max_mhz": 2974.207
+          },
+          "status": "pass"
         }
       }
     },
@@ -515,6 +645,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2999.263
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2975.691,
+            "median_mhz": 2976.0845,
+            "max_mhz": 2977.28
+          },
+          "status": "pass"
         }
       }
     },
@@ -558,6 +701,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2994.213
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2970.202,
+            "median_mhz": 2973.2470000000003,
+            "max_mhz": 2974.286
+          },
+          "status": "pass"
         }
       }
     },
@@ -608,6 +764,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
           "max_mhz": 2996.562
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 42,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2977.192,
+            "median_mhz": 2978.7325,
+            "max_mhz": 2979.341
+          },
+          "status": "pass"
         }
       }
     },
@@ -658,6 +827,19 @@
           "min_mhz": 2000.0,
           "median_mhz": 2941.9669999999996,
           "max_mhz": 2998.314
+        },
+        "active_frequency_check": {
+          "threshold_khz": 2850000,
+          "scaling_min_khz": 2000000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 4,
+          "active_mhz": {
+            "samples": 44,
+            "min_mhz": 2939.161,
+            "median_mhz": 2956.0074999999997,
+            "max_mhz": 2973.602
+          },
+          "status": "pass"
         }
       }
     }

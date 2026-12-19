@@ -161,6 +161,9 @@ timing_policy:
     run_prepared_in inside
   setup_diagnostics: false
 collection:
+  offline_frequency_check:
+    threshold_khz: 2850000
+    scaling_min_khz: 2000000
   command: 'BENCHMARK_TARGET_PROFILE=evo2-zen5-16c LIBTORCH_VERSION=2.7.0 LIBTORCH_CPU_ZIP=/home/shinaoka/libtorch/libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip
     ./scripts/run_cpu_latency.sh 1 8 '
   case_issue: tenferro-benchmark#614

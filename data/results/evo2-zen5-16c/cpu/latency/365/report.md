@@ -47,6 +47,13 @@ The `tenferro-rs#2775` goal is `tenferro / LibTorch <= 1.0`. These rows are repo
 | 1 | 48 | `[0]` | 2970.2 / 2975.1 / 2979.1 | 2000.0 / 2000.0 / 2999.3 |
 | 8 | 48 | `[0, 1, 2, 3, 4, 5, 6, 7]` | 2000.0 / 2935.8 / 2980.0 | 2000.0 / 2000.0 / 2998.3 |
 
+Offline active-only check: threshold **2,850,000 kHz**. Exact 2,000,000 kHz (`scaling_min_freq`) readings in the raw thread and backend rows are treated as idle inspection samples, not failures. The count can vary per subprocess. This is a post-exit inference, not an in-timer clock measurement.
+
+| threads | active readings | excluded idle readings | active min / median / max MHz | status |
+|---:|---:|---:|---|---|
+| 1 | 48 | 0 | 2970.2 / 2975.1 / 2979.1 | pass |
+| 8 | 193 | 191 | 2934.5 / 2959.8 / 2980.0 | pass |
+
 ## Per-N medians (ns per chain)
 
 | arm | threads | backend | N=10 | N=100 |
