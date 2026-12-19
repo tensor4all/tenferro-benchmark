@@ -1,0 +1,108 @@
+{
+  "collected_at": "2026-12-19T12:24:42Z",
+  "files": {
+    "result/evo2-zen5-16c/cpu/latency.md": "51746be6434f2a07fe68f126948453d76d89bf9d2c2811bed96b01ae5b3d4ea1",
+    "result/evo2-zen5-16c/cpu/latency.summary.json": "44b0210f5f5cb5a75da79a565b22cceb862c67c0194f8de1c24ef9e7f2418cdc"
+  },
+  "hardware": {
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "host": "EVO-X2",
+    "libtorch": {
+      "at_set_num_threads": [
+        1,
+        8
+      ],
+      "build": "cpu",
+      "version": "2.7.0+cpu"
+    },
+    "observed_cpu_mhz_after": {
+      "1": {
+        "all_mhz": {
+          "max_mhz": 2999.263,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 768
+        },
+        "cpu_set": [
+          0
+        ],
+        "measured_mhz": {
+          "max_mhz": 2979.122,
+          "median_mhz": 2975.1125,
+          "min_mhz": 2970.202,
+          "samples": 48
+        },
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "observer_mhz": {
+          "max_mhz": 2999.263,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 384
+        },
+        "records": 48
+      },
+      "8": {
+        "all_mhz": {
+          "max_mhz": 2998.314,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 768
+        },
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "measured_mhz": {
+          "max_mhz": 2979.989,
+          "median_mhz": 2935.8135,
+          "min_mhz": 2000.0,
+          "samples": 384
+        },
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "observer_mhz": {
+          "max_mhz": 2998.314,
+          "median_mhz": 2000.0,
+          "min_mhz": 2000.0,
+          "samples": 384
+        },
+        "records": 48
+      }
+    },
+    "tenferro_thread_budget": [
+      1,
+      8
+    ],
+    "threads": [
+      1,
+      8
+    ]
+  },
+  "schema_version": 1,
+  "suite_id": "cpu/latency",
+  "target_profile": "evo2-zen5-16c",
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2"
+}
