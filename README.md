@@ -52,6 +52,7 @@ first:
 | `evo2-zen5-16c` | `cpu/fft` | [result/evo2-zen5-16c/cpu/fft.md](result/evo2-zen5-16c/cpu/fft.md) |
 | `evo2-zen5-16c` | `cpu/linalg_jvp_vjp` | [result/evo2-zen5-16c/cpu/linalg_jvp_vjp.md](result/evo2-zen5-16c/cpu/linalg_jvp_vjp.md) |
 | `evo2-zen5-16c` | `cpu/public_api` | [result/evo2-zen5-16c/cpu/public_api.md](result/evo2-zen5-16c/cpu/public_api.md) |
+| `evo2-zen5-16c` | `cpu/latency` | [result/evo2-zen5-16c/cpu/latency.md](result/evo2-zen5-16c/cpu/latency.md) |
 | `evo2-zen5-16c` | `cpu/overhead_smoke` | [result/evo2-zen5-16c/cpu/overhead_smoke.md](result/evo2-zen5-16c/cpu/overhead_smoke.md) |
 | `evo2-zen5-16c` | `cpu/perf_issues` | [result/evo2-zen5-16c/cpu/perf_issues.md](result/evo2-zen5-16c/cpu/perf_issues.md) |
 | `evo2-zen5-16c` | `cpu/session_matrix` | [result/evo2-zen5-16c/cpu/session_matrix.md](result/evo2-zen5-16c/cpu/session_matrix.md) |
