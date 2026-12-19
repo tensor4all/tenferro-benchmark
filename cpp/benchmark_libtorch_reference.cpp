@@ -373,7 +373,7 @@ int run_exp_chain(const Args& args) {
     const std::size_t bytes = 4 * sizeof(float);
     double max_rel_error = 0.0;
     std::string validation_kind =
-        args.arm == "backward" ? "single_step_gradient" : "single_step_exp";
+        args.arm == "eager_tracked_forward_backward" ? "single_step_gradient" : "single_step_exp";
     Measurement measurement;
 
     if (args.arm == "forward_direct_vs_inference") {
@@ -393,11 +393,8 @@ int run_exp_chain(const Args& args) {
             // The guard is installed outside calibration and timing.
             measurement = measure_allocating(args, bytes, op);
         }
-    } else if (args.arm == "forward_eager_untracked" || args.arm == "forward_eager_tracked") {
-        auto x = f32_data();
-        if (args.arm == "forward_eager_tracked") {
-            x = x.requires_grad_(true);
-        }
+    } else if (args.arm == "forward_eager_untracked") {
+        const auto x = f32_data();
         max_rel_error = max_relative_error_f32(at::exp(x), want);
         const auto op = [&]() {
             auto cur = x;
@@ -407,21 +404,35 @@ int run_exp_chain(const Args& args) {
             return cur;
         };
         measurement = measure_allocating(args, bytes, op);
-    } else if (args.arm == "backward") {
+    } else if (args.arm == "eager_tracked_forward_backward") {
         {
             auto leaf = f32_data().requires_grad_(true);
             auto loss = at::exp(leaf).sum();
             loss.backward();
             max_rel_error = max_relative_error_f32(leaf.grad(), want);
         }
-        auto leaf = f32_data().requires_grad_(true);
-        auto cur = leaf;
-        for (std::int64_t i = 0; i < n; ++i) {
-            cur = at::exp(cur);
-        }
-        auto loss = cur.sum();
-        const auto step = [&]() { loss.backward(at::Tensor(), true, false); };
-        measurement = measure_into(args, static_cast<std::size_t>(n) * 256, step);
+        const auto batch = [&](std::size_t iterations) {
+            std::vector<at::Tensor> leaves;
+            leaves.reserve(iterations);
+            for (std::size_t i = 0; i < iterations; ++i) {
+                leaves.push_back(f32_data().requires_grad_(true));
+            }
+            std::vector<std::pair<at::Tensor, at::Tensor>> outputs;
+            outputs.reserve(iterations);
+            const auto start = std::chrono::steady_clock::now();
+            for (const auto& leaf : leaves) {
+                auto cur = leaf;
+                for (std::int64_t i = 0; i < n; ++i) {
+                    cur = at::exp(cur);
+                }
+                auto loss = cur.sum();
+                loss.backward(at::Tensor(), true, false);
+                outputs.emplace_back(std::move(cur), std::move(loss));
+            }
+            return std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now() - start).count();
+        };
+        measurement = measure_batches(args, static_cast<std::size_t>(n) * 1024, batch);
     } else {
         usage_error("unknown --arm: " + args.arm);
     }

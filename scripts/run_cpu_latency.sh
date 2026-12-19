@@ -89,7 +89,7 @@ print(json.dumps({
     "tenferro_thread_budget": threads,
     "rounds": int(os.environ.get("BENCHMARK_LATENCY_ROUNDS", "3")),
     "timing_scope": "steady_state_host_api",
-    "setup_policy": "inputs, engines, thread pools, eager runtimes and backward forward graphs outside the timer; outputs retained until after the clock",
+    "setup_policy": "inputs, engines, thread pools, eager runtimes and fresh tracked leaves outside the timer; outputs retained until after the clock",
     "libtorch_reference_arm": "tenferro-benchmark#548",
     "case_issue": "tenferro-benchmark#614",
     "tenferro_issues": ["#2775", "#3082"],

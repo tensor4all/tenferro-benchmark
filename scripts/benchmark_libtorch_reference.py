@@ -1311,12 +1311,13 @@ def render_latency_report(
         f"- Raw run: `{report_summary.repo_relative(run_dir)}`",
         "",
         "Fixed case from `tenferro-rs#2775/#3082`. Each sample is a chain of N forward `exp` "
-        "calls on f32 `[2,2]` (or one backward over the prepared N-exp graph); per-op µs is "
-        "the slope between N = 10 and N = 100, not one N. Inputs, engines, thread pools, eager "
-        "runtimes and the backward forward-graph stay outside the timer. Backends alternate "
+        "calls on f32 `[2,2]`; per-op µs is the slope between N = 10 and N = 100, not one N. "
+        "Inputs, engines, thread pools and eager runtimes stay outside the timer. Backends alternate "
         f"inside the job for {metadata.get('rounds', LATENCY_DEFAULT_ROUNDS)} rounds. "
         "Ratios are same-host only. N-exp f32 values overflow; validation checks one exp (and "
         "the one-op grad) on the fixed input.",
+        "",
+        "LibTorch inference-mode op calls include ATen dispatch and allocation; the ratio is end-to-end.",
         "",
         "| arm | threads | tenferro µs/op | LibTorch C++ µs/op | tenferro / LibTorch | rounds |",
         "|---|---:|---:|---:|---:|---:|",
@@ -1458,7 +1459,7 @@ def _latency_run_yaml(
                 "version": 2,
                 "scope": "operation execution",
                 "setup": (
-                    "inputs, engines, thread pools, eager runtimes and backward forward graphs outside timer"
+                    "inputs, engines, thread pools, eager runtimes and fresh tracked leaves outside timer"
                 ),
                 "cleanup": "returned outputs retained until after the clock stops",
                 "minimum_untimed_priming_runs": 1,
@@ -1580,7 +1581,7 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
                 "rounds": rounds,
                 "timing_scope": "steady_state_host_api",
                 "setup_policy": (
-                    "inputs, engines, thread pools, eager runtimes and backward forward graphs "
+                    "inputs, engines, thread pools, eager runtimes and fresh tracked leaves "
                     "outside the timer; outputs retained until after the clock"
                 ),
                 "tenferro_pin": tenferro_commit,

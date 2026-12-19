@@ -152,7 +152,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
         suite, cases = latency.load_latency_plan()
         self.assertEqual(suite["suite_id"], "cpu/latency")
         self.assertEqual(suite["defaults"]["regime"], "latency")
-        self.assertEqual(len(cases), 8)
+        self.assertEqual(len(cases), 6)
         self.assertEqual(
             {(case["arm"], case["threads"]) for case in cases},
             {
@@ -160,8 +160,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
                 for arm in (
                     "forward_direct_vs_inference",
                     "forward_eager_untracked",
-                    "forward_eager_tracked",
-                    "backward",
+                    "eager_tracked_forward_backward",
                 )
                 for threads in (1, 8)
             },
@@ -178,7 +177,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
         _, cases = latency.load_latency_plan()
         records = fixed_records(cases, {"tenferro-rs": 1000.0, "libtorch-cpp": 500.0})
         rows = latency.latency_slopes(records, cases)
-        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(rows), 12)
         for row in rows:
             expected = 1.0 if row["backend"] == "tenferro-rs" else 0.5
             self.assertAlmostEqual(row["per_op_us"], expected, places=12)
@@ -188,13 +187,13 @@ class CpuLatencyPlanTest(unittest.TestCase):
                 "100": 2000.0 + (100000.0 if row["backend"] == "tenferro-rs" else 50000.0),
             })
         ratio = latency.latency_ratio_rows(rows, cases)
-        self.assertEqual(len(ratio), 8)
+        self.assertEqual(len(ratio), 6)
         for row in ratio:
             self.assertAlmostEqual(row["tenferro_us"], 1.0, places=12)
             self.assertAlmostEqual(row["libtorch_us"], 0.5, places=12)
             self.assertAlmostEqual(row["ratio"], 2.0, places=12)
         gates = latency.latency_gate_rows(ratio)
-        self.assertEqual(len(gates), 8)
+        self.assertEqual(len(gates), 6)
         for gate in gates:
             self.assertFalse(gate["blocking"])
             self.assertEqual(gate["max_ratio"], 1.0)
@@ -324,7 +323,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
         self.assertIn("LibTorch: `2.7.0+cpu` (build: `cpu`)", report)
         self.assertIn("- tenferro-rs: `" + "a" * 40 + "`", report)
         self.assertIn("| `forward_direct_vs_inference` | 1 | 0.800 | 1.000 | 0.800× | 3 |", report)
-        self.assertIn("| `backward` | 8 | 0.800 | 1.000 | 0.800× | 3 |", report)
+        self.assertIn("| `eager_tracked_forward_backward` | 8 | 0.800 | 1.000 | 0.800× | 3 |", report)
         self.assertIn("| `forward_direct_vs_inference_t1` | 1.00× | 0.80× | `met` |", report)
 
 
@@ -398,8 +397,8 @@ class CpuLatencyRenderTest(unittest.TestCase):
                 rows[("forward_direct_vs_inference_t1", "libtorch-cpp")]["median"], 0.6
             )
             self.assertEqual(
-                rows[("backward_t8", "tenferro-rs")]["group"],
-                "arm=backward / threads=8",
+                rows[("eager_tracked_forward_backward_t8", "tenferro-rs")]["group"],
+                "arm=eager_tracked_forward_backward / threads=8",
             )
             self.assertIn("observed_cpu_mhz_after", document["hardware"])
             self.assertEqual(
@@ -415,7 +414,8 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertIn("tenferro / LibTorch", report)
             self.assertIn("`forward_direct_vs_inference_t1`", report)
             self.assertIn("## Observed CPU MHz after subprocess", report)
-            self.assertIn("| 1 | 48 | `[0]` |", report)
+            self.assertIn("| 1 | 36 | `[0]` |", report)
+            self.assertIn("ATen dispatch and allocation; the ratio is end-to-end", report)
 
 
 class CpuLatencyPublishTest(unittest.TestCase):
@@ -553,8 +553,8 @@ class Evo2LatencyCellTest(unittest.TestCase):
                 "ratio": 0.79,
             },
             {
-                "case_id": "backward_t8",
-                "arm": "backward",
+                "case_id": "eager_tracked_forward_backward_t8",
+                "arm": "eager_tracked_forward_backward",
                 "threads": 8,
                 "ratio": 1.2,
             },
@@ -563,7 +563,7 @@ class Evo2LatencyCellTest(unittest.TestCase):
         self.assertEqual(
             [(gate["case_id"], gate["status"], gate["blocking"]) for gate in gates],
             [
-                ("backward_t8", "above_target", False),
+                ("eager_tracked_forward_backward_t8", "above_target", False),
                 ("forward_direct_vs_inference_t1", "met", False),
             ],
         )
