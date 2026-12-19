@@ -122,3 +122,12 @@ rows:
         replaced_by: [reduce_min_strided_read_contiguous_axis_f64_n1048576, reduce_min_strided_read_strided_axis_f64_n1048576]
       reduce_sum_squares_strided_read_f64_n1048576:
         replaced_by: [reduce_sum_squares_strided_read_contiguous_axis_f64_n1048576, reduce_sum_squares_strided_read_strided_axis_f64_n1048576]
+
+# Historical runs whose recorded rows are retained on a newer publication for
+# the suites below. A publication from a newer run directory that no longer
+# collects a legacy case still carries the old row (marked `superseded` by the
+# registry above); rows already present in the new run are not duplicated.
+# Paths are relative to data/results/.
+retained_runs:
+  evo2-zen5-16c:
+    cpu/public_api: evo2-zen5-16c/cpu/public_api/20261212_140410

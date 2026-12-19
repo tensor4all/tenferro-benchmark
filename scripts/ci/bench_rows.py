@@ -67,6 +67,15 @@ def matching(files: list[Path], *patterns: str) -> list[Path]:
     return sorted(f for f in files if any(fnmatch.fnmatch(f.name, p) for p in patterns))
 
 
+def non_negative_int(value) -> int | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value if value >= 0 else None
+    raw = str(value or '').strip()
+    return int(raw) if raw.isdigit() else None
+
+
 def csv_rows(files: list[Path]):
     for pattern in CSV_TABLES:
         for table in matching(files, pattern):
@@ -74,7 +83,11 @@ def csv_rows(files: list[Path]):
                 for row in csv.DictReader(handle):
                     status, reason = csv_status(row['status'])
                     median = positive(row.get('median_ms'))
-                    yield {
+                    launches = non_negative_int(row.get('launches_per_op'))
+                    if launches is None:
+                        match = re.search(r'launches_per_op=(\d+)', row.get('notes') or '')
+                        launches = int(match[1]) if match else None
+                    out = {
                         'problem_id': '/'.join(row[k] for k in ('suite', 'benchmark', 'dtype', 'shape')),
                         'op': row['benchmark'], 'dtype': row['dtype'], 'shape': row['shape'],
                         'threads': int(row['threads']), 'backend': row['backend'],
@@ -82,6 +95,9 @@ def csv_rows(files: list[Path]):
                         'median_ms': median, 'iqr_ms': positive(row.get('iqr_ms')) or (0.0 if median else None),
                         'note': reason or row.get('notes') or None,
                     }
+                    if out['status'] == 'ok' and launches is not None:
+                        out['launches_per_op'] = launches
+                    yield out
 
 
 def permutation_rows(files: list[Path]):
@@ -158,7 +174,7 @@ def gpu_rows(files: list[Path]):
             status = 'failed'
         elif status == 'ok' and not positive(timing.get('median_ms')):
             status = 'failed'
-        yield {
+        out = {
             'problem_id': row['problem_id'], 'op': row.get('op'), 'dtype': execution.get('dtype'),
             'shape': None, 'threads': None, 'backend': row['backend'],
             'execution_path': execution.get('execution_path'), 'status': status,
@@ -166,6 +182,20 @@ def gpu_rows(files: list[Path]):
             'iqr_ms': (timing.get('iqr_ms') or 0.0) if status == 'ok' else None,
             'note': execution.get('unsupported_reason') or verification.get('reason'),
         }
+        if status == 'ok':
+            launches = non_negative_int(timing.get('launches_per_op'))
+            if launches is None:
+                launches = non_negative_int(row.get('launches_per_op'))
+            if launches is None:
+                notes = execution.get('notes')
+                if isinstance(notes, str) and notes.strip().startswith('{'):
+                    try:
+                        launches = non_negative_int(json.loads(notes).get('launches_per_op'))
+                    except (ValueError, AttributeError):
+                        launches = None
+            if launches is not None:
+                out['launches_per_op'] = launches
+        yield out
 
 
 ADAPTERS = {

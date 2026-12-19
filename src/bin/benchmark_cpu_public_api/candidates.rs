@@ -304,18 +304,24 @@ pub(super) fn row(
     backend: &str,
     result: BenchResult<(f64, f64)>,
 ) -> BenchResult<()> {
-    row_with_extra_notes(writer, args, case, backend, result.map(|stats| (stats, None)))
+    row_with_launch_counts(
+        writer,
+        args,
+        case,
+        backend,
+        result.map(|stats| (stats, None, None)),
+    )
 }
 
-pub(super) fn row_with_extra_notes(
+pub(super) fn row_with_launch_counts(
     writer: &mut impl Write,
     args: &Args,
     case: &Case,
     backend: &str,
-    result: BenchResult<((f64, f64), Option<String>)>,
+    result: BenchResult<((f64, f64), Option<usize>, Option<String>)>,
 ) -> BenchResult<()> {
-    let (median, iqr, status, notes) = match result {
-        Ok(((m, i), extra)) => {
+    let (median, iqr, launches, status, notes) = match result {
+        Ok(((m, i), launches_per_op, extra)) => {
             let mut notes = format!(
                 "{}; setup=explicit; session=shared; validation=untimed; operations_per_sample={}; median_batch_ms={:.6}",
                 case.notes,
@@ -328,9 +334,16 @@ pub(super) fn row_with_extra_notes(
                     notes.push_str(&extra);
                 }
             }
-            (format!("{m:.6}"), format!("{i:.6}"), "ok", notes)
+            (
+                format!("{m:.6}"),
+                format!("{i:.6}"),
+                launches_per_op.map(|n| n.to_string()).unwrap_or_default(),
+                "ok",
+                notes,
+            )
         }
         Err(e) => (
+            String::new(),
             String::new(),
             String::new(),
             error_status(&e.to_string()),
@@ -339,7 +352,7 @@ pub(super) fn row_with_extra_notes(
     };
     writeln!(
         writer,
-        "{},{},{},{},\"{}\",{},{},{},{},\"{}\"",
+        "{},{},{},{},\"{}\",{},{},{},{},{},\"{}\"",
         case.suite,
         case.benchmark,
         case.dtype,
@@ -348,6 +361,7 @@ pub(super) fn row_with_extra_notes(
         backend,
         median,
         iqr,
+        launches,
         status,
         csv_escape(&notes)
     )?;

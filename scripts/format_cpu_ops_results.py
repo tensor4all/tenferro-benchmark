@@ -380,7 +380,15 @@ LEGACY_EAGER_BACKWARD_TEXT = (
 )
 
 
-def format_table(paths: list[Path]) -> str:
+def _launches_per_op(row: dict[str, str]) -> int | None:
+    raw = (row.get("launches_per_op") or "").strip()
+    if raw.isdigit():
+        return int(raw)
+    match = re.search(r"launches_per_op=(\d+)", row.get("notes", ""))
+    return int(match[1]) if match else None
+
+
+def format_table(paths: list[Path], *, include_retained: bool = False) -> str:
     by_key: dict[tuple[str, str, str, str, str], dict[str, str]] = defaultdict(dict)
     timings: dict[tuple[str, str, str, str, str], dict[str, float]] = defaultdict(dict)
     trace_launches: dict[tuple[str, str, str, str, str], int] = {}
@@ -393,69 +401,82 @@ def format_table(paths: list[Path]) -> str:
     legacy_unsupported_eager_backward = False
     measured_eager_backward = False
     rows_by_path: list[tuple[Path, list[dict[str, str]]]] = []
+    all_rows: list[dict[str, str]] = []
+    seen_cells: set[tuple[tuple[str, str, str, str, str], str]] = set()
     for path in paths:
         path_rows = cell_corrections.read_rows(path)
         rows_by_path.append((path, path_rows))
+        all_rows.extend(path_rows)
         for row in path_rows:
-            key, backend, value = normalize_row(row)
-            if backend:
-                suite, benchmark, _dtype, _threads, _shape = key
-                cls = layout_policy.row_layout_class(row) or layout_policy.infer_from_case_id(benchmark)
-                if cls:
-                    layout_classes[key] = cls
-                sup = superseded_rows.entry(
-                    "cpu/public_api",
-                    benchmark,
-                    sub_suite=suite,
-                    layout_class=cls,
-                )
-                if key[0] == "small":
-                    small_sampling_policies.append(row.get("sampling_policy", ""))
-                if row_value(row, "status").startswith(LEGACY_EAGER_BACKWARD_STATUS):
-                    legacy_unsupported_eager_backward = True
-                elif (
-                    backend == "tenferro-eager"
-                    and key[1].endswith("_backward")
-                    and row_value(row, "status") == "ok"
-                ):
-                    measured_eager_backward = True
-                marked = cell_corrections.mark(row, value)
-                median_ms = row_value(row, "median_ms")
-                status = row_value(row, "status")
-                notes = row.get("notes", "")
-                if sup and median_ms and status == "ok":
-                    marked = f"{marked} (superseded)"
-                    superseded_entries.append((f"{suite}/{benchmark}", sup))
-                by_key[key][backend] = marked
-                if median_ms and status == "ok" and float(median_ms) > 0 and not sup:
-                    timings[key][backend] = float(median_ms)
-                    match = re.search(r"operations_per_sample=(\d+)", notes)
-                    if match and int(match[1]) > 1:
-                        count = int(match[1])
-                        total = re.search(r"median_batch_ms=([0-9.eE+-]+)", notes)
-                        batch_timings[(key, backend)] = (count, float(total[1]) if total else float(median_ms) * count)
-                if status == "ok":
-                    launch_match = re.search(r"launches_per_op=(\d+)", notes)
-                    if launch_match:
-                        launches = int(launch_match[1])
-                        if backend == "tenferro-trace":
-                            trace_launches[key] = launches
-                        cmd_match = re.search(r"execution_command_count=(\d+)", notes)
-                        sub_match = re.search(r"execution_submissions_per_op=(\d+)", notes)
-                        reg_match = re.search(r"elementwise_regions=(\d+)/(\d+)", notes)
-                        fused_match = re.search(r"region_fused_per_op=(\d+)", notes)
-                        fallback_match = re.search(r"region_fallback_per_op=(\d+)", notes)
-                        launch_details[(key, backend)] = {
-                            "launches_per_op": str(launches),
-                            "planned_commands": cmd_match[1] if cmd_match else "-",
-                            "submissions_per_op": sub_match[1] if sub_match else "-",
-                            "planned_regions": f"{reg_match[1]} ({reg_match[2]})" if reg_match else "-",
-                            "fused_per_op": fused_match[1] if fused_match else "-",
-                            "fallback_per_op": fallback_match[1] if fallback_match else "-",
-                        }
-                elif status in {"failed", "error", "runtime_failed", "verification_failed"}:
-                    error_text = (row.get("reason") or notes or status).strip()
-                    failed_cells.append((key, backend, status, error_text))
+            path_key, path_backend, _path_value = normalize_row(row)
+            if path_backend:
+                seen_cells.add((path_key, path_backend))
+    if include_retained:
+        for row in superseded_rows.retained_rows_for_paths(paths):
+            retained_key, retained_backend, _retained_value = normalize_row(row)
+            if not retained_backend or (retained_key, retained_backend) in seen_cells:
+                continue
+            seen_cells.add((retained_key, retained_backend))
+            all_rows.append(row)
+    for row in all_rows:
+        key, backend, value = normalize_row(row)
+        if backend:
+            suite, benchmark, _dtype, _threads, _shape = key
+            cls = layout_policy.row_layout_class(row) or layout_policy.infer_from_case_id(benchmark)
+            if cls:
+                layout_classes[key] = cls
+            sup = superseded_rows.entry(
+                "cpu/public_api",
+                benchmark,
+                sub_suite=suite,
+                layout_class=cls,
+            )
+            if key[0] == "small":
+                small_sampling_policies.append(row.get("sampling_policy", ""))
+            if row_value(row, "status").startswith(LEGACY_EAGER_BACKWARD_STATUS):
+                legacy_unsupported_eager_backward = True
+            elif (
+                backend == "tenferro-eager"
+                and key[1].endswith("_backward")
+                and row_value(row, "status") == "ok"
+            ):
+                measured_eager_backward = True
+            marked = cell_corrections.mark(row, value)
+            median_ms = row_value(row, "median_ms")
+            status = row_value(row, "status")
+            notes = row.get("notes", "")
+            if sup and median_ms and status == "ok":
+                marked = f"{marked} (superseded)"
+                superseded_entries.append((f"{suite}/{benchmark}", sup))
+            by_key[key][backend] = marked
+            if median_ms and status == "ok" and float(median_ms) > 0 and not sup:
+                timings[key][backend] = float(median_ms)
+                match = re.search(r"operations_per_sample=(\d+)", notes)
+                if match and int(match[1]) > 1:
+                    count = int(match[1])
+                    total = re.search(r"median_batch_ms=([0-9.eE+-]+)", notes)
+                    batch_timings[(key, backend)] = (count, float(total[1]) if total else float(median_ms) * count)
+            if status == "ok":
+                launches = _launches_per_op(row)
+                if launches is not None:
+                    if backend == "tenferro-trace":
+                        trace_launches[key] = launches
+                    cmd_match = re.search(r"execution_command_count=(\d+)", notes)
+                    sub_match = re.search(r"execution_submissions_per_op=(\d+)", notes)
+                    reg_match = re.search(r"elementwise_regions=(\d+)/(\d+)", notes)
+                    fused_match = re.search(r"region_fused_per_op=(\d+)", notes)
+                    fallback_match = re.search(r"region_fallback_per_op=(\d+)", notes)
+                    launch_details[(key, backend)] = {
+                        "launches_per_op": str(launches),
+                        "planned_commands": cmd_match[1] if cmd_match else "-",
+                        "submissions_per_op": sub_match[1] if sub_match else "-",
+                        "planned_regions": f"{reg_match[1]} ({reg_match[2]})" if reg_match else "-",
+                        "fused_per_op": fused_match[1] if fused_match else "-",
+                        "fallback_per_op": fallback_match[1] if fallback_match else "-",
+                    }
+            elif status in {"failed", "error", "runtime_failed", "verification_failed"}:
+                error_text = (row.get("reason") or notes or status).strip()
+                failed_cells.append((key, backend, status, error_text))
 
     show_trace_launches = bool(trace_launches)
     table_columns: list[tuple[str, str]] = []
@@ -643,6 +664,7 @@ def build_summary(
     suite_id: str | None = None,
     run_dir: Path | None = None,
     cpu_model: str | None = None,
+    include_retained: bool = False,
 ) -> dict:
     """Machine-readable sidecar for the same CSV rows the table is built from."""
     header = report_summary.metadata_from_run_metadata(run_metadata)
@@ -656,47 +678,63 @@ def build_summary(
         resolved_suite = "cpu/cpu_ops"
     rows = []
     threads_seen: set[int] = set()
+    all_rows: list[dict[str, str]] = []
+    seen_cells: set[tuple[tuple[str, str, str, str, str], str]] = set()
     for path in paths:
         path_rows = cell_corrections.read_rows(path)
+        all_rows.extend(path_rows)
         for row in path_rows:
-            key, backend, _value = normalize_row(row)
-            if not backend:
+            path_key, path_backend, _path_value = normalize_row(row)
+            if path_backend:
+                seen_cells.add((path_key, path_backend))
+    if include_retained:
+        for row in superseded_rows.retained_rows_for_paths(paths, suite_id=resolved_suite):
+            retained_key, retained_backend, _retained_value = normalize_row(row)
+            if not retained_backend or (retained_key, retained_backend) in seen_cells:
                 continue
-            suite, benchmark, dtype, threads, shape = key
-            status = row_value(row, "status") or "ok"
-            median_ms = row_value(row, "median_ms")
-            if not median_ms:
-                mean_us = row_value(row, "mean_us")
-                if mean_us:
-                    median_ms = str(float(mean_us) / 1000.0)
-            median = float(median_ms) if (median_ms and status == "ok") else None
-            if status == "ok" and (median is None or median <= 0):
-                median = None
-            iqr_ms = row_value(row, "iqr_ms")
-            iqr = float(iqr_ms) if iqr_ms else None
-            if threads.isdigit():
-                threads_seen.add(int(threads))
-            cls = layout_policy.row_layout_class(row) or layout_policy.infer_from_case_id(benchmark)
-            summary_row = report_summary.make_row(
-                benchmark,
-                backend,
-                median,
-                status=status,
-                iqr=iqr,
-                group=f"suite={suite} / dtype={dtype} / threads={threads} / shape={shape}",
-                verified=status == "ok" and median is not None,
-                reason=(
-                    row.get("reason")
-                    or (
-                        row.get("notes")
-                        if status in {"failed", "error", "runtime_failed", "verification_failed"}
-                        else None
-                    )
-                    or None
-                ),
-                layout_class=cls,
-            )
-            rows.append(superseded_rows.apply_to_summary_row(resolved_suite, summary_row))
+            seen_cells.add((retained_key, retained_backend))
+            all_rows.append(row)
+    for row in all_rows:
+        key, backend, _value = normalize_row(row)
+        if not backend:
+            continue
+        suite, benchmark, dtype, threads, shape = key
+        status = row_value(row, "status") or "ok"
+        median_ms = row_value(row, "median_ms")
+        if not median_ms:
+            mean_us = row_value(row, "mean_us")
+            if mean_us:
+                median_ms = str(float(mean_us) / 1000.0)
+        median = float(median_ms) if (median_ms and status == "ok") else None
+        if status == "ok" and (median is None or median <= 0):
+            median = None
+        iqr_ms = row_value(row, "iqr_ms")
+        iqr = float(iqr_ms) if iqr_ms else None
+        if threads.isdigit():
+            threads_seen.add(int(threads))
+        cls = layout_policy.row_layout_class(row) or layout_policy.infer_from_case_id(benchmark)
+        launches = _launches_per_op(row) if status == "ok" else None
+        summary_row = report_summary.make_row(
+            benchmark,
+            backend,
+            median,
+            status=status,
+            iqr=iqr,
+            launches_per_op=launches,
+            group=f"suite={suite} / dtype={dtype} / threads={threads} / shape={shape}",
+            verified=status == "ok" and median is not None,
+            reason=(
+                row.get("reason")
+                or (
+                    row.get("notes")
+                    if status in {"failed", "error", "runtime_failed", "verification_failed"}
+                    else None
+                )
+                or None
+            ),
+            layout_class=cls,
+        )
+        rows.append(superseded_rows.apply_to_summary_row(resolved_suite, summary_row))
     if threads_seen:
         hardware["threads"] = sorted(threads_seen)
     return report_summary.build_document(

@@ -118,6 +118,40 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(len(failed_rows), 1)
             self.assertEqual(failed_rows[0]["status"], "failed")
             self.assertEqual(failed_rows[0]["reason"], "trace runtime error")
+            self.assertNotIn("launches_per_op", failed_rows[0])
+            trace_rows = [r for r in summary["rows"] if r["case"] == "gelu" and r["backend"] == "tenferro-trace"]
+            self.assertEqual(len(trace_rows), 1)
+            self.assertEqual(trace_rows[0]["launches_per_op"], 8)
+
+    def test_cpu_launches_per_op_column_flows_to_table_and_summary_schema(self):
+        import json
+        import jsonschema
+
+        self.assertEqual(
+            pytorch_runner.FIELDNAMES,
+            ["suite", "benchmark", "dtype", "threads", "shape", "backend",
+             "median_ms", "iqr_ms", "launches_per_op", "status", "notes"],
+        )
+        self.assertEqual(jax_runner.FIELDNAMES, pytorch_runner.FIELDNAMES)
+
+        header = "suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,launches_per_op,status,notes\n"
+        rows = (
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-direct,0.011000,0.000500,,ok,"operations_per_sample=64"\n'
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-trace,0.040000,0.001000,1,ok,"operations_per_sample=64; execution_command_count=1; execution_submissions_per_op=1; elementwise_regions=1/4; region_fused_per_op=1; region_fallback_per_op=0"\n'
+        )
+        schema = json.loads(
+            (Path(__file__).resolve().parents[1] / "schemas/report-summary.schema.json").read_text()
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "column_launches.csv"
+            p.write_text(header + rows)
+            md = cpu_formatter.format_table([p])
+            self.assertIn("| cpu/neural_public_api | `gelu` | f32 | 4 | `1024x64` | 0.011 ± 0.001 | - | 0.040 ± 0.001 | 1 |", md)
+            summary = cpu_formatter.build_summary([p])
+            jsonschema.validate(summary, schema)
+            by_backend = {r["backend"]: r for r in summary["rows"]}
+            self.assertEqual(by_backend["tenferro-trace"]["launches_per_op"], 1)
+            self.assertNotIn("launches_per_op", by_backend["tenferro-direct"])
 
 
 if __name__ == "__main__":

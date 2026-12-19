@@ -111,6 +111,76 @@ def apply_to_document(document: dict[str, Any], *, path: Path = REGISTRY) -> dic
     return {**document, "rows": updated_rows}
 
 
+def _profile_suite_from_paths(paths: list[Path]) -> tuple[str, str] | None:
+    """The (profile, suite_id) a list of run CSV paths belongs to, if any."""
+    results_root = (ROOT / "data" / "results").resolve()
+    identities: set[tuple[str, str]] = set()
+    for path in paths:
+        try:
+            relative = Path(path).resolve().relative_to(results_root)
+        except ValueError:
+            continue
+        parts = relative.parts
+        if len(parts) >= 3:
+            identities.add((parts[0], f"{parts[1]}/{parts[2]}"))
+    if len(identities) == 1:
+        return next(iter(identities))
+    return None
+
+
+def retained_rows(
+    profile: str,
+    suite_id: str,
+    *,
+    path: Path = REGISTRY,
+    root: Path = ROOT,
+) -> list[dict[str, str]]:
+    """Rows of the retained historical run that the supersession registry covers."""
+    doc = _load(path)
+    retained = ((doc.get("retained_runs") or {}).get(profile) or {})
+    run = retained.get(suite_id)
+    if not run:
+        return []
+    run_dir = Path(root) / "data" / "results" / str(run).strip("/")
+    if not run_dir.is_dir():
+        raise FileNotFoundError(
+            f"{path}: retained run {run_dir} for {profile} {suite_id} is missing"
+        )
+    from cell_corrections import read_rows
+
+    rows: list[dict[str, str]] = []
+    for csv_path in sorted(run_dir.glob("*.csv")):
+        for row in read_rows(csv_path):
+            spec = entry(
+                suite_id,
+                str(row.get("benchmark") or ""),
+                sub_suite=str(row.get("suite") or "") or None,
+                layout_class=row_layout_class(row),
+                path=path,
+            )
+            if spec is not None:
+                rows.append(row)
+    if not rows:
+        raise ValueError(
+            f"{path}: retained run {run_dir} for {profile} {suite_id} has no "
+            "superseded rows to carry"
+        )
+    return rows
+
+
+def retained_rows_for_paths(
+    paths: list[Path], *, suite_id: str | None = None, path: Path = REGISTRY
+) -> list[dict[str, str]]:
+    """Retained rows for the profile/suite the CSV paths belong to."""
+    identity = _profile_suite_from_paths(paths)
+    if identity is None:
+        return []
+    profile, inferred_suite = identity
+    if suite_id is not None and suite_id != inferred_suite:
+        return []
+    return retained_rows(profile, inferred_suite, path=path)
+
+
 def page_note(entries: list[tuple[str, dict[str, Any]]]) -> list[str]:
     """Markdown section naming superseded rows preserved in the table above."""
     if not entries:

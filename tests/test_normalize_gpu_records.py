@@ -273,6 +273,54 @@ class NormalizeTest(unittest.TestCase):
         self.assertIsNone(folded["timing"]["verification_time_ms"])
         self.assertNotIn("overhead", json.loads(folded["execution"]["notes"]))
 
+    def test_launches_per_op_reaches_normalized_record_and_summary_schema(self):
+        import jsonschema
+        import report_summary
+
+        row = family_row(
+            suite_id="gpu/nn",
+            case_id="gelu_f64_n1048576",
+            op="gelu",
+            backend="tenferro-cuda-trace",
+            launches_per_op=8,
+            trace_plan={"execution_command_count": 5, "execution_submissions_per_op": 5},
+        )
+        folded = self.fold_and_validate(row)
+        self.assertEqual(folded["timing"]["launches_per_op"], 8)
+        self.assertEqual(json.loads(folded["execution"]["notes"])["launches_per_op"], 8)
+
+        # Schema check on benchmark-result.schema.json (with schema-enumerated op and numeric timing fields)
+        result_schema = json.loads((ROOT / "schemas/benchmark-result.schema.json").read_text())
+        schema_row = {**folded, "op": "elementwise_chain"}
+        schema_row["timing"] = {
+            **{k: v for k, v in folded["timing"].items() if k != "compile_time_scope"},
+            "first_run_ms": folded["timing"]["median_ms"],
+            "p95_ms": folded["timing"]["median_ms"],
+        }
+        jsonschema.validate(schema_row, result_schema)
+
+        # Summary sidecar carries launches_per_op next to median and passes schema validation.
+        summary_rows = report_summary.rows_from_gpu_records([folded])
+        self.assertEqual(len(summary_rows), 1)
+        self.assertEqual(summary_rows[0]["launches_per_op"], 8)
+        summary_doc = report_summary.build_document(
+            summary_rows,
+            target_profile="nvidia-gpu",
+            suite_id="gpu/nn",
+            timestamp="2026-12-18T00:00:00+00:00",
+            tenferro_commit="52861eea99e507c87c6e1d780b6b3b1df8e39ab2",
+            hardware={"gpu": "NVIDIA A100 80GB PCIe"},
+            unit="ms",
+        )
+        summary_schema = json.loads((ROOT / "schemas/report-summary.schema.json").read_text())
+        jsonschema.validate(summary_doc, summary_schema)
+
+        # A row without launches_per_op stays byte-identical (field omitted).
+        plain = self.fold_and_validate(family_row())
+        self.assertNotIn("launches_per_op", plain["timing"])
+        [plain_summary] = report_summary.rows_from_gpu_records([plain])
+        self.assertNotIn("launches_per_op", plain_summary)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -91,6 +91,7 @@ def make_row(
     verified: bool = False,
     reason: str | None = None,
     operations_per_sample: int | None = None,
+    launches_per_op: int | None = None,
     verification: str | None = None,
     layout_class: str | None = None,
     superseded_ref: str | None = None,
@@ -105,6 +106,8 @@ def make_row(
     row["median"] = float(median) if median is not None else None
     if iqr is not None:
         row["iqr"] = float(iqr)
+    if launches_per_op is not None:
+        row["launches_per_op"] = int(launches_per_op)
     row["status"] = str(status)
     row["verified"] = bool(verified)
     if reason:
@@ -141,6 +144,27 @@ def gpu_operations_per_sample(record: dict[str, Any]) -> int | None:
         return None
     count = sampling.get("operations_per_sample")
     return count if isinstance(count, int) and not isinstance(count, bool) and count >= 1 else None
+
+
+def gpu_launches_per_op(record: dict[str, Any]) -> int | None:
+    """Per-operation kernel launch count recorded on an ok GPU record, if present."""
+    if record.get("status") != "ok":
+        return None
+    for candidate in (
+        (record.get("timing") or {}).get("launches_per_op"),
+        record.get("launches_per_op"),
+    ):
+        if isinstance(candidate, int) and not isinstance(candidate, bool) and candidate >= 0:
+            return candidate
+    notes = (record.get("execution") or {}).get("notes")
+    if isinstance(notes, str) and notes.strip().startswith("{"):
+        try:
+            value = json.loads(notes).get("launches_per_op")
+        except (ValueError, AttributeError):
+            value = None
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            return value
+    return None
 
 
 def build_document(
@@ -422,6 +446,7 @@ def rows_from_gpu_records(
                           and verification.get("mode") != "measure_only"),
                 reason=reason,
                 operations_per_sample=gpu_operations_per_sample(record),
+                launches_per_op=gpu_launches_per_op(record),
                 verification=verification.get("mode"),
                 layout_class=record.get("layout_class"),
             )

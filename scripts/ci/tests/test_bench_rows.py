@@ -117,6 +117,28 @@ class ExportTests(unittest.TestCase):
         [finding] = slow_rows(rows, 1.5)
         self.assertEqual((finding['backend'], finding['threads']), ('tenferro-cuda-eager', None))
 
+    def test_launches_per_op_exported_for_cpu_csv_and_gpu_records(self):
+        cpu_run = self.run_dir('cpu/public_api', '20261218_000000', profile='evo2-zen5-16c')
+        (cpu_run / 'cpu_public_api_t4_20261218_000000.csv').write_text(
+            'suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,launches_per_op,status,notes\n'
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-direct,0.011,0.001,,ok,"direct"\n'
+            'cpu/neural_public_api,gelu,f32,4,"1024x64",tenferro-trace,0.040,0.002,1,ok,"launches_per_op=1"\n'
+        )
+        gpu_run = self.run_dir('gpu/nn', '20261218_000000', profile='nvidia-gpu')
+        (gpu_run / 'run.yaml').write_text('suite_id: gpu/nn\ntenferro_rs:\n  commit: abc\ncuda:\n  device_name: NVIDIA A100 80GB PCIe\n')
+        (gpu_run / 'records.jsonl').write_text(jsonl([
+            {'suite_id': 'gpu/nn', 'problem_id': 'gelu_f64_n1048576', 'op': 'gelu',
+             'backend': 'tenferro-cuda-trace', 'status': 'ok',
+             'timing': {'median_ms': 0.22, 'iqr_ms': 0.001, 'launches_per_op': 8},
+             'verification': {'status': 'passed'}, 'execution': {'notes': '{"launches_per_op": 8}'}},
+        ]))
+        cpu_rows, _ = export(self.root, 'evo2-zen5-16c', '00000000_000000')
+        cpu_by_backend = {r['backend']: r for r in cpu_rows}
+        self.assertEqual(cpu_by_backend['tenferro-trace']['launches_per_op'], 1)
+        self.assertNotIn('launches_per_op', cpu_by_backend['tenferro-direct'])
+        gpu_rows, _ = export(self.root, 'nvidia-gpu', '00000000_000000')
+        self.assertEqual(gpu_rows[0]['launches_per_op'], 8)
+
     def test_ingestion_bundle_is_read_through_its_manifest(self):
         def source(suite, stamp, index, files, meta='run.yaml'):
             inputs = self.root / 'data/results/amd-cpu' / suite / stamp / 'inputs' / str(index)

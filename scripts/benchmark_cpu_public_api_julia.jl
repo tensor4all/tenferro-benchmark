@@ -25,7 +25,7 @@ using Strided
 
 const PROJECT_DIR = normpath(joinpath(@__DIR__, ".."))
 
-const FIELDNAMES = ("suite", "benchmark", "dtype", "threads", "shape", "backend", "median_ms", "iqr_ms", "status", "notes")
+const FIELDNAMES = ("suite", "benchmark", "dtype", "threads", "shape", "backend", "median_ms", "iqr_ms", "launches_per_op", "status", "notes")
 
 # ---------------------------------------------------------------------------
 # Fixtures: reproduce the Rust LCG exactly. For 0-based linear index i (in
@@ -145,11 +145,12 @@ end
 
 csv_escape(value::AbstractString) = occursin(r"[,\"\n]", value) ? "\"" * replace(value, "\"" => "\"\"") * "\"" : value
 
-function write_row(io::IO, suite, benchmark, dtype, threads, shape, backend, median_ms, iqr_ms, status, notes)
+function write_row(io::IO, suite, benchmark, dtype, threads, shape, backend, median_ms, iqr_ms, status, notes; launches_per_op = nothing)
     fields = (
         suite, benchmark, dtype, string(threads), shape, backend,
         median_ms === nothing ? "" : string(round(median_ms, digits = 6)),
         iqr_ms === nothing ? "" : string(round(iqr_ms, digits = 6)),
+        launches_per_op === nothing ? "" : string(launches_per_op),
         status, notes,
     )
     println(io, join(csv_escape.(fields), ","))

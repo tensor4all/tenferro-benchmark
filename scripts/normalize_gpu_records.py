@@ -203,6 +203,8 @@ def fold(row, suite_id=None):
     if "compile_modules" in row:
         record["timing"]["compile_cache"] = row.get("compile_cache")
         record["timing"]["compile_modules"] = row.get("compile_modules")
+    if isinstance(row.get("launches_per_op"), int) and not isinstance(row.get("launches_per_op"), bool):
+        record["timing"]["launches_per_op"] = row["launches_per_op"]
     # Which check backed the row travels with it; a family that records no mode
     # keeps byte-identical records.
     recorded_mode = (row.get("verification") or {}).get("mode")
