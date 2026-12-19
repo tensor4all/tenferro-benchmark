@@ -8,7 +8,6 @@ from them while preserving full historical traceability.
 
 from __future__ import annotations
 
-import copy
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -218,9 +217,7 @@ def carry_document_rows(
     them forward (sorted with the new rows) instead of deleting them.
     """
     legacy = [
-        copy.deepcopy(row)
-        for row in previous.get("rows", [])
-        if row.get("status") == SUPERSEDED_STATUS
+        row for row in previous.get("rows", []) if row.get("status") == SUPERSEDED_STATUS
     ]
     if not legacy:
         return current, []
@@ -257,7 +254,28 @@ def _markdown_sections(lines: list[str]) -> list[tuple[str, list[str]]]:
 
 
 def _cell_case(line: str) -> str:
-    return line.strip().strip("|").split("|", 1)[0].strip()
+    case = line.strip().strip("|").split("|", 1)[0].strip()
+    return case[:-2].strip() if case.endswith(" †") else case
+
+
+def _row_cells(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def _tables(body: list[str]) -> list[tuple[int, int, list[str]]]:
+    """(header_index, end_index, header_cells) for each Markdown table with a Case header."""
+    tables = []
+    i = 0
+    while i < len(body):
+        if body[i].startswith("| Case |"):
+            end = i + 1
+            while end < len(body) and body[end].startswith("|"):
+                end += 1
+            tables.append((i, end, _row_cells(body[i])))
+            i = end
+        else:
+            i += 1
+    return tables
 
 
 def carry_markdown_rows(
@@ -275,20 +293,19 @@ def carry_markdown_rows(
     }
     previous_lines = previous_markdown.splitlines()
     old_sections = _markdown_sections(previous_lines)
-    legacy_by_section: dict[str, list[tuple[str, str]]] = {}
+    legacy_by_section: dict[str, list[tuple[str, list[str], str]]] = {}
     superseded_section: list[str] = []
     for heading, body in old_sections:
         if heading == "## Superseded rows" and not superseded_section:
             superseded_section = list(body)
             while superseded_section and not superseded_section[-1].strip():
                 superseded_section.pop()
-        for line in body:
-            if (
-                line.startswith("| ")
-                and "(superseded)" in line
-                and _cell_case(line) in legacy_cases
-            ):
-                legacy_by_section.setdefault(heading, []).append((_cell_case(line), line))
+        for header_index, end, header_cells in _tables(body):
+            for line in body[header_index + 2:end]:
+                if "(superseded)" in line and _cell_case(line) in legacy_cases:
+                    legacy_by_section.setdefault(heading, []).append(
+                        (_cell_case(line), header_cells, line)
+                    )
 
     lines = current_markdown.splitlines()
     sections = _markdown_sections(lines)
@@ -297,31 +314,42 @@ def carry_markdown_rows(
         entries = legacy_by_section.get(heading, [])
         if entries:
             table_lines = list(body)
-            for case, legacy_line in entries:
-                pipes = legacy_line.count("|")
-                header = next(
-                    (
-                        i
-                        for i, line in enumerate(table_lines)
-                        if line.startswith("| Case |") and line.count("|") == pipes
-                    ),
-                    None,
-                )
-                if header is None:
+            for case, old_header, legacy_line in entries:
+                tables = _tables(table_lines)
+                if not tables:
                     continue
-                end = header
-                while end < len(table_lines) and table_lines[end].startswith("|"):
-                    end += 1
+                targets = [
+                    table
+                    for table in tables
+                    if set(old_header) & set(table[2])
+                ]
+                if not targets:
+                    continue
+                header_index, end, new_header = max(
+                    targets,
+                    key=lambda table: len(set(old_header) & set(table[2])),
+                )
+                old_cells = _row_cells(legacy_line)
+                old_by_name = dict(zip(old_header, old_cells))
+                values = []
+                for column in new_header:
+                    if column in old_by_name:
+                        values.append(old_by_name[column])
+                    elif column == "Case":
+                        values.append(legacy_line.split("|", 2)[1].strip())
+                    else:
+                        values.append("—")
+                new_line = "| " + " | ".join(values) + " |"
                 replacements = replaced_by.get(case, [])
                 target = next(
                     (
                         i
-                        for i in range(header + 2, end)
+                        for i in range(header_index + 2, end)
                         if _cell_case(table_lines[i]) in replacements
                     ),
                     end,
                 )
-                table_lines.insert(target, legacy_line)
+                table_lines.insert(target, new_line)
             body = table_lines
         rebuilt.extend(body)
 

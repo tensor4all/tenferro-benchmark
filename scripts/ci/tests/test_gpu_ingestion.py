@@ -131,9 +131,9 @@ class GPUSupersededCarryTest(unittest.TestCase):
             '# GPU Benchmark Results\n\n'
             'Measured cells: **1**. Unsupported cells: **0**. '
             'Unsupported cells do not count as measured coverage.\n\n'
-            '| Case | Layout class | tenferro-cuda-trace |\n'
-            '| --- | --- | ---: |\n'
-            '| matmul | — | 1.000 |\n\n'
+            '| Case | Layout class | tenferro-cuda-trace | tenferro-cuda-trace launches/op |\n'
+            '| --- | --- | ---: | ---: |\n'
+            '| matmul | — | 1.000 | 1 |\n\n'
             '## Run metadata\n\n```yaml\nfixture: true\n```\n'
         )
         publication_path = fixture.bundle / 'publication.json'
@@ -169,7 +169,7 @@ class GPUSupersededCarryTest(unittest.TestCase):
             'Unsupported cells do not count as measured coverage.\n\n'
             '| Case | Layout class | tenferro-cuda-trace |\n'
             '| --- | --- | ---: |\n'
-            '| matmul_axis0 | — | 2.000 (0.200) (superseded) |\n'
+            '| matmul_axis0 † | — | 2.000 (0.200) (superseded) |\n'
             '| matmul | — | 1.000 |\n\n'
             '## Superseded rows\n\n'
             '- `matmul_axis0` (tenferro-benchmark#626): legacy. '
@@ -184,7 +184,7 @@ class GPUSupersededCarryTest(unittest.TestCase):
         self.assertEqual(carried[0]['status'], 'superseded')
         markdown = updates['result/nvidia-gpu/gpu/dense.md'].decode()
         self.assertIn('Historical cells: **1**', markdown)
-        self.assertIn('| matmul_axis0 | — | 2.000 (0.200) (superseded) |', markdown)
+        self.assertIn('| matmul_axis0 † | — | 2.000 (0.200) (superseded) | — |', markdown)
         self.assertIn('## Superseded rows', markdown)
         receipt = json.loads(updates['result/nvidia-gpu/gpu/dense.provenance.json'])
         self.assertEqual(
