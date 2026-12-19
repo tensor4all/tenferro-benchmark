@@ -10,6 +10,8 @@ bundle, and a runner or republish from the page it rendered.
 from __future__ import annotations
 
 import argparse
+import copy
+import hashlib
 import json
 import math
 import re
@@ -24,7 +26,8 @@ else:
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from result_status import FAILED_STATUSES, case_outcomes
+import superseded_rows
+from result_status import FAILED_STATUSES, SUPERSEDED_STATUS, case_outcomes
 
 REPOSITORY = 'tensor4all/tenferro-benchmark'
 WORKFLOWS = {
@@ -342,6 +345,45 @@ def order_key(receipt: dict) -> tuple:
     return (instant(receipt['collected_at']), source['run_id'], source['run_attempt'], source['artifact_id'])
 
 
+
+def _preserve_gpu_superseded(root: Path, base: str, payload: dict[str, bytes], receipt: dict):
+    """Carry historical superseded rows into a newly ingested GPU publication.
+
+    The weekly GPU run collects the current layout-paired cases only, while the
+    published page also keeps pre-#626 legacy rows (benchmarks/superseded-rows.yaml).
+    Those rows live only in the published summary, so merge them into the new
+    summary, page, and acceptance receipt instead of dropping them.
+    """
+    report = base + '.md'
+    summary = base + '.summary.json'
+    old_report = root / report
+    old_summary = root / summary
+    if (report not in payload or summary not in payload
+            or not old_report.is_file() or not old_summary.is_file()):
+        return payload, receipt
+    previous = json.loads(old_summary.read_text())
+    if not any(row.get('status') == SUPERSEDED_STATUS for row in previous.get('rows', [])):
+        return payload, receipt
+    current = json.loads(payload[summary].decode('utf-8'))
+    document, carried = superseded_rows.carry_document_rows(previous, current)
+    if not carried:
+        return payload, receipt
+    new_summary = (json.dumps(document, indent=2) + '\n').encode('utf-8')
+    new_markdown = superseded_rows.carry_markdown_rows(
+        old_report.read_text(encoding='utf-8'),
+        payload[report].decode('utf-8'),
+        carried,
+    ).encode('utf-8')
+    new_payload = dict(payload)
+    new_payload[summary] = new_summary
+    new_payload[report] = new_markdown
+    new_receipt = copy.deepcopy(receipt)
+    files = new_receipt.setdefault('files', {})
+    files[summary] = hashlib.sha256(new_summary).hexdigest()
+    files[report] = hashlib.sha256(new_markdown).hexdigest()
+    return new_payload, new_receipt
+
+
 def plan_updates(root: Path, validated: list[tuple[dict, dict[str, bytes]]]) -> tuple[dict[str, bytes], dict[str, str]]:
     updates, decisions = {}, {}
     for receipt, payload in validated:
@@ -349,34 +391,40 @@ def plan_updates(root: Path, validated: list[tuple[dict, dict[str, bytes]]]) -> 
         base = f"result/{receipt['target_profile']}/{suite}"
         relative = base + '.provenance.json'
         path = root / relative
+        published_payload = payload
+        published_receipt = receipt
+        if receipt['target_profile'] == 'nvidia-gpu':
+            published_payload, published_receipt = _preserve_gpu_superseded(
+                root, base, payload, receipt
+            )
         decision = 'accepted'
         if path.exists():
             previous = json.loads(path.read_text())
             if 'source' not in previous:
                 # A receipt a runner wrote records the published page, not a run, so
                 # it orders by collection time alone; a candidate older than it is stale.
-                if instant(previous['collected_at']) >= instant(receipt['collected_at']):
+                if instant(previous['collected_at']) >= instant(published_receipt['collected_at']):
                     decision = 'stale'
             else:
-                old, new = order_key(previous), order_key(receipt)
+                old, new = order_key(previous), order_key(published_receipt)
                 if old == new:
                     immutable = ('schema_version', 'target_profile', 'suite_id', 'collected_at', 'harness_commit', 'tenferro_commit', 'hardware', 'files')
-                    if any(previous.get(key) != receipt.get(key) for key in immutable) or previous['source'].get('head_sha') != receipt['source'].get('head_sha'):
+                    if any(previous.get(key) != published_receipt.get(key) for key in immutable) or previous['source'].get('head_sha') != published_receipt['source'].get('head_sha'):
                         raise ValueError('Identical source key has conflicting content')
                     # Detect manual divergence instead of claiming a false duplicate.
-                    if any(not (root / name).exists() or (root / name).read_bytes() != value for name, value in payload.items()):
+                    if any(not (root / name).exists() or (root / name).read_bytes() != value for name, value in published_payload.items()):
                         raise ValueError('Committed result diverges from accepted provenance')
                     decision = 'duplicate'
                 elif old > new:
                     decision = 'stale'
         elif (root / (base + '.summary.json')).exists():
             legacy = json.loads((root / (base + '.summary.json')).read_text())
-            if instant(legacy['timestamp']) >= instant(receipt['collected_at']):
+            if instant(legacy['timestamp']) >= instant(published_receipt['collected_at']):
                 decision = 'stale'
         decisions[suite] = decision
         if decision == 'accepted':
-            updates.update(payload)
-            updates[relative] = (json.dumps(receipt, indent=2, sort_keys=True) + '\n').encode()
+            updates.update(published_payload)
+            updates[relative] = (json.dumps(published_receipt, indent=2, sort_keys=True) + '\n').encode()
     return updates, decisions
 
 

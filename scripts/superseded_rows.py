@@ -8,6 +8,7 @@ from them while preserving full historical traceability.
 
 from __future__ import annotations
 
+import copy
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -203,3 +204,150 @@ def page_note(entries: list[tuple[str, dict[str, Any]]]) -> list[str]:
         suffix = f" Replaced by: {repl}." if repl else ""
         lines.append(f"- `{label}` ({spec['ref']}): {spec['reason']}.{suffix}")
     return lines
+
+
+
+def carry_document_rows(
+    previous: dict[str, Any], current: dict[str, Any]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Carry ``superseded`` rows a new publication no longer collects.
+
+    A weekly GPU collection runs only the current layout-paired cases, so its
+    summary does not include the historical pre-#626 rows kept in the published
+    page.  Those rows exist only in the previously published summary; carry
+    them forward (sorted with the new rows) instead of deleting them.
+    """
+    legacy = [
+        copy.deepcopy(row)
+        for row in previous.get("rows", [])
+        if row.get("status") == SUPERSEDED_STATUS
+    ]
+    if not legacy:
+        return current, []
+    present = {(row.get("case"), row.get("backend")) for row in current.get("rows", [])}
+    carried = [
+        row for row in legacy if (row.get("case"), row.get("backend")) not in present
+    ]
+    if not carried:
+        return current, []
+    rows = sorted(
+        list(current.get("rows", [])) + carried,
+        key=lambda row: (
+            str(row.get("case", "")),
+            str(row.get("group", "")),
+            str(row.get("backend", "")),
+        ),
+    )
+    return {**current, "rows": rows}, carried
+
+
+def _markdown_sections(lines: list[str]) -> list[tuple[str, list[str]]]:
+    sections: list[tuple[str, list[str]]] = []
+    heading = ""
+    body: list[str] = []
+    for line in lines:
+        if line.startswith("## "):
+            sections.append((heading, body))
+            heading = line.strip()
+            body = [line]
+        else:
+            body.append(line)
+    sections.append((heading, body))
+    return sections
+
+
+def _cell_case(line: str) -> str:
+    return line.strip().strip("|").split("|", 1)[0].strip()
+
+
+def carry_markdown_rows(
+    previous_markdown: str,
+    current_markdown: str,
+    carried: list[dict[str, Any]],
+) -> str:
+    """Put historical superseded table rows and note back into a new page."""
+    if not carried:
+        return current_markdown
+    legacy_cases = {str(row.get("case") or "") for row in carried}
+    replaced_by = {
+        str(row.get("case") or ""): [str(name) for name in row.get("replaced_by") or []]
+        for row in carried
+    }
+    previous_lines = previous_markdown.splitlines()
+    old_sections = _markdown_sections(previous_lines)
+    legacy_by_section: dict[str, list[tuple[str, str]]] = {}
+    superseded_section: list[str] = []
+    for heading, body in old_sections:
+        if heading == "## Superseded rows" and not superseded_section:
+            superseded_section = list(body)
+            while superseded_section and not superseded_section[-1].strip():
+                superseded_section.pop()
+        for line in body:
+            if (
+                line.startswith("| ")
+                and "(superseded)" in line
+                and _cell_case(line) in legacy_cases
+            ):
+                legacy_by_section.setdefault(heading, []).append((_cell_case(line), line))
+
+    lines = current_markdown.splitlines()
+    sections = _markdown_sections(lines)
+    rebuilt: list[str] = []
+    for heading, body in sections:
+        entries = legacy_by_section.get(heading, [])
+        if entries:
+            table_lines = list(body)
+            for case, legacy_line in entries:
+                pipes = legacy_line.count("|")
+                header = next(
+                    (
+                        i
+                        for i, line in enumerate(table_lines)
+                        if line.startswith("| Case |") and line.count("|") == pipes
+                    ),
+                    None,
+                )
+                if header is None:
+                    continue
+                end = header
+                while end < len(table_lines) and table_lines[end].startswith("|"):
+                    end += 1
+                replacements = replaced_by.get(case, [])
+                target = next(
+                    (
+                        i
+                        for i in range(header + 2, end)
+                        if _cell_case(table_lines[i]) in replacements
+                    ),
+                    end,
+                )
+                table_lines.insert(target, legacy_line)
+            body = table_lines
+        rebuilt.extend(body)
+
+    historical = len(carried)
+    for i, line in enumerate(rebuilt):
+        if not line.startswith("Measured cells:") or "Historical cells:" in line:
+            continue
+        note = (
+            f"Historical cells: **{historical}** (status `superseded`, excluded from "
+            "the current counts above and listed under Superseded rows). "
+        )
+        if "Unsupported cells do not count as measured coverage." in line:
+            rebuilt[i] = line.replace(
+                "Unsupported cells do not count as measured coverage.",
+                note + "Unsupported and historical cells do not count as measured coverage.",
+            )
+        else:
+            rebuilt[i] = line.rstrip() + " " + note.rstrip()
+        break
+
+    if superseded_section and not any(
+        line.strip() == "## Superseded rows" for line in rebuilt
+    ):
+        anchor = next(
+            (i for i, line in enumerate(rebuilt) if line.strip() == "## Run metadata"),
+            len(rebuilt),
+        )
+        rebuilt[anchor:anchor] = superseded_section + [""]
+    return "\n".join(rebuilt) + "\n"
