@@ -3,3 +3,4 @@
 # prints them as UNVERIFIED instead of checking their bytes. Remove a line once
 # its raw run records are tracked: nothing is verified until then.
 result/zen5-cpu/cpu/permutation.md        # run records from the measurement host are not imported yet
+result/evo2-zen5-16c/cpu/latency.md         # external latency raw records stay under ~/work/<campaign>/

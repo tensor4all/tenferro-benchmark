@@ -48,6 +48,8 @@ mod binary_shortcut;
 mod eager_leaf;
 #[path = "perf_issue_case/gemm_l1_plan.rs"]
 mod gemm_l1_plan;
+#[path = "perf_issue_case/latency_exp_chain.rs"]
+mod latency_exp_chain;
 #[path = "perf_issue_case/runtime_run.rs"]
 mod runtime_run;
 #[path = "perf_issue_case/small_batched_matmul.rs"]
@@ -3224,6 +3226,7 @@ fn main() -> Result<()> {
         "axpby_strided_source" => axpby_strided_source(&params, &timing, threads),
         "erased_construct" => erased_construct(&params, &timing),
         "eager_small_call" => eager_small_call(&params, &timing),
+        "cpu_latency_exp_chain" => latency_exp_chain::run(&params, &timing, threads),
         "eager_leaf_import" => eager_leaf::run(&params, &timing),
         "runtime_run_input_list" => runtime_run::run_input_list(&params, &timing, threads),
         "runtime_node_allocations" => runtime_run::node_allocations(&params, &timing, threads),

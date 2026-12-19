@@ -40,7 +40,7 @@
 #     (`RUN_PERMUTATION_SUITE=1`).
 #
 # Modes (single-job fallback). Optional positional argument (default: `all`):
-#   all | main | public_api | perf_issues | permutation | fft |
+#   all | main | public_api | perf_issues | latency | permutation | fft |
 #   session_matrix | small_work | overhead_smoke
 #
 # Per-cell mode (the weekly set split into one Slurm job per cell):
@@ -309,7 +309,8 @@ evo2_cells_tsv() {
         "session_matrix" "session_matrix" "1 4 8" "cpu/session_matrix" "20" \
         "overhead_smoke" "overhead_smoke" "" "cpu/overhead_smoke" "10" \
         "public_api" "public_api" "4 8" "cpu/public_api" "35" \
-        "perf_issues" "perf_issues" "1 4 8" "cpu/perf_issues" "35"
+        "perf_issues" "perf_issues" "1 4 8" "cpu/perf_issues" "35" \
+        "latency" "latency" "1 8" "cpu/latency" "15"
 }
 
 evo2_cell_row() {   # <cell> -> that cell's table row; exits 1 when unknown
@@ -451,6 +452,7 @@ run_cell() {   # <cell> <group> <marker> [thread counts...]
         overhead_smoke) ./scripts/run_overhead_smoke.sh ;;
         public_api) ./scripts/run_cpu_public_api.sh "${thread_list[@]}" ;;
         perf_issues) run_perf_issues_checked "$marker" "${thread_list[@]}" ;;
+        latency) BENCH_RUN_DIR="$latency_run" ./scripts/run_cpu_latency.sh "${thread_list[@]}" ;;
         *)
             echo "ERROR: cell '$cell' names an unknown runner group '$group'" >&2
             return 2
@@ -715,9 +717,18 @@ main() {
     }
     trap cleanup_evo2_job EXIT
 
+    local latency_run=""
+    if [[ "$cell_group" == latency || "$mode" == latency || "$mode" == main || "$mode" == all ]]; then
+        latency_run="${BENCH_RUN_DIR:-$HOME/work/tenferro-latency/data/results/$BENCHMARK_TARGET_PROFILE/cpu/latency/$SLURM_JOB_ID}"
+        latency_run="$(realpath -m -- "${latency_run/#\~\//$HOME/}")"
+        if [[ "$latency_run" != */data/results/"$BENCHMARK_TARGET_PROFILE"/cpu/latency/* ]]; then
+            echo "ERROR: evo2 latency destination must retain the data/results/<profile>/cpu/latency/<run> layout for aggregation" >&2
+            exit 2
+        fi
+    fi
     local bench_ram_root="${EVO2_BENCH_RAM_ROOT-/bench-ram}"
     local bench_ram_job_dir=""
-    if [[ -n "$cell" && "$effective_raw_only" == "1" && -n "$bench_ram_root" && -d "$bench_ram_root" && -w "$bench_ram_root" ]]; then
+    if [[ -n "$cell" && "$cell_group" != latency && "$effective_raw_only" == "1" && -n "$bench_ram_root" && -d "$bench_ram_root" && -w "$bench_ram_root" ]]; then
         local profile_results_dir="$project_dir/data/results/$BENCHMARK_TARGET_PROFILE"
         if [[ -L "$profile_results_dir" ]]; then
             rm -f "$profile_results_dir"
@@ -768,6 +779,7 @@ main() {
                 ./scripts/run_small_work.sh "${thread_list[@]}"
                 ./scripts/run_cpu_session.sh "${thread_list[@]}"
                 ./scripts/run_overhead_smoke.sh
+                BENCH_RUN_DIR="$latency_run" ./scripts/run_cpu_latency.sh 1 8
                 if [[ "$mode" == "all" ]]; then
                     ./scripts/run_cpu_public_api.sh "${public_api_thread_list[@]}"
                     run_perf_issues_checked "$marker" "${thread_list[@]}"
@@ -797,8 +809,11 @@ main() {
             overhead_smoke)
                 ./scripts/run_overhead_smoke.sh
                 ;;
+            latency)
+                BENCH_RUN_DIR="$latency_run" ./scripts/run_cpu_latency.sh 1 8
+                ;;
             *)
-                echo "ERROR: unknown mode '$mode' (expected: all|main|public_api|perf_issues|permutation|fft|session_matrix|small_work|overhead_smoke, or --cell <cell>)" >&2
+                echo "ERROR: unknown mode '$mode' (expected: all|main|public_api|perf_issues|latency|permutation|fft|session_matrix|small_work|overhead_smoke, or --cell <cell>)" >&2
                 exit 2
                 ;;
         esac
@@ -808,7 +823,7 @@ main() {
     verify_evo2_power_state
 
     local -a runs=()
-    if [[ -d "data/results/$BENCHMARK_TARGET_PROFILE/cpu" ]]; then
+    if [[ "$cell_group" != latency && -d "data/results/$BENCHMARK_TARGET_PROFILE/cpu" ]]; then
         if (( ${#cell_suite_list[@]} > 0 )); then
             # A cell publishes only what it recorded, so a job cannot publish
             # another cell's run directories that happen to be newer than
@@ -820,6 +835,13 @@ main() {
             mapfile -t runs < <(find "data/results/$BENCHMARK_TARGET_PROFILE/cpu" \
                 -mindepth 2 -maxdepth 2 -type d -newer "$marker" | sort)
         fi
+    fi
+    if [[ -n "$latency_run" ]]; then
+        [[ -s "$latency_run/run.yaml" && -s "$latency_run/samples.jsonl" ]] || {
+            echo "ERROR: latency output is incomplete: $latency_run" >&2
+            exit 1
+        }
+        runs+=("$latency_run")
     fi
     if (( ${#runs[@]} == 0 )); then
         echo "ERROR: collection produced no run directories under data/results/$BENCHMARK_TARGET_PROFILE/cpu" >&2
@@ -848,7 +870,11 @@ main() {
         fi
         if mkdir -p "$EVO2_RUN_DIR/cells" 2>/dev/null && : > "$cell_runs_file"; then
             for run in "${runs[@]}"; do
-                printf '%s/%s\n' "$run_root" "$run" >> "$cell_runs_file"
+                if [[ "$run" == /* ]]; then
+                    printf '%s\n' "$run" >> "$cell_runs_file"
+                else
+                    printf '%s/%s\n' "$run_root" "$run" >> "$cell_runs_file"
+                fi
             done
             echo "cell_runs: $cell_runs_file (${#runs[@]} run directories)"
         else

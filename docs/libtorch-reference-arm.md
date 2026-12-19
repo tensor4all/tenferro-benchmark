@@ -154,3 +154,55 @@ Conditions of this run (2026-12-06):
   features that `Cargo.toml` (`default-features = false`) does not enable, and after enabling them
   `tenferro-cpu` needs an `elem-simd-math` version that conflicts with the locked set.
 - LibTorch `2.12.0+cpu` (C++ arm, `InferenceMode`, one thread); benchmark commit `a13e4a006bc0`.
+
+## cpu/latency: fixed eager per-op overhead case (#614)
+
+`cpu/latency` is a maintained fixed case built on the same LibTorch C++ reference
+arm and report-only ratio gate mechanism. It is the f32 `[2,2]` `exp` chain of
+tenferro-rs #2775/#3082: N forward calls (N = 10 and 100) and a separate backward
+arm, at threads 1 and 8, four arms:
+
+| arm | tenferro-rs | LibTorch C++ |
+|---|---|---|
+| `forward_direct_vs_inference` | concrete `TensorAnalytic::exp_read` | `at::exp` under `c10::InferenceMode` |
+| `forward_eager_untracked` | `EagerSession::exp` on a `constant_from` leaf | `at::exp` on a plain tensor |
+| `forward_eager_tracked` | `EagerSession::exp` on a `variable_from` leaf | `at::exp` on a `requires_grad=true` tensor |
+| `backward` | one `EagerSession::backward` over the untimed N-exp graph | one `Tensor::backward` over the untimed N-exp graph |
+
+Inference mode skips view tracking and version-counter bumps, but still uses
+allocating ATen eager dispatch; this is an API-path ratio, not compute parity.
+Both backends use the same explicit `cpu_set` for each thread count; the
+recorder uses `observer_cpu_set` outside the measured L3 domain. Each entry in
+`samples.jsonl` records `observed_cpu_mhz_after` from `/proc/cpuinfo` for all
+allocated CPUs after the subprocess exits, not during timing. Rendering and
+publishing summarize those readings (min/median/max for the measured CPUs and
+the observer CPUs) in the page and summary JSON; latency raw records stay under
+`~/work/<campaign>/` rather than using `/bench-ram`. Publishing accepts those
+external latency records without copying them into the checkout, while refusing
+worker-slot paths, and labels them home-relatively instead of exposing an
+absolute host path. Until those external raw records are imported into git, the
+published latency page stays listed in `benchmarks/unverified-pages.txt` so
+`--check` reports it as UNVERIFIED instead of failing on untracked sources.
+
+Per-op microseconds are the slope across N = 10 -> 100 (`(t100 - t10) / 90`),
+never one N. Inputs, engines, thread pools, eager runtimes and the backward
+forward graph are created outside the timer; returned outputs are retained until
+the clock stops. The backends alternate inside the same job for at least 3
+rounds per case, thread count and N. `scripts/generate_cpu_latency_cases.py`
+generates `benchmarks/cpu/latency.yaml` and `data/instances/cpu_latency.json`
+(`--check` guards drift).
+
+Every arm x thread row carries a report-only `<= 1.0` tenferro/LibTorch gate
+from #2775; no row blocks. The run record (`run.yaml` `collection`) records the
+LibTorch version, its CPU build settings, `at::set_num_threads`, the tenferro
+thread budget and the tenferro commit pin. The evo2 cell is `latency` (partition
+`perf`, 1 cell = 1 job) via `scripts/run_cpu_latency.sh`; the runner accepts the
+official libtorch CPU zip through `LIBTORCH_CPU_ZIP`. The first recording is a
+separate records PR on evo2.
+
+The published page is `result/<profile>/cpu/latency.md` (suite page), rendered
+by the dashboard as `_site/<profile>/cpu/latency.html`. Because the suite
+declares `defaults.regime: latency`, the dashboard also publishes its cases on
+the dedicated CPU latency family overview `_site/cpu/latency/index.html`
+(`hosted/<profile>/latency/index.html` for hosted profiles), per AGENTS.md.
+Both carry per-op µs per arm x threads and the tenferro/LibTorch ratio.

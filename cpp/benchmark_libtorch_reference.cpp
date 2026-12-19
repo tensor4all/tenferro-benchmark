@@ -32,6 +32,7 @@ constexpr std::size_t kCalibrationMaxIterations = 1ull << 20;
 
 struct Args {
     std::string op;
+    std::string arm;
     std::string case_id;
     int64_t n = 4;
     int threads = 1;
@@ -83,6 +84,8 @@ Args parse_args(int argc, char** argv) {
         };
         if (key == "--op") {
             args.op = next("--op");
+        } else if (key == "--arm") {
+            args.arm = next("--arm");
         } else if (key == "--case-id") {
             args.case_id = next("--case-id");
         } else if (key == "--n") {
@@ -109,6 +112,9 @@ Args parse_args(int argc, char** argv) {
     }
     if (args.threads < 1 || args.warmups < 0 || args.samples < 1) {
         usage_error("--threads, --warmups and --samples must be valid");
+    }
+    if (args.op == "exp_chain" && args.arm.empty()) {
+        usage_error("--arm is required for --op exp_chain");
     }
     return args;
 }
@@ -289,9 +295,162 @@ std::string render(
     return out.str();
 }
 
+
+torch::Tensor f32_data() {
+    const std::vector<float> values = {0.1f, 0.2f, 0.3f, 0.4f};
+    return torch::from_blob(
+               const_cast<float*>(values.data()),
+               {2, 2},
+               torch::TensorOptions().dtype(torch::kFloat32))
+        .clone();
+}
+
+double max_relative_error_f32(const torch::Tensor& got, const std::vector<double>& want) {
+    if (got.numel() != static_cast<int64_t>(want.size())) {
+        throw std::runtime_error("result element count differs from the host reference");
+    }
+    const float* actual = got.data_ptr<float>();
+    double worst = 0.0;
+    for (std::size_t i = 0; i < want.size(); ++i) {
+        if (!std::isfinite(actual[i])) {
+            return std::numeric_limits<double>::infinity();
+        }
+        const double error = std::abs(static_cast<double>(actual[i]) - want[i])
+            / std::max(std::abs(want[i]), 1.0);
+        worst = std::max(worst, error);
+    }
+    return worst;
+}
+
+std::vector<double> exp_reference() {
+    return {std::exp(0.1), std::exp(0.2), std::exp(0.3), std::exp(0.4)};
+}
+
+std::string render_exp_chain(
+    const Args& args,
+    const std::string& case_id,
+    const std::string& validation_kind,
+    double max_rel_error,
+    const Measurement& measurement) {
+    std::ostringstream out;
+    out << std::setprecision(17);
+    out << "{\"suite_id\":\"cpu/latency\""
+        << ",\"case_id\":\"" << json_escape(case_id) << "\""
+        << ",\"backend\":\"libtorch-cpp\""
+        << ",\"op\":\"exp_chain\""
+        << ",\"arm\":\"" << json_escape(args.arm) << "\""
+        << ",\"n\":" << args.n
+        << ",\"dtype\":\"f32\""
+        << ",\"shape\":[2,2]"
+        << ",\"threads_requested\":" << args.threads
+        << ",\"threads_actual\":" << at::get_num_threads()
+        << ",\"correctness_status\":\"passed\""
+        << ",\"validation_kind\":\"" << json_escape(validation_kind) << "\""
+        << ",\"max_rel_error\":" << max_rel_error
+        << ",\"calibration\":{\"target_ns\":" << args.target_ns
+        << ",\"iterations\":" << measurement.iterations
+        << ",\"elapsed_ns\":" << measurement.calibrated_ns << "}"
+        << ",\"samples\":[";
+    for (std::size_t i = 0; i < measurement.samples.size(); ++i) {
+        if (i != 0) {
+            out << ",";
+        }
+        const auto& sample = measurement.samples[i];
+        out << "{\"sample_index\":" << sample.sample_index
+            << ",\"elapsed_ns\":" << sample.elapsed_ns
+            << ",\"iterations\":" << sample.iterations << "}";
+    }
+    out << "]}";
+    return out.str();
+}
+
+int run_exp_chain(const Args& args) {
+    const std::int64_t n = args.n;
+    if (n < 1) {
+        usage_error("--n must be positive");
+    }
+    const auto want = exp_reference();
+    const std::size_t bytes = 4 * sizeof(float);
+    double max_rel_error = 0.0;
+    std::string validation_kind =
+        args.arm == "backward" ? "single_step_gradient" : "single_step_exp";
+    Measurement measurement;
+
+    if (args.arm == "forward_direct_vs_inference") {
+        // Inference mode removes autograd view tracking and version-counter bumps,
+        // not ATen eager dispatch or allocation.
+        c10::InferenceMode inference_mode(true);
+        const auto x = f32_data();
+        {
+            max_rel_error = max_relative_error_f32(at::exp(x), want);
+            const auto op = [&]() {
+                auto cur = x;
+                for (std::int64_t i = 0; i < n; ++i) {
+                    cur = at::exp(cur);
+                }
+                return cur;
+            };
+            // The guard is installed outside calibration and timing.
+            measurement = measure_allocating(args, bytes, op);
+        }
+    } else if (args.arm == "forward_eager_untracked" || args.arm == "forward_eager_tracked") {
+        auto x = f32_data();
+        if (args.arm == "forward_eager_tracked") {
+            x = x.requires_grad_(true);
+        }
+        max_rel_error = max_relative_error_f32(at::exp(x), want);
+        const auto op = [&]() {
+            auto cur = x;
+            for (std::int64_t i = 0; i < n; ++i) {
+                cur = at::exp(cur);
+            }
+            return cur;
+        };
+        measurement = measure_allocating(args, bytes, op);
+    } else if (args.arm == "backward") {
+        {
+            auto leaf = f32_data().requires_grad_(true);
+            auto loss = at::exp(leaf).sum();
+            loss.backward();
+            max_rel_error = max_relative_error_f32(leaf.grad(), want);
+        }
+        auto leaf = f32_data().requires_grad_(true);
+        auto cur = leaf;
+        for (std::int64_t i = 0; i < n; ++i) {
+            cur = at::exp(cur);
+        }
+        auto loss = cur.sum();
+        const auto step = [&]() { loss.backward(at::Tensor(), true, false); };
+        measurement = measure_into(args, static_cast<std::size_t>(n) * 256, step);
+    } else {
+        usage_error("unknown --arm: " + args.arm);
+    }
+
+    if (!std::isfinite(max_rel_error) || max_rel_error > 1e-6) {
+        throw std::runtime_error(
+            "numerical check failed: relative error " + std::to_string(max_rel_error));
+    }
+    const std::string case_id =
+        args.case_id.empty() ? args.arm + "_n" + std::to_string(args.n) : args.case_id;
+    const std::string document =
+        render_exp_chain(args, case_id, validation_kind, max_rel_error, measurement);
+    std::cout << document << "\n";
+    if (!args.output.empty()) {
+        std::ofstream out(args.output);
+        if (!out) {
+            throw std::runtime_error("cannot open --output: " + args.output);
+        }
+        out << document << "\n";
+    }
+    return 0;
+}
+
 int run(const Args& args) {
     at::set_num_threads(args.threads);
     at::set_num_interop_threads(1);
+    if (args.op == "exp_chain") {
+        return run_exp_chain(args);
+    }
     c10::InferenceMode inference_mode(true);
 
     const int64_t n = args.n;

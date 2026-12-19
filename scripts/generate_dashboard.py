@@ -108,6 +108,7 @@ MAINTAINED: set[tuple[str, str]] = {
     ("evo2-zen5-16c", "cpu/small_work"),
     ("evo2-zen5-16c", "cpu/session_matrix"),
     ("evo2-zen5-16c", "cpu/fft"),
+    ("evo2-zen5-16c", "cpu/latency"),
     ("nvidia-gpu", "gpu/dense"),
     ("nvidia-gpu", "gpu/einsum"),
     ("nvidia-gpu", "gpu/tensornetwork"),
@@ -465,8 +466,18 @@ RATIO_RULES: dict[str, tuple[RatioRule, ...]] = {
     ),
     "gpu/perf_issues": (RatioRule("vs reference", (), (), per_case_reference=True),),
     "gpu/sparse": (),
+    "cpu/latency": (
+        RatioRule("vs LibTorch C++", ("libtorch-cpp",), (Arm("tenferro-rs", ("tenferro-rs",)),)),
+    ),
 }
-RATIO_COLUMN_ORDER = ("vs PyTorch", "vs PyTorch (allocating)", "vs JAX", "vs cuTENSOR", "vs reference")
+RATIO_COLUMN_ORDER = (
+    "vs PyTorch",
+    "vs PyTorch (allocating)",
+    "vs JAX",
+    "vs cuTENSOR",
+    "vs LibTorch C++",
+    "vs reference",
+)
 # The perf-issue cases declare their reference arms in this instance file.
 GPU_PERF_ISSUES_INSTANCES = Path("data/instances/gpu_perf_issues.json")
 

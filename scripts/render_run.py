@@ -835,6 +835,100 @@ def write_outputs(
     )
 
 
+
+def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
+    """Render the fixed f32 [2,2] exp eager per-op overhead run (cpu/latency)."""
+    import benchmark_libtorch_reference as latency
+
+    run_dir = Path(run_dir)
+    samples_path = run_dir / "samples.jsonl"
+    if not samples_path.is_file():
+        raise RenderError(f"{run_dir}: no samples.jsonl for cpu/latency")
+    records = [
+        json.loads(line)
+        for line in samples_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    if not records:
+        raise RenderError(f"{run_dir}: samples.jsonl is empty")
+    _, cases = latency.load_latency_plan()
+    rows = latency.latency_slopes(records, cases)
+    ratio = latency.latency_ratio_rows(rows, cases)
+    gates = latency.latency_gate_rows(ratio)
+    metadata, _ = load_metadata(run_dir)
+    host_path = run_dir / "host.yaml"
+    host = yaml.safe_load(host_path.read_text()) if host_path.is_file() else {}
+    collection = metadata.get("collection") or {}
+    libtorch = collection.get("libtorch") if isinstance(collection.get("libtorch"), dict) else {}
+    threads = sorted({int(row["threads"]) for row in ratio})
+    report_meta = {
+        **metadata,
+        "threads": threads,
+        "tenferro_commit": (metadata.get("tenferro_rs") or {}).get("commit"),
+        "torch_version": libtorch.get("version") or metadata.get("torch_version"),
+        "libtorch": libtorch,
+        "rounds": collection.get("rounds") or max((row["rounds"] for row in ratio), default=0),
+    }
+    observed_mhz = latency.observed_cpu_mhz_by_threads(records, threads)
+    text = latency.render_latency_report(
+        ratio, gates, host, report_meta, run_dir, observed_cpu_mhz=observed_mhz
+    )
+
+    slope_rows = {
+        (row["case_id"], row["backend"]): row for row in rows
+    }
+    summary_rows = []
+    for row in ratio:
+        group = f"arm={row['arm']} / threads={row['threads']}"
+        for backend, value, iqr in (
+            ("tenferro-rs", row["tenferro_us"], row["tenferro_iqr_us"]),
+            ("libtorch-cpp", row["libtorch_us"], row["libtorch_iqr_us"]),
+        ):
+            summary_row = report_summary.make_row(
+                row["case_id"],
+                backend,
+                value,
+                iqr=iqr,
+                status="ok" if value is not None else "missing",
+                verified=value is not None,
+                group=group,
+                reason=None if value is not None else "arm not measured",
+            )
+            observed = (slope_rows.get((row["case_id"], backend)) or {}).get(
+                "observed_cpu_mhz_after"
+            )
+            if observed:
+                summary_row["observed_cpu_mhz_after"] = observed
+            summary_rows.append(summary_row)
+    header = report_summary.metadata_from_run_metadata(metadata)
+    cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
+    if cpu_model:
+        header["hardware"]["cpu"] = cpu_model
+    header["hardware"]["threads"] = threads
+    header["hardware"]["libtorch"] = {
+        "version": libtorch.get("version"),
+        "build": libtorch.get("build"),
+        "at_set_num_threads": libtorch.get("at_set_num_threads") or threads,
+    }
+    header["hardware"]["tenferro_thread_budget"] = threads
+    if observed_mhz:
+        header["hardware"]["observed_cpu_mhz_after"] = observed_mhz
+    document = report_summary.build_document(
+        summary_rows,
+        **header,
+        unit="µs/op",
+        **report_summary.v2_provenance(run_dir, metadata),
+    )
+    return write_text_outputs(
+        out_dir,
+        {
+            "report.md": text,
+            "latency.summary.json": document,
+            "report.summary.json": document,
+        },
+    )
+
+
 def render_gpu_public_api(run_dir: Path, out_dir: Path) -> list[Path]:
     """Render one public-API GPU run from the record it kept.
 
@@ -968,6 +1062,7 @@ RENDERERS = {
     "cpu/small_work": render_small_work,
     "cpu/session_matrix": render_session_matrix,
     "cpu/perf_issues": render_perf_issues,
+    "cpu/latency": render_cpu_latency,
     "gpu/dense": render_gpu_records,
     "gpu/einsum": render_gpu_records,
     "gpu/elementwise": render_gpu_records,
