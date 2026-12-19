@@ -248,7 +248,7 @@ def repo_relative(path: Path) -> str:
     try:
         return "~/" + str(resolved.relative_to(Path.home().resolve()))
     except ValueError:
-        return resolved.name
+        return str(resolved)
 
 
 def source_run(
