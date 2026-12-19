@@ -77,18 +77,31 @@ jobs:
           )
           devcontainer exec --workspace-folder . env TENFERRO_REF="$TENFERRO_REF" bash -lc "$collection_script"
 
-      - name: Install uv for result packaging
-        if: always() && steps.collect.outputs.started_at != ''
-        uses: astral-sh/setup-uv@v3
-
       - name: Package this collection's CPU results
         if: always() && steps.collect.outputs.started_at != ''
         env:
           COLLECTION_STARTED_AT: ${{ steps.collect.outputs.started_at }}
         run: |
-          uv run --no-project --python 3.12 --with-requirements scripts/dashboard-requirements.txt --with jsonschema \
-            python scripts/ci/prepare_result_bundle.py --profile amd-cpu --harness-commit "$GITHUB_SHA" \
-            --started-at "$COLLECTION_STARTED_AT" --bundle-dir _cpu_benchmark_artifact
+          # shellcheck disable=SC2016
+          # Run the packager inside the devcontainer that already prepared the
+          # .venv during collection. Installing uv on the host here downloaded a
+          # release from github.com after the 3.5 h collection; run 50353359532
+          # lost its whole collection to a transient connection refusal there.
+          devcontainer exec --workspace-folder . \
+            env HARNESS_COMMIT="$GITHUB_SHA" COLLECTION_STARTED_AT="$COLLECTION_STARTED_AT" \
+            bash -lc '
+              set -euo pipefail
+              if [[ -x .venv/bin/python ]]; then
+                .venv/bin/python scripts/ci/prepare_result_bundle.py --profile amd-cpu \
+                  --harness-commit "$HARNESS_COMMIT" --started-at "$COLLECTION_STARTED_AT" \
+                  --bundle-dir _cpu_benchmark_artifact
+              else
+                uv run --no-project --python 3.12 --with-requirements scripts/dashboard-requirements.txt --with jsonschema \
+                  python scripts/ci/prepare_result_bundle.py --profile amd-cpu \
+                  --harness-commit "$HARNESS_COMMIT" --started-at "$COLLECTION_STARTED_AT" \
+                  --bundle-dir _cpu_benchmark_artifact
+              fi
+            '
 
       - name: Archive validated raw bundle
         if: always() && hashFiles('_cpu_benchmark_artifact/ingestion.json') != ''
