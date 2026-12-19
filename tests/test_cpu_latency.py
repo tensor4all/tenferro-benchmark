@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import subprocess
 import sys
@@ -18,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import benchmark_libtorch_reference as latency  # noqa: E402
+import publish_suite_runs  # noqa: E402
+import regenerate_report_summaries as regenerate  # noqa: E402
 import render_run  # noqa: E402
 import report_summary  # noqa: E402
 
@@ -31,10 +35,21 @@ class LatencyRecordDirTest(unittest.TestCase):
             (work / "escape").symlink_to(home)
             slot = work / "workers" / "slot"
             checkout = slot / "repo"
+            sibling = work / "workers" / "other-slot"
             with mock.patch.object(Path, "home", return_value=home):
                 self.assertEqual(latency.latency_record_dir(work / "campaign" / "run", checkout),
                                  work / "campaign" / "run")
-                for path in (work, work / "escape" / "run", checkout / "run", slot / "output"):
+                self.assertEqual(latency.latency_record_dir(work / "campaign" / "run", home / "projects/repo"),
+                                 work / "campaign" / "run")
+                for path in (
+                    work,
+                    work / "campaign",
+                    work / "escape" / "run",
+                    checkout / "run",
+                    slot / "output",
+                    sibling / "output",
+                    sibling / "repo" / "run",
+                ):
                     with self.subTest(path=path), self.assertRaises(ValueError):
                         latency.latency_record_dir(path, checkout)
 
@@ -72,6 +87,62 @@ def fixed_records(cases, per_op):
                         }
                     )
     return records
+
+
+def add_observed_mhz(records, *, base_mhz=4000.0):
+    for index, record in enumerate(records):
+        cpu_set = [0] if record["threads"] == 1 else list(range(8))
+        observer = [8]
+        record["cpu_set"] = cpu_set
+        record["observer_cpu_set"] = observer
+        record["observed_cpu_mhz_after"] = {
+            str(cpu): base_mhz + index + cpu for cpu in (*cpu_set, *observer)
+        }
+
+
+def write_latency_run(run_dir: Path, records: list[dict]) -> None:
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "samples.jsonl").write_text(
+        "".join(json.dumps(record) + "\n" for record in records)
+    )
+    (run_dir / "run.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "target_profile": "evo2-zen5-16c",
+                "suite_id": "cpu/latency",
+                "suite_file": "benchmarks/cpu/latency.yaml",
+                "timestamp": "2026-01-01T00:00:00Z",
+                "tenferro_rs": {
+                    "path": "extern/tenferro-rs",
+                    "commit": "b" * 40,
+                    "dirty": False,
+                    "features": ["native"],
+                },
+                "environment": {"hostname": "evo2"},
+                "collection": {
+                    "libtorch": {
+                        "version": "2.7.0+cpu",
+                        "build": "cpu",
+                        "at_set_num_threads": [1, 8],
+                    },
+                    "rounds": 3,
+                },
+            },
+            sort_keys=False,
+        )
+    )
+    (run_dir / "host.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "hostname": "evo2",
+                "cpu_model": "AMD Ryzen AI MAX+ 395",
+                "scaling_governors": ["performance"],
+                "boost": "disabled",
+            },
+            sort_keys=False,
+        )
+    )
 
 
 class CpuLatencyPlanTest(unittest.TestCase):
@@ -158,7 +229,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
                 mock.patch.object(latency, "latency_cpus", side_effect=lambda n, _: (list(range(n)), [8])), \
                 mock.patch.object(latency.os, "sched_setaffinity") as set_affinity, \
                 mock.patch.object(latency.os, "sched_getaffinity", side_effect=[set(range(9))] + [{8}] * 24), \
-                mock.patch.object(latency, "observed_cpu_mhz", return_value={i: 4000.0 for i in range(8)}), \
+                mock.patch.object(latency, "observed_cpu_mhz", return_value={i: 4000.0 for i in range(9)}), \
                 mock.patch.object(latency, "print"):
             records = latency.collect_latency(
                 cases,
@@ -184,7 +255,9 @@ class CpuLatencyPlanTest(unittest.TestCase):
             self.assertEqual(record["threads"], expected_threads)
             self.assertEqual(record["cpu_set"], list(range(expected_threads)))
             self.assertEqual(record["command"][1:3], ["-c", ",".join(map(str, range(expected_threads)))])
-            self.assertEqual(len(record["observed_cpu_mhz_after"]), 8)
+            self.assertEqual(
+                sorted(record["observed_cpu_mhz_after"]), list(range(9))
+            )
         for case_id in {record["case_id"] for record in records}:
             self.assertEqual(
                 {record["round"] for record in records if record["case_id"] == case_id},
@@ -259,6 +332,7 @@ class CpuLatencyRenderTest(unittest.TestCase):
     def test_render_run_emits_v2_summary_and_per_op_rows(self):
         _, cases = latency.load_latency_plan()
         records = fixed_records(cases, {"tenferro-rs": 1200.0, "libtorch-cpp": 600.0})
+        add_observed_mhz(records)
         with tempfile.TemporaryDirectory() as directory:
             run_dir = Path(directory) / "data/results/evo2-zen5-16c/cpu/latency/20260101_000000"
             run_dir.mkdir(parents=True)
@@ -327,9 +401,106 @@ class CpuLatencyRenderTest(unittest.TestCase):
                 rows[("backward_t8", "tenferro-rs")]["group"],
                 "arm=backward / threads=8",
             )
+            self.assertIn("observed_cpu_mhz_after", document["hardware"])
+            self.assertEqual(
+                sorted(document["hardware"]["observed_cpu_mhz_after"], key=int),
+                ["1", "8"],
+            )
+            self.assertIn("observed_cpu_mhz_after", rows[("forward_direct_vs_inference_t1", "tenferro-rs")])
+            self.assertEqual(
+                rows[("forward_direct_vs_inference_t1", "tenferro-rs")]["observed_cpu_mhz_after"]["measured_mhz"]["samples"],
+                6,
+            )
             report = (out / "report.md").read_text()
             self.assertIn("tenferro / LibTorch", report)
             self.assertIn("`forward_direct_vs_inference_t1`", report)
+            self.assertIn("## Observed CPU MHz after subprocess", report)
+            self.assertIn("| 1 | 48 | `[0]` |", report)
+
+
+class CpuLatencyPublishTest(unittest.TestCase):
+    def _records(self):
+        _, cases = latency.load_latency_plan()
+        records = fixed_records(cases, {"tenferro-rs": 1200.0, "libtorch-cpp": 600.0})
+        add_observed_mhz(records)
+        return records
+
+    def test_standalone_latency_record_reaches_publisher_without_absolute_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            home = tmp / "home"
+            root = tmp / "repo"
+            home.mkdir()
+            root.mkdir()
+            (root / "benchmarks").mkdir()
+            (root / "benchmarks/profiles.yaml").write_text(
+                "maintained:\n  - evo2-zen5-16c\n", encoding="utf-8"
+            )
+            run_dir = home / "work/tenferro-latency/evo2-zen5-16c/20260101_000000"
+            write_latency_run(run_dir, self._records())
+            with mock.patch.object(Path, "home", return_value=home), \
+                    mock.patch.object(report_summary, "REPO_ROOT", root):
+                written = publish_suite_runs.publish_by_suite(
+                    [run_dir],
+                    publish=lambda runs: regenerate.publish(runs, root / "result", root),
+                )
+            page = root / "result/evo2-zen5-16c/cpu/latency.md"
+            summary = root / "result/evo2-zen5-16c/cpu/latency.summary.json"
+            self.assertEqual(written, [page, summary])
+            markdown = page.read_text()
+            summary_text = summary.read_text()
+            document = json.loads(summary_text)
+            self.assertEqual(document["suite_id"], "cpu/latency")
+            self.assertTrue(document["source_runs"])
+            self.assertEqual(
+                document["source_runs"][0]["run"],
+                "~/work/tenferro-latency/evo2-zen5-16c/20260101_000000",
+            )
+            self.assertFalse(Path(document["source_runs"][0]["run"]).is_absolute())
+            self.assertNotIn(str(tmp), markdown)
+            self.assertNotIn(str(tmp), summary_text)
+            self.assertIn("## Observed CPU MHz after subprocess", markdown)
+
+            before = io.StringIO()
+            before_err = io.StringIO()
+            with mock.patch.object(Path, "home", return_value=home), \
+                    mock.patch.object(report_summary, "REPO_ROOT", root), \
+                    contextlib.redirect_stdout(before), contextlib.redirect_stderr(before_err):
+                status = regenerate.check(root / "result", root)
+            self.assertEqual(status, 1)
+            self.assertIn("is not tracked by git", before_err.getvalue())
+
+            (root / "benchmarks/unverified-pages.txt").write_text(
+                "result/evo2-zen5-16c/cpu/latency.md  # external latency raw record\n",
+                encoding="utf-8",
+            )
+            after = io.StringIO()
+            after_err = io.StringIO()
+            with mock.patch.object(Path, "home", return_value=home), \
+                    mock.patch.object(report_summary, "REPO_ROOT", root), \
+                    contextlib.redirect_stdout(after), contextlib.redirect_stderr(after_err):
+                status = regenerate.check(root / "result", root)
+            self.assertEqual(status, 0, after_err.getvalue())
+            self.assertIn(
+                "UNVERIFIED result/evo2-zen5-16c/cpu/latency.md", after.getvalue()
+            )
+
+    def test_external_latency_record_in_worker_slot_is_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            home = tmp / "home"
+            root = tmp / "repo"
+            home.mkdir()
+            root.mkdir()
+            run_dir = (
+                home / "work/workers/other-slot/data/results/evo2-zen5-16c/cpu/latency/20260101_000000"
+            )
+            write_latency_run(run_dir, self._records())
+            with mock.patch.object(Path, "home", return_value=home), \
+                    mock.patch.object(report_summary, "REPO_ROOT", root):
+                with self.assertRaises(regenerate.PublishError):
+                    regenerate.publish([run_dir], root / "result", root)
+            self.assertFalse((root / "result").exists())
 
 
 class Evo2LatencyCellTest(unittest.TestCase):

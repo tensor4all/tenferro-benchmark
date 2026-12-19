@@ -56,7 +56,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import report_summary  # noqa: E402
-from benchmark_layout import safe_target_profile  # noqa: E402
+from benchmark_layout import latency_record_dir, safe_target_profile  # noqa: E402
 from ci.result_ingestion import publish_receipt  # noqa: E402
 
 ROOT = SCRIPT_DIR.parent
@@ -336,14 +336,33 @@ def unverified_pages(root: Path = ROOT) -> dict[str, str]:
     return entries
 
 
-def _repo_relative(path: Path, root: Path) -> Path:
+def _published_run_relative(run_dir: Path, root: Path, suite: str) -> Path:
+    """Where a selected run is mirrored inside ``work``.
+
+    Repository runs keep their repository-relative path. A cpu/latency run
+    recorded outside the checkout (under ``~/work/<campaign>/``) is mirrored
+    under a synthetic external path, so publishing does not require copying
+    the raw latency record into the repository.
+    """
+    resolved = Path(run_dir).resolve()
+    repo_root = Path(root).resolve()
     try:
-        return Path(path).resolve().relative_to(Path(root).resolve())
+        return resolved.relative_to(repo_root)
     except ValueError:
-        raise PublishError(f"{path}: is not inside the repository root {root}") from None
+        pass
+    if suite == "cpu/latency":
+        try:
+            latency_record_dir(resolved, repo_root)
+            home = Path.home().resolve()
+            return Path("external") / resolved.relative_to(home)
+        except ValueError:
+            pass
+    raise PublishError(f"{run_dir}: is not inside the repository root {root}")
 
 
-def _render_runs(run_dirs: list[Path], work: Path, root: Path) -> list[Path]:
+def _render_runs(
+    run_dirs: list[Path], work: Path, root: Path, suite: str = ""
+) -> list[Path]:
     """Render every run into ``work``, under its repository-relative path.
 
     The mirrored layout keeps the repository-relative source links of the
@@ -353,7 +372,7 @@ def _render_runs(run_dirs: list[Path], work: Path, root: Path) -> list[Path]:
 
     rendered: list[Path] = []
     for run_dir in run_dirs:
-        out = work / _repo_relative(run_dir, root)
+        out = work / _published_run_relative(run_dir, root, suite)
         try:
             render_run.render(run_dir, out, include_retained=True)
         except render_run.RenderError as error:
@@ -426,7 +445,7 @@ def render_pages(run_dirs: Iterable[Path], work: Path, root: Path = ROOT) -> dic
 
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
-    rendered = _render_runs(selected, work, root)
+    rendered = _render_runs(selected, work, root, suite)
     pages: dict[str, Page] = {}
     if suite == "cpu/einsum":
         import format_cpu_thread_reports

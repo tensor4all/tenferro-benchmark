@@ -41,13 +41,22 @@ def latency_record_dir(path: Path, checkout: Path) -> Path:
     work = home / "work"
     checkout = checkout.resolve()
     resolved = path.expanduser().resolve()
-    # Do not accept a ~/work symlink that redirects the recording boundary.
+    # Do not accept a ~/work symlink that redirects the recording boundary,
+    # a path inside the checkout, or any path under ~/work/workers/.
+    try:
+        relative = resolved.relative_to(work)
+    except ValueError:
+        relative = None
     if (
-        work not in resolved.parents
+        relative is None
+        or len(relative.parts) < 2
+        or relative.parts[0] == "workers"
         or resolved.is_relative_to(checkout)
-        or resolved.is_relative_to(checkout.parent) and checkout.parent.parent.name == "workers"
     ):
-        raise ValueError(f"latency record must be under {work}/<campaign> and outside the worker checkout: {resolved}")
+        raise ValueError(
+            f"latency record must be under {work}/<campaign>/ "
+            f"(not a worker slot) and outside the worker checkout: {resolved}"
+        )
     return resolved
 
 

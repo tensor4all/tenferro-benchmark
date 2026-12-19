@@ -8,9 +8,12 @@ submits a job or measures anything. ``sacct`` is intentionally absent from PATH.
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import os
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -1047,6 +1050,117 @@ shift
         self.assertEqual(len(calls), 9, calls)  # 4 cat cells/*.runs + 5 tar fetches
         for call in calls:
             self.assertIn("-n", call.split(), call)
+
+    def test_latency_external_run_under_work_publishes_but_worker_slot_is_refused(self):
+        home = Path(self.env["HOME"])
+        (self.run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "latency\t10003\tperf\t00:30:00\t30\n",
+            encoding="utf-8",
+        )
+        external = home / "work/tenferro-latency/data/results/evo2-zen5-16c/cpu/latency/20260101_000010"
+        external.mkdir(parents=True)
+        (external / "run.yaml").write_text("suite_id: cpu/latency\n", encoding="utf-8")
+        (self.run_dir / "cells/latency.runs").write_text(f"{external}\n", encoding="utf-8")
+        accepted = self.run_script(AGGREGATE, str(self.run_dir))
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
+        argv = self.python_log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(argv[1:], [str(external.resolve())])
+
+        worker_run = home / "work/workers/other-slot/data/results/evo2-zen5-16c/cpu/latency/20260101_000011"
+        worker_run.mkdir(parents=True)
+        (worker_run / "run.yaml").write_text("suite_id: cpu/latency\n", encoding="utf-8")
+        (self.run_dir / "cells/latency.runs").write_text(f"{worker_run}\n", encoding="utf-8")
+        self.python_log.unlink()
+        refused = self.run_script(AGGREGATE, str(self.run_dir))
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("worker slot", refused.stderr)
+        self.assertFalse(self.python_log.exists())
+
+    def test_latency_external_run_reaches_real_publisher_through_aggregate(self):
+        for name in ("scripts", "benchmarks"):
+            shutil.copytree(
+                ROOT / name,
+                self.local_repo / name,
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+            )
+        shutil.copytree(
+            ROOT / "data/instances",
+            self.local_repo / "data/instances",
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        )
+        home = Path(self.env["HOME"])
+        external = home / "work/tenferro-latency/data/results/evo2-zen5-16c/cpu/latency/20260101_000010"
+        external.mkdir(parents=True)
+        records = []
+        for backend, per_op in (("tenferro-rs", 1000.0), ("libtorch-cpp", 500.0)):
+            for round_index in range(3):
+                for n in (10, 100):
+                    total = 2000.0 + per_op * n
+                    records.append({
+                        "case_id": "forward_direct_vs_inference_t1",
+                        "arm": "forward_direct_vs_inference",
+                        "backend": backend,
+                        "threads": 1,
+                        "n": n,
+                        "round": round_index,
+                        "cpu_set": [0],
+                        "observer_cpu_set": [8],
+                        "observed_cpu_mhz_after": {"0": 4000.0, "8": 3000.0},
+                        "samples_ns": [total] * 9,
+                        "validation_kind": "single_step_exp",
+                    })
+        (external / "samples.jsonl").write_text(
+            "".join(json.dumps(record) + "\n" for record in records), encoding="utf-8"
+        )
+        (external / "run.yaml").write_text(
+            "schema_version: 1\n"
+            "target_profile: evo2-zen5-16c\n"
+            "suite_id: cpu/latency\n"
+            "timestamp: '2026-01-01T00:00:00Z'\n"
+            "tenferro_rs:\n"
+            "  commit: " + "b" * 40 + "\n"
+            "  features: [native]\n"
+            "environment:\n"
+            "  hostname: evo2\n"
+            "collection:\n"
+            "  libtorch:\n"
+            "    version: 2.7.0+cpu\n"
+            "    build: cpu\n"
+            "    at_set_num_threads: [1]\n"
+            "  rounds: 3\n",
+            encoding="utf-8",
+        )
+        (external / "host.yaml").write_text(
+            "hostname: evo2\n"
+            "cpu_model: AMD Ryzen AI MAX+ 395\n"
+            "scaling_governors: [performance]\n"
+            "boost: disabled\n",
+            encoding="utf-8",
+        )
+        (self.run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "latency\t10003\tperf\t00:30:00\t30\n",
+            encoding="utf-8",
+        )
+        (self.run_dir / "cells/latency.runs").write_text(f"{external}\n", encoding="utf-8")
+        extra_env = {"EVO2_PYTHON": sys.executable}
+        if os.environ.get("PYTHONPATH"):
+            extra_env["PYTHONPATH"] = os.environ["PYTHONPATH"]
+        result = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra_env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        page = self.local_repo / "result/evo2-zen5-16c/cpu/latency.md"
+        summary = self.local_repo / "result/evo2-zen5-16c/cpu/latency.summary.json"
+        self.assertTrue(page.is_file())
+        self.assertTrue(summary.is_file())
+        document = json.loads(summary.read_text(encoding="utf-8"))
+        self.assertEqual(
+            document["source_runs"][0]["run"],
+            "~/work/tenferro-latency/data/results/evo2-zen5-16c/cpu/latency/20260101_000010",
+        )
+        self.assertNotIn(str(self.tmp), page.read_text(encoding="utf-8"))
+        self.assertNotIn(str(self.tmp), summary.read_text(encoding="utf-8"))
+        self.assertIn("## Observed CPU MHz after subprocess", page.read_text(encoding="utf-8"))
 
     def test_ssh_failure_in_aggregate_fails_closed(self):
         write_executable(self.bin / "ssh", "#!/usr/bin/env bash\necho 'ssh: refused' >&2\nexit 255\n")

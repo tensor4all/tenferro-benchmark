@@ -869,8 +869,14 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         "libtorch": libtorch,
         "rounds": collection.get("rounds") or max((row["rounds"] for row in ratio), default=0),
     }
-    text = latency.render_latency_report(ratio, gates, host, report_meta, run_dir)
+    observed_mhz = latency.observed_cpu_mhz_by_threads(records, threads)
+    text = latency.render_latency_report(
+        ratio, gates, host, report_meta, run_dir, observed_cpu_mhz=observed_mhz
+    )
 
+    slope_rows = {
+        (row["case_id"], row["backend"]): row for row in rows
+    }
     summary_rows = []
     for row in ratio:
         group = f"arm={row['arm']} / threads={row['threads']}"
@@ -878,18 +884,22 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
             ("tenferro-rs", row["tenferro_us"], row["tenferro_iqr_us"]),
             ("libtorch-cpp", row["libtorch_us"], row["libtorch_iqr_us"]),
         ):
-            summary_rows.append(
-                report_summary.make_row(
-                    row["case_id"],
-                    backend,
-                    value,
-                    iqr=iqr,
-                    status="ok" if value is not None else "missing",
-                    verified=value is not None,
-                    group=group,
-                    reason=None if value is not None else "arm not measured",
-                )
+            summary_row = report_summary.make_row(
+                row["case_id"],
+                backend,
+                value,
+                iqr=iqr,
+                status="ok" if value is not None else "missing",
+                verified=value is not None,
+                group=group,
+                reason=None if value is not None else "arm not measured",
             )
+            observed = (slope_rows.get((row["case_id"], backend)) or {}).get(
+                "observed_cpu_mhz_after"
+            )
+            if observed:
+                summary_row["observed_cpu_mhz_after"] = observed
+            summary_rows.append(summary_row)
     header = report_summary.metadata_from_run_metadata(metadata)
     cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
     if cpu_model:
@@ -901,6 +911,8 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         "at_set_num_threads": libtorch.get("at_set_num_threads") or threads,
     }
     header["hardware"]["tenferro_thread_budget"] = threads
+    if observed_mhz:
+        header["hardware"]["observed_cpu_mhz_after"] = observed_mhz
     document = report_summary.build_document(
         summary_rows,
         **header,

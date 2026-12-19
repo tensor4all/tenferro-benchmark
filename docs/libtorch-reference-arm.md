@@ -174,8 +174,15 @@ allocating ATen eager dispatch; this is an API-path ratio, not compute parity.
 Both backends use the same explicit `cpu_set` for each thread count; the
 recorder uses `observer_cpu_set` outside the measured L3 domain. Each entry in
 `samples.jsonl` records `observed_cpu_mhz_after` from `/proc/cpuinfo` for all
-allocated CPUs after the subprocess exits, not during timing. Latency raw
-records stay under `~/work/<campaign>/` rather than using `/bench-ram`.
+allocated CPUs after the subprocess exits, not during timing. Rendering and
+publishing summarize those readings (min/median/max for the measured CPUs and
+the observer CPUs) in the page and summary JSON; latency raw records stay under
+`~/work/<campaign>/` rather than using `/bench-ram`. Publishing accepts those
+external latency records without copying them into the checkout, while refusing
+worker-slot paths, and labels them home-relatively instead of exposing an
+absolute host path. Until those external raw records are imported into git, the
+published latency page stays listed in `benchmarks/unverified-pages.txt` so
+`--check` reports it as UNVERIFIED instead of failing on untracked sources.
 
 Per-op microseconds are the slope across N = 10 -> 100 (`(t100 - t10) / 90`),
 never one N. Inputs, engines, thread pools, eager runtimes and the backward

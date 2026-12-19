@@ -41,9 +41,15 @@ from typing import Any
 
 import yaml
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
 if __package__:
+    from . import report_summary
     from .benchmark_layout import latency_record_dir
 else:
+    import report_summary
     from benchmark_layout import latency_record_dir
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -706,7 +712,7 @@ def render_report(
         f"boost: **{host['boost']}** (recorded, not changed)",
         f"- tenferro-rs: `{metadata['tenferro_commit']}`",
         f"- LibTorch: `{metadata['torch_version']}`",
-        f"- Raw run: `{run_dir.relative_to(ROOT) if run_dir.is_relative_to(ROOT) else run_dir}`",
+        f"- Raw run: `{report_summary.repo_relative(run_dir)}`",
         "",
         "Each arm is one process per case. Inputs and validation are outside the clock; "
         "the timed batches retain every allocating result until the clock stops and reuse "
@@ -918,6 +924,86 @@ def observed_cpu_mhz(cpus: list[int]) -> dict[int, float]:
     return {cpu: readings[cpu] for cpu in cpus}
 
 
+def _mhz_stats(values: list[float]) -> dict[str, Any] | None:
+    if not values:
+        return None
+    return {
+        "samples": len(values),
+        "min_mhz": min(values),
+        "median_mhz": float(statistics.median(values)),
+        "max_mhz": max(values),
+    }
+
+
+def summarize_observed_cpu_mhz(
+    records: list[dict[str, Any]],
+    *,
+    case_id: str | None = None,
+    backend: str | None = None,
+    threads: int | None = None,
+) -> dict[str, Any] | None:
+    """Summarize raw ``observed_cpu_mhz_after`` readings for selected records."""
+    matched: list[tuple[dict[str, Any], dict[Any, Any]]] = []
+    for record in records:
+        if case_id is not None and str(record.get("case_id")) != case_id:
+            continue
+        if backend is not None and str(record.get("backend")) != backend:
+            continue
+        if threads is not None and int(record.get("threads") or 0) != threads:
+            continue
+        readings = record.get("observed_cpu_mhz_after")
+        if isinstance(readings, dict) and readings:
+            matched.append((record, readings))
+    if not matched:
+        return None
+    measured_cpus: set[int] = set()
+    observer_cpus: set[int] = set()
+    for record, _ in matched:
+        for key, target in (("cpu_set", measured_cpus), ("observer_cpu_set", observer_cpus)):
+            for cpu in record.get(key) or []:
+                try:
+                    target.add(int(cpu))
+                except (TypeError, ValueError):
+                    continue
+    measured: list[float] = []
+    observer: list[float] = []
+    all_values: list[float] = []
+    for _, readings in matched:
+        for cpu_raw, value_raw in readings.items():
+            try:
+                cpu = int(cpu_raw)
+                value = float(value_raw)
+            except (TypeError, ValueError):
+                continue
+            all_values.append(value)
+            if measured_cpus and cpu in measured_cpus:
+                measured.append(value)
+            elif observer_cpus and cpu in observer_cpus:
+                observer.append(value)
+            elif not measured_cpus and not observer_cpus:
+                measured.append(value)
+    return {
+        "records": len(matched),
+        "cpu_set": sorted(measured_cpus),
+        "observer_cpu_set": sorted(observer_cpus),
+        "measured_mhz": _mhz_stats(measured),
+        "observer_mhz": _mhz_stats(observer),
+        "all_mhz": _mhz_stats(all_values),
+    }
+
+
+def observed_cpu_mhz_by_threads(
+    records: list[dict[str, Any]], threads_list: list[int]
+) -> dict[str, dict[str, Any]]:
+    """Per-thread summary of the recorded observed MHz readings."""
+    summary: dict[str, dict[str, Any]] = {}
+    for threads in sorted(set(int(value) for value in threads_list)):
+        entry = summarize_observed_cpu_mhz(records, threads=threads)
+        if entry is not None:
+            summary[str(threads)] = entry
+    return summary
+
+
 def collect_latency(
     cases: list[dict[str, Any]],
     rust_binary: Path,
@@ -1112,6 +1198,9 @@ def latency_slopes(
                 "slopes_ns_per_op": values,
                 "median_ns_by_n": medians_by_n,
                 "validation_kind": validation,
+                "observed_cpu_mhz_after": summarize_observed_cpu_mhz(
+                    records, case_id=case_id, backend=backend, threads=threads
+                ),
             }
         )
     return rows
@@ -1203,6 +1292,7 @@ def render_latency_report(
     host: dict[str, Any],
     metadata: dict[str, Any],
     run_dir: Path,
+    observed_cpu_mhz: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     def value(value: float | None, suffix: str = "") -> str:
         return "—" if value is None else f"{value:.3f}{suffix}"
@@ -1218,7 +1308,7 @@ def render_latency_report(
         f"- tenferro-rs: `{metadata.get('tenferro_commit')}`",
         f"- LibTorch: `{metadata.get('torch_version')}` "
         f"(build: `{(metadata.get('libtorch') or {}).get('build', 'unrecorded')}`)",
-        f"- Raw run: `{run_dir.relative_to(ROOT) if run_dir.is_relative_to(ROOT) else run_dir}`",
+        f"- Raw run: `{report_summary.repo_relative(run_dir)}`",
         "",
         "Fixed case from `tenferro-rs#2775/#3082`. Each sample is a chain of N forward `exp` "
         "calls on f32 `[2,2]` (or one backward over the prepared N-exp graph); per-op µs is "
@@ -1252,6 +1342,32 @@ def render_latency_report(
             f"| `{gate['case_id']}` | {gate['max_ratio']:.2f}× | "
             f"{'—' if measured is None else f'{measured:.2f}×'} | `{gate['status']}` |"
         )
+    if observed_cpu_mhz:
+        def triple(stats: dict[str, Any] | None) -> str:
+            if not stats:
+                return "—"
+            return (
+                f"{stats['min_mhz']:.1f} / {stats['median_mhz']:.1f} / "
+                f"{stats['max_mhz']:.1f}"
+            )
+
+        lines += [
+            "",
+            "## Observed CPU MHz after subprocess",
+            "",
+            "`/proc/cpuinfo` `cpu MHz` read after each subprocess for all allocated CPUs "
+            "(recorded, not during timing).",
+            "",
+            "| threads | records | measured CPUs | measured min / median / max MHz | observer min / median / max MHz |",
+            "|---:|---:|---|---|---|",
+        ]
+        for thread, summary in sorted(observed_cpu_mhz.items(), key=lambda item: int(item[0])):
+            lines.append(
+                f"| {thread} | {summary.get('records', 0)} | "
+                f"`{summary.get('cpu_set') or []}` | "
+                f"{triple(summary.get('measured_mhz'))} | "
+                f"{triple(summary.get('observer_mhz'))} |"
+            )
     lines += [
         "",
         "## Per-N medians (ns per chain / backward call)",
@@ -1416,6 +1532,7 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
         rows = latency_slopes(records, cases)
         ratio = latency_ratio_rows(rows, cases)
         gates = latency_gate_rows(ratio)
+        observed_mhz = observed_cpu_mhz_by_threads(records, threads_list)
         torch_identity = torch_build_info(torch, os.environ.get("LIBTORCH_CPU_ZIP"))
         torch_identity["at_set_num_threads"] = threads_list
         tenferro_commit = subprocess.run(
@@ -1487,7 +1604,9 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
             metadata=metadata,
             host=host,
         )
-        report = render_latency_report(ratio, gates, host, metadata, run_dir)
+        report = render_latency_report(
+            ratio, gates, host, metadata, run_dir, observed_cpu_mhz=observed_mhz
+        )
         (run_dir / "report.md").write_text(report)
         print(report)
         print(f"\nraw run: {run_dir}")

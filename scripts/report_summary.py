@@ -239,10 +239,16 @@ def cpu_model_from_run_dir(run_dir: Path | None) -> str | None:
 
 
 def repo_relative(path: Path) -> str:
+    """A public path label: repository-relative, or home-relative for external runs."""
+    resolved = Path(path).resolve()
     try:
-        return str(Path(path).resolve().relative_to(REPO_ROOT))
+        return str(resolved.relative_to(Path(REPO_ROOT).resolve()))
     except ValueError:
-        return str(Path(path).resolve())
+        pass
+    try:
+        return "~/" + str(resolved.relative_to(Path.home().resolve()))
+    except ValueError:
+        return resolved.name
 
 
 def source_run(
