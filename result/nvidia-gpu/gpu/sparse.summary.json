@@ -2,12 +2,12 @@
   "schema_version": 1,
   "target_profile": "nvidia-gpu",
   "suite_id": "gpu/sparse",
-  "timestamp": "2026-12-12T08:24:47+00:00",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
+  "timestamp": "2026-12-19T08:25:11+00:00",
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2",
   "hardware": {
     "gpu": "NVIDIA A100 80GB PCIe",
-    "cpu": "AMD EPYC 9454 48-Core Processor",
-    "host": "0f5bbb0879dd"
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "host": "ca2800b35361"
   },
   "unit": "ms",
   "rows": [
@@ -15,8 +15,8 @@
       "case": "sparse_synthetic_4m_64m_spmv_f64",
       "group": "spmv",
       "backend": "pytorch-cuda",
-      "median": 2.124144,
-      "iqr": 0.005700000000000038,
+      "median": 2.113513,
+      "iqr": 0.006680000000000241,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 1
@@ -25,8 +25,8 @@
       "case": "sparse_synthetic_64k_4m_spmm_f64_rhs1024",
       "group": "spmm",
       "backend": "pytorch-cuda",
-      "median": 15.046572,
-      "iqr": 0.008659999999999002,
+      "median": 14.842144,
+      "iqr": 0.09183099999999911,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 1

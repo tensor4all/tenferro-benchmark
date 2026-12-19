@@ -1,58 +1,62 @@
 {
-  "campaign": {
-    "case_outcomes": {
-      "failed": {
-        "cases": [],
-        "count": 0
-      },
-      "skipped": {
-        "cases": [],
-        "count": 0
-      },
-      "unsupported": {
-        "cases": [],
-        "count": 0
-      }
+  "case_outcomes": {
+    "failed": {
+      "cases": [],
+      "count": 0
     },
-    "collected_at": "2026-12-17T20:56:58+00:00",
-    "harness_commit": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
-    "missing_suites": [],
-    "schema_version": 1,
-    "source": {
-      "artifact_id": null,
-      "artifact_kind": null,
-      "artifact_name": null,
-      "artifact_url": null,
-      "conclusion": null,
-      "created_at": null,
-      "digest": null,
-      "event": "slurm",
-      "expires_at": null,
-      "head_branch": null,
-      "head_sha": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
-      "repository": null,
-      "run_attempt": null,
-      "run_id": 13724,
-      "run_started_at": null,
-      "run_url": null,
-      "workflow_path": null
+    "skipped": {
+      "cases": [],
+      "count": 0
     },
-    "status": "complete",
-    "suite_id": "gpu/permutation",
-    "target_profile": "nvidia-gpu"
+    "unsupported": {
+      "cases": [],
+      "count": 0
+    }
   },
-  "collected_at": "2026-12-17T20:56:58+00:00",
+  "collected_at": "2026-12-19T08:25:11+00:00",
   "files": {
-    "result/nvidia-gpu/gpu/permutation.md": "68750587413ea0d4c6ccc4c6346684ca74a1e1b0c51bd5234ce3227f9fff1a77",
-    "result/nvidia-gpu/gpu/permutation.summary.json": "67204de6033cb7d1768aa511cbe3279334d6453fbd86e32c15dd11195bf7f219"
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/python_output_memcpy-d2d.jsonl": "088a9529b2335cb8c5c38e452b6968bd66b2bb614526998a1358c239977776a4",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/python_output_pytorch-cuda-allocating.jsonl": "5ce0ff94a2654ac0ecbc78e23f53a5d7a65d21984e76fce9b674c2f59c3b28bb",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/python_output_pytorch-cuda.jsonl": "59cd5435bac1ef4d27b28f626fc474785acba305b091916715c4b003d4b0de26",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/records.jsonl": "082e91377502cc19986b9ada50fb5818760f81f7fe5889a417751bd45dbee9c9",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/report.md": "9d2d226c2238f84c416a3dc00d1380bf9dddad0ee94a5a844c7c1f95c87fef1a",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/report.summary.json": "1ff99372d62f27c3bfbf053872f8c93d216ad89137f7241d6a9c1b1fe499720f",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/run.yaml": "f66bf258e5a4628039a6fb8957b6d2aa5ac167236acacf4e7eb93aeac4e0d150",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/rust_output.jsonl": "096d24bed8d593d88a66873c831dfdbb804ce73a4ecf69fe07b3e64b69fbbca9",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/wall_backends.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/results/nvidia-gpu/gpu/permutation/20261219_082511/wall_command.json": "d317b765d0f3dea9f61f1617f5636c690f20b9937b72def630d1b7cc957e32ce",
+    "result/nvidia-gpu/gpu/permutation.md": "9d2d226c2238f84c416a3dc00d1380bf9dddad0ee94a5a844c7c1f95c87fef1a",
+    "result/nvidia-gpu/gpu/permutation.summary.json": "1ff99372d62f27c3bfbf053872f8c93d216ad89137f7241d6a9c1b1fe499720f"
   },
   "hardware": {
-    "cpu": "AMD EPYC 7713P 64-Core Processor",
-    "gpu": "NVIDIA A100 80GB PCIe (GPU-530977e1-4968-9283-4129-9fbec3e66542, ordinal 0)",
-    "host": "primerose"
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "host": "ca2800b35361"
   },
+  "harness_commit": "77af770a4a1ae9ed48b6629a5ccb59e012cb226a",
+  "missing_suites": [],
   "schema_version": 1,
+  "source": {
+    "artifact_id": 17301590504,
+    "artifact_kind": "results",
+    "artifact_name": "runpod-gpu-benchmark-50463322608-attempt1",
+    "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/50463322608/artifacts/17301590504",
+    "conclusion": "success",
+    "created_at": "2026-12-19T08:40:50Z",
+    "digest": "sha256:b46e8824d686cf6b0ba25c56e166392081ad582fa0ce5784262c73a78ba7b4b5",
+    "event": "schedule",
+    "expires_at": "2027-03-19T08:06:17Z",
+    "head_branch": "main",
+    "head_sha": "77af770a4a1ae9ed48b6629a5ccb59e012cb226a",
+    "repository": "tensor4all/tenferro-benchmark",
+    "run_attempt": 1,
+    "run_id": 50463322608,
+    "run_started_at": "2026-12-19T08:06:16Z",
+    "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/50463322608",
+    "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
+  },
+  "status": "complete",
   "suite_id": "gpu/permutation",
   "target_profile": "nvidia-gpu",
-  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca"
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2"
 }

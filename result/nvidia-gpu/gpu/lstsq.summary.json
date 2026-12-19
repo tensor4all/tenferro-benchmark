@@ -2,12 +2,12 @@
   "schema_version": 1,
   "target_profile": "nvidia-gpu",
   "suite_id": "gpu/lstsq",
-  "timestamp": "2026-12-17T20:56:58+00:00",
-  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca",
+  "timestamp": "2026-12-19T08:25:11+00:00",
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2",
   "hardware": {
     "gpu": "NVIDIA A100 80GB PCIe",
-    "cpu": "AMD EPYC 7713P 64-Core Processor",
-    "host": "primerose"
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "host": "ca2800b35361"
   },
   "unit": "ms",
   "rows": [
@@ -33,8 +33,9 @@
       "case": "lstsq_tall_f64_s256_rhs8",
       "group": "lstsq",
       "backend": "tenferro-cuda-direct",
-      "median": 1.6546585,
-      "iqr": 0.008575,
+      "median": 1.6715215,
+      "iqr": 0.00649024999999992,
+      "launches_per_op": 5,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 2
@@ -43,8 +44,9 @@
       "case": "lstsq_tall_f64_s256_rhs8",
       "group": "lstsq",
       "backend": "tenferro-cuda-eager",
-      "median": 1.7437815,
-      "iqr": 0.0039199999999999235,
+      "median": 1.7592065,
+      "iqr": 0.00911474999999995,
+      "launches_per_op": 7,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 2

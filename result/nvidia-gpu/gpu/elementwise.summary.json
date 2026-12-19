@@ -2,12 +2,12 @@
   "schema_version": 1,
   "target_profile": "nvidia-gpu",
   "suite_id": "gpu/elementwise",
-  "timestamp": "2026-12-12T08:24:47+00:00",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
+  "timestamp": "2026-12-19T08:25:11+00:00",
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2",
   "hardware": {
     "gpu": "NVIDIA A100 80GB PCIe",
-    "cpu": "AMD EPYC 9454 48-Core Processor",
-    "host": "0f5bbb0879dd"
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "host": "ca2800b35361"
   },
   "unit": "ms",
   "rows": [
@@ -15,8 +15,8 @@
       "case": "elementwise_chain_f64_1k",
       "group": "elementwise_chain",
       "backend": "jax-cuda",
-      "median": 0.07213803125,
-      "iqr": 0.0022618749999999965,
+      "median": 0.0786541875,
+      "iqr": 0.02452221874999999,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 32
@@ -25,18 +25,18 @@
       "case": "elementwise_chain_f64_1k",
       "group": "elementwise_chain",
       "backend": "pytorch-cuda",
-      "median": 0.10246446875,
-      "iqr": 0.0005552812499999976,
+      "median": 0.1303370625,
+      "iqr": 0.002118687499999994,
       "status": "ok",
       "verified": true,
-      "operations_per_sample": 32
+      "operations_per_sample": 16
     },
     {
       "case": "elementwise_chain_f64_1k",
       "group": "elementwise_chain",
       "backend": "tenferro-cuda-eager",
-      "median": 0.1118674375,
-      "iqr": 0.0007203125000000143,
+      "median": 0.11911646875,
+      "iqr": 0.0006725000000000064,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 32,
@@ -46,19 +46,19 @@
       "case": "elementwise_chain_f64_1k",
       "group": "elementwise_chain",
       "backend": "tenferro-cuda-trace",
-      "median": 0.1293939375,
-      "iqr": 0.001297500000000007,
+      "median": 0.018887757812500003,
+      "iqr": 6.289843749999677e-05,
       "status": "ok",
       "verified": true,
-      "operations_per_sample": 16,
+      "operations_per_sample": 128,
       "verification": "cpu_reference"
     },
     {
       "case": "elementwise_chain_f64_1m",
       "group": "elementwise_chain",
       "backend": "jax-cuda",
-      "median": 0.08618325,
-      "iqr": 0.00044687499999999936,
+      "median": 0.084952625,
+      "iqr": 0.0010793749999999935,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 16
@@ -67,8 +67,8 @@
       "case": "elementwise_chain_f64_1m",
       "group": "elementwise_chain",
       "backend": "pytorch-cuda",
-      "median": 0.30755875,
-      "iqr": 0.0009862500000000218,
+      "median": 0.305793,
+      "iqr": 0.0007349999999999857,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 8
@@ -77,8 +77,8 @@
       "case": "elementwise_chain_f64_1m",
       "group": "elementwise_chain",
       "backend": "tenferro-cuda-eager",
-      "median": 0.333170375,
-      "iqr": 0.001341250000000016,
+      "median": 0.326284375,
+      "iqr": 0.000573749999999984,
       "status": "ok",
       "verified": true,
       "operations_per_sample": 8,
@@ -88,11 +88,11 @@
       "case": "elementwise_chain_f64_1m",
       "group": "elementwise_chain",
       "backend": "tenferro-cuda-trace",
-      "median": 0.35019575000000003,
-      "iqr": 0.0003027500000000183,
+      "median": 0.0862383125,
+      "iqr": 0.0006443750000000026,
       "status": "ok",
       "verified": true,
-      "operations_per_sample": 4,
+      "operations_per_sample": 16,
       "verification": "cpu_reference"
     }
   ]

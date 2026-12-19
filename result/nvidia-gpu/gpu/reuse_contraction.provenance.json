@@ -1,85 +1,95 @@
 {
-  "campaign": {
-    "case_outcomes": {
-      "failed": {
-        "cases": [],
-        "count": 0
-      },
-      "skipped": {
-        "cases": [],
-        "count": 0
-      },
-      "unsupported": {
-        "cases": [
-          "add_into_f64_n1048576",
-          "add_read_into_f64_n1048576",
-          "axpby_read_into_accum_f64_n1048576",
-          "conj_into_c64_n1048576",
-          "conj_read_into_c64_n1048576",
-          "div_into_f64_n1048576",
-          "div_read_into_f64_n1048576",
-          "dot_general_read_into_accum_cached_f64_s256",
-          "dot_general_read_into_accum_f64_s256",
-          "dot_general_read_into_f64_s256",
-          "einsum_plan_into_f64_s256",
-          "einsum_plan_owned_f64_s256",
-          "einsum_plan_read_f64_s256",
-          "einsum_plan_read_into_accum_f64_s256",
-          "einsum_plan_read_into_f64_s256",
-          "einsum_plan_strided_read_f64_s256",
-          "einsum_plan_strided_read_into_accum_f64_s256",
-          "einsum_plan_strided_read_into_f64_s256",
-          "mul_into_f64_n1048576",
-          "mul_read_into_f64_n1048576",
-          "neg_into_f64_n1048576",
-          "neg_read_into_f64_n1048576",
-          "norm_squared_read_f64_n262144",
-          "sub_into_f64_n1048576",
-          "sub_read_into_f64_n1048576",
-          "vdot_read_f64_n262144"
-        ],
-        "count": 26
-      }
+  "case_outcomes": {
+    "failed": {
+      "cases": [],
+      "count": 0
     },
-    "collected_at": "2026-12-17T20:56:58+00:00",
-    "harness_commit": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
-    "missing_suites": [],
-    "schema_version": 1,
-    "source": {
-      "artifact_id": null,
-      "artifact_kind": null,
-      "artifact_name": null,
-      "artifact_url": null,
-      "conclusion": null,
-      "created_at": null,
-      "digest": null,
-      "event": "slurm",
-      "expires_at": null,
-      "head_branch": null,
-      "head_sha": "922314dcabf68dfea4a20f25ae586b6bae2afd3a",
-      "repository": null,
-      "run_attempt": null,
-      "run_id": 13724,
-      "run_started_at": null,
-      "run_url": null,
-      "workflow_path": null
+    "skipped": {
+      "cases": [],
+      "count": 0
     },
-    "status": "partial",
-    "suite_id": "gpu/reuse_contraction",
-    "target_profile": "nvidia-gpu"
+    "unsupported": {
+      "cases": [
+        "add_into_f64_n1048576",
+        "add_read_into_f64_n1048576",
+        "axpby_read_into_accum_f64_n1048576",
+        "conj_into_c64_n1048576",
+        "conj_read_into_c64_n1048576",
+        "div_into_f64_n1048576",
+        "div_read_into_f64_n1048576",
+        "dot_general_read_into_accum_cached_f64_s256",
+        "dot_general_read_into_accum_f64_s256",
+        "dot_general_read_into_f64_s256",
+        "einsum_plan_into_f64_s256",
+        "einsum_plan_owned_f64_s256",
+        "einsum_plan_read_f64_s256",
+        "einsum_plan_read_into_accum_f64_s256",
+        "einsum_plan_read_into_f64_s256",
+        "einsum_plan_strided_read_f64_s256",
+        "einsum_plan_strided_read_into_accum_f64_s256",
+        "einsum_plan_strided_read_into_f64_s256",
+        "mul_into_f64_n1048576",
+        "mul_read_into_f64_n1048576",
+        "neg_into_f64_n1048576",
+        "neg_read_into_f64_n1048576",
+        "norm_squared_read_f64_n262144",
+        "sub_into_f64_n1048576",
+        "sub_read_into_f64_n1048576",
+        "vdot_read_f64_n262144"
+      ],
+      "count": 26
+    }
   },
-  "collected_at": "2026-12-17T20:56:58+00:00",
+  "collected_at": "2026-12-19T08:25:11+00:00",
   "files": {
-    "result/nvidia-gpu/gpu/reuse_contraction.md": "2bc0edc7252fae4e8a851a20aec5c2b72b55adf3c5f573a51149d05fcced75d3",
-    "result/nvidia-gpu/gpu/reuse_contraction.summary.json": "01f37fbbdc66704ddf637261c2a1bd393c56e103d0cf10ff7f2db416d3769496"
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/arms/jax-cuda.json": "20759792e261a8daa210e9965cfb7ef944fd1595cc165ef77d3c2037036b8d6c",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/arms/pytorch-cuda.json": "b7d2288cfa29b472d8123f8e23a6b5dfe1268a04ff96804537af76b6a9538556",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/arms/tenferro-cuda-direct.json": "7ec3fc1cc58345276f66a71331807fd8283e44577563fe6a3ace0541e1af5bc0",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/arms/tenferro-cuda-eager.json": "65f7d31931b0c3d50903c1fec9c4b4f4ffd34d4777f051b76df3da7d03972140",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/instances.json": "d194b134d25c40dc6e42915a0f2254c9834439c1173193b312cb1fcfc910f916",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/jax-cuda.jsonl": "f08c661df638fc0f75994819b595f375263d966803415b5d6e6dc180de86d089",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/pytorch-cuda.jsonl": "ec1d9ef7ec07c86e3997f09e0c8cb203b992ca47e44c6f24b98b2d5c146e188c",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/records.jsonl": "69a6de140e9a29746d229258ac6ef0cb3d6fd20ded8bbe85dc291d8692364ca4",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/report.md": "10ad26e3d4425029b5bb8e79c267c4d78dd0c59e9f3764fbffe14c28dc767718",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/report.summary.json": "58a5af902bd508ded842d42e3fb5eadc18307ad108344a88266fe7acdb026061",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/run.yaml": "08b432dd2b9170524ff9d4c17478de52d08c66275f158be356c7f99601d4d01b",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/tenferro-cuda-direct.jsonl": "9a02af738eb3c0602c50eee6a95c7e8fbaf32e8bbcbf28ee23dc9714b64ec3b2",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/tenferro-cuda-eager.jsonl": "8733c2b88e532df0b65c56b74e3c489fdf99062372b60f1fe0bcd49167f8c0a9",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/wall_backends.jsonl": "c6acc9ffffefa1fd90818b83fe7e43e58a0eabf89e2c861cc7ab6f9fe8971dd5",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/wall_command.json": "d71798dfbe15966507bdeebdd5ef0a6c51a40f7d67354b682e183be2838f304a",
+    "data/results/nvidia-gpu/gpu/reuse_contraction/20261219_082511/wall_phases.json": "d51fbfbc0c2ffbff5e071e3a66895b9bef380dae34ff6a0b82ef841564b4fa74",
+    "result/nvidia-gpu/gpu/reuse_contraction.md": "f592062ca0ecf2105dc58febc9de54f3ec08dfb453a5d4b492ae4d641c49bbb3",
+    "result/nvidia-gpu/gpu/reuse_contraction.summary.json": "1accd5174c92fc25592eb90689d2494f8882b175f098582563895ca6c174995b"
   },
   "hardware": {
-    "cpu": "AMD EPYC 7713P 64-Core Processor",
-    "gpu": "NVIDIA A100 80GB PCIe (GPU-530977e1-4968-9283-4129-9fbec3e66542, ordinal 0)",
-    "host": "primerose"
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "host": "ca2800b35361"
   },
+  "harness_commit": "77af770a4a1ae9ed48b6629a5ccb59e012cb226a",
+  "missing_suites": [],
   "schema_version": 1,
+  "source": {
+    "artifact_id": 17301590504,
+    "artifact_kind": "results",
+    "artifact_name": "runpod-gpu-benchmark-50463322608-attempt1",
+    "artifact_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/50463322608/artifacts/17301590504",
+    "conclusion": "success",
+    "created_at": "2026-12-19T08:40:50Z",
+    "digest": "sha256:b46e8824d686cf6b0ba25c56e166392081ad582fa0ce5784262c73a78ba7b4b5",
+    "event": "schedule",
+    "expires_at": "2027-03-19T08:06:17Z",
+    "head_branch": "main",
+    "head_sha": "77af770a4a1ae9ed48b6629a5ccb59e012cb226a",
+    "repository": "tensor4all/tenferro-benchmark",
+    "run_attempt": 1,
+    "run_id": 50463322608,
+    "run_started_at": "2026-12-19T08:06:16Z",
+    "run_url": "https://github.com/tensor4all/tenferro-benchmark/actions/runs/50463322608",
+    "workflow_path": ".github/workflows/benchmark-runpod-gpu.yml"
+  },
+  "status": "partial",
   "suite_id": "gpu/reuse_contraction",
   "target_profile": "nvidia-gpu",
-  "tenferro_commit": "6ce8cc43bf5d78624d900c767fea7bc15be56bca"
+  "tenferro_commit": "52861eea99e507c87c6e1d780b6b3b1df8e39ab2"
 }
