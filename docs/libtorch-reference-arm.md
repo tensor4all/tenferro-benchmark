@@ -170,7 +170,10 @@ with three published arms (tenferro-benchmark #654):
 
 The raw `backward` record measures one `EagerSession::backward` or
 `Tensor::backward` over the untimed N-exp graph. The public report shows it
-only as a breakdown note (not an arm); it is not added to tracked-forward time.
+only as a breakdown note (not an arm), including when re-rendering old
+four-scope raw runs. All three forward arms are timed; only the forward graph
+built for the separate backward sample is untimed. Backward is not added to
+tracked-forward time.
 
 Inference mode skips view tracking and version-counter bumps, but still uses
 allocating ATen eager dispatch; this is an API-path ratio, not compute parity.
