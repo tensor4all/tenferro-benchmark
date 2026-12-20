@@ -3,16 +3,16 @@
 - Suite: `cpu/public_api`
 - Target profile: `mac-cpu`
 - Suite file: `benchmarks/cpu/public_api.yaml`
-- Run metadata: `data/results/mac-cpu/cpu/public_api/20261213_182451/run.yaml`
-- Timestamp: `2026-12-13T18:24:51.231472+00:00`
+- Run metadata: `data/results/mac-cpu/cpu/public_api/20261220_181744/run.yaml`
+- Timestamp: `2026-12-20T18:17:44.357657+00:00`
 
 Latest run: `./scripts/run_cpu_public_api.sh 1 4`.
 
 - Public API coverage manifest: `benchmarks/cpu/public_api_coverage.yaml`
 
-This file is generated from sequential CPU public API runs under `data/results/mac-cpu/cpu/public_api/20261213_182451`.
+This file is generated from sequential CPU public API runs under `data/results/mac-cpu/cpu/public_api/20261220_181744`.
 
-- tenferro-rs commit: `d87a554ba64117525dd5c2415b373f8ebd09891c`
+- tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 
 ## CPU Information
 
@@ -99,691 +99,810 @@ This file is generated from sequential CPU public API runs under `data/results/m
 
 ## Threads: 1 4
 
-- CSV: `data/results/mac-cpu/cpu/public_api/20261213_182451/cpu_public_api_t1_20261213_182451.csv`
-- CSV: `data/results/mac-cpu/cpu/public_api/20261213_182451/cpu_public_api_t4_20261213_182451.csv`
+- CSV: `data/results/mac-cpu/cpu/public_api/20261220_181744/cpu_public_api_t1_20261220_181744.csv`
+- CSV: `data/results/mac-cpu/cpu/public_api/20261220_181744/cpu_public_api_t4_20261220_181744.csv`
 
 ## CPU Benchmark Items
 
 Median ± IQR (ms). Missing backends are shown as `-`.
 
-| suite | benchmark | dtype | threads | shape | tenferro-rs direct API (ms) | tenferro-rs eager mode (ms) | tenferro-rs trace mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU) (ms) | Julia (Base/LinearAlgebra) (ms) | Julia (Strided.jl) (ms) |
-|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| cpu/complex | `cholesky` | c64 | 1 | `448x448` | 5.221 ± 0.264 | - | 5.376 ± 0.352 | 4.023 ± 0.156 | 1.806 ± 0.171 | 11.771 ± 3.632 | - |
-| cpu/complex | `cholesky` | c64 | 4 | `448x448` | 5.175 ± 1.422 | - | 3.529 ± 0.289 | 4.334 ± 0.095 | 2.184 ± 0.666 | 84.946 ± 8.333 | - |
-| cpu/complex | `conj` | c64 | 1 | `16777216` | 11.150 ± 4.313 | - | 11.532 ± 1.122 | 16.774 ± 6.633 | 17.992 ± 3.444 | 13.430 ± 3.159 | 20.594 ± 20.302 |
-| cpu/complex | `conj` | c64 | 4 | `16777216` | 13.747 ± 2.294 | - | 13.682 ± 1.689 | 13.151 ± 1.727 | 14.672 ± 0.750 | 12.447 ± 2.442 | 16.865 ± 13.659 |
-| cpu/complex | `div` | c64 | 1 | `8388608` | 48.470 ± 7.812 | - | 47.654 ± 6.202 | 19.719 ± 0.986 | 59.040 ± 10.987 | 53.820 ± 7.080 | 58.823 ± 13.696 |
-| cpu/complex | `div` | c64 | 4 | `8388608` | 26.565 ± 5.189 | - | 21.980 ± 4.561 | 14.675 ± 2.530 | 26.211 ± 6.047 | 49.413 ± 4.985 | 20.175 ± 0.900 |
-| cpu/complex | `dot_general` | c64 | 1 | `640x640` | 75.528 ± 8.002 | - | 108.852 ± 17.320 | 15.768 ± 5.419 | 68.859 ± 13.240 | 68.273 ± 7.657 | - |
-| cpu/complex | `dot_general` | c64 | 4 | `640x640` | 28.574 ± 6.086 | - | 32.202 ± 5.717 | 16.050 ± 2.769 | 24.921 ± 3.847 | 34.725 ± 17.295 | - |
-| cpu/complex | `dot_general_with_conj` | c64 | 1 | `640x640` | 76.047 ± 13.648 | - | unsupported | 16.895 ± 4.082 | 61.662 ± 6.788 | 76.137 ± 9.299 | - |
-| cpu/complex | `dot_general_with_conj` | c64 | 4 | `640x640` | 31.858 ± 5.517 | - | unsupported | 13.867 ± 5.835 | 25.801 ± 5.339 | 43.237 ± 13.383 | - |
-| cpu/complex | `eig` | c64 | 1 | `112x112` | 12.148 ± 6.962 | - | 7.509 ± 2.510 | 12.221 ± 6.605 | 35.078 ± 14.004 | 25.144 ± 5.999 | - |
-| cpu/complex | `eig` | c64 | 4 | `112x112` | 12.922 ± 4.106 | - | 14.211 ± 5.891 | 12.110 ± 1.276 | 22.074 ± 3.497 | 483.779 ± 115.808 | - |
-| cpu/complex | `exp` | c64 | 1 | `4194304` | 33.056 ± 0.978 | - | 36.587 ± 4.794 | 43.202 ± 7.088 | 48.672 ± 7.657 | 57.034 ± 4.848 | 65.466 ± 16.038 |
-| cpu/complex | `exp` | c64 | 4 | `4194304` | 21.094 ± 5.871 | - | 19.438 ± 1.805 | 21.452 ± 5.342 | 31.830 ± 8.294 | 49.140 ± 3.937 | 24.125 ± 11.134 |
-| cpu/complex | `log` | c64 | 1 | `4194304` | 49.645 ± 8.763 | - | 46.244 ± 1.823 | 57.764 ± 6.672 | 117.347 ± 11.519 | 97.406 ± 13.451 | 98.413 ± 13.118 |
-| cpu/complex | `log` | c64 | 4 | `4194304` | 28.352 ± 11.770 | - | 26.653 ± 5.110 | 35.344 ± 7.616 | 45.662 ± 11.298 | 76.096 ± 0.701 | 47.331 ± 7.265 |
-| cpu/complex | `mul` | c64 | 1 | `8388608` | 8.914 ± 3.786 | - | 13.797 ± 2.877 | 9.209 ± 1.956 | 13.922 ± 7.303 | 13.325 ± 1.442 | 12.068 ± 0.737 |
-| cpu/complex | `mul` | c64 | 4 | `8388608` | 11.038 ± 2.922 | - | 10.781 ± 1.255 | 11.174 ± 0.736 | 10.476 ± 1.785 | 8.433 ± 3.669 | 10.941 ± 0.904 |
-| cpu/complex | `norm_fro` | c64 | 1 | `2048x1536` | 1.324 ± 0.053 | - | 8.556 ± 0.484 | 7.159 ± 0.749 | 5.255 ± 1.896 | 9.349 ± 0.869 | - |
-| cpu/complex | `norm_fro` | c64 | 4 | `2048x1536` | 1.150 ± 0.224 | - | 8.584 ± 2.351 | 4.463 ± 0.471 | 6.393 ± 2.004 | 12.014 ± 37.759 | - |
-| cpu/complex | `qr` | c64 | 1 | `256x256` | 10.338 ± 0.401 | - | 13.078 ± 6.840 | 8.508 ± 2.472 | 9.005 ± 2.998 | 14.132 ± 4.501 | - |
-| cpu/complex | `qr` | c64 | 4 | `256x256` | 8.416 ± 1.721 | - | 7.677 ± 2.598 | 7.972 ± 0.504 | 7.179 ± 0.615 | 330.437 ± 116.443 | - |
-| cpu/complex | `solve` | c64 | 1 | `384x384,rhs=8` | 6.448 ± 2.637 | - | 6.604 ± 0.238 | 6.168 ± 2.109 | 3.383 ± 2.404 | 10.963 ± 4.276 | - |
-| cpu/complex | `solve` | c64 | 4 | `384x384,rhs=8` | 6.474 ± 2.398 | - | 6.528 ± 2.478 | 6.403 ± 0.422 | 2.586 ± 0.104 | 159.443 ± 13.011 | - |
-| cpu/complex | `svd` | c64 | 1 | `160x160` | 8.964 ± 0.744 | - | 8.872 ± 0.568 | 9.337 ± 1.481 | 7.344 ± 0.372 | 7.334 ± 0.734 | - |
-| cpu/complex | `svd` | c64 | 4 | `160x160` | 8.441 ± 0.591 | - | 9.342 ± 0.895 | 7.769 ± 0.586 | 6.638 ± 0.167 | 623.095 ± 40.898 | - |
-| cpu/complex | `tensordot` | c64 | 1 | `640x640` | 74.859 ± 5.719 | - | 73.841 ± 4.870 | 12.297 ± 1.536 | 66.436 ± 15.721 | 76.069 ± 12.241 | - |
-| cpu/complex | `tensordot` | c64 | 4 | `640x640` | 27.574 ± 5.197 | - | 27.161 ± 7.224 | 11.215 ± 2.284 | 29.115 ± 8.696 | 44.058 ± 12.132 | - |
-| cpu/einsum_concrete | `einsum_ij_jk_ik` | f64 | 1 | `1024x1024` | 51.098 ± 3.342 | - | unsupported | 12.864 ± 6.298 | 89.386 ± 24.494 | - | - |
-| cpu/einsum_concrete | `einsum_ij_jk_ik` | f64 | 4 | `1024x1024` | 36.950 ± 16.539 | - | unsupported | 12.847 ± 5.271 | 23.184 ± 2.849 | - | - |
-| cpu/elementwise_reduction | `abs` | f64 | 1 | `33554432` | 14.227 ± 4.463 | - | 20.679 ± 8.496 | 9.977 ± 0.445 | 18.171 ± 7.575 | 23.285 ± 17.013 | 25.292 ± 3.317 |
-| cpu/elementwise_reduction | `abs` | f64 | 4 | `33554432` | 15.327 ± 1.290 | - | 19.098 ± 2.150 | 10.029 ± 1.873 | 15.135 ± 2.642 | 12.028 ± 0.609 | 11.973 ± 0.486 |
-| cpu/elementwise_reduction | `add` | f64 | 1 | `33554432` | 19.063 ± 0.451 | - | 22.019 ± 2.703 | 21.865 ± 5.179 | 30.926 ± 6.906 | 33.936 ± 27.429 | 26.002 ± 9.458 |
-| cpu/elementwise_reduction | `add` | f64 | 4 | `33554432` | 20.285 ± 3.110 | - | 23.802 ± 2.759 | 18.256 ± 1.513 | 28.155 ± 4.108 | 25.667 ± 30.950 | 17.814 ± 1.625 |
-| cpu/elementwise_reduction | `chain_log1p_exp_mul` | f64 | 1 | `4194304` | 25.657 ± 3.461 | - | 36.897 ± 0.367 | 50.348 ± 18.064 | 49.502 ± 21.144 | 61.627 ± 8.524 | 59.546 ± 4.421 |
-| cpu/elementwise_reduction | `chain_log1p_exp_mul` | f64 | 4 | `4194304` | 18.583 ± 5.680 | - | 22.686 ± 9.377 | 22.437 ± 5.255 | 21.809 ± 6.001 | 73.654 ± 14.581 | 38.634 ± 12.668 |
-| cpu/elementwise_reduction | `clamp` | f64 | 1 | `8388608` | 7.823 ± 1.320 | - | 7.305 ± 0.304 | 6.664 ± 0.845 | 10.243 ± 1.041 | 6.672 ± 0.623 | 11.172 ± 5.313 |
-| cpu/elementwise_reduction | `clamp` | f64 | 4 | `8388608` | 7.768 ± 0.928 | - | 7.895 ± 1.758 | 6.945 ± 0.776 | 8.873 ± 1.830 | 6.974 ± 1.196 | 7.155 ± 1.126 |
-| cpu/elementwise_reduction | `compare_lt` | f64 | 1 | `33554432` | 19.036 ± 6.901 | - | 17.033 ± 3.706 | 14.820 ± 1.394 | 18.909 ± 4.066 | 17.999 ± 7.628 | - |
-| cpu/elementwise_reduction | `compare_lt` | f64 | 4 | `33554432` | 17.422 ± 3.019 | - | 15.220 ± 2.031 | 12.259 ± 0.508 | 15.297 ± 1.896 | 12.743 ± 1.205 | - |
-| cpu/elementwise_reduction | `cos` | f64 | 1 | `8388608` | 32.119 ± 1.628 | - | 35.475 ± 13.566 | 37.153 ± 11.476 | 34.531 ± 3.850 | 41.934 ± 5.826 | 48.408 ± 6.470 |
-| cpu/elementwise_reduction | `cos` | f64 | 4 | `8388608` | 20.662 ± 4.865 | - | 18.389 ± 6.458 | 18.289 ± 4.187 | 22.383 ± 0.546 | 43.748 ± 4.361 | 27.310 ± 9.194 |
-| cpu/elementwise_reduction | `div` | f64 | 1 | `33554432` | 26.052 ± 7.747 | - | 24.263 ± 7.195 | 16.896 ± 1.844 | 33.804 ± 8.236 | 22.465 ± 4.168 | 25.620 ± 1.857 |
-| cpu/elementwise_reduction | `div` | f64 | 4 | `33554432` | 23.614 ± 2.196 | - | 24.989 ± 1.782 | 19.822 ± 1.583 | 31.569 ± 5.480 | 16.748 ± 1.249 | 18.762 ± 1.813 |
-| cpu/elementwise_reduction | `exp` | f64 | 1 | `8388608` | 17.917 ± 3.450 | - | 17.397 ± 0.843 | 28.048 ± 10.686 | 21.272 ± 2.300 | 35.131 ± 5.486 | 44.920 ± 7.277 |
-| cpu/elementwise_reduction | `exp` | f64 | 4 | `8388608` | 17.097 ± 11.417 | - | 16.238 ± 6.050 | 13.683 ± 4.006 | 18.856 ± 4.953 | 38.073 ± 2.735 | 20.746 ± 2.761 |
-| cpu/elementwise_reduction | `expm1` | f64 | 1 | `4194304` | 30.048 ± 2.588 | - | 31.921 ± 3.510 | 33.492 ± 5.205 | 18.968 ± 3.037 | 27.807 ± 2.054 | 35.039 ± 9.722 |
-| cpu/elementwise_reduction | `expm1` | f64 | 4 | `4194304` | 12.473 ± 5.647 | - | 14.754 ± 2.750 | 15.768 ± 4.623 | 10.287 ± 4.948 | 41.385 ± 7.266 | 23.075 ± 18.233 |
-| cpu/elementwise_reduction | `log` | f64 | 1 | `8388608` | 34.166 ± 3.783 | - | 33.304 ± 3.772 | 48.963 ± 12.758 | 32.674 ± 3.074 | 57.675 ± 17.789 | 53.100 ± 8.662 |
-| cpu/elementwise_reduction | `log` | f64 | 4 | `8388608` | 24.210 ± 6.768 | - | 21.219 ± 4.818 | 14.927 ± 2.098 | 19.951 ± 5.392 | 65.252 ± 17.049 | 32.699 ± 13.682 |
-| cpu/elementwise_reduction | `log1p` | f64 | 1 | `4194304` | 18.288 ± 2.156 | - | 17.706 ± 0.765 | 40.456 ± 10.733 | 18.971 ± 0.976 | 29.569 ± 9.197 | 39.227 ± 8.170 |
-| cpu/elementwise_reduction | `log1p` | f64 | 4 | `4194304` | 8.977 ± 0.107 | - | 8.612 ± 1.951 | 11.573 ± 3.342 | 10.712 ± 4.896 | 37.422 ± 22.679 | 20.841 ± 2.359 |
-| cpu/elementwise_reduction | `masked_log_softmax_axis1` | f64 | 1 | `1024x64` | 0.238 ± 0.013 | 0.259 ± 0.037 | unsupported | unsupported | 0.329 ± 0.055 | - | - |
-| cpu/elementwise_reduction | `masked_log_softmax_axis1` | f64 | 4 | `1024x64` | 0.433 ± 0.285 | 0.470 ± 0.224 | unsupported | unsupported | 0.364 ± 0.141 | - | - |
-| cpu/elementwise_reduction | `maximum` | f64 | 1 | `33554432` | 27.935 ± 8.546 | - | 22.916 ± 3.333 | 15.793 ± 2.503 | 25.764 ± 2.022 | 30.971 ± 22.469 | 27.677 ± 4.236 |
-| cpu/elementwise_reduction | `maximum` | f64 | 4 | `33554432` | 25.729 ± 8.034 | - | 22.084 ± 3.982 | 16.784 ± 1.579 | 31.485 ± 4.891 | 16.463 ± 0.680 | 19.906 ± 2.298 |
-| cpu/elementwise_reduction | `minimum` | f64 | 1 | `33554432` | 20.995 ± 3.738 | - | 21.983 ± 4.703 | 17.579 ± 1.022 | 30.784 ± 1.862 | 23.152 ± 1.755 | 23.759 ± 7.130 |
-| cpu/elementwise_reduction | `minimum` | f64 | 4 | `33554432` | 28.341 ± 2.136 | - | 31.931 ± 5.900 | 20.639 ± 1.318 | 30.360 ± 2.203 | 17.253 ± 3.095 | 15.918 ± 2.372 |
-| cpu/elementwise_reduction | `mul` | f64 | 1 | `33554432` | 30.593 ± 10.756 | - | 27.841 ± 15.059 | 18.124 ± 1.963 | 31.444 ± 4.905 | 24.294 ± 10.137 | 26.016 ± 2.904 |
-| cpu/elementwise_reduction | `mul` | f64 | 4 | `33554432` | 23.978 ± 4.841 | - | 22.032 ± 3.667 | 16.899 ± 2.930 | 31.917 ± 6.997 | 16.920 ± 2.628 | 16.200 ± 0.653 |
-| cpu/elementwise_reduction | `neg` | f64 | 1 | `33554432` | 14.666 ± 5.823 | - | 19.589 ± 5.809 | 13.526 ± 5.544 | 22.941 ± 6.791 | 15.171 ± 7.391 | 16.697 ± 2.471 |
-| cpu/elementwise_reduction | `neg` | f64 | 4 | `33554432` | 17.764 ± 5.729 | - | 12.138 ± 1.935 | 10.093 ± 0.895 | 16.637 ± 5.557 | 12.240 ± 0.560 | 12.136 ± 0.666 |
-| cpu/elementwise_reduction | `pow` | f64 | 1 | `4194304` | 36.714 ± 1.608 | - | 36.784 ± 3.997 | 83.164 ± 4.520 | 47.756 ± 4.512 | 105.299 ± 28.764 | 84.537 ± 9.536 |
-| cpu/elementwise_reduction | `pow` | f64 | 4 | `4194304` | 22.751 ± 4.101 | - | 18.665 ± 0.929 | 31.564 ± 9.380 | 24.471 ± 4.879 | 145.782 ± 54.551 | 55.027 ± 14.273 |
-| cpu/elementwise_reduction | `reduce_max_all` | f64 | 1 | `8192x4096` | 7.214 ± 0.318 | - | 7.727 ± 0.247 | 18.036 ± 4.024 | 24.630 ± 2.134 | 7.003 ± 1.740 | - |
-| cpu/elementwise_reduction | `reduce_max_all` | f64 | 4 | `8192x4096` | 7.322 ± 1.838 | - | 7.692 ± 1.280 | 6.492 ± 0.368 | 12.608 ± 4.115 | 10.520 ± 3.787 | - |
-| cpu/elementwise_reduction | `reduce_max_axis0` | f64 | 1 | `2048x2048` | 0.871 ± 0.044 | - | 0.887 ± 0.091 | 26.127 ± 3.605 | 2.883 ± 0.736 | 1.165 ± 0.594 | - |
-| cpu/elementwise_reduction | `reduce_max_axis0` | f64 | 4 | `2048x2048` | 0.873 ± 1.096 | - | 1.209 ± 0.437 | 12.021 ± 2.396 | 3.048 ± 1.255 | 0.934 ± 0.135 | - |
-| cpu/elementwise_reduction | `reduce_max_axis1` | f64 | 1 | `2048x2048` | 0.868 ± 0.041 | - | 0.940 ± 0.143 | 1.742 ± 0.144 | 1.099 ± 0.123 | 2.368 ± 0.919 | - |
-| cpu/elementwise_reduction | `reduce_max_axis1` | f64 | 4 | `2048x2048` | 2.355 ± 0.487 | - | 2.676 ± 2.108 | 1.127 ± 0.166 | 1.882 ± 0.506 | 1.076 ± 0.234 | - |
-| cpu/elementwise_reduction | `reduce_min_all` | f64 | 1 | `8192x4096` | 7.013 ± 0.365 | - | 6.960 ± 0.238 | 14.692 ± 3.141 | 27.223 ± 2.772 | 7.602 ± 1.399 | - |
-| cpu/elementwise_reduction | `reduce_min_all` | f64 | 4 | `8192x4096` | 8.551 ± 5.313 | - | 11.741 ± 4.566 | 6.807 ± 0.473 | 14.035 ± 3.891 | 9.401 ± 5.367 | - |
-| cpu/elementwise_reduction | `reduce_min_axis0` | f64 | 1 | `2048x2048` | 0.899 ± 0.043 | - | 0.884 ± 0.042 | 22.472 ± 4.733 | 3.813 ± 1.418 | 0.958 ± 0.185 | - |
-| cpu/elementwise_reduction | `reduce_min_axis0` | f64 | 4 | `2048x2048` | 1.164 ± 0.550 | - | 1.672 ± 0.254 | 13.260 ± 2.113 | 2.786 ± 2.321 | 0.841 ± 0.107 | - |
-| cpu/elementwise_reduction | `reduce_min_axis1` | f64 | 1 | `4096x4096` | 3.568 ± 0.192 | - | 3.479 ± 0.377 | 7.341 ± 1.060 | 3.410 ± 0.313 | 5.005 ± 1.898 | - |
-| cpu/elementwise_reduction | `reduce_min_axis1` | f64 | 4 | `4096x4096` | 9.677 ± 2.224 | - | 9.425 ± 3.560 | 3.782 ± 0.761 | 4.181 ± 0.974 | 4.121 ± 1.126 | - |
-| cpu/elementwise_reduction | `reduce_prod_all` | f64 | 1 | `8192x4096` | 7.006 ± 0.151 | - | 8.857 ± 0.184 | 8.049 ± 3.028 | 45.491 ± 2.814 | 8.649 ± 4.152 | - |
-| cpu/elementwise_reduction | `reduce_prod_all` | f64 | 4 | `8192x4096` | 9.001 ± 4.886 | - | 8.388 ± 1.766 | 6.243 ± 0.207 | 24.434 ± 5.639 | 8.825 ± 4.873 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis0` | f64 | 1 | `2048x2048` | 0.764 ± 0.076 | - | 0.797 ± 0.094 | 5.274 ± 0.515 | 2.601 ± 0.069 | 1.091 ± 0.559 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis0` | f64 | 4 | `2048x2048` | 0.915 ± 0.092 | - | 0.982 ± 0.710 | 3.059 ± 0.504 | 5.816 ± 5.186 | 0.835 ± 0.086 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis1` | f64 | 1 | `2048x2048` | 0.761 ± 0.029 | - | 0.869 ± 0.050 | 0.861 ± 0.206 | 1.124 ± 0.042 | 0.928 ± 0.220 | - |
-| cpu/elementwise_reduction | `reduce_prod_axis1` | f64 | 4 | `2048x2048` | 2.178 ± 0.667 | - | 2.644 ± 0.514 | 0.862 ± 0.102 | 1.862 ± 0.582 | 0.910 ± 0.116 | - |
-| cpu/elementwise_reduction | `reduce_sum_all` | f64 | 1 | `8192x4096` | 6.761 ± 0.628 | - | 6.537 ± 0.452 | 14.020 ± 5.223 | 34.842 ± 3.900 | 7.309 ± 0.281 | - |
-| cpu/elementwise_reduction | `reduce_sum_all` | f64 | 4 | `8192x4096` | 7.548 ± 2.331 | - | 6.477 ± 1.535 | 6.328 ± 0.421 | 18.052 ± 2.738 | 7.516 ± 4.087 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis0` | f64 | 1 | `2048x2048` | 0.670 ± 0.044 | - | 0.683 ± 0.026 | 6.505 ± 4.668 | 2.348 ± 0.118 | 1.048 ± 1.057 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis0` | f64 | 4 | `2048x2048` | 1.199 ± 0.501 | - | 1.548 ± 0.293 | 3.738 ± 1.743 | 2.940 ± 1.179 | 1.087 ± 0.122 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis1` | f64 | 1 | `2048x2048` | 0.875 ± 0.049 | - | 0.777 ± 0.040 | 0.905 ± 0.119 | 0.980 ± 0.027 | 1.409 ± 1.177 | - |
-| cpu/elementwise_reduction | `reduce_sum_axis1` | f64 | 4 | `2048x2048` | 3.376 ± 0.447 | - | 2.661 ± 0.473 | 0.804 ± 0.048 | 1.469 ± 0.569 | 0.906 ± 0.050 | - |
-| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | f64 | 1 | `2048x2048` | 0.671 ± 0.109 | 0.741 ± 0.048 | unsupported | unsupported | unsupported | - | - |
-| cpu/elementwise_reduction | `reduce_sum_squares_axis0` | f64 | 4 | `2048x2048` | 1.077 ± 0.210 | 1.647 ± 1.120 | unsupported | unsupported | unsupported | - | - |
-| cpu/elementwise_reduction | `rem` | f64 | 1 | `8388608` | 39.731 ± 7.761 | - | 28.285 ± 2.575 | 36.946 ± 1.720 | 41.162 ± 4.407 | 89.527 ± 39.970 | 40.417 ± 14.361 |
-| cpu/elementwise_reduction | `rem` | f64 | 4 | `8388608` | 14.640 ± 2.269 | - | 16.245 ± 1.826 | 13.581 ± 2.259 | 30.124 ± 3.935 | 33.270 ± 10.318 | 16.715 ± 3.814 |
-| cpu/elementwise_reduction | `rsqrt` | f64 | 1 | `33554432` | 20.358 ± 2.318 | - | 22.506 ± 4.133 | 24.175 ± 5.516 | 42.650 ± 13.146 | 50.233 ± 1.934 | 50.791 ± 88.654 |
-| cpu/elementwise_reduction | `rsqrt` | f64 | 4 | `33554432` | 15.675 ± 3.310 | - | 12.953 ± 0.858 | 13.416 ± 2.237 | 21.764 ± 1.387 | 44.891 ± 1.326 | 17.702 ± 4.951 |
-| cpu/elementwise_reduction | `select` | f64 | 1 | `33554432` | 27.319 ± 1.209 | - | 30.034 ± 2.130 | 16.422 ± 1.035 | 30.687 ± 7.692 | 97.144 ± 292.294 | - |
-| cpu/elementwise_reduction | `select` | f64 | 4 | `33554432` | 26.027 ± 2.445 | - | 25.444 ± 0.876 | 21.300 ± 2.008 | 25.546 ± 0.643 | 23.751 ± 2.026 | - |
-| cpu/elementwise_reduction | `sign` | f64 | 1 | `33554432` | 12.199 ± 8.898 | - | 13.438 ± 4.731 | 13.904 ± 4.259 | 22.836 ± 17.864 | 69.373 ± 104.873 | 22.950 ± 6.449 |
-| cpu/elementwise_reduction | `sign` | f64 | 4 | `33554432` | 20.127 ± 5.772 | - | 16.436 ± 2.835 | 10.121 ± 0.878 | 17.630 ± 5.432 | 10.852 ± 1.197 | 10.506 ± 1.464 |
-| cpu/elementwise_reduction | `sin` | f64 | 1 | `8388608` | 25.447 ± 3.830 | - | 24.777 ± 2.010 | 40.044 ± 9.484 | 30.181 ± 4.115 | 34.384 ± 7.466 | 33.069 ± 1.355 |
-| cpu/elementwise_reduction | `sin` | f64 | 4 | `8388608` | 17.376 ± 4.045 | - | 17.761 ± 6.387 | 11.536 ± 0.191 | 21.235 ± 5.142 | 40.340 ± 13.949 | 19.007 ± 4.574 |
-| cpu/elementwise_reduction | `sqrt` | f64 | 1 | `33554432` | 18.888 ± 3.727 | - | 15.893 ± 9.527 | 16.377 ± 2.969 | 22.187 ± 2.776 | 35.594 ± 12.406 | 41.196 ± 34.356 |
-| cpu/elementwise_reduction | `sqrt` | f64 | 4 | `33554432` | 14.056 ± 1.234 | - | 14.424 ± 4.340 | 14.236 ± 2.465 | 17.113 ± 5.129 | 25.256 ± 0.536 | 11.403 ± 8.310 |
-| cpu/elementwise_reduction | `sub` | f64 | 1 | `33554432` | 19.855 ± 3.137 | - | 27.308 ± 5.140 | 20.933 ± 3.579 | 26.450 ± 5.480 | 26.108 ± 46.980 | 21.772 ± 5.108 |
-| cpu/elementwise_reduction | `sub` | f64 | 4 | `33554432` | 27.374 ± 5.268 | - | 21.912 ± 4.207 | 17.687 ± 1.672 | 30.051 ± 10.670 | 17.314 ± 0.523 | 16.788 ± 0.408 |
-| cpu/elementwise_reduction | `tanh` | f64 | 1 | `8388608` | 79.884 ± 14.000 | - | 95.264 ± 17.779 | 78.862 ± 36.405 | 16.304 ± 6.102 | 56.209 ± 6.376 | 59.692 ± 9.640 |
-| cpu/elementwise_reduction | `tanh` | f64 | 4 | `8388608` | 33.423 ± 4.869 | - | 38.068 ± 10.669 | 45.062 ± 10.157 | 9.237 ± 5.305 | 52.988 ± 11.781 | 26.257 ± 7.030 |
-| cpu/elementwise_reduction | `where_select` | f64 | 1 | `33554432` | 30.291 ± 1.611 | 27.553 ± 2.920 | unsupported | 20.605 ± 4.226 | 25.822 ± 6.842 | - | - |
-| cpu/elementwise_reduction | `where_select` | f64 | 4 | `33554432` | 26.699 ± 1.310 | 26.285 ± 1.380 | unsupported | 21.235 ± 1.779 | 28.078 ± 5.463 | - | - |
-| cpu/indexing_layout | `concatenate` | f64 | 1 | `1048576+1048576` | 0.828 ± 0.064 | - | 0.735 ± 0.039 | 1.256 ± 0.382 | 0.827 ± 0.054 | 1.009 ± 0.190 | - |
-| cpu/indexing_layout | `concatenate` | f64 | 4 | `1048576+1048576` | 1.425 ± 0.483 | - | 1.511 ± 0.434 | 0.992 ± 0.048 | 0.711 ± 0.085 | 0.840 ± 0.059 | - |
-| cpu/indexing_layout | `dynamic_slice` | f64 | 1 | `4194304 -> 2097152` | 0.703 ± 0.040 | - | 0.713 ± 0.033 | 1.154 ± 1.724 | 1.211 ± 0.828 | 0.956 ± 0.140 | - |
-| cpu/indexing_layout | `dynamic_slice` | f64 | 4 | `4194304 -> 2097152` | 0.895 ± 0.245 | - | 1.040 ± 0.338 | 1.052 ± 0.186 | 0.968 ± 0.102 | 1.140 ± 0.598 | - |
-| cpu/indexing_layout | `dynamic_update_slice` | f64 | 1 | `2097152` | 1.019 ± 0.070 | - | unsupported | 1.550 ± 0.274 | 1.392 ± 0.117 | 1.591 ± 6.367 | - |
-| cpu/indexing_layout | `dynamic_update_slice` | f64 | 4 | `2097152` | 1.668 ± 0.974 | - | unsupported | 1.502 ± 0.213 | 1.320 ± 0.229 | 1.359 ± 3.323 | - |
-| cpu/indexing_layout | `gather` | f64 | 1 | `262144` | 0.352 ± 0.010 | - | 0.399 ± 0.016 | 0.339 ± 0.041 | 0.367 ± 0.086 | 1.239 ± 0.292 | - |
-| cpu/indexing_layout | `gather` | f64 | 4 | `262144` | 0.966 ± 0.719 | - | 1.072 ± 0.869 | 0.291 ± 0.007 | 0.210 ± 0.046 | 1.084 ± 0.049 | - |
-| cpu/indexing_layout | `pad` | f64 | 1 | `2097152` | 0.699 ± 0.053 | - | 0.748 ± 0.047 | 1.186 ± 0.254 | 0.851 ± 0.046 | - | - |
-| cpu/indexing_layout | `pad` | f64 | 4 | `2097152` | 1.094 ± 0.541 | - | 1.148 ± 0.348 | 1.173 ± 0.301 | 1.650 ± 0.109 | - | - |
-| cpu/indexing_layout | `reverse` | f64 | 1 | `2097152` | 0.768 ± 0.050 | - | 0.818 ± 0.069 | 2.097 ± 0.419 | 0.758 ± 0.032 | 1.770 ± 5.642 | - |
-| cpu/indexing_layout | `reverse` | f64 | 4 | `2097152` | 1.174 ± 0.305 | - | 1.654 ± 0.648 | 1.048 ± 0.062 | 0.901 ± 0.023 | 1.462 ± 3.675 | - |
-| cpu/indexing_layout | `scatter` | f64 | 1 | `262144` | 0.548 ± 0.007 | - | 0.645 ± 0.057 | 0.671 ± 0.489 | 0.457 ± 0.121 | 1.402 ± 1.278 | - |
-| cpu/indexing_layout | `scatter` | f64 | 4 | `262144` | 1.843 ± 2.117 | - | 1.452 ± 1.206 | 0.516 ± 0.030 | 0.446 ± 0.072 | 0.342 ± 0.835 | - |
-| cpu/indexing_layout | `slice` | f64 | 1 | `4194304 -> 2096128` | 1.280 ± 0.180 | - | 0.001 ± 0.000 | 1.730 ± 0.227 | 1.551 ± 0.228 | 2.052 ± 12.165 | - |
-| cpu/indexing_layout | `slice` | f64 | 4 | `4194304 -> 2096128` | 1.447 ± 0.256 | - | 0.001 ± 0.000 | 1.546 ± 0.068 | 1.490 ± 0.467 | 1.536 ± 0.708 | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1024x2x2` | 0.130 ± 0.004 | - | 0.133 ± 0.005 | 0.119 ± 0.006 | 0.086 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1024x4x4` | 0.216 ± 0.001 | - | 0.218 ± 0.101 | 0.188 ± 0.353 | 0.229 ± 0.112 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1024x8x8` | 0.231 ± 0.028 | - | 0.522 ± 0.260 | 0.431 ± 0.209 | 0.426 ± 0.144 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1x128x128` | 0.148 ± 0.103 | - | 0.154 ± 0.005 | 0.040 ± 0.002 | 0.080 ± 0.014 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.005 ± 0.000 | 0.004 ± 0.000 | 0.023 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1x32x32` | 0.004 ± 0.000 | - | 0.004 ± 0.001 | 0.006 ± 0.016 | 0.049 ± 0.031 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | 0.006 ± 0.000 | 0.004 ± 0.000 | 0.025 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `1x8x8` | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.010 ± 0.003 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.006 ± 0.001 | 0.004 ± 0.000 | 0.023 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `3x4x4` | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.004 ± 0.000 | 0.010 ± 0.019 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `3x8x8` | 0.003 ± 0.000 | - | 0.007 ± 0.000 | 0.012 ± 0.007 | 0.010 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.006 ± 0.000 | 0.004 ± 0.000 | 0.025 ± 0.000 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `4x4x4` | 0.003 ± 0.000 | - | 0.007 ± 0.001 | 0.004 ± 0.000 | 0.011 ± 0.007 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `4x8x8` | 0.004 ± 0.000 | - | 0.007 ± 0.000 | 0.011 ± 0.000 | 0.054 ± 0.077 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `8x128x128` | 0.841 ± 0.364 | - | 0.692 ± 0.689 | 0.261 ± 0.006 | 0.503 ± 0.601 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.004 ± 0.000 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `8x32x32` | 0.019 ± 0.003 | - | 0.020 ± 0.000 | 0.038 ± 0.016 | 0.058 ± 0.122 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `8x4x4` | 0.004 ± 0.000 | - | 0.007 ± 0.001 | 0.012 ± 0.006 | 0.009 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 1 | `8x8x8` | 0.006 ± 0.000 | - | 0.009 ± 0.000 | 0.013 ± 0.000 | 0.068 ± 0.052 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1024x2x2` | 0.127 ± 0.076 | - | 0.130 ± 0.003 | 0.211 ± 0.079 | 0.137 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1024x4x4` | 0.100 ± 0.009 | - | 0.107 ± 0.010 | 0.264 ± 0.098 | 0.230 ± 0.118 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1024x8x8` | 0.247 ± 0.027 | - | 0.248 ± 0.039 | 0.375 ± 0.095 | 0.245 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1x128x128` | 0.149 ± 0.002 | - | 0.056 ± 0.007 | 0.077 ± 0.022 | 0.188 ± 0.261 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | 0.150 ± 0.014 | 0.009 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1x32x32` | 0.004 ± 0.000 | - | 0.012 ± 0.000 | 0.023 ± 0.128 | 0.070 ± 0.020 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1x4x4` | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.020 ± 0.009 | 0.008 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `1x8x8` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | 0.039 ± 0.009 | 0.023 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `3x2x2` | 0.001 ± 0.000 | - | 0.006 ± 0.000 | 0.020 ± 0.025 | 0.008 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `3x4x4` | 0.001 ± 0.000 | - | 0.002 ± 0.001 | 0.040 ± 0.070 | 0.008 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `3x8x8` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.069 ± 0.046 | 0.009 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `4x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | 0.048 ± 0.061 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `4x4x4` | 0.002 ± 0.000 | - | 0.006 ± 0.000 | 0.023 ± 0.012 | 0.008 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `4x8x8` | 0.002 ± 0.000 | - | 0.008 ± 0.000 | 0.041 ± 0.021 | 0.007 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `8x128x128` | 0.370 ± 0.082 | - | 0.397 ± 0.059 | 0.327 ± 0.122 | 0.540 ± 0.205 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `8x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | 0.029 ± 0.016 | 0.009 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `8x32x32` | 0.020 ± 0.005 | - | 0.020 ± 0.003 | 0.059 ± 0.012 | 0.130 ± 0.033 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `8x4x4` | 0.004 ± 0.000 | - | 0.007 ± 0.000 | 0.021 ± 0.007 | 0.009 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_cholesky` | f64 | 4 | `8x8x8` | 0.003 ± 0.000 | - | 0.005 ± 0.001 | 0.032 ± 0.040 | 0.009 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1024x2x2` | 0.319 ± 0.017 | - | 0.349 ± 0.064 | 0.432 ± 0.049 | 0.896 ± 0.129 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1024x4x4` | 2.522 ± 0.948 | - | 1.823 ± 0.664 | 1.860 ± 0.176 | 2.748 ± 0.846 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1024x8x8` | 6.606 ± 2.336 | - | 6.425 ± 3.785 | 6.843 ± 1.855 | 11.125 ± 9.889 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1x128x128` | 3.342 ± 1.908 | - | 3.253 ± 2.621 | 4.179 ± 1.622 | 4.713 ± 2.472 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.003 | 0.005 ± 0.001 | 0.040 ± 0.097 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1x32x32` | 0.099 ± 0.029 | - | 0.105 ± 0.055 | 0.093 ± 0.002 | 0.435 ± 0.240 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1x4x4` | 0.003 ± 0.001 | - | 0.005 ± 0.001 | 0.006 ± 0.000 | 0.014 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `1x8x8` | 0.006 ± 0.000 | - | 0.009 ± 0.047 | 0.011 ± 0.000 | 0.019 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `3x2x2` | 0.002 ± 0.004 | - | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.015 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `3x4x4` | 0.007 ± 0.000 | - | 0.008 ± 0.002 | 0.009 ± 0.000 | 0.017 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `3x8x8` | 0.016 ± 0.004 | - | 0.020 ± 0.004 | 0.023 ± 0.001 | 0.082 ± 0.089 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `4x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.014 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `4x4x4` | 0.007 ± 0.000 | - | 0.008 ± 0.000 | 0.011 ± 0.000 | 0.019 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `4x8x8` | 0.020 ± 0.004 | - | 0.024 ± 0.005 | 0.029 ± 0.004 | 0.060 ± 0.010 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `8x128x128` | 26.030 ± 0.731 | - | 25.081 ± 6.808 | 27.448 ± 2.997 | 33.566 ± 7.263 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `8x2x2` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.008 ± 0.000 | 0.018 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `8x32x32` | 0.860 ± 0.340 | - | 0.901 ± 0.527 | 0.728 ± 0.017 | 0.894 ± 0.073 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `8x4x4` | 0.014 ± 0.003 | - | 0.014 ± 0.000 | 0.017 ± 0.000 | 0.026 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 1 | `8x8x8` | 0.042 ± 0.007 | - | 0.097 ± 0.006 | 0.054 ± 0.001 | 0.107 ± 0.158 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1024x2x2` | 0.331 ± 0.022 | - | 0.334 ± 0.334 | 0.437 ± 0.019 | 1.048 ± 0.229 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1024x4x4` | 0.919 ± 0.225 | - | 1.253 ± 0.772 | 1.834 ± 0.606 | 1.242 ± 0.379 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1024x8x8` | 3.104 ± 0.999 | - | 3.379 ± 2.087 | 7.225 ± 0.320 | 5.940 ± 4.022 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1x128x128` | 2.704 ± 0.180 | - | 2.724 ± 0.147 | 3.560 ± 0.064 | 3.743 ± 0.466 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1x2x2` | 0.005 ± 0.000 | - | 0.003 ± 0.000 | 0.007 ± 0.000 | 0.011 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1x32x32` | 0.214 ± 0.121 | - | 0.096 ± 0.020 | 0.106 ± 0.017 | 0.376 ± 0.079 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1x4x4` | 0.004 ± 0.000 | - | 0.012 ± 0.000 | 0.006 ± 0.000 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `1x8x8` | 0.006 ± 0.000 | - | 0.007 ± 0.000 | 0.013 ± 0.003 | 0.017 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `3x2x2` | 0.006 ± 0.000 | - | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.016 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `3x4x4` | 0.006 ± 0.000 | - | 0.007 ± 0.000 | 0.010 ± 0.000 | 0.017 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `3x8x8` | 0.016 ± 0.004 | - | 0.017 ± 0.004 | 0.023 ± 0.001 | 0.102 ± 0.015 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `4x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.001 | 0.007 ± 0.000 | 0.035 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `4x4x4` | 0.007 ± 0.000 | - | 0.008 ± 0.000 | 0.012 ± 0.003 | 0.018 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `4x8x8` | 0.020 ± 0.000 | - | 0.021 ± 0.005 | 0.029 ± 0.006 | 0.126 ± 0.032 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `8x128x128` | 12.903 ± 1.543 | - | 15.163 ± 2.608 | 27.367 ± 0.925 | 15.879 ± 1.618 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `8x2x2` | 0.010 ± 0.000 | - | 0.014 ± 0.000 | 0.010 ± 0.002 | 0.016 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `8x32x32` | 0.503 ± 0.081 | - | 0.514 ± 0.053 | 0.847 ± 0.459 | 0.927 ± 0.699 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `8x4x4` | 0.013 ± 0.002 | - | 0.014 ± 0.003 | 0.022 ± 0.005 | 0.027 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | c64 | 4 | `8x8x8` | 0.039 ± 0.003 | - | 0.096 ± 0.001 | 0.058 ± 0.008 | 0.077 ± 0.022 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1024x2x2` | 0.318 ± 0.029 | - | 0.313 ± 0.036 | 0.304 ± 0.181 | 0.627 ± 0.097 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1024x4x4` | 2.334 ± 0.736 | - | 1.449 ± 0.515 | 1.426 ± 0.203 | 1.991 ± 0.259 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1024x8x8` | 5.025 ± 1.236 | - | 6.197 ± 1.750 | 5.338 ± 0.554 | 6.476 ± 2.160 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1x128x128` | 1.597 ± 0.059 | - | 2.120 ± 0.871 | 1.005 ± 0.068 | 1.534 ± 1.272 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1x2x2` | 0.001 ± 0.000 | - | 0.003 ± 0.000 | 0.004 ± 0.001 | 0.011 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1x32x32` | 0.071 ± 0.002 | - | 0.072 ± 0.006 | 0.071 ± 0.003 | 0.257 ± 0.096 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1x4x4` | 0.003 ± 0.000 | - | 0.003 ± 0.000 | 0.006 ± 0.000 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `1x8x8` | 0.005 ± 0.000 | - | 0.018 ± 0.003 | 0.008 ± 0.000 | 0.048 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.005 ± 0.000 | 0.011 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `3x4x4` | 0.005 ± 0.000 | - | 0.008 ± 0.001 | 0.009 ± 0.002 | 0.015 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `3x8x8` | 0.024 ± 0.015 | - | 0.016 ± 0.004 | 0.018 ± 0.000 | 0.029 ± 0.006 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.005 ± 0.000 | 0.012 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `4x4x4` | 0.006 ± 0.000 | - | 0.007 ± 0.000 | 0.009 ± 0.000 | 0.016 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `4x8x8` | 0.018 ± 0.005 | - | 0.020 ± 0.004 | 0.023 ± 0.000 | 0.036 ± 0.007 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `8x128x128` | 16.336 ± 3.002 | - | 17.169 ± 10.853 | 8.105 ± 0.625 | 11.622 ± 2.993 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `8x2x2` | 0.004 ± 0.001 | - | 0.005 ± 0.000 | 0.006 ± 0.000 | 0.014 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `8x32x32` | 0.620 ± 0.159 | - | 0.712 ± 0.266 | 0.524 ± 0.025 | 0.700 ± 0.047 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `8x4x4` | 0.011 ± 0.000 | - | 0.013 ± 0.003 | 0.014 ± 0.002 | 0.022 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 1 | `8x8x8` | 0.042 ± 0.044 | - | 0.037 ± 0.001 | 0.042 ± 0.004 | 0.097 ± 0.049 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1024x2x2` | 0.318 ± 0.020 | - | 0.309 ± 0.034 | 0.287 ± 0.027 | 0.657 ± 0.055 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1024x4x4` | 1.303 ± 0.025 | - | 1.412 ± 0.510 | 1.474 ± 0.203 | 1.067 ± 0.489 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1024x8x8` | 2.950 ± 1.543 | - | 2.444 ± 0.319 | 5.733 ± 0.571 | 3.397 ± 0.818 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1x128x128` | 1.765 ± 0.164 | - | 1.654 ± 0.070 | 1.085 ± 0.580 | 1.294 ± 0.197 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.006 ± 0.001 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1x32x32` | 0.069 ± 0.001 | - | 0.071 ± 0.009 | 0.072 ± 0.005 | 0.209 ± 0.079 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1x4x4` | 0.003 ± 0.000 | - | 0.005 ± 0.000 | 0.006 ± 0.000 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `1x8x8` | 0.005 ± 0.001 | - | 0.007 ± 0.000 | 0.010 ± 0.002 | 0.018 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.006 ± 0.001 | 0.014 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `3x4x4` | 0.006 ± 0.001 | - | 0.016 ± 0.000 | 0.008 ± 0.002 | 0.018 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `3x8x8` | 0.014 ± 0.000 | - | 0.035 ± 0.001 | 0.021 ± 0.002 | 0.027 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `4x2x2` | 0.003 ± 0.001 | - | 0.010 ± 0.001 | 0.006 ± 0.001 | 0.014 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `4x4x4` | 0.006 ± 0.000 | - | 0.007 ± 0.002 | 0.011 ± 0.003 | 0.020 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `4x8x8` | 0.040 ± 0.000 | - | 0.044 ± 0.025 | 0.024 ± 0.006 | 0.032 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `8x128x128` | 6.995 ± 1.006 | - | 8.594 ± 0.404 | 8.939 ± 0.452 | 5.500 ± 0.653 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `8x2x2` | 0.005 ± 0.000 | - | 0.005 ± 0.000 | 0.006 ± 0.001 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `8x32x32` | 0.424 ± 0.088 | - | 0.385 ± 0.094 | 0.544 ± 0.028 | 0.971 ± 0.023 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `8x4x4` | 0.011 ± 0.003 | - | 0.012 ± 0.000 | 0.015 ± 0.003 | 0.029 ± 0.097 | - | - |
-| cpu/linalg_batch_families | `batched_eigh` | f64 | 4 | `8x8x8` | 0.037 ± 0.006 | - | 0.043 ± 0.005 | 0.051 ± 0.005 | 0.067 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1024x2x2` | 0.295 ± 0.197 | - | 0.229 ± 0.017 | 0.135 ± 0.020 | 0.796 ± 0.077 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1024x4x4` | 1.444 ± 0.436 | - | 2.229 ± 1.001 | 0.817 ± 0.048 | 1.947 ± 1.296 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1024x8x8` | 5.990 ± 0.670 | - | 4.639 ± 1.220 | 2.590 ± 0.155 | 6.930 ± 0.723 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1x128x128` | 1.175 ± 0.119 | - | 1.144 ± 0.166 | 0.509 ± 0.072 | 1.157 ± 0.284 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1x2x2` | 0.005 ± 0.004 | - | 0.002 ± 0.001 | 0.006 ± 0.002 | 0.008 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1x32x32` | 0.048 ± 0.005 | - | 0.055 ± 0.007 | 0.029 ± 0.001 | 0.290 ± 0.050 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | 0.005 ± 0.000 | 0.012 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `1x8x8` | 0.010 ± 0.000 | - | 0.015 ± 0.002 | 0.007 ± 0.000 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `3x2x2` | 0.002 ± 0.002 | - | 0.007 ± 0.005 | 0.005 ± 0.000 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `3x4x4` | 0.004 ± 0.000 | - | 0.006 ± 0.001 | 0.007 ± 0.000 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `3x8x8` | 0.024 ± 0.000 | - | 0.029 ± 0.003 | 0.012 ± 0.000 | 0.072 ± 0.048 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.007 ± 0.005 | 0.005 ± 0.000 | 0.030 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `4x4x4` | 0.005 ± 0.000 | - | 0.007 ± 0.000 | 0.008 ± 0.002 | 0.015 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `4x8x8` | 0.030 ± 0.001 | - | 0.021 ± 0.101 | 0.014 ± 0.000 | 0.030 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `8x128x128` | 8.898 ± 2.161 | - | 7.498 ± 3.169 | 3.905 ± 1.347 | 10.566 ± 2.371 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | 0.011 ± 0.007 | 0.005 ± 0.000 | 0.015 ± 0.014 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `8x32x32` | 0.377 ± 0.010 | - | 0.665 ± 0.198 | 0.200 ± 0.009 | 0.694 ± 0.615 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `8x4x4` | 0.010 ± 0.000 | - | 0.011 ± 0.000 | 0.013 ± 0.001 | 0.022 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 1 | `8x8x8` | 0.030 ± 0.002 | - | 0.044 ± 0.008 | 0.023 ± 0.000 | 0.086 ± 0.014 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1024x2x2` | 0.248 ± 0.348 | - | 0.472 ± 0.447 | 0.140 ± 0.007 | 0.613 ± 0.085 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1024x4x4` | 1.282 ± 0.193 | - | 1.194 ± 0.016 | 0.820 ± 0.185 | 1.001 ± 0.094 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1024x8x8` | 2.131 ± 1.828 | - | 2.190 ± 0.464 | 2.629 ± 0.093 | 2.955 ± 0.140 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1x128x128` | 0.771 ± 0.055 | - | 1.580 ± 0.896 | 0.509 ± 0.022 | 1.143 ± 0.142 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | 0.005 ± 0.001 | 0.008 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1x32x32` | 0.089 ± 0.067 | - | 0.105 ± 0.004 | 0.032 ± 0.002 | 0.154 ± 0.031 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.007 ± 0.001 | 0.010 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `1x8x8` | 0.010 ± 0.000 | - | 0.014 ± 0.000 | 0.009 ± 0.001 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | 0.008 ± 0.000 | 0.007 ± 0.000 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `3x4x4` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.009 ± 0.001 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `3x8x8` | 0.023 ± 0.000 | - | 0.028 ± 0.000 | 0.012 ± 0.003 | 0.029 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `4x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.006 ± 0.000 | 0.010 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `4x4x4` | 0.007 ± 0.001 | - | 0.007 ± 0.000 | 0.010 ± 0.000 | 0.015 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `4x8x8` | 0.030 ± 0.000 | - | 0.035 ± 0.000 | 0.015 ± 0.000 | 0.028 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `8x128x128` | 3.561 ± 0.906 | - | 3.852 ± 3.072 | 4.073 ± 0.132 | 4.636 ± 0.073 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `8x2x2` | 0.003 ± 0.001 | - | 0.004 ± 0.000 | 0.007 ± 0.001 | 0.011 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `8x32x32` | 0.414 ± 0.135 | - | 0.493 ± 0.168 | 0.235 ± 0.008 | 0.353 ± 0.058 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `8x4x4` | 0.010 ± 0.000 | - | 0.013 ± 0.003 | 0.011 ± 0.000 | 0.021 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_eigvalsh` | f64 | 4 | `8x8x8` | 0.058 ± 0.001 | - | 0.062 ± 0.000 | 0.026 ± 0.006 | 0.102 ± 0.019 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1024x2x2` | 0.078 ± 0.019 | - | 0.081 ± 0.009 | 0.150 ± 0.001 | 0.156 ± 0.017 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1024x4x4` | 0.163 ± 0.021 | - | 0.161 ± 0.010 | 0.246 ± 0.034 | 0.305 ± 0.068 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1024x8x8` | 0.588 ± 0.087 | - | 0.498 ± 0.077 | 0.511 ± 0.069 | 0.838 ± 0.624 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1x128x128` | 0.150 ± 0.018 | - | 0.134 ± 0.011 | 0.068 ± 0.001 | 0.134 ± 0.032 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | 0.007 ± 0.001 | 0.012 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1x32x32` | 0.009 ± 0.002 | - | 0.009 ± 0.000 | 0.010 ± 0.001 | 0.049 ± 0.023 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1x4x4` | 0.002 ± 0.001 | - | 0.003 ± 0.000 | 0.006 ± 0.000 | 0.038 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1x64x24` | 0.011 ± 0.001 | - | 0.015 ± 0.003 | 0.014 ± 0.001 | 0.050 ± 0.031 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `1x8x8` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | 0.007 ± 0.000 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.008 ± 0.000 | 0.013 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `3x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.008 ± 0.000 | 0.012 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `3x8x8` | 0.003 ± 0.000 | - | 0.004 ± 0.001 | 0.008 ± 0.000 | 0.042 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.008 ± 0.000 | 0.024 ± 0.055 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `4x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | 0.008 ± 0.000 | 0.012 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `4x8x8` | 0.004 ± 0.001 | - | 0.004 ± 0.000 | 0.009 ± 0.000 | 0.105 ± 0.084 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `8x128x128` | 1.103 ± 0.060 | - | 1.162 ± 0.134 | 0.703 ± 0.183 | 1.001 ± 0.963 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | 0.003 ± 0.000 | 0.008 ± 0.000 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `8x32x32` | 0.061 ± 0.009 | - | 0.059 ± 0.010 | 0.047 ± 0.003 | 0.093 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `8x4x4` | 0.003 ± 0.000 | - | 0.004 ± 0.001 | 0.010 ± 0.015 | 0.059 ± 0.016 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 1 | `8x8x8` | 0.007 ± 0.000 | - | 0.006 ± 0.000 | 0.012 ± 0.002 | 0.027 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1024x2x2` | 0.080 ± 0.006 | - | 0.072 ± 0.010 | 0.487 ± 0.225 | 0.184 ± 0.057 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1024x4x4` | 0.162 ± 0.009 | - | 0.163 ± 0.002 | 0.312 ± 0.076 | 0.237 ± 0.024 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1024x8x8` | 0.475 ± 0.028 | - | 0.504 ± 0.033 | 0.906 ± 0.361 | 0.662 ± 0.076 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1x128x128` | 0.315 ± 0.182 | - | 0.322 ± 0.186 | 0.107 ± 0.228 | 0.174 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.113 ± 0.118 | 0.014 ± 0.014 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1x32x32` | 0.011 ± 0.002 | - | 0.009 ± 0.000 | 0.096 ± 0.099 | 0.090 ± 0.025 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1x4x4` | 0.002 ± 0.000 | - | 0.008 ± 0.000 | 0.152 ± 0.113 | 0.010 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1x64x24` | 0.013 ± 0.002 | - | 0.012 ± 0.002 | 0.028 ± 0.179 | 0.071 ± 0.011 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `1x8x8` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.128 ± 0.128 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | 0.073 ± 0.102 | 0.010 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `3x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.048 ± 0.111 | 0.010 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `3x8x8` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | 0.028 ± 0.008 | 0.010 ± 0.036 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `4x2x2` | 0.002 ± 0.001 | - | 0.009 ± 0.000 | 0.090 ± 0.091 | 0.013 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `4x4x4` | 0.003 ± 0.001 | - | 0.004 ± 0.000 | 0.029 ± 0.009 | 0.013 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `4x8x8` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.023 ± 0.012 | 0.081 ± 0.021 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `8x128x128` | 0.804 ± 0.029 | - | 0.779 ± 0.046 | 1.267 ± 1.093 | 0.822 ± 0.161 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `8x2x2` | 0.007 ± 0.000 | - | 0.004 ± 0.000 | 0.089 ± 0.042 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `8x32x32` | 0.063 ± 0.009 | - | 0.064 ± 0.113 | 0.229 ± 0.115 | 0.280 ± 0.342 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `8x4x4` | 0.003 ± 0.002 | - | 0.004 ± 0.000 | 0.103 ± 0.144 | 0.035 ± 0.025 | - | - |
-| cpu/linalg_batch_families | `batched_lu` | f64 | 4 | `8x8x8` | 0.013 ± 0.001 | - | 0.006 ± 0.001 | 0.034 ± 0.007 | 0.025 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1024x2x2` | 0.206 ± 0.096 | - | 0.173 ± 0.020 | 0.327 ± 0.202 | 0.646 ± 0.286 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1024x4x4` | 0.380 ± 0.012 | - | 0.407 ± 0.016 | 0.556 ± 0.240 | 1.413 ± 0.651 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1024x8x8` | 1.481 ± 0.576 | - | 1.478 ± 0.445 | 2.296 ± 0.953 | 1.903 ± 0.710 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1x128x128` | 0.400 ± 0.072 | - | 0.975 ± 0.590 | 0.362 ± 0.261 | 0.512 ± 0.149 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.007 ± 0.000 | 0.003 ± 0.000 | 0.129 ± 0.153 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1x32x32` | 0.021 ± 0.001 | - | 0.021 ± 0.000 | 0.020 ± 0.004 | 0.061 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1x4x4` | 0.002 ± 0.001 | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.011 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1x64x24` | 0.022 ± 0.001 | - | 0.023 ± 0.000 | 0.017 ± 0.001 | 0.061 ± 0.062 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `1x8x8` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.004 ± 0.000 | 0.015 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `3x2x2` | 0.004 ± 0.000 | - | 0.008 ± 0.001 | 0.005 ± 0.000 | 0.013 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `3x4x4` | 0.002 ± 0.001 | - | 0.003 ± 0.000 | 0.005 ± 0.001 | 0.014 ± 0.083 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `3x8x8` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.008 ± 0.002 | 0.016 ± 0.006 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `4x2x2` | 0.005 ± 0.001 | - | 0.004 ± 0.000 | 0.004 ± 0.000 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `4x4x4` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | 0.005 ± 0.000 | 0.017 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `4x8x8` | 0.005 ± 0.000 | - | 0.006 ± 0.000 | 0.008 ± 0.000 | 0.018 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `8x128x128` | 4.398 ± 3.910 | - | 4.349 ± 0.804 | 3.467 ± 0.568 | 4.322 ± 1.684 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.001 | 0.005 ± 0.000 | 0.015 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `8x32x32` | 0.155 ± 0.013 | - | 0.155 ± 0.025 | 0.151 ± 0.015 | 0.228 ± 0.063 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `8x4x4` | 0.005 ± 0.001 | - | 0.005 ± 0.001 | 0.008 ± 0.002 | 0.014 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 1 | `8x8x8` | 0.009 ± 0.002 | - | 0.010 ± 0.000 | 0.012 ± 0.000 | 0.031 ± 0.009 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1024x2x2` | 0.159 ± 0.013 | - | 0.150 ± 0.001 | 0.396 ± 0.058 | 0.426 ± 0.042 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1024x4x4` | 0.417 ± 0.123 | - | 0.370 ± 0.174 | 1.062 ± 0.241 | 0.744 ± 0.167 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1024x8x8` | 0.853 ± 0.052 | - | 0.839 ± 0.092 | 1.986 ± 0.717 | 1.320 ± 0.022 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1x128x128` | 0.428 ± 0.025 | - | 0.420 ± 0.010 | 0.427 ± 0.141 | 0.402 ± 0.041 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | 0.007 ± 0.000 | 0.014 ± 0.009 | 0.010 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1x32x32` | 0.025 ± 0.002 | - | 0.024 ± 0.004 | 0.045 ± 0.050 | 0.098 ± 0.023 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.014 ± 0.016 | 0.013 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1x64x24` | 0.023 ± 0.003 | - | 0.028 ± 0.005 | 0.050 ± 0.016 | 0.073 ± 0.018 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `1x8x8` | 0.003 ± 0.000 | - | 0.010 ± 0.000 | 0.029 ± 0.017 | 0.014 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.021 ± 0.010 | 0.034 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `3x4x4` | 0.002 ± 0.001 | - | 0.004 ± 0.000 | 0.029 ± 0.043 | 0.014 ± 0.006 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `3x8x8` | 0.005 ± 0.001 | - | 0.005 ± 0.001 | 0.060 ± 0.048 | 0.017 ± 0.009 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `4x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.028 ± 0.017 | 0.036 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `4x4x4` | 0.003 ± 0.019 | - | 0.004 ± 0.000 | 0.028 ± 0.038 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `4x8x8` | 0.005 ± 0.001 | - | 0.006 ± 0.000 | 0.077 ± 0.053 | 0.015 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `8x128x128` | 1.725 ± 1.429 | - | 3.076 ± 0.458 | 3.455 ± 0.702 | 1.630 ± 0.071 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `8x2x2` | 0.003 ± 0.001 | - | 0.004 ± 0.000 | 0.025 ± 0.001 | 0.038 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `8x32x32` | 0.169 ± 0.025 | - | 0.170 ± 0.019 | 0.162 ± 0.049 | 0.223 ± 0.123 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `8x4x4` | 0.011 ± 0.000 | - | 0.005 ± 0.000 | 0.036 ± 0.039 | 0.015 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_qr` | f64 | 4 | `8x8x8` | 0.009 ± 0.000 | - | 0.012 ± 0.001 | 0.030 ± 0.003 | 0.019 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1024x2x2,rhs=1` | 0.104 ± 0.017 | - | 0.077 ± 0.010 | 0.108 ± 0.007 | 0.171 ± 0.027 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1024x4x4,rhs=1` | 0.188 ± 0.085 | - | 0.201 ± 0.225 | 0.343 ± 0.567 | 0.383 ± 0.451 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1024x8x8,rhs=1` | 0.440 ± 0.145 | - | 0.407 ± 0.044 | 0.522 ± 0.391 | 0.490 ± 0.112 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1x128x128,rhs=1` | 0.094 ± 0.010 | - | 0.088 ± 0.001 | 0.066 ± 0.053 | 0.124 ± 0.007 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1x2x2,rhs=1` | 0.002 ± 0.003 | - | 0.016 ± 0.016 | 0.010 ± 0.001 | 0.009 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1x32x32,rhs=1` | 0.006 ± 0.001 | - | 0.009 ± 0.001 | 0.017 ± 0.005 | 0.044 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1x4x4,rhs=1` | 0.001 ± 0.000 | - | 0.004 ± 0.000 | 0.009 ± 0.000 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `1x8x8,rhs=1` | 0.002 ± 0.001 | - | 0.006 ± 0.009 | 0.011 ± 0.002 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `3x2x2,rhs=1` | 0.004 ± 0.000 | - | 0.005 ± 0.001 | 0.009 ± 0.000 | 0.010 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `3x4x4,rhs=1` | 0.002 ± 0.000 | - | 0.006 ± 0.001 | 0.010 ± 0.006 | 0.010 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `3x8x8,rhs=1` | 0.006 ± 0.001 | - | 0.006 ± 0.000 | 0.011 ± 0.002 | 0.011 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `4x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.012 ± 0.011 | 0.011 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `4x4x4,rhs=1` | 0.002 ± 0.000 | - | 0.014 ± 0.001 | 0.010 ± 0.000 | 0.033 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `4x8x8,rhs=1` | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.011 ± 0.003 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `8x128x128,rhs=1` | 2.045 ± 0.571 | - | 1.796 ± 0.879 | 0.462 ± 0.382 | 0.581 ± 1.249 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `8x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.005 ± 0.000 | 0.011 ± 0.003 | 0.013 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `8x32x32,rhs=1` | 0.035 ± 0.005 | - | 0.040 ± 0.001 | 0.106 ± 0.032 | 0.245 ± 0.104 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `8x4x4,rhs=1` | 0.007 ± 0.003 | - | 0.015 ± 0.000 | 0.010 ± 0.000 | 0.011 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 1 | `8x8x8,rhs=1` | 0.004 ± 0.000 | - | 0.009 ± 0.000 | 0.012 ± 0.002 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1024x2x2,rhs=1` | 0.110 ± 0.012 | - | 0.087 ± 0.004 | 0.148 ± 0.024 | 0.146 ± 0.019 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1024x4x4,rhs=1` | 0.166 ± 0.016 | - | 0.159 ± 0.123 | 0.463 ± 0.072 | 0.315 ± 0.112 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1024x8x8,rhs=1` | 0.294 ± 0.054 | - | 0.346 ± 0.068 | 0.578 ± 0.301 | 0.700 ± 0.569 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1x128x128,rhs=1` | 0.143 ± 0.049 | - | 0.166 ± 0.120 | 0.074 ± 0.013 | 0.232 ± 0.180 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1x2x2,rhs=1` | 0.004 ± 0.000 | - | 0.005 ± 0.008 | 0.013 ± 0.001 | 0.010 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1x32x32,rhs=1` | 0.006 ± 0.000 | - | 0.009 ± 0.000 | 0.020 ± 0.001 | 0.080 ± 0.043 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1x4x4,rhs=1` | 0.001 ± 0.000 | - | 0.006 ± 0.000 | 0.014 ± 0.003 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `1x8x8,rhs=1` | 0.005 ± 0.000 | - | 0.005 ± 0.000 | 0.012 ± 0.006 | 0.011 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `3x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.015 ± 0.004 | 0.013 ± 0.007 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `3x4x4,rhs=1` | 0.002 ± 0.000 | - | 0.006 ± 0.001 | 0.014 ± 0.007 | 0.012 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `3x8x8,rhs=1` | 0.002 ± 0.000 | - | 0.016 ± 0.000 | 0.015 ± 0.006 | 0.011 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `4x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.005 ± 0.000 | 0.013 ± 0.002 | 0.009 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `4x4x4,rhs=1` | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.012 ± 0.004 | 0.010 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `4x8x8,rhs=1` | 0.004 ± 0.001 | - | 0.006 ± 0.001 | 0.034 ± 0.041 | 0.029 ± 0.010 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `8x128x128,rhs=1` | 0.653 ± 0.052 | - | 0.623 ± 0.160 | 0.398 ± 0.259 | 0.783 ± 0.232 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `8x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.005 ± 0.000 | 0.031 ± 0.004 | 0.011 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `8x32x32,rhs=1` | 0.038 ± 0.006 | - | 0.043 ± 0.008 | 0.072 ± 0.019 | 0.206 ± 0.083 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `8x4x4,rhs=1` | 0.003 ± 0.000 | - | 0.005 ± 0.000 | 0.025 ± 0.010 | 0.014 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_solve` | f64 | 4 | `8x8x8,rhs=1` | 0.005 ± 0.001 | - | 0.007 ± 0.000 | 0.148 ± 0.160 | 0.016 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1024x2x2` | 0.845 ± 0.187 | - | 0.738 ± 0.062 | 1.271 ± 0.037 | 3.197 ± 0.137 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1024x4x4` | 3.180 ± 0.464 | - | 2.986 ± 0.368 | 4.871 ± 0.871 | 8.640 ± 4.468 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1024x8x8` | 11.912 ± 1.108 | - | 10.848 ± 2.266 | 19.108 ± 7.902 | 24.911 ± 3.582 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1x128x128` | 5.887 ± 1.018 | - | 5.218 ± 0.936 | 4.891 ± 0.800 | 5.538 ± 0.060 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1x2x2` | 0.002 ± 0.026 | - | 0.003 ± 0.000 | 0.025 ± 0.001 | 0.021 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1x32x32` | 0.160 ± 0.022 | - | 0.157 ± 0.013 | 0.205 ± 0.019 | 0.611 ± 0.104 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1x4x4` | 0.004 ± 0.000 | - | 0.005 ± 0.001 | 0.010 ± 0.000 | 0.020 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1x64x24` | 0.352 ± 0.194 | - | 0.136 ± 0.017 | 0.183 ± 0.139 | 0.222 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `1x8x8` | 0.024 ± 0.000 | - | 0.028 ± 0.001 | 0.023 ± 0.004 | 0.031 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `3x2x2` | 0.005 ± 0.001 | - | 0.005 ± 0.001 | 0.031 ± 0.014 | 0.022 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `3x4x4` | 0.012 ± 0.001 | - | 0.010 ± 0.000 | 0.018 ± 0.003 | 0.032 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `3x8x8` | 0.062 ± 0.000 | - | 0.065 ± 0.001 | 0.058 ± 0.011 | 0.064 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `4x2x2` | 0.004 ± 0.000 | - | 0.006 ± 0.001 | 0.032 ± 0.001 | 0.026 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `4x4x4` | 0.012 ± 0.001 | - | 0.014 ± 0.003 | 0.023 ± 0.005 | 0.038 ± 0.007 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `4x8x8` | 0.082 ± 0.002 | - | 0.084 ± 0.002 | 0.076 ± 0.011 | 0.088 ± 0.071 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `8x128x128` | 42.505 ± 2.515 | - | 48.084 ± 6.774 | 43.767 ± 6.766 | 45.976 ± 2.976 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `8x2x2` | 0.010 ± 0.002 | - | 0.010 ± 0.002 | 0.046 ± 0.003 | 0.036 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `8x32x32` | 1.528 ± 0.972 | - | 1.290 ± 0.266 | 2.006 ± 0.976 | 2.225 ± 0.514 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `8x4x4` | 0.024 ± 0.004 | - | 0.028 ± 0.001 | 0.044 ± 0.011 | 0.065 ± 0.008 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 1 | `8x8x8` | 0.159 ± 0.003 | - | 0.160 ± 0.002 | 0.165 ± 0.055 | 0.188 ± 0.106 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1024x2x2` | 0.817 ± 0.080 | - | 0.792 ± 0.035 | 1.320 ± 0.178 | 3.137 ± 0.253 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1024x4x4` | 1.501 ± 0.038 | - | 1.575 ± 0.266 | 4.563 ± 0.134 | 5.027 ± 0.314 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1024x8x8` | 5.216 ± 0.456 | - | 5.258 ± 0.618 | 16.772 ± 1.249 | 11.128 ± 3.297 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1x128x128` | 4.911 ± 1.307 | - | 4.977 ± 0.286 | 4.545 ± 0.419 | 5.478 ± 0.731 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1x2x2` | 0.003 ± 0.000 | - | 0.012 ± 0.000 | 0.009 ± 0.002 | 0.054 ± 0.134 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1x32x32` | 0.155 ± 0.016 | - | 0.167 ± 0.011 | 0.177 ± 0.006 | 0.242 ± 0.039 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1x4x4` | 0.005 ± 0.001 | - | 0.006 ± 0.000 | 0.013 ± 0.003 | 0.020 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1x64x24` | 0.352 ± 0.225 | - | 0.138 ± 0.006 | 0.246 ± 0.037 | 0.273 ± 0.021 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `1x8x8` | 0.013 ± 0.016 | - | 0.014 ± 0.001 | 0.021 ± 0.001 | 0.032 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `3x2x2` | 0.004 ± 0.000 | - | 0.005 ± 0.001 | 0.010 ± 0.000 | 0.021 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `3x4x4` | 0.010 ± 0.000 | - | 0.010 ± 0.003 | 0.019 ± 0.002 | 0.032 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `3x8x8` | 0.027 ± 0.000 | - | 0.033 ± 0.003 | 0.056 ± 0.007 | 0.065 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `4x2x2` | 0.006 ± 0.001 | - | 0.006 ± 0.001 | 0.012 ± 0.003 | 0.025 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `4x4x4` | 0.015 ± 0.001 | - | 0.016 ± 0.001 | 0.028 ± 0.002 | 0.036 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `4x8x8` | 0.045 ± 0.045 | - | 0.039 ± 0.007 | 0.070 ± 0.010 | 0.081 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `8x128x128` | 19.703 ± 2.170 | - | 21.106 ± 3.880 | 47.121 ± 4.993 | 22.866 ± 1.020 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `8x2x2` | 0.009 ± 0.001 | - | 0.008 ± 0.002 | 0.019 ± 0.002 | 0.036 ± 0.006 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `8x32x32` | 0.801 ± 0.042 | - | 0.850 ± 0.097 | 1.433 ± 0.053 | 1.308 ± 0.107 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `8x4x4` | 0.027 ± 0.006 | - | 0.023 ± 0.003 | 0.048 ± 0.007 | 0.166 ± 0.011 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | c64 | 4 | `8x8x8` | 0.078 ± 0.006 | - | 0.076 ± 0.009 | 0.121 ± 0.005 | 0.426 ± 0.126 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1024x2x2` | 0.581 ± 0.092 | - | 0.574 ± 0.065 | 0.822 ± 0.754 | 4.040 ± 2.329 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1024x4x4` | 2.861 ± 0.505 | - | 2.402 ± 1.155 | 2.931 ± 0.239 | 8.197 ± 4.852 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1024x8x8` | 8.931 ± 0.889 | - | 10.248 ± 2.035 | 11.217 ± 1.142 | 15.557 ± 9.428 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1x128x128` | 3.628 ± 2.129 | - | 2.250 ± 0.274 | 1.677 ± 0.981 | 2.231 ± 0.600 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1x2x2` | 0.002 ± 0.001 | - | 0.003 ± 0.000 | 0.007 ± 0.001 | 0.015 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1x32x32` | 0.122 ± 0.046 | - | 0.116 ± 0.012 | 0.131 ± 0.005 | 0.400 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1x4x4` | 0.004 ± 0.000 | - | 0.006 ± 0.007 | 0.027 ± 0.001 | 0.050 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1x64x24` | 0.090 ± 0.012 | - | 0.080 ± 0.007 | 0.108 ± 0.008 | 0.143 ± 0.009 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `1x8x8` | 0.010 ± 0.001 | - | 0.011 ± 0.002 | 0.021 ± 0.001 | 0.034 ± 0.150 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `3x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | 0.008 ± 0.000 | 0.019 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `3x4x4` | 0.008 ± 0.000 | - | 0.009 ± 0.000 | 0.044 ± 0.003 | 0.024 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `3x8x8` | 0.024 ± 0.004 | - | 0.026 ± 0.005 | 0.040 ± 0.002 | 0.046 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `4x2x2` | 0.004 ± 0.000 | - | 0.006 ± 0.000 | 0.010 ± 0.003 | 0.020 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `4x4x4` | 0.011 ± 0.003 | - | 0.011 ± 0.000 | 0.054 ± 0.001 | 0.081 ± 0.009 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `4x8x8` | 0.029 ± 0.004 | - | 0.033 ± 0.006 | 0.045 ± 0.004 | 0.153 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `8x128x128` | 18.513 ± 1.283 | - | 17.160 ± 1.362 | 13.750 ± 1.770 | 16.372 ± 4.879 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `8x2x2` | 0.005 ± 0.000 | - | 0.006 ± 0.000 | 0.011 ± 0.002 | 0.027 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `8x32x32` | 2.202 ± 0.219 | - | 1.167 ± 0.473 | 0.960 ± 0.032 | 2.675 ± 0.550 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `8x4x4` | 0.018 ± 0.000 | - | 0.019 ± 0.000 | 0.080 ± 0.003 | 0.061 ± 0.152 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 1 | `8x8x8` | 0.134 ± 0.007 | - | 0.067 ± 0.018 | 0.092 ± 0.006 | 0.336 ± 0.071 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1024x2x2` | 0.496 ± 0.012 | - | 0.550 ± 0.062 | 0.630 ± 0.021 | 2.661 ± 0.503 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1024x4x4` | 2.276 ± 0.049 | - | 2.350 ± 1.940 | 3.066 ± 0.158 | 2.683 ± 1.146 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1024x8x8` | 4.186 ± 0.374 | - | 4.126 ± 0.544 | 11.131 ± 0.797 | 7.296 ± 0.994 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1x128x128` | 2.252 ± 0.326 | - | 2.179 ± 0.162 | 1.564 ± 0.058 | 1.908 ± 0.213 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.008 ± 0.001 | 0.015 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1x32x32` | 0.105 ± 0.011 | - | 0.108 ± 0.010 | 0.123 ± 0.005 | 0.222 ± 0.032 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1x4x4` | 0.004 ± 0.001 | - | 0.006 ± 0.000 | 0.011 ± 0.002 | 0.050 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1x64x24` | 0.083 ± 0.012 | - | 0.083 ± 0.014 | 0.105 ± 0.014 | 0.183 ± 0.017 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `1x8x8` | 0.008 ± 0.000 | - | 0.010 ± 0.002 | 0.021 ± 0.005 | 0.029 ± 0.006 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `3x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | 0.008 ± 0.000 | 0.051 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `3x4x4` | 0.008 ± 0.002 | - | 0.009 ± 0.000 | 0.014 ± 0.001 | 0.026 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `3x8x8` | 0.025 ± 0.005 | - | 0.028 ± 0.003 | 0.038 ± 0.008 | 0.047 ± 0.010 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `4x2x2` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.010 ± 0.001 | 0.020 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `4x4x4` | 0.010 ± 0.000 | - | 0.011 ± 0.000 | 0.021 ± 0.003 | 0.032 ± 0.035 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `4x8x8` | 0.029 ± 0.004 | - | 0.030 ± 0.003 | 0.050 ± 0.007 | 0.064 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `8x128x128` | 10.895 ± 1.632 | - | 8.704 ± 2.111 | 12.723 ± 2.017 | 8.687 ± 1.995 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `8x2x2` | 0.006 ± 0.000 | - | 0.008 ± 0.000 | 0.011 ± 0.003 | 0.027 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `8x32x32` | 0.488 ± 0.162 | - | 0.605 ± 0.031 | 0.969 ± 0.033 | 1.650 ± 0.035 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `8x4x4` | 0.018 ± 0.000 | - | 0.045 ± 0.000 | 0.030 ± 0.001 | 0.044 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svd` | f64 | 4 | `8x8x8` | 0.062 ± 0.008 | - | 0.066 ± 0.010 | 0.096 ± 0.010 | 0.232 ± 0.071 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1024x2x2` | 0.329 ± 0.024 | - | unsupported | 0.238 ± 0.016 | 3.020 ± 0.047 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1024x4x4` | 1.594 ± 0.035 | - | unsupported | 1.943 ± 0.471 | 3.921 ± 3.084 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1024x8x8` | 5.472 ± 2.218 | - | unsupported | 4.559 ± 1.043 | 6.598 ± 3.288 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1x128x128` | 1.259 ± 0.161 | - | unsupported | 0.921 ± 0.332 | 0.818 ± 0.038 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1x2x2` | 0.001 ± 0.000 | - | unsupported | 0.006 ± 0.002 | 0.032 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1x32x32` | 0.046 ± 0.001 | - | unsupported | 0.049 ± 0.013 | 0.048 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | unsupported | 0.007 ± 0.002 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1x64x24` | 0.042 ± 0.010 | - | unsupported | 0.040 ± 0.004 | 0.041 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `1x8x8` | 0.005 ± 0.035 | - | unsupported | 0.011 ± 0.003 | 0.042 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | unsupported | 0.006 ± 0.003 | 0.014 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `3x4x4` | 0.005 ± 0.000 | - | unsupported | 0.009 ± 0.000 | 0.016 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `3x8x8` | 0.028 ± 0.010 | - | unsupported | 0.017 ± 0.005 | 0.063 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | unsupported | 0.006 ± 0.000 | 0.040 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `4x4x4` | 0.006 ± 0.000 | - | unsupported | 0.010 ± 0.003 | 0.021 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `4x8x8` | 0.037 ± 0.007 | - | unsupported | 0.025 ± 0.005 | 0.032 ± 0.002 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `8x128x128` | 10.867 ± 2.166 | - | unsupported | 7.091 ± 0.697 | 6.845 ± 6.319 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | unsupported | 0.007 ± 0.000 | 0.051 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `8x32x32` | 0.425 ± 0.485 | - | unsupported | 0.357 ± 0.118 | 0.717 ± 0.019 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `8x4x4` | 0.012 ± 0.000 | - | unsupported | 0.017 ± 0.004 | 0.075 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 1 | `8x8x8` | 0.035 ± 0.003 | - | unsupported | 0.183 ± 0.283 | 0.123 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1024x2x2` | 0.387 ± 0.003 | - | unsupported | 0.274 ± 0.130 | 1.473 ± 0.066 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1024x4x4` | 1.647 ± 0.063 | - | unsupported | 2.077 ± 0.423 | 1.821 ± 0.305 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1024x8x8` | 2.350 ± 0.029 | - | unsupported | 5.918 ± 1.117 | 2.822 ± 0.305 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1x128x128` | 1.283 ± 0.041 | - | unsupported | 1.069 ± 0.174 | 0.969 ± 0.133 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | unsupported | 0.008 ± 0.001 | 0.011 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1x32x32` | 0.047 ± 0.009 | - | unsupported | 0.052 ± 0.008 | 0.050 ± 0.005 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1x4x4` | 0.002 ± 0.000 | - | unsupported | 0.007 ± 0.001 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1x64x24` | 0.044 ± 0.006 | - | unsupported | 0.090 ± 0.061 | 0.040 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `1x8x8` | 0.005 ± 0.000 | - | unsupported | 0.013 ± 0.017 | 0.013 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | unsupported | 0.009 ± 0.022 | 0.012 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `3x4x4` | 0.005 ± 0.000 | - | unsupported | 0.011 ± 0.008 | 0.020 ± 0.004 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `3x8x8` | 0.013 ± 0.000 | - | unsupported | 0.021 ± 0.002 | 0.023 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `4x2x2` | 0.003 ± 0.000 | - | unsupported | 0.008 ± 0.001 | 0.014 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `4x4x4` | 0.006 ± 0.000 | - | unsupported | 0.011 ± 0.001 | 0.017 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `4x8x8` | 0.018 ± 0.000 | - | unsupported | 0.022 ± 0.017 | 0.034 ± 0.003 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `8x128x128` | 5.452 ± 0.660 | - | unsupported | 10.360 ± 2.210 | 3.293 ± 0.695 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `8x2x2` | 0.004 ± 0.001 | - | unsupported | 0.010 ± 0.005 | 0.019 ± 0.001 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `8x32x32` | 0.222 ± 0.045 | - | unsupported | 0.358 ± 0.082 | 0.227 ± 0.033 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `8x4x4` | 0.015 ± 0.001 | - | unsupported | 0.016 ± 0.007 | 0.031 ± 0.006 | - | - |
-| cpu/linalg_batch_families | `batched_svdvals` | f64 | 4 | `8x8x8` | 0.034 ± 0.000 | - | unsupported | 0.045 ± 0.016 | 0.055 ± 0.010 | - | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 1 | `1024x16x16,rhs=1` | 1.050 ± 0.429 | - | unsupported | 0.880 ± 0.122 | 2.922 ± 0.243 | 3.657 ± 1.269 | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 1 | `1024x2x2,rhs=1` | 0.060 ± 0.012 | - | unsupported | 0.086 ± 0.012 | 0.141 ± 0.005 | 0.060 ± 0.014 | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 1 | `1024x4x4,rhs=1` | 0.100 ± 0.010 | - | unsupported | 0.144 ± 0.037 | 0.198 ± 0.036 | 0.218 ± 0.185 | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 1 | `1024x8x8,rhs=1` | 0.244 ± 0.421 | - | unsupported | 0.285 ± 0.017 | 0.403 ± 0.073 | 0.704 ± 0.108 | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 4 | `1024x16x16,rhs=1` | 0.787 ± 0.511 | - | unsupported | 0.931 ± 0.245 | 0.625 ± 0.087 | 6.211 ± 2.168 | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 4 | `1024x2x2,rhs=1` | 0.150 ± 0.002 | - | unsupported | 0.233 ± 0.100 | 0.191 ± 0.021 | 0.154 ± 0.075 | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 4 | `1024x4x4,rhs=1` | 0.251 ± 0.006 | - | unsupported | 0.145 ± 0.014 | 0.243 ± 0.010 | 0.220 ± 0.012 | - |
-| cpu/linalg_batched | `batched_lu_factor` | f64 | 4 | `1024x8x8,rhs=1` | 0.562 ± 0.005 | - | unsupported | 0.370 ± 0.121 | 0.542 ± 0.411 | 1.484 ± 0.569 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 1 | `1024x16x16,rhs=1` | 0.479 ± 0.445 | - | unsupported | 0.204 ± 0.048 | 0.485 ± 0.153 | 0.615 ± 0.009 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 1 | `1024x2x2,rhs=1` | 0.096 ± 0.110 | - | unsupported | 0.046 ± 0.009 | 0.087 ± 0.012 | 0.061 ± 0.002 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 1 | `1024x4x4,rhs=1` | 0.048 ± 0.021 | - | unsupported | 0.050 ± 0.000 | 0.111 ± 0.074 | 0.165 ± 0.004 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 1 | `1024x8x8,rhs=1` | 0.164 ± 0.244 | - | unsupported | 0.097 ± 0.048 | 0.166 ± 0.004 | 0.257 ± 0.126 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 4 | `1024x16x16,rhs=1` | 0.632 ± 0.262 | - | unsupported | 0.265 ± 0.031 | 0.499 ± 0.027 | 0.474 ± 0.020 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 4 | `1024x2x2,rhs=1` | 0.097 ± 0.002 | - | unsupported | 0.090 ± 0.069 | 0.096 ± 0.013 | 0.065 ± 0.002 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 4 | `1024x4x4,rhs=1` | 0.127 ± 0.007 | - | unsupported | 0.054 ± 0.013 | 0.159 ± 0.038 | 0.101 ± 0.006 | - |
-| cpu/linalg_batched | `batched_lu_solve` | f64 | 4 | `1024x8x8,rhs=1` | 0.146 ± 0.014 | - | unsupported | 0.099 ± 0.025 | 0.190 ± 0.024 | 0.242 ± 0.019 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 1 | `1024x16x16,rhs=1` | 0.230 ± 0.153 | - | 0.227 ± 0.067 | 0.121 ± 0.036 | 0.215 ± 0.094 | 0.258 ± 0.038 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 1 | `1024x2x2,rhs=1` | 0.024 ± 0.008 | - | 0.024 ± 0.002 | 0.032 ± 0.040 | 0.025 ± 0.006 | 0.029 ± 0.001 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 1 | `1024x4x4,rhs=1` | 0.027 ± 0.000 | - | 0.030 ± 0.008 | 0.028 ± 0.007 | 0.103 ± 0.016 | 0.044 ± 0.000 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 1 | `1024x8x8,rhs=1` | 0.065 ± 0.009 | - | 0.073 ± 0.009 | 0.043 ± 0.003 | 0.188 ± 0.183 | 0.111 ± 0.026 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 4 | `1024x16x16,rhs=1` | 0.204 ± 0.010 | - | 0.201 ± 0.010 | 0.093 ± 0.016 | 0.237 ± 0.075 | 0.241 ± 0.017 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 4 | `1024x2x2,rhs=1` | 0.068 ± 0.000 | - | 0.077 ± 0.001 | 0.028 ± 0.006 | 0.025 ± 0.002 | 0.029 ± 0.007 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 4 | `1024x4x4,rhs=1` | 0.026 ± 0.008 | - | 0.028 ± 0.007 | 0.031 ± 0.011 | 0.033 ± 0.005 | 0.044 ± 0.001 | - |
-| cpu/linalg_batched | `batched_triangular_solve` | f64 | 4 | `1024x8x8,rhs=1` | 0.073 ± 0.013 | - | 0.069 ± 0.015 | 0.043 ± 0.002 | 0.077 ± 0.002 | 0.110 ± 0.013 | - |
-| cpu/linalg_uncovered | `cholesky` | f64 | 1 | `1536x1536` | 37.174 ± 3.523 | - | 43.013 ± 3.028 | 25.862 ± 2.000 | 19.984 ± 2.735 | 39.798 ± 4.251 | - |
-| cpu/linalg_uncovered | `cholesky` | f64 | 4 | `1536x1536` | 42.564 ± 10.788 | - | 38.454 ± 9.997 | 22.554 ± 9.457 | 12.098 ± 1.883 | 361.928 ± 46.029 | - |
-| cpu/linalg_uncovered | `det` | f64 | 1 | `1024x1024` | 26.308 ± 0.737 | - | 22.914 ± 0.892 | 10.900 ± 3.229 | 9.939 ± 11.274 | 22.464 ± 1.595 | - |
-| cpu/linalg_uncovered | `det` | f64 | 4 | `1024x1024` | 28.038 ± 8.317 | - | 23.189 ± 14.910 | 11.563 ± 2.929 | 9.764 ± 0.358 | 538.046 ± 288.851 | - |
-| cpu/linalg_uncovered | `eig` | f64 | 1 | `160x160` | 7.578 ± 0.490 | - | 7.314 ± 0.498 | 8.209 ± 0.869 | 9.594 ± 0.662 | 6.277 ± 0.124 | - |
-| cpu/linalg_uncovered | `eig` | f64 | 4 | `160x160` | 8.770 ± 0.645 | - | 11.117 ± 3.015 | 8.399 ± 1.850 | 9.306 ± 3.803 | 321.191 ± 33.383 | - |
-| cpu/linalg_uncovered | `eigvals` | f64 | 1 | `192x192` | 8.696 ± 1.602 | - | 8.350 ± 0.397 | 9.335 ± 0.779 | 8.363 ± 1.711 | 8.422 ± 0.335 | - |
-| cpu/linalg_uncovered | `eigvals` | f64 | 4 | `192x192` | 16.418 ± 5.526 | - | 16.043 ± 2.264 | 9.552 ± 6.005 | 7.526 ± 0.301 | 272.804 ± 268.321 | - |
-| cpu/linalg_uncovered | `eigvalsh` | f64 | 1 | `512x512` | 20.927 ± 3.085 | - | 21.011 ± 1.581 | 24.129 ± 0.886 | 32.647 ± 1.484 | 14.225 ± 2.347 | - |
-| cpu/linalg_uncovered | `eigvalsh` | f64 | 4 | `512x512` | 26.206 ± 6.129 | - | 22.857 ± 6.405 | 23.697 ± 2.337 | 28.634 ± 1.278 | 703.872 ± 721.580 | - |
-| cpu/linalg_uncovered | `householder_qr` | f64 | 1 | `256x128` | 0.348 ± 0.024 | 0.399 ± 0.030 | unsupported | 0.321 ± 0.006 | 0.557 ± 0.183 | - | - |
-| cpu/linalg_uncovered | `householder_qr` | f64 | 1 | `768x384` | 7.787 ± 0.836 | 9.370 ± 1.841 | unsupported | 4.938 ± 1.084 | 6.066 ± 1.639 | - | - |
-| cpu/linalg_uncovered | `householder_qr` | f64 | 4 | `256x128` | 0.791 ± 0.126 | 0.809 ± 0.279 | unsupported | 0.325 ± 0.024 | 0.463 ± 0.012 | - | - |
-| cpu/linalg_uncovered | `householder_qr` | f64 | 4 | `768x384` | 8.828 ± 1.141 | 11.062 ± 1.561 | unsupported | 3.632 ± 0.703 | 4.248 ± 0.314 | - | - |
-| cpu/linalg_uncovered | `inv` | f64 | 1 | `768x768` | 39.695 ± 2.059 | - | 50.142 ± 6.282 | 10.334 ± 1.394 | 17.085 ± 7.598 | 35.490 ± 3.879 | - |
-| cpu/linalg_uncovered | `inv` | f64 | 4 | `768x768` | 31.746 ± 5.618 | - | 36.346 ± 5.503 | 10.825 ± 1.400 | 12.656 ± 7.080 | 401.150 ± 73.125 | - |
-| cpu/linalg_uncovered | `lstsq` | f64 | 1 | `768x384,rhs=16` | - | 20.115 ± 1.690 | 19.638 ± 3.462 | 5.670 ± 1.087 | 34.978 ± 1.916 | 11.889 ± 5.913 | - |
-| cpu/linalg_uncovered | `lstsq` | f64 | 4 | `768x384,rhs=16` | - | 20.039 ± 1.098 | 27.050 ± 8.822 | 5.831 ± 0.616 | 43.174 ± 9.077 | 291.069 ± 75.609 | - |
-| cpu/linalg_uncovered | `lu` | f64 | 1 | `1024x1024` | 28.319 ± 6.438 | - | 27.232 ± 1.733 | 13.166 ± 2.636 | 15.888 ± 0.956 | 27.639 ± 7.767 | - |
-| cpu/linalg_uncovered | `lu` | f64 | 4 | `1024x1024` | 27.525 ± 3.833 | - | 27.739 ± 3.462 | 13.391 ± 1.735 | 20.624 ± 9.808 | 249.290 ± 52.427 | - |
-| cpu/linalg_uncovered | `norm_fro` | f64 | 1 | `2048x2048` | 0.911 ± 0.291 | - | 0.793 ± 0.256 | 2.338 ± 0.185 | 11.063 ± 6.016 | 5.963 ± 0.577 | - |
-| cpu/linalg_uncovered | `norm_fro` | f64 | 4 | `2048x2048` | 0.799 ± 0.052 | - | 0.847 ± 0.103 | 2.306 ± 0.049 | 4.561 ± 0.566 | 9.141 ± 2.356 | - |
-| cpu/linalg_uncovered | `pinv` | f64 | 1 | `512x256` | 26.868 ± 11.474 | - | 22.512 ± 2.982 | 13.170 ± 2.862 | 18.220 ± 4.049 | 23.475 ± 5.647 | - |
-| cpu/linalg_uncovered | `pinv` | f64 | 4 | `512x256` | 21.928 ± 4.966 | - | 21.261 ± 2.807 | 18.826 ± 11.549 | 16.015 ± 28.894 | 1002.114 ± 72.528 | - |
-| cpu/linalg_uncovered | `pinv_with_rtol` | f64 | 1 | `512x256` | 25.919 ± 12.311 | - | 25.377 ± 10.927 | 12.020 ± 1.061 | 15.291 ± 2.946 | 25.660 ± 7.055 | - |
-| cpu/linalg_uncovered | `pinv_with_rtol` | f64 | 4 | `512x256` | 24.280 ± 2.618 | - | 20.205 ± 1.430 | 15.080 ± 6.579 | 28.133 ± 5.754 | 976.816 ± 66.058 | - |
-| cpu/linalg_uncovered | `rank_revealing_qr` | f64 | 1 | `256x128` | 1.265 ± 0.080 | 1.250 ± 0.124 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `rank_revealing_qr` | f64 | 1 | `768x384` | 45.724 ± 3.888 | 38.820 ± 14.615 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `rank_revealing_qr` | f64 | 4 | `256x128` | 1.325 ± 0.160 | 1.263 ± 0.378 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `rank_revealing_qr` | f64 | 4 | `768x384` | 26.532 ± 2.079 | 24.919 ± 2.485 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | f64 | 1 | `256x128` | 1.205 ± 0.122 | 1.226 ± 0.055 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | f64 | 1 | `768x384` | 36.838 ± 2.974 | 47.301 ± 12.001 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | f64 | 4 | `256x128` | 1.180 ± 0.093 | 1.271 ± 0.078 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | f64 | 4 | `768x384` | 25.651 ± 2.854 | 29.285 ± 6.518 | unsupported | unsupported | unsupported | - | - |
-| cpu/linalg_uncovered | `slogdet` | f64 | 1 | `1024x1024` | 26.353 ± 1.634 | - | 22.969 ± 0.716 | 9.423 ± 1.627 | 13.705 ± 6.722 | 22.743 ± 13.400 | - |
-| cpu/linalg_uncovered | `slogdet` | f64 | 4 | `1024x1024` | 25.514 ± 3.506 | - | 24.295 ± 4.219 | 13.933 ± 4.029 | 11.065 ± 3.253 | 247.090 ± 49.359 | - |
-| cpu/linalg_uncovered | `svd_full` | f64 | 1 | `768x384` | - | 65.624 ± 3.434 | 66.399 ± 3.024 | 41.931 ± 4.796 | 43.029 ± 3.557 | 78.722 ± 6.288 | - |
-| cpu/linalg_uncovered | `svd_full` | f64 | 4 | `768x384` | - | 66.908 ± 7.177 | 71.433 ± 7.305 | 44.579 ± 6.408 | 45.539 ± 10.816 | 1812.826 ± 208.035 | - |
-| cpu/linalg_uncovered | `triangular_solve` | f64 | 1 | `4096x4096,rhs=64` | 38.944 ± 1.934 | - | 40.939 ± 2.189 | 20.575 ± 9.700 | 100.717 ± 10.257 | 34.414 ± 14.138 | - |
-| cpu/linalg_uncovered | `triangular_solve` | f64 | 4 | `4096x4096,rhs=64` | 40.883 ± 7.095 | - | 32.816 ± 4.418 | 14.933 ± 1.228 | 45.822 ± 6.421 | 33.286 ± 14.610 | - |
-| cpu/neural_public_api | `erf` | f32 | 1 | `1024x64` | 0.348 ± 0.108 | 0.262 ± 0.077 | unsupported | 0.060 ± 0.012 | 0.046 ± 0.040 | - | - |
-| cpu/neural_public_api | `erf` | f32 | 1 | `4096x256` | 4.509 ± 2.235 | 4.753 ± 1.646 | unsupported | 1.576 ± 2.900 | 0.612 ± 0.242 | - | - |
-| cpu/neural_public_api | `erf` | f32 | 4 | `1024x64` | 0.192 ± 0.017 | 0.201 ± 0.020 | unsupported | 0.086 ± 0.027 | 0.049 ± 0.028 | - | - |
-| cpu/neural_public_api | `erf` | f32 | 4 | `4096x256` | 2.388 ± 1.344 | 2.349 ± 0.518 | unsupported | 0.756 ± 0.209 | 0.726 ± 0.525 | - | - |
-| cpu/neural_public_api | `gelu` | f32 | 1 | `1024x64` | 0.095 ± 0.022 | 0.116 ± 0.069 | unsupported | 0.111 ± 0.026 | 0.208 ± 0.039 | - | - |
-| cpu/neural_public_api | `gelu` | f32 | 1 | `4096x256` | 1.955 ± 1.817 | 1.393 ± 0.505 | unsupported | 2.110 ± 1.202 | 4.345 ± 2.121 | - | - |
-| cpu/neural_public_api | `gelu` | f32 | 4 | `1024x64` | 0.084 ± 0.110 | 0.107 ± 0.085 | unsupported | 0.084 ± 0.004 | 0.328 ± 0.230 | - | - |
-| cpu/neural_public_api | `gelu` | f32 | 4 | `4096x256` | 1.129 ± 0.383 | 1.228 ± 0.186 | unsupported | 1.189 ± 0.339 | 1.832 ± 0.518 | - | - |
-| cpu/neural_public_api | `gelu_tanh` | f32 | 1 | `1024x64` | 0.394 ± 0.078 | 0.398 ± 0.169 | unsupported | 0.369 ± 0.086 | 0.112 ± 0.034 | - | - |
-| cpu/neural_public_api | `gelu_tanh` | f32 | 1 | `4096x256` | 6.294 ± 2.001 | 5.626 ± 1.071 | unsupported | 5.162 ± 0.187 | 1.318 ± 0.435 | - | - |
-| cpu/neural_public_api | `gelu_tanh` | f32 | 4 | `1024x64` | 0.306 ± 0.150 | 0.321 ± 0.041 | unsupported | 0.246 ± 0.036 | 0.240 ± 0.029 | - | - |
-| cpu/neural_public_api | `gelu_tanh` | f32 | 4 | `4096x256` | 3.260 ± 0.638 | 3.068 ± 0.808 | unsupported | 3.050 ± 0.941 | 0.802 ± 0.405 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 1 | `1024x64` | 0.052 ± 0.003 | 0.065 ± 0.005 | unsupported | 0.062 ± 0.037 | 0.107 ± 0.028 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 1 | `4096x256` | 0.622 ± 0.029 | 0.702 ± 0.060 | unsupported | 0.568 ± 0.039 | 1.704 ± 1.275 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 4 | `1024x64` | 0.054 ± 0.001 | 0.074 ± 0.036 | unsupported | 0.103 ± 0.021 | 0.183 ± 0.017 | - | - |
-| cpu/neural_public_api | `layer_norm` | f32 | 4 | `4096x256` | 1.847 ± 0.915 | 1.830 ± 1.090 | unsupported | 0.520 ± 0.150 | 0.968 ± 0.117 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 1 | `1024x64` | 0.100 ± 0.035 | 0.106 ± 0.007 | unsupported | 0.129 ± 0.036 | 0.141 ± 0.034 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 1 | `4096x256` | 1.449 ± 0.128 | 1.592 ± 0.228 | unsupported | 1.567 ± 0.036 | 1.735 ± 0.358 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 4 | `1024x64` | 0.104 ± 0.039 | 0.115 ± 0.022 | unsupported | 0.081 ± 0.016 | 0.288 ± 0.027 | - | - |
-| cpu/neural_public_api | `log_softmax` | f32 | 4 | `4096x256` | 2.470 ± 0.387 | 2.390 ± 0.342 | unsupported | 0.884 ± 0.227 | 1.746 ± 0.358 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 1 | `1024x64` | 0.113 ± 0.007 | 0.125 ± 0.009 | unsupported | unsupported | 0.150 ± 0.017 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 1 | `4096x256` | 1.793 ± 0.101 | 1.735 ± 0.214 | unsupported | unsupported | 2.914 ± 0.973 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 4 | `1024x64` | 0.137 ± 0.035 | 0.135 ± 0.030 | unsupported | unsupported | 0.330 ± 0.073 | - | - |
-| cpu/neural_public_api | `masked_softmax` | f32 | 4 | `4096x256` | 2.633 ± 0.091 | 2.818 ± 0.758 | unsupported | unsupported | 2.180 ± 0.402 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 1 | `1024x64` | 0.029 ± 0.001 | 0.022 ± 0.027 | unsupported | 0.008 ± 0.001 | 0.058 ± 0.014 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 1 | `4096x256` | 0.126 ± 0.052 | 0.115 ± 0.022 | unsupported | 0.063 ± 0.012 | 0.850 ± 0.472 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 4 | `1024x64` | 0.012 ± 0.001 | 0.016 ± 0.005 | unsupported | 0.031 ± 0.008 | 0.076 ± 0.045 | - | - |
-| cpu/neural_public_api | `reduce_mean` | f32 | 4 | `4096x256` | 0.289 ± 0.094 | 0.267 ± 0.032 | unsupported | 0.093 ± 0.020 | 0.149 ± 0.180 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 1 | `1024x64` | 0.027 ± 0.001 | 0.035 ± 0.004 | unsupported | 0.028 ± 0.003 | 0.092 ± 0.032 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 1 | `4096x256` | 0.332 ± 0.024 | 0.352 ± 0.337 | unsupported | 0.353 ± 0.017 | 1.114 ± 1.158 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 4 | `1024x64` | 0.029 ± 0.003 | 0.037 ± 0.003 | unsupported | 0.126 ± 0.019 | 0.167 ± 0.074 | - | - |
-| cpu/neural_public_api | `rms_norm` | f32 | 4 | `4096x256` | 1.254 ± 1.316 | 0.747 ± 0.219 | unsupported | 0.623 ± 0.411 | 0.842 ± 0.208 | - | - |
-| cpu/neural_public_api | `sigmoid` | f32 | 1 | `1024x64` | 0.079 ± 0.047 | 0.061 ± 0.008 | unsupported | 0.086 ± 0.011 | 0.113 ± 0.012 | - | - |
-| cpu/neural_public_api | `sigmoid` | f32 | 1 | `4096x256` | 1.333 ± 0.799 | 1.426 ± 0.855 | unsupported | 1.708 ± 0.912 | 1.735 ± 1.099 | - | - |
-| cpu/neural_public_api | `sigmoid` | f32 | 4 | `1024x64` | 0.068 ± 0.019 | 0.062 ± 0.026 | unsupported | 0.085 ± 0.024 | 0.094 ± 0.054 | - | - |
-| cpu/neural_public_api | `sigmoid` | f32 | 4 | `4096x256` | 0.558 ± 0.148 | 0.636 ± 0.264 | unsupported | 0.958 ± 0.112 | 0.672 ± 0.227 | - | - |
-| cpu/neural_public_api | `silu` | f32 | 1 | `1024x64` | 0.080 ± 0.039 | 0.057 ± 0.014 | unsupported | 0.148 ± 0.132 | 0.113 ± 0.009 | - | - |
-| cpu/neural_public_api | `silu` | f32 | 1 | `4096x256` | 1.171 ± 1.388 | 1.511 ± 0.384 | unsupported | 2.762 ± 1.399 | 1.273 ± 1.451 | - | - |
-| cpu/neural_public_api | `silu` | f32 | 4 | `1024x64` | 0.059 ± 0.078 | 0.041 ± 0.032 | unsupported | 0.101 ± 0.023 | 0.115 ± 0.053 | - | - |
-| cpu/neural_public_api | `silu` | f32 | 4 | `4096x256` | 0.861 ± 0.199 | 0.952 ± 0.419 | unsupported | 1.066 ± 0.054 | 0.614 ± 0.175 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 1 | `1024x64` | 0.098 ± 0.015 | 0.102 ± 0.002 | unsupported | 0.107 ± 0.004 | 0.167 ± 0.049 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 1 | `4096x256` | 1.286 ± 0.147 | 1.506 ± 0.178 | unsupported | 1.817 ± 0.210 | 1.666 ± 1.006 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 4 | `1024x64` | 0.126 ± 0.062 | 0.116 ± 0.009 | unsupported | 0.081 ± 0.007 | 0.299 ± 0.014 | - | - |
-| cpu/neural_public_api | `softmax` | f32 | 4 | `4096x256` | 2.142 ± 0.356 | 2.305 ± 0.427 | unsupported | 1.137 ± 0.211 | 1.442 ± 0.335 | - | - |
-| cpu/neural_public_api | `softplus` | f32 | 1 | `1024x64` | 0.244 ± 0.015 | 0.249 ± 0.025 | unsupported | 0.365 ± 0.080 | 0.421 ± 0.076 | - | - |
-| cpu/neural_public_api | `softplus` | f32 | 1 | `4096x256` | 6.672 ± 1.562 | 5.877 ± 1.777 | unsupported | 9.094 ± 4.451 | 6.194 ± 1.332 | - | - |
-| cpu/neural_public_api | `softplus` | f32 | 4 | `1024x64` | 0.287 ± 0.030 | 0.293 ± 0.267 | unsupported | 0.237 ± 0.051 | 0.238 ± 0.055 | - | - |
-| cpu/neural_public_api | `softplus` | f32 | 4 | `4096x256` | 2.840 ± 0.322 | 3.172 ± 0.202 | unsupported | 3.499 ± 1.196 | 3.289 ± 0.680 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 1 | `1024x64` | 0.567 ± 0.099 | 0.796 ± 0.193 | unsupported | 0.142 ± 0.017 | 0.145 ± 0.061 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 1 | `4096x256` | 12.203 ± 1.573 | 14.811 ± 2.478 | unsupported | 2.393 ± 0.424 | 2.276 ± 1.255 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 4 | `1024x64` | 1.194 ± 0.325 | 1.177 ± 0.485 | unsupported | 0.282 ± 0.083 | 0.161 ± 0.065 | - | - |
-| cpu/neural_public_api | `take_along_axis` | f32 | 4 | `4096x256` | 13.073 ± 4.510 | 14.152 ± 3.682 | unsupported | 1.692 ± 0.530 | 1.260 ± 0.128 | - | - |
-| cpu/output_reuse | `add_into` | f64 | 1 | `33554432` | 14.594 ± 1.193 | - | unsupported | 23.809 ± 6.457 | - | 24.608 ± 4.213 | 25.948 ± 3.025 |
-| cpu/output_reuse | `add_into` | f64 | 4 | `33554432` | 22.993 ± 3.936 | - | unsupported | 20.097 ± 2.578 | - | 21.890 ± 4.149 | 21.790 ± 1.661 |
-| cpu/output_reuse | `conj_into` | c64 | 1 | `16777216` | 10.048 ± 2.993 | - | unsupported | 14.648 ± 1.647 | - | 15.916 ± 6.013 | 15.673 ± 2.462 |
-| cpu/output_reuse | `conj_into` | c64 | 4 | `16777216` | 15.206 ± 3.694 | - | unsupported | 12.935 ± 1.174 | - | 10.942 ± 0.909 | 11.341 ± 0.630 |
-| cpu/output_reuse | `copy_read_into` | f64 | 1 | `33554432` | 9.084 ± 0.332 | - | unsupported | 12.185 ± 0.848 | - | 15.263 ± 3.550 | - |
-| cpu/output_reuse | `copy_read_into` | f64 | 4 | `33554432` | 14.164 ± 2.467 | - | unsupported | 12.592 ± 1.641 | - | 10.616 ± 1.356 | - |
-| cpu/output_reuse | `div_into` | f64 | 1 | `33554432` | 17.885 ± 0.610 | - | unsupported | 21.444 ± 6.323 | - | 34.282 ± 5.712 | 33.214 ± 8.087 |
-| cpu/output_reuse | `div_into` | f64 | 4 | `33554432` | 24.909 ± 2.683 | - | unsupported | 20.795 ± 2.297 | - | 17.871 ± 1.374 | 18.665 ± 2.437 |
-| cpu/output_reuse | `dot_general_read_into` | f64 | 1 | `1024x1024` | 50.899 ± 1.602 | - | unsupported | 14.625 ± 8.568 | - | 69.665 ± 10.039 | - |
-| cpu/output_reuse | `dot_general_read_into` | f64 | 4 | `1024x1024` | 31.743 ± 2.522 | - | unsupported | 14.850 ± 8.627 | - | 26.500 ± 3.478 | - |
-| cpu/output_reuse | `dot_general_read_into_accum` | f64 | 1 | `1024x1024` | 48.071 ± 2.874 | - | unsupported | 15.780 ± 2.838 | - | 73.828 ± 11.658 | - |
-| cpu/output_reuse | `dot_general_read_into_accum` | f64 | 4 | `1024x1024` | 28.883 ± 5.487 | - | unsupported | 13.404 ± 0.375 | - | 24.135 ± 4.524 | - |
-| cpu/output_reuse | `mul_into` | f64 | 1 | `33554432` | 15.576 ± 0.126 | - | unsupported | 25.935 ± 4.311 | - | 34.395 ± 7.314 | 35.783 ± 11.249 |
-| cpu/output_reuse | `mul_into` | f64 | 4 | `33554432` | 23.949 ± 4.043 | - | unsupported | 20.839 ± 2.722 | - | 18.891 ± 3.008 | 20.841 ± 1.175 |
-| cpu/output_reuse | `neg_into` | f64 | 1 | `33554432` | 11.887 ± 0.646 | - | unsupported | 12.808 ± 0.635 | - | 20.188 ± 6.404 | 25.848 ± 18.913 |
-| cpu/output_reuse | `neg_into` | f64 | 4 | `33554432` | 15.010 ± 2.176 | - | unsupported | 13.182 ± 0.806 | - | 10.226 ± 0.957 | 10.306 ± 0.572 |
-| cpu/output_reuse | `solve_read_into` | f64 | 1 | `256x256,rhs=16` | 0.519 ± 0.069 | unsupported | unsupported | 0.304 ± 0.049 | unsupported | - | - |
-| cpu/output_reuse | `solve_read_into` | f64 | 1 | `768x768,rhs=16` | 10.334 ± 0.281 | unsupported | unsupported | 4.393 ± 0.463 | unsupported | - | - |
-| cpu/output_reuse | `solve_read_into` | f64 | 4 | `256x256,rhs=16` | 1.053 ± 0.311 | unsupported | unsupported | 0.283 ± 0.012 | unsupported | - | - |
-| cpu/output_reuse | `solve_read_into` | f64 | 4 | `768x768,rhs=16` | 12.510 ± 2.178 | unsupported | unsupported | 2.876 ± 0.117 | unsupported | - | - |
-| cpu/output_reuse | `sub_into` | f64 | 1 | `33554432` | 15.325 ± 1.375 | - | unsupported | 22.315 ± 6.257 | - | 25.105 ± 2.915 | 33.147 ± 9.088 |
-| cpu/output_reuse | `sub_into` | f64 | 4 | `33554432` | 22.057 ± 3.582 | - | unsupported | 18.308 ± 2.109 | - | 19.877 ± 3.220 | 21.830 ± 3.919 |
-| cpu/structural_shape | `broadcast_in_dim` | f64 | 1 | `8192x1 -> 8192x4096` | 7.650 ± 0.402 | - | 0.002 ± 0.000 | 7.193 ± 2.239 | 6.791 ± 1.510 | 13.338 ± 0.379 | - |
-| cpu/structural_shape | `broadcast_in_dim` | f64 | 4 | `8192x1 -> 8192x4096` | 19.091 ± 6.008 | - | 0.001 ± 0.000 | 6.302 ± 1.367 | 6.159 ± 0.775 | 15.017 ± 0.542 | - |
-| cpu/structural_shape | `cast_f64_f32` | f64->f32 | 1 | `33554432` | 8.529 ± 0.832 | - | 8.768 ± 1.335 | 12.094 ± 3.603 | 15.568 ± 5.256 | 8.669 ± 1.024 | - |
-| cpu/structural_shape | `cast_f64_f32` | f64->f32 | 4 | `33554432` | 12.862 ± 5.332 | - | 12.400 ± 2.275 | 10.930 ± 4.080 | 9.535 ± 1.893 | 9.661 ± 0.394 | - |
-| cpu/structural_shape | `embed_diagonal` | f64 | 1 | `8192 -> 8192x8192` | 9.669 ± 0.826 | - | 10.428 ± 0.316 | 12.886 ± 5.017 | 28.161 ± 6.659 | 9.932 ± 1.972 | - |
-| cpu/structural_shape | `embed_diagonal` | f64 | 4 | `8192 -> 8192x8192` | 11.393 ± 1.433 | - | 11.007 ± 3.779 | 13.064 ± 1.178 | 14.331 ± 3.863 | 12.620 ± 1.376 | - |
-| cpu/structural_shape | `extract_diagonal` | f64 | 1 | `8388608x2x2 -> 8388608x2` | 5.978 ± 0.280 | - | 5.717 ± 1.609 | 16.442 ± 4.591 | 12.018 ± 3.939 | - | - |
-| cpu/structural_shape | `extract_diagonal` | f64 | 4 | `8388608x2x2 -> 8388608x2` | 8.046 ± 1.286 | - | 5.951 ± 0.247 | 10.037 ± 1.024 | 9.403 ± 0.637 | - | - |
-| cpu/structural_shape | `reshape` | f64 | 1 | `33554432 -> 8192x4096` | 10.626 ± 0.739 | - | 0.001 ± 0.000 | 17.253 ± 3.512 | 14.077 ± 0.958 | 10.631 ± 1.133 | - |
-| cpu/structural_shape | `reshape` | f64 | 4 | `33554432 -> 8192x4096` | 14.134 ± 1.813 | - | 0.003 ± 0.000 | 13.978 ± 2.493 | 11.072 ± 0.281 | 14.083 ± 5.838 | - |
-| cpu/structural_shape | `transpose` | f64 | 1 | `4096x4096` | 34.329 ± 0.759 | - | 0.001 ± 0.000 | 67.810 ± 14.933 | 65.718 ± 14.748 | 241.790 ± 17.480 | 32.668 ± 7.898 |
-| cpu/structural_shape | `transpose` | f64 | 4 | `4096x4096` | 26.451 ± 2.132 | - | 0.001 ± 0.000 | 46.896 ± 2.981 | 42.245 ± 4.748 | 205.817 ± 16.528 | 18.094 ± 4.268 |
-| cpu/structural_shape | `tril` | f64 | 1 | `4096x4096` | 7.637 ± 0.401 | - | 7.887 ± 0.688 | 16.404 ± 7.371 | 10.369 ± 4.078 | 8.508 ± 0.117 | - |
-| cpu/structural_shape | `tril` | f64 | 4 | `4096x4096` | 5.966 ± 0.765 | - | 5.476 ± 0.964 | 6.744 ± 0.992 | 6.982 ± 1.308 | 9.579 ± 1.654 | - |
-| cpu/structural_shape | `triu` | f64 | 1 | `4096x4096` | 7.598 ± 0.096 | - | 7.673 ± 0.791 | 8.139 ± 0.622 | 9.392 ± 2.493 | 8.389 ± 0.081 | - |
-| cpu/structural_shape | `triu` | f64 | 4 | `4096x4096` | 5.894 ± 0.613 | - | 6.040 ± 0.307 | 7.107 ± 0.966 | 6.838 ± 0.947 | 9.698 ± 2.556 | - |
-| cpu/view_metadata | `broadcast_in_dim_view` | f64 | 1 | `8192x1 -> 8192x4096` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | - | - |
-| cpu/view_metadata | `broadcast_in_dim_view` | f64 | 4 | `8192x1 -> 8192x4096` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | - | - |
-| cpu/view_metadata | `reshape_view` | f64 | 1 | `33554432 -> 8192x4096` | 0.002 ± 0.008 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
-| cpu/view_metadata | `reshape_view` | f64 | 4 | `33554432 -> 8192x4096` | 0.004 ± 0.003 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
-| cpu/view_metadata | `slice_view` | f64 | 1 | `4194304 -> 2096128` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
-| cpu/view_metadata | `slice_view` | f64 | 4 | `4194304 -> 2096128` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
-| cpu/view_metadata | `transpose_view` | f64 | 1 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
-| cpu/view_metadata | `transpose_view` | f64 | 4 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+| suite | benchmark | layout_class | dtype | threads | shape | tenferro-rs direct API (ms) | tenferro-rs eager mode (ms) | tenferro-rs trace mode (ms) | tenferro-rs trace launches/op | PyTorch Python (ms) | JAX Python (XLA CPU) (ms) | Julia (Base/LinearAlgebra) (ms) | Julia (Strided.jl) (ms) |
+|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cpu/complex | `cholesky` | - | c64 | 1 | `448x448` | 5.107 ± 0.137 | - | 4.330 ± 0.254 | - | 4.153 ± 0.331 | 2.840 ± 2.632 | 9.499 ± 2.813 | - |
+| cpu/complex | `cholesky` | - | c64 | 4 | `448x448` | 3.344 ± 0.213 | - | 3.257 ± 0.274 | - | 4.684 ± 0.540 | 1.456 ± 0.075 | 80.497 ± 118.385 | - |
+| cpu/complex | `conj` | - | c64 | 1 | `16777216` | 9.543 ± 3.110 | - | 11.329 ± 1.785 | - | 11.895 ± 4.157 | 10.379 ± 0.638 | 17.709 ± 5.078 | 14.331 ± 12.325 |
+| cpu/complex | `conj` | - | c64 | 4 | `16777216` | 9.891 ± 1.135 | - | 12.318 ± 5.182 | - | 14.716 ± 1.727 | 10.121 ± 0.653 | 12.439 ± 1.201 | 17.385 ± 7.112 |
+| cpu/complex | `div` | - | c64 | 1 | `8388608` | 44.247 ± 3.249 | - | 50.742 ± 6.002 | - | 23.089 ± 1.432 | 36.854 ± 3.485 | 62.937 ± 13.468 | 86.124 ± 24.478 |
+| cpu/complex | `div` | - | c64 | 4 | `8388608` | 17.299 ± 1.416 | - | 14.595 ± 2.244 | - | 12.991 ± 2.178 | 18.264 ± 2.792 | 72.597 ± 13.311 | 29.798 ± 2.703 |
+| cpu/complex | `dot_general` | - | c64 | 1 | `640x640` | 70.748 ± 7.315 | - | 66.144 ± 7.002 | - | 11.442 ± 1.394 | 45.911 ± 2.674 | 85.534 ± 20.173 | - |
+| cpu/complex | `dot_general` | - | c64 | 4 | `640x640` | 23.426 ± 0.914 | - | 23.614 ± 0.342 | - | 12.839 ± 3.799 | 27.473 ± 7.029 | 51.911 ± 11.985 | - |
+| cpu/complex | `dot_general_with_conj` | - | c64 | 1 | `640x640` | 74.825 ± 3.876 | - | unsupported | - | 11.913 ± 1.045 | 46.775 ± 6.160 | 87.626 ± 12.079 | - |
+| cpu/complex | `dot_general_with_conj` | - | c64 | 4 | `640x640` | 23.554 ± 0.789 | - | unsupported | - | 12.596 ± 2.089 | 26.516 ± 1.597 | 48.900 ± 8.922 | - |
+| cpu/complex | `eig` | - | c64 | 1 | `112x112` | 7.598 ± 0.539 | - | 8.228 ± 0.316 | - | 11.811 ± 0.935 | 21.460 ± 6.376 | 11.296 ± 4.336 | - |
+| cpu/complex | `eig` | - | c64 | 4 | `112x112` | 8.437 ± 0.521 | - | 8.101 ± 1.148 | - | 13.201 ± 1.059 | 20.792 ± 1.290 | 458.220 ± 25.489 | - |
+| cpu/complex | `exp` | - | c64 | 1 | `4194304` | 37.770 ± 9.114 | - | 32.938 ± 2.415 | - | 36.095 ± 7.584 | 42.266 ± 8.544 | 59.114 ± 7.117 | 62.006 ± 31.357 |
+| cpu/complex | `exp` | - | c64 | 4 | `4194304` | 15.017 ± 5.452 | - | 19.530 ± 1.724 | - | 23.506 ± 2.267 | 27.914 ± 8.630 | 61.980 ± 7.810 | 27.012 ± 6.149 |
+| cpu/complex | `log` | - | c64 | 1 | `4194304` | 44.584 ± 6.102 | - | 55.436 ± 8.516 | - | 55.749 ± 21.916 | 82.033 ± 2.670 | 98.592 ± 19.933 | 95.827 ± 5.850 |
+| cpu/complex | `log` | - | c64 | 4 | `4194304` | 22.164 ± 4.540 | - | 15.894 ± 7.032 | - | 30.922 ± 9.644 | 43.495 ± 12.222 | 87.476 ± 29.714 | 47.714 ± 10.160 |
+| cpu/complex | `mul` | - | c64 | 1 | `8388608` | 11.989 ± 1.322 | - | 7.908 ± 0.384 | - | 10.350 ± 0.987 | 11.105 ± 2.663 | 13.685 ± 4.790 | 13.419 ± 2.775 |
+| cpu/complex | `mul` | - | c64 | 4 | `8388608` | 10.629 ± 2.218 | - | 7.777 ± 0.480 | - | 12.338 ± 1.652 | 9.024 ± 0.386 | 12.798 ± 4.742 | 11.664 ± 0.993 |
+| cpu/complex | `norm_fro` | - | c64 | 1 | `2048x1536` | 1.402 ± 0.084 | - | 8.338 ± 2.400 | - | 6.586 ± 0.648 | 6.571 ± 3.531 | 10.213 ± 0.929 | - |
+| cpu/complex | `norm_fro` | - | c64 | 4 | `2048x1536` | 1.216 ± 0.174 | - | 3.929 ± 0.366 | - | 4.144 ± 0.843 | 3.074 ± 0.345 | 8.866 ± 0.434 | - |
+| cpu/complex | `qr` | - | c64 | 1 | `256x256` | 9.379 ± 1.798 | - | 9.726 ± 0.138 | - | 7.391 ± 0.323 | 6.972 ± 0.140 | 18.506 ± 4.738 | - |
+| cpu/complex | `qr` | - | c64 | 4 | `256x256` | 5.828 ± 0.497 | - | 5.689 ± 1.717 | - | 7.889 ± 0.326 | 6.194 ± 0.215 | 165.597 ± 15.353 | - |
+| cpu/complex | `solve` | - | c64 | 1 | `384x384,rhs=8` | 6.811 ± 0.218 | - | 5.969 ± 0.586 | - | 5.238 ± 0.340 | 4.119 ± 1.090 | 10.702 ± 5.355 | - |
+| cpu/complex | `solve` | - | c64 | 4 | `384x384,rhs=8` | 4.849 ± 1.232 | - | 4.651 ± 0.583 | - | 6.644 ± 0.514 | 2.598 ± 0.187 | 162.687 ± 173.542 | - |
+| cpu/complex | `svd` | - | c64 | 1 | `160x160` | 8.444 ± 0.193 | - | 8.001 ± 0.883 | - | 7.670 ± 0.692 | 6.256 ± 0.604 | 9.217 ± 2.210 | - |
+| cpu/complex | `svd` | - | c64 | 4 | `160x160` | 7.660 ± 0.238 | - | 7.849 ± 0.648 | - | 9.446 ± 3.279 | 5.917 ± 0.132 | 646.205 ± 677.573 | - |
+| cpu/complex | `tensordot` | - | c64 | 1 | `640x640` | 80.336 ± 16.258 | - | 70.458 ± 5.010 | - | 11.366 ± 0.616 | 47.599 ± 3.377 | 84.785 ± 9.845 | - |
+| cpu/complex | `tensordot` | - | c64 | 4 | `640x640` | 23.421 ± 0.853 | - | 24.743 ± 3.277 | - | 11.575 ± 2.516 | 24.774 ± 2.832 | 56.444 ± 12.949 | - |
+| cpu/einsum_concrete | `einsum_ij_jk_ik` | - | f64 | 1 | `1024x1024` | 50.513 ± 2.290 | - | unsupported | - | 12.625 ± 1.243 | 58.782 ± 3.789 | - | - |
+| cpu/einsum_concrete | `einsum_ij_jk_ik` | - | f64 | 4 | `1024x1024` | 20.249 ± 4.658 | - | unsupported | - | 14.116 ± 0.856 | 25.454 ± 3.227 | - | - |
+| cpu/elementwise_reduction | `abs` | - | f64 | 1 | `33554432` | 14.607 ± 1.699 | - | 16.828 ± 6.112 | - | 12.124 ± 0.528 | 17.001 ± 0.400 | 11.454 ± 23.760 | 13.175 ± 0.438 |
+| cpu/elementwise_reduction | `abs` | - | f64 | 4 | `33554432` | 13.202 ± 0.825 | - | 13.047 ± 0.457 | - | 14.061 ± 1.371 | 14.303 ± 1.468 | 12.754 ± 11.312 | 14.161 ± 0.500 |
+| cpu/elementwise_reduction | `add` | - | f64 | 1 | `33554432` | 19.874 ± 3.578 | - | 24.236 ± 6.480 | - | 17.213 ± 6.837 | 29.665 ± 4.047 | 22.739 ± 4.579 | 17.598 ± 2.285 |
+| cpu/elementwise_reduction | `add` | - | f64 | 4 | `33554432` | 20.336 ± 0.818 | - | 23.234 ± 5.775 | - | 20.000 ± 1.560 | 26.457 ± 4.261 | 21.257 ± 6.009 | 25.451 ± 5.243 |
+| cpu/elementwise_reduction | `chain_log1p_exp_mul` | - | f64 | 1 | `4194304` | 28.494 ± 1.942 | - | 34.195 ± 2.057 | - | 43.486 ± 2.200 | 30.596 ± 1.440 | 69.042 ± 25.402 | 62.839 ± 6.838 |
+| cpu/elementwise_reduction | `chain_log1p_exp_mul` | - | f64 | 4 | `4194304` | 15.162 ± 4.729 | - | 14.213 ± 0.680 | - | 23.920 ± 4.976 | 16.916 ± 4.618 | 55.468 ± 5.966 | 20.726 ± 1.676 |
+| cpu/elementwise_reduction | `clamp` | - | f64 | 1 | `8388608` | 5.551 ± 0.600 | - | 5.897 ± 0.297 | - | 6.198 ± 0.986 | 9.744 ± 1.489 | 5.851 ± 1.988 | 7.158 ± 3.190 |
+| cpu/elementwise_reduction | `clamp` | - | f64 | 4 | `8388608` | 7.510 ± 0.726 | - | 6.855 ± 1.715 | - | 7.140 ± 0.888 | 11.131 ± 1.870 | 8.372 ± 3.015 | 9.047 ± 2.884 |
+| cpu/elementwise_reduction | `compare_lt` | - | f64 | 1 | `33554432` | 15.555 ± 3.097 | - | 13.132 ± 1.914 | - | 15.016 ± 0.800 | 13.671 ± 0.998 | 11.503 ± 1.723 | - |
+| cpu/elementwise_reduction | `compare_lt` | - | f64 | 4 | `33554432` | 17.291 ± 4.627 | - | 15.875 ± 2.859 | - | 15.319 ± 1.937 | 17.233 ± 3.947 | 16.287 ± 1.346 | - |
+| cpu/elementwise_reduction | `cos` | - | f64 | 1 | `8388608` | 32.195 ± 0.802 | - | 31.534 ± 0.800 | - | 35.260 ± 1.005 | 28.572 ± 2.230 | 34.269 ± 1.260 | 43.941 ± 3.450 |
+| cpu/elementwise_reduction | `cos` | - | f64 | 4 | `8388608` | 21.432 ± 3.987 | - | 16.704 ± 4.514 | - | 22.792 ± 8.190 | 23.624 ± 8.920 | 36.726 ± 6.780 | 17.774 ± 4.981 |
+| cpu/elementwise_reduction | `div` | - | f64 | 1 | `33554432` | 32.025 ± 8.046 | - | 26.250 ± 6.497 | - | 17.390 ± 1.404 | 28.960 ± 2.123 | 15.872 ± 2.480 | 15.157 ± 0.740 |
+| cpu/elementwise_reduction | `div` | - | f64 | 4 | `33554432` | 21.780 ± 1.294 | - | 20.641 ± 1.071 | - | 21.606 ± 2.429 | 26.526 ± 2.998 | 16.590 ± 2.271 | 17.495 ± 2.814 |
+| cpu/elementwise_reduction | `exp` | - | f64 | 1 | `8388608` | 17.875 ± 2.190 | - | 17.962 ± 1.347 | - | 25.427 ± 0.752 | 17.199 ± 0.772 | 32.452 ± 2.588 | 33.260 ± 1.547 |
+| cpu/elementwise_reduction | `exp` | - | f64 | 4 | `8388608` | 10.372 ± 1.982 | - | 8.694 ± 1.265 | - | 15.104 ± 2.010 | 14.211 ± 3.009 | 34.119 ± 8.484 | 19.324 ± 10.765 |
+| cpu/elementwise_reduction | `expm1` | - | f64 | 1 | `4194304` | 28.729 ± 0.648 | - | 27.764 ± 0.811 | - | 26.672 ± 0.731 | 16.741 ± 2.133 | 23.913 ± 7.918 | 29.844 ± 2.858 |
+| cpu/elementwise_reduction | `expm1` | - | f64 | 4 | `4194304` | 12.852 ± 0.621 | - | 12.688 ± 0.408 | - | 16.661 ± 1.967 | 14.739 ± 3.487 | 26.759 ± 0.525 | 10.494 ± 1.108 |
+| cpu/elementwise_reduction | `log` | - | f64 | 1 | `8388608` | 33.103 ± 4.546 | - | 29.812 ± 8.738 | - | 40.252 ± 3.426 | 25.802 ± 2.378 | 41.728 ± 5.250 | 46.698 ± 10.781 |
+| cpu/elementwise_reduction | `log` | - | f64 | 4 | `8388608` | 15.452 ± 1.975 | - | 16.633 ± 4.446 | - | 26.557 ± 3.714 | 24.125 ± 3.611 | 40.524 ± 7.560 | 20.746 ± 7.754 |
+| cpu/elementwise_reduction | `log1p` | - | f64 | 1 | `4194304` | 17.716 ± 1.630 | - | 17.340 ± 4.722 | - | 26.573 ± 5.933 | 17.437 ± 0.494 | 31.243 ± 5.301 | 33.498 ± 10.026 |
+| cpu/elementwise_reduction | `log1p` | - | f64 | 4 | `4194304` | 7.363 ± 0.327 | - | 7.350 ± 1.583 | - | 13.563 ± 2.960 | 13.278 ± 3.659 | 26.432 ± 1.224 | 15.550 ± 2.914 |
+| cpu/elementwise_reduction | `masked_log_softmax_contiguous_axis` | contiguous_axis | f64 | 1 | `1024x64` | 0.267 ± 0.010 | 0.265 ± 0.067 | unsupported | - | unsupported | 0.226 ± 0.034 | - | - |
+| cpu/elementwise_reduction | `masked_log_softmax_contiguous_axis` | contiguous_axis | f64 | 4 | `1024x64` | 0.159 ± 0.037 | 0.179 ± 0.037 | unsupported | - | unsupported | 0.440 ± 0.042 | - | - |
+| cpu/elementwise_reduction | `masked_log_softmax_strided_axis` | strided_axis | f64 | 1 | `1024x64` | 0.255 ± 0.020 | 0.274 ± 0.014 | unsupported | - | unsupported | 0.305 ± 0.022 | - | - |
+| cpu/elementwise_reduction | `masked_log_softmax_strided_axis` | strided_axis | f64 | 4 | `1024x64` | 0.171 ± 0.007 | 0.165 ± 0.020 | unsupported | - | unsupported | 0.458 ± 0.101 | - | - |
+| cpu/elementwise_reduction | `maximum` | - | f64 | 1 | `33554432` | 34.476 ± 8.628 | - | 21.169 ± 6.420 | - | 19.864 ± 2.616 | 29.378 ± 4.335 | 19.614 ± 4.215 | 17.498 ± 0.972 |
+| cpu/elementwise_reduction | `maximum` | - | f64 | 4 | `33554432` | 20.963 ± 0.766 | - | 21.220 ± 1.637 | - | 23.004 ± 1.646 | 27.794 ± 1.974 | 19.750 ± 5.517 | 24.387 ± 3.602 |
+| cpu/elementwise_reduction | `minimum` | - | f64 | 1 | `33554432` | 17.938 ± 8.426 | - | 17.643 ± 1.782 | - | 15.688 ± 0.940 | 28.567 ± 4.075 | 20.266 ± 3.001 | 17.648 ± 2.748 |
+| cpu/elementwise_reduction | `minimum` | - | f64 | 4 | `33554432` | 20.666 ± 1.566 | - | 20.227 ± 2.004 | - | 21.029 ± 1.293 | 27.123 ± 5.539 | 19.839 ± 1.289 | 21.828 ± 2.448 |
+| cpu/elementwise_reduction | `mul` | - | f64 | 1 | `33554432` | 23.616 ± 8.473 | - | 26.033 ± 0.860 | - | 17.323 ± 1.171 | 29.366 ± 1.762 | 17.185 ± 2.882 | 15.868 ± 1.017 |
+| cpu/elementwise_reduction | `mul` | - | f64 | 4 | `33554432` | 22.430 ± 6.297 | - | 21.323 ± 0.756 | - | 19.909 ± 1.801 | 25.833 ± 1.561 | 25.229 ± 7.468 | 19.915 ± 0.915 |
+| cpu/elementwise_reduction | `neg` | - | f64 | 1 | `33554432` | 13.025 ± 2.666 | - | 20.101 ± 6.075 | - | 11.506 ± 0.628 | 16.923 ± 1.447 | 9.974 ± 1.252 | 11.469 ± 0.313 |
+| cpu/elementwise_reduction | `neg` | - | f64 | 4 | `33554432` | 12.865 ± 1.859 | - | 13.129 ± 0.485 | - | 13.652 ± 0.815 | 16.307 ± 3.728 | 11.489 ± 2.535 | 11.672 ± 1.974 |
+| cpu/elementwise_reduction | `pow` | - | f64 | 1 | `4194304` | 38.870 ± 2.996 | - | 38.216 ± 0.584 | - | 65.638 ± 2.331 | 45.951 ± 2.271 | 87.302 ± 10.878 | 89.161 ± 4.522 |
+| cpu/elementwise_reduction | `pow` | - | f64 | 4 | `4194304` | 12.980 ± 1.185 | - | 14.016 ± 1.617 | - | 46.163 ± 9.657 | 27.949 ± 3.618 | 74.119 ± 1.862 | 31.334 ± 2.588 |
+| cpu/elementwise_reduction | `reduce_max_all` | - | f64 | 1 | `8192x4096` | 7.635 ± 1.409 | - | 6.884 ± 0.266 | - | 6.050 ± 1.700 | 23.817 ± 1.930 | 6.916 ± 0.735 | - |
+| cpu/elementwise_reduction | `reduce_max_all` | - | f64 | 4 | `8192x4096` | 5.135 ± 0.439 | - | 4.912 ± 0.098 | - | 7.665 ± 1.205 | 17.657 ± 6.317 | 7.950 ± 3.842 | - |
+| cpu/elementwise_reduction | `reduce_max_contiguous_axis` | contiguous_axis | f64 | 1 | `2048x2048` | 0.860 ± 0.103 | - | 0.913 ± 0.083 | - | 0.824 ± 0.061 | 0.983 ± 0.064 | 0.900 ± 0.072 | - |
+| cpu/elementwise_reduction | `reduce_max_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.758 ± 0.037 | - | 0.656 ± 0.024 | - | 1.380 ± 0.319 | 1.197 ± 0.165 | 1.726 ± 1.030 | - |
+| cpu/elementwise_reduction | `reduce_max_strided_axis` | strided_axis | f64 | 1 | `2048x2048` | 0.841 ± 0.035 | - | 0.830 ± 0.121 | - | 4.853 ± 0.597 | 2.197 ± 0.202 | 0.702 ± 0.029 | - |
+| cpu/elementwise_reduction | `reduce_max_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 1.706 ± 0.148 | - | 1.776 ± 0.227 | - | 3.464 ± 0.121 | 3.631 ± 1.410 | 1.012 ± 0.232 | - |
+| cpu/elementwise_reduction | `reduce_min_all` | - | f64 | 1 | `8192x4096` | 7.024 ± 0.158 | - | 6.891 ± 0.359 | - | 7.439 ± 1.170 | 30.723 ± 11.869 | 7.370 ± 1.257 | - |
+| cpu/elementwise_reduction | `reduce_min_all` | - | f64 | 4 | `8192x4096` | 5.682 ± 0.236 | - | 5.414 ± 0.162 | - | 7.338 ± 1.513 | 16.653 ± 1.770 | 6.316 ± 0.426 | - |
+| cpu/elementwise_reduction | `reduce_min_contiguous_axis` | contiguous_axis | f64 | 1 | `2048x2048` | 0.886 ± 0.029 | - | 0.935 ± 0.106 | - | 0.743 ± 0.119 | 0.876 ± 0.126 | 0.576 ± 0.057 | - |
+| cpu/elementwise_reduction | `reduce_min_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.811 ± 0.110 | - | 0.806 ± 0.093 | - | 1.124 ± 0.143 | 1.253 ± 0.116 | 1.086 ± 0.340 | - |
+| cpu/elementwise_reduction | `reduce_min_strided_axis` | strided_axis | f64 | 1 | `2048x2048` | 0.823 ± 0.071 | - | 0.812 ± 0.054 | - | 4.864 ± 0.200 | 1.925 ± 0.238 | 0.836 ± 0.094 | - |
+| cpu/elementwise_reduction | `reduce_min_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 2.078 ± 0.202 | - | 1.566 ± 0.180 | - | 3.414 ± 1.412 | 2.242 ± 1.294 | 1.005 ± 0.088 | - |
+| cpu/elementwise_reduction | `reduce_prod_all` | - | f64 | 1 | `8192x4096` | 5.842 ± 0.403 | - | 5.928 ± 0.173 | - | 6.901 ± 0.232 | 41.335 ± 1.684 | 6.574 ± 1.195 | - |
+| cpu/elementwise_reduction | `reduce_prod_all` | - | f64 | 4 | `8192x4096` | 5.604 ± 0.485 | - | 5.228 ± 0.277 | - | 7.033 ± 1.455 | 26.700 ± 2.627 | 7.896 ± 0.403 | - |
+| cpu/elementwise_reduction | `reduce_prod_contiguous_axis` | contiguous_axis | f64 | 1 | `2048x2048` | 0.697 ± 0.075 | - | 0.703 ± 0.083 | - | 0.836 ± 0.078 | 1.077 ± 0.028 | 0.878 ± 0.058 | - |
+| cpu/elementwise_reduction | `reduce_prod_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.666 ± 0.019 | - | 0.758 ± 0.053 | - | 1.048 ± 0.141 | 1.364 ± 0.110 | 0.854 ± 0.080 | - |
+| cpu/elementwise_reduction | `reduce_prod_strided_axis` | strided_axis | f64 | 1 | `2048x2048` | 0.718 ± 0.050 | - | 0.761 ± 0.032 | - | 3.842 ± 0.132 | 2.006 ± 0.098 | 1.058 ± 0.387 | - |
+| cpu/elementwise_reduction | `reduce_prod_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 1.421 ± 0.340 | - | 1.381 ± 0.039 | - | 3.319 ± 0.738 | 2.111 ± 0.340 | 1.260 ± 0.688 | - |
+| cpu/elementwise_reduction | `reduce_sum_all` | - | f64 | 1 | `8192x4096` | 7.723 ± 1.182 | - | 6.351 ± 1.558 | - | 6.998 ± 0.197 | 31.981 ± 3.723 | 7.623 ± 0.490 | - |
+| cpu/elementwise_reduction | `reduce_sum_all` | - | f64 | 4 | `8192x4096` | 4.850 ± 0.589 | - | 5.016 ± 0.051 | - | 7.159 ± 1.533 | 21.675 ± 2.769 | 6.513 ± 0.385 | - |
+| cpu/elementwise_reduction | `reduce_sum_contiguous_axis` | contiguous_axis | f64 | 1 | `2048x2048` | 0.645 ± 0.048 | - | 0.730 ± 0.104 | - | 0.890 ± 0.065 | 0.884 ± 0.010 | 0.976 ± 0.123 | - |
+| cpu/elementwise_reduction | `reduce_sum_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.650 ± 0.081 | - | 0.644 ± 0.056 | - | 1.002 ± 0.172 | 1.488 ± 0.723 | 0.979 ± 0.154 | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_contiguous_axis` | contiguous_axis | f64 | 1 | `2048x2048` | 0.735 ± 0.032 | 0.696 ± 0.028 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_contiguous_axis` | contiguous_axis | f64 | 4 | `2048x2048` | 0.944 ± 0.179 | 1.140 ± 0.106 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_strided_axis` | strided_axis | f64 | 1 | `2048x2048` | 0.924 ± 0.088 | 0.916 ± 0.246 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/elementwise_reduction | `reduce_sum_squares_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 1.722 ± 0.372 | 1.594 ± 0.123 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/elementwise_reduction | `reduce_sum_strided_axis` | strided_axis | f64 | 1 | `2048x2048` | 0.750 ± 0.053 | - | 0.752 ± 0.059 | - | 5.229 ± 0.748 | 1.852 ± 0.047 | 1.081 ± 0.229 | - |
+| cpu/elementwise_reduction | `reduce_sum_strided_axis` | strided_axis | f64 | 4 | `2048x2048` | 1.358 ± 0.386 | - | 1.341 ± 0.026 | - | 3.365 ± 0.607 | 2.256 ± 0.403 | 0.987 ± 0.100 | - |
+| cpu/elementwise_reduction | `rem` | - | f64 | 1 | `8388608` | 35.318 ± 7.972 | - | 36.606 ± 6.853 | - | 31.587 ± 1.408 | 44.271 ± 7.555 | 27.272 ± 7.419 | 30.593 ± 1.828 |
+| cpu/elementwise_reduction | `rem` | - | f64 | 4 | `8388608` | 13.257 ± 2.067 | - | 13.064 ± 1.883 | - | 24.532 ± 6.960 | 33.917 ± 5.371 | 34.884 ± 11.820 | 18.413 ± 10.089 |
+| cpu/elementwise_reduction | `rsqrt` | - | f64 | 1 | `33554432` | 22.757 ± 5.831 | - | 26.867 ± 7.491 | - | 17.737 ± 0.405 | 40.687 ± 1.488 | 40.628 ± 1.135 | 46.516 ± 4.861 |
+| cpu/elementwise_reduction | `rsqrt` | - | f64 | 4 | `33554432` | 14.374 ± 2.134 | - | 18.300 ± 2.021 | - | 15.135 ± 2.522 | 26.955 ± 4.289 | 40.587 ± 6.885 | 14.816 ± 7.873 |
+| cpu/elementwise_reduction | `select` | - | f64 | 1 | `33554432` | 26.930 ± 1.796 | - | 27.559 ± 1.749 | - | 17.307 ± 0.792 | 29.973 ± 3.938 | 22.760 ± 5.363 | - |
+| cpu/elementwise_reduction | `select` | - | f64 | 4 | `33554432` | 30.032 ± 6.351 | - | 29.889 ± 2.906 | - | 21.677 ± 0.799 | 27.697 ± 3.647 | 28.878 ± 5.808 | - |
+| cpu/elementwise_reduction | `sign` | - | f64 | 1 | `33554432` | 12.373 ± 5.591 | - | 12.247 ± 2.119 | - | 11.429 ± 1.093 | 18.325 ± 1.378 | 11.413 ± 4.448 | 24.622 ± 1.030 |
+| cpu/elementwise_reduction | `sign` | - | f64 | 4 | `33554432` | 13.688 ± 0.829 | - | 13.949 ± 0.404 | - | 14.654 ± 0.939 | 14.924 ± 2.907 | 13.340 ± 1.526 | 14.963 ± 0.875 |
+| cpu/elementwise_reduction | `sin` | - | f64 | 1 | `8388608` | 24.199 ± 1.800 | - | 26.047 ± 4.990 | - | 32.774 ± 0.403 | 26.026 ± 0.694 | 31.347 ± 6.344 | 29.716 ± 1.953 |
+| cpu/elementwise_reduction | `sin` | - | f64 | 4 | `8388608` | 16.196 ± 6.865 | - | 14.507 ± 4.872 | - | 21.634 ± 5.565 | 24.762 ± 11.372 | 35.133 ± 6.276 | 12.755 ± 2.180 |
+| cpu/elementwise_reduction | `sqrt` | - | f64 | 1 | `33554432` | 16.478 ± 7.251 | - | 14.782 ± 4.060 | - | 12.106 ± 0.524 | 23.805 ± 2.678 | 28.086 ± 1.704 | 27.744 ± 2.944 |
+| cpu/elementwise_reduction | `sqrt` | - | f64 | 4 | `33554432` | 13.965 ± 4.048 | - | 14.469 ± 1.123 | - | 15.128 ± 2.886 | 18.106 ± 3.539 | 26.525 ± 10.689 | 22.175 ± 11.701 |
+| cpu/elementwise_reduction | `sub` | - | f64 | 1 | `33554432` | 20.131 ± 1.976 | - | 28.601 ± 13.474 | - | 18.603 ± 1.882 | 29.438 ± 3.130 | 16.916 ± 13.976 | 16.692 ± 0.656 |
+| cpu/elementwise_reduction | `sub` | - | f64 | 4 | `33554432` | 20.315 ± 0.788 | - | 20.913 ± 2.040 | - | 22.210 ± 4.423 | 25.866 ± 0.899 | 32.355 ± 26.519 | 28.026 ± 4.615 |
+| cpu/elementwise_reduction | `tanh` | - | f64 | 1 | `8388608` | 70.483 ± 0.938 | - | 76.006 ± 7.272 | - | 74.921 ± 7.911 | 12.990 ± 0.666 | 49.687 ± 3.641 | 54.499 ± 6.295 |
+| cpu/elementwise_reduction | `tanh` | - | f64 | 4 | `8388608` | 25.820 ± 8.058 | - | 38.022 ± 8.092 | - | 47.262 ± 10.949 | 12.376 ± 4.286 | 42.894 ± 5.416 | 19.333 ± 6.701 |
+| cpu/elementwise_reduction | `where_select` | - | f64 | 1 | `33554432` | 37.623 ± 6.809 | 32.002 ± 5.492 | unsupported | - | 17.281 ± 1.003 | 23.954 ± 1.138 | - | - |
+| cpu/elementwise_reduction | `where_select` | - | f64 | 4 | `33554432` | 29.677 ± 2.180 | 27.942 ± 1.395 | unsupported | - | 22.768 ± 1.326 | 30.831 ± 3.768 | - | - |
+| cpu/indexing_layout | `concatenate` | - | f64 | 1 | `1048576+1048576` | 0.658 ± 0.029 | - | 0.822 ± 0.247 | - | 0.613 ± 0.033 | 0.808 ± 0.117 | 0.729 ± 0.029 | - |
+| cpu/indexing_layout | `concatenate` | - | f64 | 4 | `1048576+1048576` | 0.562 ± 0.055 | - | 0.637 ± 0.017 | - | 1.314 ± 0.178 | 1.484 ± 0.111 | 0.733 ± 0.050 | - |
+| cpu/indexing_layout | `dynamic_slice` | - | f64 | 1 | `4194304 -> 2097152` | 0.836 ± 0.206 | - | 0.584 ± 0.010 | - | 0.604 ± 0.042 | 0.916 ± 0.129 | 0.673 ± 0.023 | - |
+| cpu/indexing_layout | `dynamic_slice` | - | f64 | 4 | `4194304 -> 2097152` | 0.578 ± 0.142 | - | 0.623 ± 0.037 | - | 1.011 ± 0.070 | 1.518 ± 0.493 | 0.728 ± 0.037 | - |
+| cpu/indexing_layout | `dynamic_update_slice` | - | f64 | 1 | `2097152` | 1.019 ± 0.115 | - | unsupported | - | 1.295 ± 0.102 | 1.429 ± 0.038 | 1.252 ± 2.923 | - |
+| cpu/indexing_layout | `dynamic_update_slice` | - | f64 | 4 | `2097152` | 0.990 ± 0.110 | - | unsupported | - | 2.212 ± 0.898 | 1.958 ± 0.526 | 1.041 ± 2.604 | - |
+| cpu/indexing_layout | `gather` | - | f64 | 1 | `262144` | 0.403 ± 0.074 | - | 0.447 ± 0.306 | - | 0.289 ± 0.031 | 0.560 ± 0.526 | 0.903 ± 0.469 | - |
+| cpu/indexing_layout | `gather` | - | f64 | 4 | `262144` | 0.276 ± 0.008 | - | 0.308 ± 0.021 | - | 0.341 ± 0.031 | 1.042 ± 0.540 | 1.003 ± 0.869 | - |
+| cpu/indexing_layout | `pad` | - | f64 | 1 | `2097152` | 0.901 ± 0.133 | - | 0.721 ± 0.102 | - | 1.063 ± 0.091 | 1.059 ± 0.093 | - | - |
+| cpu/indexing_layout | `pad` | - | f64 | 4 | `2097152` | 0.621 ± 0.053 | - | 0.544 ± 0.019 | - | 1.932 ± 0.853 | 1.561 ± 0.171 | - | - |
+| cpu/indexing_layout | `reverse` | - | f64 | 1 | `2097152` | 0.752 ± 0.097 | - | 0.704 ± 0.089 | - | 0.668 ± 0.139 | 0.766 ± 0.084 | 1.213 ± 3.613 | - |
+| cpu/indexing_layout | `reverse` | - | f64 | 4 | `2097152` | 0.637 ± 0.173 | - | 0.594 ± 0.041 | - | 1.201 ± 0.413 | 1.059 ± 0.219 | 1.344 ± 2.685 | - |
+| cpu/indexing_layout | `scatter` | - | f64 | 1 | `262144` | 0.942 ± 1.116 | - | 1.059 ± 0.453 | - | 0.388 ± 0.033 | 0.400 ± 0.076 | 0.313 ± 0.002 | - |
+| cpu/indexing_layout | `scatter` | - | f64 | 4 | `262144` | 0.562 ± 0.168 | - | 0.600 ± 0.040 | - | 0.827 ± 0.665 | 0.474 ± 0.220 | 0.373 ± 2.160 | - |
+| cpu/indexing_layout | `slice` | - | f64 | 1 | `4194304 -> 2096128` | 1.322 ± 0.147 | - | 0.001 ± 0.000 | - | 1.011 ± 0.021 | 1.622 ± 0.149 | 1.706 ± 0.339 | - |
+| cpu/indexing_layout | `slice` | - | f64 | 4 | `4194304 -> 2096128` | 1.166 ± 0.256 | - | 0.001 ± 0.000 | - | 1.596 ± 0.733 | 1.373 ± 0.061 | 1.407 ± 0.058 | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1024x2x2` | 0.066 ± 0.018 | - | 0.063 ± 0.027 | - | 0.112 ± 0.000 | 0.109 ± 0.018 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1024x4x4` | 0.100 ± 0.001 | - | 0.120 ± 0.018 | - | 0.140 ± 0.001 | 0.155 ± 0.029 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1024x8x8` | 0.329 ± 0.075 | - | 0.296 ± 0.055 | - | 0.216 ± 0.000 | 0.271 ± 0.071 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1x128x128` | 0.053 ± 0.003 | - | 0.051 ± 0.022 | - | 0.038 ± 0.000 | 0.323 ± 0.139 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.008 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1x32x32` | 0.003 ± 0.000 | - | 0.004 ± 0.001 | - | 0.005 ± 0.000 | 0.071 ± 0.030 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1x4x4` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.009 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `1x8x8` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.008 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `3x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.009 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `3x4x4` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.008 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `3x8x8` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | - | 0.004 ± 0.000 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `4x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.008 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `4x4x4` | 0.001 ± 0.000 | - | 0.003 ± 0.000 | - | 0.004 ± 0.000 | 0.009 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `4x8x8` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.005 ± 0.000 | 0.070 ± 0.025 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `8x128x128` | 0.484 ± 0.096 | - | 0.581 ± 0.457 | - | 0.239 ± 0.024 | 0.308 ± 0.057 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `8x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.004 ± 0.000 | 0.009 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `8x32x32` | 0.018 ± 0.001 | - | 0.019 ± 0.006 | - | 0.015 ± 0.001 | 0.052 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `8x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.005 ± 0.000 | 0.009 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 1 | `8x8x8` | 0.003 ± 0.001 | - | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.059 ± 0.023 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1024x2x2` | 0.057 ± 0.005 | - | 0.055 ± 0.009 | - | 0.225 ± 0.053 | 0.097 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1024x4x4` | 0.104 ± 0.001 | - | 0.116 ± 0.010 | - | 0.242 ± 0.106 | 0.127 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1024x8x8` | 0.239 ± 0.029 | - | 0.237 ± 0.009 | - | 0.342 ± 0.042 | 0.217 ± 0.011 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1x128x128` | 0.052 ± 0.003 | - | 0.047 ± 0.008 | - | 0.164 ± 0.055 | 0.112 ± 0.037 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.131 ± 0.066 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1x32x32` | 0.004 ± 0.001 | - | 0.004 ± 0.000 | - | 0.023 ± 0.058 | 0.056 ± 0.011 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1x4x4` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.080 ± 0.045 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `1x8x8` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.023 ± 0.053 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `3x2x2` | 0.003 ± 0.002 | - | 0.002 ± 0.000 | - | 0.097 ± 0.076 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `3x4x4` | 0.001 ± 0.000 | - | 0.005 ± 0.000 | - | 0.088 ± 0.040 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `3x8x8` | 0.002 ± 0.000 | - | 0.002 ± 0.000 | - | 0.046 ± 0.090 | 0.008 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `4x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.106 ± 0.071 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `4x4x4` | 0.003 ± 0.000 | - | 0.006 ± 0.004 | - | 0.101 ± 0.083 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `4x8x8` | 0.002 ± 0.000 | - | 0.007 ± 0.003 | - | 0.074 ± 0.083 | 0.044 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `8x128x128` | 0.334 ± 0.010 | - | 0.340 ± 0.087 | - | 0.661 ± 0.338 | 0.188 ± 0.022 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `8x2x2` | 0.004 ± 0.001 | - | 0.003 ± 0.001 | - | 0.119 ± 0.011 | 0.007 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `8x32x32` | 0.018 ± 0.005 | - | 0.020 ± 0.003 | - | 0.105 ± 0.117 | 0.061 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `8x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.079 ± 0.068 | 0.008 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_cholesky` | - | f64 | 4 | `8x8x8` | 0.006 ± 0.004 | - | 0.009 ± 0.006 | - | 0.031 ± 0.064 | 0.053 ± 0.008 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1024x2x2` | 0.367 ± 0.054 | - | 0.358 ± 0.085 | - | 0.420 ± 0.006 | 1.023 ± 0.116 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1024x4x4` | 1.502 ± 0.161 | - | 1.454 ± 0.122 | - | 1.691 ± 0.124 | 4.927 ± 1.660 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1024x8x8` | 4.919 ± 0.271 | - | 5.304 ± 0.406 | - | 7.669 ± 0.391 | 8.416 ± 2.613 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1x128x128` | 2.942 ± 0.188 | - | 3.144 ± 0.139 | - | 3.449 ± 0.142 | 4.231 ± 0.120 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1x2x2` | 0.001 ± 0.000 | - | 0.003 ± 0.000 | - | 0.005 ± 0.001 | 0.036 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1x32x32` | 0.089 ± 0.011 | - | 0.089 ± 0.017 | - | 0.104 ± 0.031 | 0.150 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.006 ± 0.000 | 0.017 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `1x8x8` | 0.006 ± 0.000 | - | 0.007 ± 0.000 | - | 0.011 ± 0.000 | 0.053 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.006 ± 0.002 | 0.015 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `3x4x4` | 0.006 ± 0.001 | - | 0.006 ± 0.000 | - | 0.010 ± 0.000 | 0.016 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `3x8x8` | 0.014 ± 0.000 | - | 0.015 ± 0.000 | - | 0.023 ± 0.001 | 0.063 ± 0.011 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.007 ± 0.000 | 0.017 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `4x4x4` | 0.006 ± 0.000 | - | 0.009 ± 0.001 | - | 0.011 ± 0.000 | 0.030 ± 0.100 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `4x8x8` | 0.018 ± 0.000 | - | 0.019 ± 0.000 | - | 0.029 ± 0.001 | 0.084 ± 0.020 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `8x128x128` | 23.902 ± 1.143 | - | 23.460 ± 1.420 | - | 24.890 ± 0.898 | 36.060 ± 3.344 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `8x2x2` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | - | 0.009 ± 0.002 | 0.019 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `8x32x32` | 0.754 ± 0.107 | - | 0.645 ± 0.024 | - | 0.829 ± 0.082 | 0.987 ± 0.106 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `8x4x4` | 0.012 ± 0.003 | - | 0.013 ± 0.003 | - | 0.018 ± 0.000 | 0.027 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 1 | `8x8x8` | 0.036 ± 0.000 | - | 0.037 ± 0.001 | - | 0.054 ± 0.000 | 0.119 ± 0.126 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1024x2x2` | 0.321 ± 0.025 | - | 0.348 ± 0.049 | - | 0.535 ± 0.188 | 0.890 ± 0.119 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1024x4x4` | 0.843 ± 0.042 | - | 0.843 ± 0.074 | - | 2.428 ± 1.165 | 1.205 ± 0.082 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1024x8x8` | 2.688 ± 0.264 | - | 2.766 ± 0.362 | - | 8.762 ± 3.584 | 3.781 ± 0.235 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1x128x128` | 3.438 ± 0.466 | - | 3.521 ± 0.285 | - | 3.409 ± 0.227 | 3.713 ± 0.088 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.005 ± 0.001 | 0.012 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1x32x32` | 0.216 ± 0.005 | - | 0.095 ± 0.104 | - | 0.094 ± 0.002 | 0.157 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1x4x4` | 0.003 ± 0.001 | - | 0.004 ± 0.000 | - | 0.006 ± 0.000 | 0.027 ± 0.012 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `1x8x8` | 0.006 ± 0.001 | - | 0.009 ± 0.002 | - | 0.011 ± 0.002 | 0.016 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | - | 0.006 ± 0.000 | 0.017 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `3x4x4` | 0.005 ± 0.000 | - | 0.006 ± 0.000 | - | 0.009 ± 0.001 | 0.015 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `3x8x8` | 0.015 ± 0.003 | - | 0.016 ± 0.000 | - | 0.023 ± 0.001 | 0.085 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `4x2x2` | 0.003 ± 0.001 | - | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.018 ± 0.010 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `4x4x4` | 0.007 ± 0.000 | - | 0.008 ± 0.001 | - | 0.013 ± 0.001 | 0.018 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `4x8x8` | 0.019 ± 0.003 | - | 0.023 ± 0.004 | - | 0.030 ± 0.003 | 0.092 ± 0.015 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `8x128x128` | 13.074 ± 1.629 | - | 12.642 ± 3.350 | - | 32.582 ± 3.891 | 16.099 ± 0.538 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `8x2x2` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | - | 0.008 ± 0.000 | 0.021 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `8x32x32` | 0.478 ± 0.026 | - | 0.485 ± 0.054 | - | 0.948 ± 0.256 | 0.501 ± 0.017 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `8x4x4` | 0.012 ± 0.000 | - | 0.013 ± 0.000 | - | 0.019 ± 0.001 | 0.025 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | c64 | 4 | `8x8x8` | 0.037 ± 0.002 | - | 0.039 ± 0.001 | - | 0.086 ± 0.102 | 0.125 ± 0.029 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1024x2x2` | 0.409 ± 0.158 | - | 0.397 ± 0.077 | - | 0.292 ± 0.003 | 0.808 ± 0.602 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1024x4x4` | 1.328 ± 0.187 | - | 1.455 ± 0.307 | - | 1.389 ± 0.181 | 1.744 ± 0.174 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1024x8x8` | 4.474 ± 0.395 | - | 4.508 ± 1.077 | - | 5.981 ± 0.144 | 6.365 ± 1.335 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1x128x128` | 1.941 ± 0.426 | - | 1.822 ± 0.102 | - | 1.137 ± 0.083 | 2.251 ± 1.347 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1x2x2` | 0.001 ± 0.000 | - | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1x32x32` | 0.063 ± 0.006 | - | 0.063 ± 0.009 | - | 0.072 ± 0.004 | 0.250 ± 0.032 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1x4x4` | 0.006 ± 0.001 | - | 0.009 ± 0.000 | - | 0.007 ± 0.001 | 0.015 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `1x8x8` | 0.006 ± 0.001 | - | 0.008 ± 0.008 | - | 0.010 ± 0.002 | 0.017 ± 0.013 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.014 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `3x4x4` | 0.005 ± 0.000 | - | 0.007 ± 0.001 | - | 0.008 ± 0.000 | 0.015 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `3x8x8` | 0.016 ± 0.013 | - | 0.017 ± 0.000 | - | 0.020 ± 0.004 | 0.027 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.005 ± 0.000 | 0.023 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `4x4x4` | 0.006 ± 0.000 | - | 0.007 ± 0.000 | - | 0.010 ± 0.000 | 0.050 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `4x8x8` | 0.020 ± 0.003 | - | 0.021 ± 0.003 | - | 0.027 ± 0.006 | 0.037 ± 0.019 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `8x128x128` | 15.912 ± 1.809 | - | 15.351 ± 0.524 | - | 7.973 ± 0.628 | 9.498 ± 0.484 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | 0.006 ± 0.006 | - | 0.008 ± 0.002 | 0.014 ± 0.009 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `8x32x32` | 0.577 ± 0.096 | - | 0.621 ± 0.071 | - | 0.609 ± 0.067 | 1.585 ± 0.862 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `8x4x4` | 0.010 ± 0.000 | - | 0.011 ± 0.000 | - | 0.015 ± 0.003 | 0.022 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 1 | `8x8x8` | 0.038 ± 0.023 | - | 0.032 ± 0.005 | - | 0.045 ± 0.011 | 0.093 ± 0.037 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1024x2x2` | 0.350 ± 0.060 | - | 0.356 ± 0.081 | - | 0.694 ± 0.005 | 0.562 ± 0.038 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1024x4x4` | 1.409 ± 0.158 | - | 1.451 ± 0.232 | - | 1.454 ± 0.654 | 1.000 ± 0.020 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1024x8x8` | 2.285 ± 0.161 | - | 2.286 ± 0.371 | - | 8.384 ± 4.796 | 2.714 ± 0.056 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1x128x128` | 1.956 ± 0.154 | - | 1.827 ± 0.058 | - | 1.236 ± 0.842 | 1.060 ± 0.059 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.013 ± 0.001 | 0.012 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1x32x32` | 0.065 ± 0.007 | - | 0.065 ± 0.001 | - | 0.175 ± 0.004 | 0.126 ± 0.018 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1x4x4` | 0.002 ± 0.001 | - | 0.003 ± 0.000 | - | 0.006 ± 0.001 | 0.011 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `1x8x8` | 0.005 ± 0.000 | - | 0.006 ± 0.000 | - | 0.009 ± 0.001 | 0.014 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.015 ± 0.001 | 0.013 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `3x4x4` | 0.005 ± 0.001 | - | 0.006 ± 0.026 | - | 0.008 ± 0.001 | 0.015 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `3x8x8` | 0.012 ± 0.000 | - | 0.014 ± 0.004 | - | 0.019 ± 0.001 | 0.027 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `4x2x2` | 0.002 ± 0.000 | - | 0.005 ± 0.001 | - | 0.015 ± 0.000 | 0.014 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `4x4x4` | 0.006 ± 0.000 | - | 0.007 ± 0.000 | - | 0.010 ± 0.001 | 0.033 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `4x8x8` | 0.016 ± 0.003 | - | 0.017 ± 0.003 | - | 0.024 ± 0.000 | 0.030 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `8x128x128` | 8.236 ± 1.171 | - | 8.823 ± 0.746 | - | 13.207 ± 7.298 | 4.274 ± 0.393 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `8x2x2` | 0.005 ± 0.000 | - | 0.005 ± 0.000 | - | 0.018 ± 0.001 | 0.013 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `8x32x32` | 0.373 ± 0.039 | - | 0.368 ± 0.060 | - | 0.578 ± 0.082 | 0.345 ± 0.034 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `8x4x4` | 0.011 ± 0.023 | - | 0.012 ± 0.000 | - | 0.015 ± 0.003 | 0.021 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_eigh` | - | f64 | 4 | `8x8x8` | 0.038 ± 0.039 | - | 0.037 ± 0.007 | - | 0.043 ± 0.001 | 0.117 ± 0.013 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1024x2x2` | 0.265 ± 0.021 | - | 0.248 ± 0.010 | - | 0.126 ± 0.011 | 0.864 ± 0.312 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1024x4x4` | 1.044 ± 0.172 | - | 0.997 ± 0.151 | - | 0.711 ± 0.018 | 1.980 ± 0.497 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1024x8x8` | 2.843 ± 0.055 | - | 2.627 ± 0.036 | - | 2.356 ± 0.066 | 6.897 ± 1.088 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1x128x128` | 0.475 ± 0.009 | - | 0.461 ± 0.127 | - | 0.459 ± 0.027 | 1.574 ± 1.566 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.005 ± 0.000 | 0.010 ± 0.012 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1x32x32` | 0.029 ± 0.000 | - | 0.029 ± 0.001 | - | 0.030 ± 0.001 | 0.123 ± 0.116 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.006 ± 0.000 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `1x8x8` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.007 ± 0.000 | 0.041 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.005 ± 0.000 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `3x4x4` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.007 ± 0.000 | 0.027 ± 0.028 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `3x8x8` | 0.009 ± 0.001 | - | 0.009 ± 0.000 | - | 0.012 ± 0.000 | 0.030 ± 0.008 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.005 ± 0.000 | 0.009 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `4x4x4` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | - | 0.008 ± 0.000 | 0.028 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `4x8x8` | 0.011 ± 0.000 | - | 0.014 ± 0.003 | - | 0.014 ± 0.000 | 0.032 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `8x128x128` | 3.823 ± 0.069 | - | 3.964 ± 0.275 | - | 3.610 ± 0.161 | 12.379 ± 7.056 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.007 ± 0.000 | 0.015 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `8x32x32` | 0.216 ± 0.003 | - | 0.216 ± 0.021 | - | 0.195 ± 0.012 | 0.710 ± 0.102 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `8x4x4` | 0.008 ± 0.000 | - | 0.009 ± 0.000 | - | 0.013 ± 0.002 | 0.019 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 1 | `8x8x8` | 0.023 ± 0.005 | - | 0.022 ± 0.003 | - | 0.025 ± 0.004 | 0.137 ± 0.051 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1024x2x2` | 0.262 ± 0.030 | - | 0.290 ± 0.135 | - | 0.177 ± 0.043 | 0.530 ± 0.030 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1024x4x4` | 0.992 ± 0.168 | - | 0.985 ± 0.036 | - | 0.919 ± 0.118 | 1.020 ± 0.018 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1024x8x8` | 1.534 ± 0.452 | - | 1.497 ± 0.176 | - | 2.671 ± 0.130 | 2.683 ± 0.013 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1x128x128` | 0.519 ± 0.057 | - | 0.525 ± 0.107 | - | 0.573 ± 0.133 | 0.999 ± 0.027 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1x2x2` | 0.001 ± 0.000 | - | 0.002 ± 0.000 | - | 0.005 ± 0.000 | 0.009 ± 0.000 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1x32x32` | 0.030 ± 0.001 | - | 0.030 ± 0.001 | - | 0.031 ± 0.007 | 0.128 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.007 ± 0.000 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `1x8x8` | 0.003 ± 0.000 | - | 0.005 ± 0.001 | - | 0.008 ± 0.002 | 0.012 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `3x2x2` | 0.005 ± 0.002 | - | 0.003 ± 0.000 | - | 0.005 ± 0.001 | 0.008 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `3x4x4` | 0.004 ± 0.000 | - | 0.005 ± 0.001 | - | 0.008 ± 0.041 | 0.012 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `3x8x8` | 0.011 ± 0.002 | - | 0.010 ± 0.003 | - | 0.012 ± 0.000 | 0.023 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `4x2x2` | 0.002 ± 0.001 | - | 0.003 ± 0.000 | - | 0.006 ± 0.002 | 0.009 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `4x4x4` | 0.005 ± 0.000 | - | 0.006 ± 0.001 | - | 0.009 ± 0.033 | 0.014 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `4x8x8` | 0.011 ± 0.003 | - | 0.012 ± 0.000 | - | 0.017 ± 0.004 | 0.027 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `8x128x128` | 2.335 ± 0.106 | - | 2.290 ± 0.166 | - | 4.763 ± 0.710 | 4.108 ± 0.074 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `8x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `8x32x32` | 0.194 ± 0.170 | - | 0.198 ± 0.050 | - | 0.221 ± 0.028 | 0.374 ± 0.069 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `8x4x4` | 0.010 ± 0.002 | - | 0.020 ± 0.000 | - | 0.012 ± 0.003 | 0.018 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_eigvalsh` | - | f64 | 4 | `8x8x8` | 0.021 ± 0.000 | - | 0.024 ± 0.005 | - | 0.027 ± 0.003 | 0.100 ± 0.009 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1024x2x2` | 0.072 ± 0.002 | - | 0.072 ± 0.001 | - | 0.202 ± 0.016 | 0.182 ± 0.092 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1024x4x4` | 0.168 ± 0.007 | - | 0.178 ± 0.016 | - | 0.338 ± 0.069 | 0.337 ± 0.040 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1024x8x8` | 0.456 ± 0.037 | - | 0.466 ± 0.035 | - | 0.582 ± 0.131 | 0.576 ± 0.091 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1x128x128` | 0.131 ± 0.004 | - | 0.133 ± 0.010 | - | 0.075 ± 0.009 | 0.159 ± 0.037 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.008 ± 0.001 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1x32x32` | 0.010 ± 0.002 | - | 0.009 ± 0.000 | - | 0.011 ± 0.000 | 0.051 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.007 ± 0.000 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1x64x24` | 0.011 ± 0.000 | - | 0.012 ± 0.000 | - | 0.014 ± 0.003 | 0.061 ± 0.021 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `1x8x8` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.007 ± 0.000 | 0.012 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.009 ± 0.000 | 0.010 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `3x4x4` | 0.003 ± 0.000 | - | 0.003 ± 0.000 | - | 0.009 ± 0.001 | 0.013 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `3x8x8` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.010 ± 0.037 | 0.061 ± 0.019 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.009 ± 0.000 | 0.011 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `4x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.001 | - | 0.009 ± 0.000 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `4x8x8` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.010 ± 0.031 | 0.057 ± 0.017 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `8x128x128` | 1.187 ± 0.031 | - | 1.211 ± 0.137 | - | 0.644 ± 0.103 | 0.611 ± 0.042 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `8x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.009 ± 0.000 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `8x32x32` | 0.054 ± 0.001 | - | 0.056 ± 0.007 | - | 0.042 ± 0.007 | 0.108 ± 0.010 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `8x4x4` | 0.004 ± 0.000 | - | 0.004 ± 0.001 | - | 0.010 ± 0.000 | 0.036 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 1 | `8x8x8` | 0.005 ± 0.000 | - | 0.006 ± 0.000 | - | 0.012 ± 0.000 | 0.051 ± 0.012 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1024x2x2` | 0.077 ± 0.002 | - | 0.085 ± 0.005 | - | 0.480 ± 0.140 | 0.216 ± 0.158 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1024x4x4` | 0.178 ± 0.010 | - | 0.183 ± 0.007 | - | 0.463 ± 0.067 | 0.249 ± 0.037 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1024x8x8` | 0.506 ± 0.035 | - | 0.494 ± 0.066 | - | 0.799 ± 0.133 | 0.305 ± 0.028 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1x128x128` | 0.229 ± 0.116 | - | 0.205 ± 0.009 | - | 0.151 ± 0.083 | 0.155 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1x2x2` | 0.005 ± 0.000 | - | 0.003 ± 0.000 | - | 0.114 ± 0.067 | 0.009 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1x32x32` | 0.008 ± 0.000 | - | 0.009 ± 0.000 | - | 0.046 ± 0.027 | 0.074 ± 0.019 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1x4x4` | 0.005 ± 0.000 | - | 0.003 ± 0.001 | - | 0.068 ± 0.107 | 0.009 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1x64x24` | 0.015 ± 0.003 | - | 0.011 ± 0.000 | - | 0.105 ± 0.038 | 0.142 ± 0.043 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `1x8x8` | 0.006 ± 0.000 | - | 0.003 ± 0.000 | - | 0.100 ± 0.082 | 0.012 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.094 ± 0.057 | 0.011 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `3x4x4` | 0.003 ± 0.000 | - | 0.003 ± 0.000 | - | 0.051 ± 0.053 | 0.014 ± 0.010 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `3x8x8` | 0.003 ± 0.000 | - | 0.011 ± 0.006 | - | 0.088 ± 0.065 | 0.108 ± 0.067 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `4x2x2` | 0.006 ± 0.000 | - | 0.003 ± 0.000 | - | 0.100 ± 0.020 | 0.013 ± 0.100 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `4x4x4` | 0.007 ± 0.000 | - | 0.004 ± 0.000 | - | 0.130 ± 0.034 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `4x8x8` | 0.004 ± 0.000 | - | 0.004 ± 0.000 | - | 0.118 ± 0.066 | 0.087 ± 0.035 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `8x128x128` | 0.765 ± 0.113 | - | 0.598 ± 0.061 | - | 0.920 ± 0.128 | 0.984 ± 0.192 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `8x2x2` | 0.006 ± 0.000 | - | 0.003 ± 0.001 | - | 0.119 ± 0.026 | 0.036 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `8x32x32` | 0.055 ± 0.004 | - | 0.058 ± 0.001 | - | 0.175 ± 0.206 | 0.148 ± 0.020 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `8x4x4` | 0.008 ± 0.000 | - | 0.004 ± 0.007 | - | 0.176 ± 0.042 | 0.075 ± 0.018 | - | - |
+| cpu/linalg_batch_families | `batched_lu` | - | f64 | 4 | `8x8x8` | 0.005 ± 0.000 | - | 0.006 ± 0.000 | - | 0.131 ± 0.074 | 0.063 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1024x2x2` | 0.182 ± 0.120 | - | 0.168 ± 0.068 | - | 0.284 ± 0.000 | 0.963 ± 0.326 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1024x4x4` | 0.415 ± 0.087 | - | 0.449 ± 0.242 | - | 0.588 ± 0.013 | 0.988 ± 0.242 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1024x8x8` | 0.951 ± 0.052 | - | 1.182 ± 0.992 | - | 1.420 ± 0.018 | 2.480 ± 0.656 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1x128x128` | 0.416 ± 0.017 | - | 0.537 ± 0.179 | - | 0.355 ± 0.021 | 0.460 ± 0.040 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.003 ± 0.000 | 0.015 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1x32x32` | 0.011 ± 0.003 | - | 0.015 ± 0.003 | - | 0.020 ± 0.004 | 0.062 ± 0.080 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | 0.002 ± 0.000 | - | 0.003 ± 0.000 | 0.014 ± 0.065 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1x64x24` | 0.031 ± 0.022 | - | 0.022 ± 0.004 | - | 0.022 ± 0.005 | 0.162 ± 0.120 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `1x8x8` | 0.005 ± 0.000 | - | 0.008 ± 0.000 | - | 0.004 ± 0.000 | 0.037 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.004 ± 0.000 | 0.012 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `3x4x4` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.039 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `3x8x8` | 0.010 ± 0.000 | - | 0.013 ± 0.000 | - | 0.007 ± 0.000 | 0.018 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `4x2x2` | 0.002 ± 0.001 | - | 0.004 ± 0.035 | - | 0.004 ± 0.000 | 0.040 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `4x4x4` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.005 ± 0.000 | 0.017 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `4x8x8` | 0.012 ± 0.000 | - | 0.015 ± 0.000 | - | 0.008 ± 0.000 | 0.017 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `8x128x128` | 3.596 ± 1.953 | - | 3.288 ± 0.684 | - | 2.987 ± 0.065 | 5.854 ± 3.927 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `8x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.005 ± 0.000 | 0.016 ± 0.040 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `8x32x32` | 0.104 ± 0.039 | - | 0.090 ± 0.013 | - | 0.093 ± 0.001 | 0.348 ± 0.141 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `8x4x4` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | - | 0.007 ± 0.000 | 0.021 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 1 | `8x8x8` | 0.021 ± 0.000 | - | 0.024 ± 0.000 | - | 0.014 ± 0.000 | 0.065 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1024x2x2` | 0.166 ± 0.015 | - | 0.154 ± 0.013 | - | 0.411 ± 0.115 | 0.361 ± 0.013 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1024x4x4` | 0.411 ± 0.011 | - | 0.385 ± 0.053 | - | 0.835 ± 0.143 | 0.850 ± 0.059 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1024x8x8` | 0.613 ± 0.179 | - | 0.627 ± 0.023 | - | 1.798 ± 0.257 | 0.770 ± 0.100 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1x128x128` | 0.374 ± 0.022 | - | 0.436 ± 0.039 | - | 0.783 ± 0.306 | 0.373 ± 0.023 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1x2x2` | 0.004 ± 0.000 | - | 0.003 ± 0.000 | - | 0.035 ± 0.054 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1x32x32` | 0.015 ± 0.001 | - | 0.014 ± 0.003 | - | 0.052 ± 0.106 | 0.066 ± 0.020 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1x4x4` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.038 ± 0.061 | 0.013 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1x64x24` | 0.020 ± 0.005 | - | 0.019 ± 0.001 | - | 0.109 ± 0.088 | 0.095 ± 0.032 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `1x8x8` | 0.006 ± 0.000 | - | 0.004 ± 0.001 | - | 0.046 ± 0.014 | 0.015 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `3x2x2` | 0.005 ± 0.000 | - | 0.003 ± 0.001 | - | 0.033 ± 0.048 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `3x4x4` | 0.003 ± 0.000 | - | 0.003 ± 0.000 | - | 0.036 ± 0.023 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `3x8x8` | 0.011 ± 0.001 | - | 0.006 ± 0.001 | - | 0.073 ± 0.043 | 0.014 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `4x2x2` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.071 ± 0.027 | 0.013 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `4x4x4` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.041 ± 0.048 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `4x8x8` | 0.006 ± 0.006 | - | 0.006 ± 0.002 | - | 0.079 ± 0.010 | 0.015 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `8x128x128` | 2.659 ± 1.707 | - | 2.278 ± 0.139 | - | 3.863 ± 1.855 | 1.788 ± 0.372 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `8x2x2` | 0.007 ± 0.000 | - | 0.004 ± 0.000 | - | 0.032 ± 0.057 | 0.012 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `8x32x32` | 0.083 ± 0.006 | - | 0.090 ± 0.001 | - | 0.130 ± 0.048 | 0.171 ± 0.023 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `8x4x4` | 0.004 ± 0.000 | - | 0.006 ± 0.000 | - | 0.062 ± 0.027 | 0.014 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_qr` | - | f64 | 4 | `8x8x8` | 0.008 ± 0.000 | - | 0.009 ± 0.001 | - | 0.059 ± 0.027 | 0.021 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1024x2x2,rhs=1` | 0.182 ± 0.070 | - | 0.185 ± 0.142 | - | 0.117 ± 0.002 | 0.221 ± 0.084 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1024x4x4,rhs=1` | 0.176 ± 0.044 | - | 0.201 ± 0.051 | - | 0.180 ± 0.022 | 0.435 ± 0.266 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1024x8x8,rhs=1` | 0.432 ± 0.072 | - | 0.516 ± 0.192 | - | 0.327 ± 0.036 | 0.661 ± 0.229 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1x128x128,rhs=1` | 0.112 ± 0.022 | - | 0.121 ± 0.053 | - | 0.060 ± 0.001 | 0.123 ± 0.077 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1x2x2,rhs=1` | 0.001 ± 0.000 | - | 0.020 ± 0.024 | - | 0.010 ± 0.000 | 0.009 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1x32x32,rhs=1` | 0.006 ± 0.000 | - | 0.009 ± 0.001 | - | 0.013 ± 0.000 | 0.049 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1x4x4,rhs=1` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | - | 0.010 ± 0.000 | 0.033 ± 0.012 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `1x8x8,rhs=1` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.012 ± 0.002 | 0.032 ± 0.018 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `3x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.010 ± 0.000 | 0.012 ± 0.022 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `3x4x4,rhs=1` | 0.002 ± 0.000 | - | 0.005 ± 0.019 | - | 0.010 ± 0.000 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `3x8x8,rhs=1` | 0.003 ± 0.001 | - | 0.005 ± 0.000 | - | 0.011 ± 0.002 | 0.014 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `4x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | - | 0.012 ± 0.002 | 0.009 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `4x4x4,rhs=1` | 0.003 ± 0.000 | - | 0.004 ± 0.001 | - | 0.012 ± 0.002 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `4x8x8,rhs=1` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | - | 0.011 ± 0.003 | 0.017 ± 0.066 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `8x128x128,rhs=1` | 1.083 ± 0.336 | - | 0.999 ± 0.302 | - | 0.347 ± 0.002 | 0.621 ± 0.125 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `8x2x2,rhs=1` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.011 ± 0.000 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `8x32x32,rhs=1` | 0.043 ± 0.029 | - | 0.048 ± 0.018 | - | 0.035 ± 0.000 | 0.106 ± 0.044 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `8x4x4,rhs=1` | 0.003 ± 0.002 | - | 0.004 ± 0.000 | - | 0.011 ± 0.000 | 0.017 ± 0.042 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 1 | `8x8x8,rhs=1` | 0.005 ± 0.024 | - | 0.007 ± 0.001 | - | 0.012 ± 0.000 | 0.014 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1024x2x2,rhs=1` | 0.129 ± 0.075 | - | 0.093 ± 0.010 | - | 0.164 ± 0.022 | 0.282 ± 0.083 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1024x4x4,rhs=1` | 0.175 ± 0.020 | - | 0.153 ± 0.022 | - | 0.212 ± 0.023 | 0.257 ± 0.040 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1024x8x8,rhs=1` | 0.341 ± 0.099 | - | 0.327 ± 0.040 | - | 0.410 ± 0.016 | 0.660 ± 0.077 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1x128x128,rhs=1` | 0.216 ± 0.059 | - | 0.164 ± 0.064 | - | 0.069 ± 0.030 | 0.143 ± 0.028 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.003 ± 0.010 | - | 0.010 ± 0.001 | 0.008 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1x32x32,rhs=1` | 0.007 ± 0.000 | - | 0.009 ± 0.005 | - | 0.014 ± 0.001 | 0.052 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1x4x4,rhs=1` | 0.004 ± 0.004 | - | 0.008 ± 0.000 | - | 0.010 ± 0.001 | 0.010 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `1x8x8,rhs=1` | 0.002 ± 0.000 | - | 0.003 ± 0.000 | - | 0.010 ± 0.001 | 0.008 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `3x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.011 ± 0.002 | - | 0.009 ± 0.001 | 0.011 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `3x4x4,rhs=1` | 0.005 ± 0.000 | - | 0.003 ± 0.000 | - | 0.031 ± 0.041 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `3x8x8,rhs=1` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.010 ± 0.001 | 0.011 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `4x2x2,rhs=1` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.010 ± 0.001 | 0.010 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `4x4x4,rhs=1` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.011 ± 0.001 | 0.012 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `4x8x8,rhs=1` | 0.003 ± 0.001 | - | 0.005 ± 0.000 | - | 0.010 ± 0.001 | 0.011 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `8x128x128,rhs=1` | 0.558 ± 0.090 | - | 0.657 ± 0.114 | - | 0.496 ± 0.138 | 0.420 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `8x2x2,rhs=1` | 0.003 ± 0.001 | - | 0.004 ± 0.000 | - | 0.088 ± 0.070 | 0.011 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `8x32x32,rhs=1` | 0.036 ± 0.009 | - | 0.040 ± 0.005 | - | 0.142 ± 0.072 | 0.164 ± 0.031 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `8x4x4,rhs=1` | 0.003 ± 0.000 | - | 0.004 ± 0.001 | - | 0.078 ± 0.036 | 0.013 ± 0.015 | - | - |
+| cpu/linalg_batch_families | `batched_solve` | - | f64 | 4 | `8x8x8,rhs=1` | 0.004 ± 0.000 | - | 0.007 ± 0.001 | - | 0.095 ± 0.039 | 0.022 ± 0.011 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1024x2x2` | 0.886 ± 0.091 | - | 0.830 ± 0.140 | - | 1.288 ± 0.116 | 3.158 ± 0.990 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1024x4x4` | 2.686 ± 0.158 | - | 2.652 ± 0.159 | - | 5.200 ± 0.580 | 6.508 ± 0.786 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1024x8x8` | 10.065 ± 0.294 | - | 10.068 ± 1.169 | - | 16.269 ± 0.201 | 17.491 ± 1.024 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1x128x128` | 5.671 ± 0.392 | - | 5.474 ± 0.267 | - | 5.324 ± 0.217 | 5.619 ± 0.246 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.010 ± 0.001 | 0.016 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1x32x32` | 0.136 ± 0.002 | - | 0.138 ± 0.001 | - | 0.201 ± 0.064 | 0.237 ± 0.024 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1x4x4` | 0.005 ± 0.001 | - | 0.005 ± 0.000 | - | 0.011 ± 0.003 | 0.019 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1x64x24` | 0.119 ± 0.009 | - | 0.129 ± 0.006 | - | 0.192 ± 0.006 | 0.273 ± 0.044 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `1x8x8` | 0.010 ± 0.002 | - | 0.011 ± 0.000 | - | 0.024 ± 0.006 | 0.064 ± 0.055 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `3x2x2` | 0.004 ± 0.001 | - | 0.005 ± 0.001 | - | 0.010 ± 0.001 | 0.022 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `3x4x4` | 0.011 ± 0.000 | - | 0.012 ± 0.002 | - | 0.022 ± 0.003 | 0.031 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `3x8x8` | 0.029 ± 0.010 | - | 0.032 ± 0.004 | - | 0.058 ± 0.009 | 0.078 ± 0.010 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `4x2x2` | 0.005 ± 0.005 | - | 0.005 ± 0.000 | - | 0.013 ± 0.003 | 0.027 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `4x4x4` | 0.014 ± 0.002 | - | 0.013 ± 0.000 | - | 0.027 ± 0.004 | 0.039 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `4x8x8` | 0.033 ± 0.008 | - | 0.039 ± 0.006 | - | 0.073 ± 0.009 | 0.238 ± 0.246 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `8x128x128` | 46.969 ± 10.635 | - | 44.235 ± 4.889 | - | 37.871 ± 3.397 | 40.898 ± 2.823 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `8x2x2` | 0.008 ± 0.002 | - | 0.010 ± 0.036 | - | 0.019 ± 0.004 | 0.035 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `8x32x32` | 1.145 ± 0.164 | - | 1.178 ± 0.098 | - | 1.691 ± 0.061 | 2.005 ± 0.231 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `8x4x4` | 0.026 ± 0.005 | - | 0.026 ± 0.019 | - | 0.040 ± 0.001 | 0.061 ± 0.008 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 1 | `8x8x8` | 0.069 ± 0.012 | - | 0.068 ± 0.009 | - | 0.152 ± 0.085 | 0.204 ± 0.046 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1024x2x2` | 0.648 ± 0.036 | - | 0.683 ± 0.139 | - | 1.816 ± 0.824 | 3.260 ± 0.143 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1024x4x4` | 1.274 ± 0.128 | - | 1.309 ± 0.012 | - | 6.944 ± 1.461 | 4.401 ± 0.543 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1024x8x8` | 4.209 ± 0.198 | - | 5.288 ± 0.738 | - | 19.035 ± 4.076 | 10.345 ± 3.296 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1x128x128` | 5.111 ± 0.317 | - | 5.036 ± 0.167 | - | 5.112 ± 0.391 | 5.567 ± 0.153 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.000 | - | 0.009 ± 0.014 | 0.019 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1x32x32` | 0.165 ± 0.075 | - | 0.159 ± 0.031 | - | 0.183 ± 0.006 | 0.375 ± 0.104 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1x4x4` | 0.004 ± 0.001 | - | 0.005 ± 0.000 | - | 0.010 ± 0.000 | 0.023 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1x64x24` | 0.138 ± 0.018 | - | 0.147 ± 0.041 | - | 0.232 ± 0.124 | 0.355 ± 0.316 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `1x8x8` | 0.012 ± 0.002 | - | 0.013 ± 0.003 | - | 0.027 ± 0.003 | 0.030 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `3x2x2` | 0.010 ± 0.000 | - | 0.006 ± 0.001 | - | 0.011 ± 0.002 | 0.021 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `3x4x4` | 0.011 ± 0.002 | - | 0.010 ± 0.002 | - | 0.060 ± 0.051 | 0.032 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `3x8x8` | 0.025 ± 0.001 | - | 0.027 ± 0.000 | - | 0.068 ± 0.037 | 0.065 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `4x2x2` | 0.004 ± 0.000 | - | 0.007 ± 0.001 | - | 0.013 ± 0.000 | 0.029 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `4x4x4` | 0.014 ± 0.003 | - | 0.013 ± 0.002 | - | 0.074 ± 0.055 | 0.039 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `4x8x8` | 0.033 ± 0.000 | - | 0.035 ± 0.000 | - | 0.082 ± 0.012 | 0.080 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `8x128x128` | 22.251 ± 4.393 | - | 20.767 ± 3.408 | - | 40.045 ± 3.739 | 20.790 ± 4.896 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `8x2x2` | 0.009 ± 0.001 | - | 0.008 ± 0.000 | - | 0.018 ± 0.003 | 0.044 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `8x32x32` | 0.805 ± 0.135 | - | 0.808 ± 0.149 | - | 1.942 ± 0.356 | 1.185 ± 0.119 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `8x4x4` | 0.021 ± 0.000 | - | 0.022 ± 0.000 | - | 0.039 ± 0.001 | 0.066 ± 0.013 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | c64 | 4 | `8x8x8` | 0.065 ± 0.000 | - | 0.068 ± 0.001 | - | 0.149 ± 0.117 | 0.245 ± 0.029 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1024x2x2` | 0.554 ± 0.024 | - | 0.523 ± 0.027 | - | 0.568 ± 0.017 | 2.422 ± 2.113 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1024x4x4` | 2.299 ± 0.272 | - | 2.277 ± 0.114 | - | 2.613 ± 0.154 | 6.745 ± 2.978 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1024x8x8` | 7.318 ± 0.452 | - | 7.673 ± 0.463 | - | 10.163 ± 0.275 | 18.674 ± 2.635 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1x128x128` | 2.284 ± 0.067 | - | 2.280 ± 0.158 | - | 1.553 ± 0.090 | 1.739 ± 0.615 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1x2x2` | 0.002 ± 0.000 | - | 0.004 ± 0.001 | - | 0.007 ± 0.001 | 0.015 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1x32x32` | 0.107 ± 0.041 | - | 0.105 ± 0.028 | - | 0.119 ± 0.001 | 0.261 ± 0.324 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1x4x4` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.009 ± 0.001 | 0.018 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1x64x24` | 0.073 ± 0.011 | - | 0.070 ± 0.009 | - | 0.103 ± 0.013 | 0.139 ± 0.034 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `1x8x8` | 0.008 ± 0.000 | - | 0.011 ± 0.023 | - | 0.016 ± 0.000 | 0.025 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `3x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.008 ± 0.000 | 0.021 ± 0.010 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `3x4x4` | 0.008 ± 0.000 | - | 0.010 ± 0.002 | - | 0.014 ± 0.001 | 0.030 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `3x8x8` | 0.022 ± 0.004 | - | 0.021 ± 0.000 | - | 0.032 ± 0.003 | 0.051 ± 0.009 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `4x2x2` | 0.004 ± 0.000 | - | 0.006 ± 0.000 | - | 0.008 ± 0.000 | 0.025 ± 0.034 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `4x4x4` | 0.009 ± 0.000 | - | 0.011 ± 0.006 | - | 0.017 ± 0.002 | 0.040 ± 0.015 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `4x8x8` | 0.029 ± 0.006 | - | 0.029 ± 0.007 | - | 0.043 ± 0.003 | 0.072 ± 0.016 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `8x128x128` | 19.610 ± 4.162 | - | 18.520 ± 1.593 | - | 12.245 ± 0.964 | 13.440 ± 3.492 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `8x2x2` | 0.005 ± 0.000 | - | 0.006 ± 0.000 | - | 0.011 ± 0.000 | 0.039 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `8x32x32` | 0.973 ± 0.106 | - | 0.972 ± 0.216 | - | 0.898 ± 0.061 | 1.226 ± 0.110 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `8x4x4` | 0.017 ± 0.003 | - | 0.021 ± 0.002 | - | 0.027 ± 0.001 | 0.046 ± 0.009 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 1 | `8x8x8` | 0.052 ± 0.032 | - | 0.055 ± 0.009 | - | 0.080 ± 0.000 | 0.178 ± 0.085 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1024x2x2` | 0.528 ± 0.102 | - | 0.532 ± 0.058 | - | 1.418 ± 0.591 | 1.909 ± 0.063 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1024x4x4` | 2.145 ± 0.099 | - | 2.140 ± 0.095 | - | 4.114 ± 2.660 | 1.653 ± 0.036 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1024x8x8` | 4.248 ± 0.647 | - | 4.111 ± 0.257 | - | 16.351 ± 4.181 | 6.168 ± 0.281 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1x128x128` | 2.122 ± 0.150 | - | 2.101 ± 0.090 | - | 1.966 ± 0.288 | 1.515 ± 0.051 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1x2x2` | 0.003 ± 0.000 | - | 0.004 ± 0.000 | - | 0.007 ± 0.001 | 0.013 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1x32x32` | 0.107 ± 0.018 | - | 0.101 ± 0.008 | - | 0.130 ± 0.013 | 0.210 ± 0.032 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1x4x4` | 0.004 ± 0.000 | - | 0.005 ± 0.000 | - | 0.009 ± 0.001 | 0.016 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1x64x24` | 0.085 ± 0.009 | - | 0.086 ± 0.012 | - | 0.117 ± 0.027 | 0.175 ± 0.028 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `1x8x8` | 0.008 ± 0.002 | - | 0.009 ± 0.000 | - | 0.018 ± 0.005 | 0.023 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `3x2x2` | 0.003 ± 0.000 | - | 0.013 ± 0.000 | - | 0.008 ± 0.002 | 0.018 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `3x4x4` | 0.010 ± 0.001 | - | 0.011 ± 0.002 | - | 0.016 ± 0.001 | 0.023 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `3x8x8` | 0.021 ± 0.002 | - | 0.026 ± 0.001 | - | 0.043 ± 0.088 | 0.043 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `4x2x2` | 0.011 ± 0.000 | - | 0.005 ± 0.000 | - | 0.010 ± 0.001 | 0.020 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `4x4x4` | 0.012 ± 0.001 | - | 0.013 ± 0.002 | - | 0.017 ± 0.001 | 0.028 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `4x8x8` | 0.026 ± 0.002 | - | 0.027 ± 0.000 | - | 0.054 ± 0.001 | 0.057 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `8x128x128` | 8.774 ± 0.790 | - | 9.149 ± 0.829 | - | 16.083 ± 3.629 | 6.677 ± 0.118 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `8x2x2` | 0.012 ± 0.009 | - | 0.018 ± 0.000 | - | 0.011 ± 0.000 | 0.027 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `8x32x32` | 0.517 ± 0.093 | - | 0.523 ± 0.042 | - | 1.164 ± 0.164 | 0.633 ± 0.020 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `8x4x4` | 0.021 ± 0.003 | - | 0.022 ± 0.004 | - | 0.028 ± 0.001 | 0.044 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svd` | - | f64 | 4 | `8x8x8` | 0.052 ± 0.001 | - | 0.055 ± 0.002 | - | 0.104 ± 0.053 | 0.121 ± 0.015 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1024x2x2` | 0.404 ± 0.089 | - | unsupported | - | 0.258 ± 0.046 | 1.388 ± 0.096 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1024x4x4` | 1.706 ± 0.133 | - | unsupported | - | 1.661 ± 0.113 | 2.634 ± 0.115 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1024x8x8` | 4.621 ± 0.269 | - | unsupported | - | 3.736 ± 0.145 | 6.125 ± 0.408 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1x128x128` | 1.161 ± 0.089 | - | unsupported | - | 0.758 ± 0.099 | 0.829 ± 0.035 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1x2x2` | 0.001 ± 0.000 | - | unsupported | - | 0.006 ± 0.000 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1x32x32` | 0.041 ± 0.009 | - | unsupported | - | 0.040 ± 0.001 | 0.054 ± 0.027 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1x4x4` | 0.002 ± 0.000 | - | unsupported | - | 0.007 ± 0.001 | 0.012 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1x64x24` | 0.030 ± 0.004 | - | unsupported | - | 0.036 ± 0.006 | 0.048 ± 0.010 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `1x8x8` | 0.005 ± 0.000 | - | unsupported | - | 0.010 ± 0.004 | 0.014 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `3x2x2` | 0.002 ± 0.000 | - | unsupported | - | 0.006 ± 0.000 | 0.014 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `3x4x4` | 0.005 ± 0.000 | - | unsupported | - | 0.009 ± 0.000 | 0.016 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `3x8x8` | 0.014 ± 0.003 | - | unsupported | - | 0.018 ± 0.003 | 0.025 ± 0.068 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `4x2x2` | 0.002 ± 0.000 | - | unsupported | - | 0.007 ± 0.001 | 0.015 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `4x4x4` | 0.007 ± 0.031 | - | unsupported | - | 0.011 ± 0.002 | 0.020 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `4x8x8` | 0.017 ± 0.000 | - | unsupported | - | 0.022 ± 0.005 | 0.031 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `8x128x128` | 8.629 ± 0.392 | - | unsupported | - | 6.530 ± 0.824 | 6.341 ± 0.136 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `8x2x2` | 0.003 ± 0.000 | - | unsupported | - | 0.007 ± 0.000 | 0.020 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `8x32x32` | 0.350 ± 0.045 | - | unsupported | - | 0.283 ± 0.008 | 0.371 ± 0.045 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `8x4x4` | 0.012 ± 0.000 | - | unsupported | - | 0.016 ± 0.000 | 0.030 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 1 | `8x8x8` | 0.033 ± 0.002 | - | unsupported | - | 0.037 ± 0.004 | 0.048 ± 0.006 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1024x2x2` | 0.347 ± 0.063 | - | unsupported | - | 0.348 ± 0.057 | 1.715 ± 0.216 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1024x4x4` | 1.808 ± 0.109 | - | unsupported | - | 2.091 ± 1.505 | 1.701 ± 0.353 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1024x8x8` | 2.413 ± 0.324 | - | unsupported | - | 5.048 ± 0.365 | 3.288 ± 0.283 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1x128x128` | 1.158 ± 0.124 | - | unsupported | - | 0.938 ± 0.213 | 0.811 ± 0.030 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1x2x2` | 0.001 ± 0.000 | - | unsupported | - | 0.005 ± 0.001 | 0.010 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1x32x32` | 0.042 ± 0.027 | - | unsupported | - | 0.045 ± 0.010 | 0.060 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1x4x4` | 0.003 ± 0.000 | - | unsupported | - | 0.008 ± 0.002 | 0.033 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1x64x24` | 0.030 ± 0.003 | - | unsupported | - | 0.035 ± 0.001 | 0.041 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `1x8x8` | 0.007 ± 0.001 | - | unsupported | - | 0.027 ± 0.003 | 0.016 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `3x2x2` | 0.002 ± 0.000 | - | unsupported | - | 0.006 ± 0.001 | 0.013 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `3x4x4` | 0.007 ± 0.001 | - | unsupported | - | 0.027 ± 0.017 | 0.017 ± 0.004 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `3x8x8` | 0.016 ± 0.002 | - | unsupported | - | 0.045 ± 0.007 | 0.023 ± 0.002 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `4x2x2` | 0.003 ± 0.000 | - | unsupported | - | 0.007 ± 0.002 | 0.015 ± 0.003 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `4x4x4` | 0.007 ± 0.000 | - | unsupported | - | 0.013 ± 0.004 | 0.020 ± 0.005 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `4x8x8` | 0.017 ± 0.004 | - | unsupported | - | 0.057 ± 0.011 | 0.031 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `8x128x128` | 4.637 ± 0.762 | - | unsupported | - | 7.292 ± 0.954 | 3.444 ± 0.155 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `8x2x2` | 0.003 ± 0.000 | - | unsupported | - | 0.008 ± 0.001 | 0.051 ± 0.001 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `8x32x32` | 0.215 ± 0.093 | - | unsupported | - | 0.434 ± 0.124 | 0.289 ± 0.013 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `8x4x4` | 0.012 ± 0.003 | - | unsupported | - | 0.019 ± 0.004 | 0.034 ± 0.007 | - | - |
+| cpu/linalg_batch_families | `batched_svdvals` | - | f64 | 4 | `8x8x8` | 0.041 ± 0.003 | - | unsupported | - | 0.114 ± 0.011 | 0.047 ± 0.002 | - | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 1 | `1024x16x16,rhs=1` | 0.949 ± 0.268 | - | unsupported | - | 0.927 ± 0.112 | 1.322 ± 0.358 | 2.667 ± 1.324 | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 1 | `1024x2x2,rhs=1` | 0.076 ± 0.062 | - | unsupported | - | 0.078 ± 0.024 | 0.212 ± 0.062 | 0.068 ± 0.006 | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 1 | `1024x4x4,rhs=1` | 0.122 ± 0.018 | - | unsupported | - | 0.139 ± 0.011 | 0.187 ± 0.006 | 0.142 ± 0.003 | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 1 | `1024x8x8,rhs=1` | 0.244 ± 0.008 | - | unsupported | - | 0.324 ± 0.034 | 0.395 ± 0.064 | 0.695 ± 0.047 | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 4 | `1024x16x16,rhs=1` | 0.682 ± 0.120 | - | unsupported | - | 0.901 ± 0.279 | 0.957 ± 0.306 | 3.693 ± 3.499 | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 4 | `1024x2x2,rhs=1` | 0.069 ± 0.003 | - | unsupported | - | 0.219 ± 0.164 | 0.161 ± 0.033 | 0.086 ± 0.015 | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 4 | `1024x4x4,rhs=1` | 0.123 ± 0.004 | - | unsupported | - | 0.169 ± 0.022 | 0.222 ± 0.029 | 0.255 ± 0.084 | - |
+| cpu/linalg_batched | `batched_lu_factor` | - | f64 | 4 | `1024x8x8,rhs=1` | 0.228 ± 0.050 | - | unsupported | - | 0.323 ± 0.052 | 0.384 ± 0.114 | 0.851 ± 0.132 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 1 | `1024x16x16,rhs=1` | 0.570 ± 0.129 | - | unsupported | - | 0.218 ± 0.036 | 1.092 ± 0.174 | 0.511 ± 0.046 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 1 | `1024x2x2,rhs=1` | 0.063 ± 0.055 | - | unsupported | - | 0.052 ± 0.009 | 0.086 ± 0.045 | 0.055 ± 0.000 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 1 | `1024x4x4,rhs=1` | 0.053 ± 0.006 | - | unsupported | - | 0.060 ± 0.023 | 0.105 ± 0.001 | 0.079 ± 0.000 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 1 | `1024x8x8,rhs=1` | 0.168 ± 0.102 | - | unsupported | - | 0.091 ± 0.018 | 0.178 ± 0.018 | 0.233 ± 0.018 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 4 | `1024x16x16,rhs=1` | 0.385 ± 0.051 | - | unsupported | - | 0.208 ± 0.057 | 0.453 ± 0.124 | 0.423 ± 0.020 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 4 | `1024x2x2,rhs=1` | 0.037 ± 0.007 | - | unsupported | - | 0.044 ± 0.009 | 0.102 ± 0.009 | 0.056 ± 0.007 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 4 | `1024x4x4,rhs=1` | 0.048 ± 0.007 | - | unsupported | - | 0.052 ± 0.016 | 0.081 ± 0.011 | 0.067 ± 0.000 | - |
+| cpu/linalg_batched | `batched_lu_solve` | - | f64 | 4 | `1024x8x8,rhs=1` | 0.157 ± 0.009 | - | unsupported | - | 0.084 ± 0.008 | 0.210 ± 0.064 | 0.211 ± 0.036 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 1 | `1024x16x16,rhs=1` | 0.240 ± 0.036 | - | 0.244 ± 0.004 | - | 0.097 ± 0.017 | 0.180 ± 0.041 | 0.255 ± 0.033 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 1 | `1024x2x2,rhs=1` | 0.021 ± 0.000 | - | 0.026 ± 0.008 | - | 0.025 ± 0.004 | 0.025 ± 0.002 | 0.039 ± 0.010 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 1 | `1024x4x4,rhs=1` | 0.048 ± 0.004 | - | 0.046 ± 0.005 | - | 0.031 ± 0.004 | 0.032 ± 0.002 | 0.052 ± 0.009 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 1 | `1024x8x8,rhs=1` | 0.128 ± 0.004 | - | 0.132 ± 0.004 | - | 0.043 ± 0.007 | 0.058 ± 0.002 | 0.103 ± 0.009 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 4 | `1024x16x16,rhs=1` | 0.232 ± 0.023 | - | 0.255 ± 0.033 | - | 0.088 ± 0.009 | 0.203 ± 0.021 | 0.239 ± 0.010 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 4 | `1024x2x2,rhs=1` | 0.021 ± 0.000 | - | 0.029 ± 0.008 | - | 0.040 ± 0.042 | 0.025 ± 0.001 | 0.035 ± 0.003 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 4 | `1024x4x4,rhs=1` | 0.026 ± 0.001 | - | 0.028 ± 0.000 | - | 0.032 ± 0.009 | 0.032 ± 0.001 | 0.044 ± 0.009 | - |
+| cpu/linalg_batched | `batched_triangular_solve` | - | f64 | 4 | `1024x8x8,rhs=1` | 0.071 ± 0.006 | - | 0.076 ± 0.012 | - | 0.070 ± 0.013 | 0.100 ± 0.035 | 0.101 ± 0.001 | - |
+| cpu/linalg_uncovered | `cholesky` | - | f64 | 1 | `1536x1536` | 49.333 ± 2.525 | - | 48.085 ± 6.724 | - | 22.830 ± 4.730 | 15.185 ± 5.190 | 45.552 ± 9.839 | - |
+| cpu/linalg_uncovered | `cholesky` | - | f64 | 4 | `1536x1536` | 21.404 ± 2.067 | - | 22.563 ± 1.175 | - | 24.083 ± 5.043 | 13.546 ± 3.562 | 356.856 ± 58.218 | - |
+| cpu/linalg_uncovered | `det` | - | f64 | 1 | `1024x1024` | 28.416 ± 2.702 | - | 23.579 ± 3.944 | - | 7.852 ± 2.650 | 6.556 ± 0.191 | 22.857 ± 8.379 | - |
+| cpu/linalg_uncovered | `det` | - | f64 | 4 | `1024x1024` | 17.003 ± 0.660 | - | 12.422 ± 0.861 | - | 8.580 ± 2.263 | 9.775 ± 1.407 | 222.601 ± 21.880 | - |
+| cpu/linalg_uncovered | `eig` | - | f64 | 1 | `160x160` | 7.531 ± 0.926 | - | 6.906 ± 0.447 | - | 7.442 ± 0.130 | 8.095 ± 0.265 | 6.967 ± 0.364 | - |
+| cpu/linalg_uncovered | `eig` | - | f64 | 4 | `160x160` | 6.823 ± 0.333 | - | 7.003 ± 0.421 | - | 11.660 ± 3.309 | 9.371 ± 1.115 | 379.693 ± 392.700 | - |
+| cpu/linalg_uncovered | `eigvals` | - | f64 | 1 | `192x192` | 9.175 ± 0.260 | - | 7.830 ± 1.259 | - | 8.917 ± 0.585 | 6.812 ± 0.124 | 7.410 ± 0.169 | - |
+| cpu/linalg_uncovered | `eigvals` | - | f64 | 4 | `192x192` | 8.771 ± 0.447 | - | 8.987 ± 0.951 | - | 10.670 ± 3.125 | 10.014 ± 4.669 | 259.648 ± 17.935 | - |
+| cpu/linalg_uncovered | `eigvalsh` | - | f64 | 1 | `512x512` | 18.297 ± 1.465 | - | 18.378 ± 0.888 | - | 22.460 ± 2.578 | 24.310 ± 2.001 | 13.396 ± 1.150 | - |
+| cpu/linalg_uncovered | `eigvalsh` | - | f64 | 4 | `512x512` | 14.580 ± 0.100 | - | 15.453 ± 0.234 | - | 26.332 ± 1.395 | 25.129 ± 5.314 | 624.858 ± 42.791 | - |
+| cpu/linalg_uncovered | `householder_qr` | - | f64 | 1 | `256x128` | 0.416 ± 0.078 | 0.530 ± 0.259 | unsupported | - | 0.411 ± 0.047 | 0.381 ± 0.006 | - | - |
+| cpu/linalg_uncovered | `householder_qr` | - | f64 | 1 | `768x384` | 8.472 ± 1.541 | 8.612 ± 2.229 | unsupported | - | 4.870 ± 1.381 | 5.294 ± 1.844 | - | - |
+| cpu/linalg_uncovered | `householder_qr` | - | f64 | 4 | `256x128` | 0.732 ± 0.025 | 0.823 ± 0.065 | unsupported | - | 0.312 ± 0.006 | 0.388 ± 0.051 | - | - |
+| cpu/linalg_uncovered | `householder_qr` | - | f64 | 4 | `768x384` | 8.038 ± 3.270 | 6.979 ± 1.483 | unsupported | - | 3.688 ± 0.168 | 4.078 ± 0.619 | - | - |
+| cpu/linalg_uncovered | `inv` | - | f64 | 1 | `768x768` | 46.914 ± 8.715 | - | 40.876 ± 10.661 | - | 11.505 ± 0.883 | 9.356 ± 0.393 | 28.809 ± 1.938 | - |
+| cpu/linalg_uncovered | `inv` | - | f64 | 4 | `768x768` | 20.518 ± 1.558 | - | 20.494 ± 2.166 | - | 13.327 ± 8.517 | 15.280 ± 5.239 | 396.573 ± 20.354 | - |
+| cpu/linalg_uncovered | `lstsq` | - | f64 | 1 | `768x384,rhs=16` | - | 27.375 ± 6.774 | 18.672 ± 6.057 | - | 5.533 ± 0.541 | 30.998 ± 0.887 | 8.292 ± 1.349 | - |
+| cpu/linalg_uncovered | `lstsq` | - | f64 | 4 | `768x384,rhs=16` | - | 16.648 ± 2.206 | 15.939 ± 1.322 | - | 6.675 ± 2.237 | 32.013 ± 3.032 | 164.107 ± 161.218 | - |
+| cpu/linalg_uncovered | `lu` | - | f64 | 1 | `1024x1024` | 39.786 ± 12.609 | - | 33.693 ± 7.046 | - | 16.899 ± 1.366 | 13.816 ± 0.419 | 28.668 ± 8.345 | - |
+| cpu/linalg_uncovered | `lu` | - | f64 | 4 | `1024x1024` | 22.956 ± 2.808 | - | 22.364 ± 3.610 | - | 20.299 ± 11.990 | 12.443 ± 1.780 | 246.653 ± 23.214 | - |
+| cpu/linalg_uncovered | `norm_fro` | - | f64 | 1 | `2048x2048` | 1.023 ± 0.625 | - | 1.219 ± 0.386 | - | 2.272 ± 0.142 | 6.912 ± 0.424 | 5.666 ± 0.123 | - |
+| cpu/linalg_uncovered | `norm_fro` | - | f64 | 4 | `2048x2048` | 0.818 ± 0.028 | - | 0.964 ± 0.166 | - | 2.419 ± 0.157 | 4.166 ± 0.329 | 8.645 ± 3.319 | - |
+| cpu/linalg_uncovered | `pinv` | - | f64 | 1 | `512x256` | 20.254 ± 2.851 | - | 20.147 ± 5.721 | - | 12.615 ± 5.526 | 14.831 ± 0.786 | 22.532 ± 2.105 | - |
+| cpu/linalg_uncovered | `pinv` | - | f64 | 4 | `512x256` | 16.363 ± 2.311 | - | 16.169 ± 0.778 | - | 17.522 ± 1.792 | 11.068 ± 0.384 | 943.738 ± 54.083 | - |
+| cpu/linalg_uncovered | `pinv_with_rtol` | - | f64 | 1 | `512x256` | 26.236 ± 6.954 | - | 24.292 ± 9.842 | - | 13.077 ± 2.114 | 15.088 ± 0.923 | 21.791 ± 2.799 | - |
+| cpu/linalg_uncovered | `pinv_with_rtol` | - | f64 | 4 | `512x256` | 19.033 ± 0.729 | - | 19.384 ± 0.261 | - | 16.339 ± 5.668 | 11.780 ± 0.802 | 969.061 ± 55.925 | - |
+| cpu/linalg_uncovered | `rank_revealing_qr` | - | f64 | 1 | `256x128` | 1.546 ± 0.442 | 1.440 ± 0.463 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `rank_revealing_qr` | - | f64 | 1 | `768x384` | 35.940 ± 6.388 | 32.793 ± 2.740 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `rank_revealing_qr` | - | f64 | 4 | `256x128` | 1.478 ± 0.572 | 1.665 ± 0.418 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `rank_revealing_qr` | - | f64 | 4 | `768x384` | 21.537 ± 2.398 | 23.493 ± 0.934 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | - | f64 | 1 | `256x128` | 1.376 ± 0.163 | 1.357 ± 0.129 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | - | f64 | 1 | `768x384` | 31.492 ± 2.643 | 36.805 ± 6.180 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | - | f64 | 4 | `256x128` | 1.275 ± 0.304 | 1.247 ± 0.359 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `rank_revealing_qr_deficient` | - | f64 | 4 | `768x384` | 28.907 ± 7.848 | 23.765 ± 2.449 | unsupported | - | unsupported | unsupported | - | - |
+| cpu/linalg_uncovered | `slogdet` | - | f64 | 1 | `1024x1024` | 31.926 ± 3.217 | - | 25.488 ± 6.709 | - | 5.915 ± 0.781 | 7.222 ± 0.312 | 21.614 ± 1.738 | - |
+| cpu/linalg_uncovered | `slogdet` | - | f64 | 4 | `1024x1024` | 17.057 ± 1.239 | - | 13.324 ± 0.816 | - | 8.908 ± 0.738 | 11.702 ± 5.905 | 236.423 ± 20.789 | - |
+| cpu/linalg_uncovered | `svd_full` | - | f64 | 1 | `768x384` | - | 68.902 ± 11.526 | 70.055 ± 10.302 | - | 39.534 ± 12.797 | 33.054 ± 2.024 | 71.685 ± 5.572 | - |
+| cpu/linalg_uncovered | `svd_full` | - | f64 | 4 | `768x384` | - | 60.976 ± 3.454 | 54.091 ± 3.623 | - | 57.647 ± 10.506 | 37.993 ± 4.715 | 1748.963 ± 165.094 | - |
+| cpu/linalg_uncovered | `triangular_solve` | - | f64 | 1 | `4096x4096,rhs=64` | 42.846 ± 5.852 | - | 41.345 ± 5.091 | - | 18.595 ± 5.376 | 64.715 ± 2.294 | 29.725 ± 3.116 | - |
+| cpu/linalg_uncovered | `triangular_solve` | - | f64 | 4 | `4096x4096,rhs=64` | 21.956 ± 7.963 | - | 20.200 ± 1.731 | - | 16.013 ± 1.577 | 43.084 ± 8.786 | 63.221 ± 58.917 | - |
+| cpu/neural_public_api | `erf` | - | f32 | 1 | `1024x64` | 0.210 ± 0.046 | 0.188 ± 0.026 | 0.218 ± 0.025 | 1 | 0.060 ± 0.004 | 0.034 ± 0.003 | - | - |
+| cpu/neural_public_api | `erf` | - | f32 | 1 | `4096x256` | 3.202 ± 0.313 | 3.429 ± 0.328 | 3.258 ± 0.389 | 1 | 0.936 ± 0.769 | 0.530 ± 0.079 | - | - |
+| cpu/neural_public_api | `erf` | - | f32 | 4 | `1024x64` | 0.211 ± 0.044 | 0.194 ± 0.007 | 0.209 ± 0.022 | 1 | 0.056 ± 0.002 | 0.087 ± 0.004 | - | - |
+| cpu/neural_public_api | `erf` | - | f32 | 4 | `4096x256` | 2.012 ± 0.042 | 2.075 ± 0.120 | 1.467 ± 0.398 | 1 | 0.624 ± 0.120 | 0.320 ± 0.103 | - | - |
+| cpu/neural_public_api | `gelu` | - | f32 | 1 | `1024x64` | 0.101 ± 0.015 | 0.089 ± 0.002 | 0.087 ± 0.006 | 1 | 0.087 ± 0.002 | 0.203 ± 0.012 | - | - |
+| cpu/neural_public_api | `gelu` | - | f32 | 1 | `4096x256` | 1.222 ± 0.089 | 1.203 ± 0.090 | 1.420 ± 0.368 | 1 | 1.597 ± 0.874 | 2.788 ± 0.668 | - | - |
+| cpu/neural_public_api | `gelu` | - | f32 | 4 | `1024x64` | 0.121 ± 0.009 | 0.051 ± 0.009 | 0.056 ± 0.004 | 1 | 0.106 ± 0.032 | 0.130 ± 0.003 | - | - |
+| cpu/neural_public_api | `gelu` | - | f32 | 4 | `4096x256` | 0.873 ± 0.161 | 1.750 ± 0.631 | 1.459 ± 0.709 | 1 | 0.962 ± 0.179 | 1.282 ± 0.158 | - | - |
+| cpu/neural_public_api | `gelu_tanh` | - | f32 | 1 | `1024x64` | 0.285 ± 0.028 | 0.274 ± 0.023 | 0.283 ± 0.044 | 1 | 0.286 ± 0.019 | 0.079 ± 0.008 | - | - |
+| cpu/neural_public_api | `gelu_tanh` | - | f32 | 1 | `4096x256` | 4.936 ± 0.500 | 4.629 ± 0.675 | 4.225 ± 0.830 | 1 | 4.794 ± 0.437 | 1.181 ± 0.625 | - | - |
+| cpu/neural_public_api | `gelu_tanh` | - | f32 | 4 | `1024x64` | 0.153 ± 0.110 | 0.271 ± 0.003 | 0.274 ± 0.016 | 1 | 0.263 ± 0.055 | 0.075 ± 0.020 | - | - |
+| cpu/neural_public_api | `gelu_tanh` | - | f32 | 4 | `4096x256` | 2.818 ± 0.589 | 2.900 ± 1.095 | 3.647 ± 0.562 | 1 | 3.159 ± 0.207 | 0.534 ± 0.081 | - | - |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | contiguous_axis | f32 | 1 | `1024x64` | 0.025 ± 0.001 | 0.026 ± 0.003 | 0.073 ± 0.017 | 11 | 0.047 ± 0.001 | 0.084 ± 0.015 | - | - |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | contiguous_axis | f32 | 1 | `4096x256` | 0.416 ± 0.018 | 0.441 ± 0.046 | 0.617 ± 0.065 | 11 | 0.610 ± 0.042 | 0.787 ± 0.056 | - | - |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.029 ± 0.002 | 0.029 ± 0.002 | 0.078 ± 0.007 | 11 | 0.100 ± 0.007 | 0.182 ± 0.018 | - | - |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.256 ± 0.221 | 0.302 ± 0.053 | 1.117 ± 0.028 | 11 | 0.454 ± 0.041 | 0.650 ± 0.452 | - | - |
+| cpu/neural_public_api | `layer_norm_strided_axis` | strided_axis | f32 | 1 | `1024x64` | 0.023 ± 0.001 | 0.027 ± 0.001 | 0.055 ± 0.002 | 11 | 0.087 ± 0.012 | 0.066 ± 0.007 | - | - |
+| cpu/neural_public_api | `layer_norm_strided_axis` | strided_axis | f32 | 1 | `4096x256` | 0.499 ± 0.021 | 0.550 ± 0.014 | 0.600 ± 0.030 | 11 | 2.090 ± 0.330 | 0.843 ± 0.271 | - | - |
+| cpu/neural_public_api | `layer_norm_strided_axis` | strided_axis | f32 | 4 | `1024x64` | 0.024 ± 0.001 | 0.024 ± 0.001 | 0.047 ± 0.002 | 11 | 0.174 ± 0.011 | 0.082 ± 0.066 | - | - |
+| cpu/neural_public_api | `layer_norm_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.637 ± 0.108 | 0.626 ± 0.031 | 1.193 ± 0.290 | 11 | 1.835 ± 0.112 | 0.877 ± 0.565 | - | - |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | contiguous_axis | f32 | 1 | `1024x64` | 0.092 ± 0.016 | 0.084 ± 0.002 | 0.157 ± 0.025 | 10 | 0.090 ± 0.022 | 0.130 ± 0.014 | - | - |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | contiguous_axis | f32 | 1 | `4096x256` | 1.121 ± 0.024 | 1.179 ± 0.028 | 1.295 ± 0.264 | 10 | 1.736 ± 0.183 | 1.601 ± 0.181 | - | - |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.052 ± 0.001 | 0.054 ± 0.001 | 0.127 ± 0.005 | 10 | 0.102 ± 0.007 | 0.225 ± 0.026 | - | - |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.921 ± 0.112 | 0.914 ± 0.090 | 1.624 ± 0.192 | 10 | 1.022 ± 0.035 | 1.472 ± 0.066 | - | - |
+| cpu/neural_public_api | `log_softmax_strided_axis` | strided_axis | f32 | 1 | `1024x64` | 0.089 ± 0.002 | 0.083 ± 0.005 | 0.094 ± 0.011 | 10 | 0.107 ± 0.005 | 0.098 ± 0.013 | - | - |
+| cpu/neural_public_api | `log_softmax_strided_axis` | strided_axis | f32 | 1 | `4096x256` | 1.417 ± 0.109 | 1.155 ± 0.043 | 1.221 ± 0.427 | 10 | 2.701 ± 0.240 | 1.860 ± 0.111 | - | - |
+| cpu/neural_public_api | `log_softmax_strided_axis` | strided_axis | f32 | 4 | `1024x64` | 0.064 ± 0.002 | 0.065 ± 0.006 | 0.089 ± 0.002 | 10 | 0.155 ± 0.014 | 0.215 ± 0.026 | - | - |
+| cpu/neural_public_api | `log_softmax_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.981 ± 0.273 | 0.746 ± 0.371 | 1.731 ± 0.809 | 10 | 1.591 ± 0.299 | 1.488 ± 0.153 | - | - |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | contiguous_axis | f32 | 1 | `1024x64` | 0.161 ± 0.022 | 0.170 ± 0.034 | 0.179 ± 0.013 | 13 | unsupported | 0.138 ± 0.023 | - | - |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | contiguous_axis | f32 | 1 | `4096x256` | 2.204 ± 0.069 | 2.009 ± 0.174 | 1.631 ± 0.064 | 13 | unsupported | 2.313 ± 0.120 | - | - |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.098 ± 0.002 | 0.137 ± 0.070 | 0.147 ± 0.007 | 13 | unsupported | 0.257 ± 0.024 | - | - |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 1.584 ± 0.102 | 1.588 ± 0.239 | 2.354 ± 0.192 | 13 | unsupported | 2.081 ± 0.247 | - | - |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | strided_axis | f32 | 1 | `1024x64` | 0.181 ± 0.009 | 0.161 ± 0.021 | 0.115 ± 0.008 | 13 | unsupported | 0.131 ± 0.005 | - | - |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | strided_axis | f32 | 1 | `4096x256` | 2.431 ± 0.099 | 2.629 ± 0.542 | 1.659 ± 0.216 | 13 | unsupported | 2.170 ± 0.140 | - | - |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | strided_axis | f32 | 4 | `1024x64` | 0.098 ± 0.009 | 0.099 ± 0.026 | 0.143 ± 0.011 | 13 | unsupported | 0.251 ± 0.012 | - | - |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 1.786 ± 0.174 | 1.770 ± 0.170 | 2.473 ± 0.475 | 13 | unsupported | 2.224 ± 0.166 | - | - |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | contiguous_axis | f32 | 1 | `1024x64` | 0.012 ± 0.001 | 0.012 ± 0.001 | 0.017 ± 0.003 | 3 | 0.008 ± 0.001 | 0.060 ± 0.012 | - | - |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | contiguous_axis | f32 | 1 | `4096x256` | 0.083 ± 0.002 | 0.083 ± 0.002 | 0.093 ± 0.004 | 3 | 0.065 ± 0.005 | 0.310 ± 0.108 | - | - |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.015 ± 0.004 | 0.015 ± 0.002 | 0.018 ± 0.003 | 3 | 0.059 ± 0.012 | 0.039 ± 0.026 | - | - |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.109 ± 0.043 | 0.184 ± 0.102 | 0.174 ± 0.123 | 3 | 0.147 ± 0.012 | 0.160 ± 0.019 | - | - |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | strided_axis | f32 | 1 | `1024x64` | 0.014 ± 0.001 | 0.014 ± 0.001 | 0.014 ± 0.001 | 3 | 0.008 ± 0.000 | 0.045 ± 0.005 | - | - |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | strided_axis | f32 | 1 | `4096x256` | 0.095 ± 0.001 | 0.095 ± 0.002 | 0.096 ± 0.002 | 3 | 0.144 ± 0.019 | 0.269 ± 0.147 | - | - |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | strided_axis | f32 | 4 | `1024x64` | 0.015 ± 0.002 | 0.015 ± 0.004 | 0.015 ± 0.003 | 3 | 0.064 ± 0.012 | 0.053 ± 0.021 | - | - |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.318 ± 0.107 | 0.180 ± 0.110 | 0.122 ± 0.075 | 3 | 0.256 ± 0.035 | 0.142 ± 0.065 | - | - |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | contiguous_axis | f32 | 1 | `1024x64` | 0.015 ± 0.001 | 0.016 ± 0.002 | 0.043 ± 0.002 | 7 | 0.029 ± 0.002 | 0.084 ± 0.004 | - | - |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | contiguous_axis | f32 | 1 | `4096x256` | 0.276 ± 0.021 | 0.295 ± 0.073 | 0.317 ± 0.009 | 7 | 0.360 ± 0.025 | 0.586 ± 0.057 | - | - |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.014 ± 0.001 | 0.014 ± 0.001 | 0.038 ± 0.002 | 7 | 0.135 ± 0.037 | 0.081 ± 0.010 | - | - |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 0.219 ± 0.070 | 0.203 ± 0.023 | 0.625 ± 0.068 | 7 | 0.513 ± 0.147 | 0.416 ± 0.205 | - | - |
+| cpu/neural_public_api | `rms_norm_strided_axis` | strided_axis | f32 | 1 | `1024x64` | 0.015 ± 0.001 | 0.015 ± 0.000 | 0.034 ± 0.008 | 7 | 0.062 ± 0.001 | 0.069 ± 0.017 | - | - |
+| cpu/neural_public_api | `rms_norm_strided_axis` | strided_axis | f32 | 1 | `4096x256` | 0.361 ± 0.053 | 0.384 ± 0.013 | 0.346 ± 0.016 | 7 | 1.876 ± 0.517 | 0.536 ± 0.053 | - | - |
+| cpu/neural_public_api | `rms_norm_strided_axis` | strided_axis | f32 | 4 | `1024x64` | 0.014 ± 0.001 | 0.016 ± 0.001 | 0.034 ± 0.004 | 7 | 0.216 ± 0.032 | 0.140 ± 0.013 | - | - |
+| cpu/neural_public_api | `rms_norm_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 0.460 ± 0.051 | 0.451 ± 0.021 | 0.667 ± 0.102 | 7 | 1.794 ± 0.104 | 0.354 ± 0.029 | - | - |
+| cpu/neural_public_api | `sigmoid` | - | f32 | 1 | `1024x64` | 0.052 ± 0.004 | 0.051 ± 0.004 | 0.052 ± 0.001 | 1 | 0.085 ± 0.003 | 0.097 ± 0.009 | - | - |
+| cpu/neural_public_api | `sigmoid` | - | f32 | 1 | `4096x256` | 1.264 ± 0.303 | 1.028 ± 0.712 | 0.962 ± 0.293 | 1 | 1.190 ± 0.072 | 0.900 ± 0.079 | - | - |
+| cpu/neural_public_api | `sigmoid` | - | f32 | 4 | `1024x64` | 0.074 ± 0.006 | 0.070 ± 0.008 | 0.086 ± 0.067 | 1 | 0.076 ± 0.002 | 0.177 ± 0.021 | - | - |
+| cpu/neural_public_api | `sigmoid` | - | f32 | 4 | `4096x256` | 0.499 ± 0.032 | 0.478 ± 0.017 | 0.659 ± 0.233 | 1 | 0.947 ± 0.040 | 0.915 ± 0.045 | - | - |
+| cpu/neural_public_api | `silu` | - | f32 | 1 | `1024x64` | 0.063 ± 0.010 | 0.061 ± 0.005 | 0.059 ± 0.004 | 1 | 0.101 ± 0.025 | 0.095 ± 0.006 | - | - |
+| cpu/neural_public_api | `silu` | - | f32 | 1 | `4096x256` | 1.061 ± 0.513 | 1.242 ± 0.753 | 1.082 ± 0.171 | 1 | 1.484 ± 0.155 | 1.004 ± 0.149 | - | - |
+| cpu/neural_public_api | `silu` | - | f32 | 4 | `1024x64` | 0.029 ± 0.012 | 0.031 ± 0.008 | 0.034 ± 0.003 | 1 | 0.074 ± 0.001 | 0.198 ± 0.077 | - | - |
+| cpu/neural_public_api | `silu` | - | f32 | 4 | `4096x256` | 0.707 ± 0.277 | 0.496 ± 0.184 | 0.657 ± 0.242 | 1 | 0.912 ± 0.092 | 0.549 ± 0.291 | - | - |
+| cpu/neural_public_api | `softmax_contiguous_axis` | contiguous_axis | f32 | 1 | `1024x64` | 0.072 ± 0.004 | 0.081 ± 0.013 | 0.166 ± 0.065 | 9 | 0.102 ± 0.022 | 0.131 ± 0.021 | - | - |
+| cpu/neural_public_api | `softmax_contiguous_axis` | contiguous_axis | f32 | 1 | `4096x256` | 1.190 ± 0.125 | 1.195 ± 0.058 | 1.271 ± 0.041 | 9 | 1.891 ± 0.185 | 1.588 ± 0.636 | - | - |
+| cpu/neural_public_api | `softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.068 ± 0.043 | 0.051 ± 0.007 | 0.131 ± 0.010 | 9 | 0.152 ± 0.010 | 0.148 ± 0.074 | - | - |
+| cpu/neural_public_api | `softmax_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 1.314 ± 0.599 | 1.169 ± 0.478 | 2.529 ± 0.626 | 9 | 1.089 ± 0.070 | 0.887 ± 0.708 | - | - |
+| cpu/neural_public_api | `softmax_strided_axis` | strided_axis | f32 | 1 | `1024x64` | 0.083 ± 0.025 | 0.094 ± 0.003 | 0.124 ± 0.015 | 9 | 0.185 ± 0.032 | 0.111 ± 0.008 | - | - |
+| cpu/neural_public_api | `softmax_strided_axis` | strided_axis | f32 | 1 | `4096x256` | 1.195 ± 0.078 | 1.089 ± 0.026 | 1.119 ± 0.025 | 9 | 11.077 ± 0.990 | 1.673 ± 0.162 | - | - |
+| cpu/neural_public_api | `softmax_strided_axis` | strided_axis | f32 | 4 | `1024x64` | 0.072 ± 0.045 | 0.067 ± 0.049 | 0.088 ± 0.003 | 9 | 0.190 ± 0.040 | 0.208 ± 0.036 | - | - |
+| cpu/neural_public_api | `softmax_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 1.408 ± 0.401 | 1.157 ± 0.105 | 1.745 ± 0.246 | 9 | 5.047 ± 0.422 | 1.602 ± 0.128 | - | - |
+| cpu/neural_public_api | `softplus` | - | f32 | 1 | `1024x64` | 0.236 ± 0.032 | 0.251 ± 0.025 | 0.242 ± 0.023 | 1 | 0.310 ± 0.139 | 0.309 ± 0.058 | - | - |
+| cpu/neural_public_api | `softplus` | - | f32 | 1 | `4096x256` | 4.002 ± 0.447 | 4.069 ± 0.676 | 4.062 ± 0.926 | 1 | 4.786 ± 0.269 | 4.644 ± 0.252 | - | - |
+| cpu/neural_public_api | `softplus` | - | f32 | 4 | `1024x64` | 0.246 ± 0.126 | 0.260 ± 0.023 | 0.262 ± 0.021 | 1 | 0.187 ± 0.021 | 0.182 ± 0.025 | - | - |
+| cpu/neural_public_api | `softplus` | - | f32 | 4 | `4096x256` | 1.842 ± 0.186 | 2.315 ± 0.283 | 2.957 ± 0.904 | 1 | 2.921 ± 0.323 | 3.351 ± 0.540 | - | - |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | contiguous_axis | f32 | 1 | `1024x64` | 0.621 ± 0.093 | 0.637 ± 0.083 | 0.621 ± 0.046 | 43 | 0.120 ± 0.025 | 0.107 ± 0.007 | - | - |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | contiguous_axis | f32 | 1 | `4096x256` | 8.905 ± 2.155 | 8.976 ± 0.801 | 8.783 ± 1.437 | 49 | 2.434 ± 0.322 | 1.294 ± 0.149 | - | - |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | contiguous_axis | f32 | 4 | `1024x64` | 0.616 ± 0.162 | 0.723 ± 0.258 | 0.755 ± 0.069 | 43 | 0.229 ± 0.029 | 0.205 ± 0.013 | - | - |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | contiguous_axis | f32 | 4 | `4096x256` | 8.704 ± 0.547 | 8.460 ± 0.436 | 8.301 ± 0.409 | 49 | 1.598 ± 0.090 | 0.555 ± 0.022 | - | - |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | strided_axis | f32 | 1 | `1024x64` | 0.604 ± 0.086 | 0.616 ± 0.087 | 0.525 ± 0.053 | 43 | 0.172 ± 0.024 | 0.114 ± 0.020 | - | - |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | strided_axis | f32 | 1 | `4096x256` | 9.222 ± 0.635 | 9.268 ± 1.086 | 8.638 ± 0.645 | 49 | 3.350 ± 0.275 | 1.325 ± 0.076 | - | - |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | strided_axis | f32 | 4 | `1024x64` | 0.662 ± 0.040 | 0.683 ± 0.053 | 0.676 ± 0.052 | 43 | 0.299 ± 0.057 | 0.175 ± 0.057 | - | - |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | strided_axis | f32 | 4 | `4096x256` | 7.155 ± 1.503 | 6.601 ± 1.434 | 8.047 ± 2.188 | 49 | 2.317 ± 0.351 | 0.718 ± 0.009 | - | - |
+| cpu/output_reuse | `add_into` | - | f64 | 1 | `33554432` | 15.194 ± 2.312 | - | unsupported | - | 17.729 ± 1.337 | - | 19.980 ± 1.492 | 19.724 ± 0.551 |
+| cpu/output_reuse | `add_into` | - | f64 | 4 | `33554432` | 17.561 ± 1.250 | - | unsupported | - | 23.104 ± 2.179 | - | 16.708 ± 2.691 | 19.442 ± 1.748 |
+| cpu/output_reuse | `conj_into` | - | c64 | 1 | `16777216` | 10.398 ± 0.684 | - | unsupported | - | 13.551 ± 1.477 | - | 11.011 ± 1.060 | 10.487 ± 0.293 |
+| cpu/output_reuse | `conj_into` | - | c64 | 4 | `16777216` | 10.137 ± 0.607 | - | unsupported | - | 13.628 ± 1.506 | - | 10.719 ± 1.046 | 9.516 ± 0.342 |
+| cpu/output_reuse | `copy_read_into` | - | f64 | 1 | `33554432` | 10.406 ± 1.054 | - | unsupported | - | 15.716 ± 4.169 | - | 10.169 ± 0.413 | - |
+| cpu/output_reuse | `copy_read_into` | - | f64 | 4 | `33554432` | 9.573 ± 0.418 | - | unsupported | - | 13.578 ± 0.328 | - | 9.705 ± 0.819 | - |
+| cpu/output_reuse | `div_into` | - | f64 | 1 | `33554432` | 17.327 ± 2.284 | - | unsupported | - | 18.882 ± 2.603 | - | 17.174 ± 1.302 | 18.233 ± 0.424 |
+| cpu/output_reuse | `div_into` | - | f64 | 4 | `33554432` | 16.835 ± 4.340 | - | unsupported | - | 23.225 ± 2.305 | - | 16.668 ± 1.418 | 17.886 ± 3.067 |
+| cpu/output_reuse | `dot_general_read_into` | - | f64 | 1 | `1024x1024` | 49.594 ± 3.227 | - | unsupported | - | 11.965 ± 1.731 | - | 48.802 ± 1.846 | - |
+| cpu/output_reuse | `dot_general_read_into` | - | f64 | 4 | `1024x1024` | 28.900 ± 4.702 | - | unsupported | - | 14.665 ± 3.690 | - | 25.765 ± 4.637 | - |
+| cpu/output_reuse | `dot_general_read_into_accum` | - | f64 | 1 | `1024x1024` | 54.032 ± 1.070 | - | unsupported | - | 12.360 ± 0.671 | - | 51.585 ± 5.558 | - |
+| cpu/output_reuse | `dot_general_read_into_accum` | - | f64 | 4 | `1024x1024` | 22.191 ± 6.861 | - | unsupported | - | 15.315 ± 1.301 | - | 30.131 ± 6.590 | - |
+| cpu/output_reuse | `mul_into` | - | f64 | 1 | `33554432` | 16.953 ± 0.732 | - | unsupported | - | 19.126 ± 1.691 | - | 14.325 ± 2.576 | 16.803 ± 2.298 |
+| cpu/output_reuse | `mul_into` | - | f64 | 4 | `33554432` | 16.357 ± 1.954 | - | unsupported | - | 22.163 ± 1.551 | - | 19.045 ± 3.292 | 17.506 ± 0.861 |
+| cpu/output_reuse | `neg_into` | - | f64 | 1 | `33554432` | 9.867 ± 2.440 | - | unsupported | - | 12.887 ± 5.459 | - | 11.197 ± 0.488 | 13.376 ± 0.184 |
+| cpu/output_reuse | `neg_into` | - | f64 | 4 | `33554432` | 10.370 ± 0.351 | - | unsupported | - | 14.255 ± 1.199 | - | 10.230 ± 0.985 | 10.800 ± 0.567 |
+| cpu/output_reuse | `solve_read_into` | - | f64 | 1 | `256x256,rhs=16` | 0.574 ± 0.022 | unsupported | unsupported | - | 0.386 ± 0.306 | unsupported | - | - |
+| cpu/output_reuse | `solve_read_into` | - | f64 | 1 | `768x768,rhs=16` | 10.358 ± 0.549 | unsupported | unsupported | - | 3.446 ± 0.579 | unsupported | - | - |
+| cpu/output_reuse | `solve_read_into` | - | f64 | 4 | `256x256,rhs=16` | 0.886 ± 0.366 | unsupported | unsupported | - | 0.282 ± 0.007 | unsupported | - | - |
+| cpu/output_reuse | `solve_read_into` | - | f64 | 4 | `768x768,rhs=16` | 9.167 ± 1.707 | unsupported | unsupported | - | 2.819 ± 0.121 | unsupported | - | - |
+| cpu/output_reuse | `sub_into` | - | f64 | 1 | `33554432` | 15.172 ± 1.248 | - | unsupported | - | 18.196 ± 2.296 | - | 18.694 ± 0.821 | 18.655 ± 1.871 |
+| cpu/output_reuse | `sub_into` | - | f64 | 4 | `33554432` | 17.796 ± 2.831 | - | unsupported | - | 23.300 ± 5.298 | - | 18.015 ± 1.116 | 16.849 ± 2.951 |
+| cpu/structural_shape | `broadcast_in_dim` | - | f64 | 1 | `8192x1 -> 8192x4096` | 7.813 ± 0.530 | - | 0.001 ± 0.000 | - | 4.549 ± 0.694 | 6.677 ± 0.476 | 15.509 ± 2.971 | - |
+| cpu/structural_shape | `broadcast_in_dim` | - | f64 | 4 | `8192x1 -> 8192x4096` | 9.783 ± 1.579 | - | 0.001 ± 0.000 | - | 6.388 ± 0.800 | 4.806 ± 0.169 | 18.328 ± 7.966 | - |
+| cpu/structural_shape | `cast_f64_f32` | - | f64->f32 | 1 | `33554432` | 9.345 ± 1.158 | - | 12.956 ± 2.905 | - | 7.698 ± 1.593 | 10.937 ± 1.317 | 9.480 ± 3.175 | - |
+| cpu/structural_shape | `cast_f64_f32` | - | f64->f32 | 4 | `33554432` | 10.168 ± 0.569 | - | 10.182 ± 0.726 | - | 11.458 ± 0.457 | 11.474 ± 1.100 | 12.320 ± 4.008 | - |
+| cpu/structural_shape | `embed_diagonal` | - | f64 | 1 | `8192 -> 8192x8192` | 13.684 ± 2.373 | - | 12.493 ± 0.797 | - | 10.164 ± 1.119 | 18.027 ± 0.761 | 12.097 ± 8.312 | - |
+| cpu/structural_shape | `embed_diagonal` | - | f64 | 4 | `8192 -> 8192x8192` | 12.463 ± 0.987 | - | 9.699 ± 0.398 | - | 13.682 ± 0.268 | 11.046 ± 1.781 | 16.641 ± 3.535 | - |
+| cpu/structural_shape | `extract_diagonal` | - | f64 | 1 | `8388608x2x2 -> 8388608x2` | 9.189 ± 2.375 | - | 6.317 ± 0.416 | - | 8.720 ± 0.200 | 10.970 ± 2.232 | - | - |
+| cpu/structural_shape | `extract_diagonal` | - | f64 | 4 | `8388608x2x2 -> 8388608x2` | 6.408 ± 0.225 | - | 6.889 ± 0.607 | - | 11.960 ± 2.194 | 9.776 ± 1.436 | - | - |
+| cpu/structural_shape | `reshape` | - | f64 | 1 | `33554432 -> 8192x4096` | 13.048 ± 2.171 | - | 0.001 ± 0.000 | - | 10.178 ± 1.243 | 15.118 ± 2.833 | 12.005 ± 1.964 | - |
+| cpu/structural_shape | `reshape` | - | f64 | 4 | `33554432 -> 8192x4096` | 12.896 ± 1.125 | - | 0.001 ± 0.000 | - | 13.785 ± 0.655 | 10.812 ± 0.597 | 15.540 ± 2.324 | - |
+| cpu/structural_shape | `transpose` | - | f64 | 1 | `4096x4096` | 31.434 ± 2.407 | - | 0.001 ± 0.007 | - | 42.476 ± 6.380 | 61.238 ± 11.401 | 231.054 ± 10.703 | 30.021 ± 3.653 |
+| cpu/structural_shape | `transpose` | - | f64 | 4 | `4096x4096` | 18.626 ± 4.272 | - | 0.001 ± 0.000 | - | 65.225 ± 11.905 | 34.100 ± 1.278 | 227.923 ± 38.174 | 20.596 ± 3.231 |
+| cpu/structural_shape | `tril` | - | f64 | 1 | `4096x4096` | 8.805 ± 0.602 | - | 8.999 ± 0.369 | - | 7.457 ± 0.105 | 7.164 ± 0.287 | 12.778 ± 4.679 | - |
+| cpu/structural_shape | `tril` | - | f64 | 4 | `4096x4096` | 5.660 ± 0.553 | - | 5.651 ± 0.373 | - | 7.970 ± 1.035 | 6.854 ± 0.552 | 11.101 ± 1.099 | - |
+| cpu/structural_shape | `triu` | - | f64 | 1 | `4096x4096` | 8.686 ± 0.524 | - | 9.253 ± 1.794 | - | 7.347 ± 0.284 | 6.642 ± 0.427 | 12.899 ± 2.988 | - |
+| cpu/structural_shape | `triu` | - | f64 | 4 | `4096x4096` | 6.365 ± 0.888 | - | 6.223 ± 0.503 | - | 7.300 ± 1.814 | 6.004 ± 0.605 | 15.541 ± 4.587 | - |
+| cpu/view_metadata | `broadcast_in_dim_view` | - | f64 | 1 | `8192x1 -> 8192x4096` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | - | - |
+| cpu/view_metadata | `broadcast_in_dim_view` | - | f64 | 4 | `8192x1 -> 8192x4096` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | - | - |
+| cpu/view_metadata | `reshape_view` | - | f64 | 1 | `33554432 -> 8192x4096` | 0.001 ± 0.001 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+| cpu/view_metadata | `reshape_view` | - | f64 | 4 | `33554432 -> 8192x4096` | 0.001 ± 0.002 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+| cpu/view_metadata | `slice_view` | - | f64 | 1 | `4194304 -> 2096128` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+| cpu/view_metadata | `slice_view` | - | f64 | 4 | `4194304 -> 2096128` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+| cpu/view_metadata | `transpose_view` | - | f64 | 1 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+| cpu/view_metadata | `transpose_view` | - | f64 | 4 | `4096x4096` | 0.000 ± 0.000 | - | unsupported | - | 0.001 ± 0.000 | - | 0.000 ± 0.000 | - |
+
+## Trace launch counts
+
+Per-operation trace launch and elementwise-region counters recorded on a steady-state untimed pass.
+
+| suite | benchmark | dtype | threads | shape | backend | launches/op | planned commands | submissions/op | planned regions (ops) | fused/op | fallback/op |
+|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|
+| cpu/neural_public_api | `erf` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `erf` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `erf` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `erf` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu_tanh` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu_tanh` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu_tanh` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `gelu_tanh` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_contiguous_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_strided_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_strided_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_strided_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `layer_norm_strided_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 11 | 11 | 11 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_contiguous_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_strided_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_strided_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_strided_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `log_softmax_strided_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 10 | 10 | 10 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_contiguous_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `masked_softmax_strided_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 13 | 13 | 13 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_contiguous_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `reduce_mean_strided_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 3 | 3 | 3 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_contiguous_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_strided_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_strided_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_strided_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `rms_norm_strided_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 7 | 7 | 7 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `sigmoid` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `sigmoid` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `sigmoid` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `sigmoid` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `silu` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `silu` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `silu` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `silu` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_contiguous_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_contiguous_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_contiguous_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_contiguous_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_strided_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_strided_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_strided_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softmax_strided_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 9 | 9 | 9 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softplus` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softplus` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softplus` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `softplus` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 1 | 1 | 1 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 43 | 43 | 43 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 49 | 49 | 49 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 43 | 43 | 43 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_contiguous_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 49 | 49 | 49 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | f32 | 1 | `1024x64` | tenferro-rs trace mode (ms) | 43 | 43 | 43 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | f32 | 1 | `4096x256` | tenferro-rs trace mode (ms) | 49 | 49 | 49 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | f32 | 4 | `1024x64` | tenferro-rs trace mode (ms) | 43 | 43 | 43 | 0 (0) | 0 | 0 |
+| cpu/neural_public_api | `take_along_axis_strided_axis` | f32 | 4 | `4096x256` | tenferro-rs trace mode (ms) | 49 | 49 | 49 | 0 (0) | 0 | 0 |
 
 ## Short-operation batches
 
@@ -791,484 +910,690 @@ Total batch duration and normalized ns/op are shown without rounding sub-microse
 
 | Operation | Dtype | Shape | Threads | Backend | Operations/batch | Median batch ms | Median ns/op |
 |---|---|---|---:|---|---:|---:|---:|
-| masked_log_softmax_axis1 | f64 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 16 | 5.271416 | 329463.50 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 1 | tenferro-rs direct API (ms) | 16 | 3.809334 | 238083.38 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 16 | 4.145042 | 259065.12 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 16 | 5.820375 | 363773.44 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 4 | tenferro-rs direct API (ms) | 16 | 6.934167 | 433385.44 |
-| masked_log_softmax_axis1 | f64 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 16 | 7.523625 | 470226.56 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 1 | tenferro-rs direct API (ms) | 16 | 10.737291 | 671080.69 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 1 | tenferro-rs eager mode (ms) | 16 | 11.855250 | 740953.12 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 4 | tenferro-rs direct API (ms) | 16 | 17.232125 | 1077007.81 |
-| reduce_sum_squares_axis0 | f64 | `2048x2048` | 4 | tenferro-rs eager mode (ms) | 16 | 26.346208 | 1646638.00 |
-| householder_qr | f64 | `256x128` | 1 | JAX Python (XLA CPU) (ms) | 16 | 8.919625 | 557476.56 |
-| householder_qr | f64 | `256x128` | 1 | PyTorch Python (ms) | 16 | 5.135500 | 320968.75 |
-| householder_qr | f64 | `256x128` | 1 | tenferro-rs direct API (ms) | 16 | 5.575250 | 348453.12 |
-| householder_qr | f64 | `256x128` | 1 | tenferro-rs eager mode (ms) | 16 | 6.387458 | 399216.12 |
-| householder_qr | f64 | `768x384` | 1 | JAX Python (XLA CPU) (ms) | 16 | 97.053209 | 6065825.56 |
-| householder_qr | f64 | `768x384` | 1 | PyTorch Python (ms) | 16 | 79.009500 | 4938093.75 |
-| householder_qr | f64 | `768x384` | 1 | tenferro-rs direct API (ms) | 16 | 124.589333 | 7786833.31 |
-| householder_qr | f64 | `768x384` | 1 | tenferro-rs eager mode (ms) | 16 | 149.922625 | 9370164.06 |
-| householder_qr | f64 | `256x128` | 4 | JAX Python (XLA CPU) (ms) | 16 | 7.409250 | 463078.12 |
-| householder_qr | f64 | `256x128` | 4 | PyTorch Python (ms) | 16 | 5.207583 | 325473.94 |
-| householder_qr | f64 | `256x128` | 4 | tenferro-rs direct API (ms) | 16 | 12.649834 | 790614.62 |
-| householder_qr | f64 | `256x128` | 4 | tenferro-rs eager mode (ms) | 16 | 12.942667 | 808916.69 |
-| householder_qr | f64 | `768x384` | 4 | JAX Python (XLA CPU) (ms) | 16 | 67.967875 | 4247992.19 |
-| householder_qr | f64 | `768x384` | 4 | PyTorch Python (ms) | 16 | 58.118833 | 3632427.06 |
-| householder_qr | f64 | `768x384` | 4 | tenferro-rs direct API (ms) | 16 | 141.253375 | 8828335.94 |
-| householder_qr | f64 | `768x384` | 4 | tenferro-rs eager mode (ms) | 16 | 176.991042 | 11061940.12 |
-| rank_revealing_qr | f64 | `256x128` | 1 | tenferro-rs direct API (ms) | 16 | 20.243625 | 1265226.56 |
-| rank_revealing_qr | f64 | `256x128` | 1 | tenferro-rs eager mode (ms) | 16 | 20.003791 | 1250236.94 |
-| rank_revealing_qr | f64 | `768x384` | 1 | tenferro-rs direct API (ms) | 16 | 731.585292 | 45724080.75 |
-| rank_revealing_qr | f64 | `768x384` | 1 | tenferro-rs eager mode (ms) | 16 | 621.123792 | 38820237.00 |
-| rank_revealing_qr | f64 | `256x128` | 4 | tenferro-rs direct API (ms) | 16 | 21.196625 | 1324789.06 |
-| rank_revealing_qr | f64 | `256x128` | 4 | tenferro-rs eager mode (ms) | 16 | 20.201208 | 1262575.50 |
-| rank_revealing_qr | f64 | `768x384` | 4 | tenferro-rs direct API (ms) | 16 | 424.513250 | 26532078.12 |
-| rank_revealing_qr | f64 | `768x384` | 4 | tenferro-rs eager mode (ms) | 16 | 398.703666 | 24918979.12 |
-| rank_revealing_qr_deficient | f64 | `256x128` | 1 | tenferro-rs direct API (ms) | 16 | 19.274417 | 1204651.06 |
-| rank_revealing_qr_deficient | f64 | `256x128` | 1 | tenferro-rs eager mode (ms) | 16 | 19.610375 | 1225648.44 |
-| rank_revealing_qr_deficient | f64 | `768x384` | 1 | tenferro-rs direct API (ms) | 16 | 589.410541 | 36838158.81 |
-| rank_revealing_qr_deficient | f64 | `768x384` | 1 | tenferro-rs eager mode (ms) | 16 | 756.811000 | 47300687.50 |
-| rank_revealing_qr_deficient | f64 | `256x128` | 4 | tenferro-rs direct API (ms) | 16 | 18.882541 | 1180158.81 |
-| rank_revealing_qr_deficient | f64 | `256x128` | 4 | tenferro-rs eager mode (ms) | 16 | 20.336625 | 1271039.06 |
-| rank_revealing_qr_deficient | f64 | `768x384` | 4 | tenferro-rs direct API (ms) | 16 | 410.420958 | 25651309.88 |
-| rank_revealing_qr_deficient | f64 | `768x384` | 4 | tenferro-rs eager mode (ms) | 16 | 468.562250 | 29285140.62 |
-| erf | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 2.975417 | 46490.89 |
-| erf | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 3.833917 | 59904.95 |
-| erf | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 22.246166 | 347596.34 |
-| erf | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 16.793583 | 262399.73 |
-| erf | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 4.896000 | 612000.00 |
-| erf | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 12.607084 | 1575885.50 |
-| erf | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 36.070000 | 4508750.00 |
-| erf | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 38.025209 | 4753151.12 |
-| erf | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 3.128458 | 48882.16 |
-| erf | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 5.485583 | 85712.23 |
-| erf | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 12.311458 | 192366.53 |
-| erf | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 12.891458 | 201429.03 |
-| erf | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 5.807709 | 725963.62 |
-| erf | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 6.045959 | 755744.88 |
-| erf | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 19.102750 | 2387843.75 |
-| erf | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 18.789709 | 2348713.62 |
-| gelu | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 13.333667 | 208338.55 |
-| gelu | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 7.098125 | 110908.20 |
-| gelu | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 6.076084 | 94938.81 |
-| gelu | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 7.429000 | 116078.12 |
-| gelu | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 34.759916 | 4344989.50 |
-| gelu | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 16.883917 | 2110489.62 |
-| gelu | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 15.637292 | 1954661.50 |
-| gelu | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 11.147458 | 1393432.25 |
-| gelu | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 20.973500 | 327710.94 |
-| gelu | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 5.405959 | 84468.11 |
-| gelu | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 5.371333 | 83927.08 |
-| gelu | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 6.878459 | 107475.92 |
-| gelu | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 14.652500 | 1831562.50 |
-| gelu | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 9.510000 | 1188750.00 |
-| gelu | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 9.028375 | 1128546.88 |
-| gelu | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 9.822291 | 1227786.38 |
-| gelu_tanh | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 7.199583 | 112493.48 |
-| gelu_tanh | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 23.588000 | 368562.50 |
-| gelu_tanh | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 25.205333 | 393833.33 |
-| gelu_tanh | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 25.468333 | 397942.70 |
-| gelu_tanh | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 10.546250 | 1318281.25 |
-| gelu_tanh | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 41.299291 | 5162411.38 |
-| gelu_tanh | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 50.349000 | 6293625.00 |
-| gelu_tanh | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 45.006458 | 5625807.25 |
-| gelu_tanh | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 15.370542 | 240164.72 |
-| gelu_tanh | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 15.731708 | 245807.94 |
-| gelu_tanh | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 19.571125 | 305798.83 |
-| gelu_tanh | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 20.560958 | 321264.97 |
-| gelu_tanh | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 6.416292 | 802036.50 |
-| gelu_tanh | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 24.403209 | 3050401.12 |
-| gelu_tanh | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 26.081584 | 3260198.00 |
-| gelu_tanh | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 24.544833 | 3068104.12 |
-| layer_norm | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 6.846834 | 106981.78 |
-| layer_norm | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 3.946000 | 61656.25 |
-| layer_norm | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 3.341000 | 52203.12 |
-| layer_norm | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 4.135125 | 64611.33 |
-| layer_norm | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 13.628916 | 1703614.50 |
-| layer_norm | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 4.545166 | 568145.75 |
-| layer_norm | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 4.978875 | 622359.38 |
-| layer_norm | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 5.614333 | 701791.62 |
-| layer_norm | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 11.684458 | 182569.66 |
-| layer_norm | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 6.621208 | 103456.38 |
-| layer_norm | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 3.480083 | 54376.30 |
-| layer_norm | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 4.726750 | 73855.47 |
-| layer_norm | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 7.741458 | 967682.25 |
-| layer_norm | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 4.159958 | 519994.75 |
-| layer_norm | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 14.779041 | 1847380.12 |
-| layer_norm | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 14.638708 | 1829838.50 |
-| log_softmax | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 9.007583 | 140743.48 |
-| log_softmax | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 8.224583 | 128509.11 |
-| log_softmax | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 6.416292 | 100254.56 |
-| log_softmax | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 6.771583 | 105805.98 |
-| log_softmax | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 13.877917 | 1734739.62 |
-| log_softmax | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 12.538708 | 1567338.50 |
-| log_softmax | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 11.590292 | 1448786.50 |
-| log_softmax | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 12.734458 | 1591807.25 |
-| log_softmax | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 18.430666 | 287979.16 |
-| log_softmax | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 5.164666 | 80697.91 |
-| log_softmax | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 6.641208 | 103768.88 |
-| log_softmax | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 7.352875 | 114888.67 |
-| log_softmax | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 13.971083 | 1746385.38 |
-| log_softmax | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 7.073625 | 884203.12 |
-| log_softmax | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 19.763667 | 2470458.38 |
-| log_softmax | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 19.117125 | 2389640.62 |
-| masked_softmax | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 9.596250 | 149941.41 |
-| masked_softmax | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 7.214166 | 112721.34 |
-| masked_softmax | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 7.970458 | 124538.41 |
-| masked_softmax | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 23.314708 | 2914338.50 |
-| masked_softmax | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 14.346917 | 1793364.62 |
-| masked_softmax | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 13.883750 | 1735468.75 |
-| masked_softmax | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 21.106792 | 329793.62 |
-| masked_softmax | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 8.793667 | 137401.05 |
-| masked_softmax | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 8.666916 | 135420.56 |
-| masked_softmax | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 17.443292 | 2180411.50 |
-| masked_softmax | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 21.062792 | 2632849.00 |
-| masked_softmax | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 22.546792 | 2818349.00 |
-| reduce_mean | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 3.735250 | 58363.28 |
-| reduce_mean | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 0.509833 | 7966.14 |
-| reduce_mean | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 1.826500 | 28539.06 |
-| reduce_mean | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 1.387333 | 21677.08 |
-| reduce_mean | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 6.800958 | 850119.75 |
-| reduce_mean | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 0.507458 | 63432.25 |
-| reduce_mean | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 1.006584 | 125823.00 |
-| reduce_mean | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 0.921750 | 115218.75 |
-| reduce_mean | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 4.845125 | 75705.08 |
-| reduce_mean | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 2.000291 | 31254.55 |
-| reduce_mean | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 0.770333 | 12036.45 |
-| reduce_mean | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 0.997250 | 15582.03 |
-| reduce_mean | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 1.191375 | 148921.88 |
-| reduce_mean | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 0.744583 | 93072.88 |
-| reduce_mean | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 2.309084 | 288635.50 |
-| reduce_mean | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 2.138375 | 267296.88 |
-| rms_norm | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 5.903166 | 92236.97 |
-| rms_norm | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 1.822625 | 28478.52 |
-| rms_norm | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 1.728334 | 27005.22 |
-| rms_norm | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 2.224125 | 34751.95 |
-| rms_norm | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 8.913000 | 1114125.00 |
-| rms_norm | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 2.820208 | 352526.00 |
-| rms_norm | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 2.657542 | 332192.75 |
-| rms_norm | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 2.815833 | 351979.12 |
-| rms_norm | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 10.662584 | 166602.88 |
-| rms_norm | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 8.034291 | 125535.80 |
-| rms_norm | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 1.869875 | 29216.80 |
-| rms_norm | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 2.350042 | 36719.41 |
-| rms_norm | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 6.735583 | 841947.88 |
-| rms_norm | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 4.987166 | 623395.75 |
-| rms_norm | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 10.032250 | 1254031.25 |
-| rms_norm | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 5.976209 | 747026.12 |
-| sigmoid | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 7.236625 | 113072.27 |
-| sigmoid | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 5.485500 | 85710.94 |
-| sigmoid | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 5.060125 | 79064.45 |
-| sigmoid | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 3.928875 | 61388.67 |
-| sigmoid | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 13.881417 | 1735177.12 |
-| sigmoid | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 13.663500 | 1707937.50 |
-| sigmoid | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 10.661292 | 1332661.50 |
-| sigmoid | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 11.406417 | 1425802.12 |
-| sigmoid | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 6.024958 | 94139.97 |
-| sigmoid | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 5.460584 | 85321.62 |
-| sigmoid | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 4.334000 | 67718.75 |
-| sigmoid | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 3.975958 | 62124.34 |
-| sigmoid | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 5.375709 | 671963.62 |
-| sigmoid | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 7.662208 | 957776.00 |
-| sigmoid | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 4.464834 | 558104.25 |
-| sigmoid | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 5.084083 | 635510.38 |
-| silu | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 7.261417 | 113459.64 |
-| silu | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 9.486791 | 148231.11 |
-| silu | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 5.111834 | 79872.41 |
-| silu | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 3.620958 | 56577.47 |
-| silu | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 10.183042 | 1272880.25 |
-| silu | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 22.095791 | 2761973.88 |
-| silu | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 9.370083 | 1171260.38 |
-| silu | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 12.091750 | 1511468.75 |
-| silu | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 7.367834 | 115122.41 |
-| silu | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 6.445250 | 100707.03 |
-| silu | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 3.804833 | 59450.52 |
-| silu | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 2.603750 | 40683.59 |
-| silu | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 4.908375 | 613546.88 |
-| silu | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 8.525958 | 1065744.75 |
-| silu | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 6.887458 | 860932.25 |
-| silu | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 7.618750 | 952343.75 |
-| softmax | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 10.666833 | 166669.27 |
-| softmax | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 6.838583 | 106852.86 |
-| softmax | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 6.254917 | 97733.08 |
-| softmax | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 6.559000 | 102484.38 |
-| softmax | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 13.327333 | 1665916.62 |
-| softmax | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 14.534291 | 1816786.38 |
-| softmax | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 10.286250 | 1285781.25 |
-| softmax | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 12.045166 | 1505645.75 |
-| softmax | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 19.145291 | 299145.17 |
-| softmax | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 5.199708 | 81245.44 |
-| softmax | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 8.072542 | 126133.47 |
-| softmax | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 7.422542 | 115977.22 |
-| softmax | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 11.534000 | 1441750.00 |
-| softmax | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 9.098250 | 1137281.25 |
-| softmax | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 17.138000 | 2142250.00 |
-| softmax | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 18.437334 | 2304666.75 |
-| softplus | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 26.953625 | 421150.39 |
-| softplus | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 23.369750 | 365152.34 |
-| softplus | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 15.611875 | 243935.55 |
-| softplus | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 15.939750 | 249058.59 |
-| softplus | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 49.555083 | 6194385.38 |
-| softplus | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 72.749834 | 9093729.25 |
-| softplus | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 53.375459 | 6671932.38 |
-| softplus | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 47.014833 | 5876854.12 |
-| softplus | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 15.251333 | 238302.08 |
-| softplus | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 15.180792 | 237199.88 |
-| softplus | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 18.355417 | 286803.39 |
-| softplus | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 18.720458 | 292507.16 |
-| softplus | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 26.315542 | 3289442.75 |
-| softplus | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 27.992042 | 3499005.25 |
-| softplus | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 22.716709 | 2839588.62 |
-| softplus | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 25.374334 | 3171791.75 |
-| take_along_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 9.281291 | 145020.17 |
-| take_along_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 9.100708 | 142198.56 |
-| take_along_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 36.294708 | 567104.81 |
-| take_along_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 50.922916 | 795670.56 |
-| take_along_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 18.208958 | 2276119.75 |
-| take_along_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 19.147458 | 2393432.25 |
-| take_along_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 97.620167 | 12202520.88 |
-| take_along_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 118.491958 | 14811494.75 |
-| take_along_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 10.304084 | 161001.31 |
-| take_along_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 18.072625 | 282384.77 |
-| take_along_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 76.405917 | 1193842.45 |
-| take_along_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 75.340500 | 1177195.31 |
-| take_along_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 10.078208 | 1259776.00 |
-| take_along_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 13.534750 | 1691843.75 |
-| take_along_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 104.581084 | 13072635.50 |
-| take_along_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 113.214792 | 14151849.00 |
-| solve_read_into | f64 | `256x256,rhs=16` | 1 | PyTorch Python (ms) | 16 | 4.857167 | 303572.94 |
-| solve_read_into | f64 | `256x256,rhs=16` | 1 | tenferro-rs direct API (ms) | 16 | 8.309666 | 519354.12 |
-| solve_read_into | f64 | `768x768,rhs=16` | 1 | PyTorch Python (ms) | 16 | 70.283583 | 4392723.94 |
-| solve_read_into | f64 | `768x768,rhs=16` | 1 | tenferro-rs direct API (ms) | 16 | 165.351250 | 10334453.12 |
-| solve_read_into | f64 | `256x256,rhs=16` | 4 | PyTorch Python (ms) | 16 | 4.527042 | 282940.12 |
-| solve_read_into | f64 | `256x256,rhs=16` | 4 | tenferro-rs direct API (ms) | 16 | 16.852875 | 1053304.69 |
-| solve_read_into | f64 | `768x768,rhs=16` | 4 | PyTorch Python (ms) | 16 | 46.016375 | 2876023.44 |
-| solve_read_into | f64 | `768x768,rhs=16` | 4 | tenferro-rs direct API (ms) | 16 | 200.165625 | 12510351.56 |
-| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 1 | PyTorch Python (ms) | 16 | 0.014791 | 924.44 |
-| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 1 | tenferro-rs direct API (ms) | 16 | 0.001375 | 85.94 |
-| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 4 | PyTorch Python (ms) | 16 | 0.014667 | 916.69 |
-| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 4 | tenferro-rs direct API (ms) | 16 | 0.001334 | 83.38 |
-| reshape_view | f64 | `33554432 -> 8192x4096` | 1 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000083 | 5.19 |
-| reshape_view | f64 | `33554432 -> 8192x4096` | 1 | PyTorch Python (ms) | 16 | 0.015125 | 945.31 |
-| reshape_view | f64 | `33554432 -> 8192x4096` | 1 | tenferro-rs direct API (ms) | 16 | 0.033541 | 2096.31 |
+| masked_log_softmax_contiguous_axis | f64 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 16 | 3.617500 | 226093.75 |
+| masked_log_softmax_contiguous_axis | f64 | `1024x64` | 1 | tenferro-rs direct API (ms) | 16 | 4.276416 | 267276.00 |
+| masked_log_softmax_contiguous_axis | f64 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 16 | 4.235000 | 264687.50 |
+| masked_log_softmax_contiguous_axis | f64 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 16 | 7.042542 | 440158.88 |
+| masked_log_softmax_contiguous_axis | f64 | `1024x64` | 4 | tenferro-rs direct API (ms) | 16 | 2.548791 | 159299.44 |
+| masked_log_softmax_contiguous_axis | f64 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 16 | 2.869375 | 179335.94 |
+| masked_log_softmax_strided_axis | f64 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 16 | 4.881416 | 305088.50 |
+| masked_log_softmax_strided_axis | f64 | `1024x64` | 1 | tenferro-rs direct API (ms) | 16 | 4.078917 | 254932.31 |
+| masked_log_softmax_strided_axis | f64 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 16 | 4.387709 | 274231.81 |
+| masked_log_softmax_strided_axis | f64 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 16 | 7.330542 | 458158.88 |
+| masked_log_softmax_strided_axis | f64 | `1024x64` | 4 | tenferro-rs direct API (ms) | 16 | 2.741708 | 171356.75 |
+| masked_log_softmax_strided_axis | f64 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 16 | 2.639250 | 164953.12 |
+| reduce_sum_squares_contiguous_axis | f64 | `2048x2048` | 1 | tenferro-rs direct API (ms) | 16 | 11.760250 | 735015.62 |
+| reduce_sum_squares_contiguous_axis | f64 | `2048x2048` | 1 | tenferro-rs eager mode (ms) | 16 | 11.136458 | 696028.62 |
+| reduce_sum_squares_contiguous_axis | f64 | `2048x2048` | 4 | tenferro-rs direct API (ms) | 16 | 15.110209 | 944388.06 |
+| reduce_sum_squares_contiguous_axis | f64 | `2048x2048` | 4 | tenferro-rs eager mode (ms) | 16 | 18.236459 | 1139778.69 |
+| reduce_sum_squares_strided_axis | f64 | `2048x2048` | 1 | tenferro-rs direct API (ms) | 16 | 14.782208 | 923888.00 |
+| reduce_sum_squares_strided_axis | f64 | `2048x2048` | 1 | tenferro-rs eager mode (ms) | 16 | 14.656500 | 916031.25 |
+| reduce_sum_squares_strided_axis | f64 | `2048x2048` | 4 | tenferro-rs direct API (ms) | 16 | 27.547917 | 1721744.81 |
+| reduce_sum_squares_strided_axis | f64 | `2048x2048` | 4 | tenferro-rs eager mode (ms) | 16 | 25.500709 | 1593794.31 |
+| householder_qr | f64 | `256x128` | 1 | JAX Python (XLA CPU) (ms) | 16 | 6.096083 | 381005.19 |
+| householder_qr | f64 | `256x128` | 1 | PyTorch Python (ms) | 16 | 6.575083 | 410942.69 |
+| householder_qr | f64 | `256x128` | 1 | tenferro-rs direct API (ms) | 16 | 6.661791 | 416361.94 |
+| householder_qr | f64 | `256x128` | 1 | tenferro-rs eager mode (ms) | 16 | 8.487625 | 530476.56 |
+| householder_qr | f64 | `768x384` | 1 | JAX Python (XLA CPU) (ms) | 16 | 84.700667 | 5293791.69 |
+| householder_qr | f64 | `768x384` | 1 | PyTorch Python (ms) | 16 | 77.919125 | 4869945.31 |
+| householder_qr | f64 | `768x384` | 1 | tenferro-rs direct API (ms) | 16 | 135.553083 | 8472067.69 |
+| householder_qr | f64 | `768x384` | 1 | tenferro-rs eager mode (ms) | 16 | 137.785791 | 8611611.94 |
+| householder_qr | f64 | `256x128` | 4 | JAX Python (XLA CPU) (ms) | 16 | 6.201041 | 387565.06 |
+| householder_qr | f64 | `256x128` | 4 | PyTorch Python (ms) | 16 | 4.989833 | 311864.56 |
+| householder_qr | f64 | `256x128` | 4 | tenferro-rs direct API (ms) | 16 | 11.708541 | 731783.81 |
+| householder_qr | f64 | `256x128` | 4 | tenferro-rs eager mode (ms) | 16 | 13.166542 | 822908.88 |
+| householder_qr | f64 | `768x384` | 4 | JAX Python (XLA CPU) (ms) | 16 | 65.242042 | 4077627.62 |
+| householder_qr | f64 | `768x384` | 4 | PyTorch Python (ms) | 16 | 59.010875 | 3688179.69 |
+| householder_qr | f64 | `768x384` | 4 | tenferro-rs direct API (ms) | 16 | 128.602334 | 8037645.88 |
+| householder_qr | f64 | `768x384` | 4 | tenferro-rs eager mode (ms) | 16 | 111.659375 | 6978710.94 |
+| rank_revealing_qr | f64 | `256x128` | 1 | tenferro-rs direct API (ms) | 16 | 24.736542 | 1546033.88 |
+| rank_revealing_qr | f64 | `256x128` | 1 | tenferro-rs eager mode (ms) | 16 | 23.034417 | 1439651.06 |
+| rank_revealing_qr | f64 | `768x384` | 1 | tenferro-rs direct API (ms) | 16 | 575.036458 | 35939778.62 |
+| rank_revealing_qr | f64 | `768x384` | 1 | tenferro-rs eager mode (ms) | 16 | 524.691458 | 32793216.12 |
+| rank_revealing_qr | f64 | `256x128` | 4 | tenferro-rs direct API (ms) | 16 | 23.644709 | 1477794.31 |
+| rank_revealing_qr | f64 | `256x128` | 4 | tenferro-rs eager mode (ms) | 16 | 26.633042 | 1664565.12 |
+| rank_revealing_qr | f64 | `768x384` | 4 | tenferro-rs direct API (ms) | 16 | 344.593875 | 21537117.19 |
+| rank_revealing_qr | f64 | `768x384` | 4 | tenferro-rs eager mode (ms) | 16 | 375.881750 | 23492609.38 |
+| rank_revealing_qr_deficient | f64 | `256x128` | 1 | tenferro-rs direct API (ms) | 16 | 22.015583 | 1375973.94 |
+| rank_revealing_qr_deficient | f64 | `256x128` | 1 | tenferro-rs eager mode (ms) | 16 | 21.714459 | 1357153.69 |
+| rank_revealing_qr_deficient | f64 | `768x384` | 1 | tenferro-rs direct API (ms) | 16 | 503.874000 | 31492125.00 |
+| rank_revealing_qr_deficient | f64 | `768x384` | 1 | tenferro-rs eager mode (ms) | 16 | 588.886167 | 36805385.44 |
+| rank_revealing_qr_deficient | f64 | `256x128` | 4 | tenferro-rs direct API (ms) | 16 | 20.396416 | 1274776.00 |
+| rank_revealing_qr_deficient | f64 | `256x128` | 4 | tenferro-rs eager mode (ms) | 16 | 19.959125 | 1247445.31 |
+| rank_revealing_qr_deficient | f64 | `768x384` | 4 | tenferro-rs direct API (ms) | 16 | 462.516334 | 28907270.88 |
+| rank_revealing_qr_deficient | f64 | `768x384` | 4 | tenferro-rs eager mode (ms) | 16 | 380.233375 | 23764585.94 |
+| erf | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 2.201084 | 34391.94 |
+| erf | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 3.859333 | 60302.08 |
+| erf | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 13.434042 | 209906.91 |
+| erf | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 12.038708 | 188104.81 |
+| erf | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 13.957917 | 218092.45 |
+| erf | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 4.240917 | 530114.62 |
+| erf | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 7.484667 | 935583.38 |
+| erf | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 25.616916 | 3202114.50 |
+| erf | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 27.432500 | 3429062.50 |
+| erf | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 26.064625 | 3258078.12 |
+| erf | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 5.551625 | 86744.14 |
+| erf | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 3.607125 | 56361.33 |
+| erf | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 13.474875 | 210544.92 |
+| erf | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 12.417667 | 194026.05 |
+| erf | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 13.377083 | 209016.92 |
+| erf | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 2.562500 | 320312.50 |
+| erf | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 4.994209 | 624276.12 |
+| erf | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 16.097042 | 2012130.25 |
+| erf | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 16.598416 | 2074802.00 |
+| erf | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 11.735416 | 1466927.00 |
+| gelu | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 12.993292 | 203020.19 |
+| gelu | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 5.558250 | 86847.66 |
+| gelu | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 6.444416 | 100694.00 |
+| gelu | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 5.726709 | 89479.83 |
+| gelu | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 5.539167 | 86549.48 |
+| gelu | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 22.307334 | 2788416.75 |
+| gelu | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 12.777583 | 1597197.88 |
+| gelu | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 9.775500 | 1221937.50 |
+| gelu | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 9.626000 | 1203250.00 |
+| gelu | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 11.362333 | 1420291.62 |
+| gelu | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 8.309083 | 129829.42 |
+| gelu | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 6.798917 | 106233.08 |
+| gelu | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 7.754916 | 121170.56 |
+| gelu | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 3.290250 | 51410.16 |
+| gelu | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 3.597500 | 56210.94 |
+| gelu | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 10.252542 | 1281567.75 |
+| gelu | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 7.696458 | 962057.25 |
+| gelu | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 6.981458 | 872682.25 |
+| gelu | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 14.001791 | 1750223.88 |
+| gelu | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 11.670459 | 1458807.38 |
+| gelu_tanh | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 5.051584 | 78931.00 |
+| gelu_tanh | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 18.282459 | 285663.42 |
+| gelu_tanh | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 18.253042 | 285203.78 |
+| gelu_tanh | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 17.534042 | 273969.41 |
+| gelu_tanh | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 18.094541 | 282727.20 |
+| gelu_tanh | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 9.446042 | 1180755.25 |
+| gelu_tanh | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 38.354833 | 4794354.12 |
+| gelu_tanh | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 39.489417 | 4936177.12 |
+| gelu_tanh | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 37.029625 | 4628703.12 |
+| gelu_tanh | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 33.802500 | 4225312.50 |
+| gelu_tanh | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 4.787459 | 74804.05 |
+| gelu_tanh | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 16.848667 | 263260.42 |
+| gelu_tanh | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 9.797708 | 153089.19 |
+| gelu_tanh | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 17.339792 | 270934.25 |
+| gelu_tanh | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 17.519250 | 273738.28 |
+| gelu_tanh | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 4.274792 | 534349.00 |
+| gelu_tanh | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 25.275875 | 3159484.38 |
+| gelu_tanh | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 22.544750 | 2818093.75 |
+| gelu_tanh | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 23.196709 | 2899588.62 |
+| gelu_tanh | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 29.176334 | 3647041.75 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 5.362167 | 83783.86 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 3.001875 | 46904.30 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 1.572333 | 24567.70 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 1.679958 | 26249.34 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 4.675583 | 73055.98 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 6.294792 | 786849.00 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 4.880958 | 610119.75 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 3.330125 | 416265.62 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 3.525209 | 440651.12 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 4.936667 | 617083.38 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 11.645542 | 181961.59 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 6.410583 | 100165.36 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 1.860291 | 29067.05 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 1.833375 | 28646.48 |
+| layer_norm_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 5.009458 | 78272.78 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 5.203500 | 650437.50 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 3.628209 | 453526.12 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 2.049334 | 256166.75 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 2.417250 | 302156.25 |
+| layer_norm_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 8.936250 | 1117031.25 |
+| layer_norm_strided_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 4.240291 | 66254.55 |
+| layer_norm_strided_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 5.591333 | 87364.58 |
+| layer_norm_strided_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 1.492709 | 23323.58 |
+| layer_norm_strided_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 1.713292 | 26770.19 |
+| layer_norm_strided_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 3.502375 | 54724.61 |
+| layer_norm_strided_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 6.740417 | 842552.12 |
+| layer_norm_strided_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 16.720834 | 2090104.25 |
+| layer_norm_strided_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 3.988542 | 498567.75 |
+| layer_norm_strided_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 4.400250 | 550031.25 |
+| layer_norm_strided_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 4.802000 | 600250.00 |
+| layer_norm_strided_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 5.278625 | 82478.52 |
+| layer_norm_strided_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 11.161833 | 174403.64 |
+| layer_norm_strided_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 1.527292 | 23863.94 |
+| layer_norm_strided_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 1.562875 | 24419.92 |
+| layer_norm_strided_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 2.985250 | 46644.53 |
+| layer_norm_strided_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 7.015750 | 876968.75 |
+| layer_norm_strided_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 14.682958 | 1835369.75 |
+| layer_norm_strided_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 5.099792 | 637474.00 |
+| layer_norm_strided_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 5.008208 | 626026.00 |
+| layer_norm_strided_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 9.546166 | 1193270.75 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 8.339792 | 130309.25 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 5.731459 | 89554.05 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 5.877875 | 91841.80 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 5.396125 | 84314.45 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 10.067125 | 157298.83 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 12.810083 | 1601260.38 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 13.892000 | 1736500.00 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 8.967625 | 1120953.12 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 9.435708 | 1179463.50 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 10.361834 | 1295229.25 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 14.399916 | 224998.69 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 6.541875 | 102216.80 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 3.316375 | 51818.36 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 3.435833 | 53684.89 |
+| log_softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 8.115458 | 126804.03 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 11.775750 | 1471968.75 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 8.172791 | 1021598.88 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 7.369916 | 921239.50 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 7.315791 | 914473.88 |
+| log_softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 12.990125 | 1623765.62 |
+| log_softmax_strided_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 6.285833 | 98216.14 |
+| log_softmax_strided_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 6.852000 | 107062.50 |
+| log_softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 5.683833 | 88809.89 |
+| log_softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 5.308333 | 82942.70 |
+| log_softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 6.024500 | 94132.81 |
+| log_softmax_strided_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 14.879667 | 1859958.38 |
+| log_softmax_strided_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 21.607584 | 2700948.00 |
+| log_softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 11.339542 | 1417442.75 |
+| log_softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 9.241166 | 1155145.75 |
+| log_softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 9.764167 | 1220520.88 |
+| log_softmax_strided_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 13.785750 | 215402.34 |
+| log_softmax_strided_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 9.941084 | 155329.44 |
+| log_softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 4.104667 | 64135.42 |
+| log_softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 4.128500 | 64507.81 |
+| log_softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 5.689625 | 88900.39 |
+| log_softmax_strided_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 11.906167 | 1488270.88 |
+| log_softmax_strided_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 12.727792 | 1590974.00 |
+| log_softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 7.851750 | 981468.75 |
+| log_softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 5.969583 | 746197.88 |
+| log_softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 13.847625 | 1730953.12 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 8.806958 | 137608.72 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 10.325375 | 161333.98 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 10.889542 | 170149.09 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 11.477000 | 179328.12 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 18.502583 | 2312822.88 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 17.631292 | 2203911.50 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 16.071333 | 2008916.62 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 13.045083 | 1630635.38 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 16.472042 | 257375.66 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 6.253583 | 97712.23 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 8.789292 | 137332.69 |
+| masked_softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 9.433709 | 147401.70 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 16.646875 | 2080859.38 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 12.673250 | 1584156.25 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 12.703333 | 1587916.62 |
+| masked_softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 18.828333 | 2353541.62 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 8.374666 | 130854.16 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 11.584333 | 181005.20 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 10.310000 | 161093.75 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 7.358917 | 114983.08 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 17.356625 | 2169578.12 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 19.446833 | 2430854.12 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 21.034917 | 2629364.62 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 13.268750 | 1658593.75 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 16.079291 | 251238.92 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 6.298292 | 98410.81 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 6.319125 | 98736.33 |
+| masked_softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 9.174541 | 143352.20 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 17.792417 | 2224052.12 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 14.285791 | 1785723.88 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 14.158167 | 1769770.88 |
+| masked_softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 19.783750 | 2472968.75 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 3.842334 | 60036.47 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 0.524750 | 8199.22 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 0.760958 | 11889.97 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 0.751750 | 11746.09 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 1.056584 | 16509.12 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 2.476208 | 309526.00 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 0.521333 | 65166.63 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 0.664875 | 83109.38 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 0.663333 | 82916.62 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 0.740208 | 92526.00 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 2.497167 | 39018.23 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 3.762708 | 58792.31 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 0.983583 | 15368.48 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 0.979792 | 15309.25 |
+| reduce_mean_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 1.134417 | 17725.27 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 1.283333 | 160416.62 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 1.173000 | 146625.00 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 0.871292 | 108911.50 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 1.475334 | 184416.75 |
+| reduce_mean_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 1.388625 | 173578.12 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 2.852167 | 44565.11 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 0.495000 | 7734.38 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 0.872667 | 13635.42 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 0.916125 | 14314.45 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 0.896417 | 14006.52 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 2.150083 | 268760.38 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 1.150416 | 143802.00 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 0.762625 | 95328.12 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 0.763500 | 95437.50 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 0.771041 | 96380.12 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 3.372833 | 52700.52 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 4.107708 | 64182.94 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 0.990084 | 15470.06 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 0.988042 | 15438.16 |
+| reduce_mean_strided_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 0.930584 | 14540.38 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 1.139542 | 142442.75 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 2.049416 | 256177.00 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 2.543541 | 317942.62 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 1.436459 | 179557.38 |
+| reduce_mean_strided_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 0.978000 | 122250.00 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 5.403542 | 84430.34 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 1.869875 | 29216.80 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 0.990750 | 15480.47 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 1.019375 | 15927.73 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 2.782708 | 43479.81 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 4.690292 | 586286.50 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 2.879834 | 359979.25 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 2.210667 | 276333.38 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 2.363542 | 295442.75 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 2.535500 | 316937.50 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 5.161875 | 80654.30 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 8.667375 | 135427.73 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 0.872708 | 13636.06 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 0.901709 | 14089.20 |
+| rms_norm_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 2.448250 | 38253.91 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 3.329542 | 416192.75 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 4.102917 | 512864.62 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 1.753292 | 219161.50 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 1.626500 | 203312.50 |
+| rms_norm_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 5.001333 | 625166.62 |
+| rms_norm_strided_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 4.426042 | 69156.91 |
+| rms_norm_strided_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 3.979625 | 62181.64 |
+| rms_norm_strided_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 0.961667 | 15026.05 |
+| rms_norm_strided_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 0.988625 | 15447.27 |
+| rms_norm_strided_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 2.173834 | 33966.16 |
+| rms_norm_strided_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 4.291542 | 536442.75 |
+| rms_norm_strided_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 15.009250 | 1876156.25 |
+| rms_norm_strided_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 2.888667 | 361083.38 |
+| rms_norm_strided_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 3.075083 | 384385.38 |
+| rms_norm_strided_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 2.769209 | 346151.12 |
+| rms_norm_strided_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 8.977667 | 140276.05 |
+| rms_norm_strided_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 13.835583 | 216180.98 |
+| rms_norm_strided_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 0.899666 | 14057.28 |
+| rms_norm_strided_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 1.016875 | 15888.67 |
+| rms_norm_strided_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 2.147167 | 33549.48 |
+| rms_norm_strided_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 2.829875 | 353734.38 |
+| rms_norm_strided_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 14.355708 | 1794463.50 |
+| rms_norm_strided_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 3.680250 | 460031.25 |
+| rms_norm_strided_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 3.611208 | 451401.00 |
+| rms_norm_strided_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 5.334000 | 666750.00 |
+| sigmoid | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 6.202291 | 96910.80 |
+| sigmoid | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 5.425875 | 84779.30 |
+| sigmoid | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 3.359083 | 52485.67 |
+| sigmoid | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 3.248125 | 50751.95 |
+| sigmoid | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 3.314333 | 51786.45 |
+| sigmoid | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 7.203916 | 900489.50 |
+| sigmoid | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 9.519875 | 1189984.38 |
+| sigmoid | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 10.114542 | 1264317.75 |
+| sigmoid | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 8.221875 | 1027734.38 |
+| sigmoid | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 7.697125 | 962140.62 |
+| sigmoid | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 11.304167 | 176627.61 |
+| sigmoid | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 4.866417 | 76037.77 |
+| sigmoid | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 4.748458 | 74194.66 |
+| sigmoid | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 4.507375 | 70427.73 |
+| sigmoid | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 5.498666 | 85916.66 |
+| sigmoid | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 7.321250 | 915156.25 |
+| sigmoid | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 7.575458 | 946932.25 |
+| sigmoid | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 3.995333 | 499416.62 |
+| sigmoid | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 3.822417 | 477802.12 |
+| sigmoid | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 5.274750 | 659343.75 |
+| silu | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 6.050000 | 94531.25 |
+| silu | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 6.438750 | 100605.47 |
+| silu | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 4.001916 | 62529.94 |
+| silu | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 3.894417 | 60850.27 |
+| silu | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 3.796833 | 59325.52 |
+| silu | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 8.028709 | 1003588.62 |
+| silu | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 11.870000 | 1483750.00 |
+| silu | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 8.484709 | 1060588.62 |
+| silu | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 9.932041 | 1241505.12 |
+| silu | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 8.657875 | 1082234.38 |
+| silu | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 12.676375 | 198068.36 |
+| silu | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 4.752166 | 74252.59 |
+| silu | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 1.886250 | 29472.66 |
+| silu | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 2.008958 | 31389.97 |
+| silu | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 2.176833 | 34013.02 |
+| silu | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 4.392625 | 549078.12 |
+| silu | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 7.297667 | 912208.38 |
+| silu | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 5.655917 | 706989.62 |
+| silu | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 3.966833 | 495854.12 |
+| silu | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 5.256167 | 657020.88 |
+| softmax_contiguous_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 8.369708 | 130776.69 |
+| softmax_contiguous_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 6.530125 | 102033.20 |
+| softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 4.628667 | 72322.92 |
+| softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 5.154500 | 80539.06 |
+| softmax_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 10.619000 | 165921.88 |
+| softmax_contiguous_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 12.707500 | 1588437.50 |
+| softmax_contiguous_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 15.126041 | 1890755.12 |
+| softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 9.522334 | 1190291.75 |
+| softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 9.561917 | 1195239.62 |
+| softmax_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 10.166542 | 1270817.75 |
+| softmax_contiguous_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 9.457875 | 147779.30 |
+| softmax_contiguous_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 9.717542 | 151836.59 |
+| softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 4.331084 | 67673.19 |
+| softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 3.263375 | 50990.23 |
+| softmax_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 8.405500 | 131335.94 |
+| softmax_contiguous_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 7.094167 | 886770.88 |
+| softmax_contiguous_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 8.712375 | 1089046.88 |
+| softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 10.511542 | 1313942.75 |
+| softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 9.354167 | 1169270.88 |
+| softmax_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 20.230292 | 2528786.50 |
+| softmax_strided_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 7.087458 | 110741.53 |
+| softmax_strided_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 11.809500 | 184523.44 |
+| softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 5.280000 | 82500.00 |
+| softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 6.026083 | 94157.55 |
+| softmax_strided_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 7.952500 | 124257.81 |
+| softmax_strided_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 13.388000 | 1673500.00 |
+| softmax_strided_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 88.618208 | 11077276.00 |
+| softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 9.563125 | 1195390.62 |
+| softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 8.708042 | 1088505.25 |
+| softmax_strided_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 8.950083 | 1118760.38 |
+| softmax_strided_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 13.299917 | 207811.20 |
+| softmax_strided_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 12.185625 | 190400.39 |
+| softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 4.592834 | 71763.03 |
+| softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 4.302583 | 67227.86 |
+| softmax_strided_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 5.604500 | 87570.31 |
+| softmax_strided_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 12.817958 | 1602244.75 |
+| softmax_strided_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 40.376667 | 5047083.38 |
+| softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 11.261500 | 1407687.50 |
+| softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 9.256375 | 1157046.88 |
+| softmax_strided_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 13.962375 | 1745296.88 |
+| softplus | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 19.761625 | 308775.39 |
+| softplus | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 19.834250 | 309910.16 |
+| softplus | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 15.088417 | 235756.52 |
+| softplus | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 16.094084 | 251470.06 |
+| softplus | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 15.485834 | 241966.16 |
+| softplus | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 37.152208 | 4644026.00 |
+| softplus | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 38.284667 | 4785583.38 |
+| softplus | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 32.017917 | 4002239.62 |
+| softplus | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 32.555250 | 4069406.25 |
+| softplus | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 32.496084 | 4062010.50 |
+| softplus | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 11.667875 | 182310.55 |
+| softplus | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 11.976375 | 187130.86 |
+| softplus | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 15.773125 | 246455.08 |
+| softplus | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 16.667667 | 260432.30 |
+| softplus | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 16.784292 | 262254.56 |
+| softplus | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 26.811542 | 3351442.75 |
+| softplus | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 23.366375 | 2920796.88 |
+| softplus | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 14.732750 | 1841593.75 |
+| softplus | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 18.517042 | 2314630.25 |
+| softplus | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 23.656625 | 2957078.12 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 6.831625 | 106744.14 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 7.662584 | 119727.88 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 39.746041 | 621031.89 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 40.773750 | 637089.84 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 39.720625 | 620634.77 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 10.353708 | 1294213.50 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 19.468708 | 2433588.50 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 71.238000 | 8904750.00 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 71.806417 | 8975802.12 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 70.263833 | 8782979.12 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 13.124541 | 205070.95 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 14.649208 | 228893.88 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 39.402458 | 615663.41 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 46.268042 | 722938.16 |
+| take_along_axis_contiguous_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 48.322375 | 755037.11 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 4.442875 | 555359.38 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 12.783041 | 1597880.12 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 69.633500 | 8704187.50 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 67.679583 | 8459947.88 |
+| take_along_axis_contiguous_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 66.408792 | 8301099.00 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 1 | JAX Python (XLA CPU) (ms) | 64 | 7.288792 | 113887.38 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 1 | PyTorch Python (ms) | 64 | 10.982250 | 171597.66 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 1 | tenferro-rs direct API (ms) | 64 | 38.639292 | 603738.94 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 1 | tenferro-rs eager mode (ms) | 64 | 39.427833 | 616059.89 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 1 | tenferro-rs trace mode (ms) | 64 | 33.629167 | 525455.73 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 1 | JAX Python (XLA CPU) (ms) | 8 | 10.603125 | 1325390.62 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 1 | PyTorch Python (ms) | 8 | 26.799333 | 3349916.62 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 1 | tenferro-rs direct API (ms) | 8 | 73.776625 | 9222078.12 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 1 | tenferro-rs eager mode (ms) | 8 | 74.145667 | 9268208.38 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 1 | tenferro-rs trace mode (ms) | 8 | 69.101375 | 8637671.88 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 4 | JAX Python (XLA CPU) (ms) | 64 | 11.177209 | 174643.89 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 4 | PyTorch Python (ms) | 64 | 19.129000 | 298890.62 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 4 | tenferro-rs direct API (ms) | 64 | 42.385500 | 662273.44 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 4 | tenferro-rs eager mode (ms) | 64 | 43.739083 | 683423.17 |
+| take_along_axis_strided_axis | f32 | `1024x64` | 4 | tenferro-rs trace mode (ms) | 64 | 43.249375 | 675771.48 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 4 | JAX Python (XLA CPU) (ms) | 8 | 5.747584 | 718448.00 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 4 | PyTorch Python (ms) | 8 | 18.538333 | 2317291.62 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 4 | tenferro-rs direct API (ms) | 8 | 57.242334 | 7155291.75 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 4 | tenferro-rs eager mode (ms) | 8 | 52.806583 | 6600822.88 |
+| take_along_axis_strided_axis | f32 | `4096x256` | 4 | tenferro-rs trace mode (ms) | 8 | 64.373334 | 8046666.75 |
+| solve_read_into | f64 | `256x256,rhs=16` | 1 | PyTorch Python (ms) | 16 | 6.173208 | 385825.50 |
+| solve_read_into | f64 | `256x256,rhs=16` | 1 | tenferro-rs direct API (ms) | 16 | 9.176042 | 573502.62 |
+| solve_read_into | f64 | `768x768,rhs=16` | 1 | PyTorch Python (ms) | 16 | 55.129333 | 3445583.31 |
+| solve_read_into | f64 | `768x768,rhs=16` | 1 | tenferro-rs direct API (ms) | 16 | 165.725750 | 10357859.38 |
+| solve_read_into | f64 | `256x256,rhs=16` | 4 | PyTorch Python (ms) | 16 | 4.507666 | 281729.12 |
+| solve_read_into | f64 | `256x256,rhs=16` | 4 | tenferro-rs direct API (ms) | 16 | 14.175250 | 885953.12 |
+| solve_read_into | f64 | `768x768,rhs=16` | 4 | PyTorch Python (ms) | 16 | 45.109833 | 2819364.56 |
+| solve_read_into | f64 | `768x768,rhs=16` | 4 | tenferro-rs direct API (ms) | 16 | 146.669542 | 9166846.38 |
+| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 1 | PyTorch Python (ms) | 16 | 0.013000 | 812.50 |
+| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 1 | tenferro-rs direct API (ms) | 16 | 0.001250 | 78.12 |
+| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 4 | PyTorch Python (ms) | 16 | 0.013041 | 815.06 |
+| broadcast_in_dim_view | f64 | `8192x1 -> 8192x4096` | 4 | tenferro-rs direct API (ms) | 16 | 0.001333 | 83.31 |
+| reshape_view | f64 | `33554432 -> 8192x4096` | 1 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000084 | 5.25 |
+| reshape_view | f64 | `33554432 -> 8192x4096` | 1 | PyTorch Python (ms) | 16 | 0.012584 | 786.50 |
+| reshape_view | f64 | `33554432 -> 8192x4096` | 1 | tenferro-rs direct API (ms) | 16 | 0.016333 | 1020.81 |
 | reshape_view | f64 | `33554432 -> 8192x4096` | 4 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000125 | 7.81 |
-| reshape_view | f64 | `33554432 -> 8192x4096` | 4 | PyTorch Python (ms) | 16 | 0.016459 | 1028.69 |
-| reshape_view | f64 | `33554432 -> 8192x4096` | 4 | tenferro-rs direct API (ms) | 16 | 0.071542 | 4471.38 |
+| reshape_view | f64 | `33554432 -> 8192x4096` | 4 | PyTorch Python (ms) | 16 | 0.011917 | 744.81 |
+| reshape_view | f64 | `33554432 -> 8192x4096` | 4 | tenferro-rs direct API (ms) | 16 | 0.011042 | 690.12 |
 | slice_view | f64 | `4194304 -> 2096128` | 1 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000125 | 7.81 |
-| slice_view | f64 | `4194304 -> 2096128` | 1 | PyTorch Python (ms) | 16 | 0.009833 | 614.56 |
-| slice_view | f64 | `4194304 -> 2096128` | 1 | tenferro-rs direct API (ms) | 16 | 0.003125 | 195.31 |
+| slice_view | f64 | `4194304 -> 2096128` | 1 | PyTorch Python (ms) | 16 | 0.010875 | 679.69 |
+| slice_view | f64 | `4194304 -> 2096128` | 1 | tenferro-rs direct API (ms) | 16 | 0.002667 | 166.69 |
 | slice_view | f64 | `4194304 -> 2096128` | 4 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000125 | 7.81 |
-| slice_view | f64 | `4194304 -> 2096128` | 4 | PyTorch Python (ms) | 16 | 0.011792 | 737.00 |
-| slice_view | f64 | `4194304 -> 2096128` | 4 | tenferro-rs direct API (ms) | 16 | 0.006583 | 411.44 |
-| transpose_view | f64 | `4096x4096` | 1 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000125 | 7.81 |
-| transpose_view | f64 | `4096x4096` | 1 | PyTorch Python (ms) | 16 | 0.013125 | 820.31 |
-| transpose_view | f64 | `4096x4096` | 1 | tenferro-rs direct API (ms) | 16 | 0.002708 | 169.25 |
+| slice_view | f64 | `4194304 -> 2096128` | 4 | PyTorch Python (ms) | 16 | 0.010167 | 635.44 |
+| slice_view | f64 | `4194304 -> 2096128` | 4 | tenferro-rs direct API (ms) | 16 | 0.004333 | 270.81 |
+| transpose_view | f64 | `4096x4096` | 1 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000083 | 5.19 |
+| transpose_view | f64 | `4096x4096` | 1 | PyTorch Python (ms) | 16 | 0.011958 | 747.38 |
+| transpose_view | f64 | `4096x4096` | 1 | tenferro-rs direct API (ms) | 16 | 0.001959 | 122.44 |
 | transpose_view | f64 | `4096x4096` | 4 | Julia (Base/LinearAlgebra) (ms) | 16 | 0.000083 | 5.19 |
-| transpose_view | f64 | `4096x4096` | 4 | PyTorch Python (ms) | 16 | 0.014334 | 895.88 |
-| transpose_view | f64 | `4096x4096` | 4 | tenferro-rs direct API (ms) | 16 | 0.003375 | 210.94 |
+| transpose_view | f64 | `4096x4096` | 4 | PyTorch Python (ms) | 16 | 0.010542 | 658.88 |
+| transpose_view | f64 | `4096x4096` | 4 | tenferro-rs direct API (ms) | 16 | 0.002708 | 169.25 |
 
 ## Cross-Backend Spread Audit
 
 Rows with a successful cell more than 10x faster than the slowest successful cell are flagged for operation-specific review. This cross-backend spread check is a warning, not a correctness verdict.
 
-- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `jax-cpu` is 38.9x faster than the slowest successful cell (`julia-base`, 84.946 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `pytorch-cpu` is 19.6x faster than the slowest successful cell (`julia-base`, 84.946 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `tenferro-direct` is 16.4x faster than the slowest successful cell (`julia-base`, 84.946 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `tenferro-trace` is 24.1x faster than the slowest successful cell (`julia-base`, 84.946 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `jax-cpu` is 21.9x faster than the slowest successful cell (`julia-base`, 483.779 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `pytorch-cpu` is 39.9x faster than the slowest successful cell (`julia-base`, 483.779 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `tenferro-direct` is 37.4x faster than the slowest successful cell (`julia-base`, 483.779 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `tenferro-trace` is 34.0x faster than the slowest successful cell (`julia-base`, 483.779 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/norm_fro` (c64, threads=4, shape=`2048x1536`): `tenferro-direct` is 10.5x faster than the slowest successful cell (`julia-base`, 12.014 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `jax-cpu` is 46.0x faster than the slowest successful cell (`julia-base`, 330.437 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `pytorch-cpu` is 41.5x faster than the slowest successful cell (`julia-base`, 330.437 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `tenferro-direct` is 39.3x faster than the slowest successful cell (`julia-base`, 330.437 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `tenferro-trace` is 43.0x faster than the slowest successful cell (`julia-base`, 330.437 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `jax-cpu` is 61.7x faster than the slowest successful cell (`julia-base`, 159.443 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `pytorch-cpu` is 24.9x faster than the slowest successful cell (`julia-base`, 159.443 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `tenferro-direct` is 24.6x faster than the slowest successful cell (`julia-base`, 159.443 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `tenferro-trace` is 24.4x faster than the slowest successful cell (`julia-base`, 159.443 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `jax-cpu` is 93.9x faster than the slowest successful cell (`julia-base`, 623.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `pytorch-cpu` is 80.2x faster than the slowest successful cell (`julia-base`, 623.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `tenferro-direct` is 73.8x faster than the slowest successful cell (`julia-base`, 623.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `tenferro-trace` is 66.7x faster than the slowest successful cell (`julia-base`, 623.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=1, shape=`2048x2048`): `julia-base` is 22.4x faster than the slowest successful cell (`pytorch-cpu`, 26.127 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=1, shape=`2048x2048`): `tenferro-direct` is 30.0x faster than the slowest successful cell (`pytorch-cpu`, 26.127 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=1, shape=`2048x2048`): `tenferro-trace` is 29.5x faster than the slowest successful cell (`pytorch-cpu`, 26.127 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=4, shape=`2048x2048`): `julia-base` is 12.9x faster than the slowest successful cell (`pytorch-cpu`, 12.021 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_max_axis0` (f64, threads=4, shape=`2048x2048`): `tenferro-direct` is 13.8x faster than the slowest successful cell (`pytorch-cpu`, 12.021 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=1, shape=`2048x2048`): `julia-base` is 23.5x faster than the slowest successful cell (`pytorch-cpu`, 22.472 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=1, shape=`2048x2048`): `tenferro-direct` is 25.0x faster than the slowest successful cell (`pytorch-cpu`, 22.472 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=1, shape=`2048x2048`): `tenferro-trace` is 25.4x faster than the slowest successful cell (`pytorch-cpu`, 22.472 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=4, shape=`2048x2048`): `julia-base` is 15.8x faster than the slowest successful cell (`pytorch-cpu`, 13.260 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/elementwise_reduction/reduce_min_axis0` (f64, threads=4, shape=`2048x2048`): `tenferro-direct` is 11.4x faster than the slowest successful cell (`pytorch-cpu`, 13.260 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/indexing_layout/slice` (f64, threads=1, shape=`4194304 -> 2096128`): `tenferro-trace` is 1589.4x faster than the slowest successful cell (`julia-base`, 2.052 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/indexing_layout/slice` (f64, threads=4, shape=`4194304 -> 2096128`): `tenferro-trace` is 1196.7x faster than the slowest successful cell (`pytorch-cpu`, 1.546 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`1x2x2`): `tenferro-direct` is 10.8x faster than the slowest successful cell (`jax-cpu`, 0.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`1x32x32`): `tenferro-direct` is 12.9x faster than the slowest successful cell (`jax-cpu`, 0.049 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`1x32x32`): `tenferro-trace` is 11.1x faster than the slowest successful cell (`jax-cpu`, 0.049 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`1x4x4`): `tenferro-direct` is 11.4x faster than the slowest successful cell (`jax-cpu`, 0.025 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`3x2x2`): `tenferro-direct` is 10.2x faster than the slowest successful cell (`jax-cpu`, 0.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`4x2x2`): `tenferro-direct` is 10.4x faster than the slowest successful cell (`jax-cpu`, 0.025 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`4x8x8`): `tenferro-direct` is 13.7x faster than the slowest successful cell (`jax-cpu`, 0.054 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`8x8x8`): `tenferro-direct` is 11.5x faster than the slowest successful cell (`jax-cpu`, 0.068 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x2x2`): `jax-cpu` is 17.5x faster than the slowest successful cell (`pytorch-cpu`, 0.150 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x2x2`): `tenferro-direct` is 156.9x faster than the slowest successful cell (`pytorch-cpu`, 0.150 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x2x2`): `tenferro-trace` is 73.6x faster than the slowest successful cell (`pytorch-cpu`, 0.150 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x32x32`): `tenferro-direct` is 18.6x faster than the slowest successful cell (`jax-cpu`, 0.070 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x8x8`): `tenferro-direct` is 28.3x faster than the slowest successful cell (`pytorch-cpu`, 0.039 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x8x8`): `tenferro-trace` is 17.3x faster than the slowest successful cell (`pytorch-cpu`, 0.039 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x2x2`): `tenferro-direct` is 15.5x faster than the slowest successful cell (`pytorch-cpu`, 0.020 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x4x4`): `tenferro-direct` is 30.8x faster than the slowest successful cell (`pytorch-cpu`, 0.040 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x4x4`): `tenferro-trace` is 17.7x faster than the slowest successful cell (`pytorch-cpu`, 0.040 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x8x8`): `tenferro-direct` is 45.7x faster than the slowest successful cell (`pytorch-cpu`, 0.069 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x8x8`): `tenferro-trace` is 25.7x faster than the slowest successful cell (`pytorch-cpu`, 0.069 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x2x2`): `tenferro-direct` is 34.8x faster than the slowest successful cell (`pytorch-cpu`, 0.048 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x2x2`): `tenferro-trace` is 21.3x faster than the slowest successful cell (`pytorch-cpu`, 0.048 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x4x4`): `tenferro-direct` is 14.3x faster than the slowest successful cell (`pytorch-cpu`, 0.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x8x8`): `tenferro-direct` is 18.3x faster than the slowest successful cell (`pytorch-cpu`, 0.041 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x2x2`): `tenferro-direct` is 22.2x faster than the slowest successful cell (`pytorch-cpu`, 0.029 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x2x2`): `tenferro-trace` is 12.1x faster than the slowest successful cell (`pytorch-cpu`, 0.029 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x8x8`): `tenferro-direct` is 12.7x faster than the slowest successful cell (`pytorch-cpu`, 0.032 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_eigh` (c64, threads=1, shape=`1x2x2`): `tenferro-direct` is 26.9x faster than the slowest successful cell (`jax-cpu`, 0.040 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_eigh` (c64, threads=1, shape=`1x2x2`): `tenferro-trace` is 15.1x faster than the slowest successful cell (`jax-cpu`, 0.040 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_eigh` (c64, threads=4, shape=`4x2x2`): `tenferro-direct` is 11.0x faster than the slowest successful cell (`jax-cpu`, 0.035 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_eigvalsh` (f64, threads=1, shape=`4x2x2`): `tenferro-direct` is 13.6x faster than the slowest successful cell (`jax-cpu`, 0.030 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`1x4x4`): `tenferro-direct` is 20.8x faster than the slowest successful cell (`jax-cpu`, 0.038 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`1x4x4`): `tenferro-trace` is 13.9x faster than the slowest successful cell (`jax-cpu`, 0.038 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`3x8x8`): `tenferro-direct` is 13.8x faster than the slowest successful cell (`jax-cpu`, 0.042 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`3x8x8`): `tenferro-trace` is 10.4x faster than the slowest successful cell (`jax-cpu`, 0.042 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`4x2x2`): `tenferro-direct` is 11.2x faster than the slowest successful cell (`jax-cpu`, 0.024 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`4x8x8`): `pytorch-cpu` is 12.1x faster than the slowest successful cell (`jax-cpu`, 0.105 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`4x8x8`): `tenferro-direct` is 29.3x faster than the slowest successful cell (`jax-cpu`, 0.105 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`4x8x8`): `tenferro-trace` is 23.7x faster than the slowest successful cell (`jax-cpu`, 0.105 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`8x4x4`): `tenferro-direct` is 20.0x faster than the slowest successful cell (`jax-cpu`, 0.059 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`8x4x4`): `tenferro-trace` is 15.1x faster than the slowest successful cell (`jax-cpu`, 0.059 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x2x2`): `tenferro-direct` is 60.0x faster than the slowest successful cell (`pytorch-cpu`, 0.113 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x2x2`): `tenferro-trace` is 39.7x faster than the slowest successful cell (`pytorch-cpu`, 0.113 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x32x32`): `tenferro-trace` is 10.3x faster than the slowest successful cell (`pytorch-cpu`, 0.096 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x4x4`): `jax-cpu` is 15.0x faster than the slowest successful cell (`pytorch-cpu`, 0.152 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x4x4`): `tenferro-direct` is 72.8x faster than the slowest successful cell (`pytorch-cpu`, 0.152 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x4x4`): `tenferro-trace` is 18.7x faster than the slowest successful cell (`pytorch-cpu`, 0.152 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x8x8`): `jax-cpu` is 10.0x faster than the slowest successful cell (`pytorch-cpu`, 0.128 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x8x8`): `tenferro-direct` is 54.7x faster than the slowest successful cell (`pytorch-cpu`, 0.128 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x8x8`): `tenferro-trace` is 39.2x faster than the slowest successful cell (`pytorch-cpu`, 0.128 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x2x2`): `tenferro-direct` is 33.9x faster than the slowest successful cell (`pytorch-cpu`, 0.073 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x2x2`): `tenferro-trace` is 23.8x faster than the slowest successful cell (`pytorch-cpu`, 0.073 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x4x4`): `tenferro-direct` is 20.0x faster than the slowest successful cell (`pytorch-cpu`, 0.048 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x4x4`): `tenferro-trace` is 14.7x faster than the slowest successful cell (`pytorch-cpu`, 0.048 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x2x2`): `tenferro-direct` is 39.2x faster than the slowest successful cell (`pytorch-cpu`, 0.090 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x2x2`): `tenferro-trace` is 10.5x faster than the slowest successful cell (`pytorch-cpu`, 0.090 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x4x4`): `tenferro-direct` is 10.9x faster than the slowest successful cell (`pytorch-cpu`, 0.029 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x8x8`): `tenferro-direct` is 22.3x faster than the slowest successful cell (`jax-cpu`, 0.081 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x8x8`): `tenferro-trace` is 17.3x faster than the slowest successful cell (`jax-cpu`, 0.081 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x2x2`): `tenferro-direct` is 13.2x faster than the slowest successful cell (`pytorch-cpu`, 0.089 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x2x2`): `tenferro-trace` is 20.5x faster than the slowest successful cell (`pytorch-cpu`, 0.089 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x4x4`): `tenferro-direct` is 33.1x faster than the slowest successful cell (`pytorch-cpu`, 0.103 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x4x4`): `tenferro-trace` is 24.8x faster than the slowest successful cell (`pytorch-cpu`, 0.103 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=1, shape=`1x2x2`): `pytorch-cpu` is 40.9x faster than the slowest successful cell (`jax-cpu`, 0.129 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=1, shape=`1x2x2`): `tenferro-direct` is 75.8x faster than the slowest successful cell (`jax-cpu`, 0.129 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=1, shape=`1x2x2`): `tenferro-trace` is 19.3x faster than the slowest successful cell (`jax-cpu`, 0.129 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x2x2`): `tenferro-direct` is 19.2x faster than the slowest successful cell (`jax-cpu`, 0.034 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x2x2`): `tenferro-trace` is 10.2x faster than the slowest successful cell (`jax-cpu`, 0.034 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x4x4`): `tenferro-direct` is 12.2x faster than the slowest successful cell (`pytorch-cpu`, 0.029 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x8x8`): `tenferro-direct` is 11.6x faster than the slowest successful cell (`pytorch-cpu`, 0.060 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x8x8`): `tenferro-trace` is 11.5x faster than the slowest successful cell (`pytorch-cpu`, 0.060 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x2x2`): `tenferro-direct` is 15.4x faster than the slowest successful cell (`jax-cpu`, 0.036 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x4x4`): `tenferro-direct` is 10.1x faster than the slowest successful cell (`pytorch-cpu`, 0.028 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x8x8`): `tenferro-direct` is 14.9x faster than the slowest successful cell (`pytorch-cpu`, 0.077 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x8x8`): `tenferro-trace` is 12.5x faster than the slowest successful cell (`pytorch-cpu`, 0.077 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`8x2x2`): `tenferro-direct` is 14.6x faster than the slowest successful cell (`jax-cpu`, 0.038 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`8x2x2`): `tenferro-trace` is 10.9x faster than the slowest successful cell (`jax-cpu`, 0.038 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_solve` (f64, threads=1, shape=`4x4x4,rhs=1`): `tenferro-direct` is 17.6x faster than the slowest successful cell (`jax-cpu`, 0.033 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`1x32x32,rhs=1`): `tenferro-direct` is 14.4x faster than the slowest successful cell (`jax-cpu`, 0.080 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x2x2,rhs=1`): `tenferro-direct` is 14.2x faster than the slowest successful cell (`pytorch-cpu`, 0.031 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x8x8,rhs=1`): `tenferro-direct` is 28.5x faster than the slowest successful cell (`pytorch-cpu`, 0.148 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x8x8,rhs=1`): `tenferro-trace` is 20.4x faster than the slowest successful cell (`pytorch-cpu`, 0.148 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svd` (c64, threads=1, shape=`1x2x2`): `tenferro-direct` is 10.6x faster than the slowest successful cell (`pytorch-cpu`, 0.025 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svd` (c64, threads=4, shape=`1x2x2`): `tenferro-direct` is 21.5x faster than the slowest successful cell (`jax-cpu`, 0.054 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svd` (f64, threads=1, shape=`1x4x4`): `tenferro-direct` is 14.0x faster than the slowest successful cell (`jax-cpu`, 0.050 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svd` (f64, threads=4, shape=`1x4x4`): `tenferro-direct` is 13.2x faster than the slowest successful cell (`jax-cpu`, 0.050 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svd` (f64, threads=4, shape=`3x2x2`): `tenferro-direct` is 15.9x faster than the slowest successful cell (`jax-cpu`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svd` (f64, threads=4, shape=`3x2x2`): `tenferro-trace` is 12.0x faster than the slowest successful cell (`jax-cpu`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svdvals` (f64, threads=1, shape=`1024x2x2`): `pytorch-cpu` is 12.7x faster than the slowest successful cell (`jax-cpu`, 3.020 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svdvals` (f64, threads=1, shape=`1x2x2`): `tenferro-direct` is 26.6x faster than the slowest successful cell (`jax-cpu`, 0.032 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svdvals` (f64, threads=1, shape=`4x2x2`): `tenferro-direct` is 18.7x faster than the slowest successful cell (`jax-cpu`, 0.040 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_batch_families/batched_svdvals` (f64, threads=1, shape=`8x2x2`): `tenferro-direct` is 15.5x faster than the slowest successful cell (`jax-cpu`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/cholesky` (f64, threads=4, shape=`1536x1536`): `jax-cpu` is 29.9x faster than the slowest successful cell (`julia-base`, 361.928 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/cholesky` (f64, threads=4, shape=`1536x1536`): `pytorch-cpu` is 16.0x faster than the slowest successful cell (`julia-base`, 361.928 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `jax-cpu` is 55.1x faster than the slowest successful cell (`julia-base`, 538.046 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `pytorch-cpu` is 46.5x faster than the slowest successful cell (`julia-base`, 538.046 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `tenferro-direct` is 19.2x faster than the slowest successful cell (`julia-base`, 538.046 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `tenferro-trace` is 23.2x faster than the slowest successful cell (`julia-base`, 538.046 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `jax-cpu` is 34.5x faster than the slowest successful cell (`julia-base`, 321.191 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `pytorch-cpu` is 38.2x faster than the slowest successful cell (`julia-base`, 321.191 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `tenferro-direct` is 36.6x faster than the slowest successful cell (`julia-base`, 321.191 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `tenferro-trace` is 28.9x faster than the slowest successful cell (`julia-base`, 321.191 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `jax-cpu` is 36.2x faster than the slowest successful cell (`julia-base`, 272.804 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `pytorch-cpu` is 28.6x faster than the slowest successful cell (`julia-base`, 272.804 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `tenferro-direct` is 16.6x faster than the slowest successful cell (`julia-base`, 272.804 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `tenferro-trace` is 17.0x faster than the slowest successful cell (`julia-base`, 272.804 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `jax-cpu` is 24.6x faster than the slowest successful cell (`julia-base`, 703.872 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `pytorch-cpu` is 29.7x faster than the slowest successful cell (`julia-base`, 703.872 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `tenferro-direct` is 26.9x faster than the slowest successful cell (`julia-base`, 703.872 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `tenferro-trace` is 30.8x faster than the slowest successful cell (`julia-base`, 703.872 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `jax-cpu` is 31.7x faster than the slowest successful cell (`julia-base`, 401.150 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `pytorch-cpu` is 37.1x faster than the slowest successful cell (`julia-base`, 401.150 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `tenferro-direct` is 12.6x faster than the slowest successful cell (`julia-base`, 401.150 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `tenferro-trace` is 11.0x faster than the slowest successful cell (`julia-base`, 401.150 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/lstsq` (f64, threads=4, shape=`768x384,rhs=16`): `pytorch-cpu` is 49.9x faster than the slowest successful cell (`julia-base`, 291.069 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/lstsq` (f64, threads=4, shape=`768x384,rhs=16`): `tenferro-eager` is 14.5x faster than the slowest successful cell (`julia-base`, 291.069 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/lstsq` (f64, threads=4, shape=`768x384,rhs=16`): `tenferro-trace` is 10.8x faster than the slowest successful cell (`julia-base`, 291.069 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/lu` (f64, threads=4, shape=`1024x1024`): `jax-cpu` is 12.1x faster than the slowest successful cell (`julia-base`, 249.290 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/lu` (f64, threads=4, shape=`1024x1024`): `pytorch-cpu` is 18.6x faster than the slowest successful cell (`julia-base`, 249.290 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/norm_fro` (f64, threads=1, shape=`2048x2048`): `tenferro-direct` is 12.1x faster than the slowest successful cell (`jax-cpu`, 11.063 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/norm_fro` (f64, threads=1, shape=`2048x2048`): `tenferro-trace` is 14.0x faster than the slowest successful cell (`jax-cpu`, 11.063 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/norm_fro` (f64, threads=4, shape=`2048x2048`): `tenferro-direct` is 11.4x faster than the slowest successful cell (`julia-base`, 9.141 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/norm_fro` (f64, threads=4, shape=`2048x2048`): `tenferro-trace` is 10.8x faster than the slowest successful cell (`julia-base`, 9.141 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `jax-cpu` is 62.6x faster than the slowest successful cell (`julia-base`, 1002.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `pytorch-cpu` is 53.2x faster than the slowest successful cell (`julia-base`, 1002.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `tenferro-direct` is 45.7x faster than the slowest successful cell (`julia-base`, 1002.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `tenferro-trace` is 47.1x faster than the slowest successful cell (`julia-base`, 1002.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `jax-cpu` is 34.7x faster than the slowest successful cell (`julia-base`, 976.816 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `pytorch-cpu` is 64.8x faster than the slowest successful cell (`julia-base`, 976.816 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `tenferro-direct` is 40.2x faster than the slowest successful cell (`julia-base`, 976.816 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `tenferro-trace` is 48.3x faster than the slowest successful cell (`julia-base`, 976.816 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/slogdet` (f64, threads=4, shape=`1024x1024`): `jax-cpu` is 22.3x faster than the slowest successful cell (`julia-base`, 247.090 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/slogdet` (f64, threads=4, shape=`1024x1024`): `pytorch-cpu` is 17.7x faster than the slowest successful cell (`julia-base`, 247.090 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/slogdet` (f64, threads=4, shape=`1024x1024`): `tenferro-trace` is 10.2x faster than the slowest successful cell (`julia-base`, 247.090 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `jax-cpu` is 39.8x faster than the slowest successful cell (`julia-base`, 1812.826 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `pytorch-cpu` is 40.7x faster than the slowest successful cell (`julia-base`, 1812.826 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `tenferro-eager` is 27.1x faster than the slowest successful cell (`julia-base`, 1812.826 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `tenferro-trace` is 25.4x faster than the slowest successful cell (`julia-base`, 1812.826 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/neural_public_api/reduce_mean` (f32, threads=1, shape=`4096x256`): `pytorch-cpu` is 13.4x faster than the slowest successful cell (`jax-cpu`, 0.850 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/neural_public_api/take_along_axis` (f32, threads=4, shape=`4096x256`): `jax-cpu` is 11.2x faster than the slowest successful cell (`tenferro-eager`, 14.152 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/structural_shape/broadcast_in_dim` (f64, threads=1, shape=`8192x1 -> 8192x4096`): `tenferro-trace` is 8001.1x faster than the slowest successful cell (`julia-base`, 13.338 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/structural_shape/broadcast_in_dim` (f64, threads=4, shape=`8192x1 -> 8192x4096`): `tenferro-trace` is 15272.6x faster than the slowest successful cell (`tenferro-direct`, 19.091 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/structural_shape/reshape` (f64, threads=1, shape=`33554432 -> 8192x4096`): `tenferro-trace` is 13802.7x faster than the slowest successful cell (`pytorch-cpu`, 17.253 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/structural_shape/reshape` (f64, threads=4, shape=`33554432 -> 8192x4096`): `tenferro-trace` is 4293.5x faster than the slowest successful cell (`tenferro-direct`, 14.134 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/structural_shape/transpose` (f64, threads=1, shape=`4096x4096`): `tenferro-trace` is 207189.2x faster than the slowest successful cell (`julia-base`, 241.790 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/structural_shape/transpose` (f64, threads=4, shape=`4096x4096`): `strided-jl` is 11.4x faster than the slowest successful cell (`julia-base`, 205.817 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/structural_shape/transpose` (f64, threads=4, shape=`4096x4096`): `tenferro-trace` is 176515.8x faster than the slowest successful cell (`julia-base`, 205.817 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/broadcast_in_dim_view` (f64, threads=1, shape=`8192x1 -> 8192x4096`): `tenferro-direct` is 10.7x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/broadcast_in_dim_view` (f64, threads=4, shape=`8192x1 -> 8192x4096`): `tenferro-direct` is 11.0x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/reshape_view` (f64, threads=1, shape=`33554432 -> 8192x4096`): `julia-base` is 419.2x faster than the slowest successful cell (`tenferro-direct`, 0.002 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/reshape_view` (f64, threads=4, shape=`33554432 -> 8192x4096`): `julia-base` is 558.9x faster than the slowest successful cell (`tenferro-direct`, 0.004 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/slice_view` (f64, threads=1, shape=`4194304 -> 2096128`): `julia-base` is 76.9x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/slice_view` (f64, threads=4, shape=`4194304 -> 2096128`): `julia-base` is 92.1x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/transpose_view` (f64, threads=1, shape=`4096x4096`): `julia-base` is 102.5x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `cpu/view_metadata/transpose_view` (f64, threads=4, shape=`4096x4096`): `julia-base` is 179.2x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `jax-cpu` is 55.3x faster than the slowest successful cell (`julia-base`, 80.497 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `pytorch-cpu` is 17.2x faster than the slowest successful cell (`julia-base`, 80.497 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `tenferro-direct` is 24.1x faster than the slowest successful cell (`julia-base`, 80.497 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/cholesky` (c64, threads=4, shape=`448x448`): `tenferro-trace` is 24.7x faster than the slowest successful cell (`julia-base`, 80.497 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `jax-cpu` is 22.0x faster than the slowest successful cell (`julia-base`, 458.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `pytorch-cpu` is 34.7x faster than the slowest successful cell (`julia-base`, 458.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `tenferro-direct` is 54.3x faster than the slowest successful cell (`julia-base`, 458.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/eig` (c64, threads=4, shape=`112x112`): `tenferro-trace` is 56.6x faster than the slowest successful cell (`julia-base`, 458.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `jax-cpu` is 26.7x faster than the slowest successful cell (`julia-base`, 165.597 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `pytorch-cpu` is 21.0x faster than the slowest successful cell (`julia-base`, 165.597 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `tenferro-direct` is 28.4x faster than the slowest successful cell (`julia-base`, 165.597 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/qr` (c64, threads=4, shape=`256x256`): `tenferro-trace` is 29.1x faster than the slowest successful cell (`julia-base`, 165.597 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `jax-cpu` is 62.6x faster than the slowest successful cell (`julia-base`, 162.687 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `pytorch-cpu` is 24.5x faster than the slowest successful cell (`julia-base`, 162.687 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `tenferro-direct` is 33.6x faster than the slowest successful cell (`julia-base`, 162.687 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/solve` (c64, threads=4, shape=`384x384,rhs=8`): `tenferro-trace` is 35.0x faster than the slowest successful cell (`julia-base`, 162.687 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `jax-cpu` is 109.2x faster than the slowest successful cell (`julia-base`, 646.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `pytorch-cpu` is 68.4x faster than the slowest successful cell (`julia-base`, 646.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `tenferro-direct` is 84.4x faster than the slowest successful cell (`julia-base`, 646.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/complex/svd` (c64, threads=4, shape=`160x160`): `tenferro-trace` is 82.3x faster than the slowest successful cell (`julia-base`, 646.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/indexing_layout/slice` (f64, threads=1, shape=`4194304 -> 2096128`): `tenferro-trace` is 1280.1x faster than the slowest successful cell (`julia-base`, 1.706 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/indexing_layout/slice` (f64, threads=4, shape=`4194304 -> 2096128`): `tenferro-trace` is 1531.7x faster than the slowest successful cell (`pytorch-cpu`, 1.596 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`1x32x32`): `pytorch-cpu` is 14.2x faster than the slowest successful cell (`jax-cpu`, 0.071 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`1x32x32`): `tenferro-direct` is 25.1x faster than the slowest successful cell (`jax-cpu`, 0.071 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`1x32x32`): `tenferro-trace` is 16.2x faster than the slowest successful cell (`jax-cpu`, 0.071 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`4x8x8`): `pytorch-cpu` is 15.3x faster than the slowest successful cell (`jax-cpu`, 0.070 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`4x8x8`): `tenferro-direct` is 35.8x faster than the slowest successful cell (`jax-cpu`, 0.070 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`4x8x8`): `tenferro-trace` is 22.4x faster than the slowest successful cell (`jax-cpu`, 0.070 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`8x8x8`): `pytorch-cpu` is 10.6x faster than the slowest successful cell (`jax-cpu`, 0.059 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`8x8x8`): `tenferro-direct` is 23.1x faster than the slowest successful cell (`jax-cpu`, 0.059 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=1, shape=`8x8x8`): `tenferro-trace` is 17.4x faster than the slowest successful cell (`jax-cpu`, 0.059 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x2x2`): `jax-cpu` is 19.6x faster than the slowest successful cell (`pytorch-cpu`, 0.131 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x2x2`): `tenferro-direct` is 108.8x faster than the slowest successful cell (`pytorch-cpu`, 0.131 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x2x2`): `tenferro-trace` is 64.4x faster than the slowest successful cell (`pytorch-cpu`, 0.131 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x32x32`): `tenferro-direct` is 14.5x faster than the slowest successful cell (`jax-cpu`, 0.056 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x32x32`): `tenferro-trace` is 13.9x faster than the slowest successful cell (`jax-cpu`, 0.056 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x4x4`): `jax-cpu` is 11.9x faster than the slowest successful cell (`pytorch-cpu`, 0.080 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x4x4`): `tenferro-direct` is 68.7x faster than the slowest successful cell (`pytorch-cpu`, 0.080 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x4x4`): `tenferro-trace` is 41.8x faster than the slowest successful cell (`pytorch-cpu`, 0.080 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x8x8`): `tenferro-direct` is 20.5x faster than the slowest successful cell (`pytorch-cpu`, 0.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`1x8x8`): `tenferro-trace` is 10.8x faster than the slowest successful cell (`pytorch-cpu`, 0.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x2x2`): `jax-cpu` is 14.3x faster than the slowest successful cell (`pytorch-cpu`, 0.097 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x2x2`): `tenferro-direct` is 36.3x faster than the slowest successful cell (`pytorch-cpu`, 0.097 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x2x2`): `tenferro-trace` is 48.4x faster than the slowest successful cell (`pytorch-cpu`, 0.097 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x4x4`): `jax-cpu` is 12.7x faster than the slowest successful cell (`pytorch-cpu`, 0.088 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x4x4`): `tenferro-direct` is 72.9x faster than the slowest successful cell (`pytorch-cpu`, 0.088 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x4x4`): `tenferro-trace` is 16.0x faster than the slowest successful cell (`pytorch-cpu`, 0.088 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x8x8`): `tenferro-direct` is 23.7x faster than the slowest successful cell (`pytorch-cpu`, 0.046 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`3x8x8`): `tenferro-trace` is 18.9x faster than the slowest successful cell (`pytorch-cpu`, 0.046 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x2x2`): `jax-cpu` is 15.4x faster than the slowest successful cell (`pytorch-cpu`, 0.106 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x2x2`): `tenferro-direct` is 101.4x faster than the slowest successful cell (`pytorch-cpu`, 0.106 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x2x2`): `tenferro-trace` is 50.7x faster than the slowest successful cell (`pytorch-cpu`, 0.106 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x4x4`): `jax-cpu` is 14.0x faster than the slowest successful cell (`pytorch-cpu`, 0.101 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x4x4`): `tenferro-direct` is 31.5x faster than the slowest successful cell (`pytorch-cpu`, 0.101 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x4x4`): `tenferro-trace` is 17.2x faster than the slowest successful cell (`pytorch-cpu`, 0.101 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x8x8`): `tenferro-direct` is 42.1x faster than the slowest successful cell (`pytorch-cpu`, 0.074 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`4x8x8`): `tenferro-trace` is 10.5x faster than the slowest successful cell (`pytorch-cpu`, 0.074 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x2x2`): `jax-cpu` is 15.9x faster than the slowest successful cell (`pytorch-cpu`, 0.119 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x2x2`): `tenferro-direct` is 34.0x faster than the slowest successful cell (`pytorch-cpu`, 0.119 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x2x2`): `tenferro-trace` is 42.6x faster than the slowest successful cell (`pytorch-cpu`, 0.119 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x4x4`): `tenferro-direct` is 46.0x faster than the slowest successful cell (`pytorch-cpu`, 0.079 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_cholesky` (f64, threads=4, shape=`8x4x4`): `tenferro-trace` is 29.5x faster than the slowest successful cell (`pytorch-cpu`, 0.079 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_eigh` (c64, threads=1, shape=`1x2x2`): `tenferro-direct` is 26.5x faster than the slowest successful cell (`jax-cpu`, 0.036 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_eigh` (c64, threads=1, shape=`1x2x2`): `tenferro-trace` is 14.5x faster than the slowest successful cell (`jax-cpu`, 0.036 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_eigh` (f64, threads=1, shape=`4x2x2`): `tenferro-direct` is 10.6x faster than the slowest successful cell (`jax-cpu`, 0.023 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_eigvalsh` (f64, threads=1, shape=`1x8x8`): `tenferro-direct` is 12.5x faster than the slowest successful cell (`jax-cpu`, 0.041 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`3x8x8`): `tenferro-direct` is 20.9x faster than the slowest successful cell (`jax-cpu`, 0.061 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`3x8x8`): `tenferro-trace` is 16.1x faster than the slowest successful cell (`jax-cpu`, 0.061 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`4x8x8`): `tenferro-direct` is 17.0x faster than the slowest successful cell (`jax-cpu`, 0.057 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`4x8x8`): `tenferro-trace` is 13.5x faster than the slowest successful cell (`jax-cpu`, 0.057 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`8x4x4`): `tenferro-direct` is 10.2x faster than the slowest successful cell (`jax-cpu`, 0.036 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=1, shape=`8x8x8`): `tenferro-direct` is 10.1x faster than the slowest successful cell (`jax-cpu`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x2x2`): `jax-cpu` is 12.2x faster than the slowest successful cell (`pytorch-cpu`, 0.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x2x2`): `tenferro-direct` is 22.7x faster than the slowest successful cell (`pytorch-cpu`, 0.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x2x2`): `tenferro-trace` is 38.9x faster than the slowest successful cell (`pytorch-cpu`, 0.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x4x4`): `tenferro-direct` is 13.2x faster than the slowest successful cell (`pytorch-cpu`, 0.068 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x4x4`): `tenferro-trace` is 22.6x faster than the slowest successful cell (`pytorch-cpu`, 0.068 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x64x24`): `tenferro-trace` is 12.6x faster than the slowest successful cell (`jax-cpu`, 0.142 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x8x8`): `tenferro-direct` is 17.1x faster than the slowest successful cell (`pytorch-cpu`, 0.100 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`1x8x8`): `tenferro-trace` is 32.5x faster than the slowest successful cell (`pytorch-cpu`, 0.100 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x2x2`): `tenferro-direct` is 44.4x faster than the slowest successful cell (`pytorch-cpu`, 0.094 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x2x2`): `tenferro-trace` is 31.4x faster than the slowest successful cell (`pytorch-cpu`, 0.094 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x4x4`): `tenferro-direct` is 18.1x faster than the slowest successful cell (`pytorch-cpu`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x4x4`): `tenferro-trace` is 16.0x faster than the slowest successful cell (`pytorch-cpu`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`3x8x8`): `tenferro-direct` is 34.5x faster than the slowest successful cell (`jax-cpu`, 0.108 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x2x2`): `tenferro-direct` is 18.0x faster than the slowest successful cell (`pytorch-cpu`, 0.100 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x2x2`): `tenferro-trace` is 31.9x faster than the slowest successful cell (`pytorch-cpu`, 0.100 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x4x4`): `jax-cpu` is 12.3x faster than the slowest successful cell (`pytorch-cpu`, 0.130 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x4x4`): `tenferro-direct` is 19.7x faster than the slowest successful cell (`pytorch-cpu`, 0.130 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x4x4`): `tenferro-trace` is 37.2x faster than the slowest successful cell (`pytorch-cpu`, 0.130 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x8x8`): `tenferro-direct` is 26.6x faster than the slowest successful cell (`pytorch-cpu`, 0.118 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`4x8x8`): `tenferro-trace` is 27.2x faster than the slowest successful cell (`pytorch-cpu`, 0.118 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x2x2`): `tenferro-direct` is 18.4x faster than the slowest successful cell (`pytorch-cpu`, 0.119 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x2x2`): `tenferro-trace` is 35.8x faster than the slowest successful cell (`pytorch-cpu`, 0.119 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x4x4`): `tenferro-direct` is 21.1x faster than the slowest successful cell (`pytorch-cpu`, 0.176 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x4x4`): `tenferro-trace` is 44.1x faster than the slowest successful cell (`pytorch-cpu`, 0.176 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x8x8`): `tenferro-direct` is 25.5x faster than the slowest successful cell (`pytorch-cpu`, 0.131 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_lu` (f64, threads=4, shape=`8x8x8`): `tenferro-trace` is 21.2x faster than the slowest successful cell (`pytorch-cpu`, 0.131 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=1, shape=`3x4x4`): `tenferro-direct` is 14.4x faster than the slowest successful cell (`jax-cpu`, 0.039 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=1, shape=`3x4x4`): `tenferro-trace` is 10.0x faster than the slowest successful cell (`jax-cpu`, 0.039 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=1, shape=`4x2x2`): `tenferro-direct` is 18.5x faster than the slowest successful cell (`jax-cpu`, 0.040 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=1, shape=`4x2x2`): `tenferro-trace` is 11.3x faster than the slowest successful cell (`jax-cpu`, 0.040 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`1x2x2`): `tenferro-trace` is 14.0x faster than the slowest successful cell (`pytorch-cpu`, 0.035 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`1x4x4`): `tenferro-direct` is 22.6x faster than the slowest successful cell (`pytorch-cpu`, 0.038 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`1x4x4`): `tenferro-trace` is 13.7x faster than the slowest successful cell (`pytorch-cpu`, 0.038 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`1x8x8`): `tenferro-trace` is 11.0x faster than the slowest successful cell (`pytorch-cpu`, 0.046 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x4x4`): `tenferro-direct` is 14.0x faster than the slowest successful cell (`pytorch-cpu`, 0.036 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x4x4`): `tenferro-trace` is 10.6x faster than the slowest successful cell (`pytorch-cpu`, 0.036 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`3x8x8`): `tenferro-trace` is 12.5x faster than the slowest successful cell (`pytorch-cpu`, 0.073 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x2x2`): `tenferro-direct` is 35.5x faster than the slowest successful cell (`pytorch-cpu`, 0.071 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x2x2`): `tenferro-trace` is 24.0x faster than the slowest successful cell (`pytorch-cpu`, 0.071 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x4x4`): `tenferro-direct` is 15.4x faster than the slowest successful cell (`pytorch-cpu`, 0.041 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x4x4`): `tenferro-trace` is 11.6x faster than the slowest successful cell (`pytorch-cpu`, 0.041 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x8x8`): `tenferro-direct` is 13.8x faster than the slowest successful cell (`pytorch-cpu`, 0.079 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`4x8x8`): `tenferro-trace` is 13.8x faster than the slowest successful cell (`pytorch-cpu`, 0.079 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`8x4x4`): `tenferro-direct` is 15.6x faster than the slowest successful cell (`pytorch-cpu`, 0.062 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_qr` (f64, threads=4, shape=`8x4x4`): `tenferro-trace` is 10.2x faster than the slowest successful cell (`pytorch-cpu`, 0.062 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=1, shape=`1x2x2,rhs=1`): `tenferro-direct` is 14.8x faster than the slowest successful cell (`tenferro-trace`, 0.020 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=1, shape=`1x4x4,rhs=1`): `tenferro-direct` is 20.6x faster than the slowest successful cell (`jax-cpu`, 0.033 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=1, shape=`1x8x8,rhs=1`): `tenferro-direct` is 14.8x faster than the slowest successful cell (`jax-cpu`, 0.032 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x2x2,rhs=1`): `tenferro-direct` is 28.4x faster than the slowest successful cell (`pytorch-cpu`, 0.088 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x2x2,rhs=1`): `tenferro-trace` is 19.7x faster than the slowest successful cell (`pytorch-cpu`, 0.088 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x4x4,rhs=1`): `tenferro-direct` is 29.0x faster than the slowest successful cell (`pytorch-cpu`, 0.078 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x4x4,rhs=1`): `tenferro-trace` is 18.6x faster than the slowest successful cell (`pytorch-cpu`, 0.078 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x8x8,rhs=1`): `tenferro-direct` is 22.2x faster than the slowest successful cell (`pytorch-cpu`, 0.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_solve` (f64, threads=4, shape=`8x8x8,rhs=1`): `tenferro-trace` is 13.7x faster than the slowest successful cell (`pytorch-cpu`, 0.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_svdvals` (f64, threads=4, shape=`1x4x4`): `tenferro-direct` is 10.3x faster than the slowest successful cell (`jax-cpu`, 0.033 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_batch_families/batched_svdvals` (f64, threads=4, shape=`8x2x2`): `tenferro-direct` is 15.1x faster than the slowest successful cell (`jax-cpu`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/cholesky` (f64, threads=4, shape=`1536x1536`): `jax-cpu` is 26.3x faster than the slowest successful cell (`julia-base`, 356.856 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/cholesky` (f64, threads=4, shape=`1536x1536`): `pytorch-cpu` is 14.8x faster than the slowest successful cell (`julia-base`, 356.856 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/cholesky` (f64, threads=4, shape=`1536x1536`): `tenferro-direct` is 16.7x faster than the slowest successful cell (`julia-base`, 356.856 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/cholesky` (f64, threads=4, shape=`1536x1536`): `tenferro-trace` is 15.8x faster than the slowest successful cell (`julia-base`, 356.856 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `jax-cpu` is 22.8x faster than the slowest successful cell (`julia-base`, 222.601 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `pytorch-cpu` is 25.9x faster than the slowest successful cell (`julia-base`, 222.601 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `tenferro-direct` is 13.1x faster than the slowest successful cell (`julia-base`, 222.601 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/det` (f64, threads=4, shape=`1024x1024`): `tenferro-trace` is 17.9x faster than the slowest successful cell (`julia-base`, 222.601 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `jax-cpu` is 40.5x faster than the slowest successful cell (`julia-base`, 379.693 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `pytorch-cpu` is 32.6x faster than the slowest successful cell (`julia-base`, 379.693 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `tenferro-direct` is 55.6x faster than the slowest successful cell (`julia-base`, 379.693 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eig` (f64, threads=4, shape=`160x160`): `tenferro-trace` is 54.2x faster than the slowest successful cell (`julia-base`, 379.693 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `jax-cpu` is 25.9x faster than the slowest successful cell (`julia-base`, 259.648 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `pytorch-cpu` is 24.3x faster than the slowest successful cell (`julia-base`, 259.648 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `tenferro-direct` is 29.6x faster than the slowest successful cell (`julia-base`, 259.648 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvals` (f64, threads=4, shape=`192x192`): `tenferro-trace` is 28.9x faster than the slowest successful cell (`julia-base`, 259.648 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `jax-cpu` is 24.9x faster than the slowest successful cell (`julia-base`, 624.858 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `pytorch-cpu` is 23.7x faster than the slowest successful cell (`julia-base`, 624.858 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `tenferro-direct` is 42.9x faster than the slowest successful cell (`julia-base`, 624.858 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/eigvalsh` (f64, threads=4, shape=`512x512`): `tenferro-trace` is 40.4x faster than the slowest successful cell (`julia-base`, 624.858 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `jax-cpu` is 26.0x faster than the slowest successful cell (`julia-base`, 396.573 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `pytorch-cpu` is 29.8x faster than the slowest successful cell (`julia-base`, 396.573 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `tenferro-direct` is 19.3x faster than the slowest successful cell (`julia-base`, 396.573 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/inv` (f64, threads=4, shape=`768x768`): `tenferro-trace` is 19.4x faster than the slowest successful cell (`julia-base`, 396.573 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/lstsq` (f64, threads=4, shape=`768x384,rhs=16`): `pytorch-cpu` is 24.6x faster than the slowest successful cell (`julia-base`, 164.107 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/lstsq` (f64, threads=4, shape=`768x384,rhs=16`): `tenferro-trace` is 10.3x faster than the slowest successful cell (`julia-base`, 164.107 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/lu` (f64, threads=4, shape=`1024x1024`): `jax-cpu` is 19.8x faster than the slowest successful cell (`julia-base`, 246.653 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/lu` (f64, threads=4, shape=`1024x1024`): `pytorch-cpu` is 12.2x faster than the slowest successful cell (`julia-base`, 246.653 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/lu` (f64, threads=4, shape=`1024x1024`): `tenferro-direct` is 10.7x faster than the slowest successful cell (`julia-base`, 246.653 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/lu` (f64, threads=4, shape=`1024x1024`): `tenferro-trace` is 11.0x faster than the slowest successful cell (`julia-base`, 246.653 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/norm_fro` (f64, threads=4, shape=`2048x2048`): `tenferro-direct` is 10.6x faster than the slowest successful cell (`julia-base`, 8.645 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `jax-cpu` is 85.3x faster than the slowest successful cell (`julia-base`, 943.738 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `pytorch-cpu` is 53.9x faster than the slowest successful cell (`julia-base`, 943.738 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `tenferro-direct` is 57.7x faster than the slowest successful cell (`julia-base`, 943.738 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv` (f64, threads=4, shape=`512x256`): `tenferro-trace` is 58.4x faster than the slowest successful cell (`julia-base`, 943.738 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `jax-cpu` is 82.3x faster than the slowest successful cell (`julia-base`, 969.061 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `pytorch-cpu` is 59.3x faster than the slowest successful cell (`julia-base`, 969.061 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `tenferro-direct` is 50.9x faster than the slowest successful cell (`julia-base`, 969.061 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/pinv_with_rtol` (f64, threads=4, shape=`512x256`): `tenferro-trace` is 50.0x faster than the slowest successful cell (`julia-base`, 969.061 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/slogdet` (f64, threads=4, shape=`1024x1024`): `jax-cpu` is 20.2x faster than the slowest successful cell (`julia-base`, 236.423 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/slogdet` (f64, threads=4, shape=`1024x1024`): `pytorch-cpu` is 26.5x faster than the slowest successful cell (`julia-base`, 236.423 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/slogdet` (f64, threads=4, shape=`1024x1024`): `tenferro-direct` is 13.9x faster than the slowest successful cell (`julia-base`, 236.423 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/slogdet` (f64, threads=4, shape=`1024x1024`): `tenferro-trace` is 17.7x faster than the slowest successful cell (`julia-base`, 236.423 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `jax-cpu` is 46.0x faster than the slowest successful cell (`julia-base`, 1748.963 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `pytorch-cpu` is 30.3x faster than the slowest successful cell (`julia-base`, 1748.963 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `tenferro-eager` is 28.7x faster than the slowest successful cell (`julia-base`, 1748.963 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/linalg_uncovered/svd_full` (f64, threads=4, shape=`768x384`): `tenferro-trace` is 32.3x faster than the slowest successful cell (`julia-base`, 1748.963 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/neural_public_api/rms_norm_strided_axis` (f32, threads=4, shape=`1024x64`): `tenferro-direct` is 15.4x faster than the slowest successful cell (`pytorch-cpu`, 0.216 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/neural_public_api/rms_norm_strided_axis` (f32, threads=4, shape=`1024x64`): `tenferro-eager` is 13.6x faster than the slowest successful cell (`pytorch-cpu`, 0.216 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/neural_public_api/softmax_strided_axis` (f32, threads=1, shape=`4096x256`): `tenferro-eager` is 10.2x faster than the slowest successful cell (`pytorch-cpu`, 11.077 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/neural_public_api/take_along_axis_contiguous_axis` (f32, threads=4, shape=`4096x256`): `jax-cpu` is 15.7x faster than the slowest successful cell (`tenferro-direct`, 8.704 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/neural_public_api/take_along_axis_strided_axis` (f32, threads=4, shape=`4096x256`): `jax-cpu` is 11.2x faster than the slowest successful cell (`tenferro-trace`, 8.047 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/broadcast_in_dim` (f64, threads=1, shape=`8192x1 -> 8192x4096`): `tenferro-trace` is 16188.6x faster than the slowest successful cell (`julia-base`, 15.509 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/broadcast_in_dim` (f64, threads=4, shape=`8192x1 -> 8192x4096`): `tenferro-trace` is 17606.0x faster than the slowest successful cell (`julia-base`, 18.328 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/reshape` (f64, threads=1, shape=`33554432 -> 8192x4096`): `tenferro-trace` is 15118.5x faster than the slowest successful cell (`jax-cpu`, 15.118 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/reshape` (f64, threads=4, shape=`33554432 -> 8192x4096`): `tenferro-trace` is 15540.2x faster than the slowest successful cell (`julia-base`, 15.540 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/transpose` (f64, threads=1, shape=`4096x4096`): `tenferro-trace` is 191112.0x faster than the slowest successful cell (`julia-base`, 231.054 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/transpose` (f64, threads=4, shape=`4096x4096`): `strided-jl` is 11.1x faster than the slowest successful cell (`julia-base`, 227.923 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/transpose` (f64, threads=4, shape=`4096x4096`): `tenferro-direct` is 12.2x faster than the slowest successful cell (`julia-base`, 227.923 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/structural_shape/transpose` (f64, threads=4, shape=`4096x4096`): `tenferro-trace` is 182338.7x faster than the slowest successful cell (`julia-base`, 227.923 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/view_metadata/broadcast_in_dim_view` (f64, threads=1, shape=`8192x1 -> 8192x4096`): `tenferro-direct` is 10.4x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/view_metadata/reshape_view` (f64, threads=1, shape=`33554432 -> 8192x4096`): `julia-base` is 204.2x faster than the slowest successful cell (`tenferro-direct`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/view_metadata/reshape_view` (f64, threads=4, shape=`33554432 -> 8192x4096`): `julia-base` is 93.1x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/view_metadata/slice_view` (f64, threads=1, shape=`4194304 -> 2096128`): `julia-base` is 85.0x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/view_metadata/slice_view` (f64, threads=4, shape=`4194304 -> 2096128`): `julia-base` is 79.4x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/view_metadata/transpose_view` (f64, threads=1, shape=`4096x4096`): `julia-base` is 149.4x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `cpu/view_metadata/transpose_view` (f64, threads=4, shape=`4096x4096`): `julia-base` is 131.8x faster than the slowest successful cell (`pytorch-cpu`, 0.001 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 
 ## Physical Bound Audit
 
 This independent check derives minimum logical bytes from dtype and shape for materializing public API operations, plus conservative operation FLOPs for reductions, Frobenius norms, matrix products, triangular solves, and recognized dense linalg families. Decorated shapes (`->`, `rhs=`, and `+`) are parsed explicitly. Operations whose touched region cannot be inferred conservatively from the reported shape are left unmodeled. It assumes at most 100 GB/s and 50 GFLOP/s per requested CPU thread, capped at 1000 GB/s and 3200 GFLOP/s. A cell more than 10x faster than the resulting lower bound is flagged. These deliberately generous ceilings are a sanity screen, not a performance gate.
 
-- `cpu/indexing_layout/slice` (f64, threads=1, shape=`4194304 -> 2096128`), `tenferro-trace`: 16769024 minimum logical bytes imply 12989.2 GB/s at 0.001 ms. The conservative physical lower bound is 0.168 ms, so the cell is 129.9x faster than the bound.
-- `cpu/indexing_layout/slice` (f64, threads=4, shape=`4194304 -> 2096128`), `tenferro-trace`: 16769024 minimum logical bytes imply 12979.1 GB/s at 0.001 ms. The conservative physical lower bound is 0.042 ms, so the cell is 32.4x faster than the bound.
-- `cpu/structural_shape/broadcast_in_dim` (f64, threads=1, shape=`8192x1 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 161029.1 GB/s at 0.002 ms. The conservative physical lower bound is 2.684 ms, so the cell is 1610.3x faster than the bound.
-- `cpu/structural_shape/broadcast_in_dim` (f64, threads=4, shape=`8192x1 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 214748.4 GB/s at 0.001 ms. The conservative physical lower bound is 0.671 ms, so the cell is 536.9x faster than the bound.
-- `cpu/structural_shape/reshape` (f64, threads=1, shape=`33554432 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 214748.4 GB/s at 0.001 ms. The conservative physical lower bound is 2.684 ms, so the cell is 2147.5x faster than the bound.
-- `cpu/structural_shape/reshape` (f64, threads=4, shape=`33554432 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 81541.8 GB/s at 0.003 ms. The conservative physical lower bound is 0.671 ms, so the cell is 203.9x faster than the bound.
-- `cpu/structural_shape/transpose` (f64, threads=1, shape=`4096x4096`), `tenferro-trace`: 134217728 minimum logical bytes imply 115010.9 GB/s at 0.001 ms. The conservative physical lower bound is 1.342 ms, so the cell is 1150.1x faster than the bound.
-- `cpu/structural_shape/transpose` (f64, threads=4, shape=`4096x4096`), `tenferro-trace`: 134217728 minimum logical bytes imply 115109.5 GB/s at 0.001 ms. The conservative physical lower bound is 0.336 ms, so the cell is 287.8x faster than the bound.
+- `cpu/indexing_layout/slice` (f64, threads=1, shape=`4194304 -> 2096128`), `tenferro-trace`: 16769024 minimum logical bytes imply 12579.9 GB/s at 0.001 ms. The conservative physical lower bound is 0.168 ms, so the cell is 125.8x faster than the bound.
+- `cpu/indexing_layout/slice` (f64, threads=4, shape=`4194304 -> 2096128`), `tenferro-trace`: 16769024 minimum logical bytes imply 16093.1 GB/s at 0.001 ms. The conservative physical lower bound is 0.042 ms, so the cell is 40.2x faster than the bound.
+- `cpu/structural_shape/broadcast_in_dim` (f64, threads=1, shape=`8192x1 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 280204.0 GB/s at 0.001 ms. The conservative physical lower bound is 2.684 ms, so the cell is 2802.0x faster than the bound.
+- `cpu/structural_shape/broadcast_in_dim` (f64, threads=4, shape=`8192x1 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 257863.1 GB/s at 0.001 ms. The conservative physical lower bound is 0.671 ms, so the cell is 644.7x faster than the bound.
+- `cpu/structural_shape/reshape` (f64, threads=1, shape=`33554432 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 268435.5 GB/s at 0.001 ms. The conservative physical lower bound is 2.684 ms, so the cell is 2684.4x faster than the bound.
+- `cpu/structural_shape/reshape` (f64, threads=4, shape=`33554432 -> 8192x4096`), `tenferro-trace`: 268435456 minimum logical bytes imply 268435.5 GB/s at 0.001 ms. The conservative physical lower bound is 0.671 ms, so the cell is 671.1x faster than the bound.
+- `cpu/structural_shape/transpose` (f64, threads=1, shape=`4096x4096`), `tenferro-trace`: 134217728 minimum logical bytes imply 111015.5 GB/s at 0.001 ms. The conservative physical lower bound is 1.342 ms, so the cell is 1110.2x faster than the bound.
+- `cpu/structural_shape/transpose` (f64, threads=4, shape=`4096x4096`), `tenferro-trace`: 134217728 minimum logical bytes imply 107374.2 GB/s at 0.001 ms. The conservative physical lower bound is 0.336 ms, so the cell is 268.4x faster than the bound.
