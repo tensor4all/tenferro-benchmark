@@ -29,115 +29,117 @@ Derived gaps on this pin:
 - tracked − untracked: 1T = 3.331 − 0.702 = **2.629 µs**; 8T = 3.447 − 0.641 = **2.806 µs**.
 - 8T − 1T: compute-only = 0.509 − 0.491 = **0.018 µs**; untracked = 0.641 − 0.702 = **-0.061 µs**; tracked = 3.447 − 3.331 = **0.117 µs**.
 
-The old #3148/#3082 evo2 table (pin `8d22b3dd`) reported untracked − compute-only 0.47 µs, compute-only 8T − 1T 0.28 µs, and tracked − untracked 0.59 µs. On pin `52861eea` the untracked − compute-only gap is 0.211 µs, the compute-only 8T − 1T gap is only +0.018 µs (near noise), and untracked is actually 0.061 µs faster at 8T than 1T. The tracked row is larger here because the maintained `cpu/latency` tracked arm now includes backward (the forward-only diagnostic is not a cell of this run).
+The old #3148/#3082 evo2 table (short pin `8d22b3dd`; the full SHA is not available in this repo, see the original PR record) reported untracked − compute-only 0.47 µs, compute-only 8T − 1T 0.28 µs, and tracked − untracked 0.59 µs. On pin `52861eea` the untracked − compute-only gap is 0.211 µs, the compute-only 8T − 1T gap is only +0.018 µs (near noise), and untracked is actually 0.061 µs faster at 8T than 1T. The tracked row is larger here because the maintained `cpu/latency` tracked arm now includes backward (the forward-only diagnostic is not a cell of this run).
 
 ## Top symbols per cell
+
+Share = `samples / perf samples` from the measurement row, in percent rounded to 2 decimals; the top-12 share sums therefore match the sample counts (for example job 505: 6511 / 11195 = 58.16%). The gap-attribution section below instead uses perf's raw reported shares, which differ from count-derived shares in the last digits because of perf's own rounded denominator.
 
 ### `compute_t1` (forward_direct_vs_inference, 1T, job 510)
 
 | share | samples | symbol |
 |---:|---:|---|
-| 9.47% | 1054 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
-| 9.27% | 1033 | `__memmove_avx512_unaligned_erms` |
-| 6.45% | 723 | `strided_view::injectivity::interleaved_block` |
+| 9.42% | 1054 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
+| 9.24% | 1033 | `__memmove_avx512_unaligned_erms` |
+| 6.46% | 723 | `strided_view::injectivity::interleaved_block` |
 | 5.85% | 654 | `tenferro_cpu::analytic::exp_read_with_pool` |
-| 5.17% | 579 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
-| 4.79% | 535 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
+| 5.18% | 579 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
+| 4.78% | 535 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
 | 4.38% | 490 | `tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<...>` |
 | 3.14% | 351 | `<strided_view::view::StridedViewMut<core::mem::maybe_uninit::MaybeUninit<f32>>>::from_meta` |
-| 2.80% | 314 | `<tinyvec::tinyvec::TinyVec<[usize; 8]> as core::iter::traits::collect::FromIterator<usize>>::from_iter::<...>` |
-| 2.71% | 304 | `<tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>` |
-| 2.63% | 295 | `tenferro_tensor_core::col_major_strides` |
+| 2.81% | 314 | `<tinyvec::tinyvec::TinyVec<[usize; 8]> as core::iter::traits::collect::FromIterator<usize>>::from_iter::<...>` |
+| 2.72% | 304 | `<tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>` |
+| 2.64% | 295 | `tenferro_tensor_core::col_major_strides` |
 | 2.50% | 280 | `<fearless_simd::generated::avx512::Avx512 as fearless_simd::generated::simd_trait::Simd>::vectorize::vectorize_avx512::<...>` |
 
 ### `compute_t8` (forward_direct_vs_inference, 8T, job 505)
 
 | share | samples | symbol |
 |---:|---:|---|
-| 9.52% | 1058 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
-| 8.42% | 935 | `__memmove_avx512_unaligned_erms` |
-| 7.25% | 804 | `strided_view::injectivity::interleaved_block` |
-| 5.38% | 597 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
-| 5.35% | 595 | `tenferro_cpu::analytic::exp_read_with_pool` |
-| 4.38% | 487 | `tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<...>` |
-| 3.86% | 429 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
-| 3.75% | 416 | `<strided_view::view::StridedViewMut<core::mem::maybe_uninit::MaybeUninit<f32>>>::from_meta` |
-| 3.16% | 345 | `<tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>` |
-| 2.83% | 315 | `<tinyvec::tinyvec::TinyVec<[usize; 8]> as core::iter::traits::collect::FromIterator<usize>>::from_iter::<...>` |
-| 2.39% | 265 | `tenferro_tensor_core::col_major_strides` |
-| 2.38% | 265 | `<fearless_simd::generated::avx512::Avx512 as fearless_simd::generated::simd_trait::Simd>::vectorize::vectorize_avx512::<...>` |
+| 9.45% | 1058 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
+| 8.35% | 935 | `__memmove_avx512_unaligned_erms` |
+| 7.18% | 804 | `strided_view::injectivity::interleaved_block` |
+| 5.33% | 597 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
+| 5.31% | 595 | `tenferro_cpu::analytic::exp_read_with_pool` |
+| 4.35% | 487 | `tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<...>` |
+| 3.83% | 429 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
+| 3.72% | 416 | `<strided_view::view::StridedViewMut<core::mem::maybe_uninit::MaybeUninit<f32>>>::from_meta` |
+| 3.08% | 345 | `<tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>` |
+| 2.81% | 315 | `<tinyvec::tinyvec::TinyVec<[usize; 8]> as core::iter::traits::collect::FromIterator<usize>>::from_iter::<...>` |
+| 2.37% | 265 | `tenferro_tensor_core::col_major_strides` |
+| 2.37% | 265 | `<fearless_simd::generated::avx512::Avx512 as fearless_simd::generated::simd_trait::Simd>::vectorize::vectorize_avx512::<...>` |
 
 ### `untracked_t1` (forward_eager_untracked, 1T, job 506)
 
 | share | samples | symbol |
 |---:|---:|---|
 | 12.55% | 1903 | `__memmove_avx512_unaligned_erms` |
-| 7.48% | 1129 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
-| 7.19% | 1092 | `<tenferro_ad::eager::EagerTensor>::nary_op_in_session` |
+| 7.44% | 1129 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
+| 7.20% | 1092 | `<tenferro_ad::eager::EagerTensor>::nary_op_in_session` |
 | 5.18% | 786 | `strided_view::injectivity::interleaved_block` |
-| 4.26% | 647 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
-| 3.29% | 500 | `tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<...>` |
+| 4.27% | 647 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
+| 3.30% | 500 | `tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<...>` |
 | 3.25% | 493 | `tenferro_ad::eager_exec::exec_standard_op_on_tensor_reads_in_session` |
 | 3.24% | 492 | `_int_free` |
 | 2.83% | 430 | `<tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>` |
 | 2.25% | 342 | `tenferro_cpu::analytic::exp_read_with_pool` |
-| 2.24% | 339 | `<tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle::<...>` |
-| 2.13% | 322 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
+| 2.23% | 339 | `<tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle::<...>` |
+| 2.12% | 322 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
 
 ### `untracked_t8` (forward_eager_untracked, 8T, job 507)
 
 | share | samples | symbol |
 |---:|---:|---|
-| 13.37% | 2046 | `__memmove_avx512_unaligned_erms` |
-| 7.02% | 1073 | `<tenferro_ad::eager::EagerTensor>::nary_op_in_session` |
-| 6.60% | 1010 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
-| 5.31% | 813 | `strided_view::injectivity::interleaved_block` |
-| 4.18% | 642 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
-| 3.53% | 541 | `tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<...>` |
-| 3.17% | 484 | `<tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>` |
-| 3.15% | 482 | `_int_free` |
-| 3.12% | 477 | `tenferro_ad::eager_exec::exec_standard_op_on_tensor_reads_in_session` |
-| 2.55% | 390 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
-| 2.15% | 330 | `<tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle::<...>` |
-| 2.10% | 321 | `<fearless_simd::generated::avx512::Avx512 as fearless_simd::generated::simd_trait::Simd>::vectorize::vectorize_avx512::<...>` |
+| 13.29% | 2046 | `__memmove_avx512_unaligned_erms` |
+| 6.97% | 1073 | `<tenferro_ad::eager::EagerTensor>::nary_op_in_session` |
+| 6.56% | 1010 | `tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<...>` |
+| 5.28% | 813 | `strided_view::injectivity::interleaved_block` |
+| 4.17% | 642 | `strided_basic::map_view::map_into_uninit_with_kernel::<...>` |
+| 3.51% | 541 | `tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<...>` |
+| 3.14% | 484 | `<tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>` |
+| 3.13% | 482 | `_int_free` |
+| 3.10% | 477 | `tenferro_ad::eager_exec::exec_standard_op_on_tensor_reads_in_session` |
+| 2.53% | 390 | `<tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read` |
+| 2.14% | 330 | `<tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle::<...>` |
+| 2.08% | 321 | `<fearless_simd::generated::avx512::Avx512 as fearless_simd::generated::simd_trait::Simd>::vectorize::vectorize_avx512::<...>` |
 
 ### `tracked_t1` (forward_backward_eager_tracked, 1T, job 508)
 
 | share | samples | symbol |
 |---:|---:|---|
-| 13.44% | 1574 | `__memmove_avx512_unaligned_erms` |
-| 4.79% | 562 | `_int_malloc` |
+| 13.43% | 1574 | `__memmove_avx512_unaligned_erms` |
+| 4.80% | 562 | `_int_malloc` |
 | 3.81% | 447 | `tenferro_ad::eager::variants::backward_by_variants` |
 | 2.01% | 236 | `tenferro_cpu::light_kernel::exec_binary_zip::<f32, tenferro_cpu::light_kernel::MulF32>` |
 | 1.97% | 231 | `<tenferro_tensor::types::TypedTensor<f32>>::backend_family` |
 | 1.97% | 231 | `<tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major` |
-| 1.95% | 227 | `<tenferro_runtime::runtime::contract::signature::InputSignature>::matches_reads` |
+| 1.94% | 227 | `<tenferro_runtime::runtime::contract::signature::InputSignature>::matches_reads` |
 | 1.85% | 217 | `tenferro_tensor_core::col_major_strides` |
 | 1.80% | 211 | `<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&usize>` |
 | 1.75% | 205 | `_int_free` |
-| 1.59% | 187 | `tenferro_runtime::runtime::machinery::execution::execute_light_instruction` |
+| 1.60% | 187 | `tenferro_runtime::runtime::machinery::execution::execute_light_instruction` |
 | 1.23% | 144 | `<alloc::vec::into_iter::IntoIter<core::option::Option<tenferro_tensor::types::TensorRead>> as core::iter::traits::iterator::Iterator>::try_fold::<...>` |
 
 ### `tracked_t8` (forward_backward_eager_tracked, 8T, job 509)
 
 | share | samples | symbol |
 |---:|---:|---|
-| 13.39% | 1601 | `__memmove_avx512_unaligned_erms` |
-| 4.72% | 563 | `_int_malloc` |
-| 3.76% | 449 | `tenferro_ad::eager::variants::backward_by_variants` |
-| 2.80% | 334 | `_int_free` |
-| 2.16% | 258 | `<tenferro_runtime::runtime::contract::signature::InputSignature>::matches_reads` |
-| 1.97% | 236 | `<tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major` |
-| 1.85% | 221 | `tenferro_runtime::runtime::machinery::execution::execute_light_instruction` |
+| 13.30% | 1601 | `__memmove_avx512_unaligned_erms` |
+| 4.68% | 563 | `_int_malloc` |
+| 3.73% | 449 | `tenferro_ad::eager::variants::backward_by_variants` |
+| 2.77% | 334 | `_int_free` |
+| 2.14% | 258 | `<tenferro_runtime::runtime::contract::signature::InputSignature>::matches_reads` |
+| 1.96% | 236 | `<tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major` |
+| 1.84% | 221 | `tenferro_runtime::runtime::machinery::execution::execute_light_instruction` |
 | 1.84% | 221 | `tenferro_tensor_core::col_major_strides` |
-| 1.80% | 215 | `<tenferro_tensor::types::TypedTensor<f32>>::backend_family` |
+| 1.79% | 215 | `<tenferro_tensor::types::TypedTensor<f32>>::backend_family` |
 | 1.78% | 214 | `<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&usize>` |
-| 1.68% | 200 | `tenferro_cpu::light_kernel::exec_binary_zip::<f32, tenferro_cpu::light_kernel::MulF32>` |
-| 1.49% | 178 | `tenferro_runtime::runtime::machinery::execution::collect_outputs` |
+| 1.66% | 200 | `tenferro_cpu::light_kernel::exec_binary_zip::<f32, tenferro_cpu::light_kernel::MulF32>` |
+| 1.48% | 178 | `tenferro_runtime::runtime::machinery::execution::collect_outputs` |
 
 ## Gap attribution (function + file:line)
 
-Method: each arm's self-sample share is multiplied by its measured µs/op, so a function/line contribution to a gap is `share_A × µs_A − share_B × µs_B`. Positive contributors are listed in descending order until their cumulative delta reaches ≥80% of the gap; negative offsets are listed separately. Percentages in the A/B columns are the raw self-sample shares in each arm. Raw reports use `--percent-limit 0.001` so the parsed share sums to ~100% (compute 100.4%, untracked 100.4%, tracked 102.3% because renamed duplicate symbols can appear in both symbol/srcline groups in perf's rounded output).
+Method: each arm's self-sample share is multiplied by its measured µs/op, so a function/line contribution to a gap is `share_A × µs_A − share_B × µs_B`. Positive contributors are listed in descending order until their cumulative delta reaches ≥80% of the gap; negative offsets are listed separately. Percentages in the A/B columns are the raw self-sample shares in each arm (as reported by perf, not the count-derived shares of the top-symbol tables). Raw reports use `--percent-limit 0.001` so the parsed share sums to ~100% (compute 100.4%, untracked 100.4%, tracked 102.3% because renamed duplicate symbols can appear in both symbol/srcline groups in perf's rounded output). Because of this duplicated/rounded overlap the tracked − untracked decompositions below are non-reconciling: their positive+negative net exceeds the measured gap by 0.075 µs at 1T (2.704 vs 2.629 µs) and 0.095 µs at 8T (2.901 vs 2.806 µs). Treat the attributed totals as a profile decomposition, not an exact additive reconstruction of the gap.
 
 ### untracked − compute-only, 1T: `untracked_t1` 0.702 − `compute_t1` 0.491 = 0.211 µs
 
@@ -338,7 +340,7 @@ Top negative file:line offsets:
 
 ### tracked − untracked, 1T: `tracked_t1` 3.331 − `untracked_t1` 0.702 = 2.629 µs
 
-Parsed decomposition: positive 2.798 µs, negative -0.094 µs, net 2.704 µs.
+Parsed decomposition: positive 2.798 µs, negative -0.094 µs, net 2.704 µs (non-reconciling: the tracked attribution total exceeds the 2.629 µs measured gap by 0.075 µs because of duplicate symbol/srcline entries; see the method note above).
 
 **By named function** (positive contributors until ≥80% of the gap; dominant file:line shown):
 
@@ -385,7 +387,7 @@ Top negative offsets (functions):
 | +0.0403 | 1.21% | 0.00% | 8.0% | `rustc/core/src/intrinsics/mod.rs:2142` | `<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&usize>` |
 | +0.0392 | 1.25% | 0.35% | 9.5% | `rustc/core/src/ptr/mod.rs:1966` | `<alloc::vec::into_iter::IntoIter<core::option::Option<tenferro_tensor::types::TensorRead>> as core::iter::traits::iterator::Iterator>::try_fold::<...>` |
 | +0.0387 | 1.66% | 2.37% | 10.9% | `rustc/core/src/result.rs:2177` | `tenferro_runtime::runtime::machinery::execution::execute_light_instruction` |
-| +0.0365 | 1.16% | 0.31% | 12.3% | `??:0` | `0xffffffff9b201268` |
+| +0.0365 | 1.16% | 0.31% | 12.3% | `??:0` | `[kernel A]` |
 | +0.0238 | 0.72% | 0.02% | 13.2% | `rustc/alloc/src/alloc.rs:205` | `<alloc::sync::Arc<tenferro_ad::eager::semantic::SemanticNode>>::drop_slow` |
 | +0.0234 | 0.73% | 0.13% | 14.1% | `../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:490` | `__memmove_avx512_unaligned_erms` |
 | +0.0220 | 0.66% | 0.00% | 14.9% | `rustc/core/src/num/uint_macros.rs:2682` | `<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&usize>` |
@@ -415,7 +417,7 @@ Top negative file:line offsets:
 
 ### tracked − untracked, 8T: `tracked_t8` 3.447 − `untracked_t8` 0.641 = 2.806 µs
 
-Parsed decomposition: positive 2.949 µs, negative -0.047 µs, net 2.901 µs.
+Parsed decomposition: positive 2.949 µs, negative -0.047 µs, net 2.901 µs (non-reconciling: the tracked attribution total exceeds the 2.806 µs measured gap by 0.095 µs because of duplicate symbol/srcline entries; see the method note above).
 
 **By named function** (positive contributors until ≥80% of the gap; dominant file:line shown):
 
@@ -459,7 +461,7 @@ Top negative offsets (functions):
 |---:|---:|---:|---:|---|---|
 | +0.1417 | 4.71% | 3.22% | 5.1% | `rustc/core/src/ptr/mod.rs:848` | `core::ptr::drop_glue::<tenferro_ops::std_tensor_op::StdTensorOp>` |
 | +0.0474 | 1.39% | 0.08% | 6.7% | `tenferro-rs/crates/tenferro-tensor-core/src/lib.rs:357` | `tenferro_tensor_core::col_major_strides` |
-| +0.0424 | 1.27% | 0.21% | 8.3% | `??:0` | `0xffffffff9b201268` |
+| +0.0424 | 1.27% | 0.21% | 8.3% | `??:0` | `[kernel A]` |
 | +0.0393 | 1.14% | 0.00% | 9.7% | `rustc/core/src/intrinsics/mod.rs:2142` | `<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&usize>` |
 | +0.0334 | 1.43% | 2.48% | 10.8% | `rustc/core/src/result.rs:2177` | `tenferro_runtime::runtime::machinery::execution::execute_light_instruction` |
 | +0.0254 | 0.79% | 0.28% | 11.7% | `../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:490` | `__memmove_avx512_unaligned_erms` |
@@ -495,5 +497,6 @@ Top negative file:line offsets:
 - The untracked − compute-only gap at both 1T and 8T is dominated by the eager envelope: `EagerTensor::nary_op_in_session` (`tenferro-ad/src/eager/ops.rs:340,373,388,421` and result unwrapping), extra `memmove` copies of result/retained tensors, `_int_free`/malloc work around `RetentionContainer`/`RetainedValue`, `exec_standard_op_on_tensor_reads_in_session` (`eager_exec.rs:372,679`), and `StdTensorOp::input_count` (`std_tensor_op.rs:553`). The compute kernel (`typed_unary_view_tensor_with_pool`, `exp_read_with_pool`, `exec_session.rs`) is correspondingly a slightly smaller share of the untracked arm.
 - The compute-only 8T − 1T difference on pin `52861eea` is only +0.018 µs: the profile differences are small redistribution among shape/layout/injectivity bookkeeping and `analytic.rs:354/377` around the exp kernel, not a thread-pool or synchronization cost. Individual lines each contribute <16% and the sign flips in the negative offsets; this is near measurement noise, not a reproduced 0.28 µs gap.
 - The tracked − untracked gap is spread across the backward/runtime machinery: `backward_by_variants`, `_int_malloc`/`_int_free`/`memmove` from graph recording and residuals, `execute_light_instruction`, `InputSignature::matches_reads`, `hash_one`, and `exec_binary_zip` for the backward mul. It is diffuse (line-level 80% coverage needs ~350 lines at 1T/8T), so the table above lists the top 20 named functions; the full sorted picture is the raw `perf_symbol_srcline.txt` and `perf_symbols.txt`.
+- Raw unresolved kernel addresses are kept only in the raw `perf_symbol_srcline.txt` artifacts; this report labels such entries neutrally (for example `[kernel A]`).
 - This report records the measurements; it does not claim the gaps were fixed or that the old #3082 numbers reproduce on the current pin.
 
