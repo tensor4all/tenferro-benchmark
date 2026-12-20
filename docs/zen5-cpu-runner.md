@@ -30,7 +30,10 @@ allocation, and partition time limits, not the external r3 campaign gate.
 The weekly set is split into *cells*, one Slurm job each: a cell is one suite
 with its thread counts, as `scripts/evo2/run.sbatch --list-cells` prints it
 (`cpu/einsum` in the 1T, 4T and 8T rows, then `fft`, `small_work`,
-`session_matrix`, `overhead_smoke`, `public_api`, `perf_issues`). Each cell
+`session_matrix`, `overhead_smoke`, `public_api`, `perf_issues`, `latency`).
+The `latency` cell runs `cpu/latency` at 1T and 8T and records its raw run under
+`~/work/tenferro-latency/data/results/evo2-zen5-16c/cpu/latency/<job>` on the
+compute host so it never lands in a worker slot. Each cell
 carries a declared budget in minutes, and that budget decides its partition: at
 most `EVO2_PERF_MAX_MINUTES` (30) goes to `perf`, anything longer to `bench`.
 The 30-minute limit is enforced, not just respected: a cell whose budget does
@@ -170,6 +173,7 @@ and records the zen5 CPU suite set with `PINNED_PLACEMENT=allocated`:
 | `run_overhead_smoke.sh` | `cpu/overhead_smoke` |
 | `run_cpu_public_api.sh 4 8` | `cpu/public_api` |
 | `run_perf_issues.sh 1 4 8` | `cpu/perf_issues` (a recorded failed case is published; an unfinalized run fails the job) |
+| `run_cpu_latency.sh 1 8` | `cpu/latency` (LibTorch C++ reference arm; raw run under `~/work/tenferro-latency/...` on the compute host) |
 
 The sbatch spells out those calls (rather than relying on `run_all.sh`'s
 follow-up defaults) and passes `RUN_FFT_SUITE=0 RUN_PUBLIC_API_SUITE=0
@@ -184,10 +188,10 @@ rendering. Both this fallback and the per-cell path run `cpu/fft` at 1T/4T
 (whereas the historical `zen5-cpu` profile recorded 1T/4T/8T). A cell submitted by `submit_cells.sh`
 gets its own `--time` instead (declared budget plus 10 minutes, plus the
 first-cell build allowance described above, capped at 30 on `perf`). Pass a mode
-argument (`main`, `public_api`, `perf_issues`, `fft`, `session_matrix`,
-`small_work`, `overhead_smoke`, `permutation`) to run one part instead of
-`all`: `main` is the `run_all.sh` row above without `public_api` and
-`perf_issues`. Splitting a run across modes is the way to stay inside the 12 h
+argument (`main`, `public_api`, `perf_issues`, `latency`, `fft`,
+`session_matrix`, `small_work`, `overhead_smoke`, `permutation`) to run one
+part instead of `all`: `main` is the `run_all.sh` row above plus `cpu/latency`
+(1T/8T), without `public_api` and `perf_issues`. Splitting a run across modes is the way to stay inside the 12 h
 when a build is slow or a suite has to be repeated.
 
 Under `PINNED_PLACEMENT=allocated` the 1T/4T/8T rows are *not* narrowed to

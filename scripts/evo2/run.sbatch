@@ -35,8 +35,8 @@
 #     verified before timing. Recording uses `PINNED_PLACEMENT=allocated`.
 #   - `all`/`main` run exactly the suite set this file documents below
 #     (einsum, cpu_ops, linalg_jvp_vjp, fft, small_work, session_matrix,
-#     overhead_smoke) plus cpu/public_api and cpu/perf_issues, i.e. the weekly
-#     zen5 CPU set within the same 12 h budget. cpu/permutation stays opt-in
+#     overhead_smoke) plus cpu/public_api, cpu/perf_issues and cpu/latency,
+#     i.e. the weekly zen5 CPU set within the same 12 h budget. cpu/permutation stays opt-in
 #     (`RUN_PERMUTATION_SUITE=1`).
 #
 # Modes (single-job fallback). Optional positional argument (default: `all`):
@@ -512,7 +512,7 @@ usage: scripts/evo2/run.sbatch [--cell <cell>] [--list-cells] [--discover-tools]
                   (`julia_bin=`, `julia=`), then exit; works outside Slurm and
                   never starts julia
   <mode>          the single-job fallback: all|main|public_api|perf_issues|
-                  permutation|fft|session_matrix|small_work|overhead_smoke
+                  latency|permutation|fft|session_matrix|small_work|overhead_smoke
                   (default: all)
 
 Refuses to run outside a Slurm job, on another CPU model, with
@@ -764,8 +764,8 @@ main() {
                 # defaults (on the multi-thread-count path RUN_FFT_SUITE and
                 # the other follow-up flags default to 1, on the single-count
                 # path to 0): einsum/cpu_ops/linalg_jvp_vjp per row, then fft,
-                # small_work + session_matrix and overhead_smoke. public_api
-                # and perf_issues run separately below (perf_issues tolerates
+                # small_work + session_matrix, overhead_smoke and latency.
+                # public_api and perf_issues run separately below (perf_issues tolerates
                 # recorded failed cases, run_all would abort on them), and
                 # permutation stays opt-in. Each follow-up is invoked here with
                 # the same runner and thread set as its cell, so the fallback

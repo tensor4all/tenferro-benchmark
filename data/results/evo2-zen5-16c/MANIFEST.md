@@ -14,3 +14,6 @@
 | 21 | `overhead_smoke` | `overhead_smoke/20261212_040449` | `run.yaml`, `run_t1.yaml` |
 | 22 | `public_api` | `public_api/20261212_140410` | `run.yaml`, `run_t4.yaml`, `run_t8.yaml` |
 | 23 | `perf_issues` | `perf_issues/20261212_052431` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+
+The `latency` cell was added to the weekly set after this baseline; its recorded
+runs are `latency/365` and `latency/593` (job ids in `run.yaml`).
