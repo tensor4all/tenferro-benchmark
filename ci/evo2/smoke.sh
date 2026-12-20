@@ -3,6 +3,7 @@ set -euo pipefail
 TENFERRO_RS_REV=4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
 
 out=$(cd "${CI_OUT:?}" && pwd)
+bench="${CI_SRC:?CI_SRC must be set}"
 work=$(mktemp -d "$out/.smoke.XXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 export CARGO_HOME="$work/cargo" CARGO_TARGET_DIR="$work/target" TMPDIR="$work"
@@ -14,10 +15,9 @@ checkout() {
     git -C "$3" fetch --depth=1 "$1" "$2"
     git -C "$3" checkout -q --detach FETCH_HEAD
 }
-checkout "${CI_REPO:?}" "${CI_SHA:?}" "$work/bench"
 checkout https://github.com/tensor4all/tenferro-rs.git "$TENFERRO_RS_REV" "$work/tenferro-rs"
 cd "$work/tenferro-rs"
-cp "$work/bench/ci/evo2/smoke.rs" crates/tenferro-cpu/examples/evo2_smoke.rs
+cp "$bench/ci/evo2/smoke.rs" crates/tenferro-cpu/examples/evo2_smoke.rs
 
 started=$SECONDS
 cargo build --locked --release -j 4 -p tenferro-cpu --example evo2_smoke
