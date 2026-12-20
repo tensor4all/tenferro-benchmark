@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target_profile": "mac-cpu",
   "suite_id": "cpu/small_work",
-  "timestamp": "2026-12-13T18:40:38Z",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
+  "timestamp": "2026-12-20T18:31:03Z",
+  "tenferro_commit": "4a9a7fdca885c1717fdf5a7c7c6246920e796dcd",
   "hardware": {
     "cpu": "arm",
-    "host": "iad20-eo1212-894fd077-bcc9-4198-a8de-911778335979-3A11AD12372B.local",
+    "host": "sjc20-bb661-30a82d92-2b2d-4100-b612-08fdf4e46cc1-1EBA15B68702.local",
     "threads": [
       1,
       4
@@ -18,8 +18,8 @@
       "case": "add_f64_concrete-shared_size16_dependent10",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 7541.341796875,
-      "iqr": 3955.078125,
+      "median": 4525.470703125,
+      "iqr": 95.9072265625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -28,8 +28,8 @@
       "case": "add_f64_concrete-shared_size16_dependent10",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 5781.73828125,
-      "iqr": 365.7626953125,
+      "median": 4842.28515625,
+      "iqr": 699.70703125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -38,8 +38,8 @@
       "case": "add_f64_concrete-shared_size256_dependent10",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 6145.828125,
-      "iqr": 283.04296875,
+      "median": 5323.89453125,
+      "iqr": 375.5703125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -48,8 +48,8 @@
       "case": "add_f64_concrete-shared_size256_dependent10",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 6546.71484375,
-      "iqr": 46.05859375,
+      "median": 6241.375,
+      "iqr": 493.001953125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -58,8 +58,8 @@
       "case": "add_f64_concrete-shared_size256_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 706.33984375,
-      "iqr": 303.2626953125,
+      "median": 525.1875,
+      "iqr": 25.156982421875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -68,8 +68,8 @@
       "case": "add_f64_concrete-shared_size256_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 665.283203125,
-      "iqr": 15.533447265625,
+      "median": 623.25048828125,
+      "iqr": 55.928466796875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -78,8 +78,8 @@
       "case": "add_f64_concrete-shared_size4_dependent10",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 6749.0234375,
-      "iqr": 3979.37109375,
+      "median": 4711.9140625,
+      "iqr": 284.3427734375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -88,8 +88,8 @@
       "case": "add_f64_concrete-shared_size4_dependent10",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 5629.80078125,
-      "iqr": 290.4052734375,
+      "median": 5351.88671875,
+      "iqr": 284.9130859375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -98,8 +98,8 @@
       "case": "add_f64_concrete-shared_size4_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 671.529296875,
-      "iqr": 345.835693359375,
+      "median": 468.597412109375,
+      "iqr": 19.943359375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -108,8 +108,8 @@
       "case": "add_f64_concrete-shared_size4_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 678.3447265625,
-      "iqr": 243.4998779296875,
+      "median": 541.40234375,
+      "iqr": 81.8482666015625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -118,8 +118,8 @@
       "case": "add_f64_concrete_shared",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 904.195068359375,
-      "iqr": 356.4912109375,
+      "median": 482.0048828125,
+      "iqr": 15.0452880859375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -128,8 +128,8 @@
       "case": "add_f64_concrete_shared",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 594.22802734375,
-      "iqr": 3.412841796875,
+      "median": 507.2734375,
+      "iqr": 24.347900390625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -138,8 +138,8 @@
       "case": "einsum_c64_prepared-repeat_n16_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 2256.6728515625,
-      "iqr": 453.71533203125,
+      "median": 2173.0146484375,
+      "iqr": 124.0234375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -148,8 +148,8 @@
       "case": "einsum_c64_prepared-repeat_n16_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 2171.0205078125,
-      "iqr": 22.115234375,
+      "median": 2389.2822265625,
+      "iqr": 175.21142578125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -158,8 +158,8 @@
       "case": "einsum_c64_prepared-repeat_n2_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 937.4794921875,
-      "iqr": 27.05908203125,
+      "median": 895.55859375,
+      "iqr": 116.5364990234375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -168,8 +168,8 @@
       "case": "einsum_c64_prepared-repeat_n2_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 967.630859375,
-      "iqr": 19.480224609375,
+      "median": 1008.72802734375,
+      "iqr": 474.1923828125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -178,8 +178,8 @@
       "case": "einsum_c64_prepared-repeat_n32_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 11031.1279296875,
-      "iqr": 1016.92724609375,
+      "median": 10770.751953125,
+      "iqr": 943.400390625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -188,8 +188,8 @@
       "case": "einsum_c64_prepared-repeat_n32_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 9842.529296875,
-      "iqr": 384.337890625,
+      "median": 10467.8955078125,
+      "iqr": 1253.173828125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -198,8 +198,8 @@
       "case": "einsum_c64_prepared-repeat_n4_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 916.2802734375,
-      "iqr": 36.102294921875,
+      "median": 933.7568359375,
+      "iqr": 117.26904296875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -208,8 +208,8 @@
       "case": "einsum_c64_prepared-repeat_n4_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1011.1494140625,
-      "iqr": 25.105712890625,
+      "median": 1178.7919921875,
+      "iqr": 47.87158203125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -218,8 +218,8 @@
       "case": "einsum_c64_prepared-repeat_n8_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1247.0703125,
-      "iqr": 229.67529296875,
+      "median": 1108.6220703125,
+      "iqr": 79.38671875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -228,8 +228,8 @@
       "case": "einsum_c64_prepared-repeat_n8_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1097.2900390625,
-      "iqr": 33.396728515625,
+      "median": 1383.95166015625,
+      "iqr": 415.547607421875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -238,8 +238,8 @@
       "case": "einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single",
       "group": "threads=1",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 3818.5625,
-      "iqr": 2331.6044921875,
+      "median": 3320.556640625,
+      "iqr": 770.48779296875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -248,8 +248,8 @@
       "case": "einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single",
       "group": "threads=4",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 3336.5888671875,
-      "iqr": 62.7041015625,
+      "median": 3140.13671875,
+      "iqr": 303.44580078125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -258,8 +258,8 @@
       "case": "einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single",
       "group": "threads=1",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 1146.7685546875,
-      "iqr": 980.2451171875,
+      "median": 977.7021484375,
+      "iqr": 914.14404296875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -268,8 +268,8 @@
       "case": "einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single",
       "group": "threads=4",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 1055.5830078125,
-      "iqr": 34.251220703125,
+      "median": 1675.8525390625,
+      "iqr": 697.1334228515625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -278,8 +278,8 @@
       "case": "einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single",
       "group": "threads=1",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 2293.0908203125,
-      "iqr": 54.74853515625,
+      "median": 1701.86328125,
+      "iqr": 131.7138671875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -288,8 +288,8 @@
       "case": "einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single",
       "group": "threads=4",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 2416.30078125,
-      "iqr": 75.29736328125,
+      "median": 1537.51611328125,
+      "iqr": 34.037109375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -298,8 +298,8 @@
       "case": "einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 3314.494140625,
-      "iqr": 132.5068359375,
+      "median": 3376.953125,
+      "iqr": 377.76708984375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -308,8 +308,8 @@
       "case": "einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 3491.6591796875,
-      "iqr": 83.69970703125,
+      "median": 3643.6357421875,
+      "iqr": 226.96923828125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -318,8 +318,8 @@
       "case": "einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 2366.6181640625,
-      "iqr": 1997.802734375,
+      "median": 935.3837890625,
+      "iqr": 32.419677734375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -328,8 +328,8 @@
       "case": "einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 1238.81005859375,
-      "iqr": 50.150390625,
+      "median": 1136.92236328125,
+      "iqr": 183.441162109375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -338,8 +338,8 @@
       "case": "einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 3640.91015625,
-      "iqr": 2702.16845703125,
+      "median": 2005.53369140625,
+      "iqr": 172.607666015625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -348,8 +348,8 @@
       "case": "einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 2623.6572265625,
-      "iqr": 55.35888671875,
+      "median": 1986.857421875,
+      "iqr": 1113.8515625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -358,8 +358,8 @@
       "case": "einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 3547.4443359375,
-      "iqr": 677.1240234375,
+      "median": 3487.2236328125,
+      "iqr": 577.0869140625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -368,8 +368,8 @@
       "case": "einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 3437.7841796875,
-      "iqr": 170.14599609375,
+      "median": 3412.841796875,
+      "iqr": 199.91015625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -378,8 +378,8 @@
       "case": "einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1065.5517578125,
-      "iqr": 886.576416015625,
+      "median": 1141.744140625,
+      "iqr": 243.32666015625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -388,8 +388,8 @@
       "case": "einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1148.64111328125,
-      "iqr": 44.301513671875,
+      "median": 1077.779296875,
+      "iqr": 19.37890625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -398,8 +398,8 @@
       "case": "einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 2476.9287109375,
-      "iqr": 202.71826171875,
+      "median": 2522.298828125,
+      "iqr": 230.224609375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -408,8 +408,8 @@
       "case": "einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 2533.9755859375,
-      "iqr": 39.0224609375,
+      "median": 3519.04296875,
+      "iqr": 2847.310546875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -418,2007 +418,2007 @@
       "case": "einsum_f64_prepared-repeat_n16_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1434.9775390625,
-      "iqr": 173.60498046875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n16_single",
-      "group": "threads=4",
-      "backend": "tenferro-prepared-repeat",
-      "median": 1400.837890625,
-      "iqr": 35.92919921875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n2_single",
-      "group": "threads=1",
-      "backend": "tenferro-prepared-repeat",
-      "median": 910.064697265625,
-      "iqr": 22.0386962890625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n2_single",
-      "group": "threads=4",
-      "backend": "tenferro-prepared-repeat",
-      "median": 940.775390625,
-      "iqr": 29.245849609375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n32_single",
-      "group": "threads=1",
-      "backend": "tenferro-prepared-repeat",
-      "median": 3427.9375,
-      "iqr": 365.76416015625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n32_single",
-      "group": "threads=4",
-      "backend": "tenferro-prepared-repeat",
-      "median": 3311.8896484375,
-      "iqr": 298.3603515625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n4_single",
-      "group": "threads=1",
-      "backend": "tenferro-prepared-repeat",
-      "median": 961.0185546875,
-      "iqr": 60.19091796875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n4_single",
-      "group": "threads=4",
-      "backend": "tenferro-prepared-repeat",
-      "median": 963.3994140625,
-      "iqr": 32.60302734375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n8_single",
-      "group": "threads=1",
-      "backend": "tenferro-prepared-repeat",
-      "median": 1016.5205078125,
-      "iqr": 74.6259765625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "einsum_f64_prepared-repeat_n8_single",
-      "group": "threads=4",
-      "backend": "tenferro-prepared-repeat",
-      "median": 1070.9638671875,
-      "iqr": 20.467529296875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "gather_f64_concrete-shared_size256_single",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1074.1376953125,
-      "iqr": 94.5439453125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "gather_f64_concrete-shared_size256_single",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1067.3828125,
-      "iqr": 56.84423828125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "gather_f64_concrete-shared_size4_single",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 680.277587890625,
-      "iqr": 41.646240234375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "gather_f64_concrete-shared_size4_single",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 694.4072265625,
-      "iqr": 11.3931884765625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "gather_f64_concrete_shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 724.06005859375,
-      "iqr": 62.7593994140625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "gather_f64_concrete_shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 727.569580078125,
-      "iqr": 39.1998291015625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": "many_operations_single_interval"
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 19257.1640625,
-      "iqr": 4596.3515625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 15932.2890625,
-      "iqr": 1017.90234375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 17626.625,
-      "iqr": 5634.76953125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 14660.4765625,
-      "iqr": 730.796875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 7880.615234375,
-      "iqr": 1647.0537109375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 6849.447265625,
-      "iqr": 273.4384765625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 7149.087890625,
-      "iqr": 1685.05859375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 5955.404296875,
-      "iqr": 247.72265625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2104.451171875,
-      "iqr": 343.404296875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1787.841796875,
-      "iqr": 25.837890625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1788.412109375,
-      "iqr": 176.59521484375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1706.1357421875,
-      "iqr": 64.77880859375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1808.4306640625,
-      "iqr": 191.5087890625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1736.04296875,
-      "iqr": 25.146484375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 2781.2900390625,
-      "iqr": 296.63134765625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 2513.021484375,
-      "iqr": 133.56494140625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 2941.326171875,
-      "iqr": 335.5712890625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 2621.337890625,
-      "iqr": 48.78662109375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2522.705078125,
-      "iqr": 1775.06640625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1302.1240234375,
-      "iqr": 114.39013671875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1164.59130859375,
-      "iqr": 139.445068359375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1315.40966796875,
-      "iqr": 113.067626953125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 2677.6123046875,
-      "iqr": 1654.286376953125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1362.4267578125,
-      "iqr": 99.517578125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 2434.65234375,
-      "iqr": 967.244140625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 2237.3046875,
-      "iqr": 84.75732421875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 2342.732421875,
-      "iqr": 377.03466796875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 2238.4033203125,
-      "iqr": 108.15478515625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 5338.705078125,
-      "iqr": 224.12109375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 4593.994140625,
-      "iqr": 80.810546875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 4876.626953125,
-      "iqr": 189.0869140625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 4655.109375,
-      "iqr": 509.7666015625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 4948.486328125,
-      "iqr": 346.5576171875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 4669.595703125,
-      "iqr": 74.015625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 7181.31640625,
-      "iqr": 347.00390625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 6480.140625,
-      "iqr": 104.330078125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 7676.26953125,
-      "iqr": 687.662109375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 6433.59375,
-      "iqr": 177.328125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 994.32373046875,
-      "iqr": 18.4326171875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1140.27880859375,
-      "iqr": 23.07177734375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1031.90234375,
-      "iqr": 34.220703125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1307.8408203125,
-      "iqr": 115.906005859375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1169.5556640625,
-      "iqr": 60.32373046875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1099.64990234375,
-      "iqr": 10.50830078125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 2714.9248046875,
-      "iqr": 250.79296875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 2930.7861328125,
-      "iqr": 187.9677734375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 3272.54296875,
-      "iqr": 465.7802734375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 2964.55859375,
-      "iqr": 139.8515625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2684.2451171875,
-      "iqr": 95.296875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2645.83203125,
-      "iqr": 84.67578125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 2774.740234375,
-      "iqr": 203.0439453125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 2548.666015625,
-      "iqr": 19.775390625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 2675.6591796875,
-      "iqr": 329.71142578125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 3037.759765625,
-      "iqr": 266.1142578125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 6696.2890625,
-      "iqr": 1880.576171875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 5847.8203125,
-      "iqr": 121.705078125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 5866.048828125,
-      "iqr": 588.134765625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 6020.34765625,
-      "iqr": 556.802734375,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1109.43603515625,
-      "iqr": 96.018310546875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1017.1103515625,
-      "iqr": 24.668212890625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1047.8515625,
-      "iqr": 62.6728515625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1031.0869140625,
-      "iqr": 7.1513671875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction",
-          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1031.10791015625,
-      "iqr": 71.85888671875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1026.06201171875,
-      "iqr": 10.7119140625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3673.9921875,
-      "iqr": 679.1982421875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3130.859375,
-      "iqr": 93.0986328125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 3613.037109375,
-      "iqr": 243.8154296875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_solve_n2_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 3367.7578125,
-      "iqr": 102.88525390625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_svd_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1849.2841796875,
-      "iqr": 153.279296875,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_svd_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1761.271484375,
-      "iqr": 12.9189453125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_svd_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1723.4296875,
-      "iqr": 396.05712890625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_svd_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1723.5107421875,
-      "iqr": 13.44775390625,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "session entry excluded",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_svd_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3499.673828125,
-      "iqr": 199.70703125,
-      "status": "ok",
-      "verified": true,
-      "timing_scope": {
-        "outside_timer": [
-          "fixtures and view creation",
-          "backend/runtime construction",
-          "shared session entry/exit",
-          "initialization and warmups",
-          "validation/materialization",
-          "output destruction"
-        ],
-        "timer": [
-          "public extension call",
-          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
-          "per-call session entry/exit diagnostic",
-          "default linalg options"
-        ]
-      }
-    },
-    {
-      "case": "nonad_svd_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3637.20703125,
+      "median": 1353.5966796875,
       "iqr": 37.068359375,
       "status": "ok",
       "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n16_single",
+      "group": "threads=4",
+      "backend": "tenferro-prepared-repeat",
+      "median": 1457.1123046875,
+      "iqr": 35.05419921875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n2_single",
+      "group": "threads=1",
+      "backend": "tenferro-prepared-repeat",
+      "median": 857.696533203125,
+      "iqr": 34.8765869140625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n2_single",
+      "group": "threads=4",
+      "backend": "tenferro-prepared-repeat",
+      "median": 1029.72412109375,
+      "iqr": 58.41064453125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n32_single",
+      "group": "threads=1",
+      "backend": "tenferro-prepared-repeat",
+      "median": 4860.595703125,
+      "iqr": 1443.298828125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n32_single",
+      "group": "threads=4",
+      "backend": "tenferro-prepared-repeat",
+      "median": 3595.0927734375,
+      "iqr": 522.84716796875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n4_single",
+      "group": "threads=1",
+      "backend": "tenferro-prepared-repeat",
+      "median": 903.40185546875,
+      "iqr": 55.125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n4_single",
+      "group": "threads=4",
+      "backend": "tenferro-prepared-repeat",
+      "median": 966.36962890625,
+      "iqr": 92.3056640625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n8_single",
+      "group": "threads=1",
+      "backend": "tenferro-prepared-repeat",
+      "median": 1059.52978515625,
+      "iqr": 79.457763671875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "einsum_f64_prepared-repeat_n8_single",
+      "group": "threads=4",
+      "backend": "tenferro-prepared-repeat",
+      "median": 975.54541015625,
+      "iqr": 45.633544921875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "gather_f64_concrete-shared_size256_single",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1140.7470703125,
+      "iqr": 101.82763671875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "gather_f64_concrete-shared_size256_single",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1285.1962890625,
+      "iqr": 52.99951171875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "gather_f64_concrete-shared_size4_single",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 891.58154296875,
+      "iqr": 149.159423828125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "gather_f64_concrete-shared_size4_single",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1135.0498046875,
+      "iqr": 186.6865234375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "gather_f64_concrete_shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 824.64599609375,
+      "iqr": 42.175537109375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "gather_f64_concrete_shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1006.02197265625,
+      "iqr": 55.959228515625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": "many_operations_single_interval"
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 22994.46875,
+      "iqr": 7720.20703125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 20653.625,
+      "iqr": 5915.375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 20363.9375,
+      "iqr": 7160.8046875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 13679.6875,
+      "iqr": 889.64453125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 5517.578125,
+      "iqr": 913.451171875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 8155.599609375,
+      "iqr": 2985.3525390625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 6034.423828125,
+      "iqr": 1200.27734375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 5285.23828125,
+      "iqr": 1652.34375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1809.48828125,
+      "iqr": 175.15087890625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1887.451171875,
+      "iqr": 186.64453125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1993.7744140625,
+      "iqr": 343.64794921875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 2245.849609375,
+      "iqr": 1325.51953125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 2420.81640625,
+      "iqr": 1452.04638671875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 2406.494140625,
+      "iqr": 1053.32470703125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 2379.068359375,
+      "iqr": 1859.6181640625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 4426.837890625,
+      "iqr": 1928.5078125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 1867.390625,
+      "iqr": 160.19775390625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 3575.1953125,
+      "iqr": 1115.8251953125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1203.125,
+      "iqr": 126.017333984375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 2181.35546875,
+      "iqr": 106.64892578125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1266.2353515625,
+      "iqr": 63.0703125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 2272.8671875,
+      "iqr": 532.7353515625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1425.9443359375,
+      "iqr": 503.29638671875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 2280.96533203125,
+      "iqr": 1067.28125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 1792.2158203125,
+      "iqr": 196.81787109375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 1792.88671875,
+      "iqr": 242.412109375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 1667.1552734375,
+      "iqr": 444.478515625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 1943.359375,
+      "iqr": 1106.81103515625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "ordinary einsum default Auto planning/cache lookup included equally; parsed integer notation"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 4329.671875,
+      "iqr": 711.302734375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 4135.25390625,
+      "iqr": 4293.376953125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 5637.6953125,
+      "iqr": 2447.7578125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 3791.259765625,
+      "iqr": 235.80078125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 4399.33203125,
+      "iqr": 365.0703125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 5344.076171875,
+      "iqr": 3375.3671875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 6540.359375,
+      "iqr": 1031.4140625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 10138.34765625,
+      "iqr": 3519.126953125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 6775.390625,
+      "iqr": 2406.25,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 9811.19921875,
+      "iqr": 6690.75390625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1626.66796875,
+      "iqr": 385.0712890625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1419.53564453125,
+      "iqr": 215.00634765625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1064.453125,
+      "iqr": 104.18701171875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1307.373046875,
+      "iqr": 132.9345703125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1030.2529296875,
+      "iqr": 353.637939453125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1229.146484375,
+      "iqr": 305.236572265625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 3548.583984375,
+      "iqr": 656.3310546875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 4181.0703125,
+      "iqr": 768.515625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 3115.3154296875,
+      "iqr": 102.5390625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 3456.13671875,
+      "iqr": 523.640625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 3162.6796875,
+      "iqr": 95.2138671875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 3809.8984375,
+      "iqr": 1166.666015625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 3222.005859375,
+      "iqr": 464.3154296875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 2772.216796875,
+      "iqr": 1044.9208984375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 2912.353515625,
+      "iqr": 454.875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 3567.544921875,
+      "iqr": 661.62109375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 11496.41796875,
+      "iqr": 5754.80078125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 7948.078125,
+      "iqr": 1869.62890625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 6066.7265625,
+      "iqr": 345.37109375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 8252.1171875,
+      "iqr": 4184.0,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 998.86083984375,
+      "iqr": 42.480712890625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1638.7939453125,
+      "iqr": 763.0615234375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1154.72412109375,
+      "iqr": 814.555419921875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 2554.3212890625,
+      "iqr": 763.22412109375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction",
+          "caller-held engine construction; no execution scope exists after tenferro-rs #2206"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 955.89208984375,
+      "iqr": 50.67919921875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1271.3623046875,
+      "iqr": 116.6279296875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 3442.87109375,
+      "iqr": 482.177734375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 6479.16796875,
+      "iqr": 1897.216796875,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 3143.634765625,
+      "iqr": 88.9892578125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_solve_n2_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 5910.5625,
+      "iqr": 2125.650390625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_svd_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1733.154296875,
+      "iqr": 29.541015625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_svd_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1948.3642578125,
+      "iqr": 158.42626953125,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_svd_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1822.509765625,
+      "iqr": 74.64599609375,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_svd_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1703.2060546875,
+      "iqr": 55.80712890625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "session entry excluded",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_svd_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 3641.03125,
+      "iqr": 457.6015625,
+      "status": "ok",
+      "verified": true,
+      "timing_scope": {
+        "outside_timer": [
+          "fixtures and view creation",
+          "backend/runtime construction",
+          "shared session entry/exit",
+          "initialization and warmups",
+          "validation/materialization",
+          "output destruction"
+        ],
+        "timer": [
+          "public extension call",
+          "intrinsic public output allocation; stack output retention enum (no helper heap allocation)",
+          "per-call session entry/exit diagnostic",
+          "default linalg options"
+        ]
+      }
+    },
+    {
+      "case": "nonad_svd_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 3763.58984375,
+      "iqr": 185.1796875,
+      "status": "ok",
+      "verified": true,
       "timing_scope": {
         "outside_timer": [
           "fixtures and view creation",
@@ -2440,8 +2440,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-shared",
       "group": "threads=1",
       "backend": "tenferro-eager-shared",
-      "median": 4246.419921875,
-      "iqr": 307.4951171875,
+      "median": 3583.740234375,
+      "iqr": 259.6845703125,
       "status": "ok",
       "verified": true,
       "timing_scope": {
@@ -2465,8 +2465,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-shared",
       "group": "threads=4",
       "backend": "tenferro-eager-shared",
-      "median": 3792.154296875,
-      "iqr": 182.943359375,
+      "median": 3606.853515625,
+      "iqr": 142.822265625,
       "status": "ok",
       "verified": true,
       "timing_scope": {
@@ -2490,8 +2490,8 @@
       "case": "reduce_sum_f64_concrete-shared_size16_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 770.538330078125,
-      "iqr": 148.0865478515625,
+      "median": 563.944580078125,
+      "iqr": 43.2891845703125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2500,8 +2500,8 @@
       "case": "reduce_sum_f64_concrete-shared_size16_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 788.126708984375,
-      "iqr": 32.063720703125,
+      "median": 560.48583984375,
+      "iqr": 35.89892578125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2510,8 +2510,8 @@
       "case": "reduce_sum_f64_concrete-shared_size256_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 796.529052734375,
-      "iqr": 103.38330078125,
+      "median": 559.722900390625,
+      "iqr": 76.8228759765625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2520,8 +2520,8 @@
       "case": "reduce_sum_f64_concrete-shared_size256_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 797.953369140625,
-      "iqr": 21.580810546875,
+      "median": 586.273193359375,
+      "iqr": 22.7203369140625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2530,8 +2530,8 @@
       "case": "reduce_sum_f64_concrete-shared_size4_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 763.112548828125,
-      "iqr": 240.48876953125,
+      "median": 495.98193359375,
+      "iqr": 22.684814453125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2540,8 +2540,8 @@
       "case": "reduce_sum_f64_concrete-shared_size4_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 767.822265625,
-      "iqr": 22.939208984375,
+      "median": 616.44482421875,
+      "iqr": 55.0333251953125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2550,8 +2550,8 @@
       "case": "solve_f64_concrete-shared_n16_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 2696.736328125,
-      "iqr": 834.39111328125,
+      "median": 2685.34375,
+      "iqr": 217.40673828125,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2560,8 +2560,8 @@
       "case": "solve_f64_concrete-shared_n16_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 2676.025390625,
-      "iqr": 23.3359375,
+      "median": 2722.697265625,
+      "iqr": 109.009765625,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2570,8 +2570,8 @@
       "case": "solve_f64_concrete-shared_n2_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1005.75732421875,
-      "iqr": 103.841064453125,
+      "median": 1039.38818359375,
+      "iqr": 190.91796875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2580,8 +2580,8 @@
       "case": "solve_f64_concrete-shared_n2_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1040.71044921875,
-      "iqr": 8.82958984375,
+      "median": 1047.05810546875,
+      "iqr": 72.520263671875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2590,8 +2590,8 @@
       "case": "solve_f64_concrete-shared_n4_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1070.556640625,
-      "iqr": 65.37890625,
+      "median": 3076.822265625,
+      "iqr": 1090.71875,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
@@ -2600,8 +2600,8 @@
       "case": "solve_f64_concrete-shared_n4_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1128.7431640625,
-      "iqr": 7.548095703125,
+      "median": 1167.48046875,
+      "iqr": 48.71630859375,
       "status": "ok",
       "verified": true,
       "timing_scope": "many_operations_single_interval"
