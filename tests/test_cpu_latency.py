@@ -369,6 +369,10 @@ class CpuLatencyRenderTest(unittest.TestCase):
                                 "at_set_num_threads": [1, 8],
                             },
                             "rounds": 3,
+                            "offline_frequency_check": {
+                                "threshold_khz": 2850000,
+                                "scaling_min_khz": 2000000,
+                            },
                         },
                     },
                     sort_keys=False,
@@ -427,6 +431,14 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertIn("`forward_direct_vs_inference_t1`", report)
             self.assertIn("## Observed CPU MHz after subprocess", report)
             self.assertIn("| 1 | 48 | `[0]` |", report)
+            self.assertIn("Offline active-only check", report)
+            self.assertIn("| 1 | 48 | 0 | 4000.0", report)
+            self.assertEqual(
+                rows[("forward_direct_vs_inference_t1", "tenferro-rs")][
+                    "observed_cpu_mhz_after"
+                ]["active_frequency_check"]["status"],
+                "pass",
+            )
             for threads in (1, 8):
                 self.assertIn(
                     f"Backward breakdown (not an arm), {threads}T: tenferro 3.400 µs/op, "
@@ -552,6 +564,9 @@ class Evo2LatencyCellTest(unittest.TestCase):
             "tenferro_thread_budget",
             "generate_cpu_latency_cases.py --check",
             "--suite cpu/latency",
+            "offline_frequency_check",
+            "scaling_min_freq",
+            "2850000",
         ):
             self.assertIn(token, script)
         self.assertEqual(
