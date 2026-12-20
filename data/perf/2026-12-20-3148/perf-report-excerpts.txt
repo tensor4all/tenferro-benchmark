@@ -1,0 +1,487 @@
+perf report --stdio excerpts for tenferro-rs #3148 at pin 8d22b3dd on evo2 (job 612)
+
+Generated from perf_symbols.txt (--sort symbol) and perf_srcline.txt (--sort srcline),
+both --stdio -g none --no-children --percent-limit 0.01. Long lines are trimmed at 240 chars.
+Kernel IPs are shown as raw addresses by perf (kptr_restrict=1); see the resolved kernel table at the end.
+
+====================================================================================================
+CELL compute_t1
+====================================================================================================
+--- TOP SYMBOLS ---
+    14.14%          1883  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     7.72%          1025  [.] tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<f32, tenferro_tensor_core::rank::DynRank, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>                                               
+     6.94%           924  [.] tenferro_tensor::capability::capability_entry                                                                                                                                                                     
+     6.88%           916  [.] strided_view::injectivity::interleaved_block                                                                                                                                                                      
+     4.05%           539  [.] strided_basic::map_view::map_into_uninit_with_kernel::<f32, tenferro_cpu::analytic::map_unary<f32, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>::{closure#0}, <f32 as tenferro_cpu::analytic::Una
+     3.69%           492  [.] tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<f32, tenferro_tensor_core::rank::DynRank, tinyvec::tinyvec::TinyVec<[usize; 8]>>                                                  
+     3.58%           477  [.] <tinyvec::tinyvec::TinyVec<[usize; 8]> as core::iter::traits::collect::FromIterator<usize>>::from_iter::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<usize>>>                                    
+     3.57%           476  [.] <tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read                                                                                                                           
+     3.39%           452  [.] <strided_view::view::StridedViewMut<core::mem::maybe_uninit::MaybeUninit<f32>>>::from_meta                                                                                                                        
+     2.93%           391  [.] <tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>                                                                                                                              
+     2.43%           324  [.] tenferro_tensor_core::col_major_strides                                                                                                                                                                           
+     2.38%           317  [.] tenferro_cpu::analytic::exp_read_with_pool                                                                                                                                                                        
+     2.18%           290  [.] <tenferro_tensor::types::HostData<f32> as core::ops::drop::Drop>::drop                                                                                                                                            
+     1.88%           250  [.] <tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major                                                                                                                                       
+     1.80%           240  [.] strided_view::view::from_meta::<f32, strided_traits::element_op::Identity>                                                                                                                                        
+     1.72%           229  [.] <&[usize] as tenferro_tensor_core::IntoShapeVec>::into_shape_vec                                                                                                                                                  
+     1.64%           218  [.] <tenferro_tensor::types::TypedTensor<f32>>::from_vec_col_major_with_recycler::<tinyvec::tinyvec::TinyVec<[usize; 8]>>                                                                                             
+     1.52%           202  [.] <tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle                                                                                                 
+     1.49%           198  [.] <tenferro_tensor::types::TypedTensor<num_complex::Complex<f64>>>::physical_layout                                                                                                                                 
+     1.47%           196  [.] <tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::as_uninit_view_mut                                                                                                                           
+
+--- TOP SRCLINES ---
+     3.04%           405  extern/tenferro-rs/crates/tenferro-tensor/src/capability.rs:30
+     2.88%           385  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     2.59%           345  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs:1663
+     2.51%           335  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:2177
+     2.39%           319  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/strided-view-0.18.0/src/view.rs:132
+     2.26%           301  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tinyvec-1.13.3/src/tinyvec.rs:1584
+     2.18%           291  extern/tenferro-rs/crates/tenferro-cpu/src/exec_session.rs:225
+     2.14%           285  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs:0
+     2.01%           268  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:966
+     1.89%           252  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs:3242
+     1.48%           194  extern/tenferro-rs/crates/tenferro-cpu/src/analytic.rs:350
+     1.46%           195  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs:627
+     1.41%           187  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     1.23%           164  src/injectivity.rs:0
+     1.21%           161  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:378
+     1.13%           150  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:0
+     1.08%           144  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:379
+     1.03%           137  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:380
+     0.99%           132  extern/tenferro-rs/crates/tenferro-tensor-core/src/lib.rs:368
+     0.89%           119  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:490
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    0.02%      3  native_read_msr
+    0.02%      2  read_tsc
+    0.02%      2  asm_sysvec_apic_timer_interrupt
+
+====================================================================================================
+CELL compute_t8
+====================================================================================================
+--- TOP SYMBOLS ---
+    10.25%          1902  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     5.74%          1061  [k] 0xffffffff9b200080                                                                                                                                                                                                
+     5.46%          1014  [.] <tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read                                                                                                                           
+     4.72%           876  [.] tenferro_tensor::capability::capability_entry                                                                                                                                                                     
+     4.57%           849  [.] strided_basic::map_view::map_into_uninit_with_kernel::<f32, tenferro_cpu::analytic::map_unary<f32, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>::{closure#0}, <f32 as tenferro_cpu::analytic::Una
+     4.12%           765  [.] strided_view::injectivity::interleaved_block                                                                                                                                                                      
+     3.79%           704  [.] <threadteam::reserve::Team>::try_exec                                                                                                                                                                             
+     3.67%           682  [.] tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<f32, tenferro_tensor_core::rank::DynRank, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>                                               
+     2.79%           518  [.] <tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>                                                                                                                              
+     2.26%           420  [.] tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<f32, tenferro_tensor_core::rank::DynRank, tinyvec::tinyvec::TinyVec<[usize; 8]>>                                                  
+     1.79%           333  [.] <tenferro_cpu::contraction::ExecutionResources>::exec                                                                                                                                                             
+     1.76%           324  [.] <tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::as_uninit_view_mut                                                                                                                           
+     1.55%           288  [.] syscall                                                                                                                                                                                                           
+     1.48%           274  [.] <threadteam::reserve::LeaderGuard as core::ops::drop::Drop>::drop                                                                                                                                                 
+     1.45%           269  [.] <strided_view::view::StridedViewMut<core::mem::maybe_uninit::MaybeUninit<f32>>>::from_meta                                                                                                                        
+     1.45%           269  [.] strided_view::view::from_meta::<f32, strided_traits::element_op::Identity>                                                                                                                                        
+     1.43%           266  [.] tenferro_cpu::analytic::exp_read_with_pool                                                                                                                                                                        
+     1.42%           263  [.] <tenferro_tensor::types::HostData<f32> as core::ops::drop::Drop>::drop                                                                                                                                            
+     1.41%           262  [.] <&[usize] as tenferro_tensor_core::IntoShapeVec>::into_shape_vec                                                                                                                                                  
+     1.40%           260  [.] <fearless_simd::generated::avx512::Avx512 as fearless_simd::generated::simd_trait::Simd>::vectorize::vectorize_avx512::<elem_simd_math::dispatch::f32::exp::{closure#3}, ()>                                      
+
+--- TOP SRCLINES ---
+    14.93%          2839  ??:0
+     2.94%           546  extern/tenferro-rs/crates/tenferro-cpu/src/exec_session.rs:225
+     2.10%           389  extern/tenferro-rs/crates/tenferro-tensor/src/capability.rs:30
+     1.77%           329  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs:1663
+     1.62%           301  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     1.37%           254  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:2177
+     1.29%           239  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs:300
+     1.21%           225  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:966
+     1.17%           218  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs:3242
+     1.10%           204  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs:627
+     1.08%           200  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/mem/manually_drop.rs:181
+     1.06%           196  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/thread/local.rs:462
+     1.05%           195  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     0.88%           164  src/reserve.rs:42
+     0.82%           152  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:489
+     0.81%           151  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs:0
+     0.78%           144  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:0
+     0.77%           143  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:497
+     0.70%           130  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:498
+     0.65%           120  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/strided-basic-0.18.0/src/kernel.rs:834
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    5.75%   1063  entry_SYSCALL_64
+    1.31%    242  do_syscall_64
+    1.07%    200  entry_SYSRETQ_unsafe_stack
+    0.90%    162  __futex_hash
+    0.76%    140  get_futex_key
+    0.70%    126  futex_hash
+    0.66%    118  futex_wake
+    0.53%     94  entry_SYSCALL_64_after_hwframe
+    0.52%     96  do_futex
+    0.44%     78  __x64_sys_futex
+    0.43%     79  arch_exit_to_user_mode_prepare.isra.0
+    0.35%     64  futex_private_hash_put
+    0.23%     41  futex_ref_get
+    0.17%     30  x64_sys_call
+    0.15%     30  __rcu_read_unlock
+
+====================================================================================================
+CELL untracked_t1
+====================================================================================================
+--- TOP SYMBOLS ---
+     9.92%          1161  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     4.86%           569  [.] _int_free                                                                                                                                                                                                         
+     3.55%           416  [.] <tenferro_ad::eager::EagerTensor>::nary_op_in_session                                                                                                                                                             
+     3.43%           400  [.] tenferro_tensor::capability::capability_entry                                                                                                                                                                     
+     3.26%           381  [.] strided_view::injectivity::interleaved_block                                                                                                                                                                      
+     3.15%           369  [.] <tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major                                                                                                                                       
+     3.02%           354  [.] tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<f32, tenferro_tensor_core::rank::DynRank, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>                                               
+     2.96%           347  [.] strided_basic::map_view::map_into_uninit_with_kernel::<f32, tenferro_cpu::analytic::map_unary<f32, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>::{closure#0}, <f32 as tenferro_cpu::analytic::Una
+     2.55%           299  [.] <tenferro_tensor::types::TypedTensor<num_complex::Complex<f64>>>::physical_layout                                                                                                                                 
+     2.47%           289  [.] <tenferro_runtime::checkpoint::RetainedValue>::is_owner_layout                                                                                                                                                    
+     2.36%           276  [.] malloc                                                                                                                                                                                                            
+     2.34%           274  [.] tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<f32, tenferro_tensor_core::rank::DynRank, tinyvec::tinyvec::TinyVec<[usize; 8]>>                                                  
+     2.20%           257  [.] cfree@GLIBC_2.2.5                                                                                                                                                                                                 
+     2.13%           249  [.] <tenferro_runtime::checkpoint::RetainedValue>::from_owned_tensor                                                                                                                                                  
+     2.04%           239  [.] <tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read                                                                                                                           
+     2.00%           234  [.] <tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>                                                                                                                              
+     1.98%           232  [.] <tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle                                                                                                 
+     1.87%           219  [.] <tenferro_runtime::checkpoint::RetainedValue>::tensor_read                                                                                                                                                        
+     1.61%           186  [.] tenferro_ad::eager::ops::single_session_output                                                                                                                                                                    
+     1.60%           187  [.] tenferro_cpu_basic::typed_view_from_view::<f32, tenferro_tensor_core::rank::DynRank>                                                                                                                              
+
+--- TOP SRCLINES ---
+     3.55%           415  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     2.39%           279  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     1.73%           201  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs:1663
+     1.56%           182  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:1490
+     1.54%           180  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:2177
+     1.53%           179  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:966
+     1.37%           160  extern/tenferro-rs/crates/tenferro-tensor/src/capability.rs:30
+     1.33%           156  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:205
+     1.24%           145  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tinyvec-1.13.3/src/tinyvec.rs:565
+     1.12%           131  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:0
+     1.10%           128  ./malloc/malloc.c:4658
+     1.09%           128  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs:3242
+     0.98%           115  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tinyvec-1.13.3/src/tinyvec.rs:132
+     0.96%           112  extern/tenferro-rs/crates/tenferro-cpu/src/exec_session.rs:225
+     0.88%           103  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:447
+     0.88%           103  ./malloc/malloc.c:4547
+     0.87%           102  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/cmp.rs:154
+     0.84%            98  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tinyvec-1.13.3/src/tinyvec.rs:1584
+     0.81%            95  ./malloc/malloc.c:3354
+     0.79%            92  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs:300
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    0.04%      5  read_tsc
+    0.03%      4  native_read_msr
+
+====================================================================================================
+CELL untracked_t8
+====================================================================================================
+--- TOP SYMBOLS ---
+    10.42%          1515  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     4.16%           606  [.] _int_free                                                                                                                                                                                                         
+     3.22%           468  [k] 0xffffffff9b200080                                                                                                                                                                                                
+     3.15%           457  [.] strided_basic::map_view::map_into_uninit_with_kernel::<f32, tenferro_cpu::analytic::map_unary<f32, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>::{closure#0}, <f32 as tenferro_cpu::analytic::Una
+     2.67%           389  [.] <tenferro_ad::eager::EagerTensor>::nary_op_in_session                                                                                                                                                             
+     2.62%           381  [.] strided_view::injectivity::interleaved_block                                                                                                                                                                      
+     2.59%           377  [.] tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<f32, tenferro_tensor_core::rank::DynRank, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>                                               
+     2.41%           351  [.] tenferro_tensor::capability::capability_entry                                                                                                                                                                     
+     2.29%           333  [.] <tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major                                                                                                                                       
+     2.15%           313  [.] <tenferro_tensor::types::TypedTensor<num_complex::Complex<f64>>>::physical_layout                                                                                                                                 
+     2.00%           291  [.] <threadteam::reserve::Team>::try_exec                                                                                                                                                                             
+     1.98%           288  [.] <tenferro_runtime::checkpoint::RetainedValue>::is_owner_layout                                                                                                                                                    
+     1.93%           280  [.] <tenferro_cpu::engine::CpuEngine as tenferro_tensor::backend::TensorAnalytic>::exp_read                                                                                                                           
+     1.92%           279  [.] cfree@GLIBC_2.2.5                                                                                                                                                                                                 
+     1.78%           258  [.] <tenferro_cpu_basic::pooled_uninit_output::PooledUninitOutput<f32>>::new::<&[usize]>                                                                                                                              
+     1.74%           246  [.] malloc                                                                                                                                                                                                            
+     1.58%           230  [.] <tenferro_runtime::checkpoint::RetainedValue>::tensor_read                                                                                                                                                        
+     1.51%           219  [.] tenferro_tensor::types::typed::construct::try_typed_tensor_from_vec_col_major::<f32, tenferro_tensor_core::rank::DynRank, tinyvec::tinyvec::TinyVec<[usize; 8]>>                                                  
+     1.38%           200  [.] <tenferro_runtime::checkpoint::RetainedValue>::from_owned_tensor                                                                                                                                                  
+     1.36%           198  [.] tenferro_ad::eager_exec::exec_standard_op_on_tensor_reads_in_session                                                                                                                                              
+
+--- TOP SRCLINES ---
+     9.75%          1500  ??:0
+     2.49%           360  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     2.04%           296  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     1.45%           211  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:2177
+     1.36%           198  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:1490
+     1.31%           191  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs:1663
+     1.00%           146  extern/tenferro-rs/crates/tenferro-tensor/src/capability.rs:30
+     0.90%           131  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tinyvec-1.13.3/src/tinyvec.rs:565
+     0.87%           127  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:205
+     0.85%           124  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:0
+     0.85%           124  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/num/uint_macros.rs:3242
+     0.84%           122  /home/shinaoka/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tinyvec-1.13.3/src/tinyvec.rs:132
+     0.83%           122  ./malloc/malloc.c:4658
+     0.83%           121  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/iter/adapters/zip.rs:300
+     0.81%           118  extern/tenferro-rs/crates/tenferro-cpu/src/exec_session.rs:225
+     0.80%           117  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:966
+     0.73%           106  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/cmp.rs:154
+     0.67%            97  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:489
+     0.65%            95  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:158
+     0.65%            94  ./malloc/malloc.c:4547
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    3.23%    470  entry_SYSCALL_64
+    0.67%    103  futex_wake
+    0.61%     89  entry_SYSRETQ_unsafe_stack
+    0.59%     92  do_syscall_64
+    0.50%     81  futex_hash
+    0.44%     63  futex_private_hash_put
+    0.39%     62  get_futex_key
+    0.37%     65  __futex_hash
+    0.24%     35  arch_exit_to_user_mode_prepare.isra.0
+    0.14%     26  entry_SYSCALL_64_after_hwframe
+    0.13%     20  futex_ref_get
+    0.12%     23  __x64_sys_futex
+    0.10%     17  do_futex
+    0.08%     14  __rcu_read_unlock
+    0.06%     20  __rcu_read_lock
+
+====================================================================================================
+CELL tracked_fwd_t1
+====================================================================================================
+--- TOP SYMBOLS ---
+    11.45%          2734  [.] malloc_consolidate                                                                                                                                                                                                
+     7.60%          1751  [.] _int_malloc                                                                                                                                                                                                       
+     6.50%          1480  [.] <tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle                                                                                                 
+     5.61%          1279  [.] _int_free                                                                                                                                                                                                         
+     5.11%          1196  [.] unlink_chunk.isra.0                                                                                                                                                                                               
+     5.11%          1167  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     3.75%           856  [.] core::ptr::drop_glue::<tenferro_ad::eager::residuals::ResidualNode>                                                                                                                                               
+     2.95%           672  [.] cfree@GLIBC_2.2.5                                                                                                                                                                                                 
+     2.81%           642  [.] tenferro_tensor_core::col_major_strides                                                                                                                                                                           
+     2.52%           575  [.] malloc                                                                                                                                                                                                            
+     2.29%           524  [.] <tenferro_ad::eager::EagerTensor>::from_parts                                                                                                                                                                     
+     2.00%           457  [.] tenferro_ad::eager::record_eager_outputs_inner                                                                                                                                                                    
+     1.85%           422  [.] <tenferro_ad::eager::EagerTensor>::new_result_with_semantic                                                                                                                                                       
+     1.50%           343  [.] <tenferro_ad::eager::EagerTensor>::nary_op_in_session                                                                                                                                                             
+     1.50%           342  [.] tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<f32, tenferro_tensor_core::rank::DynRank, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>                                               
+     1.37%           314  [.] <alloc::sync::Arc<tenferro_ad::eager::residuals::ResidualNode>>::drop_slow                                                                                                                                        
+     1.35%           308  [.] core::ptr::drop_glue::<alloc::boxed::Box<[tenferro_ad::eager::semantic::SemanticValue]>>                                                                                                                          
+     1.26%           288  [.] _int_free_merge_chunk                                                                                                                                                                                             
+     1.10%           252  [.] tenferro_tensor::capability::capability_entry                                                                                                                                                                     
+     1.09%           249  [.] <tenferro_ad::eager::EagerRuntime>::register_tracked_value                                                                                                                                                        
+
+--- TOP SRCLINES ---
+     3.57%           813  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     2.56%           585  extern/tenferro-rs/crates/tenferro-tensor-core/src/lib.rs:357
+     1.61%           368  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:2986
+     1.60%           371  ??:0
+     1.59%           362  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs:1516
+     1.48%           337  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:205
+     1.20%           287  ./malloc/malloc.c:4855
+     1.11%           252  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs:0
+     1.09%           255  ./malloc/malloc.c:1610
+     1.03%           236  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:2240
+     1.02%           242  ./malloc/malloc.c:4876
+     0.97%           234  ./malloc/malloc.c:4850
+     0.89%           208  ./malloc/malloc.c:4868
+     0.88%           205  ./malloc/malloc.c:1608
+     0.88%           201  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:3030
+     0.80%           183  extern/tenferro-rs/crates/tenferro-ad/src/eager.rs:5200
+     0.77%           175  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     0.74%           176  ./malloc/malloc.c:4889
+     0.74%           169  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:0
+     0.71%           165  ./malloc/malloc.c:4221
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    0.11%     25  kernel_init_pages
+    0.09%     21  asm_exc_page_fault
+    0.09%     20  pte_offset_map_lock
+    0.09%     20  native_irq_return_iret
+    0.03%      7  __mod_zone_page_state
+    0.02%      4  read_tsc
+    0.02%      4  lru_add
+    0.02%      6  __pte_offset_map
+    0.01%      3  exc_page_fault
+    0.01%      3  lock_vma_under_rcu
+    0.01%      3  mas_walk
+
+====================================================================================================
+CELL tracked_fwd_t8
+====================================================================================================
+--- TOP SYMBOLS ---
+    10.27%          2706  [.] malloc_consolidate                                                                                                                                                                                                
+     8.16%          2074  [.] _int_malloc                                                                                                                                                                                                       
+     6.10%          1538  [.] <tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle                                                                                                 
+     5.07%          1312  [.] unlink_chunk.isra.0                                                                                                                                                                                               
+     4.77%          1203  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     4.61%          1161  [.] _int_free                                                                                                                                                                                                         
+     3.60%           906  [k] 0xffffffff9b200080                                                                                                                                                                                                
+     3.55%           895  [.] cfree@GLIBC_2.2.5                                                                                                                                                                                                 
+     3.31%           836  [.] core::ptr::drop_glue::<tenferro_ad::eager::residuals::ResidualNode>                                                                                                                                               
+     2.54%           638  [.] malloc                                                                                                                                                                                                            
+     2.00%           502  [.] <tenferro_ad::eager::EagerTensor>::new_result_with_semantic                                                                                                                                                       
+     1.99%           503  [.] tenferro_ad::eager::record_eager_outputs_inner                                                                                                                                                                    
+     1.54%           387  [.] <tenferro_ad::eager::EagerTensor>::from_parts                                                                                                                                                                     
+     1.43%           359  [.] <hashbrown::map::HashMap<computegraph::types::ValueKey<tenferro_ops::std_tensor_op::StdTensorOp>, tenferro_ad::eager::ValueRegistryEntry, core::hash::BuildHasherDefault<tenferro_ad::eager::FingerprintHasher>>>:
+     1.39%           349  [.] <alloc::sync::Arc<tenferro_ad::eager::residuals::ResidualNode>>::drop_slow                                                                                                                                        
+     1.36%           342  [.] _int_free_merge_chunk                                                                                                                                                                                             
+     1.34%           337  [.] tenferro_cpu::analytic::typed_unary_view_tensor_with_pool::<f32, tenferro_tensor_core::rank::DynRank, <f32 as tenferro_cpu::analytic::UnaryAnalyticElem>::exp_elem>                                               
+     1.29%           325  [.] <threadteam::reserve::Team>::try_exec                                                                                                                                                                             
+     1.19%           301  [.] <tenferro_ad::eager::EagerRuntime>::register_tracked_value                                                                                                                                                        
+     1.10%           277  [.] <tenferro_ad::eager::EagerTensor>::nary_op_in_session                                                                                                                                                             
+
+--- TOP SRCLINES ---
+     6.53%          1706  ??:0
+     3.12%           786  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     1.81%           456  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs:1516
+     1.77%           445  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/boxed.rs:305
+     1.37%           345  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:2986
+     1.30%           328  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs:0
+     1.27%           336  ./malloc/malloc.c:4855
+     1.03%           259  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:205
+     1.00%           258  ./malloc/malloc.c:1610
+     0.96%           241  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:3030
+     0.91%           239  ./malloc/malloc.c:4876
+     0.91%           229  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:2240
+     0.90%           227  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     0.90%           228  ./malloc/malloc.c:3359
+     0.81%           210  ./malloc/malloc.c:1608
+     0.78%           203  ./malloc/malloc.c:4868
+     0.78%           196  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:158
+     0.77%           199  ./malloc/malloc.c:1613
+     0.76%           204  ./malloc/malloc.c:4850
+     0.75%           198  ./malloc/malloc.c:4889
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    3.60%    906  entry_SYSCALL_64
+    0.18%     45  entry_SYSRETQ_unsafe_stack
+    0.11%     27  do_syscall_64
+    0.08%     21  futex_hash
+    0.06%     16  kernel_init_pages
+    0.06%     16  native_irq_return_iret
+    0.06%     15  asm_exc_page_fault
+    0.06%     14  pte_offset_map_lock
+    0.04%     10  __mod_zone_page_state
+    0.03%      7  entry_SYSCALL_64_after_hwframe
+    0.02%      6  arch_exit_to_user_mode_prepare.isra.0
+    0.02%      6  lru_add
+    0.02%      5  read_tsc
+    0.02%      6  native_read_msr
+    0.02%      4  sync_regs
+
+====================================================================================================
+CELL tracked_bwd_t1
+====================================================================================================
+--- TOP SYMBOLS ---
+     8.38%          1687  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     7.06%          1451  [.] malloc_consolidate                                                                                                                                                                                                
+     6.72%          1366  [.] _int_malloc                                                                                                                                                                                                       
+     4.34%           874  [.] _int_free                                                                                                                                                                                                         
+     3.94%           810  [.] unlink_chunk.isra.0                                                                                                                                                                                               
+     3.64%           731  [.] <tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle                                                                                                 
+     2.40%           482  [.] tenferro_ad::eager::variants::backward_by_variants                                                                                                                                                                
+     1.87%           376  [.] <tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major                                                                                                                                       
+     1.84%           371  [.] cfree@GLIBC_2.2.5                                                                                                                                                                                                 
+     1.74%           351  [.] core::ptr::drop_glue::<tenferro_ad::eager::residuals::ResidualNode>                                                                                                                                               
+     1.72%           346  [.] tenferro_tensor_core::col_major_strides                                                                                                                                                                           
+     1.66%           334  [.] malloc                                                                                                                                                                                                            
+     1.45%           292  [.] tenferro_runtime::runtime::machinery::execution::collect_outputs                                                                                                                                                  
+     1.37%           276  [.] <tenferro_tensor::types::TypedTensor<num_complex::Complex<f64>>>::physical_layout                                                                                                                                 
+     1.28%           257  [.] <alloc::raw_vec::RawVecInner>::try_allocate_in                                                                                                                                                                    
+     1.18%           237  [.] <tenferro_runtime::runtime::contract::signature::InputSignature>::matches_reads                                                                                                                                   
+     1.06%           213  [.] tenferro_ad::eager::record_eager_outputs_inner                                                                                                                                                                    
+     1.02%           205  [.] <tenferro_tensor::types::TypedTensor<f32>>::backend_family                                                                                                                                                        
+     0.95%           192  [.] _int_free_merge_chunk                                                                                                                                                                                             
+     0.95%           190  [.] tenferro_cpu::light_kernel::exec_binary_zip::<f32, tenferro_cpu::light_kernel::MulF32>                                                                                                                            
+
+--- TOP SRCLINES ---
+     2.98%           598  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     1.44%           289  extern/tenferro-rs/crates/tenferro-tensor-core/src/lib.rs:357
+     1.23%           248  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:205
+     0.98%           202  ??:0
+     0.97%           194  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:1966
+     0.97%           194  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     0.92%           185  extern/tenferro-rs/crates/tenferro-runtime/src/runtime/machinery/execution.rs:1210
+     0.87%           176  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs:1516
+     0.78%           157  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:2177
+     0.76%           150  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:0
+     0.74%           151  ./malloc/malloc.c:4855
+     0.72%           144  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:490
+     0.71%           145  ./malloc/malloc.c:1610
+     0.70%           142  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:2986
+     0.70%           141  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs:2142
+     0.70%           144  ./malloc/malloc.c:1608
+     0.69%           139  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs:0
+     0.69%           142  ./malloc/malloc.c:4876
+     0.67%           139  ./malloc/malloc.c:4221
+     0.67%           134  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:489
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    0.08%     16  native_irq_return_iret
+    0.05%      9  kernel_init_pages
+    0.05%     10  __mod_zone_page_state
+    0.03%      7  asm_exc_page_fault
+    0.02%      4  __pte_offset_map
+    0.01%      3  error_entry
+    0.01%      3  read_tsc
+    0.01%      2  lru_add
+    0.01%      2  __rcu_read_unlock
+    0.01%      2  __handle_mm_fault
+    0.01%      2  pte_offset_map_lock
+    0.01%      2  __rcu_read_lock
+    0.01%      2  native_read_msr
+
+====================================================================================================
+CELL tracked_bwd_t8
+====================================================================================================
+--- TOP SYMBOLS ---
+     8.80%          1978  [.] __memmove_avx512_unaligned_erms                                                                                                                                                                                   
+     6.48%          1474  [.] _int_malloc                                                                                                                                                                                                       
+     6.36%          1464  [.] malloc_consolidate                                                                                                                                                                                                
+     3.75%           844  [.] _int_free                                                                                                                                                                                                         
+     3.46%           800  [.] unlink_chunk.isra.0                                                                                                                                                                                               
+     3.01%           673  [.] tenferro_ad::eager::variants::backward_by_variants                                                                                                                                                                
+     2.94%           659  [.] <tenferro_cpu_basic::buffer_pool::SharedPool as tenferro_tensor::storage::root::HostBufferRecycler<f32>>::recycle                                                                                                 
+     2.69%           596  [k] 0xffffffff9b200080                                                                                                                                                                                                
+     2.01%           452  [.] cfree@GLIBC_2.2.5                                                                                                                                                                                                 
+     1.84%           414  [.] <tenferro_tensor_core::layout::TensorLayout>::from_stored_compact_col_major                                                                                                                                       
+     1.84%           410  [.] malloc                                                                                                                                                                                                            
+     1.77%           398  [.] core::ptr::drop_glue::<tenferro_ad::eager::residuals::ResidualNode>                                                                                                                                               
+     1.28%           287  [.] <tenferro_tensor::types::TypedTensor<num_complex::Complex<f64>>>::physical_layout                                                                                                                                 
+     1.22%           275  [.] tenferro_cpu::light_kernel::exec_binary_zip::<f32, tenferro_cpu::light_kernel::MulF32>                                                                                                                            
+     1.20%           271  [.] <hashbrown::map::HashMap<computegraph::types::ValueKey<tenferro_ops::std_tensor_op::StdTensorOp>, tenferro_ad::eager::ValueRegistryEntry, core::hash::BuildHasherDefault<tenferro_ad::eager::FingerprintHasher>>>:
+     1.14%           256  [.] _int_free_merge_chunk                                                                                                                                                                                             
+     1.06%           238  [.] tenferro_runtime::runtime::machinery::execution::collect_outputs                                                                                                                                                  
+     0.96%           215  [.] tenferro_ad::eager::record_eager_outputs_inner                                                                                                                                                                    
+     0.94%           211  [.] <threadteam::reserve::Team>::try_exec                                                                                                                                                                             
+     0.88%           197  [.] <tenferro_tensor::types::TypedTensor<f32>>::backend_family                                                                                                                                                        
+
+--- TOP SRCLINES ---
+     5.64%          1342  ??:0
+     2.68%           603  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:848
+     1.02%           228  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:205
+     0.86%           193  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:0
+     0.84%           188  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/raw_vec/mod.rs:453
+     0.82%           184  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/mod.rs:1966
+     0.81%           182  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:2177
+     0.80%           179  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs:1516
+     0.78%           174  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/sync.rs:2986
+     0.72%           166  ./malloc/malloc.c:1610
+     0.71%           164  ./malloc/malloc.c:1608
+     0.70%           160  ./malloc/malloc.c:4855
+     0.68%           154  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/slice/iter/macros.rs:0
+     0.68%           153  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:489
+     0.68%           153  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/alloc.rs:158
+     0.65%           145  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:491
+     0.63%           141  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/intrinsics/mod.rs:2142
+     0.63%           141  ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:490
+     0.62%           140  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/collections/btree/map.rs:0
+     0.61%           136  /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ptr/non_null.rs:1663
+
+--- RESOLVED KERNEL SYMBOLS (kallsyms recovered from matching Ubuntu vmlinux; KASLR slide 0x1a200000) ---
+    2.69%    596  entry_SYSCALL_64
+    0.31%     70  entry_SYSRETQ_unsafe_stack
+    0.12%     28  do_syscall_64
+    0.07%     16  futex_private_hash_put
+    0.07%     19  futex_wake
+    0.05%     12  asm_exc_page_fault
+    0.05%     11  kernel_init_pages
+    0.04%      9  arch_exit_to_user_mode_prepare.isra.0
+    0.04%     10  __x64_sys_futex
+    0.03%      7  futex_hash
+    0.03%      9  __futex_hash
+    0.02%      5  pte_offset_map_lock
+    0.02%      5  native_read_msr
+    0.02%      6  do_futex
+    0.02%      6  get_futex_key
+

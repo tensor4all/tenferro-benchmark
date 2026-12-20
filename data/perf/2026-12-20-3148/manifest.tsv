@@ -1,0 +1,12 @@
+benchmark_repo_head	f3abfa168c47e0edc53be0a55bf14de92ec7c1f5
+tenferro_ref	8d22b3ddcbfd4384f4e1c2d84814debf56629024
+job_id	612
+partition	perf
+cell	compute_t1	job	612	arm	forward_direct_vs_inference	threads	1	state	DONE
+cell	compute_t8	job	612	arm	forward_direct_vs_inference	threads	8	state	DONE
+cell	untracked_t1	job	612	arm	forward_eager_untracked	threads	1	state	DONE
+cell	untracked_t8	job	612	arm	forward_eager_untracked	threads	8	state	DONE
+cell	tracked_fwd_t1	job	612	arm	forward_eager_tracked	threads	1	state	DONE
+cell	tracked_fwd_t8	job	612	arm	forward_eager_tracked	threads	8	state	DONE
+cell	tracked_bwd_t1	job	612	arm	forward_backward_eager_tracked	threads	1	state	DONE
+cell	tracked_bwd_t8	job	612	arm	forward_backward_eager_tracked	threads	8	state	DONE
