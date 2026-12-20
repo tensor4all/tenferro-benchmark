@@ -1,8 +1,8 @@
-# evo2 perf attribution of tenferro-rs #3148 at pin 8d22b3dd
+# evo2 perf attribution of tenferro-rs 8d22b3ddcbfd4384f4e1c2d84814debf56629024 (#3148)
 
 ## Provenance and method
 
-- **tenferro-rs:** `8d22b3ddcbfd4384f4e1c2d84814debf56629024` (the evo2 pin in #3082/#3148).
+- **tenferro-rs:** `8d22b3ddcbfd4384f4e1c2d84814debf56629024` (the evo2 pin in #3082/#3148; 202 commits behind `main` at measurement time, so it does not contain `main`). Chosen because #3082/#3148 quote the evo2 table at this pin, and this run reproduces that table at the same revision.
 - **Harness:** `tenferro-benchmark` `f3abfa168c47e0edc53be0a55bf14de92ec7c1f5`, binary `perf_issue_case` (the `latency_exp_chain` case, `src/bin/perf_issue_case/latency_exp_chain.rs`). `pins/tenferro-rs.rev` was set to `8d22b3dd` and `Cargo.lock` was re-resolved for that pin (`cpueinsum 0.19.0`, `threadteam 0.6.1`, `strided-* 0.18.0`, `tcontract 0.21.0`). `src/bin/perf_issue_case*` is identical between `f3abfa16` and current `main`.
 - **Build:** `cargo build --release --no-default-features --features native --bin perf_issue_case`, `CARGO_BUILD_JOBS=4`, `RUSTFLAGS=-C force-frame-pointers=yes`, `CARGO_PROFILE_RELEASE_DEBUG=2`, `CARGO_PROFILE_RELEASE_STRIP=false`. The binary carries the global `CountingAllocator` (wraps `System`; counting off during timing) as in the #3082 audit.
 - **Job:** one Slurm job, **job 612**, partition **perf**, `--exclusive`, 16 CPUs, 29000M, 30 min limit, wall time **00:11:14** (build 4m47s; all 8 cells ran sequentially in the same allocation). `sbatch --test-only` passed before submission.
@@ -31,11 +31,16 @@ Derived gaps on `8d22b3dd`:
 - **untracked − compute-only, 8T:** 1.305 − 0.824 = **0.481 µs**.
 - **untracked 8T − 1T:** 1.305 − 1.025 = **0.280 µs**.
 - **tracked-forward − untracked, 1T:** 1.498 − 1.025 = **0.473 µs** (issue table: 0.59 µs).
-- **tracked-forward 8T − 1T:** 1.841 − 1.498 = **0.342 µs**.
+- **tracked-forward 8T − 1T:** 1.841 − 1.498 = **0.343 µs**.
 
 The two headline gaps reproduce at `8d22b3dd` (0.462 vs 0.47 µs; 0.261 vs 0.28 µs). The earlier report `docs/perf-3148-evo2-attribution.md` ran at `52861eea` (5 days newer, including the eager overhead/allocation changes merged after `8d22b3dd`) and saw only 0.211 µs and 0.018 µs there.
 
 ## Top symbols (self-sample shares)
+
+Shares in the top-symbol tables below and in the gap-attribution share columns are from
+`perf_symbol_srcline.txt` (`perf report --sort symbol,srcline`, aggregated by symbol), not the
+`--sort symbol` excerpts in `perf-report-excerpts.txt`; the two reports differ for a few inlined
+symbols.
 
 ### `compute_t1` (compute-only 1T, 13323 samples)
 

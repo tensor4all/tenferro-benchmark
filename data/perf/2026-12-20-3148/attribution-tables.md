@@ -1,3 +1,10 @@
+# evo2 perf attribution tables (tenferro-rs 8d22b3ddcbfd4384f4e1c2d84814debf56629024)
+
+Provenance: Slurm job 612 on host evo2, run directory `~/work/p161-3148/`, tenferro-rs pin
+`8d22b3ddcbfd4384f4e1c2d84814debf56629024`, harness revision
+`f3abfa168c47e0edc53be0a55bf14de92ec7c1f5`. See `README.md` for the job 612 record, method and
+measurement rows.
+
 ## Measurement rows
 
 | cell | arm | threads | µs/op median [min–max] | N=10 ns/chain | N=100 ns/chain | perf samples | cell wall |
@@ -13,6 +20,10 @@
 
 ## Top symbols per cell
 
+Shares in the top-symbol tables and in the gap-attribution share columns are from
+`perf_symbol_srcline.txt` (`perf report --sort symbol,srcline`, aggregated by symbol), not the
+`--sort symbol` excerpts in `perf-report-excerpts.txt`; the two reports differ for a few inlined
+symbols.
 
 ### `compute_t1` (compute-only 1T, 13323 samples)
 
@@ -670,7 +681,7 @@ Top negative function offsets:
 | -0.0180 | 1.15% | 3.44% | `<tenferro_tensor::types::TypedTensor<num_complex::Complex<f64>>>::physical_layout` | `cargo/tinyvec-1.13.3/src/arrayvec.rs:118` |
 | -0.0157 | 0.23% | 1.87% | `<tenferro_runtime::checkpoint::RetainedValue>::tensor_read` | `rustc/library/core/src/result.rs:1490` |
 
-### tracked-forward 8T − 1T: `tracked_fwd_t8` 1.841 − `tracked_fwd_t1` 1.498 = 0.342 µs
+### tracked-forward 8T − 1T: `tracked_fwd_t8` 1.841 − `tracked_fwd_t1` 1.498 = 0.343 µs
 
 Parsed decomposition: positive 0.414 µs, negative -0.093 µs, net 0.322 µs.
 
