@@ -77,7 +77,7 @@ import json, os, sys
 threads = [int(value) for value in sys.argv[1:]]
 zip_path = os.environ.get("LIBTORCH_CPU_ZIP") or None
 version = os.environ.get("LIBTORCH_VERSION") or None
-print(json.dumps({
+collection = {
     "libtorch": {
         "zip": zip_path,
         "version": version,
@@ -93,7 +93,26 @@ print(json.dumps({
     "libtorch_reference_arm": "tenferro-benchmark#548",
     "case_issue": "tenferro-benchmark#614",
     "tenferro_issues": ["#2775", "#3082"],
-}, sort_keys=True))
+}
+if os.environ.get("BENCHMARK_TARGET_PROFILE") == "evo2-zen5-16c":
+    scaling_min = set()
+    for cpu in sorted(os.sched_getaffinity(0)):
+        path = f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_min_freq"
+        try:
+            with open(path) as handle:
+                scaling_min.add(int(handle.read().strip()))
+        except OSError as error:
+            raise SystemExit(f"ERROR: cannot read {path}: {error}")
+    if len(scaling_min) != 1:
+        raise SystemExit(
+            f"ERROR: inconsistent scaling_min_freq across allocated CPUs: {sorted(scaling_min)}"
+        )
+    # evo2 measurement policy: active readings below 95% of the 3 GHz cap fail.
+    collection["offline_frequency_check"] = {
+        "threshold_khz": 2850000,
+        "scaling_min_khz": scaling_min.pop(),
+    }
+print(json.dumps(collection, sort_keys=True))
 PY
 )"
 for threads in "${THREAD_COUNTS[@]}"; do

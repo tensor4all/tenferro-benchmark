@@ -1,0 +1,31 @@
+hostname: EVO-X2
+platform: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+cpu_model: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+logical_cpus: 16
+affinity:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+boot_id: 6664c5f0-1b7b-4499-b340-62e702004da3
+scaling_governors:
+- performance
+scaling_drivers:
+- amd-pstate-epp
+boost: disabled
+boost_source: /sys/devices/system/cpu/cpufreq/boost
+cpuinfo_min_khz: '625000'
+cpuinfo_max_khz: '3000000'
+loadavg: 0.11 0.97 0.98 1/456 2412082
