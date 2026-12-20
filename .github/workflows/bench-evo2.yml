@@ -1,0 +1,30 @@
+name: bench-evo2
+
+'on':
+  workflow_dispatch:
+
+permissions: {contents: read}
+concurrency: {group: bench-evo2, cancel-in-progress: false}
+
+jobs:
+  smoke:
+    runs-on: [self-hosted, evo, bench-submit]
+    timeout-minutes: 360
+    steps:
+      - name: Submit smoke benchmark and wait
+        shell: bash
+        run: |
+          ssh -i ~/.ssh/id_ed25519_ci_evo2 -o IdentitiesOnly=yes -o BatchMode=yes \
+            shinaoka@192.168.100.22 submit tenferro-benchmark "$GITHUB_SHA" smoke "$GITHUB_RUN_ID" 05:00:00 \
+            2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Fetch results
+        shell: bash
+        run: |
+          mkdir -p results
+          ssh -i ~/.ssh/id_ed25519_ci_evo2 -o IdentitiesOnly=yes -o BatchMode=yes \
+            shinaoka@192.168.100.22 fetch tenferro-benchmark "$GITHUB_RUN_ID" | tar -xz -C results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-evo2
+          path: results/
+          retention-days: 30
