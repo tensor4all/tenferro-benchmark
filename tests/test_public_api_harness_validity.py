@@ -378,11 +378,21 @@ class PlausibilityReportTests(unittest.TestCase):
         )
         report = ROOT / "result" / "mac-cpu" / "cpu" / "public_api.md"
         workloads: set[tuple[str, str, str, str]] = set()
+        required_columns = ("suite", "benchmark", "dtype", "threads", "shape")
+        columns: dict[str, int] = {}
         for line in report.read_text().splitlines():
-            if not line.startswith("| cpu/"):
+            if not line.startswith(("| suite |", "| cpu/")):
                 continue
             fields = [field.strip() for field in line.strip("|").split("|")]
-            suite, benchmark, dtype, _threads, shape = fields[:5]
+            if line.startswith("| suite |"):
+                columns = {name: index for index, name in enumerate(fields)}
+                missing = set(required_columns) - columns.keys()
+                self.assertFalse(missing, f"Missing report columns: {sorted(missing)}")
+                continue
+            self.assertTrue(columns, "CPU row appears before the report header")
+            suite, benchmark, dtype, _threads, shape = (
+                fields[columns[name]] for name in required_columns
+            )
             workloads.add((suite, benchmark.strip("`"), dtype, shape.strip("`")))
 
         unmodeled = []
