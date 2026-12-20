@@ -26,6 +26,7 @@ printf 'build_seconds=%s\n' "$((SECONDS - started))" > "$out/build.txt"
 # Snapshot the mean of the CPU frequencies reported by Linux before the cell.
 mhz=$(LC_ALL=C awk -F: '/^cpu MHz/ {sum += $2; n++} END {if (n) printf "%.1f", sum/n; else print "NA"}' /proc/cpuinfo)
 prefix="$TENFERRO_RS_REV,$(hostname),$(nproc),$mhz"
-printf 'revision,host,nproc,mhz,shape,threads,rep,time_ms\n' > "$work/smoke.csv"
-"$CARGO_TARGET_DIR/release/examples/evo2_smoke" "$prefix" >> "$work/smoke.csv"
+# Stage the CSV only after all measured outputs have passed validation.
+rows=$("$CARGO_TARGET_DIR/release/examples/evo2_smoke" "$prefix")
+printf '%s\n' 'revision,host,nproc,mhz,shape,threads,rep,time_ms' "$rows" > "$work/smoke.csv"
 mv "$work/smoke.csv" "$out/smoke.csv"

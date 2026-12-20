@@ -26,7 +26,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let start = Instant::now();
         let product = matmul()?;
         let ms = start.elapsed().as_secs_f64() * 1e3;
-        black_box(product);
+        assert_eq!(product.shape(), &[N, N], "wrong matmul shape in rep {rep}");
+        // Each entry is exactly 1024 * 0.5 * 0.25.
+        if let Some((index, value)) = product
+            .as_slice::<f64>()?
+            .iter()
+            .enumerate()
+            .find(|&(_, &value)| value != 128.0)
+        {
+            panic!(
+                "wrong matmul value in rep {rep} at flat index {index}: {value}, expected 128.0"
+            );
+        }
         println!("{prefix},{N}x{N}x{N},{threads},{rep},{ms:.6}");
     }
     Ok(())
