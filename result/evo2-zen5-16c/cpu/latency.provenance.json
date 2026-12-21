@@ -1,8 +1,8 @@
 {
-  "collected_at": "2026-12-20T06:10:43Z",
+  "collected_at": "2026-12-21T00:20:31Z",
   "files": {
-    "result/evo2-zen5-16c/cpu/latency.md": "e48cfec6a5016b974cd80efc5f4359b639e85e1a27d84d7466cfca74ef7a8cdf",
-    "result/evo2-zen5-16c/cpu/latency.summary.json": "00f22a7727749ba90c85bd942cf957b50bf109def2d1a03fe3501385597771bd"
+    "result/evo2-zen5-16c/cpu/latency.md": "351f16cad9832cf00ce04991462f42ce48da55afc548bd135fa059758e76561a",
+    "result/evo2-zen5-16c/cpu/latency.summary.json": "102bc88812df78e02f19a053ef3968bce3cc450b7ed448d0453e5aecc88a445f"
   },
   "hardware": {
     "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -19,9 +19,9 @@
       "1": {
         "active_frequency_check": {
           "active_mhz": {
-            "max_mhz": 2986.206,
-            "median_mhz": 2980.745,
-            "min_mhz": 2963.937,
+            "max_mhz": 2981.306,
+            "median_mhz": 2977.645,
+            "min_mhz": 2972.633,
             "samples": 48
           },
           "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
@@ -31,7 +31,7 @@
           "threshold_khz": 2850000
         },
         "all_mhz": {
-          "max_mhz": 2993.826,
+          "max_mhz": 2999.313,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
           "samples": 768
@@ -40,9 +40,9 @@
           0
         ],
         "measured_mhz": {
-          "max_mhz": 2986.206,
-          "median_mhz": 2980.745,
-          "min_mhz": 2963.937,
+          "max_mhz": 2981.306,
+          "median_mhz": 2977.645,
+          "min_mhz": 2972.633,
           "samples": 48
         },
         "observer_cpu_set": [
@@ -56,7 +56,7 @@
           15
         ],
         "observer_mhz": {
-          "max_mhz": 2993.826,
+          "max_mhz": 2999.313,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
           "samples": 384
@@ -66,19 +66,19 @@
       "8": {
         "active_frequency_check": {
           "active_mhz": {
-            "max_mhz": 2983.156,
-            "median_mhz": 2957.9515,
-            "min_mhz": 2931.84,
-            "samples": 208
+            "max_mhz": 2982.605,
+            "median_mhz": 2960.551,
+            "min_mhz": 2933.707,
+            "samples": 192
           },
           "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 176,
+          "excluded_idle_readings": 192,
           "scaling_min_khz": 2000000,
           "status": "pass",
           "threshold_khz": 2850000
         },
         "all_mhz": {
-          "max_mhz": 2992.522,
+          "max_mhz": 2995.167,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
           "samples": 768
@@ -94,8 +94,8 @@
           7
         ],
         "measured_mhz": {
-          "max_mhz": 2983.156,
-          "median_mhz": 2937.1345,
+          "max_mhz": 2982.605,
+          "median_mhz": 2466.8535,
           "min_mhz": 2000.0,
           "samples": 384
         },
@@ -110,7 +110,7 @@
           15
         ],
         "observer_mhz": {
-          "max_mhz": 2992.522,
+          "max_mhz": 2995.167,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
           "samples": 384

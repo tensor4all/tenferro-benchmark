@@ -783,15 +783,17 @@ def render_session_matrix(run_dir: Path, out_dir: Path) -> list[Path]:
     )
 
 
-def render_perf_issues(run_dir: Path, out_dir: Path) -> list[Path]:
+def render_perf_issues(
+    run_dir: Path, out_dir: Path, *, include_retained: bool = False
+) -> list[Path]:
     import benchmark_perf_issues
 
     if not list(Path(run_dir).glob("samples_t*.jsonl")):
         raise RenderError(f"{run_dir}: no perf-issues samples")
     metadata, _ = load_metadata(run_dir)
     target = metadata.get("target_profile") or "unknown"
-    text = benchmark_perf_issues.render_report(run_dir, target)
-    summary = benchmark_perf_issues.build_summary(run_dir, target)
+    text = benchmark_perf_issues.render_report(run_dir, target, include_retained=include_retained)
+    summary = benchmark_perf_issues.build_summary(run_dir, target, include_retained=include_retained)
     return write_text_outputs(
         out_dir, {"report.md": text, "perf_issues.summary.json": summary}
     )
@@ -1139,8 +1141,8 @@ def render(
     out_dir = Path(out_dir).resolve() if out_dir is not None else run_dir
     metadata, _ = load_metadata(run_dir)
     suite_id = detect_suite(run_dir, metadata)
-    if suite_id == "cpu/public_api":
-        written = render_public_api(
+    if suite_id in {"cpu/public_api", "cpu/perf_issues"}:
+        written = RENDERERS[suite_id](
             run_dir, out_dir, include_retained=include_retained
         )
     else:

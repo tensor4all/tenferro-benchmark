@@ -131,3 +131,4 @@ rows:
 retained_runs:
   evo2-zen5-16c:
     cpu/public_api: evo2-zen5-16c/cpu/public_api/20261212_140410
+    cpu/perf_issues: evo2-zen5-16c/cpu/perf_issues/20261212_052431

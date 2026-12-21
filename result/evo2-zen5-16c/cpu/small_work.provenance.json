@@ -1,8 +1,8 @@
 {
-  "collected_at": "2026-12-12T03:59:41Z",
+  "collected_at": "2026-12-21T00:28:16Z",
   "files": {
-    "result/evo2-zen5-16c/cpu/small_work.md": "f8e950144ac16706409beef642fb92d7eba9c13c5b41252938d811738bbdb230",
-    "result/evo2-zen5-16c/cpu/small_work.summary.json": "3e8bb4c3c8f85274f25ea876332a412115353d2b0e42dda9a0c631cb528f54f0"
+    "result/evo2-zen5-16c/cpu/small_work.md": "0660c46b6cfb75ec756e9ee626bcdb7e17306a5b969489202c388be50f800bcc",
+    "result/evo2-zen5-16c/cpu/small_work.summary.json": "d4d9992b726492c89adad381b4addb39f1cad2c32f8d9cdf153fd8ab446bfaab"
   },
   "hardware": {
     "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -16,5 +16,5 @@
   "schema_version": 1,
   "suite_id": "cpu/small_work",
   "target_profile": "evo2-zen5-16c",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c"
+  "tenferro_commit": "4a9a7fdca885c1717fdf5a7c7c6246920e796dcd"
 }

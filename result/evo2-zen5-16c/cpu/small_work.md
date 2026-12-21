@@ -1,7 +1,7 @@
 # CPU Small-Work Benchmark Results
 
 - Suite: `cpu/small_work`
-- Raw run: `data/results/evo2-zen5-16c/cpu/small_work/20261212_035941`
+- Raw run: `data/results/evo2-zen5-16c/cpu/small_work/20261221_002815`
 
 ## CPU Information
 
@@ -21,17 +21,17 @@
 
 ## run_t1
 
-Full metadata: `data/results/evo2-zen5-16c/cpu/small_work/20261212_035941/run_t1.yaml`
+Full metadata: `data/results/evo2-zen5-16c/cpu/small_work/20261221_002815/run_t1.yaml`
 
 ```yaml
-timestamp: '2026-12-12T03:59:41Z'
+timestamp: '2026-12-21T00:28:16Z'
 tenferro_rs:
-  path: /home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark/extern/tenferro-rs
-  commit: d87a554ba64117525dd5c2415b373f8ebd09891c
+  path: /home/shinaoka/work/evo2-refresh-495-527-2026-12-21/checkout/extern/tenferro-rs
+  commit: 4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
   dirty: false
   features:
   - native
-  resolved_path: /home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark/extern/tenferro-rs
+  resolved_path: /home/shinaoka/work/evo2-refresh-495-527-2026-12-21/checkout/extern/tenferro-rs
 environment:
   container: none
   hostname: EVO-X2
@@ -40,7 +40,7 @@ environment:
   cpu: x86_64
   affinity:
     pinning: slurm
-    requested_measured_cpus: '0'
+    requested_measured_cpus: '1'
     observer_cpus: ''
     override_of: null
     thread_budget: '1'
@@ -59,7 +59,7 @@ environment:
     OMP_DYNAMIC: 'FALSE'
     RAYON_NUM_THREADS: '1'
     BENCHMARK_TARGET_PROFILE: evo2-zen5-16c
-    BENCHMARK_COMMIT: dbd9363376bb7a02fe707553adf3a41af665ea6a
+    BENCHMARK_COMMIT: 095725c5f9f4898ca9eab0a08d28fd04093d2093
     BENCH_COMMAND_BUDGET_SECONDS: '120'
     OPENBLAS_NUM_THREADS: '1'
     GOTO_NUM_THREADS: '1'
@@ -75,7 +75,7 @@ environment:
     JULIA_NUM_THREADS: '1'
     PUBLICATION_GATE_PROFILE: full
     PINNED_PLACEMENT: allocated
-    SLURM_JOB_ID: '19'
+    SLURM_JOB_ID: '834'
     SLURM_JOB_PARTITION: perf
     SLURM_CPUS_PER_TASK: '16'
     SLURM_JOB_CPUS_PER_NODE: '16'
@@ -86,17 +86,17 @@ environment:
 
 ## run_t4
 
-Full metadata: `data/results/evo2-zen5-16c/cpu/small_work/20261212_035941/run_t4.yaml`
+Full metadata: `data/results/evo2-zen5-16c/cpu/small_work/20261221_002815/run_t4.yaml`
 
 ```yaml
-timestamp: '2026-12-12T03:59:52Z'
+timestamp: '2026-12-21T00:28:26Z'
 tenferro_rs:
-  path: /home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark/extern/tenferro-rs
-  commit: d87a554ba64117525dd5c2415b373f8ebd09891c
+  path: /home/shinaoka/work/evo2-refresh-495-527-2026-12-21/checkout/extern/tenferro-rs
+  commit: 4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
   dirty: false
   features:
   - native
-  resolved_path: /home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark/extern/tenferro-rs
+  resolved_path: /home/shinaoka/work/evo2-refresh-495-527-2026-12-21/checkout/extern/tenferro-rs
 environment:
   container: none
   hostname: EVO-X2
@@ -124,7 +124,7 @@ environment:
     OMP_DYNAMIC: 'FALSE'
     RAYON_NUM_THREADS: '4'
     BENCHMARK_TARGET_PROFILE: evo2-zen5-16c
-    BENCHMARK_COMMIT: dbd9363376bb7a02fe707553adf3a41af665ea6a
+    BENCHMARK_COMMIT: 095725c5f9f4898ca9eab0a08d28fd04093d2093
     BENCH_COMMAND_BUDGET_SECONDS: '120'
     OPENBLAS_NUM_THREADS: '4'
     GOTO_NUM_THREADS: '4'
@@ -140,7 +140,7 @@ environment:
     JULIA_NUM_THREADS: '4'
     PUBLICATION_GATE_PROFILE: full
     PINNED_PLACEMENT: allocated
-    SLURM_JOB_ID: '19'
+    SLURM_JOB_ID: '834'
     SLURM_JOB_PARTITION: perf
     SLURM_CPUS_PER_TASK: '16'
     SLURM_JOB_CPUS_PER_NODE: '16'
@@ -151,17 +151,17 @@ environment:
 
 ## run_t8
 
-Full metadata: `data/results/evo2-zen5-16c/cpu/small_work/20261212_035941/run_t8.yaml`
+Full metadata: `data/results/evo2-zen5-16c/cpu/small_work/20261221_002815/run_t8.yaml`
 
 ```yaml
-timestamp: '2026-12-12T04:00:02Z'
+timestamp: '2026-12-21T00:28:36Z'
 tenferro_rs:
-  path: /home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark/extern/tenferro-rs
-  commit: d87a554ba64117525dd5c2415b373f8ebd09891c
+  path: /home/shinaoka/work/evo2-refresh-495-527-2026-12-21/checkout/extern/tenferro-rs
+  commit: 4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
   dirty: false
   features:
   - native
-  resolved_path: /home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark/extern/tenferro-rs
+  resolved_path: /home/shinaoka/work/evo2-refresh-495-527-2026-12-21/checkout/extern/tenferro-rs
 environment:
   container: none
   hostname: EVO-X2
@@ -189,7 +189,7 @@ environment:
     OMP_DYNAMIC: 'FALSE'
     RAYON_NUM_THREADS: '8'
     BENCHMARK_TARGET_PROFILE: evo2-zen5-16c
-    BENCHMARK_COMMIT: dbd9363376bb7a02fe707553adf3a41af665ea6a
+    BENCHMARK_COMMIT: 095725c5f9f4898ca9eab0a08d28fd04093d2093
     BENCH_COMMAND_BUDGET_SECONDS: '120'
     OPENBLAS_NUM_THREADS: '8'
     GOTO_NUM_THREADS: '8'
@@ -205,7 +205,7 @@ environment:
     JULIA_NUM_THREADS: '8'
     PUBLICATION_GATE_PROFILE: full
     PINNED_PLACEMENT: allocated
-    SLURM_JOB_ID: '19'
+    SLURM_JOB_ID: '834'
     SLURM_JOB_PARTITION: perf
     SLURM_CPUS_PER_TASK: '16'
     SLURM_JOB_CPUS_PER_NODE: '16'
@@ -237,222 +237,222 @@ Inputs and backend construction, independent numerical checks and AD backward ch
 
 | Case ID | Operation | API route | Route (path / output / repr / session) | Dtype | Shape | Layout | Workflow | Threads | Provider | Operations/batch | Median batch ms | Median workflow ns | IQR ns | CoV | ns/op (chain only) | Status |
 |---|---|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
-| add_f64_concrete-shared_size4_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 1 | faer | 4096 | 3.397003 | 829.35 | 4.34 | 1.9% | — | ok |
-| add_f64_concrete-shared_size4_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | dependent10 | 1 | faer | 5120 | 3.827969 | 7476.50 | 18.18 | 0.2% | 747.65 | ok |
-| add_f64_concrete_shared | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 1 | faer | 4096 | 3.256208 | 794.97 | 2.69 | 1.8% | — | ok |
-| add_f64_concrete-shared_size16_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | dependent10 | 1 | faer | 2560 | 1.931880 | 7546.41 | 34.94 | 0.9% | 754.64 | ok |
-| add_f64_concrete-shared_size256_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 1 | faer | 2048 | 1.778594 | 868.45 | 21.99 | 3.0% | — | ok |
-| add_f64_concrete-shared_size256_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | dependent10 | 1 | faer | 2560 | 1.975458 | 7716.63 | 34.35 | 1.2% | 771.66 | ok |
-| einsum_f64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.861531 | 1397.23 | 36.56 | 2.6% | — | ok |
-| einsum_f64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 1 | faer | 2048 | 2.984316 | 1457.19 | 11.89 | 1.2% | — | ok |
-| einsum_f64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.648568 | 1609.93 | 9.05 | 1.8% | — | ok |
-| einsum_c64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.837621 | 1385.56 | 32.37 | 1.5% | — | ok |
-| einsum_c64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 4×4 | col_major_contiguous | single | 1 | faer | 2048 | 3.135102 | 1530.81 | 16.81 | 2.4% | — | ok |
-| einsum_c64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.994547 | 1947.80 | 11.69 | 5.3% | — | ok |
-| solve_f64_concrete-shared_n2_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.983977 | 1457.02 | 2.43 | 1.4% | — | ok |
-| solve_f64_concrete-shared_n4_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 1 | faer | 2048 | 3.192649 | 1558.91 | 23.07 | 1.5% | — | ok |
-| solve_f64_concrete-shared_n16_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 3.573558 | 3489.80 | 107.21 | 2.7% | — | ok |
-| einsum_f64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 8×8 | col_major_contiguous | single | 1 | faer | 2048 | 3.162021 | 1543.96 | 15.16 | 2.0% | — | ok |
-| einsum_f64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 32×32 | col_major_contiguous | single | 1 | faer | 1024 | 2.378385 | 2322.64 | 7.50 | 1.0% | — | ok |
-| einsum_c64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 8×8 | col_major_contiguous | single | 1 | faer | 2048 | 3.242148 | 1583.08 | 3.15 | 0.8% | — | ok |
-| einsum_c64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 32×32 | col_major_contiguous | single | 1 | faer | 1024 | 4.825349 | 4712.25 | 29.79 | 1.8% | — | ok |
-| gather_f64_concrete-shared_size4_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 1 | faer | 2048 | 2.189101 | 1068.90 | 13.55 | 2.5% | — | ok |
-| gather_f64_concrete_shared | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 1 | faer | 2048 | 2.231380 | 1089.54 | 3.30 | 2.3% | — | ok |
-| gather_f64_concrete-shared_size256_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 1 | faer | 2048 | 2.621108 | 1279.84 | 4.33 | 1.8% | — | ok |
-| reduce_sum_f64_concrete-shared_size4_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 1 | faer | 2048 | 2.040846 | 996.51 | 8.60 | 2.7% | — | ok |
-| reduce_sum_f64_concrete-shared_size16_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 1 | faer | 2048 | 2.110043 | 1030.29 | 6.74 | 1.5% | — | ok |
-| reduce_sum_f64_concrete-shared_size256_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 1 | faer | 2048 | 2.106834 | 1028.73 | 11.24 | 1.7% | — | ok |
-| einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 1 | faer | 1024 | 3.817220 | 3727.75 | 17.57 | 2.3% | — | ok |
-| einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 1 | faer | 1024 | 3.909587 | 3817.96 | 31.35 | 1.5% | — | ok |
-| einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 1 | faer | 1024 | 3.636926 | 3551.69 | 40.16 | 1.6% | — | ok |
-| einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 1 | faer | 2048 | 3.289777 | 1606.34 | 23.86 | 2.1% | — | ok |
-| einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 1 | faer | 2048 | 3.265718 | 1594.59 | 42.80 | 1.8% | — | ok |
-| einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 1 | faer | 2048 | 2.745303 | 1340.48 | 2.62 | 2.1% | — | ok |
-| einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 1 | faer | 1024 | 2.331577 | 2276.93 | 39.43 | 2.0% | — | ok |
-| einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 1 | faer | 1024 | 2.994136 | 2923.96 | 8.48 | 0.8% | — | ok |
-| einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 1 | faer | 1024 | 2.733664 | 2669.59 | 41.67 | 1.4% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.502370 | 1710.14 | 3.89 | 3.8% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 1024 | 2.807982 | 2742.17 | 17.87 | 1.1% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.495190 | 1706.64 | 10.59 | 2.7% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 1024 | 2.759803 | 2695.12 | 34.56 | 3.2% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | einsum3 | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 128 | 2.485683 | 19419.40 | 254.95 | 2.8% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | einsum3 | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 3.957206 | 7728.92 | 145.69 | 2.8% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_concrete-shared | einsum3 | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 128 | 2.520271 | 19689.62 | 249.14 | 5.4% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_eager-shared | einsum3 | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 256 | 1.944568 | 7595.97 | 43.93 | 2.9% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.039015 | 1483.89 | 1.73 | 4.8% | — | ok |
-| nonad_qr_n2_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.076154 | 4054.99 | 39.47 | 1.2% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.074334 | 1501.14 | 4.10 | 2.8% | — | ok |
-| nonad_qr_n2_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.060176 | 4023.78 | 104.45 | 5.3% | — | ok |
-| nonad_svd_n2_col_major_contiguous_concrete-fresh | svd | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 1024 | 2.694955 | 2631.79 | 22.13 | 5.3% | — | ok |
-| nonad_svd_n2_col_major_contiguous_eager-no-ad | svd | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.738104 | 5347.86 | 20.80 | 1.0% | — | ok |
-| nonad_svd_n2_col_major_contiguous_concrete-shared | svd | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 1024 | 2.677757 | 2615.00 | 6.94 | 1.6% | — | ok |
-| nonad_svd_n2_col_major_contiguous_eager-shared | svd | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.694465 | 5262.63 | 23.78 | 4.6% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.931258 | 1431.28 | 2.84 | 2.8% | — | ok |
-| nonad_solve_n2_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.519421 | 4920.74 | 36.22 | 2.9% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.905988 | 1418.94 | 11.77 | 3.6% | — | ok |
-| nonad_solve_n2_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.506181 | 4894.88 | 32.43 | 3.7% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 3.031595 | 2960.54 | 68.43 | 4.2% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.960158 | 1914.22 | 6.24 | 2.5% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 3.072634 | 3000.62 | 11.89 | 0.7% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.949009 | 1903.33 | 11.34 | 2.6% | — | ok |
-| nonad_qr_n16_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 2.599469 | 10154.18 | 90.25 | 4.8% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 1.941599 | 7584.37 | 135.05 | 2.5% | — | ok |
-| nonad_qr_n16_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 2.582849 | 10089.25 | 31.46 | 3.9% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 1.932569 | 7549.10 | 39.18 | 3.0% | — | ok |
-| nonad_solve_n16_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 2.038276 | 7962.02 | 161.32 | 3.0% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 1.781864 | 3480.20 | 89.98 | 3.9% | — | ok |
-| nonad_solve_n16_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 2.034266 | 7946.35 | 310.16 | 3.3% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 1.780045 | 3476.65 | 6.78 | 1.8% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.470001 | 1694.34 | 5.81 | 2.7% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.084693 | 1506.20 | 19.73 | 4.2% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.869210 | 1400.98 | 41.73 | 3.1% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.940059 | 1894.59 | 63.97 | 5.1% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 1.925640 | 7522.03 | 36.99 | 3.4% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 1.764505 | 3446.30 | 7.28 | 3.1% | — | ok |
-| add_f64_concrete-shared_size4_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 4 | faer | 2048 | 2.248689 | 1097.99 | 4.23 | 1.2% | — | ok |
-| add_f64_concrete-shared_size4_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | dependent10 | 4 | faer | 2560 | 2.726684 | 10651.11 | 30.74 | 0.5% | 1065.11 | ok |
-| add_f64_concrete_shared | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 4 | faer | 2048 | 2.271488 | 1109.12 | 12.40 | 1.6% | — | ok |
-| add_f64_concrete-shared_size16_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | dependent10 | 4 | faer | 2560 | 2.615028 | 10214.95 | 24.69 | 0.5% | 1021.50 | ok |
-| add_f64_concrete-shared_size256_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 4 | faer | 2048 | 2.295197 | 1120.70 | 4.23 | 1.4% | — | ok |
-| add_f64_concrete-shared_size256_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | dependent10 | 4 | faer | 2560 | 2.712305 | 10594.94 | 154.16 | 1.3% | 1059.49 | ok |
-| einsum_f64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 2048 | 3.493810 | 1705.96 | 8.60 | 0.8% | — | ok |
-| einsum_f64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.491050 | 1704.61 | 28.98 | 1.3% | — | ok |
-| einsum_f64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 1.914990 | 1870.11 | 5.06 | 1.0% | — | ok |
-| einsum_c64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 2×2 | col_major_contiguous | single | 4 | faer | 2048 | 3.543858 | 1730.40 | 3.31 | 0.9% | — | ok |
-| einsum_c64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 4×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.610477 | 1762.93 | 1.97 | 0.8% | — | ok |
-| einsum_c64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.198771 | 2147.24 | 28.16 | 1.1% | — | ok |
-| solve_f64_concrete-shared_n2_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.841333 | 1798.18 | 19.54 | 1.4% | — | ok |
-| solve_f64_concrete-shared_n4_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 4 | faer | 1024 | 1.940939 | 1895.45 | 21.89 | 1.4% | — | ok |
-| solve_f64_concrete-shared_n16_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 3.917387 | 3825.57 | 10.12 | 0.7% | — | ok |
-| einsum_f64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 8×8 | col_major_contiguous | single | 4 | faer | 2048 | 3.659675 | 1786.95 | 3.29 | 1.1% | — | ok |
-| einsum_f64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 32×32 | col_major_contiguous | single | 4 | faer | 1024 | 5.765919 | 5630.78 | 54.68 | 1.1% | — | ok |
-| einsum_c64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 8×8 | col_major_contiguous | single | 4 | faer | 1024 | 1.850022 | 1806.66 | 8.46 | 0.9% | — | ok |
-| einsum_c64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 32×32 | col_major_contiguous | single | 4 | faer | 1024 | 8.588540 | 8387.25 | 19.95 | 0.4% | — | ok |
-| gather_f64_concrete-shared_size4_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 4 | faer | 2048 | 2.763603 | 1349.42 | 4.55 | 1.5% | — | ok |
-| gather_f64_concrete_shared | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 4 | faer | 2048 | 2.785842 | 1360.27 | 5.48 | 1.5% | — | ok |
-| gather_f64_concrete-shared_size256_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 4 | faer | 1024 | 1.627379 | 1589.24 | 4.59 | 1.0% | — | ok |
-| reduce_sum_f64_concrete-shared_size4_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 4 | faer | 2048 | 2.719684 | 1327.97 | 3.07 | 1.1% | — | ok |
-| reduce_sum_f64_concrete-shared_size16_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 4 | faer | 2048 | 2.791982 | 1363.27 | 3.31 | 1.0% | — | ok |
-| reduce_sum_f64_concrete-shared_size256_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 4 | faer | 2048 | 2.773953 | 1354.47 | 3.85 | 1.2% | — | ok |
-| einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 4 | faer | 1024 | 4.076762 | 3981.21 | 6.09 | 0.8% | — | ok |
-| einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 4 | faer | 1024 | 4.205658 | 4107.09 | 13.83 | 0.6% | — | ok |
-| einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 4 | faer | 1024 | 3.898768 | 3807.39 | 6.13 | 1.0% | — | ok |
-| einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 4 | faer | 1024 | 1.843323 | 1800.12 | 20.24 | 1.9% | — | ok |
-| einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.868798 | 1889.06 | 10.52 | 0.8% | — | ok |
-| einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.293707 | 1608.26 | 1.93 | 0.9% | — | ok |
-| einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 4 | faer | 1024 | 2.661826 | 2599.44 | 15.53 | 0.9% | — | ok |
-| einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 4 | faer | 1024 | 3.298237 | 3220.93 | 11.19 | 0.8% | — | ok |
-| einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 4 | faer | 1024 | 3.006376 | 2935.91 | 6.47 | 0.8% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 2.027197 | 1979.68 | 10.89 | 2.2% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 3.131962 | 3058.56 | 12.52 | 0.8% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 2.000257 | 1953.38 | 33.19 | 2.4% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 3.053084 | 2981.53 | 4.78 | 0.5% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | einsum3 | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 128 | 2.486392 | 19424.94 | 46.36 | 1.1% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | einsum3 | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 256 | 2.192141 | 8563.05 | 46.60 | 1.0% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_concrete-shared | einsum3 | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 128 | 2.515411 | 19651.65 | 93.93 | 1.9% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_eager-shared | einsum3 | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 256 | 2.175852 | 8499.42 | 20.72 | 1.3% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.972908 | 1926.67 | 3.71 | 2.3% | — | ok |
-| nonad_qr_n2_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.275789 | 4444.90 | 24.43 | 0.9% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.926509 | 1881.36 | 6.58 | 2.4% | — | ok |
-| nonad_qr_n2_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.247550 | 4389.75 | 13.04 | 1.8% | — | ok |
-| nonad_svd_n2_col_major_contiguous_concrete-fresh | svd | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 3.074824 | 3002.76 | 7.90 | 1.4% | — | ok |
-| nonad_svd_n2_col_major_contiguous_eager-no-ad | svd | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.929438 | 5721.56 | 13.83 | 0.2% | — | ok |
-| nonad_svd_n2_col_major_contiguous_concrete-shared | svd | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 3.106532 | 3033.72 | 21.88 | 1.4% | — | ok |
-| nonad_svd_n2_col_major_contiguous_eager-shared | svd | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.903139 | 5670.19 | 12.82 | 0.3% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.832343 | 1789.40 | 5.05 | 2.6% | — | ok |
-| nonad_solve_n2_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.754614 | 5380.11 | 23.25 | 1.2% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.817292 | 1774.70 | 7.23 | 2.3% | — | ok |
-| nonad_solve_n2_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.653687 | 5182.98 | 25.19 | 0.9% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 3.327005 | 3249.03 | 3.72 | 1.2% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.252509 | 2199.72 | 15.00 | 1.8% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 3.397074 | 3317.46 | 7.15 | 0.5% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.253579 | 2200.76 | 8.39 | 3.1% | — | ok |
-| nonad_qr_n16_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.681766 | 10475.65 | 55.10 | 1.1% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.022607 | 7900.81 | 53.32 | 1.3% | — | ok |
-| nonad_qr_n16_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.711625 | 10592.29 | 134.82 | 1.0% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.037916 | 7960.61 | 11.62 | 0.9% | — | ok |
-| nonad_solve_n16_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.116933 | 8269.27 | 34.71 | 1.4% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 1.958048 | 3824.31 | 11.07 | 1.4% | — | ok |
-| nonad_solve_n16_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.126293 | 8305.83 | 22.89 | 0.9% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 1.936379 | 3781.99 | 4.47 | 1.4% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 2.036526 | 1988.79 | 13.07 | 3.3% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.948399 | 1902.73 | 4.84 | 2.5% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.805163 | 1762.85 | 15.24 | 3.5% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.216751 | 2164.80 | 5.93 | 3.5% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.027967 | 7921.75 | 16.78 | 3.1% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 1.966418 | 3840.66 | 10.64 | 2.1% | — | ok |
-| add_f64_concrete-shared_size4_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 8 | faer | 2048 | 2.148443 | 1049.04 | 11.81 | 1.6% | — | ok |
-| add_f64_concrete-shared_size4_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | dependent10 | 8 | faer | 2560 | 2.553640 | 9975.16 | 35.99 | 0.4% | 997.52 | ok |
-| add_f64_concrete_shared | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 8 | faer | 2048 | 2.183011 | 1065.92 | 15.57 | 1.6% | — | ok |
-| add_f64_concrete-shared_size16_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | dependent10 | 8 | faer | 2560 | 2.598018 | 10148.51 | 25.58 | 0.7% | 1014.85 | ok |
-| add_f64_concrete-shared_size256_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 8 | faer | 2048 | 2.242410 | 1094.93 | 7.10 | 1.6% | — | ok |
-| add_f64_concrete-shared_size256_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | dependent10 | 8 | faer | 2560 | 2.672656 | 10440.06 | 39.73 | 0.5% | 1044.01 | ok |
-| einsum_f64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 2048 | 3.451242 | 1685.18 | 24.95 | 1.4% | — | ok |
-| einsum_f64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 8 | faer | 2048 | 3.578848 | 1747.48 | 17.02 | 1.1% | — | ok |
-| einsum_f64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 1.955359 | 1909.53 | 4.29 | 1.3% | — | ok |
-| einsum_c64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 2×2 | col_major_contiguous | single | 8 | faer | 2048 | 3.484720 | 1701.52 | 5.17 | 0.9% | — | ok |
-| einsum_c64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 4×4 | col_major_contiguous | single | 8 | faer | 1024 | 1.817833 | 1775.23 | 6.16 | 1.2% | — | ok |
-| einsum_c64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.236829 | 2184.40 | 10.66 | 1.8% | — | ok |
-| solve_f64_concrete-shared_n2_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.951269 | 1905.54 | 9.42 | 1.1% | — | ok |
-| solve_f64_concrete-shared_n4_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 8 | faer | 1024 | 2.053226 | 2005.10 | 20.91 | 0.9% | — | ok |
-| solve_f64_concrete-shared_n16_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 4.073542 | 3978.07 | 5.80 | 1.0% | — | ok |
-| einsum_f64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 8×8 | col_major_contiguous | single | 8 | faer | 1024 | 1.803773 | 1761.50 | 10.45 | 1.3% | — | ok |
-| einsum_f64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 32×32 | col_major_contiguous | single | 8 | faer | 1024 | 5.753989 | 5619.13 | 45.75 | 1.0% | — | ok |
-| einsum_c64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 8×8 | col_major_contiguous | single | 8 | faer | 1024 | 1.846672 | 1803.39 | 11.10 | 1.4% | — | ok |
-| einsum_c64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 32×32 | col_major_contiguous | single | 8 | faer | 1024 | 8.854932 | 8647.39 | 77.38 | 1.2% | — | ok |
-| gather_f64_concrete-shared_size4_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 8 | faer | 2048 | 2.891879 | 1412.05 | 5.79 | 1.3% | — | ok |
-| gather_f64_concrete_shared | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 8 | faer | 2048 | 2.934678 | 1432.95 | 12.16 | 1.3% | — | ok |
-| gather_f64_concrete-shared_size256_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 8 | faer | 1024 | 1.682427 | 1643.00 | 11.62 | 1.3% | — | ok |
-| reduce_sum_f64_concrete-shared_size4_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 8 | faer | 2048 | 2.717964 | 1327.13 | 3.83 | 1.6% | — | ok |
-| reduce_sum_f64_concrete-shared_size16_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 8 | faer | 2048 | 2.844220 | 1388.78 | 4.25 | 1.5% | — | ok |
-| reduce_sum_f64_concrete-shared_size256_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 8 | faer | 2048 | 2.898629 | 1415.35 | 1.86 | 0.9% | — | ok |
-| einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 8 | faer | 1024 | 4.303555 | 4202.69 | 13.08 | 0.3% | — | ok |
-| einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 8 | faer | 1024 | 4.366113 | 4263.78 | 6.20 | 0.7% | — | ok |
-| einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 8 | faer | 1024 | 4.121131 | 4024.54 | 28.07 | 0.7% | — | ok |
-| einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 8 | faer | 1024 | 1.843902 | 1800.69 | 5.20 | 1.5% | — | ok |
-| einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 8 | faer | 1024 | 1.910130 | 1865.36 | 25.49 | 1.7% | — | ok |
-| einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 8 | faer | 2048 | 3.286587 | 1604.78 | 3.77 | 0.9% | — | ok |
-| einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 8 | faer | 1024 | 2.669777 | 2607.20 | 9.43 | 0.9% | — | ok |
-| einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 8 | faer | 1024 | 3.313916 | 3236.25 | 7.96 | 0.7% | — | ok |
-| einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 8 | faer | 1024 | 3.091963 | 3019.50 | 6.77 | 0.4% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.098604 | 2049.42 | 7.73 | 2.0% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 3.135672 | 3062.18 | 56.86 | 1.0% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.070615 | 2022.08 | 14.59 | 2.5% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 3.081724 | 3009.50 | 12.00 | 1.3% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | einsum3 | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 128 | 2.545550 | 19887.11 | 168.79 | 1.3% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | einsum3 | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 256 | 2.230070 | 8711.21 | 76.64 | 1.5% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_concrete-shared | einsum3 | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 128 | 2.572869 | 20100.54 | 225.93 | 1.3% | — | ok |
-| nonad_einsum3_n2_col_major_contiguous_eager-shared | einsum3 | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 256 | 2.235400 | 8732.03 | 58.63 | 1.3% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.164232 | 2113.51 | 16.35 | 2.2% | — | ok |
-| nonad_qr_n2_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.411615 | 4710.19 | 17.27 | 0.9% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.121703 | 2071.98 | 5.84 | 2.1% | — | ok |
-| nonad_qr_n2_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.406754 | 4700.69 | 26.02 | 0.8% | — | ok |
-| nonad_svd_n2_col_major_contiguous_concrete-fresh | svd | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 3.327626 | 3249.63 | 8.66 | 1.5% | — | ok |
-| nonad_svd_n2_col_major_contiguous_eager-no-ad | svd | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 3.053964 | 5964.77 | 13.43 | 0.7% | — | ok |
-| nonad_svd_n2_col_major_contiguous_concrete-shared | svd | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 3.253947 | 3177.68 | 9.93 | 1.7% | — | ok |
-| nonad_svd_n2_col_major_contiguous_eager-shared | svd | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.993077 | 5845.85 | 20.98 | 0.6% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.923249 | 1878.17 | 9.04 | 2.5% | — | ok |
-| nonad_solve_n2_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.816762 | 5501.49 | 23.82 | 0.6% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.922300 | 1877.25 | 8.82 | 2.3% | — | ok |
-| nonad_solve_n2_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.738814 | 5349.25 | 22.28 | 0.7% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 3.384803 | 3305.47 | 12.04 | 0.6% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.278959 | 2225.55 | 14.24 | 2.1% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 3.464721 | 3383.52 | 9.44 | 1.6% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.264319 | 2211.25 | 9.78 | 2.2% | — | ok |
-| nonad_qr_n16_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.725055 | 10644.75 | 16.68 | 0.9% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.064055 | 8062.71 | 29.55 | 1.4% | — | ok |
-| nonad_qr_n16_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.756523 | 10767.67 | 22.42 | 1.4% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.084785 | 8143.69 | 161.05 | 1.5% | — | ok |
-| nonad_solve_n16_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.144543 | 8377.12 | 37.23 | 1.0% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 2.021656 | 3948.55 | 15.73 | 1.6% | — | ok |
-| nonad_solve_n16_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.157073 | 8426.07 | 24.73 | 4.0% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 2.042366 | 3989.00 | 10.93 | 1.4% | — | ok |
-| nonad_einsum_n2_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.054145 | 2006.00 | 28.88 | 2.5% | — | ok |
-| nonad_qr_n2_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.135843 | 2085.78 | 5.79 | 2.8% | — | ok |
-| nonad_solve_n2_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.918190 | 1873.23 | 3.43 | 2.4% | — | ok |
-| nonad_einsum_n16_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.331137 | 2276.50 | 9.16 | 2.1% | — | ok |
-| nonad_qr_n16_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.113713 | 8256.69 | 40.88 | 0.8% | — | ok |
-| nonad_solve_n16_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 2.014726 | 3935.01 | 8.72 | 1.6% | — | ok |
+| add_f64_concrete-shared_size4_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 1 | faer | 4096 | 2.870289 | 700.75 | 2.19 | 2.2% | — | ok |
+| add_f64_concrete-shared_size4_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | dependent10 | 1 | faer | 5120 | 3.319736 | 6483.86 | 28.08 | 0.3% | 648.39 | ok |
+| add_f64_concrete_shared | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 1 | faer | 4096 | 2.871239 | 700.99 | 1.29 | 2.3% | — | ok |
+| add_f64_concrete-shared_size16_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | dependent10 | 1 | faer | 5120 | 3.302147 | 6449.51 | 29.35 | 0.3% | 644.95 | ok |
+| add_f64_concrete-shared_size256_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 1 | faer | 2048 | 1.545067 | 754.43 | 1.75 | 3.5% | — | ok |
+| add_f64_concrete-shared_size256_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | dependent10 | 1 | faer | 2560 | 1.725241 | 6739.22 | 19.14 | 0.3% | 673.92 | ok |
+| einsum_f64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.625386 | 1281.93 | 3.96 | 1.2% | — | ok |
+| einsum_f64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 1 | faer | 2048 | 2.702653 | 1319.65 | 11.07 | 1.8% | — | ok |
+| einsum_f64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.504338 | 1469.08 | 7.38 | 2.1% | — | ok |
+| einsum_c64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.620456 | 1279.52 | 1.15 | 1.2% | — | ok |
+| einsum_c64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 4×4 | col_major_contiguous | single | 1 | faer | 2048 | 2.846619 | 1389.95 | 5.03 | 1.4% | — | ok |
+| einsum_c64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.850998 | 1807.62 | 29.03 | 1.5% | — | ok |
+| solve_f64_concrete-shared_n2_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.973286 | 1451.80 | 5.85 | 0.9% | — | ok |
+| solve_f64_concrete-shared_n4_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 1 | faer | 2048 | 3.186219 | 1555.77 | 4.84 | 2.1% | — | ok |
+| solve_f64_concrete-shared_n16_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 3.615188 | 3530.46 | 34.97 | 3.0% | — | ok |
+| einsum_f64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 8×8 | col_major_contiguous | single | 1 | faer | 2048 | 2.884109 | 1408.26 | 14.46 | 2.6% | — | ok |
+| einsum_f64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 32×32 | col_major_contiguous | single | 1 | faer | 1024 | 2.327504 | 2272.95 | 11.35 | 1.3% | — | ok |
+| einsum_c64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 8×8 | col_major_contiguous | single | 1 | faer | 2048 | 3.002535 | 1466.08 | 9.86 | 3.4% | — | ok |
+| einsum_c64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 32×32 | col_major_contiguous | single | 1 | faer | 1024 | 4.708756 | 4598.39 | 15.82 | 0.5% | — | ok |
+| gather_f64_concrete-shared_size4_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 1 | faer | 2048 | 2.345243 | 1145.14 | 2.62 | 2.2% | — | ok |
+| gather_f64_concrete_shared | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 1 | faer | 2048 | 2.374483 | 1159.42 | 7.63 | 3.2% | — | ok |
+| gather_f64_concrete-shared_size256_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 1 | faer | 1024 | 1.418800 | 1385.55 | 5.18 | 1.6% | — | ok |
+| reduce_sum_f64_concrete-shared_size4_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 1 | faer | 4096 | 2.880528 | 703.25 | 3.24 | 2.0% | — | ok |
+| reduce_sum_f64_concrete-shared_size16_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 1 | faer | 4096 | 2.985006 | 728.76 | 7.39 | 2.8% | — | ok |
+| reduce_sum_f64_concrete-shared_size256_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 1 | faer | 4096 | 3.107992 | 758.79 | 2.91 | 3.4% | — | ok |
+| einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 1 | faer | 1024 | 3.693525 | 3606.96 | 6.55 | 0.6% | — | ok |
+| einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 1 | faer | 1024 | 3.610068 | 3525.46 | 11.26 | 1.0% | — | ok |
+| einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 1 | faer | 1024 | 3.246918 | 3170.82 | 7.24 | 1.5% | — | ok |
+| einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 1 | faer | 2048 | 3.012924 | 1471.15 | 5.90 | 3.6% | — | ok |
+| einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 1 | faer | 2048 | 2.631046 | 1284.69 | 7.64 | 2.0% | — | ok |
+| einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 1 | faer | 2048 | 2.076731 | 1014.03 | 5.45 | 1.6% | — | ok |
+| einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 1 | faer | 1024 | 2.286905 | 2233.31 | 3.70 | 0.9% | — | ok |
+| einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 1 | faer | 2048 | 3.474442 | 1696.50 | 15.11 | 1.5% | — | ok |
+| einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 1 | faer | 2048 | 3.036944 | 1482.88 | 2.98 | 1.8% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.199469 | 1562.24 | 4.55 | 2.8% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.608158 | 1761.80 | 11.41 | 2.9% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.555169 | 1735.92 | 4.58 | 2.7% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.567929 | 1742.15 | 11.30 | 2.6% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | einsum3 | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 128 | 2.208567 | 17254.43 | 161.21 | 3.8% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | einsum3 | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 3.059483 | 5975.55 | 33.48 | 0.6% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_concrete-shared | einsum3 | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 128 | 2.225447 | 17386.30 | 159.41 | 3.5% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_eager-shared | einsum3 | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 3.011965 | 5882.74 | 30.37 | 0.8% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.011324 | 1470.37 | 15.86 | 2.9% | — | ok |
+| nonad_qr_n2_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 1.936075 | 3781.40 | 27.42 | 4.0% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.075343 | 1501.63 | 3.69 | 3.1% | — | ok |
+| nonad_qr_n2_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 1.933975 | 3777.29 | 87.36 | 5.5% | — | ok |
+| nonad_svd_n2_col_major_contiguous_concrete-fresh | svd | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 1024 | 2.696784 | 2633.58 | 4.62 | 4.7% | — | ok |
+| nonad_svd_n2_col_major_contiguous_eager-no-ad | svd | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.643225 | 5162.55 | 14.00 | 0.3% | — | ok |
+| nonad_svd_n2_col_major_contiguous_concrete-shared | svd | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 1024 | 2.640705 | 2578.81 | 36.86 | 5.3% | — | ok |
+| nonad_svd_n2_col_major_contiguous_eager-shared | svd | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.595786 | 5069.89 | 146.16 | 3.4% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.878769 | 1405.65 | 2.78 | 3.0% | — | ok |
+| nonad_solve_n2_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.297905 | 4488.10 | 29.79 | 3.9% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.857909 | 1395.46 | 6.74 | 3.5% | — | ok |
+| nonad_solve_n2_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 512 | 2.261005 | 4416.03 | 55.29 | 2.6% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 2.011013 | 1963.88 | 17.80 | 1.4% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.800169 | 1757.98 | 3.08 | 2.7% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 2.060901 | 2012.60 | 12.54 | 4.3% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.804589 | 1762.29 | 52.61 | 4.4% | — | ok |
+| nonad_qr_n16_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 2.046602 | 7994.54 | 9.33 | 1.3% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 2.879059 | 5623.16 | 28.76 | 0.9% | — | ok |
+| nonad_qr_n16_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 2.057851 | 8038.48 | 43.12 | 1.6% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 2.875058 | 5615.35 | 35.33 | 2.9% | — | ok |
+| nonad_solve_n16_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 1.919946 | 7499.79 | 43.38 | 1.5% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 1.790370 | 3496.82 | 6.54 | 1.2% | — | ok |
+| nonad_solve_n16_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 256 | 1.924645 | 7518.14 | 14.86 | 0.5% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 1.789429 | 3494.98 | 9.83 | 1.2% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 3.291117 | 1606.99 | 12.30 | 3.1% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.992745 | 1461.30 | 1.37 | 2.9% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 1 | faer | 2048 | 2.897628 | 1414.86 | 21.06 | 2.7% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 1024 | 1.815108 | 1772.57 | 5.21 | 5.1% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 2.892238 | 5648.90 | 26.26 | 1.6% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 1 | faer | 512 | 1.809978 | 3535.11 | 5.16 | 1.3% | — | ok |
+| add_f64_concrete-shared_size4_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 4 | faer | 4096 | 2.821594 | 688.87 | 0.97 | 2.2% | — | ok |
+| add_f64_concrete-shared_size4_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | dependent10 | 4 | faer | 5120 | 3.254080 | 6355.62 | 6.99 | 0.2% | 635.56 | ok |
+| add_f64_concrete_shared | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 4 | faer | 4096 | 2.794995 | 682.37 | 1.50 | 2.4% | — | ok |
+| add_f64_concrete-shared_size16_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | dependent10 | 4 | faer | 5120 | 3.468874 | 6775.14 | 18.56 | 0.5% | 677.51 | ok |
+| add_f64_concrete-shared_size256_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 4 | faer | 2048 | 1.549042 | 756.37 | 2.84 | 3.0% | — | ok |
+| add_f64_concrete-shared_size256_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | dependent10 | 4 | faer | 2560 | 1.872153 | 7313.10 | 32.24 | 0.3% | 731.31 | ok |
+| einsum_f64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 2048 | 3.099335 | 1513.35 | 2.33 | 1.1% | — | ok |
+| einsum_f64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.270061 | 1596.71 | 2.32 | 1.1% | — | ok |
+| einsum_f64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 1.811295 | 1768.84 | 7.57 | 1.1% | — | ok |
+| einsum_c64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 2×2 | col_major_contiguous | single | 4 | faer | 2048 | 3.201052 | 1563.01 | 3.19 | 1.9% | — | ok |
+| einsum_c64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 4×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.392327 | 1656.41 | 2.50 | 1.0% | — | ok |
+| einsum_c64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.077416 | 2028.73 | 15.71 | 1.4% | — | ok |
+| solve_f64_concrete-shared_n2_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.848863 | 1805.53 | 6.01 | 1.7% | — | ok |
+| solve_f64_concrete-shared_n4_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 4 | faer | 1024 | 1.944291 | 1898.72 | 4.02 | 1.1% | — | ok |
+| solve_f64_concrete-shared_n16_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 3.969828 | 3876.79 | 3.77 | 0.9% | — | ok |
+| einsum_f64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 8×8 | col_major_contiguous | single | 4 | faer | 2048 | 3.498563 | 1708.28 | 2.58 | 1.2% | — | ok |
+| einsum_f64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 32×32 | col_major_contiguous | single | 4 | faer | 1024 | 5.535810 | 5406.06 | 11.62 | 0.5% | — | ok |
+| einsum_c64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 8×8 | col_major_contiguous | single | 4 | faer | 1024 | 1.752266 | 1711.20 | 12.51 | 1.3% | — | ok |
+| einsum_c64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 32×32 | col_major_contiguous | single | 4 | faer | 1024 | 6.103834 | 5960.78 | 27.44 | 0.5% | — | ok |
+| gather_f64_concrete-shared_size4_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 4 | faer | 2048 | 2.992949 | 1461.40 | 1.55 | 1.1% | — | ok |
+| gather_f64_concrete_shared | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 4 | faer | 2048 | 3.010758 | 1470.10 | 3.53 | 2.0% | — | ok |
+| gather_f64_concrete-shared_size256_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 4 | faer | 1024 | 1.696178 | 1656.42 | 21.32 | 2.1% | — | ok |
+| reduce_sum_f64_concrete-shared_size4_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 4 | faer | 4096 | 2.881692 | 703.54 | 1.90 | 2.8% | — | ok |
+| reduce_sum_f64_concrete-shared_size16_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 4 | faer | 4096 | 2.958900 | 722.39 | 2.04 | 2.7% | — | ok |
+| reduce_sum_f64_concrete-shared_size256_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 4 | faer | 4096 | 2.935201 | 716.60 | 3.45 | 2.1% | — | ok |
+| einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 4 | faer | 1024 | 3.974308 | 3881.16 | 6.56 | 0.6% | — | ok |
+| einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 4 | faer | 1024 | 3.831613 | 3741.81 | 21.69 | 0.8% | — | ok |
+| einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 4 | faer | 1024 | 3.550172 | 3466.96 | 5.02 | 0.9% | — | ok |
+| einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.523563 | 1720.49 | 3.75 | 1.2% | — | ok |
+| einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 4 | faer | 2048 | 3.150774 | 1538.46 | 1.59 | 1.4% | — | ok |
+| einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 4 | faer | 2048 | 2.662348 | 1299.97 | 5.42 | 2.0% | — | ok |
+| einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 4 | faer | 1024 | 2.513123 | 2454.22 | 20.25 | 1.0% | — | ok |
+| einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 4 | faer | 2048 | 3.726986 | 1819.82 | 3.17 | 1.3% | — | ok |
+| einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 4 | faer | 2048 | 3.038087 | 1483.44 | 14.37 | 0.9% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.921361 | 1876.33 | 21.56 | 2.2% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 2.093377 | 2044.31 | 2.57 | 1.6% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.862003 | 1818.36 | 10.47 | 2.7% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 2.035658 | 1987.95 | 17.67 | 1.4% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | einsum3 | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 128 | 2.288530 | 17879.14 | 129.37 | 1.7% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | einsum3 | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 3.338738 | 6520.97 | 35.29 | 0.7% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_concrete-shared | einsum3 | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 128 | 2.261921 | 17671.26 | 81.40 | 1.3% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_eager-shared | einsum3 | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 3.388037 | 6617.26 | 15.50 | 0.8% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 2.066027 | 2017.60 | 2.85 | 2.1% | — | ok |
+| nonad_qr_n2_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.183213 | 4264.09 | 5.76 | 1.0% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.966151 | 1920.07 | 3.45 | 2.7% | — | ok |
+| nonad_qr_n2_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.145954 | 4191.32 | 23.46 | 2.1% | — | ok |
+| nonad_svd_n2_col_major_contiguous_concrete-fresh | svd | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 3.078706 | 3006.55 | 6.76 | 1.5% | — | ok |
+| nonad_svd_n2_col_major_contiguous_eager-no-ad | svd | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.804145 | 5476.85 | 35.49 | 1.6% | — | ok |
+| nonad_svd_n2_col_major_contiguous_concrete-shared | svd | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 3.080976 | 3008.77 | 5.12 | 1.8% | — | ok |
+| nonad_svd_n2_col_major_contiguous_eager-shared | svd | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.805374 | 5479.25 | 18.17 | 0.9% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.769816 | 1728.34 | 5.18 | 2.5% | — | ok |
+| nonad_solve_n2_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.466974 | 4818.31 | 34.37 | 0.9% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.815695 | 1773.14 | 5.90 | 2.4% | — | ok |
+| nonad_solve_n2_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 512 | 2.420916 | 4728.35 | 14.99 | 1.3% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.323799 | 2269.33 | 5.36 | 0.8% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.067707 | 2019.25 | 3.98 | 3.5% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.335069 | 2280.34 | 8.37 | 1.7% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.108096 | 2058.69 | 7.86 | 3.0% | — | ok |
+| nonad_qr_n16_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.176893 | 8503.49 | 43.87 | 1.1% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 3.153714 | 6159.60 | 21.41 | 1.0% | — | ok |
+| nonad_qr_n16_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.184573 | 8533.49 | 15.86 | 1.8% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 3.165493 | 6182.60 | 17.10 | 1.4% | — | ok |
+| nonad_solve_n16_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.023408 | 7903.94 | 23.94 | 1.1% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 1.943131 | 3795.18 | 4.59 | 2.0% | — | ok |
+| nonad_solve_n16_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 256 | 2.021759 | 7897.50 | 17.87 | 1.2% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 1.940261 | 3789.57 | 14.79 | 1.7% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.883552 | 1839.41 | 3.01 | 3.3% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.945571 | 1899.97 | 4.38 | 2.6% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 4 | faer | 1024 | 1.779525 | 1737.82 | 5.71 | 2.6% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 1024 | 2.084926 | 2036.06 | 8.34 | 3.1% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 3.110325 | 6074.85 | 13.15 | 1.6% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 4 | faer | 512 | 1.959020 | 3826.21 | 34.70 | 1.4% | — | ok |
+| add_f64_concrete-shared_size4_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 8 | faer | 4096 | 2.922591 | 713.52 | 3.26 | 2.9% | — | ok |
+| add_f64_concrete-shared_size4_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | dependent10 | 8 | faer | 5120 | 3.230571 | 6309.71 | 28.12 | 0.4% | 630.97 | ok |
+| add_f64_concrete_shared | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 8 | faer | 4096 | 2.873852 | 701.62 | 4.41 | 3.3% | — | ok |
+| add_f64_concrete-shared_size16_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | dependent10 | 8 | faer | 5120 | 3.413656 | 6667.30 | 11.51 | 0.2% | 666.73 | ok |
+| add_f64_concrete-shared_size256_single | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 8 | faer | 2048 | 1.497625 | 731.26 | 2.59 | 2.3% | — | ok |
+| add_f64_concrete-shared_size256_dependent10 | add | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | dependent10 | 8 | faer | 2560 | 1.890072 | 7383.09 | 42.54 | 1.0% | 738.31 | ok |
+| einsum_f64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 2048 | 3.227692 | 1576.02 | 2.70 | 1.4% | — | ok |
+| einsum_f64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 8 | faer | 2048 | 3.307909 | 1615.19 | 11.07 | 0.9% | — | ok |
+| einsum_f64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 1.862994 | 1819.33 | 8.44 | 1.3% | — | ok |
+| einsum_c64_prepared-repeat_n2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 2×2 | col_major_contiguous | single | 8 | faer | 2048 | 3.278690 | 1600.92 | 2.89 | 1.6% | — | ok |
+| einsum_c64_prepared-repeat_n4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 4×4 | col_major_contiguous | single | 8 | faer | 2048 | 3.548371 | 1732.60 | 4.51 | 1.0% | — | ok |
+| einsum_c64_prepared-repeat_n16_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.144465 | 2094.20 | 3.92 | 1.4% | — | ok |
+| solve_f64_concrete-shared_n2_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.966300 | 1920.21 | 15.38 | 1.2% | — | ok |
+| solve_f64_concrete-shared_n4_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4×4 | col_major_contiguous | single | 8 | faer | 1024 | 2.035228 | 1987.53 | 40.55 | 1.7% | — | ok |
+| solve_f64_concrete-shared_n16_single | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 4.137873 | 4040.89 | 11.95 | 0.7% | — | ok |
+| einsum_f64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 8×8 | col_major_contiguous | single | 8 | faer | 2048 | 3.630579 | 1772.74 | 24.09 | 1.3% | — | ok |
+| einsum_f64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | 32×32 | col_major_contiguous | single | 8 | faer | 1024 | 5.640147 | 5507.96 | 74.30 | 1.0% | — | ok |
+| einsum_c64_prepared-repeat_n8_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 8×8 | col_major_contiguous | single | 8 | faer | 1024 | 1.778426 | 1736.74 | 7.96 | 1.3% | — | ok |
+| einsum_c64_prepared-repeat_n32_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | c64 | 32×32 | col_major_contiguous | single | 8 | faer | 1024 | 5.982007 | 5841.80 | 25.82 | 0.6% | — | ok |
+| gather_f64_concrete-shared_size4_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 8 | faer | 2048 | 3.040317 | 1484.53 | 2.15 | 1.5% | — | ok |
+| gather_f64_concrete_shared | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 8 | faer | 2048 | 3.052167 | 1490.32 | 2.34 | 1.5% | — | ok |
+| gather_f64_concrete-shared_size256_single | gather | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 8 | faer | 1024 | 1.779536 | 1737.83 | 6.49 | 1.4% | — | ok |
+| reduce_sum_f64_concrete-shared_size4_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 4 | col_major_contiguous | single | 8 | faer | 4096 | 2.848374 | 695.40 | 3.87 | 2.6% | — | ok |
+| reduce_sum_f64_concrete-shared_size16_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16 | col_major_contiguous | single | 8 | faer | 4096 | 2.951830 | 720.66 | 2.07 | 2.7% | — | ok |
+| reduce_sum_f64_concrete-shared_size256_single | reduce_sum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 256 | col_major_contiguous | single | 8 | faer | 4096 | 3.027717 | 739.19 | 4.39 | 2.0% | — | ok |
+| einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 8 | faer | 1024 | 4.101915 | 4005.78 | 22.73 | 0.7% | — | ok |
+| einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 8 | faer | 1024 | 4.090355 | 3994.49 | 22.93 | 0.5% | — | ok |
+| einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `abcd,dbef->acef` 4×4×4×4, 4×4×4×4 → 4×4×4×4 | col_major_contiguous | single | 8 | faer | 1024 | 3.695177 | 3608.57 | 5.28 | 1.1% | — | ok |
+| einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 8 | faer | 2048 | 3.612619 | 1763.97 | 3.56 | 1.4% | — | ok |
+| einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 8 | faer | 2048 | 3.247651 | 1585.77 | 0.80 | 1.3% | — | ok |
+| einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ax,asb->xsb` 4×4, 4×2×4 → 4×2×4 | col_major_contiguous | single | 8 | faer | 2048 | 2.781175 | 1358.00 | 2.99 | 1.5% | — | ok |
+| einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-repeat | concrete-prepared / allocating / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 8 | faer | 1024 | 2.588611 | 2527.94 | 4.23 | 0.8% | — | ok |
+| einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single | einsum | prepared-into-repeat | concrete-prepared / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 8 | faer | 2048 | 3.455425 | 1687.22 | 16.22 | 1.3% | — | ok |
+| einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single | einsum | dot-general-into-shared | concrete / reused / owned / shared-session | f64 | `ij,jk->ik` 95×95, 95×1 → 95×1 | col_major_contiguous | single | 8 | faer | 2048 | 3.012168 | 1470.79 | 6.66 | 1.1% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.917281 | 1872.34 | 3.05 | 2.5% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.114535 | 2064.98 | 6.54 | 1.5% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.931991 | 1886.71 | 16.51 | 2.3% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.082256 | 2033.45 | 4.36 | 1.7% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | einsum3 | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 128 | 2.252211 | 17595.40 | 156.68 | 1.5% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | einsum3 | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 3.308819 | 6462.54 | 22.64 | 0.4% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_concrete-shared | einsum3 | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 128 | 2.262140 | 17672.97 | 117.93 | 1.6% | — | ok |
+| nonad_einsum3_n2_col_major_contiguous_eager-shared | einsum3 | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 3.301089 | 6447.44 | 27.47 | 0.6% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.221983 | 2169.91 | 6.27 | 2.6% | — | ok |
+| nonad_qr_n2_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.281291 | 4455.65 | 21.70 | 1.6% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.172503 | 2121.58 | 7.58 | 2.6% | — | ok |
+| nonad_qr_n2_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.258831 | 4411.78 | 18.55 | 1.4% | — | ok |
+| nonad_svd_n2_col_major_contiguous_concrete-fresh | svd | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 3.226261 | 3150.65 | 10.43 | 1.4% | — | ok |
+| nonad_svd_n2_col_major_contiguous_eager-no-ad | svd | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.898301 | 5660.74 | 28.43 | 0.9% | — | ok |
+| nonad_svd_n2_col_major_contiguous_concrete-shared | svd | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 3.217472 | 3142.06 | 6.17 | 1.6% | — | ok |
+| nonad_svd_n2_col_major_contiguous_eager-shared | svd | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.882362 | 5629.61 | 20.81 | 0.8% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.881193 | 1837.10 | 4.17 | 2.7% | — | ok |
+| nonad_solve_n2_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.569602 | 5018.75 | 10.53 | 1.1% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.887922 | 1843.67 | 3.91 | 2.9% | — | ok |
+| nonad_solve_n2_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 512 | 2.493194 | 4869.52 | 12.57 | 1.0% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_eager-shared | einsum | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.320529 | 2266.14 | 9.37 | 1.5% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-shared | einsum | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.115975 | 2066.38 | 23.60 | 3.0% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_eager-no-ad | einsum | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.393937 | 2337.83 | 11.32 | 1.5% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-fresh | einsum | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.132025 | 2082.06 | 4.12 | 2.5% | — | ok |
+| nonad_qr_n16_col_major_contiguous_eager-shared | qr | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.214332 | 8649.73 | 35.72 | 1.1% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-shared | qr | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 3.293810 | 6433.22 | 24.29 | 1.1% | — | ok |
+| nonad_qr_n16_col_major_contiguous_eager-no-ad | qr | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.238492 | 8744.11 | 15.59 | 0.8% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-fresh | qr | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 3.236361 | 6321.02 | 22.08 | 0.8% | — | ok |
+| nonad_solve_n16_col_major_contiguous_eager-shared | solve | eager-shared | eager / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.033418 | 7943.04 | 36.60 | 1.2% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-shared | solve | concrete-shared | concrete / allocating / owned / shared-session | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 2.011398 | 3928.51 | 26.02 | 1.5% | — | ok |
+| nonad_solve_n16_col_major_contiguous_eager-no-ad | solve | eager-no-ad | eager / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 256 | 2.030568 | 7931.91 | 67.03 | 1.4% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-fresh | solve | concrete-fresh | concrete / allocating / owned / session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 1.983670 | 3874.36 | 67.04 | 1.7% | — | ok |
+| nonad_einsum_n2_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.905672 | 1861.01 | 4.74 | 2.5% | — | ok |
+| nonad_qr_n2_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 2.127405 | 2077.54 | 9.89 | 2.2% | — | ok |
+| nonad_solve_n2_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 2×2 | col_major_contiguous | single | 8 | faer | 1024 | 1.923621 | 1878.54 | 13.03 | 2.8% | — | ok |
+| nonad_einsum_n16_col_major_contiguous_concrete-scoped | einsum | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 1024 | 2.142505 | 2092.29 | 3.38 | 3.0% | — | ok |
+| nonad_qr_n16_col_major_contiguous_concrete-scoped | qr | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 3.233211 | 6314.87 | 26.47 | 0.9% | — | ok |
+| nonad_solve_n16_col_major_contiguous_concrete-scoped | solve | concrete-scoped | concrete / allocating / owned / execution-scope+session-per-call | f64 | 16×16 | col_major_contiguous | single | 8 | faer | 512 | 2.024209 | 3953.53 | 14.18 | 1.5% | — | ok |
 
 ## Matched non-AD eager comparisons (#98)
 
@@ -460,54 +460,54 @@ All requested QR/SVD outputs are retained. Ordinary einsum uses the same parsed 
 
 | Operation | Shape | Layout | Session | Threads | Direct ns | Eager ns | Eager − direct ns | Eager/direct | Quality |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| einsum | 2×2 | col_major_contiguous | per call diagnostic | 1 | 1710.14 | 2742.17 | 1032.03 | 1.603 | observed; no speedup claim |
-| einsum | 2×2 | col_major_contiguous | shared | 1 | 1706.64 | 2695.12 | 988.48 | 1.579 | observed; no speedup claim |
-| einsum | 2×2 | col_major_contiguous | per call diagnostic | 4 | 1979.68 | 3058.56 | 1078.88 | 1.545 | observed; no speedup claim |
-| einsum | 2×2 | col_major_contiguous | shared | 4 | 1953.38 | 2981.53 | 1028.15 | 1.526 | observed; no speedup claim |
-| einsum | 2×2 | col_major_contiguous | per call diagnostic | 8 | 2049.42 | 3062.18 | 1012.76 | 1.494 | observed; no speedup claim |
-| einsum | 2×2 | col_major_contiguous | shared | 8 | 2022.08 | 3009.50 | 987.42 | 1.488 | observed; no speedup claim |
-| einsum | 16×16 | col_major_contiguous | per call diagnostic | 1 | 1903.33 | 3000.62 | 1097.29 | 1.577 | observed; no speedup claim |
-| einsum | 16×16 | col_major_contiguous | shared | 1 | 1914.22 | 2960.54 | 1046.32 | 1.547 | observed; no speedup claim |
-| einsum | 16×16 | col_major_contiguous | per call diagnostic | 4 | 2200.76 | 3317.46 | 1116.70 | 1.507 | observed; no speedup claim |
-| einsum | 16×16 | col_major_contiguous | shared | 4 | 2199.72 | 3249.03 | 1049.31 | 1.477 | observed; no speedup claim |
-| einsum | 16×16 | col_major_contiguous | per call diagnostic | 8 | 2211.25 | 3383.52 | 1172.27 | 1.530 | observed; no speedup claim |
-| einsum | 16×16 | col_major_contiguous | shared | 8 | 2225.55 | 3305.47 | 1079.92 | 1.485 | observed; no speedup claim |
-| einsum3 | 2×2 | col_major_contiguous | per call diagnostic | 1 | 19419.40 | 7728.92 | -11690.48 | 0.398 | observed; no speedup claim |
-| einsum3 | 2×2 | col_major_contiguous | shared | 1 | 19689.62 | 7595.97 | -12093.65 | 0.386 | observed; no speedup claim |
-| einsum3 | 2×2 | col_major_contiguous | per call diagnostic | 4 | 19424.94 | 8563.05 | -10861.89 | 0.441 | observed; no speedup claim |
-| einsum3 | 2×2 | col_major_contiguous | shared | 4 | 19651.65 | 8499.42 | -11152.23 | 0.433 | observed; no speedup claim |
-| einsum3 | 2×2 | col_major_contiguous | per call diagnostic | 8 | 19887.11 | 8711.21 | -11175.90 | 0.438 | observed; no speedup claim |
-| einsum3 | 2×2 | col_major_contiguous | shared | 8 | 20100.54 | 8732.03 | -11368.51 | 0.434 | observed; no speedup claim |
-| qr | 2×2 | col_major_contiguous | per call diagnostic | 1 | 1483.89 | 4054.99 | 2571.10 | 2.733 | observed; no speedup claim |
-| qr | 2×2 | col_major_contiguous | shared | 1 | 1501.14 | 4023.78 | 2522.64 | 2.680 | observed; no speedup claim |
-| qr | 2×2 | col_major_contiguous | per call diagnostic | 4 | 1926.67 | 4444.90 | 2518.23 | 2.307 | observed; no speedup claim |
-| qr | 2×2 | col_major_contiguous | shared | 4 | 1881.36 | 4389.75 | 2508.39 | 2.333 | observed; no speedup claim |
-| qr | 2×2 | col_major_contiguous | per call diagnostic | 8 | 2113.51 | 4710.19 | 2596.68 | 2.229 | observed; no speedup claim |
-| qr | 2×2 | col_major_contiguous | shared | 8 | 2071.98 | 4700.69 | 2628.71 | 2.269 | observed; no speedup claim |
-| qr | 16×16 | col_major_contiguous | per call diagnostic | 1 | 7549.10 | 10089.25 | 2540.15 | 1.336 | observed; no speedup claim |
-| qr | 16×16 | col_major_contiguous | shared | 1 | 7584.37 | 10154.18 | 2569.81 | 1.339 | observed; no speedup claim |
-| qr | 16×16 | col_major_contiguous | per call diagnostic | 4 | 7960.61 | 10592.29 | 2631.68 | 1.331 | observed; no speedup claim |
-| qr | 16×16 | col_major_contiguous | shared | 4 | 7900.81 | 10475.65 | 2574.84 | 1.326 | observed; no speedup claim |
-| qr | 16×16 | col_major_contiguous | per call diagnostic | 8 | 8143.69 | 10767.67 | 2623.98 | 1.322 | observed; no speedup claim |
-| qr | 16×16 | col_major_contiguous | shared | 8 | 8062.71 | 10644.75 | 2582.04 | 1.320 | observed; no speedup claim |
-| solve | 2×2 | col_major_contiguous | per call diagnostic | 1 | 1431.28 | 4920.74 | 3489.46 | 3.438 | observed; no speedup claim |
-| solve | 2×2 | col_major_contiguous | shared | 1 | 1418.94 | 4894.88 | 3475.94 | 3.450 | observed; no speedup claim |
-| solve | 2×2 | col_major_contiguous | per call diagnostic | 4 | 1789.40 | 5380.11 | 3590.71 | 3.007 | observed; no speedup claim |
-| solve | 2×2 | col_major_contiguous | shared | 4 | 1774.70 | 5182.98 | 3408.28 | 2.920 | observed; no speedup claim |
-| solve | 2×2 | col_major_contiguous | per call diagnostic | 8 | 1878.17 | 5501.49 | 3623.32 | 2.929 | observed; no speedup claim |
-| solve | 2×2 | col_major_contiguous | shared | 8 | 1877.25 | 5349.25 | 3472.00 | 2.850 | observed; no speedup claim |
-| solve | 16×16 | col_major_contiguous | per call diagnostic | 1 | 3476.65 | 7946.35 | 4469.70 | 2.286 | observed; no speedup claim |
-| solve | 16×16 | col_major_contiguous | shared | 1 | 3480.20 | 7962.02 | 4481.82 | 2.288 | observed; no speedup claim |
-| solve | 16×16 | col_major_contiguous | per call diagnostic | 4 | 3781.99 | 8305.83 | 4523.84 | 2.196 | observed; no speedup claim |
-| solve | 16×16 | col_major_contiguous | shared | 4 | 3824.31 | 8269.27 | 4444.96 | 2.162 | observed; no speedup claim |
-| solve | 16×16 | col_major_contiguous | per call diagnostic | 8 | 3989.00 | 8426.07 | 4437.07 | 2.112 | observed; no speedup claim |
-| solve | 16×16 | col_major_contiguous | shared | 8 | 3948.55 | 8377.12 | 4428.57 | 2.122 | observed; no speedup claim |
-| svd | 2×2 | col_major_contiguous | per call diagnostic | 1 | 2631.79 | 5347.86 | 2716.07 | 2.032 | observed; no speedup claim |
-| svd | 2×2 | col_major_contiguous | shared | 1 | 2615.00 | 5262.63 | 2647.63 | 2.012 | observed; no speedup claim |
-| svd | 2×2 | col_major_contiguous | per call diagnostic | 4 | 3002.76 | 5721.56 | 2718.80 | 1.905 | observed; no speedup claim |
-| svd | 2×2 | col_major_contiguous | shared | 4 | 3033.72 | 5670.19 | 2636.47 | 1.869 | observed; no speedup claim |
-| svd | 2×2 | col_major_contiguous | per call diagnostic | 8 | 3249.63 | 5964.77 | 2715.14 | 1.836 | observed; no speedup claim |
-| svd | 2×2 | col_major_contiguous | shared | 8 | 3177.68 | 5845.85 | 2668.17 | 1.840 | observed; no speedup claim |
+| einsum | 2×2 | col_major_contiguous | per call diagnostic | 1 | 1562.24 | 1761.80 | 199.56 | 1.128 | observed; no speedup claim |
+| einsum | 2×2 | col_major_contiguous | shared | 1 | 1735.92 | 1742.15 | 6.23 | 1.004 | observed; no speedup claim |
+| einsum | 2×2 | col_major_contiguous | per call diagnostic | 4 | 1876.33 | 2044.31 | 167.98 | 1.090 | observed; no speedup claim |
+| einsum | 2×2 | col_major_contiguous | shared | 4 | 1818.36 | 1987.95 | 169.59 | 1.093 | observed; no speedup claim |
+| einsum | 2×2 | col_major_contiguous | per call diagnostic | 8 | 1872.34 | 2064.98 | 192.64 | 1.103 | observed; no speedup claim |
+| einsum | 2×2 | col_major_contiguous | shared | 8 | 1886.71 | 2033.45 | 146.74 | 1.078 | observed; no speedup claim |
+| einsum | 16×16 | col_major_contiguous | per call diagnostic | 1 | 1762.29 | 2012.60 | 250.31 | 1.142 | observed; no speedup claim |
+| einsum | 16×16 | col_major_contiguous | shared | 1 | 1757.98 | 1963.88 | 205.90 | 1.117 | observed; no speedup claim |
+| einsum | 16×16 | col_major_contiguous | per call diagnostic | 4 | 2058.69 | 2280.34 | 221.65 | 1.108 | observed; no speedup claim |
+| einsum | 16×16 | col_major_contiguous | shared | 4 | 2019.25 | 2269.33 | 250.08 | 1.124 | observed; no speedup claim |
+| einsum | 16×16 | col_major_contiguous | per call diagnostic | 8 | 2082.06 | 2337.83 | 255.77 | 1.123 | observed; no speedup claim |
+| einsum | 16×16 | col_major_contiguous | shared | 8 | 2066.38 | 2266.14 | 199.76 | 1.097 | observed; no speedup claim |
+| einsum3 | 2×2 | col_major_contiguous | per call diagnostic | 1 | 17254.43 | 5975.55 | -11278.88 | 0.346 | observed; no speedup claim |
+| einsum3 | 2×2 | col_major_contiguous | shared | 1 | 17386.30 | 5882.74 | -11503.56 | 0.338 | observed; no speedup claim |
+| einsum3 | 2×2 | col_major_contiguous | per call diagnostic | 4 | 17879.14 | 6520.97 | -11358.17 | 0.365 | observed; no speedup claim |
+| einsum3 | 2×2 | col_major_contiguous | shared | 4 | 17671.26 | 6617.26 | -11054.00 | 0.374 | observed; no speedup claim |
+| einsum3 | 2×2 | col_major_contiguous | per call diagnostic | 8 | 17595.40 | 6462.54 | -11132.86 | 0.367 | observed; no speedup claim |
+| einsum3 | 2×2 | col_major_contiguous | shared | 8 | 17672.97 | 6447.44 | -11225.53 | 0.365 | observed; no speedup claim |
+| qr | 2×2 | col_major_contiguous | per call diagnostic | 1 | 1470.37 | 3781.40 | 2311.03 | 2.572 | observed; no speedup claim |
+| qr | 2×2 | col_major_contiguous | shared | 1 | 1501.63 | 3777.29 | 2275.66 | 2.515 | observed; no speedup claim |
+| qr | 2×2 | col_major_contiguous | per call diagnostic | 4 | 2017.60 | 4264.09 | 2246.49 | 2.113 | observed; no speedup claim |
+| qr | 2×2 | col_major_contiguous | shared | 4 | 1920.07 | 4191.32 | 2271.25 | 2.183 | observed; no speedup claim |
+| qr | 2×2 | col_major_contiguous | per call diagnostic | 8 | 2169.91 | 4455.65 | 2285.74 | 2.053 | observed; no speedup claim |
+| qr | 2×2 | col_major_contiguous | shared | 8 | 2121.58 | 4411.78 | 2290.20 | 2.079 | observed; no speedup claim |
+| qr | 16×16 | col_major_contiguous | per call diagnostic | 1 | 5615.35 | 8038.48 | 2423.13 | 1.432 | observed; no speedup claim |
+| qr | 16×16 | col_major_contiguous | shared | 1 | 5623.16 | 7994.54 | 2371.38 | 1.422 | observed; no speedup claim |
+| qr | 16×16 | col_major_contiguous | per call diagnostic | 4 | 6182.60 | 8533.49 | 2350.89 | 1.380 | observed; no speedup claim |
+| qr | 16×16 | col_major_contiguous | shared | 4 | 6159.60 | 8503.49 | 2343.89 | 1.381 | observed; no speedup claim |
+| qr | 16×16 | col_major_contiguous | per call diagnostic | 8 | 6321.02 | 8744.11 | 2423.09 | 1.383 | observed; no speedup claim |
+| qr | 16×16 | col_major_contiguous | shared | 8 | 6433.22 | 8649.73 | 2216.51 | 1.345 | observed; no speedup claim |
+| solve | 2×2 | col_major_contiguous | per call diagnostic | 1 | 1405.65 | 4488.10 | 3082.45 | 3.193 | observed; no speedup claim |
+| solve | 2×2 | col_major_contiguous | shared | 1 | 1395.46 | 4416.03 | 3020.57 | 3.165 | observed; no speedup claim |
+| solve | 2×2 | col_major_contiguous | per call diagnostic | 4 | 1728.34 | 4818.31 | 3089.97 | 2.788 | observed; no speedup claim |
+| solve | 2×2 | col_major_contiguous | shared | 4 | 1773.14 | 4728.35 | 2955.21 | 2.667 | observed; no speedup claim |
+| solve | 2×2 | col_major_contiguous | per call diagnostic | 8 | 1837.10 | 5018.75 | 3181.65 | 2.732 | observed; no speedup claim |
+| solve | 2×2 | col_major_contiguous | shared | 8 | 1843.67 | 4869.52 | 3025.85 | 2.641 | observed; no speedup claim |
+| solve | 16×16 | col_major_contiguous | per call diagnostic | 1 | 3494.98 | 7518.14 | 4023.16 | 2.151 | observed; no speedup claim |
+| solve | 16×16 | col_major_contiguous | shared | 1 | 3496.82 | 7499.79 | 4002.97 | 2.145 | observed; no speedup claim |
+| solve | 16×16 | col_major_contiguous | per call diagnostic | 4 | 3789.57 | 7897.50 | 4107.93 | 2.084 | observed; no speedup claim |
+| solve | 16×16 | col_major_contiguous | shared | 4 | 3795.18 | 7903.94 | 4108.76 | 2.083 | observed; no speedup claim |
+| solve | 16×16 | col_major_contiguous | per call diagnostic | 8 | 3874.36 | 7931.91 | 4057.55 | 2.047 | observed; no speedup claim |
+| solve | 16×16 | col_major_contiguous | shared | 8 | 3928.51 | 7943.04 | 4014.53 | 2.022 | observed; no speedup claim |
+| svd | 2×2 | col_major_contiguous | per call diagnostic | 1 | 2633.58 | 5162.55 | 2528.97 | 1.960 | observed; no speedup claim |
+| svd | 2×2 | col_major_contiguous | shared | 1 | 2578.81 | 5069.89 | 2491.08 | 1.966 | observed; no speedup claim |
+| svd | 2×2 | col_major_contiguous | per call diagnostic | 4 | 3006.55 | 5476.85 | 2470.30 | 1.822 | observed; no speedup claim |
+| svd | 2×2 | col_major_contiguous | shared | 4 | 3008.77 | 5479.25 | 2470.48 | 1.821 | observed; no speedup claim |
+| svd | 2×2 | col_major_contiguous | per call diagnostic | 8 | 3150.65 | 5660.74 | 2510.09 | 1.797 | observed; no speedup claim |
+| svd | 2×2 | col_major_contiguous | shared | 8 | 3142.06 | 5629.61 | 2487.55 | 1.792 | observed; no speedup claim |
 
 ## Separate allocation diagnostics
 
@@ -516,119 +516,119 @@ Instrumented executable is built separately after latency collection. Calling-th
 | Corresponding case ID | Threads | Median allocation requests/op | Median requested bytes/op | Status |
 |---|---:|---:|---:|---|
 | nonad_einsum_n2_col_major_contiguous_concrete-fresh | 1 | 10 | 1528 | passed |
-| nonad_einsum_n2_col_major_contiguous_eager-no-ad | 1 | 17 | 4160 | passed |
+| nonad_einsum_n2_col_major_contiguous_eager-no-ad | 1 | 9 | 984 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-shared | 1 | 10 | 1528 | passed |
-| nonad_einsum_n2_col_major_contiguous_eager-shared | 1 | 17 | 4160 | passed |
-| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | 1 | 267 | 33325 | passed |
-| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | 1 | 51 | 11428 | passed |
-| nonad_einsum3_n2_col_major_contiguous_concrete-shared | 1 | 267 | 33325 | passed |
-| nonad_einsum3_n2_col_major_contiguous_eager-shared | 1 | 51 | 11428 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-fresh | 1 | 1 | 624 | passed |
-| nonad_qr_n2_col_major_contiguous_eager-no-ad | 1 | 31 | 5851 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-shared | 1 | 1 | 624 | passed |
-| nonad_qr_n2_col_major_contiguous_eager-shared | 1 | 31 | 5851 | passed |
-| nonad_svd_n2_col_major_contiguous_concrete-fresh | 1 | 1 | 936 | passed |
-| nonad_svd_n2_col_major_contiguous_eager-no-ad | 1 | 36 | 7243 | passed |
-| nonad_svd_n2_col_major_contiguous_concrete-shared | 1 | 1 | 936 | passed |
-| nonad_svd_n2_col_major_contiguous_eager-shared | 1 | 36 | 7243 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-fresh | 1 | 0 | 0 | passed |
-| nonad_solve_n2_col_major_contiguous_eager-no-ad | 1 | 30 | 7171 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-shared | 1 | 0 | 0 | passed |
-| nonad_solve_n2_col_major_contiguous_eager-shared | 1 | 30 | 7171 | passed |
-| nonad_einsum_n16_col_major_contiguous_eager-shared | 1 | 17 | 4160 | passed |
+| nonad_einsum_n2_col_major_contiguous_eager-shared | 1 | 9 | 984 | passed |
+| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | 1 | 267 | 33165 | passed |
+| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | 1 | 29 | 4084 | passed |
+| nonad_einsum3_n2_col_major_contiguous_concrete-shared | 1 | 267 | 33165 | passed |
+| nonad_einsum3_n2_col_major_contiguous_eager-shared | 1 | 29 | 4084 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-fresh | 1 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_eager-no-ad | 1 | 23 | 5507 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-shared | 1 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_eager-shared | 1 | 23 | 5507 | passed |
+| nonad_svd_n2_col_major_contiguous_concrete-fresh | 1 | 0 | 0 | passed |
+| nonad_svd_n2_col_major_contiguous_eager-no-ad | 1 | 24 | 6635 | passed |
+| nonad_svd_n2_col_major_contiguous_concrete-shared | 1 | 0 | 0 | passed |
+| nonad_svd_n2_col_major_contiguous_eager-shared | 1 | 24 | 6635 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-fresh | 1 | 1 | 16 | passed |
+| nonad_solve_n2_col_major_contiguous_eager-no-ad | 1 | 26 | 6979 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-shared | 1 | 1 | 16 | passed |
+| nonad_solve_n2_col_major_contiguous_eager-shared | 1 | 26 | 6979 | passed |
+| nonad_einsum_n16_col_major_contiguous_eager-shared | 1 | 9 | 984 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-shared | 1 | 10 | 1528 | passed |
-| nonad_einsum_n16_col_major_contiguous_eager-no-ad | 1 | 17 | 4160 | passed |
+| nonad_einsum_n16_col_major_contiguous_eager-no-ad | 1 | 9 | 984 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-fresh | 1 | 10 | 1528 | passed |
-| nonad_qr_n16_col_major_contiguous_eager-shared | 1 | 31 | 5851 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-shared | 1 | 1 | 624 | passed |
-| nonad_qr_n16_col_major_contiguous_eager-no-ad | 1 | 31 | 5851 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-fresh | 1 | 1 | 624 | passed |
-| nonad_solve_n16_col_major_contiguous_eager-shared | 1 | 30 | 7171 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-shared | 1 | 0 | 0 | passed |
-| nonad_solve_n16_col_major_contiguous_eager-no-ad | 1 | 30 | 7171 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-fresh | 1 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_eager-shared | 1 | 23 | 5507 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-shared | 1 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_eager-no-ad | 1 | 23 | 5507 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-fresh | 1 | 0 | 0 | passed |
+| nonad_solve_n16_col_major_contiguous_eager-shared | 1 | 26 | 6979 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-shared | 1 | 1 | 16 | passed |
+| nonad_solve_n16_col_major_contiguous_eager-no-ad | 1 | 26 | 6979 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-fresh | 1 | 1 | 16 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-scoped | 1 | 10 | 1528 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-scoped | 1 | 1 | 624 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-scoped | 1 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-scoped | 1 | 0 | 0 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-scoped | 1 | 1 | 16 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-scoped | 1 | 10 | 1528 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-scoped | 1 | 1 | 624 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-scoped | 1 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-scoped | 1 | 0 | 0 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-scoped | 1 | 1 | 16 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-fresh | 4 | 10 | 1528 | passed |
-| nonad_einsum_n2_col_major_contiguous_eager-no-ad | 4 | 17 | 4160 | passed |
+| nonad_einsum_n2_col_major_contiguous_eager-no-ad | 4 | 9 | 984 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-shared | 4 | 10 | 1528 | passed |
-| nonad_einsum_n2_col_major_contiguous_eager-shared | 4 | 17 | 4160 | passed |
-| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | 4 | 267 | 33325 | passed |
-| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | 4 | 51 | 11428 | passed |
-| nonad_einsum3_n2_col_major_contiguous_concrete-shared | 4 | 267 | 33325 | passed |
-| nonad_einsum3_n2_col_major_contiguous_eager-shared | 4 | 51 | 11428 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-fresh | 4 | 1 | 624 | passed |
-| nonad_qr_n2_col_major_contiguous_eager-no-ad | 4 | 31 | 5851 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-shared | 4 | 1 | 624 | passed |
-| nonad_qr_n2_col_major_contiguous_eager-shared | 4 | 31 | 5851 | passed |
-| nonad_svd_n2_col_major_contiguous_concrete-fresh | 4 | 1 | 936 | passed |
-| nonad_svd_n2_col_major_contiguous_eager-no-ad | 4 | 36 | 7243 | passed |
-| nonad_svd_n2_col_major_contiguous_concrete-shared | 4 | 1 | 936 | passed |
-| nonad_svd_n2_col_major_contiguous_eager-shared | 4 | 36 | 7243 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-fresh | 4 | 0 | 0 | passed |
-| nonad_solve_n2_col_major_contiguous_eager-no-ad | 4 | 30 | 7171 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-shared | 4 | 0 | 0 | passed |
-| nonad_solve_n2_col_major_contiguous_eager-shared | 4 | 30 | 7171 | passed |
-| nonad_einsum_n16_col_major_contiguous_eager-shared | 4 | 17 | 4160 | passed |
+| nonad_einsum_n2_col_major_contiguous_eager-shared | 4 | 9 | 984 | passed |
+| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | 4 | 267 | 33165 | passed |
+| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | 4 | 29 | 4084 | passed |
+| nonad_einsum3_n2_col_major_contiguous_concrete-shared | 4 | 267 | 33165 | passed |
+| nonad_einsum3_n2_col_major_contiguous_eager-shared | 4 | 29 | 4084 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-fresh | 4 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_eager-no-ad | 4 | 23 | 5507 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-shared | 4 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_eager-shared | 4 | 23 | 5507 | passed |
+| nonad_svd_n2_col_major_contiguous_concrete-fresh | 4 | 0 | 0 | passed |
+| nonad_svd_n2_col_major_contiguous_eager-no-ad | 4 | 24 | 6635 | passed |
+| nonad_svd_n2_col_major_contiguous_concrete-shared | 4 | 0 | 0 | passed |
+| nonad_svd_n2_col_major_contiguous_eager-shared | 4 | 24 | 6635 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-fresh | 4 | 1 | 16 | passed |
+| nonad_solve_n2_col_major_contiguous_eager-no-ad | 4 | 26 | 6979 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-shared | 4 | 1 | 16 | passed |
+| nonad_solve_n2_col_major_contiguous_eager-shared | 4 | 26 | 6979 | passed |
+| nonad_einsum_n16_col_major_contiguous_eager-shared | 4 | 9 | 984 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-shared | 4 | 10 | 1528 | passed |
-| nonad_einsum_n16_col_major_contiguous_eager-no-ad | 4 | 17 | 4160 | passed |
+| nonad_einsum_n16_col_major_contiguous_eager-no-ad | 4 | 9 | 984 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-fresh | 4 | 10 | 1528 | passed |
-| nonad_qr_n16_col_major_contiguous_eager-shared | 4 | 31 | 5851 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-shared | 4 | 1 | 624 | passed |
-| nonad_qr_n16_col_major_contiguous_eager-no-ad | 4 | 31 | 5851 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-fresh | 4 | 1 | 624 | passed |
-| nonad_solve_n16_col_major_contiguous_eager-shared | 4 | 30 | 7171 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-shared | 4 | 0 | 0 | passed |
-| nonad_solve_n16_col_major_contiguous_eager-no-ad | 4 | 30 | 7171 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-fresh | 4 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_eager-shared | 4 | 23 | 5507 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-shared | 4 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_eager-no-ad | 4 | 23 | 5507 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-fresh | 4 | 0 | 0 | passed |
+| nonad_solve_n16_col_major_contiguous_eager-shared | 4 | 26 | 6979 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-shared | 4 | 1 | 16 | passed |
+| nonad_solve_n16_col_major_contiguous_eager-no-ad | 4 | 26 | 6979 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-fresh | 4 | 1 | 16 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-scoped | 4 | 10 | 1528 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-scoped | 4 | 1 | 624 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-scoped | 4 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-scoped | 4 | 0 | 0 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-scoped | 4 | 1 | 16 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-scoped | 4 | 10 | 1528 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-scoped | 4 | 1 | 624 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-scoped | 4 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-scoped | 4 | 0 | 0 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-scoped | 4 | 1 | 16 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-fresh | 8 | 10 | 1528 | passed |
-| nonad_einsum_n2_col_major_contiguous_eager-no-ad | 8 | 17 | 4160 | passed |
+| nonad_einsum_n2_col_major_contiguous_eager-no-ad | 8 | 9 | 984 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-shared | 8 | 10 | 1528 | passed |
-| nonad_einsum_n2_col_major_contiguous_eager-shared | 8 | 17 | 4160 | passed |
-| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | 8 | 267 | 33325 | passed |
-| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | 8 | 51 | 11428 | passed |
-| nonad_einsum3_n2_col_major_contiguous_concrete-shared | 8 | 267 | 33325 | passed |
-| nonad_einsum3_n2_col_major_contiguous_eager-shared | 8 | 51 | 11428 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-fresh | 8 | 1 | 624 | passed |
-| nonad_qr_n2_col_major_contiguous_eager-no-ad | 8 | 31 | 5851 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-shared | 8 | 1 | 624 | passed |
-| nonad_qr_n2_col_major_contiguous_eager-shared | 8 | 31 | 5851 | passed |
-| nonad_svd_n2_col_major_contiguous_concrete-fresh | 8 | 1 | 936 | passed |
-| nonad_svd_n2_col_major_contiguous_eager-no-ad | 8 | 36 | 7243 | passed |
-| nonad_svd_n2_col_major_contiguous_concrete-shared | 8 | 1 | 936 | passed |
-| nonad_svd_n2_col_major_contiguous_eager-shared | 8 | 36 | 7243 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-fresh | 8 | 0 | 0 | passed |
-| nonad_solve_n2_col_major_contiguous_eager-no-ad | 8 | 30 | 7171 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-shared | 8 | 0 | 0 | passed |
-| nonad_solve_n2_col_major_contiguous_eager-shared | 8 | 30 | 7171 | passed |
-| nonad_einsum_n16_col_major_contiguous_eager-shared | 8 | 17 | 4160 | passed |
+| nonad_einsum_n2_col_major_contiguous_eager-shared | 8 | 9 | 984 | passed |
+| nonad_einsum3_n2_col_major_contiguous_concrete-fresh | 8 | 267 | 33165 | passed |
+| nonad_einsum3_n2_col_major_contiguous_eager-no-ad | 8 | 29 | 4084 | passed |
+| nonad_einsum3_n2_col_major_contiguous_concrete-shared | 8 | 267 | 33165 | passed |
+| nonad_einsum3_n2_col_major_contiguous_eager-shared | 8 | 29 | 4084 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-fresh | 8 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_eager-no-ad | 8 | 23 | 5507 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-shared | 8 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_eager-shared | 8 | 23 | 5507 | passed |
+| nonad_svd_n2_col_major_contiguous_concrete-fresh | 8 | 0 | 0 | passed |
+| nonad_svd_n2_col_major_contiguous_eager-no-ad | 8 | 24 | 6635 | passed |
+| nonad_svd_n2_col_major_contiguous_concrete-shared | 8 | 0 | 0 | passed |
+| nonad_svd_n2_col_major_contiguous_eager-shared | 8 | 24 | 6635 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-fresh | 8 | 1 | 16 | passed |
+| nonad_solve_n2_col_major_contiguous_eager-no-ad | 8 | 26 | 6979 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-shared | 8 | 1 | 16 | passed |
+| nonad_solve_n2_col_major_contiguous_eager-shared | 8 | 26 | 6979 | passed |
+| nonad_einsum_n16_col_major_contiguous_eager-shared | 8 | 9 | 984 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-shared | 8 | 10 | 1528 | passed |
-| nonad_einsum_n16_col_major_contiguous_eager-no-ad | 8 | 17 | 4160 | passed |
+| nonad_einsum_n16_col_major_contiguous_eager-no-ad | 8 | 9 | 984 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-fresh | 8 | 10 | 1528 | passed |
-| nonad_qr_n16_col_major_contiguous_eager-shared | 8 | 31 | 5851 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-shared | 8 | 1 | 624 | passed |
-| nonad_qr_n16_col_major_contiguous_eager-no-ad | 8 | 31 | 5851 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-fresh | 8 | 1 | 624 | passed |
-| nonad_solve_n16_col_major_contiguous_eager-shared | 8 | 30 | 7171 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-shared | 8 | 0 | 0 | passed |
-| nonad_solve_n16_col_major_contiguous_eager-no-ad | 8 | 30 | 7171 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-fresh | 8 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_eager-shared | 8 | 23 | 5507 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-shared | 8 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_eager-no-ad | 8 | 23 | 5507 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-fresh | 8 | 0 | 0 | passed |
+| nonad_solve_n16_col_major_contiguous_eager-shared | 8 | 26 | 6979 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-shared | 8 | 1 | 16 | passed |
+| nonad_solve_n16_col_major_contiguous_eager-no-ad | 8 | 26 | 6979 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-fresh | 8 | 1 | 16 | passed |
 | nonad_einsum_n2_col_major_contiguous_concrete-scoped | 8 | 10 | 1528 | passed |
-| nonad_qr_n2_col_major_contiguous_concrete-scoped | 8 | 1 | 624 | passed |
-| nonad_solve_n2_col_major_contiguous_concrete-scoped | 8 | 0 | 0 | passed |
+| nonad_qr_n2_col_major_contiguous_concrete-scoped | 8 | 0 | 0 | passed |
+| nonad_solve_n2_col_major_contiguous_concrete-scoped | 8 | 1 | 16 | passed |
 | nonad_einsum_n16_col_major_contiguous_concrete-scoped | 8 | 10 | 1528 | passed |
-| nonad_qr_n16_col_major_contiguous_concrete-scoped | 8 | 1 | 624 | passed |
-| nonad_solve_n16_col_major_contiguous_concrete-scoped | 8 | 0 | 0 | passed |
+| nonad_qr_n16_col_major_contiguous_concrete-scoped | 8 | 0 | 0 | passed |
+| nonad_solve_n16_col_major_contiguous_concrete-scoped | 8 | 1 | 16 | passed |
 
 ## Per-route timing boundaries
 
@@ -667,31 +667,31 @@ Shared-session routes enter/exit the session once around warmup/calibration/all 
 Wall observations `wall_allocations_t1.json`:
 ```json
 {
-  "collection_total_seconds": 0.12535355100408196,
-  "case_process_seconds": 0.09063123601663392
+  "collection_total_seconds": 0.11155400704592466,
+  "case_process_seconds": 0.07848590041976422
 }
 ```
 
 Wall observations `wall_allocations_t4.json`:
 ```json
 {
-  "collection_total_seconds": 0.1189764250011649,
-  "case_process_seconds": 0.08562365102989133
+  "collection_total_seconds": 0.10452775203157216,
+  "case_process_seconds": 0.07195779599715024
 }
 ```
 
 Wall observations `wall_allocations_t8.json`:
 ```json
 {
-  "collection_total_seconds": 0.1312058710027486,
-  "case_process_seconds": 0.09693626408989076
+  "collection_total_seconds": 0.12109737505670637,
+  "case_process_seconds": 0.08819413476157933
 }
 ```
 
 Wall observations `wall_command.json`:
 ```json
 {
-  "command_seconds_through_collection": 195.281246345,
+  "command_seconds_through_collection": 216.718675512,
   "scope": "command startup through collection; excludes report rendering and publication",
   "budget_seconds": 120.0,
   "budget_status": "over_budget; diagnostic only"
@@ -701,34 +701,34 @@ Wall observations `wall_command.json`:
 Wall observations `wall_measure_t1.json`:
 ```json
 {
-  "collection_total_seconds": 3.8270645000011427,
-  "case_process_seconds": 3.7756155310053146
+  "collection_total_seconds": 3.6821725158952177,
+  "case_process_seconds": 3.631813963293098
 }
 ```
 
 Wall observations `wall_measure_t4.json`:
 ```json
 {
-  "collection_total_seconds": 3.744724578005844,
-  "case_process_seconds": 3.7012293129664613
+  "collection_total_seconds": 3.635961794992909,
+  "case_process_seconds": 3.592908878577873
 }
 ```
 
 Wall observations `wall_measure_t8.json`:
 ```json
 {
-  "collection_total_seconds": 3.7552086860087,
-  "case_process_seconds": 3.7115222420543432
+  "collection_total_seconds": 3.713944574003108,
+  "case_process_seconds": 3.671299769775942
 }
 ```
 
 Wall observations `wall_phases.json`:
 ```json
 {
-  "validation_and_latency_build_seconds": 0.366834625,
-  "metadata_and_latency_collection_seconds": 30.297309462,
-  "allocation_diagnostic_build_seconds": 163.968979275,
-  "allocation_collection_seconds": 0.596290254,
-  "command_before_report_seconds": 195.229413616
+  "validation_and_latency_build_seconds": 0.347623532,
+  "metadata_and_latency_collection_seconds": 30.092004307,
+  "allocation_diagnostic_build_seconds": 185.666007597,
+  "allocation_collection_seconds": 0.559248031,
+  "command_before_report_seconds": 216.664883467
 }
 ```

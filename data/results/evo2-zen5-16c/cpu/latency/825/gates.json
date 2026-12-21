@@ -1,0 +1,90 @@
+[
+  {
+    "case_id": "backward_t1",
+    "arm": "backward",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.8231964229129902,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "case_id": "backward_t8",
+    "arm": "backward",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.8527885071498575,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "case_id": "forward_backward_eager_tracked_t1",
+    "arm": "forward_backward_eager_tracked",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.745908859194966,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "case_id": "forward_backward_eager_tracked_t8",
+    "arm": "forward_backward_eager_tracked",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.7686734709989119,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "case_id": "forward_direct_vs_inference_t1",
+    "arm": "forward_direct_vs_inference",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.783003701791472,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "case_id": "forward_direct_vs_inference_t8",
+    "arm": "forward_direct_vs_inference",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.7876835403219299,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "case_id": "forward_eager_untracked_t1",
+    "arm": "forward_eager_untracked",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.9930261908974737,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "case_id": "forward_eager_untracked_t8",
+    "arm": "forward_eager_untracked",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.9781445971858884,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  }
+]

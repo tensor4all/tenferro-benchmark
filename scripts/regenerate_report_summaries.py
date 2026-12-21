@@ -539,7 +539,9 @@ def check(result_dir: Path = ROOT / "result", root: Path = ROOT) -> int:
             if not sources:
                 problems.append(f"{relative}: {summary.name} records no source_runs")
                 continue
-            untracked = [run for run in sources if not _tracked_sources(run, root)]
+            retained = document.get("retained_source_run")
+            dependencies = sources + ([retained] if retained else [])
+            untracked = [run for run in dependencies if not _tracked_sources(run, root)]
             if untracked:
                 problems += [
                     f"{relative}: source run `{run}` is not tracked by git"

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target_profile": "evo2-zen5-16c",
   "suite_id": "cpu/small_work",
-  "timestamp": "2026-12-12T03:59:41Z",
-  "tenferro_commit": "d87a554ba64117525dd5c2415b373f8ebd09891c",
+  "timestamp": "2026-12-21T00:28:16Z",
+  "tenferro_commit": "4a9a7fdca885c1717fdf5a7c7c6246920e796dcd",
   "hardware": {
     "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
     "host": "EVO-X2",
@@ -19,8 +19,8 @@
       "case": "add_f64_concrete-shared_size16_dependent10",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 7546.40625,
-      "iqr": 34.94140625,
+      "median": 6449.505859375,
+      "iqr": 29.353515625,
       "status": "ok",
       "verified": true
     },
@@ -28,8 +28,8 @@
       "case": "add_f64_concrete-shared_size16_dependent10",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 10214.953125,
-      "iqr": 24.6875,
+      "median": 6775.14453125,
+      "iqr": 18.564453125,
       "status": "ok",
       "verified": true
     },
@@ -37,8 +37,8 @@
       "case": "add_f64_concrete-shared_size16_dependent10",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 10148.5078125,
-      "iqr": 25.583984375,
+      "median": 6667.296875,
+      "iqr": 11.513671875,
       "status": "ok",
       "verified": true
     },
@@ -46,8 +46,8 @@
       "case": "add_f64_concrete-shared_size256_dependent10",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 7716.6328125,
-      "iqr": 34.353515625,
+      "median": 6739.22265625,
+      "iqr": 19.140625,
       "status": "ok",
       "verified": true
     },
@@ -55,8 +55,8 @@
       "case": "add_f64_concrete-shared_size256_dependent10",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 10594.94140625,
-      "iqr": 154.15625,
+      "median": 7313.09765625,
+      "iqr": 32.244140625,
       "status": "ok",
       "verified": true
     },
@@ -64,8 +64,8 @@
       "case": "add_f64_concrete-shared_size256_dependent10",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 10440.0625,
-      "iqr": 39.7265625,
+      "median": 7383.09375,
+      "iqr": 42.537109375,
       "status": "ok",
       "verified": true
     },
@@ -73,8 +73,8 @@
       "case": "add_f64_concrete-shared_size256_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 868.4541015625,
-      "iqr": 21.989013671875,
+      "median": 754.42724609375,
+      "iqr": 1.747802734375,
       "status": "ok",
       "verified": true
     },
@@ -82,8 +82,8 @@
       "case": "add_f64_concrete-shared_size256_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1120.70166015625,
-      "iqr": 4.22802734375,
+      "median": 756.3681640625,
+      "iqr": 2.842041015625,
       "status": "ok",
       "verified": true
     },
@@ -91,8 +91,8 @@
       "case": "add_f64_concrete-shared_size256_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1094.9267578125,
-      "iqr": 7.097412109375,
+      "median": 731.26220703125,
+      "iqr": 2.58544921875,
       "status": "ok",
       "verified": true
     },
@@ -100,8 +100,8 @@
       "case": "add_f64_concrete-shared_size4_dependent10",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 7476.501953125,
-      "iqr": 18.18359375,
+      "median": 6483.859375,
+      "iqr": 28.076171875,
       "status": "ok",
       "verified": true
     },
@@ -109,8 +109,8 @@
       "case": "add_f64_concrete-shared_size4_dependent10",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 10651.109375,
-      "iqr": 30.7421875,
+      "median": 6355.625,
+      "iqr": 6.9921875,
       "status": "ok",
       "verified": true
     },
@@ -118,8 +118,8 @@
       "case": "add_f64_concrete-shared_size4_dependent10",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 9975.15625,
-      "iqr": 35.994140625,
+      "median": 6309.708984375,
+      "iqr": 28.1240234375,
       "status": "ok",
       "verified": true
     },
@@ -127,8 +127,8 @@
       "case": "add_f64_concrete-shared_size4_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 829.346435546875,
-      "iqr": 4.3359375,
+      "median": 700.754150390625,
+      "iqr": 2.1851806640625,
       "status": "ok",
       "verified": true
     },
@@ -136,8 +136,8 @@
       "case": "add_f64_concrete-shared_size4_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1097.99267578125,
-      "iqr": 4.230712890625,
+      "median": 688.86572265625,
+      "iqr": 0.966796875,
       "status": "ok",
       "verified": true
     },
@@ -145,8 +145,8 @@
       "case": "add_f64_concrete-shared_size4_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1049.04443359375,
-      "iqr": 11.805908203125,
+      "median": 713.523193359375,
+      "iqr": 3.2637939453125,
       "status": "ok",
       "verified": true
     },
@@ -154,8 +154,8 @@
       "case": "add_f64_concrete_shared",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 794.97265625,
-      "iqr": 2.6915283203125,
+      "median": 700.986083984375,
+      "iqr": 1.2938232421875,
       "status": "ok",
       "verified": true
     },
@@ -163,8 +163,8 @@
       "case": "add_f64_concrete_shared",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1109.125,
-      "iqr": 12.40234375,
+      "median": 682.371826171875,
+      "iqr": 1.500244140625,
       "status": "ok",
       "verified": true
     },
@@ -172,8 +172,8 @@
       "case": "add_f64_concrete_shared",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1065.92333984375,
-      "iqr": 15.56591796875,
+      "median": 701.6240234375,
+      "iqr": 4.407958984375,
       "status": "ok",
       "verified": true
     },
@@ -181,8 +181,8 @@
       "case": "einsum_c64_prepared-repeat_n16_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1947.7998046875,
-      "iqr": 11.69482421875,
+      "median": 1807.615234375,
+      "iqr": 29.0322265625,
       "status": "ok",
       "verified": true
     },
@@ -190,8 +190,8 @@
       "case": "einsum_c64_prepared-repeat_n16_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 2147.2373046875,
-      "iqr": 28.1630859375,
+      "median": 2028.7265625,
+      "iqr": 15.71142578125,
       "status": "ok",
       "verified": true
     },
@@ -199,8 +199,8 @@
       "case": "einsum_c64_prepared-repeat_n16_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 2184.4033203125,
-      "iqr": 10.6630859375,
+      "median": 2094.2041015625,
+      "iqr": 3.92041015625,
       "status": "ok",
       "verified": true
     },
@@ -208,8 +208,8 @@
       "case": "einsum_c64_prepared-repeat_n2_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1385.55712890625,
-      "iqr": 32.371826171875,
+      "median": 1279.51953125,
+      "iqr": 1.152099609375,
       "status": "ok",
       "verified": true
     },
@@ -217,8 +217,8 @@
       "case": "einsum_c64_prepared-repeat_n2_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1730.3994140625,
-      "iqr": 3.310546875,
+      "median": 1563.013671875,
+      "iqr": 3.1884765625,
       "status": "ok",
       "verified": true
     },
@@ -226,8 +226,8 @@
       "case": "einsum_c64_prepared-repeat_n2_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1701.5234375,
-      "iqr": 5.173828125,
+      "median": 1600.9228515625,
+      "iqr": 2.892578125,
       "status": "ok",
       "verified": true
     },
@@ -235,8 +235,8 @@
       "case": "einsum_c64_prepared-repeat_n32_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 4712.2548828125,
-      "iqr": 29.7939453125,
+      "median": 4598.39453125,
+      "iqr": 15.8193359375,
       "status": "ok",
       "verified": true
     },
@@ -244,8 +244,8 @@
       "case": "einsum_c64_prepared-repeat_n32_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 8387.24609375,
-      "iqr": 19.95068359375,
+      "median": 5960.775390625,
+      "iqr": 27.4404296875,
       "status": "ok",
       "verified": true
     },
@@ -253,8 +253,8 @@
       "case": "einsum_c64_prepared-repeat_n32_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 8647.39453125,
-      "iqr": 77.37646484375,
+      "median": 5841.8037109375,
+      "iqr": 25.82421875,
       "status": "ok",
       "verified": true
     },
@@ -262,8 +262,8 @@
       "case": "einsum_c64_prepared-repeat_n4_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1530.8115234375,
-      "iqr": 16.813232421875,
+      "median": 1389.95068359375,
+      "iqr": 5.03173828125,
       "status": "ok",
       "verified": true
     },
@@ -271,8 +271,8 @@
       "case": "einsum_c64_prepared-repeat_n4_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1762.92822265625,
-      "iqr": 1.965087890625,
+      "median": 1656.40966796875,
+      "iqr": 2.49755859375,
       "status": "ok",
       "verified": true
     },
@@ -280,8 +280,8 @@
       "case": "einsum_c64_prepared-repeat_n4_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1775.2275390625,
-      "iqr": 6.1572265625,
+      "median": 1732.60302734375,
+      "iqr": 4.51123046875,
       "status": "ok",
       "verified": true
     },
@@ -289,8 +289,8 @@
       "case": "einsum_c64_prepared-repeat_n8_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1583.080078125,
-      "iqr": 3.151611328125,
+      "median": 1466.08154296875,
+      "iqr": 9.86083984375,
       "status": "ok",
       "verified": true
     },
@@ -298,8 +298,8 @@
       "case": "einsum_c64_prepared-repeat_n8_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1806.662109375,
-      "iqr": 8.4619140625,
+      "median": 1711.197265625,
+      "iqr": 12.51416015625,
       "status": "ok",
       "verified": true
     },
@@ -307,8 +307,8 @@
       "case": "einsum_c64_prepared-repeat_n8_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1803.390625,
-      "iqr": 11.09814453125,
+      "median": 1736.744140625,
+      "iqr": 7.9638671875,
       "status": "ok",
       "verified": true
     },
@@ -316,8 +316,8 @@
       "case": "einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single",
       "group": "threads=1",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 3551.685546875,
-      "iqr": 40.15966796875,
+      "median": 3170.818359375,
+      "iqr": 7.236328125,
       "status": "ok",
       "verified": true
     },
@@ -325,8 +325,8 @@
       "case": "einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single",
       "group": "threads=4",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 3807.390625,
-      "iqr": 6.12744140625,
+      "median": 3466.96484375,
+      "iqr": 5.01904296875,
       "status": "ok",
       "verified": true
     },
@@ -334,8 +334,8 @@
       "case": "einsum_f64_dot-general-into-shared_abcd-dbef-acef_d4_single",
       "group": "threads=8",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 4024.5419921875,
-      "iqr": 28.07080078125,
+      "median": 3608.5712890625,
+      "iqr": 5.27783203125,
       "status": "ok",
       "verified": true
     },
@@ -343,8 +343,8 @@
       "case": "einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single",
       "group": "threads=1",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 1340.47998046875,
-      "iqr": 2.62451171875,
+      "median": 1014.02880859375,
+      "iqr": 5.44873046875,
       "status": "ok",
       "verified": true
     },
@@ -352,8 +352,8 @@
       "case": "einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single",
       "group": "threads=4",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 1608.25537109375,
-      "iqr": 1.931396484375,
+      "median": 1299.974609375,
+      "iqr": 5.424560546875,
       "status": "ok",
       "verified": true
     },
@@ -361,8 +361,8 @@
       "case": "einsum_f64_dot-general-into-shared_ax-asb-xsb_d4s2_single",
       "group": "threads=8",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 1604.77880859375,
-      "iqr": 3.771728515625,
+      "median": 1357.99560546875,
+      "iqr": 2.99072265625,
       "status": "ok",
       "verified": true
     },
@@ -370,8 +370,8 @@
       "case": "einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single",
       "group": "threads=1",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 2669.59375,
-      "iqr": 41.66845703125,
+      "median": 1482.8828125,
+      "iqr": 2.978515625,
       "status": "ok",
       "verified": true
     },
@@ -379,8 +379,8 @@
       "case": "einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single",
       "group": "threads=4",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 2935.9140625,
-      "iqr": 6.4697265625,
+      "median": 1483.44091796875,
+      "iqr": 14.36962890625,
       "status": "ok",
       "verified": true
     },
@@ -388,8 +388,8 @@
       "case": "einsum_f64_dot-general-into-shared_ij-jk-ik_m95k95n1_single",
       "group": "threads=8",
       "backend": "tenferro-dot-general-into-shared",
-      "median": 3019.4951171875,
-      "iqr": 6.7724609375,
+      "median": 1470.78515625,
+      "iqr": 6.65966796875,
       "status": "ok",
       "verified": true
     },
@@ -397,8 +397,8 @@
       "case": "einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 3817.9560546875,
-      "iqr": 31.3515625,
+      "median": 3525.45703125,
+      "iqr": 11.26416015625,
       "status": "ok",
       "verified": true
     },
@@ -406,8 +406,8 @@
       "case": "einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 4107.087890625,
-      "iqr": 13.8271484375,
+      "median": 3741.8095703125,
+      "iqr": 21.689453125,
       "status": "ok",
       "verified": true
     },
@@ -415,8 +415,8 @@
       "case": "einsum_f64_prepared-into-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 4263.7822265625,
-      "iqr": 6.19580078125,
+      "median": 3994.4873046875,
+      "iqr": 22.9287109375,
       "status": "ok",
       "verified": true
     },
@@ -424,8 +424,8 @@
       "case": "einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 1594.5888671875,
-      "iqr": 42.798583984375,
+      "median": 1284.6904296875,
+      "iqr": 7.644287109375,
       "status": "ok",
       "verified": true
     },
@@ -433,8 +433,8 @@
       "case": "einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 1889.0615234375,
-      "iqr": 10.517333984375,
+      "median": 1538.4638671875,
+      "iqr": 1.591552734375,
       "status": "ok",
       "verified": true
     },
@@ -442,8 +442,8 @@
       "case": "einsum_f64_prepared-into-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 1865.361328125,
-      "iqr": 25.4873046875,
+      "median": 1585.76708984375,
+      "iqr": 0.798095703125,
       "status": "ok",
       "verified": true
     },
@@ -451,8 +451,8 @@
       "case": "einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 2923.9609375,
-      "iqr": 8.4765625,
+      "median": 1696.5048828125,
+      "iqr": 15.109130859375,
       "status": "ok",
       "verified": true
     },
@@ -460,8 +460,8 @@
       "case": "einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 3220.9345703125,
-      "iqr": 11.19091796875,
+      "median": 1819.8173828125,
+      "iqr": 3.166015625,
       "status": "ok",
       "verified": true
     },
@@ -469,8 +469,8 @@
       "case": "einsum_f64_prepared-into-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-into-repeat",
-      "median": 3236.24609375,
-      "iqr": 7.958984375,
+      "median": 1687.21923828125,
+      "iqr": 16.21533203125,
       "status": "ok",
       "verified": true
     },
@@ -478,8 +478,8 @@
       "case": "einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 3727.75390625,
-      "iqr": 17.5673828125,
+      "median": 3606.9580078125,
+      "iqr": 6.54736328125,
       "status": "ok",
       "verified": true
     },
@@ -487,8 +487,8 @@
       "case": "einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 3981.212890625,
-      "iqr": 6.0888671875,
+      "median": 3881.16015625,
+      "iqr": 6.56298828125,
       "status": "ok",
       "verified": true
     },
@@ -496,8 +496,8 @@
       "case": "einsum_f64_prepared-repeat_abcd-dbef-acef_d4_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 4202.6904296875,
-      "iqr": 13.0849609375,
+      "median": 4005.7763671875,
+      "iqr": 22.7333984375,
       "status": "ok",
       "verified": true
     },
@@ -505,8 +505,8 @@
       "case": "einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1606.33642578125,
-      "iqr": 23.864013671875,
+      "median": 1471.154296875,
+      "iqr": 5.8984375,
       "status": "ok",
       "verified": true
     },
@@ -514,8 +514,8 @@
       "case": "einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1800.1201171875,
-      "iqr": 20.2431640625,
+      "median": 1720.48974609375,
+      "iqr": 3.74755859375,
       "status": "ok",
       "verified": true
     },
@@ -523,8 +523,8 @@
       "case": "einsum_f64_prepared-repeat_ax-asb-xsb_d4s2_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1800.685546875,
-      "iqr": 5.2001953125,
+      "median": 1763.97412109375,
+      "iqr": 3.559814453125,
       "status": "ok",
       "verified": true
     },
@@ -532,8 +532,8 @@
       "case": "einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 2276.9306640625,
-      "iqr": 39.43212890625,
+      "median": 2233.3056640625,
+      "iqr": 3.70068359375,
       "status": "ok",
       "verified": true
     },
@@ -541,8 +541,8 @@
       "case": "einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 2599.439453125,
-      "iqr": 15.5322265625,
+      "median": 2454.2216796875,
+      "iqr": 20.2529296875,
       "status": "ok",
       "verified": true
     },
@@ -550,8 +550,8 @@
       "case": "einsum_f64_prepared-repeat_ij-jk-ik_m95k95n1_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 2607.2041015625,
-      "iqr": 9.4287109375,
+      "median": 2527.9404296875,
+      "iqr": 4.228515625,
       "status": "ok",
       "verified": true
     },
@@ -559,8 +559,8 @@
       "case": "einsum_f64_prepared-repeat_n16_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1609.9296875,
-      "iqr": 9.04736328125,
+      "median": 1469.080078125,
+      "iqr": 7.3828125,
       "status": "ok",
       "verified": true
     },
@@ -568,8 +568,8 @@
       "case": "einsum_f64_prepared-repeat_n16_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1870.107421875,
-      "iqr": 5.05810546875,
+      "median": 1768.8427734375,
+      "iqr": 7.5673828125,
       "status": "ok",
       "verified": true
     },
@@ -577,8 +577,8 @@
       "case": "einsum_f64_prepared-repeat_n16_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1909.5302734375,
-      "iqr": 4.287109375,
+      "median": 1819.330078125,
+      "iqr": 8.4423828125,
       "status": "ok",
       "verified": true
     },
@@ -586,8 +586,8 @@
       "case": "einsum_f64_prepared-repeat_n2_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1397.23193359375,
-      "iqr": 36.556396484375,
+      "median": 1281.9267578125,
+      "iqr": 3.95751953125,
       "status": "ok",
       "verified": true
     },
@@ -595,8 +595,8 @@
       "case": "einsum_f64_prepared-repeat_n2_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1705.9619140625,
-      "iqr": 8.603271484375,
+      "median": 1513.34716796875,
+      "iqr": 2.331298828125,
       "status": "ok",
       "verified": true
     },
@@ -604,8 +604,8 @@
       "case": "einsum_f64_prepared-repeat_n2_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1685.1767578125,
-      "iqr": 24.9453125,
+      "median": 1576.021484375,
+      "iqr": 2.69775390625,
       "status": "ok",
       "verified": true
     },
@@ -613,8 +613,8 @@
       "case": "einsum_f64_prepared-repeat_n32_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 2322.6416015625,
-      "iqr": 7.4951171875,
+      "median": 2272.953125,
+      "iqr": 11.35205078125,
       "status": "ok",
       "verified": true
     },
@@ -622,8 +622,8 @@
       "case": "einsum_f64_prepared-repeat_n32_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 5630.7802734375,
-      "iqr": 54.67529296875,
+      "median": 5406.064453125,
+      "iqr": 11.6162109375,
       "status": "ok",
       "verified": true
     },
@@ -631,8 +631,8 @@
       "case": "einsum_f64_prepared-repeat_n32_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 5619.1298828125,
-      "iqr": 45.7548828125,
+      "median": 5507.9560546875,
+      "iqr": 74.2998046875,
       "status": "ok",
       "verified": true
     },
@@ -640,8 +640,8 @@
       "case": "einsum_f64_prepared-repeat_n4_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1457.185546875,
-      "iqr": 11.89404296875,
+      "median": 1319.65478515625,
+      "iqr": 11.07421875,
       "status": "ok",
       "verified": true
     },
@@ -649,8 +649,8 @@
       "case": "einsum_f64_prepared-repeat_n4_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1704.6142578125,
-      "iqr": 28.9833984375,
+      "median": 1596.70947265625,
+      "iqr": 2.32421875,
       "status": "ok",
       "verified": true
     },
@@ -658,8 +658,8 @@
       "case": "einsum_f64_prepared-repeat_n4_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1747.484375,
-      "iqr": 17.023193359375,
+      "median": 1615.18994140625,
+      "iqr": 11.071044921875,
       "status": "ok",
       "verified": true
     },
@@ -667,8 +667,8 @@
       "case": "einsum_f64_prepared-repeat_n8_single",
       "group": "threads=1",
       "backend": "tenferro-prepared-repeat",
-      "median": 1543.95556640625,
-      "iqr": 15.156005859375,
+      "median": 1408.25634765625,
+      "iqr": 14.462158203125,
       "status": "ok",
       "verified": true
     },
@@ -676,8 +676,8 @@
       "case": "einsum_f64_prepared-repeat_n8_single",
       "group": "threads=4",
       "backend": "tenferro-prepared-repeat",
-      "median": 1786.95068359375,
-      "iqr": 3.293212890625,
+      "median": 1708.28271484375,
+      "iqr": 2.578369140625,
       "status": "ok",
       "verified": true
     },
@@ -685,8 +685,8 @@
       "case": "einsum_f64_prepared-repeat_n8_single",
       "group": "threads=8",
       "backend": "tenferro-prepared-repeat",
-      "median": 1761.4970703125,
-      "iqr": 10.453125,
+      "median": 1772.74365234375,
+      "iqr": 24.091064453125,
       "status": "ok",
       "verified": true
     },
@@ -694,8 +694,8 @@
       "case": "gather_f64_concrete-shared_size256_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1279.837890625,
-      "iqr": 4.328369140625,
+      "median": 1385.546875,
+      "iqr": 5.1806640625,
       "status": "ok",
       "verified": true
     },
@@ -703,800 +703,800 @@
       "case": "gather_f64_concrete-shared_size256_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1589.2373046875,
+      "median": 1656.423828125,
+      "iqr": 21.3173828125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "gather_f64_concrete-shared_size256_single",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 1737.828125,
+      "iqr": 6.48876953125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "gather_f64_concrete-shared_size4_single",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1145.13818359375,
+      "iqr": 2.6171875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "gather_f64_concrete-shared_size4_single",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1461.40087890625,
+      "iqr": 1.554931640625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "gather_f64_concrete-shared_size4_single",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 1484.52978515625,
+      "iqr": 2.1533203125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "gather_f64_concrete_shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1159.41552734375,
+      "iqr": 7.629150390625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "gather_f64_concrete_shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1470.0966796875,
+      "iqr": 3.53271484375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "gather_f64_concrete_shared",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 1490.31591796875,
+      "iqr": 2.34423828125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 17254.4296875,
+      "iqr": 161.20703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 17879.140625,
+      "iqr": 129.37109375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-fresh",
+      "median": 17595.3984375,
+      "iqr": 156.67578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 17386.3046875,
+      "iqr": 159.41015625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 17671.2578125,
+      "iqr": 81.40234375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 17672.96875,
+      "iqr": 117.92578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 5975.552734375,
+      "iqr": 33.4765625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 6520.97265625,
+      "iqr": 35.2919921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=8",
+      "backend": "tenferro-eager-no-ad",
+      "median": 6462.537109375,
+      "iqr": 22.63671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 5882.744140625,
+      "iqr": 30.37109375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 6617.259765625,
+      "iqr": 15.498046875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
+      "group": "threads=8",
+      "backend": "tenferro-eager-shared",
+      "median": 6447.439453125,
+      "iqr": 27.470703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1762.2939453125,
+      "iqr": 52.61083984375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 2058.6875,
+      "iqr": 7.85693359375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-fresh",
+      "median": 2082.0556640625,
+      "iqr": 4.11669921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1772.56640625,
+      "iqr": 5.20947265625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 2036.060546875,
+      "iqr": 8.34033203125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-scoped",
+      "median": 2092.2900390625,
+      "iqr": 3.3828125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1757.9775390625,
+      "iqr": 3.0810546875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 2019.2451171875,
+      "iqr": 3.9794921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 2066.3818359375,
+      "iqr": 23.59814453125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 2012.5986328125,
+      "iqr": 12.5439453125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 2280.3408203125,
+      "iqr": 8.37353515625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=8",
+      "backend": "tenferro-eager-no-ad",
+      "median": 2337.8291015625,
+      "iqr": 11.322265625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 1963.8798828125,
+      "iqr": 17.8017578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 2269.3349609375,
+      "iqr": 5.35546875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
+      "group": "threads=8",
+      "backend": "tenferro-eager-shared",
+      "median": 2266.1416015625,
+      "iqr": 9.36962890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1562.24072265625,
+      "iqr": 4.54541015625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1876.3291015625,
+      "iqr": 21.5625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1872.3447265625,
+      "iqr": 3.0517578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1606.99072265625,
+      "iqr": 12.297119140625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1839.40625,
+      "iqr": 3.0087890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1861.0078125,
+      "iqr": 4.736328125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1735.92236328125,
+      "iqr": 4.580322265625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1818.3623046875,
+      "iqr": 10.46875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 1886.7099609375,
+      "iqr": 16.51318359375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 1761.7958984375,
+      "iqr": 11.410888671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 2044.3134765625,
+      "iqr": 2.5732421875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=8",
+      "backend": "tenferro-eager-no-ad",
+      "median": 2064.9755859375,
+      "iqr": 6.537109375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 1742.15283203125,
+      "iqr": 11.296142578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 1987.947265625,
+      "iqr": 17.67138671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
+      "group": "threads=8",
+      "backend": "tenferro-eager-shared",
+      "median": 2033.453125,
+      "iqr": 4.35595703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 5615.34765625,
+      "iqr": 35.330078125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 6182.603515625,
+      "iqr": 17.0986328125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-fresh",
+      "median": 6321.017578125,
+      "iqr": 22.0791015625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 5648.90234375,
+      "iqr": 26.2587890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 6074.853515625,
+      "iqr": 13.1533203125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-scoped",
+      "median": 6314.865234375,
+      "iqr": 26.47265625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 5623.162109375,
+      "iqr": 28.7587890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 6159.59765625,
+      "iqr": 21.40625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 6433.22265625,
+      "iqr": 24.2861328125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 8038.48046875,
+      "iqr": 43.125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 8533.48828125,
+      "iqr": 15.859375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
+      "group": "threads=8",
+      "backend": "tenferro-eager-no-ad",
+      "median": 8744.109375,
+      "iqr": 15.587890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 7994.5390625,
+      "iqr": 9.333984375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 8503.48828125,
+      "iqr": 43.865234375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
+      "group": "threads=8",
+      "backend": "tenferro-eager-shared",
+      "median": 8649.734375,
+      "iqr": 35.720703125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 1470.373046875,
+      "iqr": 15.85888671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 2017.6044921875,
+      "iqr": 2.85107421875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-fresh",
+      "median": 2169.9052734375,
+      "iqr": 6.27392578125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1461.30126953125,
+      "iqr": 1.369384765625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 1899.9716796875,
+      "iqr": 4.375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-scoped",
+      "median": 2077.5439453125,
+      "iqr": 9.8876953125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 1501.63232421875,
+      "iqr": 3.686279296875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 1920.0693359375,
+      "iqr": 3.447265625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-shared",
+      "median": 2121.5849609375,
+      "iqr": 7.57763671875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=1",
+      "backend": "tenferro-eager-no-ad",
+      "median": 3781.396484375,
+      "iqr": 27.419921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=4",
+      "backend": "tenferro-eager-no-ad",
+      "median": 4264.087890625,
+      "iqr": 5.7607421875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
+      "group": "threads=8",
+      "backend": "tenferro-eager-no-ad",
+      "median": 4455.646484375,
+      "iqr": 21.697265625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
+      "group": "threads=1",
+      "backend": "tenferro-eager-shared",
+      "median": 3777.294921875,
+      "iqr": 87.361328125,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
+      "group": "threads=4",
+      "backend": "tenferro-eager-shared",
+      "median": 4191.31640625,
+      "iqr": 23.4560546875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
+      "group": "threads=8",
+      "backend": "tenferro-eager-shared",
+      "median": 4411.779296875,
+      "iqr": 18.5546875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-fresh",
+      "median": 3494.978515625,
+      "iqr": 9.833984375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-fresh",
+      "median": 3789.572265625,
+      "iqr": 14.794921875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-fresh",
+      "median": 3874.35546875,
+      "iqr": 67.0390625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-scoped",
+      "median": 3535.11328125,
+      "iqr": 5.15625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-scoped",
+      "median": 3826.2109375,
+      "iqr": 34.6962890625,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
+      "group": "threads=8",
+      "backend": "tenferro-concrete-scoped",
+      "median": 3953.533203125,
+      "iqr": 14.1787109375,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=1",
+      "backend": "tenferro-concrete-shared",
+      "median": 3496.81640625,
+      "iqr": 6.54296875,
+      "status": "ok",
+      "verified": true
+    },
+    {
+      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
+      "group": "threads=4",
+      "backend": "tenferro-concrete-shared",
+      "median": 3795.177734375,
       "iqr": 4.58984375,
       "status": "ok",
       "verified": true
     },
     {
-      "case": "gather_f64_concrete-shared_size256_single",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 1642.9951171875,
-      "iqr": 11.62109375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "gather_f64_concrete-shared_size4_single",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1068.89697265625,
-      "iqr": 13.552001953125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "gather_f64_concrete-shared_size4_single",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1349.41552734375,
-      "iqr": 4.550537109375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "gather_f64_concrete-shared_size4_single",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 1412.05029296875,
-      "iqr": 5.7861328125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "gather_f64_concrete_shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1089.541015625,
-      "iqr": 3.30078125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "gather_f64_concrete_shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1360.2744140625,
-      "iqr": 5.483154296875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "gather_f64_concrete_shared",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 1432.9482421875,
-      "iqr": 12.1552734375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 19419.3984375,
-      "iqr": 254.953125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 19424.9375,
-      "iqr": 46.36328125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-fresh",
-      "median": 19887.109375,
-      "iqr": 168.78515625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 19689.6171875,
-      "iqr": 249.13671875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 19651.6484375,
-      "iqr": 93.93359375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 20100.5390625,
-      "iqr": 225.93359375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 7728.91796875,
-      "iqr": 145.689453125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 8563.05078125,
-      "iqr": 46.595703125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=8",
-      "backend": "tenferro-eager-no-ad",
-      "median": 8711.2109375,
-      "iqr": 76.638671875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 7595.96875,
-      "iqr": 43.92578125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 8499.421875,
-      "iqr": 20.72265625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum3_n2_col_major_contiguous_eager-shared",
-      "group": "threads=8",
-      "backend": "tenferro-eager-shared",
-      "median": 8732.03125,
-      "iqr": 58.6328125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1903.3291015625,
-      "iqr": 11.3369140625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2200.7607421875,
-      "iqr": 8.39404296875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2211.2490234375,
-      "iqr": 9.775390625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1894.5888671875,
-      "iqr": 63.96826171875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 2164.7958984375,
-      "iqr": 5.9326171875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-scoped",
-      "median": 2276.5009765625,
-      "iqr": 9.16455078125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1914.216796875,
-      "iqr": 6.244140625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 2199.7158203125,
-      "iqr": 15.0,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 2225.5458984375,
-      "iqr": 14.2431640625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3000.619140625,
-      "iqr": 11.8896484375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3317.455078125,
-      "iqr": 7.15283203125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=8",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3383.5166015625,
-      "iqr": 9.4384765625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 2960.5419921875,
-      "iqr": 68.4306640625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 3249.0283203125,
-      "iqr": 3.72021484375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n16_col_major_contiguous_eager-shared",
-      "group": "threads=8",
-      "backend": "tenferro-eager-shared",
-      "median": 3305.4716796875,
-      "iqr": 12.03955078125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1710.1416015625,
-      "iqr": 3.88671875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1979.6845703125,
-      "iqr": 10.88818359375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2049.41796875,
-      "iqr": 7.73486328125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1694.33642578125,
-      "iqr": 5.81298828125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1988.794921875,
-      "iqr": 13.0712890625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-scoped",
-      "median": 2006.0009765625,
-      "iqr": 28.88134765625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1706.6357421875,
-      "iqr": 10.593017578125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1953.3759765625,
-      "iqr": 33.19287109375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 2022.0849609375,
-      "iqr": 14.58984375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 2742.169921875,
-      "iqr": 17.87060546875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3058.556640625,
-      "iqr": 12.5244140625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=8",
-      "backend": "tenferro-eager-no-ad",
-      "median": 3062.1796875,
-      "iqr": 56.85888671875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 2695.1201171875,
-      "iqr": 34.564453125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 2981.52734375,
-      "iqr": 4.775390625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_einsum_n2_col_major_contiguous_eager-shared",
-      "group": "threads=8",
-      "backend": "tenferro-eager-shared",
-      "median": 3009.49609375,
-      "iqr": 11.99609375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 7549.09765625,
-      "iqr": 39.177734375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 7960.609375,
-      "iqr": 11.62109375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-fresh",
-      "median": 8143.69140625,
-      "iqr": 161.05078125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 7522.03125,
-      "iqr": 36.990234375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 7921.74609375,
-      "iqr": 16.77734375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-scoped",
-      "median": 8256.69140625,
-      "iqr": 40.876953125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 7584.37109375,
-      "iqr": 135.0546875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 7900.80859375,
-      "iqr": 53.318359375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 8062.71484375,
-      "iqr": 29.55078125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 10089.25390625,
-      "iqr": 31.462890625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 10592.28515625,
-      "iqr": 134.8203125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-no-ad",
-      "group": "threads=8",
-      "backend": "tenferro-eager-no-ad",
-      "median": 10767.66796875,
-      "iqr": 22.41796875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 10154.17578125,
-      "iqr": 90.251953125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 10475.6484375,
-      "iqr": 55.095703125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n16_col_major_contiguous_eager-shared",
-      "group": "threads=8",
-      "backend": "tenferro-eager-shared",
-      "median": 10644.74609375,
-      "iqr": 16.677734375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1483.89404296875,
-      "iqr": 1.73095703125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 1926.66796875,
-      "iqr": 3.71044921875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-fresh",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-fresh",
-      "median": 2113.5078125,
-      "iqr": 16.34765625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1506.19775390625,
-      "iqr": 19.72802734375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 1902.7333984375,
-      "iqr": 4.84423828125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-scoped",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-scoped",
-      "median": 2085.7841796875,
-      "iqr": 5.791015625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 1501.1396484375,
-      "iqr": 4.101806640625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 1881.3564453125,
-      "iqr": 6.58251953125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_concrete-shared",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-shared",
-      "median": 2071.9755859375,
-      "iqr": 5.83935546875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=1",
-      "backend": "tenferro-eager-no-ad",
-      "median": 4054.98828125,
-      "iqr": 39.4716796875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=4",
-      "backend": "tenferro-eager-no-ad",
-      "median": 4444.900390625,
-      "iqr": 24.43359375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-no-ad",
-      "group": "threads=8",
-      "backend": "tenferro-eager-no-ad",
-      "median": 4710.185546875,
-      "iqr": 17.265625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
-      "group": "threads=1",
-      "backend": "tenferro-eager-shared",
-      "median": 4023.78125,
-      "iqr": 104.4501953125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
-      "group": "threads=4",
-      "backend": "tenferro-eager-shared",
-      "median": 4389.74609375,
-      "iqr": 13.044921875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_qr_n2_col_major_contiguous_eager-shared",
-      "group": "threads=8",
-      "backend": "tenferro-eager-shared",
-      "median": 4700.69140625,
-      "iqr": 26.0234375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-fresh",
-      "median": 3476.650390625,
-      "iqr": 6.77734375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-fresh",
-      "median": 3781.990234375,
-      "iqr": 4.4716796875,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-fresh",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-fresh",
-      "median": 3988.99609375,
-      "iqr": 10.927734375,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-scoped",
-      "median": 3446.298828125,
-      "iqr": 7.275390625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-scoped",
-      "median": 3840.66015625,
-      "iqr": 10.64453125,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-scoped",
-      "group": "threads=8",
-      "backend": "tenferro-concrete-scoped",
-      "median": 3935.01171875,
-      "iqr": 8.7197265625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=1",
-      "backend": "tenferro-concrete-shared",
-      "median": 3480.203125,
-      "iqr": 89.9765625,
-      "status": "ok",
-      "verified": true
-    },
-    {
-      "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
-      "group": "threads=4",
-      "backend": "tenferro-concrete-shared",
-      "median": 3824.3125,
-      "iqr": 11.06640625,
-      "status": "ok",
-      "verified": true
-    },
-    {
       "case": "nonad_solve_n16_col_major_contiguous_concrete-shared",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 3948.546875,
-      "iqr": 15.732421875,
+      "median": 3928.51171875,
+      "iqr": 26.0166015625,
       "status": "ok",
       "verified": true
     },
@@ -1504,8 +1504,8 @@
       "case": "nonad_solve_n16_col_major_contiguous_eager-no-ad",
       "group": "threads=1",
       "backend": "tenferro-eager-no-ad",
-      "median": 7946.3515625,
-      "iqr": 310.1640625,
+      "median": 7518.14453125,
+      "iqr": 14.859375,
       "status": "ok",
       "verified": true
     },
@@ -1513,8 +1513,8 @@
       "case": "nonad_solve_n16_col_major_contiguous_eager-no-ad",
       "group": "threads=4",
       "backend": "tenferro-eager-no-ad",
-      "median": 8305.83203125,
-      "iqr": 22.892578125,
+      "median": 7897.49609375,
+      "iqr": 17.87109375,
       "status": "ok",
       "verified": true
     },
@@ -1522,8 +1522,8 @@
       "case": "nonad_solve_n16_col_major_contiguous_eager-no-ad",
       "group": "threads=8",
       "backend": "tenferro-eager-no-ad",
-      "median": 8426.06640625,
-      "iqr": 24.7265625,
+      "median": 7931.90625,
+      "iqr": 67.02734375,
       "status": "ok",
       "verified": true
     },
@@ -1531,8 +1531,8 @@
       "case": "nonad_solve_n16_col_major_contiguous_eager-shared",
       "group": "threads=1",
       "backend": "tenferro-eager-shared",
-      "median": 7962.015625,
-      "iqr": 161.322265625,
+      "median": 7499.7890625,
+      "iqr": 43.376953125,
       "status": "ok",
       "verified": true
     },
@@ -1540,8 +1540,8 @@
       "case": "nonad_solve_n16_col_major_contiguous_eager-shared",
       "group": "threads=4",
       "backend": "tenferro-eager-shared",
-      "median": 8269.26953125,
-      "iqr": 34.70703125,
+      "median": 7903.9375,
+      "iqr": 23.943359375,
       "status": "ok",
       "verified": true
     },
@@ -1549,8 +1549,8 @@
       "case": "nonad_solve_n16_col_major_contiguous_eager-shared",
       "group": "threads=8",
       "backend": "tenferro-eager-shared",
-      "median": 8377.12109375,
-      "iqr": 37.228515625,
+      "median": 7943.0390625,
+      "iqr": 36.599609375,
       "status": "ok",
       "verified": true
     },
@@ -1558,8 +1558,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-fresh",
       "group": "threads=1",
       "backend": "tenferro-concrete-fresh",
-      "median": 1431.2783203125,
-      "iqr": 2.836669921875,
+      "median": 1405.64892578125,
+      "iqr": 2.7783203125,
       "status": "ok",
       "verified": true
     },
@@ -1567,8 +1567,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-fresh",
       "group": "threads=4",
       "backend": "tenferro-concrete-fresh",
-      "median": 1789.3974609375,
-      "iqr": 5.048828125,
+      "median": 1728.3359375,
+      "iqr": 5.1806640625,
       "status": "ok",
       "verified": true
     },
@@ -1576,8 +1576,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-fresh",
       "group": "threads=8",
       "backend": "tenferro-concrete-fresh",
-      "median": 1878.1728515625,
-      "iqr": 9.0419921875,
+      "median": 1837.1025390625,
+      "iqr": 4.16943359375,
       "status": "ok",
       "verified": true
     },
@@ -1585,8 +1585,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-scoped",
       "group": "threads=1",
       "backend": "tenferro-concrete-scoped",
-      "median": 1400.9814453125,
-      "iqr": 41.727294921875,
+      "median": 1414.857421875,
+      "iqr": 21.06396484375,
       "status": "ok",
       "verified": true
     },
@@ -1594,8 +1594,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-scoped",
       "group": "threads=4",
       "backend": "tenferro-concrete-scoped",
-      "median": 1762.8544921875,
-      "iqr": 15.244140625,
+      "median": 1737.8173828125,
+      "iqr": 5.7080078125,
       "status": "ok",
       "verified": true
     },
@@ -1603,8 +1603,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-scoped",
       "group": "threads=8",
       "backend": "tenferro-concrete-scoped",
-      "median": 1873.232421875,
-      "iqr": 3.43310546875,
+      "median": 1878.5361328125,
+      "iqr": 13.03173828125,
       "status": "ok",
       "verified": true
     },
@@ -1612,8 +1612,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-shared",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1418.939453125,
-      "iqr": 11.77197265625,
+      "median": 1395.46337890625,
+      "iqr": 6.73828125,
       "status": "ok",
       "verified": true
     },
@@ -1621,8 +1621,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-shared",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1774.69921875,
-      "iqr": 7.22705078125,
+      "median": 1773.1396484375,
+      "iqr": 5.90234375,
       "status": "ok",
       "verified": true
     },
@@ -1630,8 +1630,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_concrete-shared",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1877.24609375,
-      "iqr": 8.82275390625,
+      "median": 1843.673828125,
+      "iqr": 3.90576171875,
       "status": "ok",
       "verified": true
     },
@@ -1639,8 +1639,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_eager-no-ad",
       "group": "threads=1",
       "backend": "tenferro-eager-no-ad",
-      "median": 4920.744140625,
-      "iqr": 36.21875,
+      "median": 4488.095703125,
+      "iqr": 29.7939453125,
       "status": "ok",
       "verified": true
     },
@@ -1648,8 +1648,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_eager-no-ad",
       "group": "threads=4",
       "backend": "tenferro-eager-no-ad",
-      "median": 5380.10546875,
-      "iqr": 23.2529296875,
+      "median": 4818.30859375,
+      "iqr": 34.3740234375,
       "status": "ok",
       "verified": true
     },
@@ -1657,8 +1657,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_eager-no-ad",
       "group": "threads=8",
       "backend": "tenferro-eager-no-ad",
-      "median": 5501.48828125,
-      "iqr": 23.8173828125,
+      "median": 5018.75390625,
+      "iqr": 10.525390625,
       "status": "ok",
       "verified": true
     },
@@ -1666,8 +1666,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_eager-shared",
       "group": "threads=1",
       "backend": "tenferro-eager-shared",
-      "median": 4894.884765625,
-      "iqr": 32.4296875,
+      "median": 4416.025390625,
+      "iqr": 55.2900390625,
       "status": "ok",
       "verified": true
     },
@@ -1675,8 +1675,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_eager-shared",
       "group": "threads=4",
       "backend": "tenferro-eager-shared",
-      "median": 5182.982421875,
-      "iqr": 25.185546875,
+      "median": 4728.3515625,
+      "iqr": 14.990234375,
       "status": "ok",
       "verified": true
     },
@@ -1684,8 +1684,8 @@
       "case": "nonad_solve_n2_col_major_contiguous_eager-shared",
       "group": "threads=8",
       "backend": "tenferro-eager-shared",
-      "median": 5349.24609375,
-      "iqr": 22.2841796875,
+      "median": 4869.51953125,
+      "iqr": 12.568359375,
       "status": "ok",
       "verified": true
     },
@@ -1693,8 +1693,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_concrete-fresh",
       "group": "threads=1",
       "backend": "tenferro-concrete-fresh",
-      "median": 2631.7919921875,
-      "iqr": 22.1328125,
+      "median": 2633.578125,
+      "iqr": 4.6181640625,
       "status": "ok",
       "verified": true
     },
@@ -1702,8 +1702,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_concrete-fresh",
       "group": "threads=4",
       "backend": "tenferro-concrete-fresh",
-      "median": 3002.7578125,
-      "iqr": 7.8994140625,
+      "median": 3006.548828125,
+      "iqr": 6.7578125,
       "status": "ok",
       "verified": true
     },
@@ -1711,8 +1711,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_concrete-fresh",
       "group": "threads=8",
       "backend": "tenferro-concrete-fresh",
-      "median": 3249.634765625,
-      "iqr": 8.66162109375,
+      "median": 3150.6455078125,
+      "iqr": 10.42919921875,
       "status": "ok",
       "verified": true
     },
@@ -1720,8 +1720,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_concrete-shared",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 2614.9970703125,
-      "iqr": 6.94287109375,
+      "median": 2578.8134765625,
+      "iqr": 36.85986328125,
       "status": "ok",
       "verified": true
     },
@@ -1729,8 +1729,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_concrete-shared",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 3033.72265625,
-      "iqr": 21.88330078125,
+      "median": 3008.765625,
+      "iqr": 5.1171875,
       "status": "ok",
       "verified": true
     },
@@ -1738,8 +1738,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_concrete-shared",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 3177.6826171875,
-      "iqr": 9.9267578125,
+      "median": 3142.0625,
+      "iqr": 6.17138671875,
       "status": "ok",
       "verified": true
     },
@@ -1747,8 +1747,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-no-ad",
       "group": "threads=1",
       "backend": "tenferro-eager-no-ad",
-      "median": 5347.859375,
-      "iqr": 20.798828125,
+      "median": 5162.548828125,
+      "iqr": 14.00390625,
       "status": "ok",
       "verified": true
     },
@@ -1756,8 +1756,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-no-ad",
       "group": "threads=4",
       "backend": "tenferro-eager-no-ad",
-      "median": 5721.55859375,
-      "iqr": 13.828125,
+      "median": 5476.845703125,
+      "iqr": 35.4873046875,
       "status": "ok",
       "verified": true
     },
@@ -1765,8 +1765,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-no-ad",
       "group": "threads=8",
       "backend": "tenferro-eager-no-ad",
-      "median": 5964.7734375,
-      "iqr": 13.427734375,
+      "median": 5660.744140625,
+      "iqr": 28.4267578125,
       "status": "ok",
       "verified": true
     },
@@ -1774,8 +1774,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-shared",
       "group": "threads=1",
       "backend": "tenferro-eager-shared",
-      "median": 5262.626953125,
-      "iqr": 23.77734375,
+      "median": 5069.89453125,
+      "iqr": 146.1572265625,
       "status": "ok",
       "verified": true
     },
@@ -1783,8 +1783,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-shared",
       "group": "threads=4",
       "backend": "tenferro-eager-shared",
-      "median": 5670.193359375,
-      "iqr": 12.822265625,
+      "median": 5479.24609375,
+      "iqr": 18.1728515625,
       "status": "ok",
       "verified": true
     },
@@ -1792,8 +1792,8 @@
       "case": "nonad_svd_n2_col_major_contiguous_eager-shared",
       "group": "threads=8",
       "backend": "tenferro-eager-shared",
-      "median": 5845.853515625,
-      "iqr": 20.9755859375,
+      "median": 5629.61328125,
+      "iqr": 20.8095703125,
       "status": "ok",
       "verified": true
     },
@@ -1801,8 +1801,8 @@
       "case": "reduce_sum_f64_concrete-shared_size16_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1030.29443359375,
-      "iqr": 6.7431640625,
+      "median": 728.76123046875,
+      "iqr": 7.38525390625,
       "status": "ok",
       "verified": true
     },
@@ -1810,8 +1810,8 @@
       "case": "reduce_sum_f64_concrete-shared_size16_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1363.2724609375,
-      "iqr": 3.310546875,
+      "median": 722.3876953125,
+      "iqr": 2.0372314453125,
       "status": "ok",
       "verified": true
     },
@@ -1819,8 +1819,8 @@
       "case": "reduce_sum_f64_concrete-shared_size16_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1388.779296875,
-      "iqr": 4.2548828125,
+      "median": 720.66162109375,
+      "iqr": 2.073974609375,
       "status": "ok",
       "verified": true
     },
@@ -1828,8 +1828,8 @@
       "case": "reduce_sum_f64_concrete-shared_size256_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1028.7275390625,
-      "iqr": 11.242431640625,
+      "median": 758.787109375,
+      "iqr": 2.9075927734375,
       "status": "ok",
       "verified": true
     },
@@ -1837,8 +1837,8 @@
       "case": "reduce_sum_f64_concrete-shared_size256_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1354.46923828125,
-      "iqr": 3.854736328125,
+      "median": 716.601806640625,
+      "iqr": 3.4521484375,
       "status": "ok",
       "verified": true
     },
@@ -1846,8 +1846,8 @@
       "case": "reduce_sum_f64_concrete-shared_size256_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1415.34619140625,
-      "iqr": 1.8603515625,
+      "median": 739.188720703125,
+      "iqr": 4.3870849609375,
       "status": "ok",
       "verified": true
     },
@@ -1855,8 +1855,8 @@
       "case": "reduce_sum_f64_concrete-shared_size4_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 996.5068359375,
-      "iqr": 8.60302734375,
+      "median": 703.25390625,
+      "iqr": 3.24462890625,
       "status": "ok",
       "verified": true
     },
@@ -1864,8 +1864,8 @@
       "case": "reduce_sum_f64_concrete-shared_size4_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1327.970703125,
-      "iqr": 3.066650390625,
+      "median": 703.5380859375,
+      "iqr": 1.9029541015625,
       "status": "ok",
       "verified": true
     },
@@ -1873,8 +1873,8 @@
       "case": "reduce_sum_f64_concrete-shared_size4_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1327.130859375,
-      "iqr": 3.83056640625,
+      "median": 695.40380859375,
+      "iqr": 3.87451171875,
       "status": "ok",
       "verified": true
     },
@@ -1882,8 +1882,8 @@
       "case": "solve_f64_concrete-shared_n16_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 3489.802734375,
-      "iqr": 107.2138671875,
+      "median": 3530.45703125,
+      "iqr": 34.96923828125,
       "status": "ok",
       "verified": true
     },
@@ -1891,8 +1891,8 @@
       "case": "solve_f64_concrete-shared_n16_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 3825.5732421875,
-      "iqr": 10.1220703125,
+      "median": 3876.78515625,
+      "iqr": 3.76513671875,
       "status": "ok",
       "verified": true
     },
@@ -1900,8 +1900,8 @@
       "case": "solve_f64_concrete-shared_n16_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 3978.068359375,
-      "iqr": 5.80029296875,
+      "median": 4040.8916015625,
+      "iqr": 11.947265625,
       "status": "ok",
       "verified": true
     },
@@ -1909,8 +1909,8 @@
       "case": "solve_f64_concrete-shared_n2_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1457.02001953125,
-      "iqr": 2.431396484375,
+      "median": 1451.7998046875,
+      "iqr": 5.84716796875,
       "status": "ok",
       "verified": true
     },
@@ -1918,8 +1918,8 @@
       "case": "solve_f64_concrete-shared_n2_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1798.1767578125,
-      "iqr": 19.544921875,
+      "median": 1805.5302734375,
+      "iqr": 6.0107421875,
       "status": "ok",
       "verified": true
     },
@@ -1927,8 +1927,8 @@
       "case": "solve_f64_concrete-shared_n2_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 1905.5361328125,
-      "iqr": 9.41845703125,
+      "median": 1920.21484375,
+      "iqr": 15.37548828125,
       "status": "ok",
       "verified": true
     },
@@ -1936,8 +1936,8 @@
       "case": "solve_f64_concrete-shared_n4_single",
       "group": "threads=1",
       "backend": "tenferro-concrete-shared",
-      "median": 1558.91064453125,
-      "iqr": 23.0703125,
+      "median": 1555.77099609375,
+      "iqr": 4.836181640625,
       "status": "ok",
       "verified": true
     },
@@ -1945,8 +1945,8 @@
       "case": "solve_f64_concrete-shared_n4_single",
       "group": "threads=4",
       "backend": "tenferro-concrete-shared",
-      "median": 1895.4482421875,
-      "iqr": 21.8935546875,
+      "median": 1898.7216796875,
+      "iqr": 4.02294921875,
       "status": "ok",
       "verified": true
     },
@@ -1954,15 +1954,15 @@
       "case": "solve_f64_concrete-shared_n4_single",
       "group": "threads=8",
       "backend": "tenferro-concrete-shared",
-      "median": 2005.103515625,
-      "iqr": 20.91259765625,
+      "median": 1987.52734375,
+      "iqr": 40.546875,
       "status": "ok",
       "verified": true
     }
   ],
   "source_runs": [
     {
-      "run": "data/results/evo2-zen5-16c/cpu/small_work/20261212_035941",
+      "run": "data/results/evo2-zen5-16c/cpu/small_work/20261221_002815",
       "threads": [
         1
       ],
@@ -2042,7 +2042,7 @@
       "power": "boost off, performance, epp performance, max 3000000 kHz, amd-pstate active, smt {'active': '0', 'control': 'notsupported'}"
     },
     {
-      "run": "data/results/evo2-zen5-16c/cpu/small_work/20261212_035941",
+      "run": "data/results/evo2-zen5-16c/cpu/small_work/20261221_002815",
       "threads": [
         4
       ],
@@ -2122,7 +2122,7 @@
       "power": "boost off, performance, epp performance, max 3000000 kHz, amd-pstate active, smt {'active': '0', 'control': 'notsupported'}"
     },
     {
-      "run": "data/results/evo2-zen5-16c/cpu/small_work/20261212_035941",
+      "run": "data/results/evo2-zen5-16c/cpu/small_work/20261221_002815",
       "threads": [
         8
       ],
