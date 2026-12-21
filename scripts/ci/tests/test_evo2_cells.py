@@ -972,6 +972,72 @@ class AggregateCellsTest(FakeClusterTest):
         calls = ssh_calls.read_text(encoding="utf-8").splitlines()
         self.assertTrue(any("-o BatchMode=yes -o ConnectTimeout=10 evo2" in call for call in calls), calls)
 
+    def test_ssh_mode_refuses_to_overwrite_existing_local_run_and_names_it(self):
+        write_executable(self.bin / "ssh", FAKE_SSH)
+        remote_repo = self.tmp / "remote-repo"
+        remote_run = remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000031"
+        remote_run.mkdir(parents=True)
+        (remote_run / "run.yaml").write_text("from: remote\n", encoding="utf-8")
+        remote_run_dir = self.tmp / "remote-rundir"
+        (remote_run_dir / "cells").mkdir(parents=True)
+        (remote_run_dir / "cells/fast.runs").write_text(f"{remote_run}\n", encoding="utf-8")
+
+        dest_repo = self.tmp / "dest-repo"
+        existing = dest_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000031"
+        existing.mkdir(parents=True)
+        (existing / "run.yaml").write_text("existing: keep\n", encoding="utf-8")
+        extra = {
+            "EVO2_SSH": "evo2",
+            "EVO2_REPO_DIR": str(dest_repo),
+            "EVO2_REMOTE_RUN_DIR": str(remote_run_dir),
+            "FAKE_SSH_CALLS": str(self.tmp / "ssh.calls"),
+        }
+        result = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("refusing to overwrite", result.stderr)
+        self.assertIn(str(existing), result.stderr)
+        self.assertEqual((existing / "run.yaml").read_text(encoding="utf-8"),
+                         "existing: keep\n")
+        self.assertFalse(self.python_log.exists())
+
+    def test_ssh_retry_after_partial_import_reuses_identical_destination(self):
+        write_executable(self.bin / "ssh", FAKE_SSH)
+        remote_repo = self.tmp / "remote-repo"
+        fast = remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000041"
+        edge = remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000042"
+        for run, label in ((fast, "fast"), (edge, "edge")):
+            run.mkdir(parents=True)
+            (run / "run.yaml").write_text(f"from: {label}\n", encoding="utf-8")
+        remote_run_dir = self.tmp / "remote-rundir"
+        (remote_run_dir / "cells").mkdir(parents=True)
+        (remote_run_dir / "cells/fast.runs").write_text(f"{fast}\n", encoding="utf-8")
+
+        dest_repo = self.tmp / "dest-repo"
+        dest_repo.mkdir()
+        extra = {
+            "EVO2_SSH": "evo2",
+            "EVO2_REPO_DIR": str(dest_repo),
+            "EVO2_REMOTE_RUN_DIR": str(remote_run_dir),
+            "FAKE_SSH_CALLS": str(self.tmp / "ssh.calls"),
+        }
+        first = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra)
+        self.assertEqual(first.returncode, 2)
+        self.assertIn("no run list for: edge", first.stderr)
+        local_fast = dest_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000041"
+        self.assertEqual((local_fast / "run.yaml").read_text(encoding="utf-8"),
+                         "from: fast\n")
+
+        (remote_run_dir / "cells/edge.runs").write_text(f"{edge}\n", encoding="utf-8")
+        second = self.run_script(AGGREGATE, str(self.run_dir), extra_env=extra)
+        self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
+        local_edge = dest_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000042"
+        self.assertEqual((local_fast / "run.yaml").read_text(encoding="utf-8"),
+                         "from: fast\n")
+        self.assertEqual((local_edge / "run.yaml").read_text(encoding="utf-8"),
+                         "from: edge\n")
+        argv = self.python_log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(argv[1:], [str(local_fast.resolve()), str(local_edge.resolve())])
+
     def test_ssh_mode_does_not_let_ssh_consume_manifest_or_run_list_stdin(self):
         # Regression test for #613: real ssh drains stdin unless isolated
         # (`-n` / `</dev/null`). Use a fake ssh that unconditionally consumes
@@ -1277,7 +1343,8 @@ class WorkerCellModeTest(FakeClusterTest):
         body = f"""#!/usr/bin/env bash
 set -euo pipefail
 printf '%s %s\\n' "{name}" "$*" >> "$RUNS_LOG"
-run_dir="$PWD/data/results/evo2-zen5-16c/{suite}/$(date +%Y%m%d_%H%M%S)_$$"
+results_root="${{BENCHMARK_RESULTS_ROOT:-$PWD/data/results}}"
+run_dir="$results_root/evo2-zen5-16c/{suite}/$(date +%Y%m%d_%H%M%S)_$$"
 if [[ "{suite}" == cpu/latency ]]; then run_dir="$BENCH_RUN_DIR"; fi
 mkdir -p "$run_dir"
 printf 'suite: {suite}\\n' > "$run_dir/run.yaml"
@@ -1471,12 +1538,82 @@ sleep 0.01
         runs = (self.worker_run_dir / "cells/overhead_smoke.runs").read_text(
             encoding="utf-8").splitlines()
         self.assertEqual(len(runs), 1)
-        expected_prefix = str(bench_ram / "9001/data/results/evo2-zen5-16c/cpu/overhead_smoke/")
-        self.assertTrue(runs[0].startswith(expected_prefix), runs[0])
+        self.assertTrue(runs[0].startswith(str(bench_ram) + "/9001."), runs[0])
+        self.assertIn("/data/results/evo2-zen5-16c/cpu/overhead_smoke/", runs[0])
         self.assertTrue((Path(runs[0]) / "run.yaml").is_file())
-        # Checkout symlink is cleaned up on exit so raw data never stays in the checkout.
-        self.assertFalse((self.repo / "data/results/evo2-zen5-16c").exists())
+        # The checkout data/results tree is untouched: no symlink or staged files.
+        profile_dir = self.repo / "data/results/evo2-zen5-16c"
+        self.assertFalse(profile_dir.is_symlink())
+        self.assertEqual([p for p in profile_dir.rglob("*") if p.is_file()], [])
+
+    def test_pre_existing_profile_results_do_not_block_cell_staging(self):
+        bench_ram = self.tmp / "bench-ram"
+        bench_ram.mkdir()
+        stale_job_root = bench_ram / "9002"
+        stale_job_root.mkdir()
+        (stale_job_root / "stale.txt").write_text("stale\n", encoding="utf-8")
+        existing = self.repo / "data/results/evo2-zen5-16c/cpu/overhead_smoke/20260101_000000"
+        existing.mkdir(parents=True)
+        (existing / "run.yaml").write_text("suite: pre-existing\n", encoding="utf-8")
+
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"EVO2_BENCH_RAM_ROOT": str(bench_ram), "SLURM_JOB_ID": "9002"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        runs = (self.worker_run_dir / "cells/overhead_smoke.runs").read_text(
+            encoding="utf-8").splitlines()
+        self.assertEqual(len(runs), 1)
+        self.assertTrue(runs[0].startswith(str(bench_ram) + "/9002."), runs[0])
+        self.assertIn("/data/results/evo2-zen5-16c/cpu/overhead_smoke/", runs[0])
+        self.assertTrue((Path(runs[0]) / "run.yaml").is_file())
+        # The pre-existing results tree and any earlier job root are left
+        # untouched; the cell stages into a fresh attempt root.
+        self.assertEqual((existing / "run.yaml").read_text(encoding="utf-8"), "suite: pre-existing\n")
+        self.assertEqual((stale_job_root / "stale.txt").read_text(encoding="utf-8"), "stale\n")
         self.assertFalse((self.repo / "data/results/evo2-zen5-16c").is_symlink())
+        self.assertEqual(
+            sorted(p.name for p in (self.repo / "data/results").iterdir()),
+            ["evo2-zen5-16c"],
+        )
+
+    def test_same_named_cell_run_writes_to_distinct_root_without_overwriting(self):
+        bench_ram = self.tmp / "bench-ram"
+        bench_ram.mkdir()
+        self._write_runner("run_overhead_smoke.sh", "cpu/overhead_smoke")
+        runner = self.repo / "scripts/run_overhead_smoke.sh"
+        runner.write_text(
+            runner.read_text(encoding="utf-8").replace(
+                "$(date +%Y%m%d_%H%M%S)_$$", "20260101_000000"),
+            encoding="utf-8",
+        )
+        existing = self.repo / "data/results/evo2-zen5-16c/cpu/overhead_smoke/20260101_000000"
+        existing.mkdir(parents=True)
+        (existing / "run.yaml").write_text("suite: existing\n", encoding="utf-8")
+        (existing / "samples.jsonl").write_text('{"existing": true}\n', encoding="utf-8")
+
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"EVO2_BENCH_RAM_ROOT": str(bench_ram), "SLURM_JOB_ID": "9003"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        # The same-named pre-existing run keeps its own files...
+        self.assertEqual((existing / "run.yaml").read_text(encoding="utf-8"), "suite: existing\n")
+        self.assertEqual((existing / "samples.jsonl").read_text(encoding="utf-8"),
+                         '{"existing": true}\n')
+        # ...while the cell writes its output into the distinct job-specific root.
+        runs = (self.worker_run_dir / "cells/overhead_smoke.runs").read_text(
+            encoding="utf-8").splitlines()
+        self.assertEqual(len(runs), 1)
+        new_run = Path(runs[0])
+        self.assertTrue(str(new_run).startswith(str(bench_ram) + "/9003."), new_run)
+        self.assertEqual(
+            new_run.relative_to(bench_ram).as_posix().split("/", 1)[1],
+            "data/results/evo2-zen5-16c/cpu/overhead_smoke/20260101_000000",
+        )
+        self.assertEqual((new_run / "run.yaml").read_text(encoding="utf-8"),
+                         "suite: cpu/overhead_smoke\n")
+        self.assertEqual((new_run / "samples.jsonl").read_text(encoding="utf-8"), "{}\n")
 
     def path_without_julia(self) -> str:
         """A PATH with the shell's coreutils but no julia anywhere on it.
