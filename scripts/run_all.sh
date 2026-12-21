@@ -152,7 +152,7 @@ fi
 
 
 
-RESULTS_ROOT="$PROJECT_DIR/data/results"
+RESULTS_ROOT="${BENCHMARK_RESULTS_ROOT:-$PROJECT_DIR/data/results}"
 REPORTS_DIR="$PROJECT_DIR/result"
 CPU_SUITE_ID="cpu/einsum"
 CPU_SUITE_FILE="$PROJECT_DIR/benchmarks/cpu/einsum.yaml"

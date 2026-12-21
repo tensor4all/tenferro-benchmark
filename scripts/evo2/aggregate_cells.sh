@@ -110,8 +110,23 @@ fetch_remote_run_dir() {   # <remote_run> <local_run>
         rm -rf "$stage"
         die "failed to fetch remote run directory '$remote_run' from $EVO2_SSH"
     fi
-    rm -rf "$local_run"
-    mv "$stage" "$local_run"
+    if [[ -e "$local_run" || -L "$local_run" ]]; then
+        # A retry of a partial aggregation may already have installed this
+        # exact run; reuse it only when the bytes match, never overwrite.
+        if [[ -d "$local_run" && ! -L "$local_run" ]] \
+            && diff -qr "$stage" "$local_run" >/dev/null 2>&1; then
+            rm -rf "$stage"
+            return 0
+        fi
+        rm -rf "$stage"
+        die "refusing to overwrite existing local run directory '$local_run' with remote '$remote_run'"
+    fi
+    # `-n -T` refuses to replace or nest into a destination that appeared
+    # after the check; a skipped no-clobber move leaves $stage in place.
+    if ! mv -n -T "$stage" "$local_run" 2>/dev/null || [[ -e "$stage" || -L "$stage" ]]; then
+        rm -rf "$stage"
+        die "refusing to overwrite existing local run directory '$local_run' with remote '$remote_run'"
+    fi
 }
 
 main() {

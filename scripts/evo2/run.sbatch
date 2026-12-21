@@ -88,8 +88,12 @@
 #                              the limit is unknown)
 #   EVO2_BENCH_RAM_ROOT        tmpfs root for raw cell output (default:
 #                              /bench-ram); when writable in raw-only cell mode,
-#                              output lands under $EVO2_BENCH_RAM_ROOT/$SLURM_JOB_ID/
-#                              and the checkout stays clean. Set empty to disable.
+#                              output lands under a fresh
+#                              $EVO2_BENCH_RAM_ROOT/$SLURM_JOB_ID.* tree via
+#                              BENCHMARK_RESULTS_ROOT and the checkout stays
+#                              clean: a pre-existing data/results/<profile> tree
+#                              is left untouched and never overwritten. Set
+#                              empty to disable.
 set -euo pipefail
 
 EVO2_PERF_MAX_MINUTES="${EVO2_PERF_MAX_MINUTES:-30}"
@@ -395,7 +399,7 @@ filter_cell_runs() {   # <profile> <suite>... ; stdin: run directories
     local -a wanted=("$@")
     local dir rel suite keep
     while IFS= read -r dir; do
-        rel="${dir#"data/results/$profile/"}"
+        rel="${dir#*data/results/$profile/}"
         keep=0
         for suite in "${wanted[@]}"; do
             if [[ "$rel" == "$suite/"* ]]; then
@@ -418,9 +422,9 @@ run_perf_issues_checked() {   # <run-dir marker> [thread counts...]
     if (( rc != 0 )); then
         # Failed cases are a recorded result ("Complete: NO"), whereas an
         # unfinalized run (idle refusal or crash) must fail the job.
-        local finalized=""
-        if [[ -d "data/results/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues" ]]; then
-            finalized="$(find "data/results/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues" \
+        local finalized="" results_root="${BENCHMARK_RESULTS_ROOT:-$PWD/data/results}"
+        if [[ -d "$results_root/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues" ]]; then
+            finalized="$(find "$results_root/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues" \
                 -mindepth 2 -maxdepth 2 -name case_status.json -newer "$marker" -print -quit)"
         fi
         if [[ -z "$finalized" ]]; then
@@ -708,12 +712,8 @@ main() {
     local marker
     marker="$(mktemp)"
     _EVO2_CLEANUP_MARKER="$marker"
-    _EVO2_CLEANUP_RESULTS_LINK=""
     cleanup_evo2_job() {
         rm -f "${_EVO2_CLEANUP_MARKER:-}"
-        if [[ -n "${_EVO2_CLEANUP_RESULTS_LINK:-}" && -L "$_EVO2_CLEANUP_RESULTS_LINK" ]]; then
-            rm -f "$_EVO2_CLEANUP_RESULTS_LINK"
-        fi
     }
     trap cleanup_evo2_job EXIT
 
@@ -729,26 +729,15 @@ main() {
     local bench_ram_root="${EVO2_BENCH_RAM_ROOT-/bench-ram}"
     local bench_ram_job_dir=""
     if [[ -n "$cell" && "$cell_group" != latency && "$effective_raw_only" == "1" && -n "$bench_ram_root" && -d "$bench_ram_root" && -w "$bench_ram_root" ]]; then
-        local profile_results_dir="$project_dir/data/results/$BENCHMARK_TARGET_PROFILE"
-        if [[ -L "$profile_results_dir" ]]; then
-            rm -f "$profile_results_dir"
-        elif [[ -d "$profile_results_dir" ]]; then
-            if [[ -z "$(find "$profile_results_dir" -type f -print -quit)" ]]; then
-                rm -rf "$profile_results_dir"
-            else
-                echo "ERROR: $profile_results_dir already contains files; refusing to stage cell output into $bench_ram_root/$SLURM_JOB_ID" >&2
-                exit 2
-            fi
-        elif [[ -e "$profile_results_dir" ]]; then
-            echo "ERROR: $profile_results_dir exists and is not a directory; refusing to stage into $bench_ram_root/$SLURM_JOB_ID" >&2
-            exit 2
-        fi
-        bench_ram_job_dir="$bench_ram_root/$SLURM_JOB_ID"
-        mkdir -p "$bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE" "$project_dir/data/results"
-        ln -s "$bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE" "$profile_results_dir"
-        _EVO2_CLEANUP_RESULTS_LINK="$profile_results_dir"
+        # A fresh per-job attempt root keeps a reused checkout (whose
+        # data/results/<profile> may already hold results) and a requeued job
+        # from colliding with or overwriting earlier output.
+        bench_ram_job_dir="$(mktemp -d "$bench_ram_root/${SLURM_JOB_ID}.XXXXXX")"
+        mkdir -p "$bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE"
+        export BENCHMARK_RESULTS_ROOT="$bench_ram_job_dir/data/results"
         echo "bench_ram: $bench_ram_job_dir/data/results/$BENCHMARK_TARGET_PROFILE"
     fi
+    local results_root="${BENCHMARK_RESULTS_ROOT:-$project_dir/data/results}"
 
     local t0
     t0="$(date +%s)"
@@ -823,16 +812,16 @@ main() {
     verify_evo2_power_state
 
     local -a runs=()
-    if [[ "$cell_group" != latency && -d "data/results/$BENCHMARK_TARGET_PROFILE/cpu" ]]; then
+    if [[ "$cell_group" != latency && -d "$results_root/$BENCHMARK_TARGET_PROFILE/cpu" ]]; then
         if (( ${#cell_suite_list[@]} > 0 )); then
             # A cell publishes only what it recorded, so a job cannot publish
             # another cell's run directories that happen to be newer than
             # this job's marker.
-            mapfile -t runs < <(find "data/results/$BENCHMARK_TARGET_PROFILE/cpu" \
+            mapfile -t runs < <(find "$results_root/$BENCHMARK_TARGET_PROFILE/cpu" \
                 -mindepth 2 -maxdepth 2 -type d -newer "$marker" | sort |
                 filter_cell_runs "$BENCHMARK_TARGET_PROFILE" "${cell_suite_list[@]}")
         else
-            mapfile -t runs < <(find "data/results/$BENCHMARK_TARGET_PROFILE/cpu" \
+            mapfile -t runs < <(find "$results_root/$BENCHMARK_TARGET_PROFILE/cpu" \
                 -mindepth 2 -maxdepth 2 -type d -newer "$marker" | sort)
         fi
     fi
@@ -844,7 +833,7 @@ main() {
         runs+=("$latency_run")
     fi
     if (( ${#runs[@]} == 0 )); then
-        echo "ERROR: collection produced no run directories under data/results/$BENCHMARK_TARGET_PROFILE/cpu" >&2
+        echo "ERROR: collection produced no run directories under $results_root/$BENCHMARK_TARGET_PROFILE/cpu" >&2
         if (( ${#cell_suite_list[@]} > 0 )); then
             echo "ERROR: cell '$cell' must record a run of $cell_suites" >&2
         fi
@@ -865,9 +854,6 @@ main() {
         # from every cell's runs at once instead of one cell at a time.
         local cell_runs_file="$EVO2_RUN_DIR/cells/$cell.runs"
         local run_root="$project_dir"
-        if [[ -n "$bench_ram_job_dir" ]]; then
-            run_root="$bench_ram_job_dir"
-        fi
         if mkdir -p "$EVO2_RUN_DIR/cells" 2>/dev/null && : > "$cell_runs_file"; then
             for run in "${runs[@]}"; do
                 if [[ "$run" == /* ]]; then

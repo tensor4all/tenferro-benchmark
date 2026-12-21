@@ -72,7 +72,7 @@ prepare_cpu_benchmark_python_venv "$PROJECT_DIR"
 source "$SCRIPT_DIR/benchmark_host_idle.sh"
 assert_benchmark_host_idle
 
-RESULTS_ROOT="$PROJECT_DIR/data/results"
+RESULTS_ROOT="${BENCHMARK_RESULTS_ROOT:-$PROJECT_DIR/data/results}"
 REPORTS_DIR="$PROJECT_DIR/result"
 REPORT_NAME="public_api"
 if [[ "${PUBLIC_API_CANDIDATES_ONLY:-0}" == "1" ]]; then
