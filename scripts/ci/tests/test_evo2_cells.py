@@ -1281,6 +1281,7 @@ run_dir="${{BENCHMARK_RESULTS_ROOT:-$PWD/data/results}}/evo2-zen5-16c/{suite}/$(
 if [[ "{suite}" == cpu/latency ]]; then run_dir="$BENCH_RUN_DIR"; fi
 mkdir -p "$run_dir"
 printf 'suite: {suite}\\n' > "$run_dir/run.yaml"
+printf '[]\\n' > "$run_dir/case_status.json"
 printf '{{}}\\n' > "$run_dir/samples.jsonl"
 sleep 0.01
 """

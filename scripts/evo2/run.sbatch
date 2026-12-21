@@ -855,6 +855,12 @@ main() {
 
     if [[ "$result_tree" != "$project_dir" ]]; then
         for run in "${runs[@]}"; do
+            if [[ ! -s "$result_tree/$run/run.yaml" || ! -s "$result_tree/$run/case_status.json" ]]; then
+                echo "ERROR: incomplete staged run $result_tree/$run" >&2
+                exit 2
+            fi
+        done
+        for run in "${runs[@]}"; do
             mkdir -p -- "$project_dir/${run%/*}"
             mv -nT -- "$result_tree/$run" "$project_dir/$run"
             if [[ -e "$result_tree/$run" ]]; then
