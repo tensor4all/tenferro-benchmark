@@ -17,3 +17,21 @@
 
 The `latency` cell was added to the weekly set after this baseline; its recorded
 runs are `latency/365` and `latency/593` (job ids in `run.yaml`).
+
+## 2026-12-21 weekly refresh
+
+- tenferro-rs pin: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` (`pins/tenferro-rs.rev`; `tenferro_rs.commit` in every `run*.yaml` below)
+- harness revision: `095725c5f9f4898ca9eab0a08d28fd04093d2093` (`harness.commit` in every `run*.yaml` below)
+
+| Slurm job | Cell | Run directory (under `data/results/evo2-zen5-16c/cpu/`) | Job id read from |
+| --- | --- | --- | --- |
+| 830 | `einsum-t1` | `einsum/20261221_093411` | `run.yaml` `environment.env.SLURM_JOB_ID` |
+| 831 | `einsum-t4` | `einsum/20261221_101900` | `run.yaml` `environment.env.SLURM_JOB_ID` |
+| 832 | `einsum-t8` | `einsum/20261221_105046` | `run.yaml` `environment.env.SLURM_JOB_ID` |
+| 833 | `fft` | `fft/20261221_092728` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml` |
+| 834 | `small_work` | `small_work/20261221_002815` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| 835 | `session_matrix` | `session_matrix/20261221_003158` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| 836 | `overhead_smoke` | `overhead_smoke/20261221_003343` | `run.yaml`, `run_t1.yaml` |
+| 837 | `public_api` | `public_api/20261221_111854` | `run.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| 838 | `perf_issues` | `perf_issues/20261221_024018` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| 825 | `latency` | `latency/825` | `run.yaml`, `run_t1.yaml`, `run_t8.yaml` |

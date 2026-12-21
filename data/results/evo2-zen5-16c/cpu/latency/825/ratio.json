@@ -1,0 +1,202 @@
+[
+  {
+    "case_id": "forward_direct_vs_inference_t1",
+    "arm": "forward_direct_vs_inference",
+    "label": "forward, direct vs inference",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.48065534396701387,
+    "libtorch_us": 0.6138608832465278,
+    "tenferro_iqr_us": 0.010503011067708371,
+    "libtorch_iqr_us": 0.000561140950520894,
+    "ratio": 0.783003701791472,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "tenferro_ns_by_n": {
+      "10": 4875.31640625,
+      "100": 48152.28515625
+    },
+    "libtorch_ns_by_n": {
+      "10": 6446.64453125,
+      "100": 61691.16015625
+    }
+  },
+  {
+    "case_id": "forward_direct_vs_inference_t8",
+    "arm": "forward_direct_vs_inference",
+    "label": "forward, direct vs inference",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.48325203993055554,
+    "libtorch_us": 0.6135103949652778,
+    "tenferro_iqr_us": 0.004794533962673597,
+    "libtorch_iqr_us": 0.001124492730034717,
+    "ratio": 0.7876835403219299,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "tenferro_ns_by_n": {
+      "10": 4818.1552734375,
+      "100": 48379.625
+    },
+    "libtorch_ns_by_n": {
+      "10": 6392.544921875,
+      "100": 61608.48046875
+    }
+  },
+  {
+    "case_id": "forward_eager_untracked_t1",
+    "arm": "forward_eager_untracked",
+    "label": "forward, eager untracked",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.6850894802517361,
+    "libtorch_us": 0.6899007161458334,
+    "tenferro_iqr_us": 0.012958466254340351,
+    "libtorch_iqr_us": 0.00024929199218752274,
+    "ratio": 0.9930261908974737,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "tenferro_ns_by_n": {
+      "10": 6831.48583984375,
+      "100": 68489.5390625
+    },
+    "libtorch_ns_by_n": {
+      "10": 7346.8603515625,
+      "100": 69444.51171875
+    }
+  },
+  {
+    "case_id": "forward_eager_untracked_t8",
+    "arm": "forward_eager_untracked",
+    "label": "forward, eager untracked",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.6711739908854166,
+    "libtorch_us": 0.6861705240885417,
+    "tenferro_iqr_us": 0.01344534505208344,
+    "libtorch_iqr_us": 0.005092116970486131,
+    "ratio": 0.9781445971858884,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "tenferro_ns_by_n": {
+      "10": 6718.6337890625,
+      "100": 67124.29296875
+    },
+    "libtorch_ns_by_n": {
+      "10": 7344.45947265625,
+      "100": 69107.78515625
+    }
+  },
+  {
+    "case_id": "forward_backward_eager_tracked_t1",
+    "arm": "forward_backward_eager_tracked",
+    "label": "forward + backward, eager tracked",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 3.266849001736111,
+    "libtorch_us": 4.379689236111111,
+    "tenferro_iqr_us": 0.06188292100694434,
+    "libtorch_iqr_us": 0.01627241753472117,
+    "ratio": 0.745908859194966,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "tenferro_ns_by_n": {
+      "10": 43395.55859375,
+      "100": 337411.96875
+    },
+    "libtorch_ns_by_n": {
+      "10": 53360.83203125,
+      "100": 447499.78125
+    }
+  },
+  {
+    "case_id": "forward_backward_eager_tracked_t8",
+    "arm": "forward_backward_eager_tracked",
+    "label": "forward + backward, eager tracked",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 3.3934470920138886,
+    "libtorch_us": 4.414679600694444,
+    "tenferro_iqr_us": 0.03570256076388887,
+    "libtorch_iqr_us": 0.016931727430555838,
+    "ratio": 0.7686734709989119,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "tenferro_ns_by_n": {
+      "10": 44387.9921875,
+      "100": 349623.15625
+    },
+    "libtorch_ns_by_n": {
+      "10": 54395.4609375,
+      "100": 451716.625
+    }
+  },
+  {
+    "case_id": "backward_t1",
+    "arm": "backward",
+    "label": "backward",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 2.3851097005208333,
+    "libtorch_us": 2.897376171875,
+    "tenferro_iqr_us": 0.025384906684027556,
+    "libtorch_iqr_us": 0.016599707031249637,
+    "ratio": 0.8231964229129902,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "tenferro_ns_by_n": {
+      "10": 32202.958984375,
+      "100": 247514.609375
+    },
+    "libtorch_ns_by_n": {
+      "10": 37301.9609375,
+      "100": 297934.921875
+    }
+  },
+  {
+    "case_id": "backward_t8",
+    "arm": "backward",
+    "label": "backward",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 2.4805587673611114,
+    "libtorch_us": 2.9087619574652774,
+    "tenferro_iqr_us": 0.0890261284722219,
+    "libtorch_iqr_us": 0.02552251519097217,
+    "ratio": 0.8527885071498575,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "tenferro_ns_by_n": {
+      "10": 33495.3515625,
+      "100": 256745.640625
+    },
+    "libtorch_ns_by_n": {
+      "10": 37575.603515625,
+      "100": 299572.625
+    }
+  }
+]
