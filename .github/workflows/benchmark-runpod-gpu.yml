@@ -162,7 +162,7 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - name: Prepare CUDA build toolchain and the pinned tenferro-rs sources
+      - name: Prepare CUDA build toolchain and resolve tenferro-rs sources
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -180,7 +180,7 @@ jobs:
           cache-workspace-crates: true
           cache-bin: false
           env-vars: CARGO CC CFLAGS CXX CMAKE RUST CUDA TENFERRO
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' && inputs.tenferro_ref == '' }}
       - name: Build current CUDA benchmark with Cargo cache
         id: build
         env:
@@ -207,7 +207,15 @@ jobs:
           for binary in "${binaries[@]}"; do
             build_args+=(--bin "$binary")
           done
-          cargo build --locked --release --features cuda "${build_args[@]}"
+          tenferro_commit=$(git -C extern/tenferro-rs rev-parse HEAD)
+          tenferro_pin=$(tr -d '[:space:]' < pins/tenferro-rs.rev)
+          lock_args=(--locked)
+          if [[ "$tenferro_commit" != "$tenferro_pin" && -n "$TENFERRO_REF" ]]; then
+            # An explicit non-pin checkout can have a different dependency graph.
+            # Let Cargo update this runner's lockfile without changing the CPU pin.
+            lock_args=()
+          fi
+          cargo build "${lock_args[@]}" --release --features cuda "${build_args[@]}"
           {
             echo "artifact_paths<<BUILD_PATHS"
             for binary in "${binaries[@]}"; do
@@ -218,7 +226,7 @@ jobs:
             echo "BUILD_PATHS"
           } >> "$GITHUB_OUTPUT"
           echo "rustc_version=$(rustc --version)" >> "$GITHUB_OUTPUT"
-          echo "tenferro_commit=$(git -C extern/tenferro-rs rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "tenferro_commit=$tenferro_commit" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: gpu-benchmark-build-${{ github.run_id }}

@@ -59,8 +59,10 @@ every weekly collection while CI stayed green.
 
 A `workflow_dispatch` run may pass `tenferro_ref` (a branch, tag or full commit
 SHA) to build that revision instead of the pin; an empty `tenferro_ref` keeps
-the pinned revision. The pod is still pinned to the commit the hosted build
-produced.
+the pinned revision and builds with `--locked`. An explicit ref that resolves
+to a different commit lets Cargo update `Cargo.lock` on the hosted runner only;
+it does not change the checked-in lockfile used by the CPU suite. The pod is
+still pinned to the commit the hosted build produced.
 
 ## Weekly schedule, GPU type, and rental cap
 
@@ -550,8 +552,8 @@ benchmark and archives it with both source commits and its SHA-256 digest.
 The hosted job caches Cargo registry/git dependencies and compiled artifacts,
 including workspace crates, after resolving the lockfile. The cache separates
 Ubuntu 24.04/CUDA 12.8 builds and includes Rust/toolchain and dependency inputs.
-Only `main` saves it. Every invocation still runs `cargo build --locked` against
-the current sources; a cache hit does not skip freshness or artifact checks.
+Only runs on the benchmark repository's `main` without a tenferro-rs override
+save the cache. A cache hit does not skip the build or artifact checks.
 The accepted pod checks out the exact tenferro-rs commit used for that build
 and verifies the artifact before sampling. The binaries the pod requires come
 from the `driver:` of each selected suite (`scripts/ci/gpu_binaries.py`), plus
