@@ -58,7 +58,7 @@ BUILD_END_NS="$($PYTHON -c 'import time; print(time.monotonic_ns())')"
 "$PYTHON" scripts/generate_session_matrix_cases.py --check
 "$PYTHON" scripts/validate_benchmark_suite.py benchmarks/cpu/session_matrix.yaml
 SELECTION="$("$PYTHON" scripts/benchmark_cpu_session.py --describe-selection)"
-RUN_DIR="${BENCH_RUN_DIR:-data/results/$BENCHMARK_TARGET_PROFILE/cpu/session_matrix/$(date -u +%Y%m%d_%H%M%S)}"
+RUN_DIR="${BENCH_RUN_DIR:-${BENCHMARK_RESULTS_ROOT:-data/results}/$BENCHMARK_TARGET_PROFILE/cpu/session_matrix/$(date -u +%Y%m%d_%H%M%S)}"
 mkdir -p "$RUN_DIR"
 "$PYTHON" "$SCRIPT_DIR/collect_cpu_info.py" --markdown > "$RUN_DIR/cpu_info.md"
 export BENCHMARK_COMMIT="$(git rev-parse HEAD)"

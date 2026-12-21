@@ -99,7 +99,7 @@ if [[ "${SKIP_EXTERN_SETUP:-0}" != "1" ]]; then
 fi
 
 
-RESULTS_ROOT="$PROJECT_DIR/data/results"
+RESULTS_ROOT="${BENCHMARK_RESULTS_ROOT:-$PROJECT_DIR/data/results}"
 REPORTS_DIR="$PROJECT_DIR/result"
 SUITE_ID="cpu/permutation"
 SUITE_FILE="$PROJECT_DIR/benchmarks/cpu/permutation.yaml"

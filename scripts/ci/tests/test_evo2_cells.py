@@ -1277,7 +1277,7 @@ class WorkerCellModeTest(FakeClusterTest):
         body = f"""#!/usr/bin/env bash
 set -euo pipefail
 printf '%s %s\\n' "{name}" "$*" >> "$RUNS_LOG"
-run_dir="$PWD/data/results/evo2-zen5-16c/{suite}/$(date +%Y%m%d_%H%M%S)_$$"
+run_dir="${{BENCHMARK_RESULTS_ROOT:-$PWD/data/results}}/evo2-zen5-16c/{suite}/$(date +%Y%m%d_%H%M%S)_$$"
 if [[ "{suite}" == cpu/latency ]]; then run_dir="$BENCH_RUN_DIR"; fi
 mkdir -p "$run_dir"
 printf 'suite: {suite}\\n' > "$run_dir/run.yaml"
@@ -1460,9 +1460,11 @@ sleep 0.01
         self.assertTrue((run / "samples.jsonl").is_file())
         self.assertEqual(list(bench_ram.iterdir()), [])
 
-    def test_cell_stages_raw_output_in_bench_ram_and_keeps_checkout_clean(self):
+    def test_cell_stages_raw_output_then_records_alongside_published_results(self):
         bench_ram = self.tmp / "bench-ram"
         bench_ram.mkdir()
+        manifest = self.repo / "data/results/evo2-zen5-16c/MANIFEST.md"
+        manifest.write_text("published\n")
         result = self.run_worker(
             "--cell", "overhead_smoke",
             extra_env={"EVO2_BENCH_RAM_ROOT": str(bench_ram), "SLURM_JOB_ID": "9001"},
@@ -1471,12 +1473,25 @@ sleep 0.01
         runs = (self.worker_run_dir / "cells/overhead_smoke.runs").read_text(
             encoding="utf-8").splitlines()
         self.assertEqual(len(runs), 1)
-        expected_prefix = str(bench_ram / "9001/data/results/evo2-zen5-16c/cpu/overhead_smoke/")
+        expected_prefix = str(manifest.parent / "cpu/overhead_smoke") + "/"
         self.assertTrue(runs[0].startswith(expected_prefix), runs[0])
         self.assertTrue((Path(runs[0]) / "run.yaml").is_file())
-        # Checkout symlink is cleaned up on exit so raw data never stays in the checkout.
-        self.assertFalse((self.repo / "data/results/evo2-zen5-16c").exists())
-        self.assertFalse((self.repo / "data/results/evo2-zen5-16c").is_symlink())
+        self.assertIn(f"cell_stage: {bench_ram}/9001/data/results/", result.stdout)
+        self.assertEqual(manifest.read_text(), "published\n")
+
+    def test_cell_refuses_to_reuse_dirty_stage(self):
+        stage = self.tmp / "bench-ram/9001"
+        stage.mkdir(parents=True)
+        previous = stage / "unrecorded"
+        previous.write_text("old output\n")
+        result = self.run_worker(
+            "--cell", "overhead_smoke",
+            extra_env={"EVO2_BENCH_RAM_ROOT": str(stage.parent), "SLURM_JOB_ID": "9001"},
+        )
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("refusing to reuse cell stage", result.stderr)
+        self.assertEqual(previous.read_text(), "old output\n")
+        self.assertFalse((self.worker_run_dir / "cells/overhead_smoke.runs").exists())
 
     def path_without_julia(self) -> str:
         """A PATH with the shell's coreutils but no julia anywhere on it.

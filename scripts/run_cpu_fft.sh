@@ -68,7 +68,7 @@ assert_benchmark_host_idle
 cargo build --release --no-default-features --features native --bin benchmark_cpu_fft
 BINARY="${CARGO_TARGET_DIR:-$PROJECT_DIR/target}/release/benchmark_cpu_fft"
 
-RESULTS_ROOT="$PROJECT_DIR/data/results"
+RESULTS_ROOT="${BENCHMARK_RESULTS_ROOT:-$PROJECT_DIR/data/results}"
 REPORTS_DIR="$PROJECT_DIR/result"
 SUITE_ID="cpu/fft"
 SUITE_FILE="$PROJECT_DIR/benchmarks/cpu/fft.yaml"

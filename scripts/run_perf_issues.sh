@@ -39,7 +39,7 @@ if [[ "$("$PYTHON" "$SCRIPT_DIR/perf_issues_needs_followup_mwe.py" "${THREAD_COU
 fi
 TIMESTAMP="${BENCHMARK_TIMESTAMP:-$(date -u +%Y%m%d_%H%M%S)}"
 "$PYTHON" -c 'from scripts.benchmark_layout import safe_target_profile; import sys; safe_target_profile(sys.argv[1])' "$BENCHMARK_TARGET_PROFILE"
-RUN_DIR="$PROJECT_DIR/data/results/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues/$TIMESTAMP"
+RUN_DIR="${BENCHMARK_RESULTS_ROOT:-$PROJECT_DIR/data/results}/$BENCHMARK_TARGET_PROFILE/cpu/perf_issues/$TIMESTAMP"
 mkdir -p "$RUN_DIR"
 "$PYTHON" "$SCRIPT_DIR/collect_cpu_info.py" --markdown > "$RUN_DIR/cpu_info.md"
 export BENCHMARK_COMMIT="${BENCHMARK_COMMIT:-$(git rev-parse HEAD)}"
