@@ -1,5 +1,6 @@
 """Production wiring: failed collection must still reach packaging/upload."""
 from pathlib import Path
+import subprocess
 import unittest
 
 import yaml
@@ -120,6 +121,28 @@ class PartialWorkflowTest(unittest.TestCase):
         env = workflow['jobs']['prepare-benchmark']['env']
         self.assertEqual(env['TENFERRO_REF'], '${{ inputs.tenferro_ref }}')
         self.assertEqual(env['TENFERRO_UPDATE'], '1')
+
+    def test_gpu_build_uses_locked_only_for_the_default_or_pinned_checkout(self):
+        workflow = self.workflow('benchmark-runpod-gpu')
+        steps = workflow['jobs']['prepare-benchmark']['steps']
+        build = next(step['run'] for step in steps if step.get('id') == 'build')
+        pin = (ROOT/'pins/tenferro-rs.rev').read_text().strip()
+        # Stop at Cargo: exercise the actual build arguments without CUDA or artifacts.
+        stubs = '''
+            export CUDA_HOME=/unused REQUESTED_SUITE=all TENFERRO_REF="$1"
+            commit=$2
+            git() { printf '%s\\n' "$commit"; }
+            cargo() { printf '%s\\n' "$@"; exit 0; }
+        '''
+        for ref, commit, locked in (('', pin, True), ('tag', pin, True), ('main', 'a'*40, False)):
+            with self.subTest(ref=ref):
+                result = subprocess.run(
+                    ['bash', '-c', stubs + build, 'build', ref, commit],
+                    cwd=ROOT, check=True, capture_output=True, text=True,
+                )
+                args = result.stdout.splitlines()
+                self.assertEqual(args[0], 'build')
+                self.assertEqual('--locked' in args, locked)
 
     def test_every_gpu_dispatch_carries_its_purpose_into_the_run_record(self):
         workflow = self.workflow('benchmark-runpod-gpu')
