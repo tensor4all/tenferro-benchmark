@@ -117,9 +117,13 @@ class PartialWorkflowTest(unittest.TestCase):
         inputs = workflow[True]['workflow_dispatch']['inputs']
         self.assertEqual(inputs['tenferro_ref']['default'], '')
         self.assertEqual(inputs['tenferro_ref']['type'], 'string')
-        env = workflow['jobs']['prepare-benchmark']['env']
-        self.assertEqual(env['TENFERRO_REF'], '${{ inputs.tenferro_ref }}')
-        self.assertEqual(env['TENFERRO_UPDATE'], '1')
+        prepare = workflow['jobs']['prepare-benchmark']
+        self.assertEqual(prepare['env']['TENFERRO_REF'], '${{ inputs.tenferro_ref }}')
+        self.assertEqual(prepare['env']['TENFERRO_UPDATE'], '1')
+        build = next(step['run'] for step in prepare['steps'] if step.get('id') == 'build')
+        self.assertIn('if [[ "$tenferro_commit" == "$(tr -d \'[:space:]\' < pins/tenferro-rs.rev)" ]]; then\n'
+                      '  build_args+=(--locked)\nfi', build)
+        self.assertIn('cargo build --release --features cuda "${build_args[@]}"', build)
 
     def test_every_gpu_dispatch_carries_its_purpose_into_the_run_record(self):
         workflow = self.workflow('benchmark-runpod-gpu')
