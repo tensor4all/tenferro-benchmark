@@ -112,6 +112,15 @@ class PartialWorkflowTest(unittest.TestCase):
         self.assertIn('gpu_artifact.py', verify['run'])
         self.assertNotIn('|| continue', verify['run'])
 
+    def test_gpu_dispatch_can_override_the_tenferro_ref_without_changing_the_pin(self):
+        workflow = self.workflow('benchmark-runpod-gpu')
+        inputs = workflow[True]['workflow_dispatch']['inputs']
+        self.assertEqual(inputs['tenferro_ref']['default'], '')
+        self.assertEqual(inputs['tenferro_ref']['type'], 'string')
+        env = workflow['jobs']['prepare-benchmark']['env']
+        self.assertEqual(env['TENFERRO_REF'], '${{ inputs.tenferro_ref }}')
+        self.assertEqual(env['TENFERRO_UPDATE'], '1')
+
     def test_every_gpu_dispatch_carries_its_purpose_into_the_run_record(self):
         workflow = self.workflow('benchmark-runpod-gpu')
         inputs = workflow[True]['workflow_dispatch']['inputs']

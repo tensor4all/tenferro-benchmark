@@ -57,6 +57,11 @@ Building a fresh `main` checkout here instead is what hid a break once: the GPU
 job tracked `main` while CI compiled the pin, so a renamed driver enum failed
 every weekly collection while CI stayed green.
 
+A `workflow_dispatch` run may pass `tenferro_ref` (a branch, tag or full commit
+SHA) to build that revision instead of the pin; an empty `tenferro_ref` keeps
+the pinned revision. The pod is still pinned to the commit the hosted build
+produced.
+
 ## Weekly schedule, GPU type, and rental cap
 
 The schedule fires four retry slots across the weekend (UTC): Saturday 08:00,

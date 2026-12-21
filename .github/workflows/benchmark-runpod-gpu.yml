@@ -68,6 +68,13 @@ on:
         required: false
         default: a100
         type: string
+      tenferro_ref:
+        description: >-
+          Optional tenferro-rs ref (branch, tag or full commit SHA) to build
+          instead of pins/tenferro-rs.rev; empty keeps the pin
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -146,6 +153,9 @@ jobs:
       # build, and a source change that needs a new API lands in the PR that
       # syncs the pin (campaign-sync-pins owns it).
       TENFERRO_UPDATE: "1"
+      # Empty keeps the pin: setup_extern_deps.sh treats an empty TENFERRO_REF
+      # as unset and reads pins/tenferro-rs.rev.
+      TENFERRO_REF: ${{ inputs.tenferro_ref }}
     steps:
       - uses: actions/checkout@v4
         with:
