@@ -35,3 +35,22 @@ runs are `latency/365` and `latency/593` (job ids in `run.yaml`).
 | 837 | `public_api` | `public_api/20261221_111854` | `run.yaml`, `run_t4.yaml`, `run_t8.yaml` |
 | 838 | `perf_issues` | `perf_issues/20261221_024018` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
 | 825 | `latency` | `latency/825` | `run.yaml`, `run_t1.yaml`, `run_t8.yaml` |
+
+## 2026-12-21 p2.55 CPU-suite collection (#495, #527)
+
+Numbers' source host moved from `zen5-cpu` to `evo2-zen5-16c`; the old
+`zen5-cpu` pages stay unchanged as history. Rows below name the tenferro-rs
+revision first, then host, nproc and the in-cell active MHz range.
+
+| tenferro-rs rev | host | nproc | MHz (in-cell active) | Slurm job | Cell | Run directory (under `data/results/evo2-zen5-16c/cpu/`) | Rows |
+| --- | --- | ---: | --- | ---: | --- | --- | ---: |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1046 | `einsum-t1` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1047 | `einsum-t4` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1048 | `einsum-t8` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1049 | `fft` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1050 | `small_work` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1051 | `session_matrix` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1052 | `overhead_smoke` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1053 | `public_api` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1054 | `perf_issues` | pending | pending |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | `evo2-zen5-16c` | 16 | pending | 1055 | `latency` | pending | pending |

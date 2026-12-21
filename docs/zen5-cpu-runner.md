@@ -4,7 +4,9 @@ The maintained CPU profile is **`evo2-zen5-16c`** (AMD Ryzen AI MAX+ 395 via
 Slurm; documented below). **`ryzen-9955hx-cpu`** ([Ryzen 9 9955HX](9955hx-cpu.md))
 is kept as an optional manual reference profile, and `zen5-cpu` (HX 470) remains
 historical. The legacy self-hosted HX 470 workflow
-(`benchmark-weekly-zen5-cpu.yml`) has been retired and removed.
+(`benchmark-weekly-zen5-cpu.yml`) has been retired and removed; the CPU
+numbers' source host moved from `zen5-cpu` to `evo2-zen5-16c`, while the old
+`zen5-cpu` pages stay unchanged as history.
 
 ## Collecting on evo2 via Slurm (`evo2-zen5-16c`)
 
