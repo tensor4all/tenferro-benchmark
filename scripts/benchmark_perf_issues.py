@@ -610,7 +610,28 @@ def _numeric_summary(row):
     return median, q[2] - q[0]
 
 
-def build_summary(run_dir, target, suite_key="cpu", *, cpu_model=None):
+def _retained_samples(run_dir, target, suite_id, rows):
+    historical = superseded_rows.retained_run_dir(target, suite_id)
+    if historical is None or historical.resolve() == run_dir.resolve():
+        return None, []
+    paths = sorted(historical.glob("samples_t*.jsonl"))
+    if not paths:
+        raise FileNotFoundError(f"{historical}: no retained perf-issues samples")
+
+    def key(row):
+        return (row["case_id"], row["backend"], row["threads"], row["measurement_scope"])
+
+    present = {key(row) for row in rows}
+    samples = [json.loads(line) for path in paths for line in path.read_text().splitlines()]
+    return historical, [
+        row for row in samples
+        if key(row) not in present and superseded_rows.entry(
+            suite_id, row["case_id"], layout_class=layout_policy.row_layout_class(row)
+        )
+    ]
+
+
+def build_summary(run_dir, target, suite_key="cpu", *, cpu_model=None, include_retained=False):
     """Machine-readable sidecar for the same records the report is built from."""
     rows = [json.loads(line) for path in sorted(run_dir.glob("samples_t*.jsonl"))
             for line in path.read_text().splitlines()]
@@ -627,8 +648,12 @@ def build_summary(run_dir, target, suite_key="cpu", *, cpu_model=None):
     if threads:
         hardware["threads"] = threads
     suite_id = header["suite_id"] or SUITES[suite_key][2]
+    historical_run, historical = (
+        _retained_samples(run_dir, header["target_profile"] or target, suite_id, rows)
+        if include_retained else (None, [])
+    )
     out_rows = []
-    for row in rows:
+    for row in rows + historical:
         median, iqr = _numeric_summary(row)
         status = "ok" if row.get("correctness_status") == "passed" else str(row.get("correctness_status", "failed"))
         cls = layout_policy.row_layout_class(row)
@@ -662,6 +687,8 @@ def build_summary(run_dir, target, suite_key="cpu", *, cpu_model=None):
     status = merged_case_status(run_dir)
     if status and 'skipped' in status['counts']:
         document['counts'] = status['counts']
+    if historical:
+        document['retained_source_run'] = report_summary.repo_relative(historical_run)
     return document
 
 
@@ -697,7 +724,7 @@ def recorded_default_regime(run_dir, metadata, suite_key="cpu"):
     return str((document.get("defaults") or {}).get("regime") or "throughput")
 
 
-def render_report(run_dir, target, suite_key="cpu"):
+def render_report(run_dir, target, suite_key="cpu", *, include_retained=False):
     """Report text built only from files recorded in the run directory."""
     suite_id = SUITES[suite_key][2]
     run_dir = Path(run_dir).resolve()
@@ -724,6 +751,11 @@ def render_report(run_dir, target, suite_key="cpu"):
         lines += cs.markdown_section(status)
     passed = sum(r["correctness_status"] == "passed" for r in rows)
     lines += [f"Numerical checks: **{passed}/{len(rows)} recorded rows passed** (case × thread count).", ""]
+    if include_retained:
+        historical_run, historical = _retained_samples(run_dir, target, suite_id, rows)
+        if historical:
+            lines += [f"Historical superseded rows: `{report_summary.repo_relative(historical_run)}`.", ""]
+            rows += historical
     has_layout_class = any(layout_policy.row_layout_class(r) for r in rows)
     superseded_entries = []
     # GPU eager measurements stay on their issue rows with the declared Arm and Backend.

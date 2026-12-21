@@ -228,6 +228,8 @@ environment:
 
 Numerical checks: **1160/1160 recorded rows passed** (case × thread count).
 
+Historical superseded rows: `data/results/evo2-zen5-16c/cpu/perf_issues/20261212_052431`.
+
 ## Steady-state operation rows
 
 Each batch is one wall-clock interval over many operations; every output is retained until the clock stops. Median and inclusive IQR are per operation, in nanoseconds; CoV is sample standard deviation / mean (NOISY means CoV > 10%, a descriptive label only). Setup (inputs, backends, runtimes, session entry, tracing/compilation, preparation) is outside timing; Planning intrinsic to a one-shot public API stays inside that call and is named in its timer note; faer-direct and host-sgemm write into a preallocated output, the tenferro and PyTorch arms allocate their output. The thin_complex_gemm faer-direct arm instead allocates its output inside timing to match its product references. `reference_for` in the case file names the case each reference arm is compared with. GPU batches end with one device synchronize (a per-call synchronize where the transfer is the operation); the Threads column is the host thread setting.
@@ -1403,7 +1405,36 @@ These rows measure dispatch/operation latency; they do not measure compute throu
 | eager_small_add_f64_pytorch | — | #1667 | pytorch | pytorch-cpu | f64 | op=add | 8 | 2048 | 1223.2 | 20.5 | 1.3% | ok |
 | eager_small_gemm_f64_eager-held-session | — | #1904 | eager-held-session | tenferro-rs | f64 | op=gemm | 8 | 2048 | 1779.0 | 4.9 | 0.4% | ok |
 | eager_small_gemm_f64_pytorch | — | #1904 | pytorch | pytorch-cpu | f64 | op=gemm | 8 | 2048 | 1361.3 | 4.0 | 0.9% | ok |
+| followup_real_reduce_prod_axis1_direct-shared | — | #2034 | direct-shared | tenferro-rs | f64 | case_id=real.reduce_prod_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 1 | 2 | 994689.5 | 43163.8 | 2.5% | superseded |
+| followup_real_reduce_prod_axis1_pytorch | — | #2034 | pytorch | pytorch-cpu | f64 | case_id=real.reduce_prod_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 1 | 4 | 481285.2 | 22660.5 | 2.9% | superseded |
+| followup_real_reduce_sum_axis1_direct-shared | — | #2034 | direct-shared | tenferro-rs | f64 | case_id=real.reduce_sum_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 1 | 2 | 977280.0 | 39951.5 | 2.2% | superseded |
+| followup_real_reduce_sum_axis1_pytorch | — | #2034 | pytorch | pytorch-cpu | f64 | case_id=real.reduce_sum_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 1 | 8 | 433464.1 | 2949.4 | 1.6% | superseded |
+| fft_axis0_c64_fft-executor_n128 | — | #1765 | fft-executor | tenferro-rs | c64 | n=128 | 1 | 1 | 6260174.0 | 135061.0 | 1.2% | superseded |
+| fft_axis0_c64_pytorch_n128 | — | #1765 | pytorch | pytorch-cpu | c64 | n=128 | 1 | 1 | 27210770.0 | 2121873.5 | 5.1% | superseded |
+| followup_real_reduce_prod_axis1_direct-shared | — | #2034 | direct-shared | tenferro-rs | f64 | case_id=real.reduce_prod_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 4 | 8 | 404556.2 | 3429.2 | 0.5% | superseded |
+| followup_real_reduce_prod_axis1_pytorch | — | #2034 | pytorch | pytorch-cpu | f64 | case_id=real.reduce_prod_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 4 | 32 | 101973.1 | 155.9 | 0.3% | superseded |
+| followup_real_reduce_sum_axis1_direct-shared | — | #2034 | direct-shared | tenferro-rs | f64 | case_id=real.reduce_sum_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 4 | 8 | 400648.9 | 1785.5 | 0.3% | superseded |
+| followup_real_reduce_sum_axis1_pytorch | — | #2034 | pytorch | pytorch-cpu | f64 | case_id=real.reduce_sum_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 4 | 32 | 102312.4 | 7779.3 | 6.0% | superseded |
+| fft_axis0_c64_fft-executor_n128 | — | #1765 | fft-executor | tenferro-rs | c64 | n=128 | 4 | 2 | 1719552.0 | 11522.2 | 0.4% | superseded |
+| fft_axis0_c64_pytorch_n128 | — | #1765 | pytorch | pytorch-cpu | c64 | n=128 | 4 | 1 | 2456934.0 | 52409.0 | 1.6% | superseded |
+| followup_real_reduce_prod_axis1_direct-shared | — | #2034 | direct-shared | tenferro-rs | f64 | case_id=real.reduce_prod_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 8 | 16 | 245528.7 | 1482.1 | 0.4% | superseded |
+| followup_real_reduce_prod_axis1_pytorch | — | #2034 | pytorch | pytorch-cpu | f64 | case_id=real.reduce_prod_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 8 | 32 | 60890.3 | 861.7 | 4.0% | superseded |
+| followup_real_reduce_sum_axis1_direct-shared | — | #2034 | direct-shared | tenferro-rs | f64 | case_id=real.reduce_sum_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 8 | 16 | 251695.9 | 2035.6 | 0.6% | superseded |
+| followup_real_reduce_sum_axis1_pytorch | — | #2034 | pytorch | pytorch-cpu | f64 | case_id=real.reduce_sum_axis1, rust_path=direct-shared, reference_path=pytorch, fixture={'input_shape': [2048, 2048], 'dtype': 'f64', 'layout': 'native column-major for Rust/Julia; equivalent logical values in Python native layout'} | 8 | 64 | 57001.2 | 457.1 | 1.7% | superseded |
+| fft_axis0_c64_fft-executor_n128 | — | #1765 | fft-executor | tenferro-rs | c64 | n=128 | 8 | 2 | 953570.5 | 173284.8 | 8.8% | superseded |
+| fft_axis0_c64_pytorch_n128 | — | #1765 | pytorch | pytorch-cpu | c64 | n=128 | 8 | 1 | 2761255.0 | 171839.5 | 3.4% | superseded |
 
+
+## Superseded rows
+
+The following legacy axis-specific rows are preserved with their original recorded values for historical traceability, marked `superseded` (`benchmarks/superseded-rows.yaml`). Do not read ratios across backends from these rows; use the `contiguous_axis` and `strided_axis` replacement rows instead.
+
+- `fft_axis0_c64_fft-executor_n128` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `fft_contiguous_axis_c64_fft-executor_n128`, `fft_strided_axis_c64_fft-executor_n128`.
+- `fft_axis0_c64_pytorch_n128` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `fft_contiguous_axis_c64_pytorch_n128`, `fft_strided_axis_c64_pytorch_n128`.
+- `followup_real_reduce_prod_axis1_direct-shared` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `followup_real_reduce_prod_strided_axis_direct-shared`.
+- `followup_real_reduce_prod_axis1_pytorch` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `followup_real_reduce_prod_strided_axis_pytorch`.
+- `followup_real_reduce_sum_axis1_direct-shared` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `followup_real_reduce_sum_strided_axis_direct-shared`.
+- `followup_real_reduce_sum_axis1_pytorch` (tenferro-benchmark#626): paired logical axis across row-major (PyTorch/JAX) and column-major (tenferro-rs/Julia) native layouts; superseded by layout_class-paired contiguous_axis and strided_axis rows. Replaced by: `followup_real_reduce_sum_strided_axis_pytorch`.
 
 ## Timing boundaries
 
@@ -1466,6 +1497,7 @@ These rows measure dispatch/operation latency; they do not measure compute throu
 - **erased_construct / col-major** — inside: erased Tensor::from_vec_* on a prepared payload Vec; outside: payload clone and restore, shape_check, allocation counting pass (separate).
 - **erased_construct / row-major** — inside: erased Tensor::from_vec_* on a prepared payload Vec; outside: payload clone and restore, shape_check, allocation counting pass (separate).
 - **fft_axis_c2c / fft-executor** — inside: FftExecutor::fft over axis 0 (contiguous_axis) on the borrowed caller-held session, output_allocation; outside: backend/session construction, input_construction, correctness_check.
+- **fft_axis_c2c / fft-executor** — inside: FftExecutor::fft over axis 0 on the borrowed caller-held session, output_allocation; outside: backend/session construction, input_construction, correctness_check.
 - **fft_axis_c2c / fft-executor** — inside: FftExecutor::fft over axis 2 (strided_axis) on the borrowed caller-held session, output_allocation; outside: backend/session construction, input_construction, correctness_check.
 - **fft_axis_c2c / pytorch** — inside: torch.fft.fft(dim=0), output_allocation; outside: input_construction, torch.set_num_threads, correctness_check.
 - **fft_axis_c2c / pytorch** — inside: torch.fft.fft(dim=2), output_allocation; outside: input_construction, torch.set_num_threads, correctness_check.

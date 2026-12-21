@@ -128,6 +128,14 @@ def _profile_suite_from_paths(paths: list[Path]) -> tuple[str, str] | None:
     return None
 
 
+def retained_run_dir(
+    profile: str, suite_id: str, *, path: Path = REGISTRY, root: Path = ROOT
+) -> Path | None:
+    retained = ((_load(path).get("retained_runs") or {}).get(profile) or {})
+    run = retained.get(suite_id)
+    return Path(root) / "data" / "results" / str(run).strip("/") if run else None
+
+
 def retained_rows(
     profile: str,
     suite_id: str,
@@ -136,12 +144,9 @@ def retained_rows(
     root: Path = ROOT,
 ) -> list[dict[str, str]]:
     """Rows of the retained historical run that the supersession registry covers."""
-    doc = _load(path)
-    retained = ((doc.get("retained_runs") or {}).get(profile) or {})
-    run = retained.get(suite_id)
-    if not run:
+    run_dir = retained_run_dir(profile, suite_id, path=path, root=root)
+    if run_dir is None:
         return []
-    run_dir = Path(root) / "data" / "results" / str(run).strip("/")
     if not run_dir.is_dir():
         raise FileNotFoundError(
             f"{path}: retained run {run_dir} for {profile} {suite_id} is missing"
