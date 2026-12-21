@@ -855,18 +855,22 @@ main() {
 
     if [[ "$result_tree" != "$project_dir" ]]; then
         for run in "${runs[@]}"; do
-            if [[ ! -s "$result_tree/$run/run.yaml" || ! -s "$result_tree/$run/case_status.json" ]]; then
+            if [[ ! -s "$result_tree/$run/run.yaml" || ! -s "$result_tree/$run/wall_command.json" ]]; then
                 echo "ERROR: incomplete staged run $result_tree/$run" >&2
                 exit 2
             fi
         done
         for run in "${runs[@]}"; do
             mkdir -p -- "$project_dir/${run%/*}"
-            mv -nT -- "$result_tree/$run" "$project_dir/$run"
-            if [[ -e "$result_tree/$run" ]]; then
-                echo "ERROR: refusing to overwrite existing run $project_dir/$run" >&2
-                exit 2
+            if mv -nT -- "$result_tree/$run" "$project_dir/$run" && [[ ! -e "$result_tree/$run" ]]; then
+                continue
             fi
+            if [[ -e "$project_dir/$run" || -L "$project_dir/$run" ]]; then
+                echo "ERROR: refusing to overwrite existing run $project_dir/$run" >&2
+            else
+                echo "ERROR: could not record staged run $result_tree/$run" >&2
+            fi
+            exit 2
         done
     fi
     for run in "${runs[@]}"; do

@@ -1281,7 +1281,7 @@ run_dir="${{BENCHMARK_RESULTS_ROOT:-$PWD/data/results}}/evo2-zen5-16c/{suite}/$(
 if [[ "{suite}" == cpu/latency ]]; then run_dir="$BENCH_RUN_DIR"; fi
 mkdir -p "$run_dir"
 printf 'suite: {suite}\\n' > "$run_dir/run.yaml"
-printf '[]\\n' > "$run_dir/case_status.json"
+printf '{{}}\\n' > "$run_dir/wall_command.json"
 printf '{{}}\\n' > "$run_dir/samples.jsonl"
 sleep 0.01
 """
@@ -1479,6 +1479,20 @@ sleep 0.01
         self.assertTrue((Path(runs[0]) / "run.yaml").is_file())
         self.assertIn(f"cell_stage: {bench_ram}/9001/data/results/", result.stdout)
         self.assertEqual(manifest.read_text(), "published\n")
+
+    def test_cell_refuses_to_overwrite_existing_run(self):
+        runner = self.repo / "scripts/run_overhead_smoke.sh"
+        runner.write_text(runner.read_text().replace('$(date +%Y%m%d_%H%M%S)_$$', 'fixed'))
+        existing = self.repo / "data/results/evo2-zen5-16c/cpu/overhead_smoke/fixed"
+        existing.mkdir(parents=True)
+        (existing / "run.yaml").write_text("published\n")
+
+        result = self.run_worker("--cell", "overhead_smoke")
+
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("refusing to overwrite existing run", result.stderr)
+        self.assertEqual((existing / "run.yaml").read_text(), "published\n")
+        self.assertFalse((self.worker_run_dir / "cells/overhead_smoke.runs").exists())
 
     def test_cell_refuses_to_reuse_dirty_stage(self):
         stage = self.tmp / "bench-ram/9001"
