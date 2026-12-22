@@ -221,7 +221,7 @@ def _file_sha256(path: Path) -> str:
 
 
 def _verified_zip_for_torch_dir(torch: Path, zip_path: str | None) -> str | None:
-    """Return ``zip_path`` only when ``torch`` carries a matching extraction marker."""
+    """Return ``zip_path`` only when ``torch`` carries a matching SHA-256 extraction marker."""
     if not zip_path:
         return None
     candidate = Path(zip_path)
@@ -237,9 +237,6 @@ def _verified_zip_for_torch_dir(torch: Path, zip_path: str | None) -> str | None
     if not recorded:
         return None
     if recorded == _file_sha256(candidate):
-        return zip_path
-    st = candidate.stat()
-    if recorded == f"{st.st_size}:{int(st.st_mtime)}:{zip_path}":
         return zip_path
     return None
 

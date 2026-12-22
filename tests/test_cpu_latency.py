@@ -6,10 +6,12 @@ import contextlib
 import importlib.util
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -355,8 +357,14 @@ class CpuLatencyPlanTest(unittest.TestCase):
             torch.mkdir(parents=True)
             # Without .zip-identity marker, archive claim is dropped.
             self.assertIsNone(latency._verified_zip_for_torch_dir(torch, str(zip_file)))
-            # With matching marker, only the matching zip is accepted.
+            # Legacy stat-only marker (size:mtime:path) is rejected; a content digest is required.
             marker = root / "extract" / ".zip-identity"
+            st = zip_file.stat()
+            marker.write_text(
+                f"{st.st_size}:{int(st.st_mtime)}:{zip_file}\n", encoding="utf-8"
+            )
+            self.assertIsNone(latency._verified_zip_for_torch_dir(torch, str(zip_file)))
+            # With matching SHA-256 marker, only the matching zip is accepted.
             marker.write_text(latency._file_sha256(zip_file) + "\n", encoding="utf-8")
             self.assertEqual(
                 latency._verified_zip_for_torch_dir(torch, str(zip_file)),
@@ -594,6 +602,33 @@ class CpuLatencyRenderTest(unittest.TestCase):
                 )
             self.assertNotIn("| `backward", report)
 
+    def test_render_run_emits_leading_tenferro_commit_on_missing_rows(self):
+        _, cases = latency.load_latency_plan()
+        records = [
+            record
+            for record in fixed_records(cases, {"tenferro-rs": 1200.0, "libtorch-cpp": 600.0})
+            if not (
+                record["case_id"] == "forward_eager_tracked_t1"
+                and record["backend"] == "libtorch-cpp"
+            )
+        ]
+        add_observed_mhz(records)
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory) / "data/results/evo2-zen5-16c/cpu/latency/20260101_000001"
+            write_latency_run(run_dir, records)
+            out = Path(directory) / "out"
+            render_run.render(run_dir, out)
+            document = json.loads((out / "latency.summary.json").read_text())
+            schema = json.loads((ROOT / "schemas/report-summary.schema.json").read_text())
+            jsonschema.validate(document, schema)
+            rows = {(row["case"], row["backend"]): row for row in document["rows"]}
+            missing_row = rows[("forward_eager_tracked_t1", "libtorch-cpp")]
+            self.assertEqual(missing_row["status"], "missing")
+            self.assertIsNone(missing_row["median"])
+            self.assertFalse(missing_row["verified"])
+            self.assertEqual(next(iter(missing_row)), "tenferro_commit")
+            self.assertEqual(missing_row["tenferro_commit"], "b" * 40)
+
 
 class CpuLatencyPublishTest(unittest.TestCase):
     def _records(self):
@@ -745,6 +780,94 @@ class Evo2LatencyCellTest(unittest.TestCase):
                     "SHA=",
                     f"DIR={preextracted}",
                 ],
+            )
+
+    def test_shell_runner_uses_python_sha256_fallback_and_reextracts_non_digest_marker(self):
+        script = (ROOT / "scripts/run_cpu_latency.sh").read_text()
+        start = script.index('LIBTORCH_VERSION="${LIBTORCH_VERSION:-2.7.0}"')
+        end = script.index('export TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR="$TORCH_DIR"')
+        snippet = (
+            "set -euo pipefail\n"
+            + script[start:end]
+            + 'export TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR="$TORCH_DIR"\n'
+            + 'printf "ZIP=%s\\nSHA=%s\\nDIR=%s\\n" "$LIBTORCH_CPU_ZIP" "$LIBTORCH_CPU_ZIP_SHA256" "$TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR"\n'
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            bash_bin = shutil.which("bash")
+            self.assertIsNotNone(bash_bin, "bash not found on PATH")
+            # Minimal PATH without sha256sum so the shell runner must fall back to $PYTHON hashlib.
+            bin_dir = tmp / "bin"
+            bin_dir.mkdir()
+            for tool in ("cat", "mkdir", "rm", "unzip"):
+                resolved = shutil.which(tool)
+                self.assertIsNotNone(resolved, f"required test tool {tool} not found on PATH")
+                (bin_dir / tool).symlink_to(resolved)
+
+            zip_path = tmp / "libtorch-2.15.0+cpu.zip"
+            with zipfile.ZipFile(zip_path, "w") as archive:
+                archive.writestr(
+                    "libtorch/share/cmake/Torch/TorchConfig.cmake",
+                    "set(TORCH_VERSION 2.15.0+cpu)\n",
+                )
+            expected_sha = latency._file_sha256(zip_path)
+
+            # Without sha256sum, a mismatched LIBTORCH_CPU_ZIP_SHA256 must still fail.
+            bad = subprocess.run(
+                [bash_bin, "-c", snippet],
+                capture_output=True,
+                text=True,
+                env={
+                    "PATH": str(bin_dir),
+                    "HOME": str(tmp),
+                    "PROJECT_DIR": str(tmp),
+                    "PYTHON": sys.executable,
+                    "LIBTORCH_CPU_ZIP": str(zip_path),
+                    "LIBTORCH_CPU_ZIP_SHA256": "0" * 64,
+                },
+            )
+            self.assertEqual(bad.returncode, 2)
+            self.assertIn("does not match sha256", bad.stderr)
+
+            # A legacy stat-only marker must trigger re-extraction and be replaced by the SHA-256 digest.
+            extract_dir = tmp / "build" / "libtorch-cpu"
+            stale_torch = extract_dir / "libtorch" / "share" / "cmake" / "Torch"
+            stale_torch.mkdir(parents=True)
+            (stale_torch / "TorchConfig.cmake").write_text("stale\n", encoding="utf-8")
+            st = zip_path.stat()
+            marker = extract_dir / ".zip-identity"
+            marker.write_text(f"{st.st_size}:{int(st.st_mtime)}:{zip_path}\n", encoding="utf-8")
+
+            ok = subprocess.run(
+                [bash_bin, "-c", snippet],
+                check=True,
+                capture_output=True,
+                text=True,
+                env={
+                    "PATH": str(bin_dir),
+                    "HOME": str(tmp),
+                    "PROJECT_DIR": str(tmp),
+                    "PYTHON": sys.executable,
+                    "LIBTORCH_CPU_ZIP": str(zip_path),
+                    "LIBTORCH_CPU_ZIP_SHA256": expected_sha,
+                },
+            )
+            self.assertEqual(
+                ok.stdout.splitlines(),
+                [
+                    f"ZIP={zip_path}",
+                    f"SHA={expected_sha}",
+                    f"DIR={stale_torch}",
+                ],
+            )
+            self.assertEqual(marker.read_text(encoding="utf-8").strip(), expected_sha)
+            self.assertIn(
+                "2.15.0+cpu",
+                (stale_torch / "TorchConfig.cmake").read_text(encoding="utf-8"),
+            )
+            self.assertEqual(
+                latency._verified_zip_for_torch_dir(stale_torch, str(zip_path)),
+                str(zip_path),
             )
 
     def test_shell_runner_records_libtorch_zip_build_and_pins(self):

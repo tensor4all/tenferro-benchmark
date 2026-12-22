@@ -48,14 +48,22 @@ if [[ -z "$TORCH_DIR" ]]; then
     fi
     if command -v sha256sum >/dev/null 2>&1; then
         zip_identity="$(sha256sum "$LIBTORCH_CPU_ZIP" | cut -d' ' -f1)"
-        if [[ -n "$EXPECTED_LIBTORCH_CPU_ZIP_SHA256" && "$EXPECTED_LIBTORCH_CPU_ZIP_SHA256" != "$zip_identity" ]]; then
-            echo "ERROR: LIBTORCH_CPU_ZIP_SHA256=$EXPECTED_LIBTORCH_CPU_ZIP_SHA256 does not match sha256($LIBTORCH_CPU_ZIP)=$zip_identity" >&2
-            exit 2
-        fi
-        LIBTORCH_CPU_ZIP_SHA256="$zip_identity"
     else
-        zip_identity="$(stat -c '%s:%Y' "$LIBTORCH_CPU_ZIP"):$LIBTORCH_CPU_ZIP"
+        zip_identity="$("$PYTHON" - "$LIBTORCH_CPU_ZIP" <<'PY'
+import hashlib, pathlib, sys
+digest = hashlib.sha256()
+with pathlib.Path(sys.argv[1]).open("rb") as handle:
+    for chunk in iter(lambda: handle.read(1 << 20), b""):
+        digest.update(chunk)
+print(digest.hexdigest())
+PY
+)"
     fi
+    if [[ -n "$EXPECTED_LIBTORCH_CPU_ZIP_SHA256" && "$EXPECTED_LIBTORCH_CPU_ZIP_SHA256" != "$zip_identity" ]]; then
+        echo "ERROR: LIBTORCH_CPU_ZIP_SHA256=$EXPECTED_LIBTORCH_CPU_ZIP_SHA256 does not match sha256($LIBTORCH_CPU_ZIP)=$zip_identity" >&2
+        exit 2
+    fi
+    LIBTORCH_CPU_ZIP_SHA256="$zip_identity"
     if [[ ! -d "$local_extract/libtorch/share/cmake/Torch" || ! -f "$marker" || "$(cat "$marker")" != "$zip_identity" ]]; then
         command -v unzip >/dev/null 2>&1 || { echo "ERROR: unzip is required to extract $LIBTORCH_CPU_ZIP" >&2; exit 2; }
         rm -rf "$local_extract"

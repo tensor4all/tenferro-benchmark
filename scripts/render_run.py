@@ -870,7 +870,11 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
     libtorch = collection.get("libtorch") if isinstance(collection.get("libtorch"), dict) else {}
     report_meta = {
         **metadata,
-        "tenferro_commit": (metadata.get("tenferro_rs") or {}).get("commit"),
+        "tenferro_commit": (
+            (metadata.get("tenferro_rs") or {}).get("commit")
+            or metadata.get("tenferro_commit")
+            or collection.get("tenferro_pin")
+        ),
         "benchmark_commit": (
             collection.get("benchmark_commit")
             or metadata.get("benchmark_commit")
@@ -899,6 +903,7 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
     slope_rows = {
         (row["case_id"], row["backend"]): row for row in rows
     }
+    run_tenferro_commit = report_meta.get("tenferro_commit")
     summary_rows = []
     for row in ratio:
         if row["arm"] == "backward":
@@ -910,8 +915,13 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         ):
             slope_row = slope_rows.get((row["case_id"], backend)) or {}
             summary_row: dict[str, Any] = {}
-            if slope_row.get("tenferro_commit") is not None:
-                summary_row["tenferro_commit"] = slope_row["tenferro_commit"]
+            tenferro_commit = (
+                run_tenferro_commit
+                or slope_row.get("tenferro_commit")
+                or row.get("tenferro_commit")
+            )
+            if tenferro_commit is not None:
+                summary_row["tenferro_commit"] = str(tenferro_commit)
             summary_row.update(
                 report_summary.make_row(
                     row["case_id"],
