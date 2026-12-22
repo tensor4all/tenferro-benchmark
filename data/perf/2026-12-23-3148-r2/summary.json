@@ -1,0 +1,342 @@
+{
+  "cells": {
+    "compute_t1": {
+      "arm": "forward_direct_vs_inference",
+      "threads": "1",
+      "job_id": "1367",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 0.5799149522569443,
+      "slope_min_us": 0.5544813205295139,
+      "slope_max_us": 0.5854386664496528,
+      "n10_ns_chain": 5585.53662109375,
+      "n100_ns_chain": 57806.44140625,
+      "perf_samples": 13235,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 147,
+        "excluded_idle_readings": 0,
+        "all_khz": {
+          "samples": 147,
+          "min": 2955611,
+          "median": 2979091,
+          "max": 2988777
+        },
+        "active_khz": {
+          "samples": 147,
+          "min": 2955611,
+          "median": 2979091,
+          "max": 2988777
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        0.5544813205295139,
+        0.5799149522569443,
+        0.5854386664496528
+      ]
+    },
+    "compute_t8": {
+      "arm": "forward_direct_vs_inference",
+      "threads": "8",
+      "job_id": "1368",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 0.8211960666232638,
+      "slope_min_us": 0.8148959526909721,
+      "slope_max_us": 0.832455105251736,
+      "n10_ns_chain": 8153.68896484375,
+      "n100_ns_chain": 82056.3203125,
+      "perf_samples": 18554,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 1576,
+        "excluded_idle_readings": 1254,
+        "all_khz": {
+          "samples": 1576,
+          "min": 2000000,
+          "median": 2000000.0,
+          "max": 2987837
+        },
+        "active_khz": {
+          "samples": 322,
+          "min": 2924297,
+          "median": 2980075.0,
+          "max": 2987837
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        0.8148959526909721,
+        0.8211960666232638,
+        0.832455105251736
+      ]
+    },
+    "untracked_t1": {
+      "arm": "forward_eager_untracked",
+      "threads": "1",
+      "job_id": "1369",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 1.0744754557291667,
+      "slope_min_us": 1.0465681532118056,
+      "slope_max_us": 1.0990828559027777,
+      "n10_ns_chain": 10937.50390625,
+      "n100_ns_chain": 107120.4375,
+      "perf_samples": 11749,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 133,
+        "excluded_idle_readings": 1,
+        "all_khz": {
+          "samples": 133,
+          "min": 2000000,
+          "median": 2979833,
+          "max": 2982988
+        },
+        "active_khz": {
+          "samples": 132,
+          "min": 2969304,
+          "median": 2979833.5,
+          "max": 2982988
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        1.0744754557291667,
+        1.0465681532118056,
+        1.0990828559027777
+      ]
+    },
+    "untracked_t8": {
+      "arm": "forward_eager_untracked",
+      "threads": "8",
+      "job_id": "1370",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 1.2971453233506944,
+      "slope_min_us": 1.2783665364583332,
+      "slope_max_us": 1.355313454861111,
+      "n10_ns_chain": 12809.3828125,
+      "n100_ns_chain": 129473.3046875,
+      "perf_samples": 14328,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 1256,
+        "excluded_idle_readings": 1004,
+        "all_khz": {
+          "samples": 1256,
+          "min": 2000000,
+          "median": 2000000.0,
+          "max": 2985652
+        },
+        "active_khz": {
+          "samples": 252,
+          "min": 2931623,
+          "median": 2976086.0,
+          "max": 2985652
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        1.2971453233506944,
+        1.2783665364583332,
+        1.355313454861111
+      ]
+    },
+    "tracked_fwd_t1": {
+      "arm": "forward_eager_tracked",
+      "threads": "1",
+      "job_id": "1371",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 1.4968807400173612,
+      "slope_min_us": 1.4870253255208334,
+      "slope_max_us": 1.5076253363715277,
+      "n10_ns_chain": 15511.1259765625,
+      "n100_ns_chain": 150118.984375,
+      "perf_samples": 23207,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 250,
+        "excluded_idle_readings": 0,
+        "all_khz": {
+          "samples": 250,
+          "min": 2955333,
+          "median": 2980692.5,
+          "max": 2987450
+        },
+        "active_khz": {
+          "samples": 250,
+          "min": 2955333,
+          "median": 2980692.5,
+          "max": 2987450
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        1.5076253363715277,
+        1.4968807400173612,
+        1.4870253255208334
+      ]
+    },
+    "tracked_fwd_t8": {
+      "arm": "forward_eager_tracked",
+      "threads": "8",
+      "job_id": "1372",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 1.822701410590278,
+      "slope_min_us": 1.8203305772569445,
+      "slope_max_us": 1.8269096571180554,
+      "n10_ns_chain": 18529.662109375,
+      "n100_ns_chain": 182799.03125,
+      "perf_samples": 25706,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 2112,
+        "excluded_idle_readings": 1670,
+        "all_khz": {
+          "samples": 2112,
+          "min": 2000000,
+          "median": 2000000.0,
+          "max": 2989257
+        },
+        "active_khz": {
+          "samples": 442,
+          "min": 2918237,
+          "median": 2980744.0,
+          "max": 2989257
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        1.8203305772569445,
+        1.8269096571180554,
+        1.822701410590278
+      ]
+    },
+    "tracked_bwd_t1": {
+      "arm": "forward_backward_eager_tracked",
+      "threads": "1",
+      "job_id": "1373",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 4.127851475694444,
+      "slope_min_us": 4.089916840277778,
+      "slope_max_us": 4.171283723958333,
+      "n10_ns_chain": 53992.859375,
+      "n100_ns_chain": 425287.46875,
+      "perf_samples": 20268,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 218,
+        "excluded_idle_readings": 0,
+        "all_khz": {
+          "samples": 218,
+          "min": 2962416,
+          "median": 2978793.5,
+          "max": 2984707
+        },
+        "active_khz": {
+          "samples": 218,
+          "min": 2962416,
+          "median": 2978793.5,
+          "max": 2984707
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        4.127851475694444,
+        4.171283723958333,
+        4.089916840277778
+      ]
+    },
+    "tracked_bwd_t8": {
+      "arm": "forward_backward_eager_tracked",
+      "threads": "8",
+      "job_id": "1374",
+      "tenferro_ref": "8d22b3ddcbfd4384f4e1c2d84814debf56629024",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "slope_us": 4.805947048611111,
+      "slope_min_us": 4.774510807291667,
+      "slope_max_us": 4.820373177083334,
+      "n10_ns_chain": 60852.74609375,
+      "n100_ns_chain": 493068.34375,
+      "perf_samples": 20070,
+      "mhz": {
+        "scaling_min_khz": 2000000,
+        "threshold_khz": 2850000,
+        "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+        "samples_total": 1864,
+        "excluded_idle_readings": 1466,
+        "all_khz": {
+          "samples": 1864,
+          "min": 2000000,
+          "median": 2000000.0,
+          "max": 2987262
+        },
+        "active_khz": {
+          "samples": 398,
+          "min": 2921824,
+          "median": 2975695.5,
+          "max": 2987262
+        },
+        "status": "pass"
+      },
+      "power_before": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "power_after": "power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)",
+      "rounds_us": [
+        4.774510807291667,
+        4.805947048611111,
+        4.820373177083334
+      ]
+    }
+  },
+  "gaps": {
+    "untracked_t1-compute_t1": 0.49456050347222236,
+    "untracked_t8-compute_t8": 0.4759492567274306,
+    "compute_t8-compute_t1": 0.2412811143663195,
+    "untracked_t8-untracked_t1": 0.22266986762152774,
+    "tracked_fwd_t1-untracked_t1": 0.42240528428819446,
+    "tracked_fwd_t8-untracked_t8": 0.5255560872395835,
+    "tracked_bwd_t1-untracked_t1": 3.0533760199652775,
+    "tracked_bwd_t8-untracked_t8": 3.508801725260417
+  }
+}
