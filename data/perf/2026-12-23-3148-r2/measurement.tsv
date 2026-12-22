@@ -1,0 +1,10 @@
+# Harness `3eadb38ceecffc19a8885ab0bb9c71ca5312ea49`, tenferro-rs `8d22b3ddcbfd4384f4e1c2d84814debf56629024`, not containing main `4bda54003513c03d98c4ec9645188d3ee32dfcab`.
+cell	arm	threads	job	slope_us	min_us	max_us	n10_ns_chain	n100_ns_chain	perf_samples	nproc	host	mhz_status	mhz_active_min	mhz_active_median	mhz_active_max
+compute_t1	forward_direct_vs_inference	1	1367	0.580	0.554	0.585	5585.5	57806.4	13235	16	EVO-X2	pass	2955611	2979091	2988777
+compute_t8	forward_direct_vs_inference	8	1368	0.821	0.815	0.832	8153.7	82056.3	18554	16	EVO-X2	pass	2924297	2980075.0	2987837
+untracked_t1	forward_eager_untracked	1	1369	1.074	1.047	1.099	10937.5	107120.4	11749	16	EVO-X2	pass	2969304	2979833.5	2982988
+untracked_t8	forward_eager_untracked	8	1370	1.297	1.278	1.355	12809.4	129473.3	14328	16	EVO-X2	pass	2931623	2976086.0	2985652
+tracked_fwd_t1	forward_eager_tracked	1	1371	1.497	1.487	1.508	15511.1	150119.0	23207	16	EVO-X2	pass	2955333	2980692.5	2987450
+tracked_fwd_t8	forward_eager_tracked	8	1372	1.823	1.820	1.827	18529.7	182799.0	25706	16	EVO-X2	pass	2918237	2980744.0	2989257
+tracked_bwd_t1	forward_backward_eager_tracked	1	1373	4.128	4.090	4.171	53992.9	425287.5	20268	16	EVO-X2	pass	2962416	2978793.5	2984707
+tracked_bwd_t8	forward_backward_eager_tracked	8	1374	4.806	4.775	4.820	60852.7	493068.3	20070	16	EVO-X2	pass	2921824	2975695.5	2987262

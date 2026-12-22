@@ -1,0 +1,20 @@
+{
+  "scaling_min_khz": 2000000,
+  "threshold_khz": 2850000,
+  "rule": "exact scaling_min_freq readings are idle inspection readings and are excluded; active samples are judged against threshold_khz (kept for the record)",
+  "samples_total": 218,
+  "excluded_idle_readings": 0,
+  "all_khz": {
+    "samples": 218,
+    "min": 2962416,
+    "median": 2978793.5,
+    "max": 2984707
+  },
+  "active_khz": {
+    "samples": 218,
+    "min": 2962416,
+    "median": 2978793.5,
+    "max": 2984707
+  },
+  "status": "pass"
+}
