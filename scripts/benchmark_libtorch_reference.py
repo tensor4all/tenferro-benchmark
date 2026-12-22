@@ -908,6 +908,23 @@ def latency_environment(base: dict[str, str], threads: int) -> dict[str, str]:
     return environment
 
 
+def format_cpu_list(cpus: list[int]) -> str:
+    """Format a sorted CPU list in Linux Cpus_allowed_list range notation."""
+    ordered = sorted({int(cpu) for cpu in cpus})
+    if not ordered:
+        return ""
+    ranges: list[str] = []
+    start = prev = ordered[0]
+    for cpu in ordered[1:]:
+        if cpu == prev + 1:
+            prev = cpu
+        else:
+            ranges.append(f"{start}" if start == prev else f"{start}-{prev}")
+            start = prev = cpu
+    ranges.append(f"{start}" if start == prev else f"{start}-{prev}")
+    return ",".join(ranges)
+
+
 def expand_cpu_list(spec: str) -> list[int]:
     """Parse a Linux Cpus_allowed_list string (e.g. '0', '0-7', '0,2,4-5')."""
     if not isinstance(spec, str) or not spec.strip():
@@ -1185,6 +1202,7 @@ def collect_latency(
                                 "backend_thread_budget": document.get(
                                     "backend_thread_budget", document.get("threads_actual")
                                 ),
+                                "declared_cpus_allowed_list": format_cpu_list(cpu_set),
                                 "cpus_allowed_list": cpus_allowed_list,
                                 "n": int(n),
                                 "round": round_index,
@@ -1313,6 +1331,22 @@ def latency_slopes(
             ),
             None,
         )
+        declared_cpus_values = sorted(
+            {
+                str(record["declared_cpus_allowed_list"]).strip()
+                if record.get("declared_cpus_allowed_list")
+                else format_cpu_list(record.get("cpu_set") or [])
+                for record in records
+                if record["case_id"] == case_id
+                and record["backend"] == backend
+                and (record.get("declared_cpus_allowed_list") or record.get("cpu_set"))
+            }
+        )
+        declared_cpus_allowed = (
+            declared_cpus_values[0]
+            if len(declared_cpus_values) == 1
+            else (",".join(declared_cpus_values) if declared_cpus_values else None)
+        )
         cpus_allowed_values = sorted(
             {
                 str(record["cpus_allowed_list"]).strip()
@@ -1349,6 +1383,7 @@ def latency_slopes(
                 "slopes_ns_per_op": values,
                 "median_ns_by_n": medians_by_n,
                 "validation_kind": validation,
+                "declared_cpus_allowed_list": declared_cpus_allowed,
                 "cpus_allowed_list": cpus_allowed,
                 "observed_cpu_mhz_after": summarize_observed_cpu_mhz(
                     records, case_id=case_id, backend=backend, threads=threads
@@ -1377,6 +1412,16 @@ def latency_ratio_rows(
         anchor = tenferro if tenferro is not None else reference
         tenferro_us = None if tenferro is None else tenferro["per_op_us"]
         libtorch_us = None if reference is None else reference["per_op_us"]
+        tf_decl = None if tenferro is None else tenferro.get("declared_cpus_allowed_list")
+        lt_decl = None if reference is None else reference.get("declared_cpus_allowed_list")
+        if tf_decl and lt_decl:
+            declared_cpus_allowed = (
+                tf_decl
+                if tf_decl == lt_decl
+                else {"tenferro-rs": tf_decl, "libtorch-cpp": lt_decl}
+            )
+        else:
+            declared_cpus_allowed = tf_decl or lt_decl
         tf_cpus = None if tenferro is None else tenferro.get("cpus_allowed_list")
         lt_cpus = None if reference is None else reference.get("cpus_allowed_list")
         if tf_cpus and lt_cpus:
@@ -1408,6 +1453,7 @@ def latency_ratio_rows(
                     row["rounds"] for row in (tenferro, reference) if row is not None
                 ),
                 "validation_kind": anchor.get("validation_kind"),
+                "declared_cpus_allowed_list": declared_cpus_allowed,
                 "cpus_allowed_list": cpus_allowed,
                 "tenferro_ns_by_n": None if tenferro is None else tenferro["median_ns_by_n"],
                 "libtorch_ns_by_n": None if reference is None else reference["median_ns_by_n"],

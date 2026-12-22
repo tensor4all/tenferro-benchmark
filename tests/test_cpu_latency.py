@@ -518,8 +518,16 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertIn("`" + "d" * 40 + "`", report)
             self.assertIn("libtorch-shared-with-deps-2.15.0+cpu.zip", report)
             self.assertEqual(
+                sample_row["declared_cpus_allowed_list"],
+                "0",
+            )
+            self.assertEqual(
                 rows[("forward_direct_vs_inference_t1", "tenferro-rs")]["cpus_allowed_list"],
                 "0",
+            )
+            self.assertEqual(
+                rows[("forward_backward_eager_tracked_t8", "tenferro-rs")]["declared_cpus_allowed_list"],
+                "0-7",
             )
             self.assertEqual(
                 rows[("forward_backward_eager_tracked_t8", "tenferro-rs")]["cpus_allowed_list"],

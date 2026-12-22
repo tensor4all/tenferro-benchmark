@@ -928,12 +928,9 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
                 )
             if observed:
                 summary_row["observed_cpu_mhz_after"] = observed
-            cpus_allowed = (slope_rows.get((row["case_id"], backend)) or {}).get(
-                "cpus_allowed_list"
-            )
-            if cpus_allowed:
-                summary_row["cpus_allowed_list"] = cpus_allowed
             for field in (
+                "declared_cpus_allowed_list",
+                "cpus_allowed_list",
                 "tenferro_commit",
                 "harness_commit",
                 "host",
