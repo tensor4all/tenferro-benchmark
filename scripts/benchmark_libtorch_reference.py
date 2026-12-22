@@ -25,6 +25,7 @@ defaults to ``OFF``).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -211,6 +212,35 @@ def torch_version(torch: Path) -> str:
     return str(package.__version__)
 
 
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _verified_zip_for_torch_dir(torch: Path, zip_path: str | None) -> str | None:
+    """Return ``zip_path`` only when ``torch`` carries a matching SHA-256 extraction marker."""
+    if not zip_path:
+        return None
+    candidate = Path(zip_path)
+    if not candidate.is_file():
+        return None
+    resolved = torch.resolve()
+    if len(resolved.parents) < 4:
+        return None
+    marker = resolved.parents[3] / ".zip-identity"
+    if not marker.is_file():
+        return None
+    recorded = marker.read_text(encoding="utf-8").strip()
+    if not recorded:
+        return None
+    if recorded == _file_sha256(candidate):
+        return zip_path
+    return None
+
+
 def torch_build_info(torch: Path, zip_path: str | None = None) -> dict[str, Any]:
     """Version and build identity of the LibTorch distribution in use."""
     version = torch_version(torch)
@@ -221,13 +251,25 @@ def torch_build_info(torch: Path, zip_path: str | None = None) -> dict[str, Any]
     lib_dir = torch.parents[2] / "lib"
     if lib_dir.is_dir() and (lib_dir / "libtorch_cpu.so").exists() and not (lib_dir / "libtorch_cuda.so").exists():
         build = "cpu"
-    return {
+    zip_sha256 = None
+    if zip_path:
+        candidate = Path(zip_path)
+        if candidate.is_file():
+            zip_sha256 = _file_sha256(candidate)
+        else:
+            zip_sha256 = os.environ.get("LIBTORCH_CPU_ZIP_SHA256") or None
+    info = {
         "version": version,
         "build": build,
         "torch_dir": str(torch),
         "zip": zip_path or None,
         "at_set_num_threads": None,
     }
+    if zip_path:
+        info["zip_name"] = Path(zip_path).name
+    if zip_sha256:
+        info["zip_sha256"] = zip_sha256
+    return info
 
 
 def find_cmake() -> str:
@@ -893,6 +935,76 @@ def latency_environment(base: dict[str, str], threads: int) -> dict[str, str]:
     return environment
 
 
+def format_cpu_list(cpus: list[int]) -> str:
+    """Format a sorted CPU list in Linux Cpus_allowed_list range notation."""
+    ordered = sorted({int(cpu) for cpu in cpus})
+    if not ordered:
+        return ""
+    ranges: list[str] = []
+    start = prev = ordered[0]
+    for cpu in ordered[1:]:
+        if cpu == prev + 1:
+            prev = cpu
+        else:
+            ranges.append(f"{start}" if start == prev else f"{start}-{prev}")
+            start = prev = cpu
+    ranges.append(f"{start}" if start == prev else f"{start}-{prev}")
+    return ",".join(ranges)
+
+
+def expand_cpu_list(spec: str) -> list[int]:
+    """Parse a Linux Cpus_allowed_list string (e.g. '0', '0-7', '0,2,4-5')."""
+    if not isinstance(spec, str) or not spec.strip():
+        raise RunError(f"empty Cpus_allowed_list: {spec!r}")
+    cpus: set[int] = set()
+    for part in spec.split(","):
+        token = part.strip()
+        if not token:
+            raise RunError(f"invalid Cpus_allowed_list {spec!r}")
+        if "-" in token:
+            lo_str, sep, hi_str = token.partition("-")
+            if not sep or "-" in hi_str or not lo_str.isdigit() or not hi_str.isdigit():
+                raise RunError(f"invalid Cpus_allowed_list range {token!r} in {spec!r}")
+            lo, hi = int(lo_str), int(hi_str)
+            if hi < lo:
+                raise RunError(f"reversed Cpus_allowed_list range {token!r} in {spec!r}")
+            cpus.update(range(lo, hi + 1))
+        else:
+            if not token.isdigit():
+                raise RunError(f"invalid CPU index {token!r} in Cpus_allowed_list {spec!r}")
+            cpus.add(int(token))
+    if not cpus:
+        raise RunError(f"empty Cpus_allowed_list: {spec!r}")
+    return sorted(cpus)
+
+
+def verify_subprocess_cpus_allowed(
+    document: dict[str, Any],
+    expected_cpu_set: list[int],
+    threads: int,
+    *,
+    case_id: str,
+    backend: str,
+) -> str | None:
+    """Verify the measured subprocess's actual Cpus_allowed_list matches declared threads."""
+    raw = document.get("cpus_allowed_list")
+    if Path("/proc/self/status").is_file():
+        if not isinstance(raw, str) or not raw.strip():
+            raise RunError(
+                f"measured subprocess did not report Cpus_allowed_list for {case_id} ({backend})"
+            )
+        actual = expand_cpu_list(raw)
+        expected = sorted(int(cpu) for cpu in expected_cpu_set)
+        if actual != expected or len(actual) != threads:
+            raise RunError(
+                f"subprocess Cpus_allowed_list mismatch for {case_id} ({backend}): "
+                f"declared cpu_set={expected} (threads={threads}), "
+                f"actual Cpus_allowed_list={raw.strip()!r} ({actual})"
+            )
+        return raw.strip()
+    return raw.strip() if isinstance(raw, str) and raw.strip() else None
+
+
 def latency_cpus(threads: int, cpu: int | None) -> tuple[list[int], list[int]]:
     allowed = sorted(os.sched_getaffinity(0))
     domains: dict[str, dict[str, int]] = {}
@@ -1094,6 +1206,13 @@ def collect_latency(
                             mhz_after = observed_cpu_mhz(allocated)
                         finally:
                             os.sched_setaffinity(0, allocated)
+                        cpus_allowed_list = verify_subprocess_cpus_allowed(
+                            document,
+                            cpu_set,
+                            threads,
+                            case_id=case["id"],
+                            backend=arm,
+                        )
                         values = normalize_samples(document)
                         records.append(
                             {
@@ -1110,6 +1229,8 @@ def collect_latency(
                                 "backend_thread_budget": document.get(
                                     "backend_thread_budget", document.get("threads_actual")
                                 ),
+                                "declared_cpus_allowed_list": format_cpu_list(cpu_set),
+                                "cpus_allowed_list": cpus_allowed_list,
                                 "n": int(n),
                                 "round": round_index,
                                 "regime": "latency",
@@ -1132,8 +1253,51 @@ def collect_latency(
     return records
 
 
+def _row_provenance(
+    metadata: dict[str, Any] | None = None,
+    host: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Per-row provenance fields (full SHAs, host, nproc, libtorch archive)."""
+    meta = metadata or {}
+    host_info = host or {}
+    libtorch = meta.get("libtorch") if isinstance(meta.get("libtorch"), dict) else {}
+    collection = meta.get("collection") if isinstance(meta.get("collection"), dict) else {}
+    out: dict[str, Any] = {}
+    tenferro_commit = (
+        meta.get("tenferro_commit")
+        or (meta.get("tenferro_rs") or {}).get("commit")
+        or collection.get("tenferro_pin")
+    )
+    if tenferro_commit:
+        out["tenferro_commit"] = str(tenferro_commit)
+    harness_commit = (
+        meta.get("benchmark_commit")
+        or collection.get("benchmark_commit")
+        or (meta.get("environment") or {}).get("benchmark_commit")
+    )
+    if harness_commit:
+        out["harness_commit"] = str(harness_commit)
+    hostname = host_info.get("hostname") or meta.get("host") or (meta.get("environment") or {}).get("hostname")
+    if hostname:
+        out["host"] = str(hostname)
+    nproc = host_info.get("logical_cpus")
+    if nproc is not None:
+        out["nproc"] = int(nproc)
+    if libtorch.get("version"):
+        out["libtorch_version"] = str(libtorch["version"])
+    if libtorch.get("zip_name"):
+        out["libtorch_archive_name"] = str(libtorch["zip_name"])
+    if libtorch.get("zip_sha256"):
+        out["libtorch_archive_sha256"] = str(libtorch["zip_sha256"])
+    return out
+
+
 def latency_slopes(
-    records: list[dict[str, Any]], cases: list[dict[str, Any]]
+    records: list[dict[str, Any]],
+    cases: list[dict[str, Any]],
+    *,
+    metadata: dict[str, Any] | None = None,
+    host: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Per-op slope (N=10 -> N=100) and its spread for each arm x thread."""
     catalogue = {case["id"]: case for case in cases}
@@ -1194,8 +1358,40 @@ def latency_slopes(
             ),
             None,
         )
+        declared_cpus_values = sorted(
+            {
+                str(record["declared_cpus_allowed_list"]).strip()
+                if record.get("declared_cpus_allowed_list")
+                else format_cpu_list(record.get("cpu_set") or [])
+                for record in records
+                if record["case_id"] == case_id
+                and record["backend"] == backend
+                and (record.get("declared_cpus_allowed_list") or record.get("cpu_set"))
+            }
+        )
+        declared_cpus_allowed = (
+            declared_cpus_values[0]
+            if len(declared_cpus_values) == 1
+            else (",".join(declared_cpus_values) if declared_cpus_values else None)
+        )
+        cpus_allowed_values = sorted(
+            {
+                str(record["cpus_allowed_list"]).strip()
+                for record in records
+                if record["case_id"] == case_id
+                and record["backend"] == backend
+                and record.get("cpus_allowed_list")
+            }
+        )
+        cpus_allowed = (
+            cpus_allowed_values[0]
+            if len(cpus_allowed_values) == 1
+            else (",".join(cpus_allowed_values) if cpus_allowed_values else None)
+        )
+        provenance = _row_provenance(metadata, host)
         rows.append(
             {
+                **provenance,
                 "suite_id": LATENCY_SUITE_ID,
                 "case_id": case_id,
                 "arm": case.get("arm"),
@@ -1214,6 +1410,8 @@ def latency_slopes(
                 "slopes_ns_per_op": values,
                 "median_ns_by_n": medians_by_n,
                 "validation_kind": validation,
+                "declared_cpus_allowed_list": declared_cpus_allowed,
+                "cpus_allowed_list": cpus_allowed,
                 "observed_cpu_mhz_after": summarize_observed_cpu_mhz(
                     records, case_id=case_id, backend=backend, threads=threads
                 ),
@@ -1223,9 +1421,14 @@ def latency_slopes(
 
 
 def latency_ratio_rows(
-    rows: list[dict[str, Any]], cases: list[dict[str, Any]]
+    rows: list[dict[str, Any]],
+    cases: list[dict[str, Any]],
+    *,
+    metadata: dict[str, Any] | None = None,
+    host: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     index = {(row["case_id"], row["backend"]): row for row in rows}
+    provenance = _row_provenance(metadata, host)
     result = []
     for case in cases:
         case_id = case["id"]
@@ -1236,8 +1439,29 @@ def latency_ratio_rows(
         anchor = tenferro if tenferro is not None else reference
         tenferro_us = None if tenferro is None else tenferro["per_op_us"]
         libtorch_us = None if reference is None else reference["per_op_us"]
+        tf_decl = None if tenferro is None else tenferro.get("declared_cpus_allowed_list")
+        lt_decl = None if reference is None else reference.get("declared_cpus_allowed_list")
+        if tf_decl and lt_decl:
+            declared_cpus_allowed = (
+                tf_decl
+                if tf_decl == lt_decl
+                else {"tenferro-rs": tf_decl, "libtorch-cpp": lt_decl}
+            )
+        else:
+            declared_cpus_allowed = tf_decl or lt_decl
+        tf_cpus = None if tenferro is None else tenferro.get("cpus_allowed_list")
+        lt_cpus = None if reference is None else reference.get("cpus_allowed_list")
+        if tf_cpus and lt_cpus:
+            cpus_allowed = (
+                tf_cpus
+                if tf_cpus == lt_cpus
+                else {"tenferro-rs": tf_cpus, "libtorch-cpp": lt_cpus}
+            )
+        else:
+            cpus_allowed = tf_cpus or lt_cpus
         result.append(
             {
+                **provenance,
                 "case_id": case_id,
                 "arm": case["arm"],
                 "label": case.get("label"),
@@ -1256,6 +1480,8 @@ def latency_ratio_rows(
                     row["rounds"] for row in (tenferro, reference) if row is not None
                 ),
                 "validation_kind": anchor.get("validation_kind"),
+                "declared_cpus_allowed_list": declared_cpus_allowed,
+                "cpus_allowed_list": cpus_allowed,
                 "tenferro_ns_by_n": None if tenferro is None else tenferro["median_ns_by_n"],
                 "libtorch_ns_by_n": None if reference is None else reference["median_ns_by_n"],
             }
@@ -1271,7 +1497,10 @@ def latency_gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for case_id in sorted(by_case):
         row = by_case[case_id]
         measured = row["ratio"]
-        gates.append(
+        gate: dict[str, Any] = {}
+        if row.get("tenferro_commit"):
+            gate["tenferro_commit"] = row["tenferro_commit"]
+        gate.update(
             {
                 "case_id": case_id,
                 "arm": row["arm"],
@@ -1288,6 +1517,7 @@ def latency_gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "note": measurement,
             }
         )
+        gates.append(gate)
     return gates
 
 
@@ -1318,46 +1548,93 @@ def render_latency_report(
     ratio = [row for row in ratio if row["arm"] != "backward"]
     gates = [gate for gate in gates if gate["case_id"] not in backward_ids]
 
+    libtorch_meta = metadata.get("libtorch") or {}
+    libtorch_detail = f"(build: `{libtorch_meta.get('build', 'unrecorded')}`"
+    if libtorch_meta.get("zip_name"):
+        libtorch_detail += f", archive: `{libtorch_meta['zip_name']}`"
+    if libtorch_meta.get("zip_sha256"):
+        libtorch_detail += f", sha256: `{libtorch_meta['zip_sha256']}`"
+    libtorch_detail += ")"
+
+    harness_commit = (
+        metadata.get("benchmark_commit")
+        or (metadata.get("collection") or {}).get("benchmark_commit")
+    )
+    nproc = host.get("logical_cpus")
+    host_detail = f"`{host.get('hostname')}` — {host.get('cpu_model')}"
+    if nproc is not None:
+        host_detail += f" (`nproc={nproc}`)"
+
+    default_rev = str(metadata.get("tenferro_commit") or "unrecorded")
+
+    def row_rev(item: dict[str, Any]) -> str:
+        return str(item.get("tenferro_commit") or default_rev)
+
     lines = [
         "# CPU latency: eager per-op overhead, f32 [2,2] exp vs LibTorch C++",
         "",
         f"- Suite: `{LATENCY_SUITE_ID}`",
-        f"- Host: `{host.get('hostname')}` — {host.get('cpu_model')}",
+        f"- Host: {host_detail}",
         f"- Threads: {metadata.get('threads')} (`at::set_num_threads`, tenferro thread budget recorded per run)",
         f"- Governor: `{', '.join(host.get('scaling_governors') or []) or 'unrecorded'}`; "
         f"boost: **{host.get('boost')}** (recorded, not changed)",
         f"- tenferro-rs: `{metadata.get('tenferro_commit')}`",
-        f"- LibTorch: `{metadata.get('torch_version')}` "
-        f"(build: `{(metadata.get('libtorch') or {}).get('build', 'unrecorded')}`)",
+        *(
+            [f"- Harness (`tenferro-benchmark`): `{harness_commit}`"]
+            if harness_commit
+            else []
+        ),
+        f"- LibTorch: `{metadata.get('torch_version')}` {libtorch_detail}",
         f"- Raw run: `{report_summary.repo_relative(run_dir)}`",
         "",
-        "Fixed case from `tenferro-rs#2775/#3082`. Each sample is a chain of N forward `exp` "
-        "calls on f32 `[2,2]`. The combined tracked arm times the chain, scalar sum and backward "
-        "in one interval; historical tracked-forward rows measure forward only. Per-op µs is "
-        "the slope between N = 10 and N = 100. Inputs, engines, thread pools and eager runtimes "
-        "stay outside the timer, as does graph construction for the backward-only diagnostic. Backends alternate "
+        "Fixed case from `tenferro-rs#2775/#2874/#3082`. Each sample is a chain of N forward `exp` "
+        "calls on f32 `[2,2]`. `forward_direct_vs_inference` and `forward_eager_untracked` are "
+        "forward-only (no backward pass exists); `forward_eager_tracked` measures tracked forward "
+        "only, `forward_backward_eager_tracked` times the tracked chain, scalar sum and backward "
+        "in one interval, and `backward` is the separate backward-only breakdown (10 ratio rows "
+        "across threads 1 and 8). Per-op µs is the slope between N = 10 and N = 100. Inputs, "
+        "engines, thread pools and eager runtimes stay outside the timer, as does graph "
+        "construction for the backward-only diagnostic. Backends alternate "
         f"inside the job for {metadata.get('rounds', LATENCY_DEFAULT_ROUNDS)} rounds. "
         "Ratios are same-host only. N-exp f32 values overflow; validation checks one exp (and "
         "the one-op grad) on the fixed input.",
         "",
         "The LibTorch inference-mode op call includes ATen dispatch and allocation; its ratio is end-to-end.",
         "",
-        "| arm | threads | tenferro µs/op | LibTorch C++ µs/op | tenferro / LibTorch | rounds |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| tenferro-rs rev | arm | threads | tenferro µs/op | LibTorch C++ µs/op | tenferro / LibTorch | rounds |",
+        "|---|---|---:|---:|---:|---:|---:|",
     ]
     for row in ratio:
         lines.append(
-            f"| `{row['arm']}` | {row['threads']} | {value(row['tenferro_us'])} | "
+            f"| `{row_rev(row)}` | `{row['arm']}` | {row['threads']} | {value(row['tenferro_us'])} | "
             f"{value(row['libtorch_us'])} | {value(row['ratio'], '×')} | {row['rounds']} |"
         )
     for row in backward:
         lines += [
             "",
-            f"Backward breakdown (not an arm), {row['threads']}T: "
+            f"`{row_rev(row)}` — Backward breakdown (not an arm), {row['threads']}T: "
             f"tenferro {value(row['tenferro_us'])} µs/op, "
             f"LibTorch C++ {value(row['libtorch_us'])} µs/op, "
             f"tenferro / LibTorch {value(row['ratio'], '×')}. "
             "This backward-only slope is diagnostic and is not added to any arm.",
+        ]
+    cpus_by_thread: dict[int, set[str]] = {}
+    for row in (*ratio, *backward):
+        allowed = row.get("cpus_allowed_list")
+        if isinstance(allowed, str) and allowed.strip():
+            cpus_by_thread.setdefault(int(row["threads"]), set()).add(allowed.strip())
+        elif isinstance(allowed, dict):
+            for val in allowed.values():
+                if isinstance(val, str) and val.strip():
+                    cpus_by_thread.setdefault(int(row["threads"]), set()).add(val.strip())
+    if cpus_by_thread:
+        summary_parts = [
+            f"{t}T=`{','.join(sorted(vals))}`"
+            for t, vals in sorted(cpus_by_thread.items())
+        ]
+        lines += [
+            "",
+            f"Verified subprocess `Cpus_allowed_list` (from `/proc/<pid>/status` before timing): {', '.join(summary_parts)}.",
         ]
     lines += [
         "",
@@ -1366,13 +1643,13 @@ def render_latency_report(
         f"The `{LATENCY_GATE_SOURCE}` goal is `tenferro / LibTorch <= 1.0`. "
         "These rows are report-only and never fail the run.",
         "",
-        "| case | max ratio | measured ratio | status |",
-        "|---|---:|---:|---|",
+        "| tenferro-rs rev | case | max ratio | measured ratio | status |",
+        "|---|---|---:|---:|---|",
     ]
     for gate in gates:
         measured = gate["measured_ratio"]
         lines.append(
-            f"| `{gate['case_id']}` | {gate['max_ratio']:.2f}× | "
+            f"| `{row_rev(gate)}` | `{gate['case_id']}` | {gate['max_ratio']:.2f}× | "
             f"{'—' if measured is None else f'{measured:.2f}×'} | `{gate['status']}` |"
         )
     if observed_cpu_mhz:
@@ -1426,8 +1703,8 @@ def render_latency_report(
         "",
         "## Per-N medians (ns per chain)",
         "",
-        "| arm | threads | backend | N=10 | N=100 |",
-        "|---|---:|---|---:|---:|",
+        "| tenferro-rs rev | arm | threads | backend | N=10 | N=100 |",
+        "|---|---|---:|---|---:|---:|",
     ]
     for row in ratio:
         for backend, key in (
@@ -1436,7 +1713,7 @@ def render_latency_report(
         ):
             by_n = row.get(key) or {}
             lines.append(
-                f"| `{row['arm']}` | {row['threads']} | `{backend}` | "
+                f"| `{row_rev(row)}` | `{row['arm']}` | {row['threads']} | `{backend}` | "
                 f"{by_n.get('10', float('nan')):.1f} | {by_n.get('100', float('nan')):.1f} |"
             )
     lines += [
@@ -1583,15 +1860,21 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
             samples=args.samples,
             target_ns=int(args.target_ms * 1_000_000),
         )
-        rows = latency_slopes(records, cases)
-        ratio = latency_ratio_rows(rows, cases)
-        gates = latency_gate_rows(ratio)
-        observed_mhz = observed_cpu_mhz_by_threads(records, threads_list)
-        torch_identity = torch_build_info(torch, os.environ.get("LIBTORCH_CPU_ZIP"))
+        verified_zip = _verified_zip_for_torch_dir(
+            torch, os.environ.get("LIBTORCH_CPU_ZIP")
+        )
+        torch_identity = torch_build_info(torch, verified_zip)
         torch_identity["at_set_num_threads"] = threads_list
         tenferro_commit = subprocess.run(
             ["git", "rev-parse", "HEAD"],
             cwd=ROOT / "extern" / "tenferro-rs",
+            check=True,
+            text=True,
+            capture_output=True,
+        ).stdout.strip()
+        benchmark_commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
             check=True,
             text=True,
             capture_output=True,
@@ -1607,13 +1890,7 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
             "governor": host["scaling_governors"],
             "boost": host["boost"],
             "tenferro_commit": tenferro_commit,
-            "benchmark_commit": subprocess.run(
-                ["git", "rev-parse", "HEAD"],
-                cwd=ROOT,
-                check=True,
-                text=True,
-                capture_output=True,
-            ).stdout.strip(),
+            "benchmark_commit": benchmark_commit,
             "torch_version": torch_identity["version"],
             "torch_dir": str(torch),
             "libtorch": torch_identity,
@@ -1638,9 +1915,14 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
                     "graph setup untimed only for the backward-only diagnostic; outputs retained until after the clock"
                 ),
                 "tenferro_pin": tenferro_commit,
+                "benchmark_commit": benchmark_commit,
             },
-            **latency_gate_metadata(gates),
         }
+        rows = latency_slopes(records, cases, metadata=metadata, host=host)
+        ratio = latency_ratio_rows(rows, cases, metadata=metadata, host=host)
+        gates = latency_gate_rows(ratio)
+        metadata.update(latency_gate_metadata(gates))
+        observed_mhz = observed_cpu_mhz_by_threads(records, threads_list)
         run_dir.mkdir(parents=True, exist_ok=True)
         (run_dir / "samples.jsonl").write_text(
             "".join(json.dumps(record) + "\n" for record in records)

@@ -326,11 +326,33 @@ std::vector<double> exp_reference() {
     return {std::exp(0.1), std::exp(0.2), std::exp(0.3), std::exp(0.4)};
 }
 
+std::string read_cpus_allowed_list() {
+    std::ifstream status("/proc/self/status");
+    if (!status.is_open()) {
+        return {};
+    }
+    std::string line;
+    const std::string prefix = "Cpus_allowed_list:";
+    while (std::getline(status, line)) {
+        if (line.rfind(prefix, 0) == 0) {
+            std::string value = line.substr(prefix.size());
+            const auto first = value.find_first_not_of(" \t\r\n");
+            if (first == std::string::npos) {
+                return {};
+            }
+            const auto last = value.find_last_not_of(" \t\r\n");
+            return value.substr(first, last - first + 1);
+        }
+    }
+    return {};
+}
+
 std::string render_exp_chain(
     const Args& args,
     const std::string& case_id,
     const std::string& validation_kind,
     double max_rel_error,
+    const std::string& cpus_allowed_list,
     const Measurement& measurement) {
     std::ostringstream out;
     out << std::setprecision(17);
@@ -343,8 +365,13 @@ std::string render_exp_chain(
         << ",\"dtype\":\"f32\""
         << ",\"shape\":[2,2]"
         << ",\"threads_requested\":" << args.threads
-        << ",\"threads_actual\":" << at::get_num_threads()
-        << ",\"correctness_status\":\"passed\""
+        << ",\"threads_actual\":" << at::get_num_threads();
+    if (!cpus_allowed_list.empty()) {
+        out << ",\"cpus_allowed_list\":\"" << json_escape(cpus_allowed_list) << "\"";
+    } else {
+        out << ",\"cpus_allowed_list\":null";
+    }
+    out << ",\"correctness_status\":\"passed\""
         << ",\"validation_kind\":\"" << json_escape(validation_kind) << "\""
         << ",\"max_rel_error\":" << max_rel_error
         << ",\"calibration\":{\"target_ns\":" << args.target_ns
@@ -365,6 +392,7 @@ std::string render_exp_chain(
 }
 
 int run_exp_chain(const Args& args) {
+    const std::string cpus_allowed_list = read_cpus_allowed_list();
     const std::int64_t n = args.n;
     if (n < 1) {
         usage_error("--n must be positive");
@@ -466,7 +494,7 @@ int run_exp_chain(const Args& args) {
     const std::string case_id =
         args.case_id.empty() ? args.arm + "_n" + std::to_string(args.n) : args.case_id;
     const std::string document =
-        render_exp_chain(args, case_id, validation_kind, max_rel_error, measurement);
+        render_exp_chain(args, case_id, validation_kind, max_rel_error, cpus_allowed_list, measurement);
     std::cout << document << "\n";
     if (!args.output.empty()) {
         std::ofstream out(args.output);

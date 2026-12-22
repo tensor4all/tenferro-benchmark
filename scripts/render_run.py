@@ -855,29 +855,40 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         raise RenderError(f"{run_dir}: samples.jsonl is empty")
     _, cases = latency.load_latency_plan()
     recorded_ids = {record["case_id"] for record in records}
+    existing_ids = {case["id"] for case in cases}
     cases += [
         {**case, "id": old_id, "arm": "forward_eager_tracked", "label": "forward, eager tracked"}
         for case in cases
         if case["arm"] == "forward_backward_eager_tracked"
         and (old_id := f"forward_eager_tracked_t{case['threads']}") in recorded_ids
+        and old_id not in existing_ids
     ]
-    rows = latency.latency_slopes(records, cases)
-    ratio = latency.latency_ratio_rows(rows, cases)
-    gates = latency.latency_gate_rows(ratio)
     metadata, _ = load_metadata(run_dir)
     host_path = run_dir / "host.yaml"
     host = yaml.safe_load(host_path.read_text()) if host_path.is_file() else {}
     collection = metadata.get("collection") or {}
     libtorch = collection.get("libtorch") if isinstance(collection.get("libtorch"), dict) else {}
-    threads = sorted({int(row["threads"]) for row in ratio})
     report_meta = {
         **metadata,
-        "threads": threads,
-        "tenferro_commit": (metadata.get("tenferro_rs") or {}).get("commit"),
+        "tenferro_commit": (
+            (metadata.get("tenferro_rs") or {}).get("commit")
+            or metadata.get("tenferro_commit")
+            or collection.get("tenferro_pin")
+        ),
+        "benchmark_commit": (
+            collection.get("benchmark_commit")
+            or metadata.get("benchmark_commit")
+            or (metadata.get("environment") or {}).get("benchmark_commit")
+        ),
         "torch_version": libtorch.get("version") or metadata.get("torch_version"),
         "libtorch": libtorch,
-        "rounds": collection.get("rounds") or max((row["rounds"] for row in ratio), default=0),
     }
+    rows = latency.latency_slopes(records, cases, metadata=report_meta, host=host)
+    ratio = latency.latency_ratio_rows(rows, cases, metadata=report_meta, host=host)
+    gates = latency.latency_gate_rows(ratio)
+    threads = sorted({int(row["threads"]) for row in ratio})
+    report_meta["threads"] = threads
+    report_meta["rounds"] = collection.get("rounds") or max((row["rounds"] for row in ratio), default=0)
     frequency_rule = collection.get("offline_frequency_check")
     observed_mhz = {
         str(thread): stats for thread in threads
@@ -892,6 +903,7 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
     slope_rows = {
         (row["case_id"], row["backend"]): row for row in rows
     }
+    run_tenferro_commit = report_meta.get("tenferro_commit")
     summary_rows = []
     for row in ratio:
         if row["arm"] == "backward":
@@ -901,19 +913,28 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
             ("tenferro-rs", row["tenferro_us"], row["tenferro_iqr_us"]),
             ("libtorch-cpp", row["libtorch_us"], row["libtorch_iqr_us"]),
         ):
-            summary_row = report_summary.make_row(
-                row["case_id"],
-                backend,
-                value,
-                iqr=iqr,
-                status="ok" if value is not None else "missing",
-                verified=value is not None,
-                group=group,
-                reason=None if value is not None else "arm not measured",
+            slope_row = slope_rows.get((row["case_id"], backend)) or {}
+            summary_row: dict[str, Any] = {}
+            tenferro_commit = (
+                run_tenferro_commit
+                or slope_row.get("tenferro_commit")
+                or row.get("tenferro_commit")
             )
-            observed = (slope_rows.get((row["case_id"], backend)) or {}).get(
-                "observed_cpu_mhz_after"
+            if tenferro_commit is not None:
+                summary_row["tenferro_commit"] = str(tenferro_commit)
+            summary_row.update(
+                report_summary.make_row(
+                    row["case_id"],
+                    backend,
+                    value,
+                    iqr=iqr,
+                    status="ok" if value is not None else "missing",
+                    verified=value is not None,
+                    group=group,
+                    reason=None if value is not None else "arm not measured",
+                )
             )
+            observed = slope_row.get("observed_cpu_mhz_after")
             if frequency_rule:
                 observed = latency.summarize_observed_cpu_mhz(
                     records, case_id=row["case_id"], backend=backend,
@@ -921,6 +942,18 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
                 )
             if observed:
                 summary_row["observed_cpu_mhz_after"] = observed
+            for field in (
+                "declared_cpus_allowed_list",
+                "cpus_allowed_list",
+                "harness_commit",
+                "host",
+                "nproc",
+                "libtorch_archive_name",
+                "libtorch_archive_sha256",
+            ):
+                val = slope_row.get(field)
+                if val is not None:
+                    summary_row[field] = val
             summary_rows.append(summary_row)
     header = report_summary.metadata_from_run_metadata(metadata)
     cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
@@ -932,6 +965,10 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         "build": libtorch.get("build"),
         "at_set_num_threads": libtorch.get("at_set_num_threads") or threads,
     }
+    if libtorch.get("zip_name"):
+        header["hardware"]["libtorch"]["zip_name"] = libtorch["zip_name"]
+    if libtorch.get("zip_sha256"):
+        header["hardware"]["libtorch"]["zip_sha256"] = libtorch["zip_sha256"]
     header["hardware"]["tenferro_thread_budget"] = threads
     if observed_mhz:
         header["hardware"]["observed_cpu_mhz_after"] = observed_mhz
