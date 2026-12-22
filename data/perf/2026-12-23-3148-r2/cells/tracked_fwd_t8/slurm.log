@@ -1,0 +1,23 @@
+job=1372 partition=perf host=EVO-X2 cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 cpus=0-7 start=2026-12-22T21:21:33+00:00
+allocation: cpus_per_task=16 nproc=16 cpus_allowed=0-15
+repo: dir=<campaign>/repo head=3eadb38ceecffc19a8885ab0bb9c71ca5312ea49 dirty=1 root=<campaign>/results
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+build: tenferro_ref=8d22b3ddcbfd4384f4e1c2d84814debf56629024 target=<campaign>/results/target jobs=8 rustflags=-C force-frame-pointers=yes debug=2 start=2026-12-22T21:21:36+00:00
+[setup_extern_deps] tenferro-rs already exists at extern/tenferro-rs; reusing current checkout
+[setup_extern_deps] updating tenferro-rs to 8d22b3ddcbfd4384f4e1c2d84814debf56629024
+[setup_extern_deps] tenferro-rs commit 8d22b3ddc
+[setup_extern_deps] TENFERRO_RS_DIR=<campaign>/repo/extern/tenferro-rs
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.08s
+build: done wall=0s
+measure: cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 n=10 round=0 start=2026-12-22T21:21:36+00:00
+measure: cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 n=100 round=0 start=2026-12-22T21:21:36+00:00
+measure: cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 n=100 round=1 start=2026-12-22T21:21:37+00:00
+measure: cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 n=10 round=1 start=2026-12-22T21:21:37+00:00
+measure: cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 n=10 round=2 start=2026-12-22T21:21:37+00:00
+measure: cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 n=100 round=2 start=2026-12-22T21:21:37+00:00
+perf_record: cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 cpus=0-7 start=2026-12-22T21:21:37+00:00
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+mhz: scaling_min=2000000 threshold=2850000 total=2112 excluded_idle=1670 active={'samples': 442, 'min': 2918237, 'median': 2980744.0, 'max': 2989257} status=pass
+done: job=1372 cell=tracked_fwd_t8 arm=forward_eager_tracked threads=8 end=2026-12-22T21:22:38+00:00 dir=<campaign>/results/cells/tracked_fwd_t8

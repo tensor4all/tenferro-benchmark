@@ -1,0 +1,25 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 25K of event 'cpu/cycles/P'
+# Event count (approx.): 150717688885
+#
+# Overhead       Samples      Pid:Command        
+# ........  ............  .......................
+#
+   100.00%         25706  1336413:perf_issue_case
+     0.00%             9  1336418:perf_issue_case
+     0.00%             9  1336417:perf_issue_case
+     0.00%            13  1336415:perf_issue_case
+     0.00%             9  1336420:perf_issue_case
+     0.00%            13  1336416:perf_issue_case
+     0.00%             5  1336419:perf_issue_case
+     0.00%             8  1336414:perf_issue_case
+     0.00%             4  1336421:perf_issue_case
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
