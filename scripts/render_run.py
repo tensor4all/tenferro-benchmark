@@ -908,19 +908,23 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
             ("tenferro-rs", row["tenferro_us"], row["tenferro_iqr_us"]),
             ("libtorch-cpp", row["libtorch_us"], row["libtorch_iqr_us"]),
         ):
-            summary_row = report_summary.make_row(
-                row["case_id"],
-                backend,
-                value,
-                iqr=iqr,
-                status="ok" if value is not None else "missing",
-                verified=value is not None,
-                group=group,
-                reason=None if value is not None else "arm not measured",
+            slope_row = slope_rows.get((row["case_id"], backend)) or {}
+            summary_row: dict[str, Any] = {}
+            if slope_row.get("tenferro_commit") is not None:
+                summary_row["tenferro_commit"] = slope_row["tenferro_commit"]
+            summary_row.update(
+                report_summary.make_row(
+                    row["case_id"],
+                    backend,
+                    value,
+                    iqr=iqr,
+                    status="ok" if value is not None else "missing",
+                    verified=value is not None,
+                    group=group,
+                    reason=None if value is not None else "arm not measured",
+                )
             )
-            observed = (slope_rows.get((row["case_id"], backend)) or {}).get(
-                "observed_cpu_mhz_after"
-            )
+            observed = slope_row.get("observed_cpu_mhz_after")
             if frequency_rule:
                 observed = latency.summarize_observed_cpu_mhz(
                     records, case_id=row["case_id"], backend=backend,
@@ -931,14 +935,13 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
             for field in (
                 "declared_cpus_allowed_list",
                 "cpus_allowed_list",
-                "tenferro_commit",
                 "harness_commit",
                 "host",
                 "nproc",
                 "libtorch_archive_name",
                 "libtorch_archive_sha256",
             ):
-                val = (slope_rows.get((row["case_id"], backend)) or {}).get(field)
+                val = slope_row.get(field)
                 if val is not None:
                     summary_row[field] = val
             summary_rows.append(summary_row)

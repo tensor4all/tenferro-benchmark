@@ -212,6 +212,38 @@ def torch_version(torch: Path) -> str:
     return str(package.__version__)
 
 
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _verified_zip_for_torch_dir(torch: Path, zip_path: str | None) -> str | None:
+    """Return ``zip_path`` only when ``torch`` carries a matching extraction marker."""
+    if not zip_path:
+        return None
+    candidate = Path(zip_path)
+    if not candidate.is_file():
+        return None
+    resolved = torch.resolve()
+    if len(resolved.parents) < 4:
+        return None
+    marker = resolved.parents[3] / ".zip-identity"
+    if not marker.is_file():
+        return None
+    recorded = marker.read_text(encoding="utf-8").strip()
+    if not recorded:
+        return None
+    if recorded == _file_sha256(candidate):
+        return zip_path
+    st = candidate.stat()
+    if recorded == f"{st.st_size}:{int(st.st_mtime)}:{zip_path}":
+        return zip_path
+    return None
+
+
 def torch_build_info(torch: Path, zip_path: str | None = None) -> dict[str, Any]:
     """Version and build identity of the LibTorch distribution in use."""
     version = torch_version(torch)
@@ -222,15 +254,13 @@ def torch_build_info(torch: Path, zip_path: str | None = None) -> dict[str, Any]
     lib_dir = torch.parents[2] / "lib"
     if lib_dir.is_dir() and (lib_dir / "libtorch_cpu.so").exists() and not (lib_dir / "libtorch_cuda.so").exists():
         build = "cpu"
-    zip_sha256 = os.environ.get("LIBTORCH_CPU_ZIP_SHA256") or None
-    if not zip_sha256 and zip_path:
+    zip_sha256 = None
+    if zip_path:
         candidate = Path(zip_path)
         if candidate.is_file():
-            digest = hashlib.sha256()
-            with candidate.open("rb") as handle:
-                for chunk in iter(lambda: handle.read(1 << 20), b""):
-                    digest.update(chunk)
-            zip_sha256 = digest.hexdigest()
+            zip_sha256 = _file_sha256(candidate)
+        else:
+            zip_sha256 = os.environ.get("LIBTORCH_CPU_ZIP_SHA256") or None
     info = {
         "version": version,
         "build": build,
@@ -1470,7 +1500,10 @@ def latency_gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for case_id in sorted(by_case):
         row = by_case[case_id]
         measured = row["ratio"]
-        gates.append(
+        gate: dict[str, Any] = {}
+        if row.get("tenferro_commit"):
+            gate["tenferro_commit"] = row["tenferro_commit"]
+        gate.update(
             {
                 "case_id": case_id,
                 "arm": row["arm"],
@@ -1487,6 +1520,7 @@ def latency_gate_rows(ratio: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "note": measurement,
             }
         )
+        gates.append(gate)
     return gates
 
 
@@ -1534,6 +1568,11 @@ def render_latency_report(
     if nproc is not None:
         host_detail += f" (`nproc={nproc}`)"
 
+    default_rev = str(metadata.get("tenferro_commit") or "unrecorded")
+
+    def row_rev(item: dict[str, Any]) -> str:
+        return str(item.get("tenferro_commit") or default_rev)
+
     lines = [
         "# CPU latency: eager per-op overhead, f32 [2,2] exp vs LibTorch C++",
         "",
@@ -1565,18 +1604,18 @@ def render_latency_report(
         "",
         "The LibTorch inference-mode op call includes ATen dispatch and allocation; its ratio is end-to-end.",
         "",
-        "| arm | threads | tenferro µs/op | LibTorch C++ µs/op | tenferro / LibTorch | rounds |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| tenferro-rs rev | arm | threads | tenferro µs/op | LibTorch C++ µs/op | tenferro / LibTorch | rounds |",
+        "|---|---|---:|---:|---:|---:|---:|",
     ]
     for row in ratio:
         lines.append(
-            f"| `{row['arm']}` | {row['threads']} | {value(row['tenferro_us'])} | "
+            f"| `{row_rev(row)}` | `{row['arm']}` | {row['threads']} | {value(row['tenferro_us'])} | "
             f"{value(row['libtorch_us'])} | {value(row['ratio'], '×')} | {row['rounds']} |"
         )
     for row in backward:
         lines += [
             "",
-            f"Backward breakdown (not an arm), {row['threads']}T: "
+            f"`{row_rev(row)}` — Backward breakdown (not an arm), {row['threads']}T: "
             f"tenferro {value(row['tenferro_us'])} µs/op, "
             f"LibTorch C++ {value(row['libtorch_us'])} µs/op, "
             f"tenferro / LibTorch {value(row['ratio'], '×')}. "
@@ -1607,13 +1646,13 @@ def render_latency_report(
         f"The `{LATENCY_GATE_SOURCE}` goal is `tenferro / LibTorch <= 1.0`. "
         "These rows are report-only and never fail the run.",
         "",
-        "| case | max ratio | measured ratio | status |",
-        "|---|---:|---:|---|",
+        "| tenferro-rs rev | case | max ratio | measured ratio | status |",
+        "|---|---|---:|---:|---|",
     ]
     for gate in gates:
         measured = gate["measured_ratio"]
         lines.append(
-            f"| `{gate['case_id']}` | {gate['max_ratio']:.2f}× | "
+            f"| `{row_rev(gate)}` | `{gate['case_id']}` | {gate['max_ratio']:.2f}× | "
             f"{'—' if measured is None else f'{measured:.2f}×'} | `{gate['status']}` |"
         )
     if observed_cpu_mhz:
@@ -1667,8 +1706,8 @@ def render_latency_report(
         "",
         "## Per-N medians (ns per chain)",
         "",
-        "| arm | threads | backend | N=10 | N=100 |",
-        "|---|---:|---|---:|---:|",
+        "| tenferro-rs rev | arm | threads | backend | N=10 | N=100 |",
+        "|---|---|---:|---|---:|---:|",
     ]
     for row in ratio:
         for backend, key in (
@@ -1677,7 +1716,7 @@ def render_latency_report(
         ):
             by_n = row.get(key) or {}
             lines.append(
-                f"| `{row['arm']}` | {row['threads']} | `{backend}` | "
+                f"| `{row_rev(row)}` | `{row['arm']}` | {row['threads']} | `{backend}` | "
                 f"{by_n.get('10', float('nan')):.1f} | {by_n.get('100', float('nan')):.1f} |"
             )
     lines += [
@@ -1824,7 +1863,10 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
             samples=args.samples,
             target_ns=int(args.target_ms * 1_000_000),
         )
-        torch_identity = torch_build_info(torch, os.environ.get("LIBTORCH_CPU_ZIP"))
+        verified_zip = _verified_zip_for_torch_dir(
+            torch, os.environ.get("LIBTORCH_CPU_ZIP")
+        )
+        torch_identity = torch_build_info(torch, verified_zip)
         torch_identity["at_set_num_threads"] = threads_list
         tenferro_commit = subprocess.run(
             ["git", "rev-parse", "HEAD"],

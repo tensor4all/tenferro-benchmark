@@ -338,6 +338,33 @@ class CpuLatencyPlanTest(unittest.TestCase):
             info = latency.torch_build_info(torch, "/tmp/libtorch-cpu.zip")
             self.assertEqual(info["build"], "unknown")
             self.assertEqual(info["zip"], "/tmp/libtorch-cpu.zip")
+            with mock.patch.dict("os.environ", {"LIBTORCH_CPU_ZIP_SHA256": "e" * 64}):
+                unclaimed = latency.torch_build_info(torch, None)
+            self.assertIsNone(unclaimed["zip"])
+            self.assertNotIn("zip_name", unclaimed)
+            self.assertNotIn("zip_sha256", unclaimed)
+
+    def test_verified_zip_for_torch_dir_requires_matching_extraction_marker(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            zip_file = root / "libtorch-2.15.0+cpu.zip"
+            zip_file.write_bytes(b"fake-libtorch-archive")
+            unrelated_zip = root / "other.zip"
+            unrelated_zip.write_bytes(b"unrelated-archive")
+            torch = root / "extract" / "libtorch" / "share" / "cmake" / "Torch"
+            torch.mkdir(parents=True)
+            # Without .zip-identity marker, archive claim is dropped.
+            self.assertIsNone(latency._verified_zip_for_torch_dir(torch, str(zip_file)))
+            # With matching marker, only the matching zip is accepted.
+            marker = root / "extract" / ".zip-identity"
+            marker.write_text(latency._file_sha256(zip_file) + "\n", encoding="utf-8")
+            self.assertEqual(
+                latency._verified_zip_for_torch_dir(torch, str(zip_file)),
+                str(zip_file),
+            )
+            self.assertIsNone(
+                latency._verified_zip_for_torch_dir(torch, str(unrelated_zip))
+            )
 
     def test_report_carries_libtorch_build_threads_and_tenferro_pin(self):
         _, cases = latency.load_latency_plan()
@@ -351,21 +378,35 @@ class CpuLatencyPlanTest(unittest.TestCase):
             "scaling_governors": ["performance"],
             "boost": "disabled",
         }
+        rev = "a" * 40
         metadata = {
             "threads": [1, 8],
-            "tenferro_commit": "a" * 40,
+            "tenferro_commit": rev,
             "torch_version": "2.7.0+cpu",
             "libtorch": {"version": "2.7.0+cpu", "build": "cpu"},
             "rounds": 3,
         }
         report = latency.render_latency_report(ratio, gates, host, metadata, ROOT / "run")
         self.assertIn("LibTorch: `2.7.0+cpu` (build: `cpu`)", report)
-        self.assertIn("- tenferro-rs: `" + "a" * 40 + "`", report)
-        self.assertIn("| `forward_direct_vs_inference` | 1 | 0.800 | 1.000 | 0.800× | 3 |", report)
+        self.assertIn(f"- tenferro-rs: `{rev}`", report)
+        self.assertIn(
+            f"| `{rev}` | `forward_direct_vs_inference` | 1 | 0.800 | 1.000 | 0.800× | 3 |",
+            report,
+        )
         self.assertNotIn("| `backward", report)
-        self.assertIn("Backward breakdown (not an arm), 8T: tenferro 0.800 µs/op", report)
+        self.assertIn(
+            f"`{rev}` — Backward breakdown (not an arm), 8T: tenferro 0.800 µs/op",
+            report,
+        )
         self.assertIn("ATen dispatch and allocation; its ratio is end-to-end", report)
-        self.assertIn("| `forward_direct_vs_inference_t1` | 1.00× | 0.80× | `met` |", report)
+        self.assertIn(
+            f"| `{rev}` | `forward_direct_vs_inference_t1` | 1.00× | 0.80× | `met` |",
+            report,
+        )
+        self.assertIn(
+            f"| `{rev}` | `forward_direct_vs_inference` | 1 | `tenferro-rs` |",
+            report,
+        )
 
 
 class CpuLatencyFrequencyRuleTest(unittest.TestCase):
@@ -491,6 +532,7 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertEqual(rows[("forward_eager_tracked_t1", "tenferro-rs")]["median"], 1.2)
             self.assertEqual(rows[("forward_backward_eager_tracked_t8", "tenferro-rs")]["median"], 1.2)
             sample_row = rows[("forward_eager_tracked_t1", "tenferro-rs")]
+            self.assertEqual(next(iter(sample_row)), "tenferro_commit")
             self.assertEqual(sample_row["tenferro_commit"], "b" * 40)
             self.assertEqual(sample_row["harness_commit"], "d" * 40)
             self.assertEqual(sample_row["host"], "evo2")
@@ -547,7 +589,7 @@ class CpuLatencyRenderTest(unittest.TestCase):
             )
             for threads in (1, 8):
                 self.assertIn(
-                    f"Backward breakdown (not an arm), {threads}T: tenferro 3.400 µs/op, "
+                    f"`{'b' * 40}` — Backward breakdown (not an arm), {threads}T: tenferro 3.400 µs/op, "
                     "LibTorch C++ 1.700 µs/op", report,
                 )
             self.assertNotIn("| `backward", report)
@@ -660,6 +702,50 @@ class Evo2LatencyCellTest(unittest.TestCase):
         self.assertLessEqual(int(budget), 30)
         text = (ROOT / "scripts/evo2/run.sbatch").read_text()
         self.assertIn('latency) BENCH_RUN_DIR="$latency_run" ./scripts/run_cpu_latency.sh "${thread_list[@]}" ;;', text)
+
+    def test_shell_runner_drops_archive_claim_for_preextracted_torch_dir(self):
+        script = (ROOT / "scripts/run_cpu_latency.sh").read_text()
+        self.assertIn("Pre-extracted TORCH_DIR: drop archive claims", script)
+        self.assertNotIn(
+            'elif [[ -z "$LIBTORCH_CPU_ZIP_SHA256" && -f "$LIBTORCH_CPU_ZIP" ]]',
+            script,
+        )
+        # Execute just the Torch-dir / archive resolution block in isolation.
+        start = script.index('LIBTORCH_VERSION="${LIBTORCH_VERSION:-2.7.0}"')
+        end = script.index('export TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR="$TORCH_DIR"')
+        snippet = (
+            "set -euo pipefail\n"
+            + script[start:end]
+            + 'export TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR="$TORCH_DIR"\n'
+            + 'printf "ZIP=%s\\nSHA=%s\\nDIR=%s\\n" "$LIBTORCH_CPU_ZIP" "$LIBTORCH_CPU_ZIP_SHA256" "$TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR"\n'
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            unrelated = Path(directory) / "unrelated.zip"
+            unrelated.write_bytes(b"not-the-extracted-libtorch")
+            preextracted = Path(directory) / "preextracted/share/cmake/Torch"
+            preextracted.mkdir(parents=True)
+            result = subprocess.run(
+                ["bash", "-c", snippet],
+                check=True,
+                capture_output=True,
+                text=True,
+                env={
+                    "PATH": "/usr/bin:/bin",
+                    "HOME": directory,
+                    "PROJECT_DIR": directory,
+                    "TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR": str(preextracted),
+                    "LIBTORCH_CPU_ZIP": str(unrelated),
+                    "LIBTORCH_CPU_ZIP_SHA256": "f" * 64,
+                },
+            )
+            self.assertEqual(
+                result.stdout.splitlines(),
+                [
+                    "ZIP=",
+                    "SHA=",
+                    f"DIR={preextracted}",
+                ],
+            )
 
     def test_shell_runner_records_libtorch_zip_build_and_pins(self):
         script = (ROOT / "scripts/run_cpu_latency.sh").read_text()
