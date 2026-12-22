@@ -921,6 +921,11 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
                 )
             if observed:
                 summary_row["observed_cpu_mhz_after"] = observed
+            cpus_allowed = (slope_rows.get((row["case_id"], backend)) or {}).get(
+                "cpus_allowed_list"
+            )
+            if cpus_allowed:
+                summary_row["cpus_allowed_list"] = cpus_allowed
             summary_rows.append(summary_row)
     header = report_summary.metadata_from_run_metadata(metadata)
     cpu_model = report_summary.cpu_model_from_run_dir(run_dir)
@@ -932,6 +937,10 @@ def render_cpu_latency(run_dir: Path, out_dir: Path) -> list[Path]:
         "build": libtorch.get("build"),
         "at_set_num_threads": libtorch.get("at_set_num_threads") or threads,
     }
+    if libtorch.get("zip_name"):
+        header["hardware"]["libtorch"]["zip_name"] = libtorch["zip_name"]
+    if libtorch.get("zip_sha256"):
+        header["hardware"]["libtorch"]["zip_sha256"] = libtorch["zip_sha256"]
     header["hardware"]["tenferro_thread_budget"] = threads
     if observed_mhz:
         header["hardware"]["observed_cpu_mhz_after"] = observed_mhz

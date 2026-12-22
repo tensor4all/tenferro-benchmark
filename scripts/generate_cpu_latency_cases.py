@@ -27,7 +27,7 @@ SUITE_ID = "cpu/latency"
 THREADS = (1, 8)
 N_VALUES = (10, 100)
 INPUT = [0.1, 0.2, 0.3, 0.4]
-REFS = ["tenferro-rs#2775", "tenferro-rs#3082", "tenferro-benchmark#614"]
+REFS = ["tenferro-rs#2775", "tenferro-rs#2874", "tenferro-rs#3082", "tenferro-benchmark#614"]
 
 # (arm id, human label, tenferro side, LibTorch side, note)
 ARMS = (

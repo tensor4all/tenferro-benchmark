@@ -37,6 +37,7 @@ fi
 LIBTORCH_VERSION="${LIBTORCH_VERSION:-2.7.0}"
 LIBTORCH_CPU_ZIP="${LIBTORCH_CPU_ZIP:-$HOME/libtorch/libtorch-cxx11-abi-shared-with-deps-${LIBTORCH_VERSION}+cpu.zip}"
 TORCH_DIR="${TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR:-}"
+LIBTORCH_CPU_ZIP_SHA256="${LIBTORCH_CPU_ZIP_SHA256:-}"
 if [[ -z "$TORCH_DIR" ]]; then
     local_extract="$PROJECT_DIR/build/libtorch-cpu"
     marker="$local_extract/.zip-identity"
@@ -46,6 +47,7 @@ if [[ -z "$TORCH_DIR" ]]; then
     fi
     if command -v sha256sum >/dev/null 2>&1; then
         zip_identity="$(sha256sum "$LIBTORCH_CPU_ZIP" | cut -d' ' -f1)"
+        LIBTORCH_CPU_ZIP_SHA256="$zip_identity"
     else
         zip_identity="$(stat -c '%s:%Y' "$LIBTORCH_CPU_ZIP"):$LIBTORCH_CPU_ZIP"
     fi
@@ -57,8 +59,10 @@ if [[ -z "$TORCH_DIR" ]]; then
         printf '%s\n' "$zip_identity" > "$marker"
     fi
     TORCH_DIR="$local_extract/libtorch/share/cmake/Torch"
+elif [[ -z "$LIBTORCH_CPU_ZIP_SHA256" && -f "$LIBTORCH_CPU_ZIP" ]] && command -v sha256sum >/dev/null 2>&1; then
+    LIBTORCH_CPU_ZIP_SHA256="$(sha256sum "$LIBTORCH_CPU_ZIP" | cut -d' ' -f1)"
 fi
-export LIBTORCH_CPU_ZIP LIBTORCH_VERSION
+export LIBTORCH_CPU_ZIP LIBTORCH_VERSION LIBTORCH_CPU_ZIP_SHA256
 export TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR="$TORCH_DIR"
 start_ns="$($PYTHON -c 'import time; print(time.monotonic_ns())')"
 export BENCH_COMMAND_START_NS="$start_ns"
@@ -76,10 +80,13 @@ COLLECTION_JSON="$($PYTHON - "${THREAD_COUNTS[@]}" <<'PY'
 import json, os, sys
 threads = [int(value) for value in sys.argv[1:]]
 zip_path = os.environ.get("LIBTORCH_CPU_ZIP") or None
+zip_sha256 = os.environ.get("LIBTORCH_CPU_ZIP_SHA256") or None
 version = os.environ.get("LIBTORCH_VERSION") or None
 collection = {
     "libtorch": {
         "zip": zip_path,
+        "zip_name": os.path.basename(zip_path) if zip_path else None,
+        "zip_sha256": zip_sha256,
         "version": version,
         "build": "cpu",
         "torch_dir": os.environ.get("TENFERRO_BENCHMARK_LIBTORCH_TORCH_DIR"),
@@ -92,7 +99,7 @@ collection = {
     "setup_policy": "inputs (including fresh tracked leaves), engines, thread pools and eager runtimes outside the timer; graph setup untimed only for the backward-only diagnostic; outputs retained until after the clock",
     "libtorch_reference_arm": "tenferro-benchmark#548",
     "case_issue": "tenferro-benchmark#614",
-    "tenferro_issues": ["#2775", "#3082"],
+    "tenferro_issues": ["#2775", "#2874", "#3082"],
 }
 if os.environ.get("BENCHMARK_TARGET_PROFILE") == "evo2-zen5-16c":
     scaling_min = set()

@@ -50,7 +50,21 @@ fn build_engine(threads: usize) -> Result<tenferro_cpu::CpuEngine> {
     }
 }
 
+fn read_cpus_allowed_list() -> Option<String> {
+    let status = std::fs::read_to_string("/proc/self/status").ok()?;
+    for line in status.lines() {
+        if let Some(rest) = line.strip_prefix("Cpus_allowed_list:") {
+            let trimmed = rest.trim();
+            if !trimmed.is_empty() {
+                return Some(trimmed.to_string());
+            }
+        }
+    }
+    None
+}
+
 pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<CaseOutcome> {
+    let cpus_allowed_list = read_cpus_allowed_list();
     let arm = param_str(params, "arm")?;
     let n = param_usize(params, "n")?;
     if n < 1 {
@@ -248,6 +262,7 @@ pub(super) fn run(params: &Value, timing: &Timing, threads: usize) -> Result<Cas
             "threads_requested": threads,
             "threads_actual": threads_actual,
             "backend_thread_budget": threads_actual,
+            "cpus_allowed_list": cpus_allowed_list,
             "validation_kind": if matches!(arm, "backward" | "forward_backward_eager_tracked") { "single_step_gradient" } else { "single_step_exp" },
         }),
     })

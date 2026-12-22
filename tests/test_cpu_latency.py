@@ -95,6 +95,7 @@ def add_observed_mhz(records, *, base_mhz=4000.0):
         observer = [8]
         record["cpu_set"] = cpu_set
         record["observer_cpu_set"] = observer
+        record["cpus_allowed_list"] = "0" if record["threads"] == 1 else "0-7"
         record["observed_cpu_mhz_after"] = {
             str(cpu): base_mhz + index + cpu for cpu in (*cpu_set, *observer)
         }
@@ -167,6 +168,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
             },
         )
         for case in cases:
+            self.assertIn("tenferro-rs#2874", case["refs"])
             self.assertEqual(case["dtype"], "f32")
             self.assertEqual(case["shape"], [2, 2])
             self.assertEqual(case["input"], [0.1, 0.2, 0.3, 0.4])
@@ -216,10 +218,12 @@ class CpuLatencyPlanTest(unittest.TestCase):
                 if case_id.startswith(c["id"] + "_n")
             )
             n = int(case_id.rsplit("_n", 1)[1])
+            threads_req = int(command[command.index("--threads") + 1])
             return {
                 "correctness_status": "passed",
-                "threads_actual": int(command[command.index("--threads") + 1]),
-                "backend_thread_budget": int(command[command.index("--threads") + 1]),
+                "threads_actual": threads_req,
+                "backend_thread_budget": threads_req,
+                "cpus_allowed_list": "0" if threads_req == 1 else f"0-{threads_req - 1}",
                 "validation_kind": "single_step_exp",
                 "max_rel_error": 0.0,
                 "samples": [{"elapsed_ns": 1000 * n + 1000, "iterations": 1}],
@@ -254,6 +258,10 @@ class CpuLatencyPlanTest(unittest.TestCase):
             expected_threads = int(record["case_id"].rsplit("_t", 1)[1])
             self.assertEqual(record["threads"], expected_threads)
             self.assertEqual(record["cpu_set"], list(range(expected_threads)))
+            self.assertEqual(
+                record["cpus_allowed_list"],
+                "0" if expected_threads == 1 else f"0-{expected_threads - 1}",
+            )
             self.assertEqual(record["command"][1:3], ["-c", ",".join(map(str, range(expected_threads)))])
             self.assertEqual(
                 sorted(record["observed_cpu_mhz_after"]), list(range(9))
@@ -268,6 +276,35 @@ class CpuLatencyPlanTest(unittest.TestCase):
         second_round = [r["backend"] for r in records if r["threads"] == 1 and r["round"] == 1]
         self.assertEqual(first_round[:2], ["tenferro-rs", "libtorch-cpp"])
         self.assertEqual(second_round[:2], ["libtorch-cpp", "tenferro-rs"])
+
+    def test_verify_subprocess_cpus_allowed_rejects_mismatch_and_missing(self):
+        self.assertEqual(
+            latency.verify_subprocess_cpus_allowed(
+                {"cpus_allowed_list": "0-7"},
+                list(range(8)),
+                8,
+                case_id="forward_eager_untracked_t8",
+                backend="tenferro-rs",
+            ),
+            "0-7",
+        )
+        # Job 1014 failure mode: declared 8 threads (0-7), actual Cpus_allowed_list is "0".
+        with self.assertRaises(latency.RunError):
+            latency.verify_subprocess_cpus_allowed(
+                {"cpus_allowed_list": "0"},
+                list(range(8)),
+                8,
+                case_id="forward_eager_untracked_t8",
+                backend="tenferro-rs",
+            )
+        with self.assertRaises(latency.RunError):
+            latency.verify_subprocess_cpus_allowed(
+                {},
+                [0],
+                1,
+                case_id="forward_eager_untracked_t1",
+                backend="libtorch-cpp",
+            )
 
     def test_nonpositive_slope_is_not_published_as_a_measured_ratio(self):
         _, cases = latency.load_latency_plan()
@@ -455,7 +492,17 @@ class CpuLatencyRenderTest(unittest.TestCase):
             report = (out / "report.md").read_text()
             self.assertIn("tenferro / LibTorch", report)
             self.assertIn("`forward_direct_vs_inference_t1`", report)
-            self.assertIn("## Observed CPU MHz after subprocess", report)
+            self.assertEqual(
+                rows[("forward_direct_vs_inference_t1", "tenferro-rs")]["cpus_allowed_list"],
+                "0",
+            )
+            self.assertEqual(
+                rows[("forward_backward_eager_tracked_t8", "tenferro-rs")]["cpus_allowed_list"],
+                "0-7",
+            )
+            self.assertIn("Verified subprocess `Cpus_allowed_list`", report)
+            self.assertIn("1T=`0`, 8T=`0-7`", report)
+            self.assertIn("Observed CPU MHz after subprocess", report)
             self.assertIn("| 1 | 48 | `[0]` |", report)
             self.assertIn("Offline active-only check", report)
             self.assertIn("| 1 | 48 | 0 | 4000.0", report)
