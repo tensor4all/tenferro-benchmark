@@ -46,6 +46,13 @@ ARMS = (
         "N chained exp on f32 [2,2]; inputs do not track a derivative",
     ),
     (
+        "forward_eager_tracked",
+        "forward, eager tracked",
+        "EagerSession::exp on a variable_from leaf",
+        "at::exp on a requires_grad=true tensor",
+        "N chained exp on f32 [2,2]; tracked forward only, without backward",
+    ),
+    (
         "forward_backward_eager_tracked",
         "forward + backward, eager tracked",
         "EagerSession::exp on a variable_from leaf followed by reduce_sum and backward",
@@ -62,14 +69,15 @@ ARMS = (
 )
 
 DESCRIPTION = (
-    "Fixed eager per-op overhead case from tenferro-rs #2775/#3082: f32 [2,2] "
-    "exp applied N times (N = 10 and 100), with backward included for tracked inputs and a separate backward-only diagnostic, "
-    "at threads 1 and 8 against the LibTorch C++ CPU reference arm of #548. Per-op "
-    "microseconds are the slope across N = 10 -> 100, never one N. Inputs, engines, "
-    "thread pools, eager runtimes and (for backward) the forward graph are outside "
-    "the timer. The ratio tenferro/libtorch is report-only: every arm x thread row "
-    "names the #2775 goal of <= 1.0 and never fails the run. The first recording is "
-    "a separate records PR on evo2."
+    "Fixed eager per-op overhead case from tenferro-rs #2775/#2874/#3082: f32 [2,2] "
+    "exp applied N times (N = 10 and 100), covering direct/inference, eager untracked, "
+    "tracked forward-only, combined tracked forward+backward, and a separate backward-only "
+    "diagnostic (10 ratio rows across threads 1 and 8; direct and untracked are forward-only) "
+    "against the LibTorch C++ CPU reference arm of #548. Per-op microseconds are the slope "
+    "across N = 10 -> 100, never one N. Inputs, engines, thread pools, eager runtimes and "
+    "(for backward) the forward graph are outside the timer. The ratio tenferro/libtorch is "
+    "report-only: every arm x thread row names the #2775 goal of <= 1.0 and never fails the "
+    "run. The first recording is a separate records PR on evo2."
 )
 
 

@@ -100,6 +100,7 @@ collection = {
     "libtorch_reference_arm": "tenferro-benchmark#548",
     "case_issue": "tenferro-benchmark#614",
     "tenferro_issues": ["#2775", "#2874", "#3082"],
+    "benchmark_commit": os.environ.get("BENCHMARK_COMMIT") or None,
 }
 if os.environ.get("BENCHMARK_TARGET_PROFILE") == "evo2-zen5-16c":
     scaling_min = set()

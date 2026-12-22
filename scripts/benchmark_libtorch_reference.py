@@ -1208,8 +1208,51 @@ def collect_latency(
     return records
 
 
+def _row_provenance(
+    metadata: dict[str, Any] | None = None,
+    host: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Per-row provenance fields (full SHAs, host, nproc, libtorch archive)."""
+    meta = metadata or {}
+    host_info = host or {}
+    libtorch = meta.get("libtorch") if isinstance(meta.get("libtorch"), dict) else {}
+    collection = meta.get("collection") if isinstance(meta.get("collection"), dict) else {}
+    out: dict[str, Any] = {}
+    tenferro_commit = (
+        meta.get("tenferro_commit")
+        or (meta.get("tenferro_rs") or {}).get("commit")
+        or collection.get("tenferro_pin")
+    )
+    if tenferro_commit:
+        out["tenferro_commit"] = str(tenferro_commit)
+    harness_commit = (
+        meta.get("benchmark_commit")
+        or collection.get("benchmark_commit")
+        or (meta.get("environment") or {}).get("benchmark_commit")
+    )
+    if harness_commit:
+        out["harness_commit"] = str(harness_commit)
+    hostname = host_info.get("hostname") or meta.get("host") or (meta.get("environment") or {}).get("hostname")
+    if hostname:
+        out["host"] = str(hostname)
+    nproc = host_info.get("logical_cpus")
+    if nproc is not None:
+        out["nproc"] = int(nproc)
+    if libtorch.get("version"):
+        out["libtorch_version"] = str(libtorch["version"])
+    if libtorch.get("zip_name"):
+        out["libtorch_archive_name"] = str(libtorch["zip_name"])
+    if libtorch.get("zip_sha256"):
+        out["libtorch_archive_sha256"] = str(libtorch["zip_sha256"])
+    return out
+
+
 def latency_slopes(
-    records: list[dict[str, Any]], cases: list[dict[str, Any]]
+    records: list[dict[str, Any]],
+    cases: list[dict[str, Any]],
+    *,
+    metadata: dict[str, Any] | None = None,
+    host: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Per-op slope (N=10 -> N=100) and its spread for each arm x thread."""
     catalogue = {case["id"]: case for case in cases}
@@ -1284,8 +1327,10 @@ def latency_slopes(
             if len(cpus_allowed_values) == 1
             else (",".join(cpus_allowed_values) if cpus_allowed_values else None)
         )
+        provenance = _row_provenance(metadata, host)
         rows.append(
             {
+                **provenance,
                 "suite_id": LATENCY_SUITE_ID,
                 "case_id": case_id,
                 "arm": case.get("arm"),
@@ -1314,9 +1359,14 @@ def latency_slopes(
 
 
 def latency_ratio_rows(
-    rows: list[dict[str, Any]], cases: list[dict[str, Any]]
+    rows: list[dict[str, Any]],
+    cases: list[dict[str, Any]],
+    *,
+    metadata: dict[str, Any] | None = None,
+    host: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     index = {(row["case_id"], row["backend"]): row for row in rows}
+    provenance = _row_provenance(metadata, host)
     result = []
     for case in cases:
         case_id = case["id"]
@@ -1339,6 +1389,7 @@ def latency_ratio_rows(
             cpus_allowed = tf_cpus or lt_cpus
         result.append(
             {
+                **provenance,
                 "case_id": case_id,
                 "arm": case["arm"],
                 "label": case.get("label"),
@@ -1428,23 +1479,40 @@ def render_latency_report(
         libtorch_detail += f", sha256: `{libtorch_meta['zip_sha256']}`"
     libtorch_detail += ")"
 
+    harness_commit = (
+        metadata.get("benchmark_commit")
+        or (metadata.get("collection") or {}).get("benchmark_commit")
+    )
+    nproc = host.get("logical_cpus")
+    host_detail = f"`{host.get('hostname')}` — {host.get('cpu_model')}"
+    if nproc is not None:
+        host_detail += f" (`nproc={nproc}`)"
+
     lines = [
         "# CPU latency: eager per-op overhead, f32 [2,2] exp vs LibTorch C++",
         "",
         f"- Suite: `{LATENCY_SUITE_ID}`",
-        f"- Host: `{host.get('hostname')}` — {host.get('cpu_model')}",
+        f"- Host: {host_detail}",
         f"- Threads: {metadata.get('threads')} (`at::set_num_threads`, tenferro thread budget recorded per run)",
         f"- Governor: `{', '.join(host.get('scaling_governors') or []) or 'unrecorded'}`; "
         f"boost: **{host.get('boost')}** (recorded, not changed)",
         f"- tenferro-rs: `{metadata.get('tenferro_commit')}`",
+        *(
+            [f"- Harness (`tenferro-benchmark`): `{harness_commit}`"]
+            if harness_commit
+            else []
+        ),
         f"- LibTorch: `{metadata.get('torch_version')}` {libtorch_detail}",
         f"- Raw run: `{report_summary.repo_relative(run_dir)}`",
         "",
-        "Fixed case from `tenferro-rs#2775/#3082`. Each sample is a chain of N forward `exp` "
-        "calls on f32 `[2,2]`. The combined tracked arm times the chain, scalar sum and backward "
-        "in one interval; historical tracked-forward rows measure forward only. Per-op µs is "
-        "the slope between N = 10 and N = 100. Inputs, engines, thread pools and eager runtimes "
-        "stay outside the timer, as does graph construction for the backward-only diagnostic. Backends alternate "
+        "Fixed case from `tenferro-rs#2775/#2874/#3082`. Each sample is a chain of N forward `exp` "
+        "calls on f32 `[2,2]`. `forward_direct_vs_inference` and `forward_eager_untracked` are "
+        "forward-only (no backward pass exists); `forward_eager_tracked` measures tracked forward "
+        "only, `forward_backward_eager_tracked` times the tracked chain, scalar sum and backward "
+        "in one interval, and `backward` is the separate backward-only breakdown (10 ratio rows "
+        "across threads 1 and 8). Per-op µs is the slope between N = 10 and N = 100. Inputs, "
+        "engines, thread pools and eager runtimes stay outside the timer, as does graph "
+        "construction for the backward-only diagnostic. Backends alternate "
         f"inside the job for {metadata.get('rounds', LATENCY_DEFAULT_ROUNDS)} rounds. "
         "Ratios are same-host only. N-exp f32 values overflow; validation checks one exp (and "
         "the one-op grad) on the fixed input.",
@@ -1710,15 +1778,18 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
             samples=args.samples,
             target_ns=int(args.target_ms * 1_000_000),
         )
-        rows = latency_slopes(records, cases)
-        ratio = latency_ratio_rows(rows, cases)
-        gates = latency_gate_rows(ratio)
-        observed_mhz = observed_cpu_mhz_by_threads(records, threads_list)
         torch_identity = torch_build_info(torch, os.environ.get("LIBTORCH_CPU_ZIP"))
         torch_identity["at_set_num_threads"] = threads_list
         tenferro_commit = subprocess.run(
             ["git", "rev-parse", "HEAD"],
             cwd=ROOT / "extern" / "tenferro-rs",
+            check=True,
+            text=True,
+            capture_output=True,
+        ).stdout.strip()
+        benchmark_commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
             check=True,
             text=True,
             capture_output=True,
@@ -1734,13 +1805,7 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
             "governor": host["scaling_governors"],
             "boost": host["boost"],
             "tenferro_commit": tenferro_commit,
-            "benchmark_commit": subprocess.run(
-                ["git", "rev-parse", "HEAD"],
-                cwd=ROOT,
-                check=True,
-                text=True,
-                capture_output=True,
-            ).stdout.strip(),
+            "benchmark_commit": benchmark_commit,
             "torch_version": torch_identity["version"],
             "torch_dir": str(torch),
             "libtorch": torch_identity,
@@ -1765,9 +1830,14 @@ def main_latency(args: Any, threads_list: list[int]) -> int:
                     "graph setup untimed only for the backward-only diagnostic; outputs retained until after the clock"
                 ),
                 "tenferro_pin": tenferro_commit,
+                "benchmark_commit": benchmark_commit,
             },
-            **latency_gate_metadata(gates),
         }
+        rows = latency_slopes(records, cases, metadata=metadata, host=host)
+        ratio = latency_ratio_rows(rows, cases, metadata=metadata, host=host)
+        gates = latency_gate_rows(ratio)
+        metadata.update(latency_gate_metadata(gates))
+        observed_mhz = observed_cpu_mhz_by_threads(records, threads_list)
         run_dir.mkdir(parents=True, exist_ok=True)
         (run_dir / "samples.jsonl").write_text(
             "".join(json.dumps(record) + "\n" for record in records)

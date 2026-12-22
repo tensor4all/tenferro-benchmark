@@ -153,7 +153,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
         suite, cases = latency.load_latency_plan()
         self.assertEqual(suite["suite_id"], "cpu/latency")
         self.assertEqual(suite["defaults"]["regime"], "latency")
-        self.assertEqual(len(cases), 8)
+        self.assertEqual(len(cases), 10)
         self.assertEqual(
             {(case["arm"], case["threads"]) for case in cases},
             {
@@ -161,6 +161,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
                 for arm in (
                     "forward_direct_vs_inference",
                     "forward_eager_untracked",
+                    "forward_eager_tracked",
                     "forward_backward_eager_tracked",
                     "backward",
                 )
@@ -180,7 +181,7 @@ class CpuLatencyPlanTest(unittest.TestCase):
         _, cases = latency.load_latency_plan()
         records = fixed_records(cases, {"tenferro-rs": 1000.0, "libtorch-cpp": 500.0})
         rows = latency.latency_slopes(records, cases)
-        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(rows), 20)
         for row in rows:
             expected = 1.0 if row["backend"] == "tenferro-rs" else 0.5
             self.assertAlmostEqual(row["per_op_us"], expected, places=12)
@@ -190,13 +191,13 @@ class CpuLatencyPlanTest(unittest.TestCase):
                 "100": 2000.0 + (100000.0 if row["backend"] == "tenferro-rs" else 50000.0),
             })
         ratio = latency.latency_ratio_rows(rows, cases)
-        self.assertEqual(len(ratio), 8)
+        self.assertEqual(len(ratio), 10)
         for row in ratio:
             self.assertAlmostEqual(row["tenferro_us"], 1.0, places=12)
             self.assertAlmostEqual(row["libtorch_us"], 0.5, places=12)
             self.assertAlmostEqual(row["ratio"], 2.0, places=12)
         gates = latency.latency_gate_rows(ratio)
-        self.assertEqual(len(gates), 8)
+        self.assertEqual(len(gates), 10)
         for gate in gates:
             self.assertFalse(gate["blocking"])
             self.assertEqual(gate["max_ratio"], 1.0)
@@ -427,10 +428,13 @@ class CpuLatencyRenderTest(unittest.TestCase):
                         "environment": {"hostname": "evo2"},
                         "collection": {
                             "libtorch": {
-                                "version": "2.7.0+cpu",
+                                "version": "2.15.0+cpu",
                                 "build": "cpu",
+                                "zip_name": "libtorch-shared-with-deps-2.15.0+cpu.zip",
+                                "zip_sha256": "c" * 64,
                                 "at_set_num_threads": [1, 8],
                             },
+                            "benchmark_commit": "d" * 40,
                             "rounds": 3,
                             "offline_frequency_check": {
                                 "threshold_khz": 2850000,
@@ -446,6 +450,7 @@ class CpuLatencyRenderTest(unittest.TestCase):
                     {
                         "hostname": "evo2",
                         "cpu_model": "AMD Ryzen AI MAX+ 395",
+                        "logical_cpus": 16,
                         "scaling_governors": ["performance"],
                         "boost": "disabled",
                     },
@@ -461,7 +466,7 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertEqual(document["unit"], "µs/op")
             self.assertEqual(document["hardware"]["threads"], [1, 8])
             self.assertEqual(
-                document["hardware"]["libtorch"]["version"], "2.7.0+cpu"
+                document["hardware"]["libtorch"]["version"], "2.15.0+cpu"
             )
             rows = {
                 (row["case"], row["backend"]): row for row in document["rows"]
@@ -474,11 +479,27 @@ class CpuLatencyRenderTest(unittest.TestCase):
             )
             self.assertEqual(set(rows), {
                 (f"{arm}_t{threads}", backend)
-                for arm in ("forward_direct_vs_inference", "forward_eager_untracked", "forward_backward_eager_tracked")
+                for arm in (
+                    "forward_direct_vs_inference",
+                    "forward_eager_untracked",
+                    "forward_eager_tracked",
+                    "forward_backward_eager_tracked",
+                )
                 for threads in (1, 8)
                 for backend in ("tenferro-rs", "libtorch-cpp")
             })
+            self.assertEqual(rows[("forward_eager_tracked_t1", "tenferro-rs")]["median"], 1.2)
             self.assertEqual(rows[("forward_backward_eager_tracked_t8", "tenferro-rs")]["median"], 1.2)
+            sample_row = rows[("forward_eager_tracked_t1", "tenferro-rs")]
+            self.assertEqual(sample_row["tenferro_commit"], "b" * 40)
+            self.assertEqual(sample_row["harness_commit"], "d" * 40)
+            self.assertEqual(sample_row["host"], "evo2")
+            self.assertEqual(sample_row["nproc"], 16)
+            self.assertEqual(
+                sample_row["libtorch_archive_name"],
+                "libtorch-shared-with-deps-2.15.0+cpu.zip",
+            )
+            self.assertEqual(sample_row["libtorch_archive_sha256"], "c" * 64)
             self.assertIn("observed_cpu_mhz_after", document["hardware"])
             self.assertEqual(
                 sorted(document["hardware"]["observed_cpu_mhz_after"], key=int),
@@ -492,6 +513,10 @@ class CpuLatencyRenderTest(unittest.TestCase):
             report = (out / "report.md").read_text()
             self.assertIn("tenferro / LibTorch", report)
             self.assertIn("`forward_direct_vs_inference_t1`", report)
+            self.assertIn("`forward_eager_tracked`", report)
+            self.assertIn("`nproc=16`", report)
+            self.assertIn("`" + "d" * 40 + "`", report)
+            self.assertIn("libtorch-shared-with-deps-2.15.0+cpu.zip", report)
             self.assertEqual(
                 rows[("forward_direct_vs_inference_t1", "tenferro-rs")]["cpus_allowed_list"],
                 "0",
@@ -503,9 +528,9 @@ class CpuLatencyRenderTest(unittest.TestCase):
             self.assertIn("Verified subprocess `Cpus_allowed_list`", report)
             self.assertIn("1T=`0`, 8T=`0-7`", report)
             self.assertIn("Observed CPU MHz after subprocess", report)
-            self.assertIn("| 1 | 48 | `[0]` |", report)
+            self.assertIn("| 1 | 60 | `[0]` |", report)
             self.assertIn("Offline active-only check", report)
-            self.assertIn("| 1 | 48 | 0 | 4000.0", report)
+            self.assertIn("| 1 | 60 | 0 | 4000.0", report)
             self.assertEqual(
                 rows[("forward_direct_vs_inference_t1", "tenferro-rs")][
                     "observed_cpu_mhz_after"
