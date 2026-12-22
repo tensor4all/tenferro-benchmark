@@ -228,3 +228,5 @@ maintained CPU collection path. Do not re-add a persistent GitHub Actions self-h
 for CPU benchmarks on `evo` or `evo2`; all pull-request workflows remain restricted to
 GitHub-hosted runners (enforced by `scripts/ci/tests/test_zen5_weekly_workflow.py`). The
 historical `zen5-cpu` records stay under `data/results/zen5-cpu/` and `result/zen5-cpu/`.
+The anomalies in its 8T `public_api` `lstsq` row are recorded in
+[public-api-lstsq-8t-527.md](public-api-lstsq-8t-527.md).
