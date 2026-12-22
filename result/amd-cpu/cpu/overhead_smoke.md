@@ -2,7 +2,7 @@
 
 - Suite: `cpu/overhead_smoke`
 - Target profile: `amd-cpu`
-- Raw run: `data/results/amd-cpu/cpu/overhead_smoke/20261221_193625`
+- Raw run: `data/results/amd-cpu/cpu/overhead_smoke/20261222_193108`
 - tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 - Collection command: `BENCHMARK_TARGET_PROFILE=amd-cpu /workspaces/tenferro-benchmark/scripts/run_overhead_smoke.sh `
 
@@ -14,16 +14,16 @@ Inputs, entered reusable sessions, initialization, tracing and preparation are o
 
 | Case | Workload | Budget | Median ns/op | IQR ns | CoV | allocs/op | bytes/op | Refs |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| typed_elemwise_f64_add_bcast_n16 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 1206.0 | 17.2 | 3.8% | 0.00 | 0 | tenferro-rs#2178 |
-| typed_elemwise_f64_add_bcast_8x8x8 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 1439.8 | 87.0 | 6.2% | 0.00 | 0 | tenferro-rs#2178 |
-| typed_elemwise_f64_add_permuted_view_8x8x8 | add_read, lhs a permuted view (perm [2,0,1]) | 1 | 1338.8 | 36.2 | 5.6% | 0.00 | 0 | tenferro-rs#2178 |
-| permute_materialize_f64_r4_4x4x4x4 | materializing rank-4 transpose (perm [3,1,0,2]) | 1 | 2283.7 | 35.3 | 2.1% | 0.00 | 0 | tenferro-rs#2178 |
-| reduce_axis_f64_8x8x8 | typed reduce_sum over axis 1 | 1 | 2673.4 | 34.9 | 1.6% | 0.00 | 0 | tenferro-rs#2178 |
-| concatenate_axis1_f64_8x8x8 | concatenate two 8x8x8 tensors along axis 1 | 1 | 1792.0 | 28.5 | 5.0% | 0.00 | 0 | tenferro-rs#2178 |
-| einsum_prepared_f64_n2 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 216.7 | 2.9 | 1.4% | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
-| einsum_prepared_f64_n4 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 231.2 | 2.5 | 3.1% | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
-| owned_add_into_f64_n4 | add_read_into, owned 4x4 operands, caller-owned output | 1 | 535.7 | 13.1 | 1.6% | 0.00 | 0 | tenferro-rs#2769 tenferro-rs#2178 |
-| owned_dot_general_into_f64_n4 | dot_general_read_into, owned 4x4 operands, caller-owned output | 1 | 88.2 | 1.8 | 1.4% | 0.00 | 0 | tenferro-rs#2769 tenferro-rs#2178 |
+| typed_elemwise_f64_add_bcast_n16 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 1298.7 | 13.2 | 2.5% | 0.00 | 0 | tenferro-rs#2178 |
+| typed_elemwise_f64_add_bcast_8x8x8 | typed add, rank-0 scalar rhs (stride-0 operand) | 1 | 1533.7 | 37.8 | 7.0% | 0.00 | 0 | tenferro-rs#2178 |
+| typed_elemwise_f64_add_permuted_view_8x8x8 | add_read, lhs a permuted view (perm [2,0,1]) | 1 | 1316.8 | 41.0 | 6.6% | 0.00 | 0 | tenferro-rs#2178 |
+| permute_materialize_f64_r4_4x4x4x4 | materializing rank-4 transpose (perm [3,1,0,2]) | 1 | 2182.9 | 22.5 | 1.7% | 0.00 | 0 | tenferro-rs#2178 |
+| reduce_axis_f64_8x8x8 | typed reduce_sum over axis 1 | 1 | 2302.2 | 27.6 | 1.4% | 0.00 | 0 | tenferro-rs#2178 |
+| concatenate_axis1_f64_8x8x8 | concatenate two 8x8x8 tensors along axis 1 | 1 | 1969.6 | 48.9 | 8.4% | 0.00 | 0 | tenferro-rs#2178 |
+| einsum_prepared_f64_n2 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 201.1 | 2.0 | 0.7% | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
+| einsum_prepared_f64_n4 | prepared ij,jk->ik execute_into a caller output (overlaps cpu/small_work) | 1 | 225.1 | 3.0 | 1.0% | 2.00 | 1408 | tenferro-rs#2178 tenferro-rs#1899 |
+| owned_add_into_f64_n4 | add_read_into, owned 4x4 operands, caller-owned output | 1 | 546.3 | 3.4 | 0.4% | 0.00 | 0 | tenferro-rs#2769 tenferro-rs#2178 |
+| owned_dot_general_into_f64_n4 | dot_general_read_into, owned 4x4 operands, caller-owned output | 1 | 81.9 | 0.7 | 0.8% | 0.00 | 0 | tenferro-rs#2769 tenferro-rs#2178 |
 
 ## Runtime session-entry diagnostics
 
@@ -31,8 +31,8 @@ These rows time public `Runtime::run_prepared`, including its internal session e
 
 | Case | Workload | Budget | Median ns/op | IQR ns | CoV | allocs/op | bytes/op | Refs |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| prepared_mul_add_f64_budget1_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 1 (diagnostic) | 1 | 22387.3 | 1320.2 | 6.2% | 11.00 | 8352 | tenferro-rs#2178 strided-rs#305 |
-| prepared_mul_add_f64_budget2_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 2 (diagnostic) | 2 | 37497.2 | 454.7 | 3.0% | 11.00 | 8352 | tenferro-rs#2178 strided-rs#305 |
+| prepared_mul_add_f64_budget1_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 1 (diagnostic) | 1 | 32438.4 | 687.8 | 8.8% | 11.00 | 8352 | tenferro-rs#2178 strided-rs#305 |
+| prepared_mul_add_f64_budget2_32x32x32_session_entry_diagnostic | run_prepared a*b+c including internal session entry/exit, backend thread budget 2 (diagnostic) | 2 | 38710.7 | 913.2 | 5.4% | 11.00 | 8352 | tenferro-rs#2178 strided-rs#305 |
 
 Numerical checks: **12/12 rows passed** against independent host loops before counting and sampling.
 
@@ -47,8 +47,8 @@ Whether the runtime executed the traced region as one fused command or declined 
 
 ## CPU Information
 
-- Model: `AMD EPYC 9V45 96-Core Processor`
-- Vendor: `AuthenticAMD`
+- Model: `INTEL(R) XEON(R) PLATINUM 8573C`
+- Vendor: `GenuineIntel`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -62,10 +62,10 @@ Whether the runtime executed the traced region as one fused command or declined 
 
 ## Run metadata
 
-Full metadata: `data/results/amd-cpu/cpu/overhead_smoke/20261221_193625/run.yaml`
+Full metadata: `data/results/amd-cpu/cpu/overhead_smoke/20261222_193108/run.yaml`
 
 ```yaml
-timestamp: '2026-12-21T19:36:25Z'
+timestamp: '2026-12-22T19:31:08Z'
 tenferro_rs:
   path: /workspaces/tenferro-benchmark/extern/tenferro-rs
   commit: 4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
@@ -75,7 +75,7 @@ tenferro_rs:
   resolved_path: /workspaces/tenferro-benchmark/extern/tenferro-rs
 environment:
   container: devcontainer
-  hostname: 26111046f0e2
+  hostname: 55706a9f35b8
   os: Linux-7.0.0-1024-azure-x86_64-with-glibc2.39
   arch: x86_64
   cpu: x86_64
@@ -89,15 +89,15 @@ environment:
     l3_domains:
     - 0-3
     cpu_boost: null
-    scaling_governor: null
-    scaling_driver: null
+    scaling_governor: schedutil
+    scaling_driver: intel_cpufreq
   env:
     OMP_NUM_THREADS: '1'
     OMP_THREAD_LIMIT: '1'
     OMP_DYNAMIC: 'FALSE'
     RAYON_NUM_THREADS: '1'
     BENCHMARK_TARGET_PROFILE: amd-cpu
-    BENCHMARK_COMMIT: b62bce6cd566bb446e35f6fb3158c8216f58cb3e
+    BENCHMARK_COMMIT: dcd254659527b00ccbbbc038304a1217b3a6850a
     OPENBLAS_NUM_THREADS: '1'
     GOTO_NUM_THREADS: '1'
     MKL_NUM_THREADS: '1'
