@@ -74,8 +74,13 @@ contains:
   report and summary, metadata, raw records and declared workload inputs.
 
 The manifest identifies each suite's `run_directory` under
-`data/results/<profile>/<suite>/<timestamp-directory>/`. Reports and summaries
-must be byte-identical to their per-run copies. All digests are checked before
+`data/results/<profile>/<suite>/<timestamp-directory>/`. In the bundle, the
+`result/` report and summary must be byte-identical to their per-run copies.
+The published copies can differ: an `nvidia-gpu` page and summary, `gpu/nn`
+among them, are the run output plus the preserved historical rows (marked
+`superseded`) carried over from the previous publication. The receipt's digests
+for the two `result/` files then describe the published bytes, while the digests
+for the per-run copies still describe the run output. All digests are checked before
 any repository writes. Summary schema 1 or 2 is required. Rows must match declared
 identities exactly with no duplicates; `ok` rows have finite nonnegative medians
 and the existing runner/formatter verification result. This does not add a
