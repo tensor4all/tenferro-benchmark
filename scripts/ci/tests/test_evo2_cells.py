@@ -178,13 +178,12 @@ def worker_cells() -> list[list[str]]:
 
 # Shared plumbing, not followed: it defines the writer, merges per-thread files a
 # producer already wrote, or renders pages (publish_run.sh reaches every suite's
-# renderer, and a raw-only cell renders nothing).
-CASE_STATUS_PLUMBING = {"case_status.py", "finalize_run.py", "publish_run.sh"}
-CASE_STATUS_WRITE = re.compile(
-    r"write_case_status\("                        # the shared writer
-    r"|case_status[\w{}]*\.json\W*\.write_text\("  # a Python write without it
-    r"|>\s*\S*case_status\S*\.json"                # a shell redirection
-)
+# renderer, and a raw-only cell renders nothing), or only reads finished runs
+# (route_coverage.py).
+CASE_STATUS_PLUMBING = {"case_status.py", "finalize_run.py", "publish_run.sh", "route_coverage.py"}
+# Any mention counts, not only known write spellings (open(), a path variable,
+# a redirection), so an unforeseen one fails the comparison instead of passing.
+CASE_STATUS_USE = re.compile(r"write_case_status\(|case_status[\w{}$]*\.json")
 
 
 def code_of(path: Path) -> str:
@@ -231,7 +230,7 @@ def suite_runners() -> dict[str, str]:
 
 
 def writes_case_status(runner: str, other_runners: set[str]) -> bool:
-    """Whether the runner, or a script it invokes, writes case_status.json.
+    """Whether the runner, or a script it invokes, names case_status.json.
 
     Shell scripts are followed; Python sources are read but their imports are
     not (report helpers import GPU writers that no CPU collection runs), so a
@@ -247,7 +246,7 @@ def writes_case_status(runner: str, other_runners: set[str]) -> bool:
             continue
         seen.add(name)
         code = code_of(path)
-        if CASE_STATUS_WRITE.search(code):
+        if CASE_STATUS_USE.search(code):
             return True
         if path.suffix == ".sh":
             referenced = set(re.findall(r"\b\w+\.(?:sh|py)\b", code))
@@ -264,6 +263,15 @@ def case_status_suites() -> set[str]:
 
 
 class CaseStatusContractTest(unittest.TestCase):
+    def test_no_rust_source_names_case_status(self):
+        # The scan reads scripts/ only; a Rust producer would be invisible to it.
+        sources = list((ROOT / "src").rglob("*.rs"))
+        self.assertTrue(sources)
+        self.assertEqual(
+            [str(path) for path in sources if "case_status" in code_of(path)], [],
+            "teach writes_case_status() to scan Rust before a binary writes case_status.json",
+        )
+
     def test_validator_requires_case_status_exactly_for_the_real_producers(self):
         script = (
             f'EVO2_SBATCH_SOURCE_ONLY=1 source "{WORKER}"\n'
