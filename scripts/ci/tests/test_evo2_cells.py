@@ -1353,6 +1353,8 @@ sleep 0.01
 """
         if suite_name == "einsum":
             body += 'printf \'arm\\n\' > "$run_dir/julia_omeinsum_t1_$(date +%Y%m%d_%H%M%S).log"\n'
+        if suite_name in ("perf_issues", "small_work", "session_matrix"):
+            body += 'printf \'{"complete": true}\\n\' > "$run_dir/case_status.json"\n'
         path = self.repo / "scripts" / name
         path.write_text(body, encoding="utf-8")
         path.chmod(0o755)
@@ -1614,6 +1616,83 @@ sleep 0.01
         self.assertEqual((new_run / "run.yaml").read_text(encoding="utf-8"),
                          "suite: cpu/overhead_smoke\n")
         self.assertEqual((new_run / "samples.jsonl").read_text(encoding="utf-8"), "{}\n")
+
+    def test_case_status_is_required_only_for_suites_that_write_it(self):
+        bench_ram = self.tmp / "bench-ram"
+        bench_ram.mkdir()
+
+        # Suites that do not write case_status.json must succeed without it.
+        for job_id, cell, partition in (
+            ("9101", "einsum-t1", "bench"),
+            ("9102", "public_api", "bench"),
+            ("9103", "fft", "perf"),
+            ("9104", "overhead_smoke", "perf"),
+        ):
+            result = self.run_worker(
+                "--cell", cell,
+                extra_env={
+                    "EVO2_BENCH_RAM_ROOT": str(bench_ram),
+                    "SLURM_JOB_ID": job_id,
+                    "SLURM_JOB_PARTITION": partition,
+                },
+            )
+            self.assertEqual(result.returncode, 0, f"{cell}: {result.stdout}{result.stderr}")
+            runs = (self.worker_run_dir / f"cells/{cell}.runs").read_text(
+                encoding="utf-8").splitlines()
+            self.assertEqual(len(runs), 1)
+            self.assertFalse((Path(runs[0]) / "case_status.json").exists())
+
+        # Suites that write case_status.json succeed with it and fail closed without it.
+        for job_id, cell, runner_name, partition in (
+            ("9105", "small_work", "run_small_work.sh", "perf"),
+            ("9106", "session_matrix", "run_cpu_session.sh", "perf"),
+            ("9107", "perf_issues", "run_perf_issues.sh", "bench"),
+        ):
+            ok = self.run_worker(
+                "--cell", cell,
+                extra_env={
+                    "EVO2_BENCH_RAM_ROOT": str(bench_ram),
+                    "SLURM_JOB_ID": job_id,
+                    "SLURM_JOB_PARTITION": partition,
+                },
+            )
+            self.assertEqual(ok.returncode, 0, f"{cell}: {ok.stdout}{ok.stderr}")
+
+            runner = self.repo / "scripts" / runner_name
+            runner.write_text(
+                runner.read_text(encoding="utf-8").replace(
+                    'printf \'{"complete": true}\\n\' > "$run_dir/case_status.json"\n',
+                    "",
+                ),
+                encoding="utf-8",
+            )
+            runs_file = self.worker_run_dir / f"cells/{cell}.runs"
+            runs_file.unlink()
+            missing = self.run_worker(
+                "--cell", cell,
+                extra_env={
+                    "EVO2_BENCH_RAM_ROOT": str(bench_ram),
+                    "SLURM_JOB_ID": f"{job_id}b",
+                    "SLURM_JOB_PARTITION": partition,
+                },
+            )
+            self.assertEqual(missing.returncode, 2, f"{cell}: {missing.stdout}{missing.stderr}")
+            self.assertIn("missing case_status.json", missing.stderr)
+            self.assertFalse(runs_file.exists())
+
+    def test_recorded_run_requires_non_empty_run_yaml(self):
+        runner = self.repo / "scripts/run_overhead_smoke.sh"
+        runner.write_text(
+            runner.read_text(encoding="utf-8").replace(
+                'printf \'suite: cpu/overhead_smoke\\n\' > "$run_dir/run.yaml"\n',
+                "",
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_worker("--cell", "overhead_smoke")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("missing run.yaml", result.stderr)
+        self.assertFalse((self.worker_run_dir / "cells/overhead_smoke.runs").exists())
 
     def path_without_julia(self) -> str:
         """A PATH with the shell's coreutils but no julia anywhere on it.
