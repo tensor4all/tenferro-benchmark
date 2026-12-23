@@ -414,6 +414,37 @@ filter_cell_runs() {   # <profile> <suite>... ; stdin: run directories
     return 0
 }
 
+suite_requires_case_status() {   # <run dir> -> 0 writes case_status.json, 1 does not, 2 unknown
+    # The producers come from the runner sources of the checkout being collected
+    # (cwd), by the same scan the tests run; no suite is named here.
+    local suite_dir="${1%/*}" producers
+    producers="$(python3 -I scripts/evo2/case_status_producers.py)" || return 2
+    grep -qxF -- "cpu/${suite_dir##*/}" <<< "$producers"
+}
+
+validate_recorded_run() {   # <run dir> -> 0 when required finalized metadata is present
+    local run="$1"
+    if [[ ! -s "$run/run.yaml" ]]; then
+        echo "ERROR: incomplete run (missing run.yaml): $run" >&2
+        return 2
+    fi
+    local producer_rc=0
+    suite_requires_case_status "$run" || producer_rc=$?
+    if (( producer_rc > 1 )); then
+        echo "ERROR: cannot tell whether this suite writes case_status.json: $run" >&2
+        return 2
+    fi
+    if (( producer_rc == 0 )) && [[ ! -s "$run/case_status.json" ]]; then
+        echo "ERROR: incomplete run (missing case_status.json): $run" >&2
+        return 2
+    fi
+    if [[ "$run" == */cpu/einsum/* ]] && ! compgen -G "$run/julia_omeinsum_t*.log" >/dev/null; then
+        echo "ERROR: $run has no omeinsum-jl arm" >&2
+        return 1
+    fi
+    return 0
+}
+
 run_perf_issues_checked() {   # <run-dir marker> [thread counts...]
     local marker="$1"
     shift
@@ -842,11 +873,10 @@ main() {
 
     local run
     for run in "${runs[@]}"; do
+        validate_recorded_run "$run" || exit $?
+    done
+    for run in "${runs[@]}"; do
         echo "recorded_run: $run"
-        if [[ "$run" == */cpu/einsum/* ]] && ! compgen -G "$run/julia_omeinsum_t*.log" >/dev/null; then
-            echo "ERROR: $run has no omeinsum-jl arm" >&2
-            exit 1
-        fi
     done
 
     if [[ -n "$cell" && -n "${EVO2_RUN_DIR:-}" ]]; then
