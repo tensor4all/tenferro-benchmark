@@ -1,0 +1,13 @@
+revision=f35823018ac1c3216434e7cdf57587285fe3a0e8 threads=1 side=fix cpus=0 job=1557 partition=perf
+host=EVO-X2 nproc=16 nproc_all=16 start=2026-12-23T05:41:19+00:00
+harness=f72fe8d23e79e09b948e17b1693c219abd94229d
+baseline_harness=c55c2056b25d43978f6ffd4baa3ae4d8587d76ce
+cargo_lock_sha256=f7d9b6b013e40f672c93a5f5c1667cab43072328ec3ee2fc7d36476592cb47a3
+harness_pin=4a9a7fdca885c1717fdf5a7c7c6246920e796dcd (not used: revision checked out explicitly)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+rustc_commit_hash=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+loadavg_start=5.63 3.76 2.38 2/463 1529550
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+wall_s=1322 end=2026-12-23T06:03:24+00:00
