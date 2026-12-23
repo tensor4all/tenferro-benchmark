@@ -125,6 +125,7 @@ NON_PRODUCERS = {
 
 SCRIPT_NAME = re.compile(r"[\w./-]*\w\.(?:sh|py|jl)\b")
 SHELL_IMPORT = re.compile(r"^\s*(?:from\s+([\w.]+)\s+import\b|import\s+([\w., ]+))", re.M)
+SHELL_MODULE = re.compile(r"(?<!\S)-m[ \t]+[\"']?([A-Za-z_][\w.]*)")
 
 
 class ScanError(Exception):
@@ -237,6 +238,10 @@ def references(path: Path) -> list[str]:
             for module in (source or plain).split(","):
                 if module.strip():
                     names.append(module.split()[0].replace(".", "/") + ".py")
+        # `python -m module` names no file; resolve() drops the ones not in the repo.
+        for module in SHELL_MODULE.findall(code):
+            stem = module.replace(".", "/")
+            names += [f"{stem}.py", f"{stem}/__main__.py"]
     return names
 
 

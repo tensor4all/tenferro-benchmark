@@ -257,6 +257,11 @@ class CaseStatusScanFailsClosedTest(unittest.TestCase):
         self.append("scripts/run_cpu_fft.sh", '\npython3 "$SCRIPT_DIR/sneaky_status.py"\n')
         self.assert_scan_refuses("scripts/sneaky_status.py")
 
+    def test_an_unknown_module_run_with_dash_m_is_refused(self):
+        self.append("scripts/sneaky_status.py", self.OBFUSCATED)
+        self.append("scripts/run_cpu_fft.sh", "\npython3 -m sneaky_status\n")
+        self.assert_scan_refuses("scripts/sneaky_status.py")
+
     def test_a_new_step_behind_a_cut_edge_file_is_still_followed(self):
         self.append("scripts/sneaky_status.py", self.OBFUSCATED)
         self.append("scripts/publish_run.sh", '\npython3 "$SCRIPT_DIR/sneaky_status.py"\n')
