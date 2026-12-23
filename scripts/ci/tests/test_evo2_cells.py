@@ -172,6 +172,123 @@ def worker_cells() -> list[list[str]]:
     return rows
 
 
+# The case_status.json producers are derived from the runner sources, never
+# listed here: run_cell() says which runner each cell group starts, and the
+# sources that runner invokes say whether it writes the file.
+
+# Shared plumbing, not followed: it defines the writer, merges per-thread files a
+# producer already wrote, or renders pages (publish_run.sh reaches every suite's
+# renderer, and a raw-only cell renders nothing).
+CASE_STATUS_PLUMBING = {"case_status.py", "finalize_run.py", "publish_run.sh"}
+CASE_STATUS_WRITE = re.compile(
+    r"write_case_status\("                        # the shared writer
+    r"|case_status[\w{}]*\.json\W*\.write_text\("  # a Python write without it
+    r"|>\s*\S*case_status\S*\.json"                # a shell redirection
+)
+
+
+def code_of(path: Path) -> str:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return "\n".join(line for line in lines if not line.lstrip().startswith("#"))
+
+
+def cell_runners() -> dict[str, str]:
+    """Suite -> runner script, by executing run_cell() against stub runners."""
+    with tempfile.TemporaryDirectory() as tmp:
+        stubs = Path(tmp) / "scripts"
+        stubs.mkdir()
+        for real in (ROOT / "scripts").glob("run_*.sh"):
+            write_executable(stubs / real.name, f"#!/usr/bin/env bash\necho {real.name}\n")
+        script = (
+            "set -euo pipefail\n"
+            f'EVO2_SBATCH_SOURCE_ONLY=1 source "{WORKER}"\n'
+            'latency_run=unused\n'
+            'run_cell cell "$1" unused 1\n'
+        )
+        runners = {}
+        for _cell, group, _threads, suites, _budget in worker_cells():
+            result = subprocess.run(
+                ["bash", "-c", script, "runner", group],
+                cwd=tmp, env={"PATH": "/usr/bin:/bin", "HOME": tmp},
+                capture_output=True, text=True,
+            )
+            assert result.returncode == 0, result.stderr
+            for suite in suites.split(","):
+                runners[suite] = result.stdout.strip()
+    return runners
+
+
+def suite_runners() -> dict[str, str]:
+    """cell_runners() plus the suites only a mode argument reaches."""
+    runners = cell_runners()
+    for name in set(re.findall(r"\./scripts/(run_\w+\.sh)", code_of(WORKER))) - set(runners.values()):
+        declared = re.search(r'^SUITE_ID="(cpu/\w+)"', code_of(ROOT / "scripts" / name), re.M)
+        if declared:
+            runners[declared.group(1)] = name
+        else:
+            assert name == "run_cpu_followup.sh", f"{name}: cannot tell which suite it records"
+    return runners
+
+
+def writes_case_status(runner: str, other_runners: set[str]) -> bool:
+    """Whether the runner, or a script it invokes, writes case_status.json.
+
+    Shell scripts are followed; Python sources are read but their imports are
+    not (report helpers import GPU writers that no CPU collection runs), so a
+    collector has to call the writer in the script its runner invokes.
+    Other suites' runners are not followed: run_all.sh can start them, but the
+    worker switches those follow-ups off and runs each one on its own.
+    """
+    pending, seen = [runner], set()
+    while pending:
+        name = pending.pop()
+        path = ROOT / "scripts" / name
+        if name in seen or name in CASE_STATUS_PLUMBING or not path.is_file():
+            continue
+        seen.add(name)
+        code = code_of(path)
+        if CASE_STATUS_WRITE.search(code):
+            return True
+        if path.suffix == ".sh":
+            referenced = set(re.findall(r"\b\w+\.(?:sh|py)\b", code))
+            pending.extend(referenced - (other_runners - {runner}))
+    return False
+
+
+def case_status_suites() -> set[str]:
+    runners = suite_runners()
+    return {
+        suite for suite, runner in runners.items()
+        if writes_case_status(runner, set(runners.values()))
+    }
+
+
+class CaseStatusContractTest(unittest.TestCase):
+    def test_validator_requires_case_status_exactly_for_the_real_producers(self):
+        script = (
+            f'EVO2_SBATCH_SOURCE_ONLY=1 source "{WORKER}"\n'
+            'suite_requires_case_status "$1"\n'
+        )
+        required = set()
+        suites = suite_runners()
+        for suite in suites:
+            result = subprocess.run(
+                ["bash", "-c", script, "validator", f"/results/profile/{suite}/run"],
+                env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"},
+                capture_output=True, text=True,
+            )
+            self.assertIn(result.returncode, (0, 1), result.stderr)
+            if result.returncode == 0:
+                required.add(suite)
+        produced = case_status_suites()
+        self.assertTrue(WEEKLY_SUITES <= set(suites), sorted(suites))
+        self.assertTrue(produced, "no producer found: the source scan is broken")
+        self.assertEqual(
+            required, produced,
+            "suite_requires_case_status in scripts/evo2/run.sbatch disagrees with the runner sources",
+        )
+
+
 class CellTableTest(unittest.TestCase):
     def test_worker_lists_the_cell_table_outside_slurm(self):
         rows = worker_cells()
@@ -1353,7 +1470,7 @@ sleep 0.01
 """
         if suite_name == "einsum":
             body += 'printf \'arm\\n\' > "$run_dir/julia_omeinsum_t1_$(date +%Y%m%d_%H%M%S).log"\n'
-        if suite_name in ("perf_issues", "small_work", "session_matrix"):
+        if suite in case_status_suites():
             body += 'printf \'{"complete": true}\\n\' > "$run_dir/case_status.json"\n'
         path = self.repo / "scripts" / name
         path.write_text(body, encoding="utf-8")
@@ -1621,18 +1738,18 @@ sleep 0.01
         bench_ram = self.tmp / "bench-ram"
         bench_ram.mkdir()
 
+        producers = case_status_suites()
+        cells = {row[0]: (row[3], "perf" if int(row[4]) <= 30 else "bench") for row in worker_cells()}
+
         # Suites that do not write case_status.json must succeed without it.
-        for job_id, cell, partition in (
-            ("9101", "einsum-t1", "bench"),
-            ("9102", "public_api", "bench"),
-            ("9103", "fft", "perf"),
-            ("9104", "overhead_smoke", "perf"),
-        ):
+        for job_id, (cell, (suite, partition)) in enumerate(cells.items(), 9101):
+            if suite in producers:
+                continue
             result = self.run_worker(
                 "--cell", cell,
                 extra_env={
                     "EVO2_BENCH_RAM_ROOT": str(bench_ram),
-                    "SLURM_JOB_ID": job_id,
+                    "SLURM_JOB_ID": str(job_id),
                     "SLURM_JOB_PARTITION": partition,
                 },
             )
@@ -1643,16 +1760,16 @@ sleep 0.01
             self.assertFalse((Path(runs[0]) / "case_status.json").exists())
 
         # Suites that write case_status.json succeed with it and fail closed without it.
-        for job_id, cell, runner_name, partition in (
-            ("9105", "small_work", "run_small_work.sh", "perf"),
-            ("9106", "session_matrix", "run_cpu_session.sh", "perf"),
-            ("9107", "perf_issues", "run_perf_issues.sh", "bench"),
-        ):
+        runners = suite_runners()
+        for job_id, (cell, (suite, partition)) in enumerate(cells.items(), 9201):
+            if suite not in producers:
+                continue
+            runner_name = runners[suite]
             ok = self.run_worker(
                 "--cell", cell,
                 extra_env={
                     "EVO2_BENCH_RAM_ROOT": str(bench_ram),
-                    "SLURM_JOB_ID": job_id,
+                    "SLURM_JOB_ID": str(job_id),
                     "SLURM_JOB_PARTITION": partition,
                 },
             )
