@@ -262,6 +262,32 @@ class CaseStatusScanFailsClosedTest(unittest.TestCase):
         self.append("scripts/run_cpu_fft.sh", "\npython3 -m sneaky_status\n")
         self.assert_scan_refuses("scripts/sneaky_status.py")
 
+    def refuse_from_python(self, name: str, source: str, message: str) -> None:
+        path = self.checkout / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(self.OBFUSCATED, encoding="utf-8")
+        self.append("scripts/benchmark_cpu_fft_python.py", source)
+        self.assert_scan_refuses(message)
+
+    def test_an_unknown_package_is_followed_into_its_init(self):
+        self.refuse_from_python(
+            "scripts/sneaky/__init__.py", "\nimport sneaky\n", "scripts/sneaky/__init__.py")
+
+    def test_an_import_from_an_unlisted_sys_path_directory_is_refused(self):
+        self.refuse_from_python("tools/sneaky_status.py", "\nimport sneaky_status\n", "sneaky_status")
+
+    def test_a_dash_m_list_in_a_python_subprocess_is_followed(self):
+        self.refuse_from_python(
+            "scripts/sneaky_status.py",
+            '\nimport subprocess\nsubprocess.run(["python3", "-m", "sneaky_status"])\n',
+            "scripts/sneaky_status.py")
+
+    def test_an_invoked_script_without_a_suffix_is_followed(self):
+        path = self.checkout / "scripts/sneaky_status"
+        path.write_text("#!/usr/bin/env python3\n" + self.OBFUSCATED, encoding="utf-8")
+        self.append("scripts/run_cpu_fft.sh", '\n"$SCRIPT_DIR/sneaky_status"\n')
+        self.assert_scan_refuses("scripts/sneaky_status")
+
     def test_a_new_step_behind_a_cut_edge_file_is_still_followed(self):
         self.append("scripts/sneaky_status.py", self.OBFUSCATED)
         self.append("scripts/publish_run.sh", '\npython3 "$SCRIPT_DIR/sneaky_status.py"\n')
