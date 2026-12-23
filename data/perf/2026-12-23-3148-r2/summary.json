@@ -53,7 +53,7 @@
       "slope_max_us": 0.832455105251736,
       "n10_ns_chain": 8153.68896484375,
       "n100_ns_chain": 82056.3203125,
-      "perf_samples": 18554,
+      "perf_samples": 18946,
       "mhz": {
         "scaling_min_khz": 2000000,
         "threshold_khz": 2850000,
@@ -135,7 +135,7 @@
       "slope_max_us": 1.355313454861111,
       "n10_ns_chain": 12809.3828125,
       "n100_ns_chain": 129473.3046875,
-      "perf_samples": 14328,
+      "perf_samples": 14855,
       "mhz": {
         "scaling_min_khz": 2000000,
         "threshold_khz": 2850000,
@@ -217,7 +217,7 @@
       "slope_max_us": 1.8269096571180554,
       "n10_ns_chain": 18529.662109375,
       "n100_ns_chain": 182799.03125,
-      "perf_samples": 25706,
+      "perf_samples": 25776,
       "mhz": {
         "scaling_min_khz": 2000000,
         "threshold_khz": 2850000,
@@ -299,7 +299,7 @@
       "slope_max_us": 4.820373177083334,
       "n10_ns_chain": 60852.74609375,
       "n100_ns_chain": 493068.34375,
-      "perf_samples": 20070,
+      "perf_samples": 22628,
       "mhz": {
         "scaling_min_khz": 2000000,
         "threshold_khz": 2850000,

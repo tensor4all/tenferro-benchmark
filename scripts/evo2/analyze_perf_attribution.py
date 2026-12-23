@@ -2,7 +2,7 @@
 """Summarize evo2 perf attribution cells (tenferro-rs#3148).
 
 Reads $EVO2_PERF_ROOT/cells/<cell>/{meta.txt,measure_*.json,perf_symbol_srcline.txt,
-power_before.txt,power_after.txt,mhz_summary.json} written by
+perf_pid.txt,power_before.txt,power_after.txt,mhz_summary.json} written by
 scripts/evo2/perf_attribution.sbatch and writes:
   - attribution-tables.md: measurement table, top symbols, gap decompositions
   - summary.json: the same numbers in machine-readable form
@@ -85,8 +85,25 @@ class Kallsyms:
 KERNEL_RE = re.compile(r"^\[k\]\s+0x([0-9a-fA-F]+)$")
 
 
+def pid_total_samples(path: Path) -> int:
+    """Sum the sample column of `perf report --sort pid` over every PID/TID row.
+
+    This is the full sample count of the recording. The symbol/srcline report
+    drops rows below its percent limit, and a multi-threaded cell has no single
+    100.00% PID row.
+    """
+    if not path.exists():
+        return 0
+    total = 0
+    for line in path.read_text(errors="replace").splitlines():
+        cols = line.split()
+        if len(cols) >= 3 and cols[0].endswith("%") and cols[1].isdigit():
+            total += int(cols[1])
+    return total
+
+
 def normalize_path(path: str) -> str:
-    path = re.sub(r"^/home/[^/]+/\.cargo/registry/src/[^/]+/", "cargo/", path)
+    path = re.sub(r"^(?:/home/[^/]+|<home>)/\.cargo/registry/src/[^/]+/", "cargo/", path)
     path = re.sub(r"^/rustc/[0-9a-f]+/", "rustc/", path)
     return path
 
@@ -161,15 +178,9 @@ def load_cell(root: Path, cell: str, kallsyms: Kallsyms) -> dict:
     else:
         slope_us = slope_min = slope_max = float("nan")
     by_symbol, by_srcline = parse_perf_report(cdir / "perf_symbol_srcline.txt", kallsyms)
-    total = 0
-    sp = cdir / "perf_samples.txt"
-    if sp.exists():
-        try:
-            total = int(sp.read_text().strip())
-        except ValueError:
-            total = 0
+    total = pid_total_samples(cdir / "perf_pid.txt")
     if total <= 0:
-        total = sum(v["samples"] for v in by_symbol.values())
+        raise SystemExit(f"{cell}: no sample rows in {cdir / 'perf_pid.txt'}")
     mhz = {}
     mp = cdir / "mhz_summary.json"
     if mp.exists():
@@ -245,8 +256,8 @@ def gap_tables(a: dict, b: dict, kallsyms: Kallsyms) -> list[str]:
         delta = sa * us_a - sb * us_b
         loc = dominant_line(ea) if ea and (not eb or sa >= sb) else dominant_line(eb)
         func_rows.append((delta, 100 * sa, 100 * sb, sym, loc))
-    positive = sorted([r for r in func_rows if r[0] > 0], key=lambda r: -r[0])
-    negative = sorted([r for r in func_rows if r[0] < 0], key=lambda r: r[0])
+    positive = sorted([r for r in func_rows if r[0] > 0], key=lambda r: (-r[0], r[3]))
+    negative = sorted([r for r in func_rows if r[0] < 0], key=lambda r: (r[0], r[3]))
     lines.append("**By named function** (positive contributors until cumulative ≥80% of the gap; dominant file:line shown):")
     lines.append("")
     lines.append("| delta µs | share A | share B | cum / gap | function | dominant file:line |")
@@ -281,8 +292,8 @@ def gap_tables(a: dict, b: dict, kallsyms: Kallsyms) -> list[str]:
         else:
             fn = dominant_symbol(ea) if ea and (not eb or sa >= sb) else dominant_symbol(eb)
         line_rows.append((delta, 100 * sa, 100 * sb, key, fn))
-    positive_l = sorted([r for r in line_rows if r[0] > 0], key=lambda r: -r[0])
-    negative_l = sorted([r for r in line_rows if r[0] < 0], key=lambda r: r[0])
+    positive_l = sorted([r for r in line_rows if r[0] > 0], key=lambda r: (-r[0], r[3]))
+    negative_l = sorted([r for r in line_rows if r[0] < 0], key=lambda r: (r[0], r[3]))
     lines.append("**By file:line** (positive contributors until cumulative ≥80% of the gap):")
     lines.append("")
     lines.append("| delta µs | share A | share B | cum / gap | file:line | dominant function |")
@@ -372,7 +383,7 @@ def main() -> None:
         lines.append("")
     lines.append("## Gap attribution (function + file:line)")
     lines.append("")
-    lines.append("delta = share_A × µs_A − share_B × µs_B using self-sample shares from `perf_symbol_srcline.txt`; cumulative rows stop at ≥80% of the measured gap.")
+    lines.append("delta = share_A × µs_A − share_B × µs_B using self-sample shares from `perf_symbol_srcline.txt` over the full sample count in `perf_pid.txt`; cumulative rows stop at ≥80% of the measured gap.")
     lines.append("")
     for an, bn in GAPS:
         if an in cells and bn in cells:
