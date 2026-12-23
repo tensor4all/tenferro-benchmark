@@ -172,94 +172,32 @@ def worker_cells() -> list[list[str]]:
     return rows
 
 
-# The case_status.json producers are derived from the runner sources, never
-# listed here: run_cell() says which runner each cell group starts, and the
-# sources that runner invokes say whether it writes the file.
-
-# Shared plumbing, not followed: it defines the writer, merges per-thread files a
-# producer already wrote, or renders pages (publish_run.sh reaches every suite's
-# renderer, and a raw-only cell renders nothing), or only reads finished runs
-# (route_coverage.py).
-CASE_STATUS_PLUMBING = {"case_status.py", "finalize_run.py", "publish_run.sh", "route_coverage.py"}
-# Any mention counts, not only known write spellings (open(), a path variable,
-# a redirection), so an unforeseen one fails the comparison instead of passing.
-CASE_STATUS_USE = re.compile(r"write_case_status\(|case_status[\w{}$]*\.json")
-
-
-def code_of(path: Path) -> str:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return "\n".join(line for line in lines if not line.lstrip().startswith("#"))
-
-
-def cell_runners() -> dict[str, str]:
-    """Suite -> runner script, by executing run_cell() against stub runners."""
-    with tempfile.TemporaryDirectory() as tmp:
-        stubs = Path(tmp) / "scripts"
-        stubs.mkdir()
-        for real in (ROOT / "scripts").glob("run_*.sh"):
-            write_executable(stubs / real.name, f"#!/usr/bin/env bash\necho {real.name}\n")
-        script = (
-            "set -euo pipefail\n"
-            f'EVO2_SBATCH_SOURCE_ONLY=1 source "{WORKER}"\n'
-            'latency_run=unused\n'
-            'run_cell cell "$1" unused 1\n'
-        )
-        runners = {}
-        for _cell, group, _threads, suites, _budget in worker_cells():
-            result = subprocess.run(
-                ["bash", "-c", script, "runner", group],
-                cwd=tmp, env={"PATH": "/usr/bin:/bin", "HOME": tmp},
-                capture_output=True, text=True,
-            )
-            assert result.returncode == 0, result.stderr
-            for suite in suites.split(","):
-                runners[suite] = result.stdout.strip()
-    return runners
+# The case_status.json producers are never listed here: the worker's validator
+# and these tests share the runner-source scan.
+sys.path.insert(0, str(EVO2))
+import case_status_producers as producer_scan  # noqa: E402
 
 
 def suite_runners() -> dict[str, str]:
-    """cell_runners() plus the suites only a mode argument reaches."""
-    runners = cell_runners()
-    for name in set(re.findall(r"\./scripts/(run_\w+\.sh)", code_of(WORKER))) - set(runners.values()):
-        declared = re.search(r'^SUITE_ID="(cpu/\w+)"', code_of(ROOT / "scripts" / name), re.M)
-        if declared:
-            runners[declared.group(1)] = name
-        else:
-            assert name == "run_cpu_followup.sh", f"{name}: cannot tell which suite it records"
-    return runners
-
-
-def writes_case_status(runner: str, other_runners: set[str]) -> bool:
-    """Whether the runner, or a script it invokes, names case_status.json.
-
-    Shell scripts are followed; Python sources are read but their imports are
-    not (report helpers import GPU writers that no CPU collection runs), so a
-    collector has to call the writer in the script its runner invokes.
-    Other suites' runners are not followed: run_all.sh can start them, but the
-    worker switches those follow-ups off and runs each one on its own.
-    """
-    pending, seen = [runner], set()
-    while pending:
-        name = pending.pop()
-        path = ROOT / "scripts" / name
-        if name in seen or name in CASE_STATUS_PLUMBING or not path.is_file():
-            continue
-        seen.add(name)
-        code = code_of(path)
-        if CASE_STATUS_USE.search(code):
-            return True
-        if path.suffix == ".sh":
-            referenced = set(re.findall(r"\b\w+\.(?:sh|py)\b", code))
-            pending.extend(referenced - (other_runners - {runner}))
-    return False
+    return producer_scan.suite_runners(ROOT, WORKER)
 
 
 def case_status_suites() -> set[str]:
-    runners = suite_runners()
-    return {
-        suite for suite, runner in runners.items()
-        if writes_case_status(runner, set(runners.values()))
-    }
+    return producer_scan.producer_suites(ROOT, WORKER)
+
+
+def validator_requires(suite: str, checkout: Path) -> int:
+    """Exit code of suite_requires_case_status run inside a checkout."""
+    script = (
+        f'EVO2_SBATCH_SOURCE_ONLY=1 source "{WORKER}"\n'
+        'suite_requires_case_status "$1"\n'
+    )
+    result = subprocess.run(
+        ["bash", "-c", script, "validator", f"/results/profile/{suite}/run"],
+        cwd=checkout, env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"},
+        capture_output=True, text=True,
+    )
+    return result.returncode
 
 
 class CaseStatusContractTest(unittest.TestCase):
@@ -268,33 +206,75 @@ class CaseStatusContractTest(unittest.TestCase):
         sources = list((ROOT / "src").rglob("*.rs"))
         self.assertTrue(sources)
         self.assertEqual(
-            [str(path) for path in sources if "case_status" in code_of(path)], [],
-            "teach writes_case_status() to scan Rust before a binary writes case_status.json",
+            [str(path) for path in sources if "case_status" in producer_scan.code_of(path)], [],
+            "teach case_status_producers.py to scan Rust before a binary writes case_status.json",
         )
 
     def test_validator_requires_case_status_exactly_for_the_real_producers(self):
-        script = (
-            f'EVO2_SBATCH_SOURCE_ONLY=1 source "{WORKER}"\n'
-            'suite_requires_case_status "$1"\n'
-        )
-        required = set()
         suites = suite_runners()
-        for suite in suites:
-            result = subprocess.run(
-                ["bash", "-c", script, "validator", f"/results/profile/{suite}/run"],
-                env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"},
-                capture_output=True, text=True,
-            )
-            self.assertIn(result.returncode, (0, 1), result.stderr)
-            if result.returncode == 0:
-                required.add(suite)
+        codes = {suite: validator_requires(suite, ROOT) for suite in suites}
+        self.assertLessEqual(set(codes.values()), {0, 1}, codes)
         produced = case_status_suites()
         self.assertTrue(WEEKLY_SUITES <= set(suites), sorted(suites))
         self.assertTrue(produced, "no producer found: the source scan is broken")
-        self.assertEqual(
-            required, produced,
-            "suite_requires_case_status in scripts/evo2/run.sbatch disagrees with the runner sources",
-        )
+        self.assertEqual({suite for suite, code in codes.items() if code == 0}, produced)
+
+
+class CaseStatusScanFailsClosedTest(unittest.TestCase):
+    """A copy of the runner sources with a new producer slipped in."""
+
+    OBFUSCATED = 'from pathlib import Path\nPath("case_" + "status" + ".json").write_text("{}")\n'
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.checkout = Path(tmp.name)
+        for name in ("scripts", "mwe"):
+            shutil.copytree(ROOT / name, self.checkout / name,
+                            ignore=shutil.ignore_patterns("__pycache__"))
+        self.assertNotIn("cpu/fft", self.scan())
+
+    def scan(self) -> set[str]:
+        return producer_scan.producer_suites(self.checkout, self.checkout / "scripts/evo2/run.sbatch")
+
+    def append(self, name: str, text: str) -> None:
+        with (self.checkout / name).open("a", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def assert_scan_refuses(self, message: str) -> None:
+        with self.assertRaisesRegex(producer_scan.ScanError, message):
+            self.scan()
+        # The worker must not read a failed scan as "not a producer".
+        self.assertEqual(validator_requires("cpu/fft", self.checkout), 2)
+
+    def test_an_unknown_imported_module_is_refused(self):
+        self.append("scripts/sneaky_status.py", self.OBFUSCATED)
+        self.append("scripts/benchmark_cpu_fft_python.py", "\nimport sneaky_status\n")
+        self.assert_scan_refuses("scripts/sneaky_status.py")
+
+    def test_an_unknown_invoked_script_is_refused(self):
+        self.append("scripts/sneaky_status.py", self.OBFUSCATED)
+        self.append("scripts/run_cpu_fft.sh", '\npython3 "$SCRIPT_DIR/sneaky_status.py"\n')
+        self.assert_scan_refuses("scripts/sneaky_status.py")
+
+    def test_a_new_step_behind_a_cut_edge_file_is_still_followed(self):
+        self.append("scripts/sneaky_status.py", self.OBFUSCATED)
+        self.append("scripts/publish_run.sh", '\npython3 "$SCRIPT_DIR/sneaky_status.py"\n')
+        self.assert_scan_refuses("scripts/sneaky_status.py")
+
+    def test_a_dynamic_import_is_refused(self):
+        self.append("scripts/benchmark_cpu_fft_python.py", "\n__import__(chr(120))\n")
+        self.assert_scan_refuses("dynamic import")
+
+    def test_a_listed_non_producer_that_starts_writing_is_refused(self):
+        self.append("scripts/benchmark_cpu_fft_python.py", "\nwrite = cs.write_case_status\n")
+        self.assert_scan_refuses("listed as a non-producer")
+
+    def test_a_new_visible_producer_reaches_the_validator(self):
+        self.append("scripts/new_status.py", 'NAME = "case_status.json"\n')
+        self.append("scripts/benchmark_cpu_fft_python.py", "\nimport new_status\n")
+        self.assertIn("cpu/fft", self.scan())
+        self.assertEqual(validator_requires("cpu/fft", self.checkout), 0)
 
 
 class CellTableTest(unittest.TestCase):
@@ -1381,6 +1361,9 @@ def make_fake_sysfs(root: Path, *, cpus: int = 4) -> Path:
     return sysfs
 
 
+FAKE_STATUS_WRITE = 'printf \'{"complete": true}\\n\' > "$run_dir/case""_status.json"\n'
+
+
 class WorkerCellModeTest(FakeClusterTest):
     """Runs the worker inside a fake checkout with fake tools on PATH."""
 
@@ -1388,7 +1371,10 @@ class WorkerCellModeTest(FakeClusterTest):
         super().setUp()
         self.repo = self.tmp / "repo"
         (self.repo / "pins").mkdir(parents=True)
-        (self.repo / "scripts").mkdir()
+        # The validator scans the checkout it collects in.
+        (self.repo / "scripts/evo2").mkdir(parents=True)
+        for name in ("run.sbatch", "case_status_producers.py"):
+            shutil.copy(EVO2 / name, self.repo / "scripts/evo2" / name)
         (self.repo / "data/results/evo2-zen5-16c/cpu").mkdir(parents=True)
         (self.repo / "Cargo.toml").write_text("[package]\nname = \"fake\"\n", encoding="utf-8")
         (self.repo / "pins/tenferro-rs.rev").write_text(
@@ -1479,7 +1465,12 @@ sleep 0.01
         if suite_name == "einsum":
             body += 'printf \'arm\\n\' > "$run_dir/julia_omeinsum_t1_$(date +%Y%m%d_%H%M%S).log"\n'
         if suite in case_status_suites():
-            body += 'printf \'{"complete": true}\\n\' > "$run_dir/case_status.json"\n'
+            # The scan sees the fake collector; the runner's own write is
+            # spelled so that only running it produces the file.
+            collector = f"collect_{suite_name}.py"
+            (self.repo / "scripts" / collector).write_text(
+                'STATUS = "case_status.json"\n', encoding="utf-8")
+            body += f": scripts/{collector}\n" + FAKE_STATUS_WRITE
         path = self.repo / "scripts" / name
         path.write_text(body, encoding="utf-8")
         path.chmod(0o755)
@@ -1786,7 +1777,7 @@ sleep 0.01
             runner = self.repo / "scripts" / runner_name
             runner.write_text(
                 runner.read_text(encoding="utf-8").replace(
-                    'printf \'{"complete": true}\\n\' > "$run_dir/case_status.json"\n',
+                    FAKE_STATUS_WRITE,
                     "",
                 ),
                 encoding="utf-8",

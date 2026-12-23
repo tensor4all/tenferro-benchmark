@@ -414,19 +414,12 @@ filter_cell_runs() {   # <profile> <suite>... ; stdin: run directories
     return 0
 }
 
-suite_requires_case_status() {   # <run dir> -> 0 when this suite writes case_status.json
-    # Only the manifest-driven suites that invoke scripts/case_status.py write
-    # case_status_t*.json (merged into case_status.json by finalize_run.py).
-    # Suites such as cpu/einsum, cpu/public_api, cpu/fft, cpu/overhead_smoke,
-    # cpu/latency and cpu/permutation do not emit case_status.json.
-    case "$1" in
-        */cpu/perf_issues/*|*/cpu/small_work/*|*/cpu/session_matrix/*)
-            return 0
-            ;;
-        *)
-            return 1
-            ;;
-    esac
+suite_requires_case_status() {   # <run dir> -> 0 writes case_status.json, 1 does not, 2 unknown
+    # The producers come from the runner sources of the checkout being collected
+    # (cwd), by the same scan the tests run; no suite is named here.
+    local suite_dir="${1%/*}" producers
+    producers="$(python3 -I scripts/evo2/case_status_producers.py)" || return 2
+    grep -qxF -- "cpu/${suite_dir##*/}" <<< "$producers"
 }
 
 validate_recorded_run() {   # <run dir> -> 0 when required finalized metadata is present
@@ -435,7 +428,13 @@ validate_recorded_run() {   # <run dir> -> 0 when required finalized metadata is
         echo "ERROR: incomplete run (missing run.yaml): $run" >&2
         return 2
     fi
-    if suite_requires_case_status "$run" && [[ ! -s "$run/case_status.json" ]]; then
+    local producer_rc=0
+    suite_requires_case_status "$run" || producer_rc=$?
+    if (( producer_rc > 1 )); then
+        echo "ERROR: cannot tell whether this suite writes case_status.json: $run" >&2
+        return 2
+    fi
+    if (( producer_rc == 0 )) && [[ ! -s "$run/case_status.json" ]]; then
         echo "ERROR: incomplete run (missing case_status.json): $run" >&2
         return 2
     fi
