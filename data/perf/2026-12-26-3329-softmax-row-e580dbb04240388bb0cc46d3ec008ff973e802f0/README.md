@@ -4,10 +4,22 @@
 - **Measured `before` revision (40-hex):** `84c6c3f9b27df9f04fc7b173631d27d0ede8eca4` (pre-`#3327` `main` baseline, contained in `main`).
 - **Harness revision (40-hex):** `36a0c7ee6d0ec4a35e9de6a8b234db5ddd0763bc`.
 - **Host / environment:** `EVO-X2` (`evo2`, AMD Ryzen AI MAX+ 395, Zen 5 / AVX-512), `nproc=16`, `nproc --all=16` (16 logical CPUs, SMT off), Slurm `partition=perf` (`--exclusive`, `afterany` chain, each job `<= 30 min`), `boost=0` (per-cpu, 16 CPUs; `whole_host=0`), `scaling_max_freq=3000000`, `governor=performance`, `timing_policy_version=2`, `rustc 1.100.1 (20ddd0171 2026-11-25)` (`commit-hash=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`, LLVM 23.1.5), `cargo 1.100.1 (3acc79c0c 2026-11-05)`.
-- **Benchmark:** `crates/tenferro-ad/benches/softmax_row.rs` (`bench_sha256=560a55adca168e28b81e270dd06ce7fa66fa7bf4f8f9cedd0a2a967aca6aa381`), verified byte-for-byte identical (`cmp`) between `after` and `before` checkouts.
+- **Benchmark:** `crates/tenferro-ad/benches/softmax_row.rs` (`bench_sha256=560a55adca168e28b81e270dd06ce7fa66fa7bf4f8f9cedd0a2a967aca6aa381`), verified byte-for-byte identical (`cmp`) between `after` and `before` checkouts. Because `before` (`84c6c3f9b27df9f04fc7b173631d27d0ede8eca4`) has no `softmax_row` bench, `setup.sh` copies the bench file from `after` and appends a `[[bench]]` entry to `crates/tenferro-ad/Cargo.toml`.
 - **Raw Criterion output:** retained under `~/work/p284.4-tf3329/` on `evo2`; only the per-cell summaries, metadata, and aggregated tables below are committed.
 
 ## Summary & Verdicts
+
+### `#3329` Acceptance-Item Status
+
+`tensor4all/tenferro-rs#3329` acceptance item **3b is NOT met**, so **`#3329` stays open** for investigating the cause of the 1T `softmax/f64/1024x1024/axis1` regression and fixing it.
+
+| `#3329` item | status | evidence |
+| --- | --- | --- |
+| 1. Re-measure the 4 cases in alternating rounds; record and drop if not reproduced | **met** | All 4 original cases fail to repeat (`0/4` rounds `> 1.05`, jobs `4029`–`4044`) and remain **DROPPED**. |
+| 2. Identify the cause of any remaining case before changing code | **not met** | None of the original 4 cases remain, but the 1T `axis1` regression below is uninvestigated with no isolating measurement. |
+| 3a. Full 96-cell 1T/8T before/after grid | **met** | Recorded all 96 paired cases at 1T (jobs `4046`/`4045`, geomean `0.4887`) and 8T (jobs `4048`/`4047`, geomean `0.2838`). |
+| 3b. No case faster at issue head (`f35823018`) becomes slower than old `main` (`84c6c3f9b`) | **not met** | Two 1T `softmax/f64/1024x1024/axis1` cases flipped from faster to slower: `traced_forward` `0.9792` → `1.2073` (`1,591,027` → `1,937,349 ns`) and `eager_forward` `0.8031` → `1.0165` (`1,479,456` → `1,943,960 ns`). |
+| 3c. Fix PR | **not met** | Measurement-only PR; any code fix depends on isolating and resolving the 1T `axis1` regression. |
 
 ### 1. Alternating Focus Rounds for tenferro-rs#3329 (4 ABBA rounds, jobs 4029–4044)
 
@@ -27,12 +39,14 @@ All four cases listed in `tenferro-rs#3329` (`1024x1024`, unmasked, forward) wer
 | `e580dbb04240388bb0cc46d3ec008ff973e802f0` | `84c6c3f9b27df9f04fc7b173631d27d0ede8eca4` | 8 | `log_softmax/f32/1024x1024/axis1/eager_forward` | 4 | 287790.5 (4317.5) | 227856.2 (8394.1) | 0.7966 [0.7831 – 0.8144] (0.0313) | 0/4 | **DROPPED** | EVO-X2 | 16 | 2964.2 / 2967.3 | 4038,4039,4042,4043 / 4037,4040,4041,4044 |
 | `e580dbb04240388bb0cc46d3ec008ff973e802f0` | `84c6c3f9b27df9f04fc7b173631d27d0ede8eca4` | 8 | `log_softmax/f32/1024x1024/axis1/traced_forward` | 4 | 310225.7 (3940.9) | 233961.2 (8974.1) | 0.7542 [0.7386 – 0.7771] (0.0386) | 0/4 | **DROPPED** | EVO-X2 | 16 | 2964.4 / 2962.0 | 4038,4039,4042,4043 / 4037,4040,4041,4044 |
 
-Between `#3327` (`f35823018ac1c3216434e7cdf57587285fe3a0e8`) and `e580dbb04240388bb0cc46d3ec008ff973e802f0`, `#3340` (`65bc17766`) moved unmasked `f64` `softmax` forward onto `strided_nn::row`, bringing `1T softmax/f64/1024x1024/axis0` down from `~1.84 ms` (`1.076–1.093×`) to `~1.76 ms` (`1.010–1.014×`). At 8T, `log_softmax/f32/1024x1024/axis1` is now `0.754–0.797×` faster than `before`.
+Between `#3327` (`f35823018ac1c3216434e7cdf57587285fe3a0e8`) and `e580dbb04240388bb0cc46d3ec008ff973e802f0`, `#3340` (`65bc17766`, which moved unmasked `f64` `softmax` forward onto `strided_nn::row`) is an estimate for the `1T softmax/f64/1024x1024/axis0` improvement (`~1.84 ms` / `1.076–1.093×` down to `~1.76 ms` / `1.010–1.014×`) **and** an equally plausible cause of the `1T softmax/f64/1024x1024/axis1` regression (`traced_forward`: `0.9792` → `1.2073`; `eager_forward`: `0.8031` → `1.0165`). No isolating measurement exists for either change, and the `strided-0.19.2` update (`#3333`) also lies between the two heads. At 8T, `log_softmax/f32/1024x1024/axis1` is `0.754–0.797×` vs `before`.
 
 ### 2. Full 96-Case Before/After Grid at 1T and 8T (jobs 4045–4048)
 
-- **1T (job `4046` vs `4045`):** geomean `0.4887`, median `0.5461`, min `0.0670` (`softmax/f64/1024x1024/axis0/eager_backward`), max `1.2073` (`softmax/f64/1024x1024/axis1/traced_forward`). **1 of 96 cases exceeds `1.05`**:
-  - `softmax/f64/1024x1024/axis1/traced_forward`: `1,604,681.9 ns` (IQR `4,966.7 ns`) → `1,937,348.6 ns` (IQR `540.2 ns`), ratio **`1.2073`** (matched active clocks `2973.5` / `2976.4 MHz`). At the `#3327` head (`f35823018`), this case was `1,591,027.3 ns` (`0.9792×`).
+- **1T (job `4046` vs `4045`):** geomean `0.4887`, median `0.5461`, min `0.0670` (`softmax/f64/1024x1024/axis0/eager_backward`), max `1.2073` (`softmax/f64/1024x1024/axis1/traced_forward`). **1 of 96 cases exceeds `1.05`**, and **2 cases fail `#3329` acceptance item 3b** (both 1T `softmax/f64/1024x1024/axis1` forward cases were faster than old `main` at the `#3329` issue head `f35823018` and are now slower at `e580dbb0`):
+  - `softmax/f64/1024x1024/axis1/traced_forward`: `1,604,681.9 ns` (IQR `4,966.7 ns`) → `1,937,348.6 ns` (IQR `540.2 ns`), ratio **`1.2073`** (matched active clocks `2973.5` / `2976.4 MHz`). At the `#3327` / `#3329` issue head (`f35823018`), this case was `1,591,027.3 ns` (`0.9792×`).
+  - `softmax/f64/1024x1024/axis1/eager_forward`: `1,912,337.4 ns` (IQR `1,039.5 ns`) → `1,943,960.2 ns` (IQR `622.1 ns`), ratio **`1.0165`** (matched active clocks `2972.2` / `2976.2 MHz`). At the `#3327` / `#3329` issue head (`f35823018`), this case was `1,479,456 ns` (`0.8031×`).
+  - Because item 3b is **not met**, `#3329` stays open for the `axis1` cause and fix (`#3340` is an equally plausible cause alongside the `strided-0.19.2` update `#3333`, with no isolating measurement).
   - The two 1T `#3329` cases remain `<= 1.05` in the full grid as well (`softmax/f64/1024x1024/axis0/traced_forward = 1.0391`, `eager_forward = 0.9769`).
 - **8T (job `4048` vs `4047`):** geomean `0.2838`, median `0.3461`, min `0.0208` (`softmax/f64/1024x1024/axis0/eager_backward`), max `0.9566` (`log_softmax/f64/1024x1024/axis1/traced_forward`). **0 of 96 cases exceed `1.05`** (all 96 cases are `< 1.00`).
 
@@ -91,6 +105,8 @@ All 21 Slurm jobs ran on `EVO-X2` (`partition=perf`, `--exclusive`, `nproc=16`, 
 | `e580dbb04240388bb0cc46d3ec008ff973e802f0` | 4048 | `grid-grid-after-t8` (`cpus=0-7`) | COMPLETED `0:0` | 04:52:26 → 05:08:12 | 941 | EVO-X2 | 16 (16) | 2961.9 / 2967.0 / 2975.0 | 0 / 96 |
 
 ### Provenance scope
+
+Frequency measurement notes: for 8T cells, `summarize.py` takes the maximum over the 8 pinned cores (`cpu0`–`cpu7`) at each timestamp sample, so a single slow core is invisible. In the summary tables above, "min active MHz" (`active MHz min` / `after_mhz_min` / `before_mhz_min`) is the minimum of the per-row `mhz_median` values (`2961.9 MHz` overall), not the observed sample minimum (`mhz_min`, `2936.9 MHz` overall).
 
 Uncommitted `evo2` Slurm logs (`~/work/p284.4-tf3329/logs/`) and `scontrol show job` provide the build job (`4028`) wall time, Slurm `COMPLETED` / `0:0` states, Slurm start/end JST timestamps, and toolchain details (`LLVM version: 23.1.5`, `cargo 1.100.1 (3acc79c0c 2026-11-05)`).
 
