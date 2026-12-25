@@ -35,3 +35,23 @@ runs are `latency/365` and `latency/593` (job ids in `run.yaml`).
 | 837 | `public_api` | `public_api/20261221_111854` | `run.yaml`, `run_t4.yaml`, `run_t8.yaml` |
 | 838 | `perf_issues` | `perf_issues/20261221_024018` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
 | 825 | `latency` | `latency/825` | `run.yaml`, `run_t1.yaml`, `run_t8.yaml` |
+
+## 2026-12-21 weekly refused cells (re-run, p178.2)
+
+The 2026-12-21 weekly attempts jobs 802-809 and 816-824 were refused by the
+evo2 staging guard (tenferro-benchmark#674) before collecting any row; job 810
+(`perf_issues`) failed separately on `mwe/cpu_followup/Cargo.lock` under
+`--locked` and is not a staging refusal. The refused cells were re-run once each
+at the same pin (`4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`) on 2026-12-26.
+
+| Refused job | Cell |
+| ---: | --- |
+| 802, 816 | `einsum-t1` |
+| 803, 817 | `einsum-t4` |
+| 804, 818 | `einsum-t8` |
+| 805, 819 | `fft` |
+| 806, 820 | `small_work` |
+| 807, 821 | `session_matrix` |
+| 808, 822 | `overhead_smoke` |
+| 809, 823 | `public_api` |
+| 824 | `perf_issues` |
