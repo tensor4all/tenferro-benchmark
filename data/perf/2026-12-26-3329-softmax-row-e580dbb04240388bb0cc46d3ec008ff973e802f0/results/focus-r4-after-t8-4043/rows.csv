@@ -1,0 +1,3 @@
+revision,side,tag,threads,id,median_ns,iqr_ns,mhz_median,mhz_min,freq_samples,host,nproc,job
+e580dbb04240388bb0cc46d3ec008ff973e802f0,after,r4,8,softmax_row/t8/log_softmax/f32/1024x1024/axis1/eager_forward,228637.9,413.1,2964.8,2954.3,25,EVO-X2,16,4043
+e580dbb04240388bb0cc46d3ec008ff973e802f0,after,r4,8,softmax_row/t8/log_softmax/f32/1024x1024/axis1/traced_forward,230556.4,1034.5,2966.6,2952.4,25,EVO-X2,16,4043
