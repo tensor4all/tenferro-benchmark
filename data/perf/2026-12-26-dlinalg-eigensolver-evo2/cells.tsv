@@ -1,0 +1,2 @@
+cell	n	tile	band	grid	threads	repeats	warmup	stages	chunk	distributed	verify	time_limit	derivation
+pilot	256	64	64	1x1	4	2	1	reduction_to_band,band_to_tridiagonal,tridiagonal_eigen,bt_band_to_tridiag,bt_reduction_to_band,standard_full,cholesky,gen_to_std,solve_lower_adjoint,generalized_full,generalized_factorized_full	-	-	1	00:30:00	initial pilot limit (perf ceiling) before any measured wall time
