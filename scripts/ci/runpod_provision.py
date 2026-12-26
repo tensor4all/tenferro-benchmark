@@ -25,6 +25,7 @@ import argparse
 import dataclasses
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -96,6 +97,10 @@ class PodLeakError(RunPodError):
     """
 
 
+class PodLogsError(RunPodError):
+    """Sanitized pod-log capture failure; safe to print in logs."""
+
+
 @dataclasses.dataclass(frozen=True)
 class ProvisionResult:
     """The accepted pod and its cost/startup observability data."""
@@ -135,6 +140,7 @@ def provision(
     delete_pod: Callable[[str], bool],
     publish_pod_id: Callable[[str], None] = lambda pod_id: None,
     keep_failed_pods: bool = False,
+    pod_logs: Callable[[str], Sequence[str]] | None = None,
     monotonic: Callable[[], float] = time.monotonic,
     sleep: Callable[[float], None] = time.sleep,
 ) -> ProvisionResult:
@@ -169,6 +175,28 @@ def provision(
 
     def kept_suffix() -> str:
         return f"; kept debug pods: {', '.join(kept_pods)}" if kept_pods else ""
+
+    def print_pod_logs(pod_id: str, jit_config: str) -> None:
+        if pod_logs is None:
+            return
+        try:
+            lines = list(pod_logs(pod_id))
+        except Exception as error:  # diagnostics must never abort cleanup
+            detail = (
+                str(error)
+                if isinstance(error, PodLogsError)
+                else type(error).__name__
+            )
+            print(f"Pod {pod_id} logs unavailable: {detail}")
+            return
+        if not lines:
+            print(f"Pod {pod_id} produced no startup logs before rejection")
+            return
+        print(f"--- last {min(len(lines), 80)} startup log line(s) from pod {pod_id} ---")
+        for line in lines[-80:]:
+            text = str(line).replace(jit_config, "[REDACTED JIT]")
+            print(f"pod log: {text}")
+        print(f"--- end pod {pod_id} logs ---")
 
     def spend_summary() -> str:
         """Paid time and list-price cost of the pods this loop rejected."""
@@ -243,6 +271,7 @@ def provision(
                 f"Candidate {tier_name} created pod {error.result.pod_id} "
                 f"with an unverifiable GPU assignment: {error}"
             )
+            print_pod_logs(error.result.pod_id, jit_config)
             reject_and_delete(error.result.pod_id, "unverifiable GPU assignment")
             last_reason = f"unverifiable GPU assignment: {error}"
             record_rejected_startup("unverifiable GPU assignment")
@@ -266,6 +295,7 @@ def provision(
         deadline = started + startup_timeout
         reason: str | None = None
         runtime_seen = False
+        last_state: tuple[str | None, bool | None] | None = None
         while True:
             # Check the pod BEFORE trusting the runner registry: the two
             # signals are independently eventually consistent, and a stale
@@ -279,6 +309,18 @@ def provision(
             except PermanentRunPodError as error:
                 reason = f"permanent pod state API failure: {error}"
                 break
+            observed = (state.status, state.has_runtime)
+            if observed != last_state:
+                last_state = observed
+                runtime = (
+                    "present" if state.has_runtime
+                    else "absent" if state.has_runtime is False
+                    else "unknown"
+                )
+                print(
+                    f"Pod {result.pod_id} state: "
+                    f"status={state.status or 'unknown'} runtime={runtime}"
+                )
             if monotonic() >= deadline:
                 reason = f"startup timed out after {startup_timeout:.0f}s"
                 break
@@ -346,6 +388,7 @@ def provision(
             f"Rejecting candidate {tier_name} (pod {result.pod_id}, GPU "
             f"{result.gpu_type_id or 'unknown'}): {reason}{estimate}"
         )
+        print_pod_logs(result.pod_id, jit_config)
         reject_and_delete(result.pod_id, reason or "startup failure")
         last_reason = reason or "unknown failure"
         record_rejected_startup(reason or "startup failure")
@@ -520,6 +563,62 @@ def _pod_state_checker(
         return PodState(str(pod["status"]), pod["runtime"] is not None)
 
     return check
+
+
+def _pod_log_reader(
+    api_url: str, api_key: str, *, timeout_seconds: float = 5.0, max_bytes: int = 65536
+) -> Callable[[str], list[str]]:
+    """Read a bounded tail of pod startup logs before a rejected pod is deleted."""
+
+    def read(pod_id: str) -> list[str]:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", pod_id):
+            raise ValueError("invalid pod ID")
+        request = urllib.request.Request(
+            f"{api_url.rstrip('/')}/{pod_id}/logs?tail=100",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Accept": "text/event-stream",
+                "User-Agent": "tenferro-ci-runpod-provision/1",
+            },
+        )
+        deadline = time.monotonic() + timeout_seconds
+        chunks: list[bytes] = []
+        total = 0
+        try:
+            response = urllib.request.urlopen(
+                request, timeout=min(5.0, timeout_seconds)
+            )
+        except urllib.error.HTTPError as error:
+            raise PodLogsError(f"HTTP {error.code}") from error
+        except (OSError, ValueError) as error:
+            raise PodLogsError(type(error).__name__) from error
+        with response:
+            read_chunk = getattr(response, "read1", response.read)
+            try:
+                while time.monotonic() < deadline and total < max_bytes:
+                    chunk = read_chunk(min(4096, max_bytes - total))
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                    total += len(chunk)
+            except TimeoutError as error:
+                if not chunks:
+                    raise PodLogsError("TimeoutError before any log bytes") from error
+            except (OSError, ValueError) as error:
+                raise PodLogsError(type(error).__name__) from error
+        lines: list[str] = []
+        for raw in b"".join(chunks).decode("utf-8", errors="replace").splitlines():
+            if not raw.startswith("data:"):
+                continue
+            try:
+                event = json.loads(raw[5:])
+            except ValueError:
+                continue
+            if isinstance(event, dict) and isinstance(event.get("line"), str):
+                lines.append(event["line"].replace(api_key, "[REDACTED]"))
+        return lines
+
+    return read
 
 
 def _publish(result: ProvisionResult) -> None:
@@ -700,6 +799,7 @@ def main() -> int:
             delete_pod=delete_pod,
             publish_pod_id=publish_pod_id,
             keep_failed_pods=keep_failed_pods,
+            pod_logs=_pod_log_reader(str(config["api_url"]), api_key),
         )
         args.response_file.write_bytes(result.body)
         _publish(result)

@@ -432,26 +432,47 @@ jobs:
           set -euo pipefail
           export DEBIAN_FRONTEND=noninteractive
           export RUNNER_ALLOW_RUNASROOT=1
-          apt-get update
-          apt-get install -y --no-install-recommends ca-certificates curl tar gzip zstd python3 python3-pip git
-          nvidia-smi
+          step() { echo "[startup $(date -u +%FT%TZ)] $*"; }
+          bounded() {
+            local name="$1" limit="$2" kill_after="$3"
+            shift 3
+            local rc=0
+            timeout --kill-after="$kill_after" "$limit" "$@" || rc=$?
+            if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
+              echo "[startup $(date -u +%FT%TZ)] TIMEOUT ($limit) in $name"
+              return "$rc"
+            fi
+            if [ "$rc" -ne 0 ]; then
+              echo "[startup $(date -u +%FT%TZ)] FAILED (exit $rc) in $name"
+              return "$rc"
+            fi
+          }
+          step "install package prerequisites"
+          bounded "apt-get update" 60s 10s apt-get update
+          bounded "apt-get install" 90s 10s apt-get install -y --no-install-recommends ca-certificates curl tar gzip zstd python3 python3-pip git
+          step "probe GPU driver"
+          bounded "nvidia-smi" 20s 5s nvidia-smi
           cat > /tmp/cuda_smoke_test.py <<'SMOKE'
           STARTUP
           cat scripts/ci/cuda_smoke_test.py >> /tmp/runpod-startup.sh
           cat >> /tmp/runpod-startup.sh <<'STARTUP'
           SMOKE
-          env -u RUNNER_JIT_CONFIG python3 /tmp/cuda_smoke_test.py \
+          step "run CUDA smoke proof"
+          bounded "CUDA smoke proof" 120s 10s env -u RUNNER_JIT_CONFIG python3 /tmp/cuda_smoke_test.py \
             --min-runtime-version 12.8 --full-runtime-version 12.8 --min-driver-version 12.8 --min-vram-gb 8 --skip-nvrtc-install
           cd /tmp
           version=2.337.0
+          step "download actions runner ${version}"
           sha256=70920811a4f8ad4328818682bca5c6469c1c942fab52448868071d0063816613
           tarball="actions-runner-linux-x64-${version}.tar.gz"
-          curl -fsSL -o "${tarball}" "https://github.com/actions/runner/releases/download/v${version}/${tarball}"
+          bounded "download actions runner" 120s 10s curl --connect-timeout 15 --max-time 110 -fsSL -o "${tarball}" "https://github.com/actions/runner/releases/download/v${version}/${tarball}"
           echo "${sha256}  ${tarball}" | sha256sum -c -
           mkdir -p actions-runner
           cd actions-runner
-          tar xzf "../${tarball}"
-          ./bin/installdependencies.sh
+          bounded "extract actions runner" 20s 5s tar xzf "../${tarball}"
+          step "install actions runner dependencies"
+          bounded "install actions runner dependencies" 120s 10s ./bin/installdependencies.sh
+          step "start actions runner"
           ./run.sh --jitconfig "${RUNNER_JIT_CONFIG}"
           STARTUP
           python3 -m scripts.ci.runpod_provision \

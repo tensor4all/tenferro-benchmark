@@ -178,6 +178,53 @@ class PartialWorkflowTest(unittest.TestCase):
         self.assertIn('--branch "$GITHUB_REF_NAME"', recheck['run'])
         self.assertIn("grep -qx 'proceed=true' \"$GITHUB_OUTPUT\"", recheck['run'])
 
+    def test_pod_startup_steps_are_bounded_and_marked(self):
+        workflow = self.workflow('benchmark-runpod-gpu')
+        step = next(step for step in workflow['jobs']['start-runpod']['steps']
+                    if step.get('id') == 'create_pod')
+        run = step['run']
+        self.assertIn('step() { echo "[startup ', run)
+        self.assertIn('bounded() {', run)
+        self.assertIn('TIMEOUT ($limit) in $name', run)
+        self.assertIn('FAILED (exit $rc) in $name', run)
+        self.assertIn('[ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]', run)
+        for command in ('apt-get update', 'apt-get install', 'nvidia-smi',
+                        'python3 /tmp/cuda_smoke_test.py', 'curl --connect-timeout',
+                        'tar xzf', './bin/installdependencies.sh'):
+            line = next(line for line in run.splitlines() if command in line)
+            self.assertTrue(line.strip().startswith('bounded '), command)
+        # The runner itself must stay alive for the whole benchmark job.
+        runner = next(line for line in run.splitlines() if './run.sh --jitconfig' in line)
+        self.assertNotIn('timeout', runner)
+        self.assertNotIn('bounded', runner)
+
+    def test_pod_startup_bounded_helper_reports_the_failed_step(self):
+        workflow = self.workflow('benchmark-runpod-gpu')
+        step = next(step for step in workflow['jobs']['start-runpod']['steps']
+                    if step.get('id') == 'create_pod')
+        run = step['run']
+        start = run.index('bounded() {')
+        end = run.index('\n}\n', start) + len('\n}\n')
+        helper = run[start:end]
+        for rc, expected in ((124, 'TIMEOUT (60s) in apt-get update'),
+                             (137, 'TIMEOUT (60s) in apt-get update'),
+                             (2, 'FAILED (exit 2) in apt-get update')):
+            with self.subTest(rc=rc):
+                script = (
+                    'set -euo pipefail\n'
+                    'timeout() { return "$FAKE_RC"; }\n'
+                    f'{helper}\n'
+                    'bounded "apt-get update" 60s 10s true\n'
+                )
+                result = subprocess.run(
+                    ['bash', '-c', script],
+                    env={'FAKE_RC': str(rc), 'PATH': '/usr/bin:/bin'},
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, rc)
+                self.assertIn('[startup ', result.stdout)
+                self.assertIn(expected, result.stdout)
+
     def test_only_the_jobs_that_read_run_history_may_do_so(self):
         # The workflow grants contents: read. Reading the run history for the budget
         # needs actions: read, so the two jobs that call `gh run list` grant it
