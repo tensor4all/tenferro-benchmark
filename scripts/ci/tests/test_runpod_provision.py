@@ -16,6 +16,7 @@ from scripts.ci.runpod_provision import (
     _pod_state_checker,
     ProvisionExhaustedError,
     _pod_api,
+    _pod_log_reader,
     parse_cost_per_hr,
     provision,
 )
@@ -500,6 +501,31 @@ class ProvisionTests(unittest.TestCase):
         self.assertEqual(len(tiers), 4)
         self.assertIn("stopping after 2 consecutive pods", str(caught.exception))
 
+    def test_rejected_pod_logs_are_printed_with_jit_redacted(self) -> None:
+        clock = Clock()
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as captured:
+            with self.assertRaises(ProvisionExhaustedError):
+                provision(
+                    {**CONFIG, "max_provision_attempts": 1},
+                    PLAN,
+                    label_prefix="runpod-1-1",
+                    mint_runner=lambda label: f"jit-{label}",
+                    create=lambda req, jit: created(
+                        "pod-slow", "NVIDIA A40", req.tier_name
+                    ),
+                    runner_online=lambda label, **kwargs: False,
+                    pod_status=lambda pod_id, **kwargs: live(),
+                    delete_pod=lambda pod_id: True,
+                    pod_logs=lambda pod_id: ["[startup] probe", "jit-runpod-1-1-c1"],
+                    monotonic=clock.monotonic,
+                    sleep=clock.sleep,
+                )
+        output = captured.getvalue()
+        self.assertIn("pod log: [startup] probe", output)
+        self.assertIn("pod log: [REDACTED JIT]", output)
+        self.assertNotIn("pod log: jit-runpod-1-1-c1", output)
+        self.assertIn("Pod pod-slow state: status=RUNNING runtime=present", output)
+
     def test_rejection_reports_the_paid_estimate_in_dollars(self) -> None:
         clock = Clock()
         with self.assertRaises(ProvisionExhaustedError):
@@ -545,6 +571,25 @@ class SelectTiersTests(unittest.TestCase):
         self.assertEqual(provision_module.select_tiers(self.TIERS, ""), self.TIERS)
         with self.assertRaises(PermanentRunPodError):
             provision_module.select_tiers(self.TIERS, "NVIDIA H100 80GB HBM3")
+
+
+class PodLogReaderTests(unittest.TestCase):
+    def test_parses_sse_lines_and_redacts_the_api_key(self):
+        class FakeResponse(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        body = b'data: {"line": "one key-123"}\n\n: ping\ndata: {"line": "two"}\n'
+        with mock.patch.object(
+            provision_module.urllib.request,
+            "urlopen",
+            return_value=FakeResponse(body),
+        ):
+            lines = _pod_log_reader("https://rest.example/v2/pods", "key-123")("pod-1")
+        self.assertEqual(lines, ["one [REDACTED]", "two"])
 
 
 class PodApiTransportTests(unittest.TestCase):

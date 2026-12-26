@@ -178,6 +178,21 @@ class PartialWorkflowTest(unittest.TestCase):
         self.assertIn('--branch "$GITHUB_REF_NAME"', recheck['run'])
         self.assertIn("grep -qx 'proceed=true' \"$GITHUB_OUTPUT\"", recheck['run'])
 
+    def test_pod_startup_steps_are_bounded_and_marked(self):
+        workflow = self.workflow('benchmark-runpod-gpu')
+        step = next(step for step in workflow['jobs']['start-runpod']['steps']
+                    if step.get('id') == 'create_pod')
+        run = step['run']
+        self.assertIn('step() { echo "[startup ', run)
+        for command in ('apt-get update', 'apt-get install', 'nvidia-smi',
+                        'python3 /tmp/cuda_smoke_test.py', 'curl --connect-timeout',
+                        'tar xzf', './bin/installdependencies.sh'):
+            line = next(line for line in run.splitlines() if command in line)
+            self.assertIn('timeout', line, command)
+        # The runner itself must stay alive for the whole benchmark job.
+        runner = next(line for line in run.splitlines() if './run.sh --jitconfig' in line)
+        self.assertNotIn('timeout', runner)
+
     def test_only_the_jobs_that_read_run_history_may_do_so(self):
         # The workflow grants contents: read. Reading the run history for the budget
         # needs actions: read, so the two jobs that call `gh run list` grant it
