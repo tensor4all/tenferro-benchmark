@@ -653,7 +653,8 @@ downloads that exact run's result bundle, validates it, and commits accepted
 report/summary/provenance files. The GPU schema-2 publication manifest is
 revalidated against raw measurements, digests and NVIDIA A100 hardware (any
 A100 model). Missing/expired artifacts, incorrect hardware,
-incomplete suites, and failed verification are visible errors; there is no
+incomplete suites, and failed verification are visible errors, except a GPU run
+whose collection job was skipped, which is a clean no-op; there is no
 latest-run search or silent artifact fallback. Older valid results and duplicate
 submissions are explicit no-ops. Complete selected suites update independently
 without removing other committed suites.
