@@ -278,7 +278,10 @@ EXTRA=()
 [[ "$VERIFY" == "1" ]] && EXTRA+=(--verify)
 
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1
-mpirun -n "$RANKS" --bind-to none \
+# The probe pins each rank itself with taskset; --oversubscribe only
+# bypasses OpenMPI's slot check (the allocation allows 16 CPUs, while
+# nproc inside the job reports 12).
+mpirun -n "$RANKS" --oversubscribe --bind-to none \
     "$BIN" \
     --cell "$CELL" \
     --revision-dlinalg "$DLINALG_REV" \
