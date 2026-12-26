@@ -97,6 +97,10 @@ class PodLeakError(RunPodError):
     """
 
 
+class PodLogsError(RunPodError):
+    """Sanitized pod-log capture failure; safe to print in logs."""
+
+
 @dataclasses.dataclass(frozen=True)
 class ProvisionResult:
     """The accepted pod and its cost/startup observability data."""
@@ -178,7 +182,12 @@ def provision(
         try:
             lines = list(pod_logs(pod_id))
         except Exception as error:  # diagnostics must never abort cleanup
-            print(f"Pod {pod_id} logs unavailable: {type(error).__name__}")
+            detail = (
+                str(error)
+                if isinstance(error, PodLogsError)
+                else type(error).__name__
+            )
+            print(f"Pod {pod_id} logs unavailable: {detail}")
             return
         if not lines:
             print(f"Pod {pod_id} produced no startup logs before rejection")
@@ -576,18 +585,27 @@ def _pod_log_reader(
         chunks: list[bytes] = []
         total = 0
         try:
-            with urllib.request.urlopen(
+            response = urllib.request.urlopen(
                 request, timeout=min(5.0, timeout_seconds)
-            ) as response:
-                read_chunk = getattr(response, "read1", response.read)
+            )
+        except urllib.error.HTTPError as error:
+            raise PodLogsError(f"HTTP {error.code}") from error
+        except (OSError, ValueError) as error:
+            raise PodLogsError(type(error).__name__) from error
+        with response:
+            read_chunk = getattr(response, "read1", response.read)
+            try:
                 while time.monotonic() < deadline and total < max_bytes:
                     chunk = read_chunk(min(4096, max_bytes - total))
                     if not chunk:
                         break
                     chunks.append(chunk)
                     total += len(chunk)
-        except (OSError, ValueError):
-            return []
+            except TimeoutError as error:
+                if not chunks:
+                    raise PodLogsError("TimeoutError before any log bytes") from error
+            except (OSError, ValueError) as error:
+                raise PodLogsError(type(error).__name__) from error
         lines: list[str] = []
         for raw in b"".join(chunks).decode("utf-8", errors="replace").splitlines():
             if not raw.startswith("data:"):

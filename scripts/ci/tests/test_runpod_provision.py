@@ -526,6 +526,35 @@ class ProvisionTests(unittest.TestCase):
         self.assertNotIn("pod log: jit-runpod-1-1-c1", output)
         self.assertIn("Pod pod-slow state: status=RUNNING runtime=present", output)
 
+    def test_raising_pod_logs_callback_is_non_fatal_and_still_deletes(self) -> None:
+        clock = Clock()
+        deleted: list[str] = []
+
+        def failing_logs(pod_id: str):
+            raise RuntimeError("log backend broke")
+
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as captured:
+            with self.assertRaises(ProvisionExhaustedError) as caught:
+                provision(
+                    {**CONFIG, "max_provision_attempts": 1},
+                    PLAN,
+                    label_prefix="runpod-1-1",
+                    mint_runner=lambda label: f"jit-{label}",
+                    create=lambda req, jit: created(
+                        "pod-slow", "NVIDIA A40", req.tier_name
+                    ),
+                    runner_online=lambda label, **kwargs: False,
+                    pod_status=lambda pod_id, **kwargs: live(),
+                    delete_pod=lambda pod_id: (deleted.append(pod_id), True)[1],
+                    pod_logs=failing_logs,
+                    monotonic=clock.monotonic,
+                    sleep=clock.sleep,
+                )
+        output = captured.getvalue()
+        self.assertIn("Pod pod-slow logs unavailable: RuntimeError", output)
+        self.assertEqual(deleted, ["pod-slow"])
+        self.assertIn("all 1 bounded provision attempts failed", str(caught.exception))
+
     def test_rejection_reports_the_paid_estimate_in_dollars(self) -> None:
         clock = Clock()
         with self.assertRaises(ProvisionExhaustedError):
@@ -590,6 +619,73 @@ class PodLogReaderTests(unittest.TestCase):
         ):
             lines = _pod_log_reader("https://rest.example/v2/pods", "key-123")("pod-1")
         self.assertEqual(lines, ["one [REDACTED]", "two"])
+
+    def test_http_error_raises_a_sanitized_error_without_the_body(self):
+        import urllib.error
+
+        error = urllib.error.HTTPError(
+            "https://rest.example/v2/pods/pod-1/logs",
+            404,
+            "Not Found",
+            {"X-Secret-Header": "key-123"},
+            io.BytesIO(b"secret body key-123"),
+        )
+        with mock.patch.object(
+            provision_module.urllib.request, "urlopen", side_effect=error
+        ):
+            with self.assertRaises(provision_module.PodLogsError) as caught:
+                _pod_log_reader("https://rest.example/v2/pods", "key-123")("pod-1")
+        message = str(caught.exception)
+        self.assertEqual(message, "HTTP 404")
+        self.assertNotIn("key-123", message)
+        self.assertNotIn("secret", message)
+
+    def test_url_error_raises_a_sanitized_error(self):
+        import urllib.error
+
+        with mock.patch.object(
+            provision_module.urllib.request,
+            "urlopen",
+            side_effect=urllib.error.URLError("dns failure key-123"),
+        ):
+            with self.assertRaises(provision_module.PodLogsError) as caught:
+                _pod_log_reader("https://rest.example/v2/pods", "key-123")("pod-1")
+        self.assertEqual(str(caught.exception), "URLError")
+        self.assertNotIn("key-123", str(caught.exception))
+
+    def test_stream_timeout_after_lines_returns_collected_logs(self):
+        class TimeoutAfterLines(io.BytesIO):
+            def __init__(self):
+                super().__init__()
+                self.calls = 0
+
+            def read1(self, size):
+                self.calls += 1
+                if self.calls == 1:
+                    return b'data: {"line": "one"}\n'
+                raise TimeoutError("read timed out")
+
+        with mock.patch.object(
+            provision_module.urllib.request,
+            "urlopen",
+            return_value=TimeoutAfterLines(),
+        ):
+            lines = _pod_log_reader("https://rest.example/v2/pods", "key-123")("pod-1")
+        self.assertEqual(lines, ["one"])
+
+    def test_stream_timeout_before_any_bytes_is_visible(self):
+        class TimeoutBeforeBytes(io.BytesIO):
+            def read1(self, size):
+                raise TimeoutError("read timed out")
+
+        with mock.patch.object(
+            provision_module.urllib.request,
+            "urlopen",
+            return_value=TimeoutBeforeBytes(),
+        ):
+            with self.assertRaises(provision_module.PodLogsError) as caught:
+                _pod_log_reader("https://rest.example/v2/pods", "key-123")("pod-1")
+        self.assertIn("TimeoutError", str(caught.exception))
 
 
 class PodApiTransportTests(unittest.TestCase):
