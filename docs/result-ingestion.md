@@ -258,7 +258,8 @@ available, report that explicitly and keep migration verification pending.
 No paid GPU or new benchmark collection is needed solely for this migration.
 
 Operations must expose accepted/stale/duplicate counts and exact rejection
-reasons, with nonzero exit on invalid/missing/expired artifacts. Manual recovery
+reasons, with nonzero exit on invalid/missing/expired artifacts, except a GPU run
+whose collection job was skipped, which is a clean no-op (see below). Manual recovery
 selects an exact run ID; it must use the same validation path. Revert an
 incorrect result commit (all three files together) and republish the committed
 tree. Never hand-edit generated timing values. A permanent exclusion of a bad
