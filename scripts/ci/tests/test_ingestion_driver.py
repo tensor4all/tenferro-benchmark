@@ -76,6 +76,23 @@ class SourceSelectionTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'exactly one'):
                 selected_source(789)
 
+    def test_failed_gpu_run_whose_collection_never_ran_is_a_no_op_but_a_lost_artifact_is_not(self):
+        from scripts.ci.ingest_benchmark_results import selected_source
+        run={'id':790,'run_attempt':1,'path':'.github/workflows/benchmark-runpod-gpu.yml',
+             'run_started_at':'2026-12-26T08:00:00Z', 'head_branch':'main',
+             'repository':{'full_name':'tensor4all/tenferro-benchmark'},
+             'head_repository':{'full_name':'tensor4all/tenferro-benchmark'},
+             'status':'completed', 'conclusion':'failure'}
+        no_artifacts={'total_count':0,'artifacts':[]}
+        def jobs(conclusion):
+            return {'jobs':[{'name':'Start ephemeral RunPod runner','conclusion':'failure'},
+                            {'name':'Run GPU benchmark on RunPod','conclusion':conclusion}]}
+        with patch('scripts.ci.ingest_benchmark_results.gh_json',side_effect=[run,no_artifacts,jobs('skipped')]):
+            self.assertIsNone(selected_source(790))
+        with patch('scripts.ci.ingest_benchmark_results.gh_json',side_effect=[run,no_artifacts,jobs('failure')]):
+            with self.assertRaisesRegex(ValueError,'exactly one'):
+                selected_source(790)
+
 
 class CommitRaceTest(unittest.TestCase):
     def test_race_replays_only_results_and_preserves_competing_commit(self):

@@ -364,10 +364,13 @@ Manual `run_id` dispatch uses the same validation as automatic ingestion. Prefer
 the exact results artifact; if absent on a `failure` run, select only that run's
 `linux-cpu-benchmark-diagnostics-<id>`, `mac-cpu-benchmark-diagnostics-<id>` or
 `runpod-gpu-diagnostics-<id>`, created within the selected attempt. Expired,
-ambiguous, missing or older-attempt artifacts are rejected. Runtime/build
-artifacts are never substituted. GPU diagnostic recovery is restricted to
-scheduled default-suite collections: custom selections cannot be inferred from
-successful rows. Recovery executes only the trusted checkout's packager and
+ambiguous, missing or older-attempt artifacts are rejected. A GPU run whose
+collection job was skipped (a gated weekly slot or an upstream failure before
+collection) has nothing to ingest and is a clean no-op; a failed run that attempted
+collection without either its result artifact or its same-attempt diagnostics
+artifact is still rejected. Runtime/build artifacts are never substituted. GPU
+diagnostic recovery is restricted to scheduled default-suite collections: custom
+selections cannot be inferred from successful rows. Recovery executes only the trusted checkout's packager and
 formatters, not any artifact code, and validates the resulting schema, digests,
 raw-to-summary values, expected rows, hardware, revision and time window before
 any commit. A malformed result artifact is rejected, not replaced by diagnostics.
