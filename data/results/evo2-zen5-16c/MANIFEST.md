@@ -41,17 +41,20 @@ runs are `latency/365` and `latency/593` (job ids in `run.yaml`).
 The 2026-12-21 weekly attempts jobs 802-809 and 816-824 were refused by the
 evo2 staging guard (tenferro-benchmark#674) before collecting any row; job 810
 (`perf_issues`) failed separately on `mwe/cpu_followup/Cargo.lock` under
-`--locked` and is not a staging refusal. The refused cells were re-run once each
-at the same pin (`4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`) on 2026-12-26.
+`--locked` and is not a staging refusal. The refused cells were re-measured
+once each at the same pin (`4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`) after the
+guard fix. Six cells reuse saved runs from jobs 1052, 1464-1467 and 1472
+(harness `43d0c6c4349dc7d5e7b73123902b112c109f4486`); three were re-run on
+2026-12-26 (jobs 4076-4078, harness `456473f66b52bbf86b20c409cffc29d907b219ba`).
 
-| Refused job | Cell |
-| ---: | --- |
-| 802, 816 | `einsum-t1` |
-| 803, 817 | `einsum-t4` |
-| 804, 818 | `einsum-t8` |
-| 805, 819 | `fft` |
-| 806, 820 | `small_work` |
-| 807, 821 | `session_matrix` |
-| 808, 822 | `overhead_smoke` |
-| 809, 823 | `public_api` |
-| 824 | `perf_issues` |
+| tenferro-rs revision (40-hex) | Refused job(s) | Cell | Re-run job | Harness revision (40-hex) | Run directory (under `data/results/evo2-zen5-16c/cpu/`) | Source |
+| --- | ---: | --- | ---: | --- | --- | --- |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 802, 816 | `einsum-t1` | 1464 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `einsum/20261223_175340` | reused |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 803, 817 | `einsum-t4` | 1465 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `einsum/20261223_183818` | reused |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 804, 818 | `einsum-t8` | 1466 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `einsum/20261223_190908` | reused |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 805, 819 | `fft` | 4076 | `456473f66b52bbf86b20c409cffc29d907b219ba` | `fft/20261226_064317` | redone 2026-12-26 |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 806, 820 | `small_work` | 4077 | `456473f66b52bbf86b20c409cffc29d907b219ba` | `small_work/20261225_214407` | redone 2026-12-26 |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 807, 821 | `session_matrix` | 4078 | `456473f66b52bbf86b20c409cffc29d907b219ba` | `session_matrix/20261225_214755` | redone 2026-12-26 |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 808, 822 | `overhead_smoke` | 1052 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `overhead_smoke/20261221_105417` | reused |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 809, 823 | `public_api` | 1467 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `public_api/20261223_193713` | reused |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 824 | `perf_issues` | 1472 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `perf_issues/20261223_130317` | reused |
