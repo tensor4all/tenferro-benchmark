@@ -1,0 +1,7 @@
+{
+  "validation_and_latency_build_seconds": 0.37203991,
+  "metadata_and_latency_collection_seconds": 30.359736315,
+  "allocation_diagnostic_build_seconds": 187.654436417,
+  "allocation_collection_seconds": 0.571966791,
+  "command_before_report_seconds": 218.958179433
+}

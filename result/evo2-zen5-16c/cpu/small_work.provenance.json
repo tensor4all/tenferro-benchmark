@@ -1,8 +1,8 @@
 {
-  "collected_at": "2026-12-21T00:28:16Z",
+  "collected_at": "2026-12-25T21:44:07Z",
   "files": {
-    "result/evo2-zen5-16c/cpu/small_work.md": "0660c46b6cfb75ec756e9ee626bcdb7e17306a5b969489202c388be50f800bcc",
-    "result/evo2-zen5-16c/cpu/small_work.summary.json": "d4d9992b726492c89adad381b4addb39f1cad2c32f8d9cdf153fd8ab446bfaab"
+    "result/evo2-zen5-16c/cpu/small_work.md": "2364227fd0e8bfaeff985a7ae3b7408de1ff093a6a929296fe8b999c41b78cff",
+    "result/evo2-zen5-16c/cpu/small_work.summary.json": "5d1098000c8b4bcf9f9223460f875c369826303bbb9d0a7bc96a12429b9ed878"
   },
   "hardware": {
     "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",

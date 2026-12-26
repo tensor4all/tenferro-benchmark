@@ -1,0 +1,49 @@
+suite,benchmark,dtype,threads,shape,backend,median_ms,iqr_ms,status,notes
+cpu/fft,fft,c32,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,fft,c32,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,fft,c32,4,1d_n1048576,tenferro-fft-executor-cached,5.094436,0.007840,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=5.094436"
+cpu/fft,fft,c32,4,1d_n1048576,tenferro-fft-eager,4.983191,0.031708,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=4.983191"
+cpu/fft,fft,c32,4,1d_n1048576,tenferro-fft-trace,5.020349,0.027679,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=5.020349"
+cpu/fft,fft,c64,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,fft,c64,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,fft,c64,4,1d_n1048576,tenferro-fft-executor-cached,8.650273,0.027609,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=8.650273"
+cpu/fft,fft,c64,4,1d_n1048576,tenferro-fft-eager,8.705861,0.018559,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=8.705861"
+cpu/fft,fft,c64,4,1d_n1048576,tenferro-fft-trace,8.698791,0.025779,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=8.698791"
+cpu/fft,ifft,c32,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,ifft,c32,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,ifft,c32,4,1d_n1048576,tenferro-fft-executor-cached,4.877144,0.011849,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=4.877144"
+cpu/fft,ifft,c32,4,1d_n1048576,tenferro-fft-eager,5.105217,0.029759,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=5.105217"
+cpu/fft,ifft,c32,4,1d_n1048576,tenferro-fft-trace,5.006500,0.025729,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=5.006500"
+cpu/fft,ifft,c64,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,ifft,c64,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,ifft,c64,4,1d_n1048576,tenferro-fft-executor-cached,8.667103,0.015770,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=8.667103"
+cpu/fft,ifft,c64,4,1d_n1048576,tenferro-fft-eager,8.714721,0.021929,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=8.714721"
+cpu/fft,ifft,c64,4,1d_n1048576,tenferro-fft-trace,8.680751,0.016629,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=8.680751"
+cpu/fft,rfft,f32,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,rfft,f32,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,rfft,f32,4,1d_n1048576,tenferro-fft-executor-cached,3.008843,0.002739,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=3.008843"
+cpu/fft,rfft,f32,4,1d_n1048576,tenferro-fft-eager,3.000684,0.005220,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=3.000684"
+cpu/fft,rfft,f32,4,1d_n1048576,tenferro-fft-trace,3.028043,0.014300,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=3.028043"
+cpu/fft,rfft,f64,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,rfft,f64,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,rfft,f64,4,1d_n1048576,tenferro-fft-executor-cached,5.139886,0.009501,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=5.139886"
+cpu/fft,rfft,f64,4,1d_n1048576,tenferro-fft-eager,5.155195,0.025819,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=5.155195"
+cpu/fft,rfft,f64,4,1d_n1048576,tenferro-fft-trace,5.157964,0.013059,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=5.157964"
+cpu/fft,irfft,c32,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,irfft,c32,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,irfft,c32,4,1d_n1048576,tenferro-fft-executor-cached,2.957965,0.004770,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=2.957965"
+cpu/fft,irfft,c32,4,1d_n1048576,tenferro-fft-eager,2.971495,0.007480,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=2.971495"
+cpu/fft,irfft,c32,4,1d_n1048576,tenferro-fft-trace,2.965675,0.004790,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=2.965675"
+cpu/fft,irfft,c64,4,1d_n1048576,tenferro-fft-immediate,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,irfft,c64,4,1d_n1048576,tenferro-fft-read,,,skipped,API includes per-call planning; use shared cached executor for short operation timing
+cpu/fft,irfft,c64,4,1d_n1048576,tenferro-fft-executor-cached,4.917112,0.013149,ok,"FftExecutor reused across warmups and measured runs; operations_per_sample=1; median_batch_ms=4.917112"
+cpu/fft,irfft,c64,4,1d_n1048576,tenferro-fft-eager,4.885544,0.023070,ok,"EagerFftOps with one reused eager session and prepared input; operations_per_sample=1; median_batch_ms=4.885544"
+cpu/fft,irfft,c64,4,1d_n1048576,tenferro-fft-trace,4.891363,0.016740,ok,"TracedTensorFftExt graph compiled once; compiled program reused across runs; operations_per_sample=1; median_batch_ms=4.891363"
+cpu/fft,fft,c32,4,1d_n1048576,pytorch-cpu,3.482788,0.027269,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=3.482788
+cpu/fft,fft,c64,4,1d_n1048576,pytorch-cpu,14.421587,0.055909,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=14.421587
+cpu/fft,ifft,c32,4,1d_n1048576,pytorch-cpu,1.508581,0.041039,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=1.508581
+cpu/fft,ifft,c64,4,1d_n1048576,pytorch-cpu,14.570733,0.080108,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=14.570733
+cpu/fft,rfft,f32,4,1d_n1048576,pytorch-cpu,3.032853,0.031910,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=3.032853
+cpu/fft,rfft,f64,4,1d_n1048576,pytorch-cpu,14.176915,0.106437,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=14.176915
+cpu/fft,irfft,c32,4,1d_n1048576,pytorch-cpu,3.128019,0.008420,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=3.128019
+cpu/fft,irfft,c64,4,1d_n1048576,pytorch-cpu,11.404885,0.027079,ok,torch.fft warmup before measured runs; input allocation outside timed region; operations_per_sample=1; median_batch_ms=11.404885
