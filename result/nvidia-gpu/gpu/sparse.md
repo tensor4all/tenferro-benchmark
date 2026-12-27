@@ -2,19 +2,19 @@
 
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/sparse`
-- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261219_082511/gpu_sparse.yaml`
-- Timestamp: `2026-12-19T08:25:11+00:00`
-- tenferro-rs commit: `52861eea99e507c87c6e1d780b6b3b1df8e39ab2`
+- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/gpu_sparse.yaml`
+- Timestamp: `2026-12-27T01:30:09+00:00`
+- tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 - Effort: `standard`; manifest version: `2`
-- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261219_082511/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
+- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-643dbc5c-49fa-dc70-e47b-0592120716c4`
+- UUID: `GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9`
 - Memory: `80 GiB`
-- Driver version: `595.112.07`
+- Driver version: `595.112.13`
 - CUDA version: `13.2`
 - CUDA runtime: `12.8`
 - cuDNN version: `91900`
@@ -35,7 +35,7 @@
 - NUMA nodes: `2`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-6.8.0-138-generic-x86_64-with-glibc2.39`
+- Python platform: `Linux-6.8.0-149-generic-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3,64-67; 4-7,68-71; 8-11,72-75; 12-15,76-79; 16-19,80-83; 20-23,84-87; 24-27,88-91; 28-31,92-95; 32-35,96-99; 36-39,100-103; 40-43,104-107; 44-47,108-111; 48-51,112-115; 52-55,116-119; 56-59,120-123; 60-63,124-127`
 - CPU boost: `enabled`
 - Container: `devcontainer`
@@ -52,13 +52,13 @@ Non-`ok` cells show the structured backend status.
 
 | Problem | PyTorch CUDA |
 |---|---:|
-| sparse_synthetic_64k_4m_spmm_f64_rhs1024 | 14.842 |
+| sparse_synthetic_64k_4m_spmm_f64_rhs1024 | 14.970 |
 
 ## gpu/sparse / spmv / allocating output
 
 | Problem | PyTorch CUDA |
 |---|---:|
-| sparse_synthetic_4m_64m_spmv_f64 | 2.114 |
+| sparse_synthetic_4m_64m_spmv_f64 | 2.309 |
 
 ## Sampling
 
@@ -66,8 +66,8 @@ JAX uses compiled JIT execution; compilation, planning and numerical checks are 
 
 | Problem | Backend | Ops/sample | Raw batch ms | Setup and precision |
 | --- | --- | ---: | --- | --- |
-| sparse_synthetic_4m_64m_spmv_f64 | pytorch-cuda | 1 | 2.11893, 2.11762, 2.11362, 2.11094, 2.11139, 2.11316, 2.11351 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
-| sparse_synthetic_64k_4m_spmm_f64_rhs1024 | pytorch-cuda | 1 | 14.7531, 14.8391, 14.8409, 14.845, 14.8421, 14.8432, 14.8504 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| sparse_synthetic_4m_64m_spmv_f64 | pytorch-cuda | 1 | 2.30916, 2.30024, 2.30468, 2.31598, 2.29557, 2.31597, 2.30919 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| sparse_synthetic_64k_4m_spmm_f64_rhs1024 | pytorch-cuda | 1 | 14.9623, 14.9642, 14.965, 14.9702, 15.0497, 15.0542, 15.0502 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
 
 ## Output retention bounds
 
