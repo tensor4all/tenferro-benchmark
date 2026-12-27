@@ -2,17 +2,17 @@
 
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/einsum`
-- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/gpu_einsum.yaml`
-- Timestamp: `2026-12-27T01:30:09+00:00`
+- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_081951/gpu_einsum.yaml`
+- Timestamp: `2026-12-27T08:19:51+00:00`
 - tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 - Effort: `standard`; manifest version: `2`
-- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
+- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_081951/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9`
+- UUID: `GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5`
 - Memory: `80 GiB`
 - Driver version: `595.112.13`
 - CUDA version: `13.2`
@@ -26,18 +26,17 @@
 
 ## CPU Information
 
-- Model: `AMD EPYC 7543 32-Core Processor`
+- Model: `AMD EPYC 7763 64-Core Processor`
 - Vendor: `AuthenticAMD`
-- Logical CPUs: `128`
+- Logical CPUs: `252`
 - Sockets: `2`
-- Cores per socket: `32`
-- Threads per core: `2`
+- Cores per socket: `126`
+- Threads per core: `1`
 - NUMA nodes: `2`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
 - Python platform: `Linux-6.8.0-149-generic-x86_64-with-glibc2.39`
-- L3 domains (shared CPUs): `0-3,64-67; 4-7,68-71; 8-11,72-75; 12-15,76-79; 16-19,80-83; 20-23,84-87; 24-27,88-91; 28-31,92-95; 32-35,96-99; 36-39,100-103; 40-43,104-107; 44-47,108-111; 48-51,112-115; 52-55,116-119; 56-59,120-123; 60-63,124-127`
-- CPU boost: `enabled`
+- L3 domains (shared CPUs): `0-125; 126-251`
 - Container: `devcontainer`
 
 Median time is reported in milliseconds for `ok` records.
@@ -52,7 +51,7 @@ Non-`ok` cells show the structured backend status.
 
 | Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
 |---|---:|---:|---:|
-| einsum_bin_matmul_3072_f64 | 3.166 | 3.177 | 3.261 |
+| einsum_bin_matmul_3072_f64 | 3.214 | 3.187 | 3.344 |
 
 ## API-inclusive eager results
 
@@ -62,7 +61,7 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 
 | Problem | tenferro-rs CUDA eager |
 |---|---:|
-| einsum_bin_matmul_3072_f64 | 3.158 |
+| einsum_bin_matmul_3072_f64 | 3.170 |
 
 ## Sampling
 
@@ -70,7 +69,7 @@ JAX uses compiled JIT execution; compilation, planning and numerical checks are 
 
 | Problem | Backend | Ops/sample | Raw batch ms | Setup and precision |
 | --- | --- | ---: | --- | --- |
-| einsum_bin_matmul_3072_f64 | tenferro-cuda-trace | 1 | 3.16576, 3.1663, 3.16839, 3.16658, 3.16705, 3.16593, 3.16521 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
-| einsum_bin_matmul_3072_f64 | tenferro-cuda-eager | 1 | 3.15677, 3.15809, 3.15753, 3.15872, 3.15759, 3.1573, 3.15793 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
-| einsum_bin_matmul_3072_f64 | pytorch-cuda | 1 | 3.17742, 3.18517, 3.17586, 3.17526, 3.19425, 3.18117, 3.17102 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
-| einsum_bin_matmul_3072_f64 | jax-cuda | 1 | 3.2498, 3.25077, 3.26094, 3.32221, 3.27762, 3.2567, 3.26904 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| einsum_bin_matmul_3072_f64 | tenferro-cuda-trace | 1 | 3.20669, 3.20836, 3.21449, 3.21066, 3.21742, 3.21903, 3.21548 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
+| einsum_bin_matmul_3072_f64 | tenferro-cuda-eager | 1 | 3.16135, 3.16226, 5.08895, 3.2344, 3.16456, 3.17049, 3.1945 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
+| einsum_bin_matmul_3072_f64 | pytorch-cuda | 1 | 3.19281, 3.19013, 3.18918, 3.18672, 3.18403, 3.18165, 3.18503 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| einsum_bin_matmul_3072_f64 | jax-cuda | 1 | 3.33828, 3.34363, 3.33371, 3.34258, 3.34459, 3.34761, 3.34622 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |

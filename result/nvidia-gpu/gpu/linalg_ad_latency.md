@@ -2,15 +2,15 @@
 
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/linalg_ad_latency`
-- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/gpu_linalg_ad_latency.yaml`
-- Timestamp: `2026-12-27T01:30:09+00:00`
+- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_081951/gpu_linalg_ad_latency.yaml`
+- Timestamp: `2026-12-27T08:19:51+00:00`
 - tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9`
+- UUID: `GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5`
 - Memory: `80 GiB`
 - Driver version: `595.112.13`
 - CUDA version: `13.2`
@@ -24,18 +24,17 @@
 
 ## CPU Information
 
-- Model: `AMD EPYC 7543 32-Core Processor`
+- Model: `AMD EPYC 7763 64-Core Processor`
 - Vendor: `AuthenticAMD`
-- Logical CPUs: `128`
+- Logical CPUs: `252`
 - Sockets: `2`
-- Cores per socket: `32`
-- Threads per core: `2`
+- Cores per socket: `126`
+- Threads per core: `1`
 - NUMA nodes: `2`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
 - Python platform: `Linux-6.8.0-149-generic-x86_64-with-glibc2.39`
-- L3 domains (shared CPUs): `0-3,64-67; 4-7,68-71; 8-11,72-75; 12-15,76-79; 16-19,80-83; 20-23,84-87; 24-27,88-91; 28-31,92-95; 32-35,96-99; 36-39,100-103; 40-43,104-107; 44-47,108-111; 48-51,112-115; 52-55,116-119; 56-59,120-123; 60-63,124-127`
-- CPU boost: `enabled`
+- L3 domains (shared CPUs): `0-125; 126-251`
 - Container: `devcontainer`
 
 Median ± IQR (ms). Missing backends are shown as `-`.
@@ -52,16 +51,16 @@ This suite exists to measure single-call latency and per-op overhead: the device
 
 | suite | benchmark | dtype | shape | tenferro-rs CUDA trace | tenferro-rs CUDA eager, per call, incl. AD prepare | tenferro-rs CUDA trace (deferred batch throughput) | PyTorch CUDA | JAX CUDA JIT |
 |---|---|---:|---|---:|---:|---:|---:|---:|
-| small | `grad_sum_eigh_jvp` | f64 | `4x4` | 0.349 ± 0.006 | - | - | 0.401 ± 0.015 | 0.322 ± 0.036 |
-| small | `grad_sum_eigh_vjp` | f64 | `4x4` | 0.344 ± 0.009 | - | - | 0.431 ± 0.010 | 0.295 ± 0.009 |
-| small | `grad_sum_lu_jvp` | f64 | `4x4` | 0.366 ± 0.007 | - | - | 0.604 ± 0.026 | 0.202 ± 0.013 |
-| small | `grad_sum_lu_vjp` | f64 | `4x4` | 0.363 ± 0.005 | - | - | 0.555 ± 0.020 | 0.174 ± 0.006 |
-| small | `grad_sum_qr_jvp` | f64 | `4x4` | 0.497 ± 0.003 | - | - | 0.454 ± 0.021 | 0.206 ± 0.015 |
-| small | `grad_sum_qr_vjp` | f64 | `4x4` | 0.466 ± 0.005 | - | - | 0.920 ± 0.127 | 0.201 ± 0.010 |
-| small | `grad_sum_solve_jvp` | f64 | `4x4,rhs=1` | 0.364 ± 0.012 | - | - | 0.564 ± 0.018 | 0.173 ± 0.003 |
-| small | `grad_sum_solve_vjp` | f64 | `4x4,rhs=1` | 0.364 ± 0.005 | - | - | 0.530 ± 0.025 | 0.181 ± 0.003 |
-| small | `grad_sum_svd_s_jvp` | f64 | `4x4` | 0.774 ± 0.007 | - | - | 0.585 ± 0.027 | 0.549 ± 0.082 |
-| small | `grad_sum_svd_s_vjp` | f64 | `4x4` | 0.775 ± 0.013 | - | - | 0.510 ± 0.047 | 0.407 ± 0.011 |
+| small | `grad_sum_eigh_jvp` | f64 | `4x4` | 0.395 ± 0.023 | - | - | 0.501 ± 0.025 | 0.405 ± 0.040 |
+| small | `grad_sum_eigh_vjp` | f64 | `4x4` | 0.374 ± 0.004 | - | - | 0.530 ± 0.026 | 0.392 ± 0.045 |
+| small | `grad_sum_lu_jvp` | f64 | `4x4` | 0.416 ± 0.004 | - | - | 0.827 ± 0.231 | 0.255 ± 0.011 |
+| small | `grad_sum_lu_vjp` | f64 | `4x4` | 0.428 ± 0.007 | - | - | 0.788 ± 0.418 | 0.309 ± 0.018 |
+| small | `grad_sum_qr_jvp` | f64 | `4x4` | 0.534 ± 0.008 | - | - | 0.572 ± 0.092 | 0.333 ± 0.071 |
+| small | `grad_sum_qr_vjp` | f64 | `4x4` | 0.536 ± 0.008 | - | - | 0.859 ± 0.145 | 0.275 ± 0.007 |
+| small | `grad_sum_solve_jvp` | f64 | `4x4,rhs=1` | 0.414 ± 0.012 | - | - | 0.737 ± 0.329 | 0.297 ± 0.036 |
+| small | `grad_sum_solve_vjp` | f64 | `4x4,rhs=1` | 0.422 ± 0.076 | - | - | 0.760 ± 0.103 | 0.276 ± 0.010 |
+| small | `grad_sum_svd_s_jvp` | f64 | `4x4` | 0.801 ± 0.010 | - | - | 0.699 ± 0.032 | 0.490 ± 0.012 |
+| small | `grad_sum_svd_s_vjp` | f64 | `4x4` | 0.783 ± 0.009 | - | - | 0.564 ± 0.037 | 0.578 ± 0.059 |
 
 ## Sampling and unsupported routes
 
@@ -69,8 +68,8 @@ This suite exists to measure single-call latency and per-op overhead: the device
 | --- | --- | ---: | ---: | --- |
 | linalg_ad_small_grad_sum_svd_s_jvp_f64_4 | tenferro-cuda-trace | 4 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_svd_s_vjp_f64_4 | tenferro-cuda-trace | 4 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_qr_jvp_f64_4 | tenferro-cuda-trace | 8 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_qr_vjp_f64_4 | tenferro-cuda-trace | 8 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_qr_jvp_f64_4 | tenferro-cuda-trace | 4 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_qr_vjp_f64_4 | tenferro-cuda-trace | 4 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_eigh_jvp_f64_4 | tenferro-cuda-trace | 8 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_eigh_vjp_f64_4 | tenferro-cuda-trace | 8 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_lu_jvp_f64_4 | tenferro-cuda-trace | 8 | 15 | steady_state_host_api_plus_device_sync |
@@ -78,25 +77,25 @@ This suite exists to measure single-call latency and per-op overhead: the device
 | linalg_ad_small_grad_sum_solve_jvp_f64_4 | tenferro-cuda-trace | 8 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_solve_vjp_f64_4 | tenferro-cuda-trace | 8 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_svd_s_jvp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_svd_s_vjp_f64_4 | pytorch-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_svd_s_vjp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_qr_jvp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_qr_vjp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_qr_vjp_f64_4 | pytorch-cuda | 2 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_eigh_jvp_f64_4 | pytorch-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_eigh_vjp_f64_4 | pytorch-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_lu_jvp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_eigh_vjp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_lu_jvp_f64_4 | pytorch-cuda | 2 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_lu_vjp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_solve_jvp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_solve_vjp_f64_4 | pytorch-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_svd_s_jvp_f64_4 | jax-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_svd_s_vjp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_qr_jvp_f64_4 | jax-cuda | 16 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_qr_vjp_f64_4 | jax-cuda | 16 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_svd_s_vjp_f64_4 | jax-cuda | 4 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_qr_jvp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_qr_vjp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_eigh_jvp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_small_grad_sum_eigh_vjp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_lu_jvp_f64_4 | jax-cuda | 16 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_lu_vjp_f64_4 | jax-cuda | 16 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_solve_jvp_f64_4 | jax-cuda | 16 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_small_grad_sum_solve_vjp_f64_4 | jax-cuda | 16 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_lu_jvp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_lu_vjp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_solve_jvp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_small_grad_sum_solve_vjp_f64_4 | jax-cuda | 8 | 15 | steady_state_host_api_plus_device_sync |
 
 ## Loss Definitions
 

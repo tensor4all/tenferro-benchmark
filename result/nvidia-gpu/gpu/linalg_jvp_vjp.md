@@ -2,15 +2,15 @@
 
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/linalg_jvp_vjp`
-- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/gpu_linalg_jvp_vjp.yaml`
-- Timestamp: `2026-12-27T01:30:09+00:00`
+- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_081951/gpu_linalg_jvp_vjp.yaml`
+- Timestamp: `2026-12-27T08:19:51+00:00`
 - tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9`
+- UUID: `GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5`
 - Memory: `80 GiB`
 - Driver version: `595.112.13`
 - CUDA version: `13.2`
@@ -24,18 +24,17 @@
 
 ## CPU Information
 
-- Model: `AMD EPYC 7543 32-Core Processor`
+- Model: `AMD EPYC 7763 64-Core Processor`
 - Vendor: `AuthenticAMD`
-- Logical CPUs: `128`
+- Logical CPUs: `252`
 - Sockets: `2`
-- Cores per socket: `32`
-- Threads per core: `2`
+- Cores per socket: `126`
+- Threads per core: `1`
 - NUMA nodes: `2`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
 - Python platform: `Linux-6.8.0-149-generic-x86_64-with-glibc2.39`
-- L3 domains (shared CPUs): `0-3,64-67; 4-7,68-71; 8-11,72-75; 12-15,76-79; 16-19,80-83; 20-23,84-87; 24-27,88-91; 28-31,92-95; 32-35,96-99; 36-39,100-103; 40-43,104-107; 44-47,108-111; 48-51,112-115; 52-55,116-119; 56-59,120-123; 60-63,124-127`
-- CPU boost: `enabled`
+- L3 domains (shared CPUs): `0-125; 126-251`
 - Container: `devcontainer`
 
 Median ± IQR (ms). Missing backends are shown as `-`.
@@ -51,16 +50,16 @@ Timed runs include the host API call and backend-native device synchronization w
 
 | suite | benchmark | dtype | shape | tenferro-rs CUDA trace | tenferro-rs CUDA eager, per call, incl. AD prepare | tenferro-rs CUDA trace (deferred batch throughput) | PyTorch CUDA | JAX CUDA JIT |
 |---|---|---:|---|---:|---:|---:|---:|---:|
-| large | `grad_sum_eigh_jvp` | f64 | `256x256` | 5.523 ± 0.012 | 5.770 ± 0.019 | - | 3.025 ± 0.017 | 3.002 ± 0.046 |
-| large | `grad_sum_eigh_vjp` | f64 | `256x256` | 5.481 ± 0.020 | 2.994 ± 0.053 | - | 3.218 ± 0.089 | 2.970 ± 0.110 |
-| large | `grad_sum_lu_jvp` | f64 | `256x256` | 1.555 ± 0.004 | 1.944 ± 0.039 | - | 1.143 ± 0.004 | 0.921 ± 0.077 |
-| large | `grad_sum_lu_vjp` | f64 | `256x256` | 1.537 ± 0.008 | 1.309 ± 0.007 | - | 0.899 ± 0.004 | 0.954 ± 0.028 |
-| large | `grad_sum_qr_jvp` | f64 | `256x256` | 2.768 ± 0.007 | 2.963 ± 0.018 | - | 1.475 ± 0.006 | 1.489 ± 0.032 |
-| large | `grad_sum_qr_vjp` | f64 | `256x256` | 2.763 ± 0.014 | 1.714 ± 0.010 | - | 1.455 ± 0.008 | 1.504 ± 0.082 |
-| large | `grad_sum_solve_jvp` | f64 | `256x256,rhs=1` | 1.452 ± 0.006 | 1.532 ± 0.007 | - | 0.916 ± 0.013 | 0.877 ± 0.086 |
-| large | `grad_sum_solve_vjp` | f64 | `256x256,rhs=1` | 1.451 ± 0.005 | 0.956 ± 0.010 | - | 1.725 ± 0.026 | 0.908 ± 0.079 |
-| large | `grad_sum_svd_s_jvp` | f64 | `256x256` | 23.441 ± 0.032 | 23.639 ± 0.132 | - | 12.559 ± 0.033 | 11.855 ± 0.083 |
-| large | `grad_sum_svd_s_vjp` | f64 | `256x256` | 23.438 ± 0.057 | 11.911 ± 0.062 | - | 12.618 ± 0.183 | 11.767 ± 0.086 |
+| large | `grad_sum_eigh_jvp` | f64 | `256x256` | 5.577 ± 0.073 | 5.809 ± 0.142 | - | 3.096 ± 0.057 | 3.007 ± 0.017 |
+| large | `grad_sum_eigh_vjp` | f64 | `256x256` | 5.503 ± 0.012 | 3.007 ± 0.045 | - | 3.203 ± 0.124 | 2.956 ± 0.031 |
+| large | `grad_sum_lu_jvp` | f64 | `256x256` | 1.627 ± 0.044 | 1.999 ± 0.161 | - | 1.163 ± 0.009 | 0.944 ± 0.014 |
+| large | `grad_sum_lu_vjp` | f64 | `256x256` | 1.999 ± 0.080 | 1.368 ± 0.070 | - | 0.926 ± 0.010 | 0.961 ± 0.011 |
+| large | `grad_sum_qr_jvp` | f64 | `256x256` | 2.772 ± 0.011 | 2.964 ± 0.026 | - | 1.494 ± 0.009 | 1.523 ± 0.035 |
+| large | `grad_sum_qr_vjp` | f64 | `256x256` | 2.765 ± 0.012 | 1.720 ± 0.009 | - | 1.489 ± 0.004 | 1.547 ± 0.024 |
+| large | `grad_sum_solve_jvp` | f64 | `256x256,rhs=1` | 1.470 ± 0.024 | 1.582 ± 0.048 | - | 0.988 ± 0.025 | 0.885 ± 0.011 |
+| large | `grad_sum_solve_vjp` | f64 | `256x256,rhs=1` | 1.756 ± 0.122 | 0.946 ± 0.042 | - | 1.817 ± 0.041 | 0.912 ± 0.006 |
+| large | `grad_sum_svd_s_jvp` | f64 | `256x256` | 23.415 ± 0.092 | 23.639 ± 0.121 | - | 12.795 ± 0.298 | 11.821 ± 0.061 |
+| large | `grad_sum_svd_s_vjp` | f64 | `256x256` | 23.358 ± 0.036 | 11.958 ± 0.180 | - | 12.695 ± 0.146 | 11.886 ± 0.042 |
 
 ## Sampling and unsupported routes
 
@@ -73,7 +72,7 @@ Timed runs include the host API call and backend-native device synchronization w
 | linalg_ad_large_grad_sum_eigh_jvp_f64_256 | tenferro-cuda-trace | 1 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_large_grad_sum_eigh_vjp_f64_256 | tenferro-cuda-trace | 1 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_large_grad_sum_lu_jvp_f64_256 | tenferro-cuda-trace | 2 | 15 | steady_state_host_api_plus_device_sync |
-| linalg_ad_large_grad_sum_lu_vjp_f64_256 | tenferro-cuda-trace | 2 | 15 | steady_state_host_api_plus_device_sync |
+| linalg_ad_large_grad_sum_lu_vjp_f64_256 | tenferro-cuda-trace | 1 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_large_grad_sum_solve_jvp_f64_256 | tenferro-cuda-trace | 2 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_large_grad_sum_solve_vjp_f64_256 | tenferro-cuda-trace | 2 | 15 | steady_state_host_api_plus_device_sync |
 | linalg_ad_large_grad_sum_svd_s_jvp_f64_256 | tenferro-cuda-eager | 1 | 15 | steady_state_host_api_plus_device_sync |
