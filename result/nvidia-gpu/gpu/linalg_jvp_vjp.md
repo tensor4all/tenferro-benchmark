@@ -2,17 +2,17 @@
 
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/linalg_jvp_vjp`
-- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261219_082511/gpu_linalg_jvp_vjp.yaml`
-- Timestamp: `2026-12-19T08:25:11+00:00`
-- tenferro-rs commit: `52861eea99e507c87c6e1d780b6b3b1df8e39ab2`
+- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/gpu_linalg_jvp_vjp.yaml`
+- Timestamp: `2026-12-27T01:30:09+00:00`
+- tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-643dbc5c-49fa-dc70-e47b-0592120716c4`
+- UUID: `GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9`
 - Memory: `80 GiB`
-- Driver version: `595.112.07`
+- Driver version: `595.112.13`
 - CUDA version: `13.2`
 - CUDA runtime: `12.8`
 - cuDNN version: `91900`
@@ -33,7 +33,7 @@
 - NUMA nodes: `2`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-6.8.0-138-generic-x86_64-with-glibc2.39`
+- Python platform: `Linux-6.8.0-149-generic-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3,64-67; 4-7,68-71; 8-11,72-75; 12-15,76-79; 16-19,80-83; 20-23,84-87; 24-27,88-91; 28-31,92-95; 32-35,96-99; 36-39,100-103; 40-43,104-107; 44-47,108-111; 48-51,112-115; 52-55,116-119; 56-59,120-123; 60-63,124-127`
 - CPU boost: `enabled`
 - Container: `devcontainer`
@@ -51,16 +51,16 @@ Timed runs include the host API call and backend-native device synchronization w
 
 | suite | benchmark | dtype | shape | tenferro-rs CUDA trace | tenferro-rs CUDA eager, per call, incl. AD prepare | tenferro-rs CUDA trace (deferred batch throughput) | PyTorch CUDA | JAX CUDA JIT |
 |---|---|---:|---|---:|---:|---:|---:|---:|
-| large | `grad_sum_eigh_jvp` | f64 | `256x256` | 5.454 ± 0.012 | 5.809 ± 0.022 | - | 3.068 ± 0.018 | 3.029 ± 0.083 |
-| large | `grad_sum_eigh_vjp` | f64 | `256x256` | 5.483 ± 0.079 | 3.027 ± 0.027 | - | 3.249 ± 0.030 | 3.010 ± 0.075 |
-| large | `grad_sum_lu_jvp` | f64 | `256x256` | 1.562 ± 0.009 | 1.999 ± 0.022 | - | 1.145 ± 0.004 | 0.908 ± 0.044 |
-| large | `grad_sum_lu_vjp` | f64 | `256x256` | 1.581 ± 0.078 | 1.347 ± 0.037 | - | 0.910 ± 0.009 | 0.965 ± 0.034 |
-| large | `grad_sum_qr_jvp` | f64 | `256x256` | 2.775 ± 0.033 | 2.953 ± 0.016 | - | 1.483 ± 0.007 | 1.535 ± 0.016 |
-| large | `grad_sum_qr_vjp` | f64 | `256x256` | 2.768 ± 0.020 | 1.731 ± 0.009 | - | 1.461 ± 0.007 | 1.493 ± 0.043 |
-| large | `grad_sum_solve_jvp` | f64 | `256x256,rhs=1` | 1.450 ± 0.022 | 1.539 ± 0.011 | - | 0.934 ± 0.008 | 0.839 ± 0.094 |
-| large | `grad_sum_solve_vjp` | f64 | `256x256,rhs=1` | 1.468 ± 0.023 | 0.941 ± 0.009 | - | 1.762 ± 0.047 | 0.929 ± 0.088 |
-| large | `grad_sum_svd_s_jvp` | f64 | `256x256` | 23.271 ± 0.064 | 23.441 ± 0.072 | - | 12.513 ± 0.031 | 11.850 ± 0.219 |
-| large | `grad_sum_svd_s_vjp` | f64 | `256x256` | 23.254 ± 0.025 | 11.822 ± 0.034 | - | 12.566 ± 0.066 | 11.729 ± 0.084 |
+| large | `grad_sum_eigh_jvp` | f64 | `256x256` | 5.523 ± 0.012 | 5.770 ± 0.019 | - | 3.025 ± 0.017 | 3.002 ± 0.046 |
+| large | `grad_sum_eigh_vjp` | f64 | `256x256` | 5.481 ± 0.020 | 2.994 ± 0.053 | - | 3.218 ± 0.089 | 2.970 ± 0.110 |
+| large | `grad_sum_lu_jvp` | f64 | `256x256` | 1.555 ± 0.004 | 1.944 ± 0.039 | - | 1.143 ± 0.004 | 0.921 ± 0.077 |
+| large | `grad_sum_lu_vjp` | f64 | `256x256` | 1.537 ± 0.008 | 1.309 ± 0.007 | - | 0.899 ± 0.004 | 0.954 ± 0.028 |
+| large | `grad_sum_qr_jvp` | f64 | `256x256` | 2.768 ± 0.007 | 2.963 ± 0.018 | - | 1.475 ± 0.006 | 1.489 ± 0.032 |
+| large | `grad_sum_qr_vjp` | f64 | `256x256` | 2.763 ± 0.014 | 1.714 ± 0.010 | - | 1.455 ± 0.008 | 1.504 ± 0.082 |
+| large | `grad_sum_solve_jvp` | f64 | `256x256,rhs=1` | 1.452 ± 0.006 | 1.532 ± 0.007 | - | 0.916 ± 0.013 | 0.877 ± 0.086 |
+| large | `grad_sum_solve_vjp` | f64 | `256x256,rhs=1` | 1.451 ± 0.005 | 0.956 ± 0.010 | - | 1.725 ± 0.026 | 0.908 ± 0.079 |
+| large | `grad_sum_svd_s_jvp` | f64 | `256x256` | 23.441 ± 0.032 | 23.639 ± 0.132 | - | 12.559 ± 0.033 | 11.855 ± 0.083 |
+| large | `grad_sum_svd_s_vjp` | f64 | `256x256` | 23.438 ± 0.057 | 11.911 ± 0.062 | - | 12.618 ± 0.183 | 11.767 ± 0.086 |
 
 ## Sampling and unsupported routes
 

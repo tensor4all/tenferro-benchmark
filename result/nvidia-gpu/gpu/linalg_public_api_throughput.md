@@ -2,17 +2,17 @@
 
 Measured cells: **58**. Unsupported cells: **6**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
 
-Logical traffic: this run measured a plain device copy of 67108864 bytes at **1448.2 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
+Logical traffic: this run measured a plain device copy of 67108864 bytes at **1417.6 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
-Raw run: `data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261219_082511/`.
+Raw run: `data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261227_013009/`.
 
 Large-shape view of the CUDA public linalg API surface: the 82 cases whose largest matrix dimension is at least 256. `large` is a shape class, not a measured classification: no row is asserted to be compute- or bandwidth-bound, and a memory-bound row takes the same time here as at a small shape (`householder_r_default_f32` measured 34.698 µs at 512x256 and 35.223 µs at 64x32). These rows are never comparable with, or averaged together with, the per-call overhead rows of `gpu/linalg_public_api_latency` (tenferro-rs #2087). Rows here are not lower than on pages published before this harness change for any timing reason: the sample clock starts inside `measure`, so engine construction was never part of a case median. What changed is repeated **untimed setup** work, which was removed: the CUDA engine is opened once per arm and held for the whole run instead of once per case, which shortens the untimed wall clock around the cases and moves no operation median on this page. The same problems, protocol and backends are split by shape class between the two suites. Issue 155.
 
-This run compiled **1 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **2.6 s** of its 31.4 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
+This run compiled **2 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **7.5 s** of its 36.4 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
 
 Values are median (IQR) **µs per operation**. Samples time batches of declared operations plus device synchronization; retained output memory is limited to 256 MiB. Batch counts and raw durations are preserved in JSONL.
 
-Cases marked † (**5** of 16) were sampled with a different number of operations per sample on different arms (see Ops/sample in the sampling table). Each value is still per operation, but the arms amortise launch and synchronization over different batch sizes, so a ratio between their columns is approximate and is not presented as a like-for-like comparison.
+Cases marked † (**4** of 16) were sampled with a different number of operations per sample on different arms (see Ops/sample in the sampling table). Each value is still per operation, but the arms amortise launch and synchronization over different batch sizes, so a ratio between their columns is approximate and is not presented as a like-for-like comparison.
 
 Setup, input transfers, library/plan initialization, JIT compilation, validation downloads and output destruction are outside timing. Intrinsic output allocation is inside timing; output-reuse rows instead use preallocated destinations across samples. Accumulating destinations are restored from prepared GPU seeds and synchronized before every batch clock, including initialization and calibration. Direct and eager each use one entered session across samples; direct FFT uses cached `FftExecutor`. JAX eager and compiled JIT are separate arms.
 
@@ -20,22 +20,22 @@ All measured output elements are checked against independently generated NumPy/S
 
 | Case | tenferro-cuda-direct | tenferro-cuda-direct launches/op | pytorch-cuda | jax-cuda |
 | --- | ---: | ---: | ---: | ---: |
-| cholesky_f64_512x512 | 322.714 (1.228) | 1 | 324.205 (2.213) | 310.493 (0.752) |
-| svdvals_f64_512x512 | 77532.863 (35.230) | 0 | 84403.008 (45.280) | 77976.243 (97.455) |
-| eigvalsh_f64_512x512 | 5568.935 (12.180) | 0 | 5608.564 (8.855) | 6145.315 (60.355) |
-| pinv_f64_512x512 | 77838.583 (27.720) | 20 | 84652.128 (75.199) | 78350.664 (74.480) |
-| inv_f64_512x512 † | 1901.752 (7.430) | 5 | 1789.742 (6.775) | 2015.691 (22.889) |
-| det_f64_512x512 | 1581.811 (5.225) | 13 | 1307.596 (3.777) | 1384.666 (7.435) |
-| norm_f64_512x512 † | 14.585 (0.016) | 3 | 9.787 (0.141) | 129.414 (6.730) |
-| triangular_solve_f64_512x512 † | 193.236 (0.541) | 0 | 305.990 (0.157) | 219.311 (0.945) |
-| svd_full_tall_f64_512x256 | 19571.426 (21.485) | — | 19862.066 (25.870) | 19753.806 (37.320) |
-| slogdet_positive_f64_256x256 | 652.118 (2.097) | — | 566.165 (0.795) | 577.740 (8.214) |
-| householder_qr_tall_f64_512x256 | 1358.616 (7.947) | — | 1337.456 (8.020) | 1413.141 (15.788) |
-| householder_from_factors_default_f64_512x256 | 1516.456 (4.898) | — | unsupported | unsupported |
-| householder_append_default_f64_512x256 | 780.073 (3.339) | — | unsupported | unsupported |
-| householder_r_default_f64_512x256 † | 16.182 (0.265) | — | 5.198 (0.199) | 67.387 (14.968) |
-| householder_q_columns_prefix_f64_512x256 † | 154.271 (0.250) | — | 70.067 (0.655) | 144.143 (20.336) |
-| lu_tall_f64_s256 | 799.381 (2.121) | — | unsupported | unsupported |
+| cholesky_f64_512x512 | 320.370 (2.078) | 1 | 324.375 (1.882) | 307.145 (2.860) |
+| svdvals_f64_512x512 | 77953.570 (41.970) | 0 | 84868.731 (202.917) | 78330.082 (108.676) |
+| eigvalsh_f64_512x512 | 5460.298 (10.546) | 0 | 5487.658 (7.145) | 6094.714 (23.700) |
+| pinv_f64_512x512 | 78206.192 (65.171) | 20 | 85064.972 (68.275) | 78707.207 (300.253) |
+| inv_f64_512x512 | 1891.042 (10.520) | 5 | 1787.595 (6.091) | 1843.411 (26.520) |
+| det_f64_512x512 | 1569.839 (5.900) | 13 | 1313.391 (5.682) | 1356.732 (40.310) |
+| norm_f64_512x512 † | 14.581 (0.011) | 3 | 9.584 (0.158) | 118.817 (25.963) |
+| triangular_solve_f64_512x512 † | 194.093 (0.653) | 0 | 307.424 (0.841) | 234.016 (5.028) |
+| svd_full_tall_f64_512x256 | 19638.184 (18.480) | — | 19943.057 (34.165) | 19649.754 (16.730) |
+| slogdet_positive_f64_256x256 | 643.943 (1.450) | — | 559.912 (1.130) | 555.845 (5.504) |
+| householder_qr_tall_f64_512x256 | 1342.802 (6.892) | — | 1313.316 (3.598) | 1374.962 (16.635) |
+| householder_from_factors_default_f64_512x256 | 1482.703 (14.165) | — | unsupported | unsupported |
+| householder_append_default_f64_512x256 | 771.502 (3.448) | — | unsupported | unsupported |
+| householder_r_default_f64_512x256 † | 7.515 (0.035) | — | 5.736 (0.058) | 92.111 (42.310) |
+| householder_q_columns_prefix_f64_512x256 † | 65.446 (0.676) | — | 63.835 (2.248) | 286.041 (105.846) |
+| lu_tall_f64_s256 | 797.627 (2.382) | — | unsupported | unsupported |
 
 ## API-inclusive eager results
 
@@ -43,91 +43,91 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 
 | Case | tenferro-cuda-eager | tenferro-cuda-eager launches/op |
 | --- | ---: | ---: |
-| cholesky_f64_512x512 | 342.250 (2.700) | 2 |
-| svdvals_f64_512x512 | 77793.963 (21.105) | 1 |
-| eigvalsh_f64_512x512 | 5596.005 (26.970) | 1 |
-| pinv_f64_512x512 | 78120.933 (33.800) | 18 |
-| inv_f64_512x512 † | 1937.761 (7.283) | 7 |
-| det_f64_512x512 | 1592.236 (3.305) | 14 |
-| norm_f64_512x512 † | 15.353 (0.162) | 3 |
-| triangular_solve_f64_512x512 † | 209.919 (0.237) | 2 |
-| svd_full_tall_f64_512x256 | 19659.256 (40.411) | — |
-| slogdet_positive_f64_256x256 | 659.726 (2.189) | — |
-| householder_qr_tall_f64_512x256 | 1419.231 (4.410) | — |
-| householder_from_factors_default_f64_512x256 | 1574.887 (11.767) | — |
-| householder_append_default_f64_512x256 | 826.766 (4.830) | — |
-| householder_r_default_f64_512x256 † | 20.701 (0.362) | — |
-| householder_q_columns_prefix_f64_512x256 † | 156.661 (0.173) | — |
-| lu_tall_f64_s256 | 818.493 (2.284) | — |
+| cholesky_f64_512x512 | 350.652 (2.021) | 2 |
+| svdvals_f64_512x512 | 78439.964 (361.648) | 1 |
+| eigvalsh_f64_512x512 | 5474.879 (10.505) | 1 |
+| pinv_f64_512x512 | 78459.834 (25.860) | 18 |
+| inv_f64_512x512 | 1929.757 (6.710) | 7 |
+| det_f64_512x512 | 1579.084 (8.490) | 14 |
+| norm_f64_512x512 † | 15.100 (0.225) | 3 |
+| triangular_solve_f64_512x512 † | 210.002 (0.431) | 2 |
+| svd_full_tall_f64_512x256 | 19780.355 (41.096) | — |
+| slogdet_positive_f64_256x256 | 677.706 (9.240) | — |
+| householder_qr_tall_f64_512x256 | 1422.287 (10.970) | — |
+| householder_from_factors_default_f64_512x256 | 1569.744 (13.065) | — |
+| householder_append_default_f64_512x256 | 815.950 (4.850) | — |
+| householder_r_default_f64_512x256 † | 14.050 (0.456) | — |
+| householder_q_columns_prefix_f64_512x256 † | 92.150 (10.165) | — |
+| lu_tall_f64_s256 | 816.210 (6.031) | — |
 
 ## Sampling
 
 | Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| cholesky_f64_512x512 | jax-cuda | 8 | 15 | 2.484 | 4194304 | 0.009 | 4.418e-07 |
-| cholesky_f64_512x512 | pytorch-cuda | 8 | 15 | 2.594 | 4194304 | 0.009 | 4.418e-07 |
-| cholesky_f64_512x512 | tenferro-cuda-direct | 8 | 15 | 2.582 | 4194304 | 0.009 | 4.418e-07 |
-| cholesky_f64_512x512 | tenferro-cuda-eager | 8 | 15 | 2.738 | 4194304 | 0.008 | 4.418e-07 |
-| det_f64_512x512 | jax-cuda | 2 | 15 | 2.769 | 2097160 | 0.001 | 1.426e-05 |
-| det_f64_512x512 | pytorch-cuda | 2 | 15 | 2.615 | 2097160 | 0.001 | 1.369e-05 |
-| det_f64_512x512 | tenferro-cuda-direct | 2 | 15 | 3.164 | 2097160 | 0.001 | 1.426e-05 |
-| det_f64_512x512 | tenferro-cuda-eager | 2 | 15 | 3.184 | 2097160 | 0.001 | 1.426e-05 |
-| eigvalsh_f64_512x512 | jax-cuda | 1 | 15 | 6.145 | 2101248 | 0.000 | 1.55e-06 |
-| eigvalsh_f64_512x512 | pytorch-cuda | 1 | 15 | 5.609 | 2101248 | 0.000 | 1.55e-06 |
-| eigvalsh_f64_512x512 | tenferro-cuda-direct | 1 | 15 | 5.569 | 2101248 | 0.000 | 1.55e-06 |
-| eigvalsh_f64_512x512 | tenferro-cuda-eager | 1 | 15 | 5.596 | 2101248 | 0.000 | 1.55e-06 |
+| cholesky_f64_512x512 | jax-cuda | 8 | 15 | 2.457 | 4194304 | 0.010 | 4.418e-07 |
+| cholesky_f64_512x512 | pytorch-cuda | 8 | 15 | 2.595 | 4194304 | 0.009 | 4.418e-07 |
+| cholesky_f64_512x512 | tenferro-cuda-direct | 8 | 15 | 2.563 | 4194304 | 0.009 | 4.418e-07 |
+| cholesky_f64_512x512 | tenferro-cuda-eager | 8 | 15 | 2.805 | 4194304 | 0.008 | 4.418e-07 |
+| det_f64_512x512 | jax-cuda | 2 | 15 | 2.713 | 2097160 | 0.001 | 1.426e-05 |
+| det_f64_512x512 | pytorch-cuda | 2 | 15 | 2.627 | 2097160 | 0.001 | 1.369e-05 |
+| det_f64_512x512 | tenferro-cuda-direct | 2 | 15 | 3.140 | 2097160 | 0.001 | 1.426e-05 |
+| det_f64_512x512 | tenferro-cuda-eager | 2 | 15 | 3.158 | 2097160 | 0.001 | 1.426e-05 |
+| eigvalsh_f64_512x512 | jax-cuda | 1 | 15 | 6.095 | 2101248 | 0.000 | 1.55e-06 |
+| eigvalsh_f64_512x512 | pytorch-cuda | 1 | 15 | 5.488 | 2101248 | 0.000 | 1.55e-06 |
+| eigvalsh_f64_512x512 | tenferro-cuda-direct | 1 | 15 | 5.460 | 2101248 | 0.000 | 1.55e-06 |
+| eigvalsh_f64_512x512 | tenferro-cuda-eager | 1 | 15 | 5.475 | 2101248 | 0.000 | 1.55e-06 |
 | householder_append_default_f64_512x256 | jax-cuda | — | — | — | 3147776 | unavailable | No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted. |
 | householder_append_default_f64_512x256 | pytorch-cuda | — | — | — | 3147776 | unavailable | No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted. |
-| householder_append_default_f64_512x256 | tenferro-cuda-direct | 4 | 15 | 3.120 | 3147776 | 0.003 | 9.992e-07 |
-| householder_append_default_f64_512x256 | tenferro-cuda-eager | 4 | 15 | 3.307 | 3147776 | 0.003 | 9.992e-07 |
+| householder_append_default_f64_512x256 | tenferro-cuda-direct | 4 | 15 | 3.086 | 3147776 | 0.003 | 9.992e-07 |
+| householder_append_default_f64_512x256 | tenferro-cuda-eager | 4 | 15 | 3.264 | 3147776 | 0.003 | 9.992e-07 |
 | householder_from_factors_default_f64_512x256 | jax-cuda | — | — | — | 3672064 | unavailable | No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted. |
 | householder_from_factors_default_f64_512x256 | pytorch-cuda | — | — | — | 3672064 | unavailable | No verified single public QR state initialization/update counterpart; factor multiplication or full refactorization is not substituted. |
-| householder_from_factors_default_f64_512x256 | tenferro-cuda-direct | 2 | 15 | 3.033 | 3672064 | 0.002 | 8.882e-07 |
-| householder_from_factors_default_f64_512x256 | tenferro-cuda-eager | 2 | 15 | 3.150 | 3672064 | 0.002 | 8.882e-07 |
-| householder_q_columns_prefix_f64_512x256 | jax-cuda | 16 | 15 | 2.306 | 1081344 | 0.005 | 1.136e-07 |
-| householder_q_columns_prefix_f64_512x256 | pytorch-cuda | 32 | 15 | 2.242 | 1081344 | 0.011 | 1.136e-07 |
-| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-direct | 16 | 15 | 2.468 | 1081344 | 0.005 | 1.136e-07 |
-| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-eager | 16 | 15 | 2.507 | 1081344 | 0.005 | 1.136e-07 |
-| householder_qr_tall_f64_512x256 | jax-cuda | 2 | 15 | 2.826 | 2099200 | 0.001 | 1.887e-06 |
-| householder_qr_tall_f64_512x256 | pytorch-cuda | 2 | 15 | 2.675 | 2099200 | 0.001 | 1.887e-06 |
-| householder_qr_tall_f64_512x256 | tenferro-cuda-direct | 2 | 15 | 2.717 | 2099200 | 0.001 | 9.992e-07 |
-| householder_qr_tall_f64_512x256 | tenferro-cuda-eager | 2 | 15 | 2.838 | 2099200 | 0.001 | 9.992e-07 |
-| householder_r_default_f64_512x256 | jax-cuda | 32 | 15 | 2.156 | 1572864 | 0.016 | 9.976e-07 |
-| householder_r_default_f64_512x256 | pytorch-cuda | 128 | 15 | 0.665 | 1572864 | 0.209 | 9.976e-07 |
-| householder_r_default_f64_512x256 | tenferro-cuda-direct | 32 | 15 | 0.518 | 1572864 | 0.067 | 9.976e-07 |
-| householder_r_default_f64_512x256 | tenferro-cuda-eager | 32 | 15 | 0.662 | 1572864 | 0.052 | 9.976e-07 |
-| inv_f64_512x512 | jax-cuda | 1 | 15 | 2.016 | 4194304 | 0.001 | 1.85e-06 |
-| inv_f64_512x512 | pytorch-cuda | 2 | 15 | 3.579 | 4194304 | 0.002 | 1.85e-06 |
-| inv_f64_512x512 | tenferro-cuda-direct | 2 | 15 | 3.804 | 4194304 | 0.002 | 1.85e-06 |
-| inv_f64_512x512 | tenferro-cuda-eager | 2 | 15 | 3.876 | 4194304 | 0.001 | 1.85e-06 |
+| householder_from_factors_default_f64_512x256 | tenferro-cuda-direct | 2 | 15 | 2.965 | 3672064 | 0.002 | 8.882e-07 |
+| householder_from_factors_default_f64_512x256 | tenferro-cuda-eager | 2 | 15 | 3.139 | 3672064 | 0.002 | 8.882e-07 |
+| householder_q_columns_prefix_f64_512x256 | jax-cuda | 8 | 15 | 2.288 | 1081344 | 0.003 | 1.136e-07 |
+| householder_q_columns_prefix_f64_512x256 | pytorch-cuda | 32 | 15 | 2.043 | 1081344 | 0.012 | 1.136e-07 |
+| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-direct | 32 | 15 | 2.094 | 1081344 | 0.012 | 1.136e-07 |
+| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-eager | 32 | 15 | 2.949 | 1081344 | 0.008 | 1.136e-07 |
+| householder_qr_tall_f64_512x256 | jax-cuda | 2 | 15 | 2.750 | 2099200 | 0.001 | 1.887e-06 |
+| householder_qr_tall_f64_512x256 | pytorch-cuda | 2 | 15 | 2.627 | 2099200 | 0.001 | 1.887e-06 |
+| householder_qr_tall_f64_512x256 | tenferro-cuda-direct | 2 | 15 | 2.686 | 2099200 | 0.001 | 9.992e-07 |
+| householder_qr_tall_f64_512x256 | tenferro-cuda-eager | 2 | 15 | 2.845 | 2099200 | 0.001 | 9.992e-07 |
+| householder_r_default_f64_512x256 | jax-cuda | 32 | 15 | 2.948 | 1572864 | 0.012 | 9.976e-07 |
+| householder_r_default_f64_512x256 | pytorch-cuda | 8 | 15 | 0.046 | 1572864 | 0.193 | 9.976e-07 |
+| householder_r_default_f64_512x256 | tenferro-cuda-direct | 32 | 15 | 0.240 | 1572864 | 0.148 | 9.976e-07 |
+| householder_r_default_f64_512x256 | tenferro-cuda-eager | 64 | 15 | 0.899 | 1572864 | 0.079 | 9.976e-07 |
+| inv_f64_512x512 | jax-cuda | 2 | 15 | 3.687 | 4194304 | 0.002 | 1.85e-06 |
+| inv_f64_512x512 | pytorch-cuda | 2 | 15 | 3.575 | 4194304 | 0.002 | 1.85e-06 |
+| inv_f64_512x512 | tenferro-cuda-direct | 2 | 15 | 3.782 | 4194304 | 0.002 | 1.85e-06 |
+| inv_f64_512x512 | tenferro-cuda-eager | 2 | 15 | 3.860 | 4194304 | 0.002 | 1.85e-06 |
 | lu_tall_f64_s256 | jax-cuda | — | — | — | 4718600 | unavailable | No verified single public API returns the matching P/L/U/parity contract; three-output LU plus parity computation is a different operation. |
 | lu_tall_f64_s256 | pytorch-cuda | — | — | — | 4718600 | unavailable | No verified single public API returns the matching P/L/U/parity contract; three-output LU plus parity computation is a different operation. |
-| lu_tall_f64_s256 | tenferro-cuda-direct | 4 | 15 | 3.198 | 4718600 | 0.004 | 1.102e-06 |
-| lu_tall_f64_s256 | tenferro-cuda-eager | 4 | 15 | 3.274 | 4718600 | 0.004 | 1.102e-06 |
-| norm_f64_512x512 | jax-cuda | 16 | 15 | 2.071 | 2097160 | 0.011 | 1.909e-07 |
-| norm_f64_512x512 | pytorch-cuda | 256 | 15 | 2.506 | 2097160 | 0.148 | 1.909e-07 |
-| norm_f64_512x512 | tenferro-cuda-direct | 256 | 15 | 3.734 | 2097160 | 0.099 | 0 |
-| norm_f64_512x512 | tenferro-cuda-eager | 128 | 15 | 1.965 | 2097160 | 0.094 | 0 |
-| pinv_f64_512x512 | jax-cuda | 1 | 15 | 78.351 | 4194320 | 0.000 | 8.975e-06 |
-| pinv_f64_512x512 | pytorch-cuda | 1 | 15 | 84.652 | 4194320 | 0.000 | 8.747e-06 |
-| pinv_f64_512x512 | tenferro-cuda-direct | 1 | 15 | 77.839 | 4194320 | 0.000 | 8.975e-06 |
-| pinv_f64_512x512 | tenferro-cuda-eager | 1 | 15 | 78.121 | 4194320 | 0.000 | 8.975e-06 |
-| slogdet_positive_f64_256x256 | jax-cuda | 4 | 15 | 2.311 | 524304 | 0.001 | 1.864e-06 |
-| slogdet_positive_f64_256x256 | pytorch-cuda | 4 | 15 | 2.265 | 524304 | 0.001 | 1.708e-06 |
-| slogdet_positive_f64_256x256 | tenferro-cuda-direct | 4 | 15 | 2.608 | 524304 | 0.001 | 1.864e-06 |
-| slogdet_positive_f64_256x256 | tenferro-cuda-eager | 4 | 15 | 2.639 | 524304 | 0.001 | 1.864e-06 |
-| svd_full_tall_f64_512x256 | jax-cuda | 1 | 15 | 19.754 | 3672064 | 0.000 | 7.76e-05 |
-| svd_full_tall_f64_512x256 | pytorch-cuda | 1 | 15 | 19.862 | 3672064 | 0.000 | 7.76e-05 |
-| svd_full_tall_f64_512x256 | tenferro-cuda-direct | 1 | 15 | 19.571 | 3672064 | 0.000 | 7.76e-05 |
-| svd_full_tall_f64_512x256 | tenferro-cuda-eager | 1 | 15 | 19.659 | 3672064 | 0.000 | 7.76e-05 |
-| svdvals_f64_512x512 | jax-cuda | 1 | 15 | 77.976 | 2101248 | 0.000 | 0.0002063 |
-| svdvals_f64_512x512 | pytorch-cuda | 1 | 15 | 84.403 | 2101248 | 0.000 | 0.0002066 |
-| svdvals_f64_512x512 | tenferro-cuda-direct | 1 | 15 | 77.533 | 2101248 | 0.000 | 0.0002063 |
-| svdvals_f64_512x512 | tenferro-cuda-eager | 1 | 15 | 77.794 | 2101248 | 0.000 | 0.0002063 |
-| triangular_solve_f64_512x512 | jax-cuda | 16 | 15 | 3.509 | 2162688 | 0.007 | 1.157e-06 |
-| triangular_solve_f64_512x512 | pytorch-cuda | 8 | 15 | 2.448 | 2162688 | 0.005 | 6.241e-07 |
-| triangular_solve_f64_512x512 | tenferro-cuda-direct | 16 | 15 | 3.092 | 2162688 | 0.008 | 1.157e-06 |
-| triangular_solve_f64_512x512 | tenferro-cuda-eager | 16 | 15 | 3.359 | 2162688 | 0.007 | 1.157e-06 |
+| lu_tall_f64_s256 | tenferro-cuda-direct | 4 | 15 | 3.191 | 4718600 | 0.004 | 1.102e-06 |
+| lu_tall_f64_s256 | tenferro-cuda-eager | 4 | 15 | 3.265 | 4718600 | 0.004 | 1.102e-06 |
+| norm_f64_512x512 | jax-cuda | 16 | 15 | 1.901 | 2097160 | 0.012 | 1.909e-07 |
+| norm_f64_512x512 | pytorch-cuda | 256 | 15 | 2.454 | 2097160 | 0.154 | 1.909e-07 |
+| norm_f64_512x512 | tenferro-cuda-direct | 256 | 15 | 3.733 | 2097160 | 0.101 | 0 |
+| norm_f64_512x512 | tenferro-cuda-eager | 256 | 15 | 3.866 | 2097160 | 0.098 | 0 |
+| pinv_f64_512x512 | jax-cuda | 1 | 15 | 78.707 | 4194320 | 0.000 | 8.975e-06 |
+| pinv_f64_512x512 | pytorch-cuda | 1 | 15 | 85.065 | 4194320 | 0.000 | 8.747e-06 |
+| pinv_f64_512x512 | tenferro-cuda-direct | 1 | 15 | 78.206 | 4194320 | 0.000 | 8.975e-06 |
+| pinv_f64_512x512 | tenferro-cuda-eager | 1 | 15 | 78.460 | 4194320 | 0.000 | 8.975e-06 |
+| slogdet_positive_f64_256x256 | jax-cuda | 4 | 15 | 2.223 | 524304 | 0.001 | 1.864e-06 |
+| slogdet_positive_f64_256x256 | pytorch-cuda | 4 | 15 | 2.240 | 524304 | 0.001 | 1.708e-06 |
+| slogdet_positive_f64_256x256 | tenferro-cuda-direct | 4 | 15 | 2.576 | 524304 | 0.001 | 1.864e-06 |
+| slogdet_positive_f64_256x256 | tenferro-cuda-eager | 4 | 15 | 2.711 | 524304 | 0.001 | 1.864e-06 |
+| svd_full_tall_f64_512x256 | jax-cuda | 1 | 15 | 19.650 | 3672064 | 0.000 | 7.76e-05 |
+| svd_full_tall_f64_512x256 | pytorch-cuda | 1 | 15 | 19.943 | 3672064 | 0.000 | 7.76e-05 |
+| svd_full_tall_f64_512x256 | tenferro-cuda-direct | 1 | 15 | 19.638 | 3672064 | 0.000 | 7.76e-05 |
+| svd_full_tall_f64_512x256 | tenferro-cuda-eager | 1 | 15 | 19.780 | 3672064 | 0.000 | 7.76e-05 |
+| svdvals_f64_512x512 | jax-cuda | 1 | 15 | 78.330 | 2101248 | 0.000 | 0.0002063 |
+| svdvals_f64_512x512 | pytorch-cuda | 1 | 15 | 84.869 | 2101248 | 0.000 | 0.0002066 |
+| svdvals_f64_512x512 | tenferro-cuda-direct | 1 | 15 | 77.954 | 2101248 | 0.000 | 0.0002063 |
+| svdvals_f64_512x512 | tenferro-cuda-eager | 1 | 15 | 78.440 | 2101248 | 0.000 | 0.0002063 |
+| triangular_solve_f64_512x512 | jax-cuda | 8 | 15 | 1.872 | 2162688 | 0.007 | 1.157e-06 |
+| triangular_solve_f64_512x512 | pytorch-cuda | 8 | 15 | 2.459 | 2162688 | 0.005 | 6.241e-07 |
+| triangular_solve_f64_512x512 | tenferro-cuda-direct | 16 | 15 | 3.105 | 2162688 | 0.008 | 1.157e-06 |
+| triangular_solve_f64_512x512 | tenferro-cuda-eager | 16 | 15 | 3.360 | 2162688 | 0.007 | 1.157e-06 |
 
 ## Run metadata
 
@@ -135,18 +135,18 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 schema_version: 1
 target_profile: nvidia-gpu
 suite_id: gpu/linalg_public_api_throughput
-suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261219_082511/gpu_linalg_public_api_throughput.yaml
-timestamp: '2026-12-19T08:25:11+00:00'
+suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/gpu_linalg_public_api_throughput.yaml
+timestamp: '2026-12-27T01:30:09+00:00'
 tenferro_rs:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
-  commit: 52861eea99e507c87c6e1d780b6b3b1df8e39ab2
+  commit: 4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
   dirty: false
   features:
   - cuda
   resolved_path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark
-  commit: 77af770a4a1ae9ed48b6629a5ccb59e012cb226a
+  commit: 0c8169e7625e9095ebaf50d602a8ab9ef00953db
   dirty: false
 resolved_deps:
   strided-perm:
@@ -263,8 +263,8 @@ build:
     target_cpu: null
 environment:
   container: devcontainer
-  hostname: ca2800b35361
-  os: Linux-6.8.0-138-generic-x86_64-with-glibc2.39
+  hostname: b1208dcd2193
+  os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
   arch: x86_64
   cpu: x86_64
   affinity:
@@ -303,7 +303,7 @@ environment:
     CUDA_HOME: /opt/tenferro-benchmark-ci/cuda
     CUDA_PATH: /opt/tenferro-benchmark-ci/cuda
     TENFERRO_CUTENSOR_PATH: /opt/tenferro-benchmark-ci/cutensor/lib/libcutensor.so.2
-    GPU_RUNTIME_SHA256: b0331f31934ce89c720414f333c5ec6437c2cffcaaaad76681634cd24998ab87
+    GPU_RUNTIME_SHA256: 6c570aee61e5c65ff784270426de74a90ea9e1222dd17345d99b1792c8aed6b7
     UV_PROJECT_ENVIRONMENT: /opt/tenferro-benchmark-ci/venv
     BENCH_RUNS: '15'
     BENCH_WARMUPS: '3'
@@ -370,9 +370,9 @@ julia:
 cuda:
   device_ordinal: 0
   device_name: NVIDIA A100 80GB PCIe
-  device_uuid: GPU-643dbc5c-49fa-dc70-e47b-0592120716c4
+  device_uuid: GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9
   device_memory_bytes: 85899345920
-  driver_version: 595.112.07
+  driver_version: 595.112.13
   runtime_version: '12.8'
   cuda_version: '13.2'
   toolkit_version: null
@@ -394,31 +394,31 @@ gpu_memory_calibration:
   traffic_model: one read plus one write of buffer_bytes per copy
   warmups: 3
   sample_ms:
-  - 0.09345
-  - 0.0934
-  - 0.09311
-  - 0.09213
-  - 0.09276
-  - 0.09214
-  - 0.09109
-  - 0.09303
-  - 0.09209
-  - 0.09183
-  - 0.093731
-  - 0.09267
-  - 0.09476
-  - 0.09268
-  - 0.09216
-  median_ms: 0.09268
-  bytes_per_second: 1448184376348.7268
+  - 0.09403
+  - 0.093401
+  - 0.097851
+  - 0.096431
+  - 0.092941
+  - 0.095791
+  - 0.09395
+  - 0.094171
+  - 0.098331
+  - 0.094681
+  - 0.094301
+  - 0.094771
+  - 0.095311
+  - 0.094411
+  - 0.09598
+  median_ms: 0.094681
+  bytes_per_second: 1417578268079.129
   torch_version: 2.11.0+cu128
   cuda_version: '12.8'
-  timestamp: '2026-12-19T08:35:59.840699+00:00'
+  timestamp: '2026-12-27T01:40:40.486492+00:00'
 gpu_assignment:
   role: benchmark
   physical_device_index: 0
-  device_uuid: GPU-643dbc5c-49fa-dc70-e47b-0592120716c4
-  cuda_visible_devices: GPU-643dbc5c-49fa-dc70-e47b-0592120716c4
+  device_uuid: GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9
+  cuda_visible_devices: GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9
   process_device_ordinal: 0
   verification_only: false
 collection:
@@ -443,8 +443,8 @@ collection:
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/benchmark_gpu_public_api.py: cc2ff6a800ce0a232d944dcbafedf2f9c4e42f1c8638657bbb8d4100ca67480d
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/gpu_public_api_ops.py: b6f23e5407b1305bbf6bc5ec651dadc0106c99d6bd7adb59399ab638b61ce36e
     scripts/run_gpu_public_api.sh: b6e863eb405813766614d960a06b65d7469886a3c047519654ba8a27f66b3662
-    data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261219_082511/fixtures/manifest.json: 8a74129fa252ab33835079b24a6ac6f6ab5b3b4e7796933304a8b929baf2626e
-    target/release/benchmark_gpu_public_api: afe9d24f54727ad95acd7a348a04e93374e31e5ea096c4e8539b957403dd4bc2
+    data/results/nvidia-gpu/gpu/linalg_public_api_throughput/20261227_013009/fixtures/manifest.json: 8a74129fa252ab33835079b24a6ac6f6ab5b3b4e7796933304a8b929baf2626e
+    target/release/benchmark_gpu_public_api: b84e28778d330dd29ff609300472218c6d809c6104b15cce2aa393749cd380bb
   reference_numpy_version: 2.4.2
   measurement_cpu:
     policy: 'disabled (GPU_BENCH_CPU_SELECT unset): arms run on the allocation unpinned'
@@ -454,33 +454,33 @@ collection:
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:36:39Z'
+        finished_at: '2026-12-27T01:41:24Z'
       pytorch-cuda:
         arm: pytorch-cuda
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:36:29Z'
+        finished_at: '2026-12-27T01:41:14Z'
       tenferro-cuda-direct:
         arm: tenferro-cuda-direct
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:36:10Z'
+        finished_at: '2026-12-27T01:40:56Z'
       tenferro-cuda-eager:
         arm: tenferro-cuda-eager
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:36:20Z'
+        finished_at: '2026-12-27T01:41:06Z'
   compile:
-    case_wall_seconds: 31.356
+    case_wall_seconds: 36.438
     compiling_processes: 1
-    modules_compiled: 1
+    modules_compiled: 2
     compile_time_ms: null
     compile_time_scope: 'not measured: no compile interval was recorded; `compile_modules`
       counts the NVRTC modules and the untimed wall is the case wall'
-    untimed_wall_seconds: 2.565
+    untimed_wall_seconds: 7.538
 ```
 
 ## Untimed work over the recorded budget
@@ -489,60 +489,58 @@ Each row records the wall clock it spent outside its timed region. These cases s
 
 | Case | Backend | Warning |
 | --- | --- | --- |
-| cholesky_f64_512x512 | tenferro-cuda-direct | cholesky_f64_512x512 untimed 191.7 ms is 495% of the 38.7 ms timed region (budget 20%) |
-| svdvals_f64_512x512 | tenferro-cuda-direct | svdvals_f64_512x512 untimed 551.8 ms is 47% of the 1163.1 ms timed region (budget 20%) |
-| eigvalsh_f64_512x512 | tenferro-cuda-direct | eigvalsh_f64_512x512 untimed 59.0 ms is 71% of the 83.5 ms timed region (budget 20%) |
-| pinv_f64_512x512 | tenferro-cuda-direct | pinv_f64_512x512 untimed 2564.8 ms is 220% of the 1167.7 ms timed region (budget 20%) |
-| inv_f64_512x512 | tenferro-cuda-direct | inv_f64_512x512 untimed 41.2 ms is 72% of the 57.1 ms timed region (budget 20%) |
-| det_f64_512x512 | tenferro-cuda-direct | det_f64_512x512 untimed 17.5 ms is 37% of the 47.4 ms timed region (budget 20%) |
-| norm_f64_512x512 | tenferro-cuda-direct | norm_f64_512x512 untimed 11.8 ms is 21% of the 56.0 ms timed region (budget 20%) |
-| triangular_solve_f64_512x512 | tenferro-cuda-direct | triangular_solve_f64_512x512 untimed 9.4 ms is 20% of the 46.4 ms timed region (budget 20%) |
-| svd_full_tall_f64_512x256 | tenferro-cuda-direct | svd_full_tall_f64_512x256 untimed 685.5 ms is 234% of the 293.6 ms timed region (budget 20%) |
-| slogdet_positive_f64_256x256 | tenferro-cuda-direct | slogdet_positive_f64_256x256 untimed 9.5 ms is 24% of the 39.2 ms timed region (budget 20%) |
-| householder_qr_tall_f64_512x256 | tenferro-cuda-direct | householder_qr_tall_f64_512x256 untimed 438.2 ms is 1074% of the 40.8 ms timed region (budget 20%) |
-| householder_from_factors_default_f64_512x256 | tenferro-cuda-direct | householder_from_factors_default_f64_512x256 untimed 428.4 ms is 941% of the 45.5 ms timed region (budget 20%) |
-| householder_append_default_f64_512x256 | tenferro-cuda-direct | householder_append_default_f64_512x256 untimed 421.9 ms is 902% of the 46.8 ms timed region (budget 20%) |
-| householder_r_default_f64_512x256 | tenferro-cuda-direct | householder_r_default_f64_512x256 untimed 10.6 ms is 137% of the 7.8 ms timed region (budget 20%) |
-| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-direct | householder_q_columns_prefix_f64_512x256 untimed 13.0 ms is 35% of the 37.4 ms timed region (budget 20%) |
-| lu_tall_f64_s256 | tenferro-cuda-direct | lu_tall_f64_s256 untimed 28.8 ms is 60% of the 48.0 ms timed region (budget 20%) |
-| cholesky_f64_512x512 | tenferro-cuda-eager | cholesky_f64_512x512 untimed 200.3 ms is 488% of the 41.0 ms timed region (budget 20%) |
-| svdvals_f64_512x512 | tenferro-cuda-eager | svdvals_f64_512x512 untimed 548.6 ms is 47% of the 1170.5 ms timed region (budget 20%) |
-| eigvalsh_f64_512x512 | tenferro-cuda-eager | eigvalsh_f64_512x512 untimed 58.3 ms is 69% of the 84.2 ms timed region (budget 20%) |
-| pinv_f64_512x512 | tenferro-cuda-eager | pinv_f64_512x512 untimed 2476.7 ms is 211% of the 1172.0 ms timed region (budget 20%) |
-| inv_f64_512x512 | tenferro-cuda-eager | inv_f64_512x512 untimed 43.7 ms is 74% of the 59.4 ms timed region (budget 20%) |
-| det_f64_512x512 | tenferro-cuda-eager | det_f64_512x512 untimed 19.5 ms is 41% of the 47.7 ms timed region (budget 20%) |
-| norm_f64_512x512 | tenferro-cuda-eager | norm_f64_512x512 untimed 7.4 ms is 25% of the 29.5 ms timed region (budget 20%) |
-| svd_full_tall_f64_512x256 | tenferro-cuda-eager | svd_full_tall_f64_512x256 untimed 707.5 ms is 240% of the 294.9 ms timed region (budget 20%) |
-| slogdet_positive_f64_256x256 | tenferro-cuda-eager | slogdet_positive_f64_256x256 untimed 9.9 ms is 25% of the 39.6 ms timed region (budget 20%) |
-| householder_qr_tall_f64_512x256 | tenferro-cuda-eager | householder_qr_tall_f64_512x256 untimed 434.8 ms is 1020% of the 42.6 ms timed region (budget 20%) |
-| householder_from_factors_default_f64_512x256 | tenferro-cuda-eager | householder_from_factors_default_f64_512x256 untimed 446.5 ms is 944% of the 47.3 ms timed region (budget 20%) |
-| householder_append_default_f64_512x256 | tenferro-cuda-eager | householder_append_default_f64_512x256 untimed 427.5 ms is 858% of the 49.8 ms timed region (budget 20%) |
-| householder_r_default_f64_512x256 | tenferro-cuda-eager | householder_r_default_f64_512x256 untimed 11.4 ms is 115% of the 10.0 ms timed region (budget 20%) |
-| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-eager | householder_q_columns_prefix_f64_512x256 untimed 13.5 ms is 36% of the 37.6 ms timed region (budget 20%) |
-| lu_tall_f64_s256 | tenferro-cuda-eager | lu_tall_f64_s256 untimed 29.4 ms is 60% of the 49.1 ms timed region (budget 20%) |
-| cholesky_f64_512x512 | pytorch-cuda | cholesky_f64_512x512 untimed 188.6 ms is 478% of the 39.4 ms timed region (budget 20%) |
-| svdvals_f64_512x512 | pytorch-cuda | svdvals_f64_512x512 untimed 600.5 ms is 47% of the 1282.5 ms timed region (budget 20%) |
-| eigvalsh_f64_512x512 | pytorch-cuda | eigvalsh_f64_512x512 untimed 73.2 ms is 87% of the 84.4 ms timed region (budget 20%) |
-| pinv_f64_512x512 | pytorch-cuda | pinv_f64_512x512 untimed 721.2 ms is 56% of the 1280.8 ms timed region (budget 20%) |
-| inv_f64_512x512 | pytorch-cuda | inv_f64_512x512 untimed 75.4 ms is 140% of the 53.7 ms timed region (budget 20%) |
-| det_f64_512x512 | pytorch-cuda | det_f64_512x512 untimed 569.2 ms is 1450% of the 39.3 ms timed region (budget 20%) |
-| norm_f64_512x512 | pytorch-cuda | norm_f64_512x512 untimed 51.4 ms is 136% of the 37.8 ms timed region (budget 20%) |
-| triangular_solve_f64_512x512 | pytorch-cuda | triangular_solve_f64_512x512 untimed 13.6 ms is 37% of the 36.7 ms timed region (budget 20%) |
-| svd_full_tall_f64_512x256 | pytorch-cuda | svd_full_tall_f64_512x256 untimed 219.0 ms is 73% of the 298.9 ms timed region (budget 20%) |
-| slogdet_positive_f64_256x256 | pytorch-cuda | slogdet_positive_f64_256x256 untimed 28.8 ms is 85% of the 34.0 ms timed region (budget 20%) |
-| householder_qr_tall_f64_512x256 | pytorch-cuda | householder_qr_tall_f64_512x256 untimed 226.9 ms is 566% of the 40.1 ms timed region (budget 20%) |
-| householder_r_default_f64_512x256 | pytorch-cuda | householder_r_default_f64_512x256 untimed 16.5 ms is 164% of the 10.1 ms timed region (budget 20%) |
-| householder_q_columns_prefix_f64_512x256 | pytorch-cuda | householder_q_columns_prefix_f64_512x256 untimed 16.7 ms is 50% of the 33.8 ms timed region (budget 20%) |
-| cholesky_f64_512x512 | jax-cuda | cholesky_f64_512x512 untimed 471.9 ms is 1267% of the 37.3 ms timed region (budget 20%) |
-| svdvals_f64_512x512 | jax-cuda | svdvals_f64_512x512 untimed 693.2 ms is 59% of the 1176.1 ms timed region (budget 20%) |
-| eigvalsh_f64_512x512 | jax-cuda | eigvalsh_f64_512x512 untimed 199.4 ms is 216% of the 92.4 ms timed region (budget 20%) |
-| pinv_f64_512x512 | jax-cuda | pinv_f64_512x512 untimed 1113.4 ms is 95% of the 1175.3 ms timed region (budget 20%) |
-| inv_f64_512x512 | jax-cuda | inv_f64_512x512 untimed 233.5 ms is 771% of the 30.3 ms timed region (budget 20%) |
-| det_f64_512x512 | jax-cuda | det_f64_512x512 untimed 284.1 ms is 683% of the 41.6 ms timed region (budget 20%) |
-| norm_f64_512x512 | jax-cuda | norm_f64_512x512 untimed 210.0 ms is 706% of the 29.8 ms timed region (budget 20%) |
-| triangular_solve_f64_512x512 | jax-cuda | triangular_solve_f64_512x512 untimed 150.5 ms is 286% of the 52.7 ms timed region (budget 20%) |
-| svd_full_tall_f64_512x256 | jax-cuda | svd_full_tall_f64_512x256 untimed 411.5 ms is 139% of the 296.7 ms timed region (budget 20%) |
-| slogdet_positive_f64_256x256 | jax-cuda | slogdet_positive_f64_256x256 untimed 247.0 ms is 715% of the 34.6 ms timed region (budget 20%) |
-| householder_qr_tall_f64_512x256 | jax-cuda | householder_qr_tall_f64_512x256 untimed 351.3 ms is 827% of the 42.5 ms timed region (budget 20%) |
-| householder_r_default_f64_512x256 | jax-cuda | householder_r_default_f64_512x256 untimed 240.8 ms is 802% of the 30.0 ms timed region (budget 20%) |
-| householder_q_columns_prefix_f64_512x256 | jax-cuda | householder_q_columns_prefix_f64_512x256 untimed 226.5 ms is 579% of the 39.1 ms timed region (budget 20%) |
+| cholesky_f64_512x512 | tenferro-cuda-direct | cholesky_f64_512x512 untimed 188.2 ms is 489% of the 38.4 ms timed region (budget 20%) |
+| svdvals_f64_512x512 | tenferro-cuda-direct | svdvals_f64_512x512 untimed 553.0 ms is 47% of the 1169.4 ms timed region (budget 20%) |
+| eigvalsh_f64_512x512 | tenferro-cuda-direct | eigvalsh_f64_512x512 untimed 57.9 ms is 71% of the 81.9 ms timed region (budget 20%) |
+| pinv_f64_512x512 | tenferro-cuda-direct | pinv_f64_512x512 untimed 2808.8 ms is 239% of the 1174.3 ms timed region (budget 20%) |
+| inv_f64_512x512 | tenferro-cuda-direct | inv_f64_512x512 untimed 37.3 ms is 65% of the 56.9 ms timed region (budget 20%) |
+| det_f64_512x512 | tenferro-cuda-direct | det_f64_512x512 untimed 23.2 ms is 49% of the 47.2 ms timed region (budget 20%) |
+| norm_f64_512x512 | tenferro-cuda-direct | norm_f64_512x512 untimed 12.4 ms is 22% of the 56.0 ms timed region (budget 20%) |
+| svd_full_tall_f64_512x256 | tenferro-cuda-direct | svd_full_tall_f64_512x256 untimed 714.2 ms is 241% of the 296.2 ms timed region (budget 20%) |
+| slogdet_positive_f64_256x256 | tenferro-cuda-direct | slogdet_positive_f64_256x256 untimed 9.6 ms is 25% of the 38.6 ms timed region (budget 20%) |
+| householder_qr_tall_f64_512x256 | tenferro-cuda-direct | householder_qr_tall_f64_512x256 untimed 4728.8 ms is 11739% of the 40.3 ms timed region (budget 20%) |
+| householder_from_factors_default_f64_512x256 | tenferro-cuda-direct | householder_from_factors_default_f64_512x256 untimed 445.0 ms is 997% of the 44.6 ms timed region (budget 20%) |
+| householder_append_default_f64_512x256 | tenferro-cuda-direct | householder_append_default_f64_512x256 untimed 448.9 ms is 964% of the 46.6 ms timed region (budget 20%) |
+| householder_r_default_f64_512x256 | tenferro-cuda-direct | householder_r_default_f64_512x256 untimed 14.1 ms is 389% of the 3.6 ms timed region (budget 20%) |
+| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-direct | householder_q_columns_prefix_f64_512x256 untimed 12.3 ms is 39% of the 31.4 ms timed region (budget 20%) |
+| lu_tall_f64_s256 | tenferro-cuda-direct | lu_tall_f64_s256 untimed 22.8 ms is 48% of the 47.8 ms timed region (budget 20%) |
+| cholesky_f64_512x512 | tenferro-cuda-eager | cholesky_f64_512x512 untimed 183.4 ms is 436% of the 42.1 ms timed region (budget 20%) |
+| svdvals_f64_512x512 | tenferro-cuda-eager | svdvals_f64_512x512 untimed 553.2 ms is 47% of the 1178.6 ms timed region (budget 20%) |
+| eigvalsh_f64_512x512 | tenferro-cuda-eager | eigvalsh_f64_512x512 untimed 67.8 ms is 83% of the 82.2 ms timed region (budget 20%) |
+| pinv_f64_512x512 | tenferro-cuda-eager | pinv_f64_512x512 untimed 2950.3 ms is 250% of the 1178.9 ms timed region (budget 20%) |
+| inv_f64_512x512 | tenferro-cuda-eager | inv_f64_512x512 untimed 47.6 ms is 82% of the 57.9 ms timed region (budget 20%) |
+| det_f64_512x512 | tenferro-cuda-eager | det_f64_512x512 untimed 18.6 ms is 39% of the 47.4 ms timed region (budget 20%) |
+| svd_full_tall_f64_512x256 | tenferro-cuda-eager | svd_full_tall_f64_512x256 untimed 730.6 ms is 246% of the 296.9 ms timed region (budget 20%) |
+| slogdet_positive_f64_256x256 | tenferro-cuda-eager | slogdet_positive_f64_256x256 untimed 10.6 ms is 26% of the 40.9 ms timed region (budget 20%) |
+| householder_qr_tall_f64_512x256 | tenferro-cuda-eager | householder_qr_tall_f64_512x256 untimed 451.4 ms is 1056% of the 42.7 ms timed region (budget 20%) |
+| householder_from_factors_default_f64_512x256 | tenferro-cuda-eager | householder_from_factors_default_f64_512x256 untimed 457.8 ms is 971% of the 47.1 ms timed region (budget 20%) |
+| householder_append_default_f64_512x256 | tenferro-cuda-eager | householder_append_default_f64_512x256 untimed 449.4 ms is 916% of the 49.0 ms timed region (budget 20%) |
+| householder_r_default_f64_512x256 | tenferro-cuda-eager | householder_r_default_f64_512x256 untimed 9.0 ms is 67% of the 13.6 ms timed region (budget 20%) |
+| householder_q_columns_prefix_f64_512x256 | tenferro-cuda-eager | householder_q_columns_prefix_f64_512x256 untimed 15.2 ms is 35% of the 43.3 ms timed region (budget 20%) |
+| lu_tall_f64_s256 | tenferro-cuda-eager | lu_tall_f64_s256 untimed 27.9 ms is 57% of the 49.0 ms timed region (budget 20%) |
+| cholesky_f64_512x512 | pytorch-cuda | cholesky_f64_512x512 untimed 217.5 ms is 559% of the 38.9 ms timed region (budget 20%) |
+| svdvals_f64_512x512 | pytorch-cuda | svdvals_f64_512x512 untimed 602.1 ms is 47% of the 1280.3 ms timed region (budget 20%) |
+| eigvalsh_f64_512x512 | pytorch-cuda | eigvalsh_f64_512x512 untimed 59.8 ms is 73% of the 82.3 ms timed region (budget 20%) |
+| pinv_f64_512x512 | pytorch-cuda | pinv_f64_512x512 untimed 712.6 ms is 56% of the 1278.0 ms timed region (budget 20%) |
+| inv_f64_512x512 | pytorch-cuda | inv_f64_512x512 untimed 68.9 ms is 128% of the 54.0 ms timed region (budget 20%) |
+| det_f64_512x512 | pytorch-cuda | det_f64_512x512 untimed 572.1 ms is 1452% of the 39.4 ms timed region (budget 20%) |
+| norm_f64_512x512 | pytorch-cuda | norm_f64_512x512 untimed 41.8 ms is 113% of the 37.0 ms timed region (budget 20%) |
+| triangular_solve_f64_512x512 | pytorch-cuda | triangular_solve_f64_512x512 untimed 12.9 ms is 35% of the 36.9 ms timed region (budget 20%) |
+| svd_full_tall_f64_512x256 | pytorch-cuda | svd_full_tall_f64_512x256 untimed 220.7 ms is 74% of the 299.1 ms timed region (budget 20%) |
+| slogdet_positive_f64_256x256 | pytorch-cuda | slogdet_positive_f64_256x256 untimed 27.3 ms is 81% of the 33.6 ms timed region (budget 20%) |
+| householder_qr_tall_f64_512x256 | pytorch-cuda | householder_qr_tall_f64_512x256 untimed 221.9 ms is 563% of the 39.4 ms timed region (budget 20%) |
+| householder_r_default_f64_512x256 | pytorch-cuda | householder_r_default_f64_512x256 untimed 10.8 ms is 1534% of the 0.7 ms timed region (budget 20%) |
+| householder_q_columns_prefix_f64_512x256 | pytorch-cuda | householder_q_columns_prefix_f64_512x256 untimed 19.6 ms is 61% of the 32.2 ms timed region (budget 20%) |
+| cholesky_f64_512x512 | jax-cuda | cholesky_f64_512x512 untimed 511.9 ms is 1391% of the 36.8 ms timed region (budget 20%) |
+| svdvals_f64_512x512 | jax-cuda | svdvals_f64_512x512 untimed 672.5 ms is 57% of the 1175.9 ms timed region (budget 20%) |
+| eigvalsh_f64_512x512 | jax-cuda | eigvalsh_f64_512x512 untimed 195.6 ms is 214% of the 91.4 ms timed region (budget 20%) |
+| pinv_f64_512x512 | jax-cuda | pinv_f64_512x512 untimed 1108.9 ms is 94% of the 1181.2 ms timed region (budget 20%) |
+| inv_f64_512x512 | jax-cuda | inv_f64_512x512 untimed 236.5 ms is 425% of the 55.6 ms timed region (budget 20%) |
+| det_f64_512x512 | jax-cuda | det_f64_512x512 untimed 273.0 ms is 670% of the 40.8 ms timed region (budget 20%) |
+| norm_f64_512x512 | jax-cuda | norm_f64_512x512 untimed 203.3 ms is 764% of the 26.6 ms timed region (budget 20%) |
+| triangular_solve_f64_512x512 | jax-cuda | triangular_solve_f64_512x512 untimed 149.5 ms is 528% of the 28.3 ms timed region (budget 20%) |
+| svd_full_tall_f64_512x256 | jax-cuda | svd_full_tall_f64_512x256 untimed 392.0 ms is 133% of the 294.7 ms timed region (budget 20%) |
+| slogdet_positive_f64_256x256 | jax-cuda | slogdet_positive_f64_256x256 untimed 253.4 ms is 754% of the 33.6 ms timed region (budget 20%) |
+| householder_qr_tall_f64_512x256 | jax-cuda | householder_qr_tall_f64_512x256 untimed 328.9 ms is 797% of the 41.3 ms timed region (budget 20%) |
+| householder_r_default_f64_512x256 | jax-cuda | householder_r_default_f64_512x256 untimed 225.7 ms is 608% of the 37.1 ms timed region (budget 20%) |
+| householder_q_columns_prefix_f64_512x256 | jax-cuda | householder_q_columns_prefix_f64_512x256 untimed 191.1 ms is 604% of the 31.7 ms timed region (budget 20%) |

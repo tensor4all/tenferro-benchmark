@@ -2,13 +2,13 @@
 
 Measured cells: **79**. Unsupported cells: **6**, including **0** numerically verified but timing-excluded cells. Historical cells: **24** (status `superseded`, excluded from the current counts above and listed under Superseded rows). Unsupported and historical cells do not count as measured coverage.
 
-Logical traffic: this run measured a plain device copy of 67108864 bytes at **1448.8 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
+Logical traffic: this run measured a plain device copy of 67108864 bytes at **1384.5 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
-Raw run: `data/results/nvidia-gpu/gpu/nn/20261219_082511/`.
+Raw run: `data/results/nvidia-gpu/gpu/nn/20261227_013009/`.
 
 Isolated public APIs and explicit unsupported timing contracts. Issue 155.
 
-This run compiled **5 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **0.8 s** of its 17.2 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
+This run compiled **5 NVRTC modules** in 1 of its arms, because the CUDA artifact cache started cold. The untimed wall of the cases that compiled is **0.7 s** of its 16.0 s of recorded case wall clock, and that wall also holds their fixture read, transfers and verification, so it is not a compile time.
 
 Values are median (IQR) **µs per operation**. Samples time batches of declared operations plus device synchronization; retained output memory is limited to 256 MiB. Batch counts and raw durations are preserved in JSONL.
 
@@ -24,29 +24,29 @@ Axis-specific cases declare a `layout_class` (`contiguous_axis` or `strided_axis
 
 | Case | Layout class | tenferro-cuda-direct | tenferro-cuda-direct launches/op | tenferro-cuda-trace | tenferro-cuda-trace launches/op | pytorch-cuda | jax-cuda |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| sigmoid_f64_n1048576 † | — | 16.848 (0.049) | 1 | 27.030 (1.753) | 1 | 10.001 (0.059) | 54.635 (1.892) |
-| silu_f64_n1048576 | — | 17.066 (0.051) | 1 | 27.917 (0.174) | 1 | 11.196 (0.076) | 58.747 (3.040) |
-| softplus_f64_n1048576 | — | 28.209 (0.028) | 1 | 38.864 (0.253) | 1 | 25.719 (0.067) | 50.560 (1.658) |
-| gelu_f64_n1048576 † | — | 20.851 (0.033) | 1 | 31.627 (0.250) | 1 | 15.070 (0.038) | 616.581 (108.316) |
-| gelu_tanh_f64_n1048576 † | — | 15.654 (0.032) | 1 | 26.185 (0.314) | 1 | 9.485 (0.037) | 943.443 (23.851) |
+| sigmoid_f64_n1048576 † | — | 16.900 (0.086) | 1 | 27.296 (0.465) | 1 | 10.129 (0.090) | 53.470 (4.579) |
+| silu_f64_n1048576 | — | 17.164 (0.046) | 1 | 27.692 (0.238) | 1 | 11.272 (0.056) | 50.080 (2.791) |
+| softplus_f64_n1048576 | — | 28.382 (0.047) | 1 | 39.025 (0.253) | 1 | 25.851 (0.047) | 45.394 (1.622) |
+| gelu_f64_n1048576 † | — | 20.927 (0.055) | 1 | 31.997 (0.207) | 1 | 15.146 (0.014) | 538.585 (10.910) |
+| gelu_tanh_f64_n1048576 † | — | 15.725 (0.054) | 1 | 26.557 (0.240) | 1 | 9.513 (0.045) | 750.044 (55.004) |
 | softmax_f64_n1048576 † | — | 90.839 (0.071) (superseded) | — | — | — | 16.503 (0.034) (superseded) | 308.466 (8.197) (superseded) |
-| softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 88.199 (0.227) | 9 | 267.871 (0.966) | 13 | 16.469 (0.031) | 441.295 (14.691) |
-| softmax_strided_axis_f64_n1048576 † | strided_axis | 85.727 (0.062) | 9 | 259.463 (0.614) | 13 | 1429.406 (1.045) | 459.157 (41.825) |
+| softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 88.549 (0.089) | 9 | 270.516 (0.764) | 13 | 16.645 (0.049) | 367.222 (11.823) |
+| softmax_strided_axis_f64_n1048576 † | strided_axis | 85.854 (0.098) | 9 | 262.270 (12.862) | 13 | 1424.697 (1.550) | 369.961 (4.928) |
 | log_softmax_f64_n1048576 | — | 92.765 (0.097) (superseded) | — | — | — | 12.878 (0.025) (superseded) | 38.714 (1.147) (superseded) |
-| log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 89.855 (0.111) | 10 | 271.157 (0.966) | 14 | 12.871 (0.074) | 51.664 (1.264) |
-| log_softmax_strided_axis_f64_n1048576 † | strided_axis | 87.153 (0.113) | 10 | 264.070 (1.018) | 14 | 917.023 (0.504) | 59.904 (1.804) |
+| log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 90.447 (0.142) | 10 | 274.688 (1.419) | 14 | 13.385 (0.037) | 47.693 (0.855) |
+| log_softmax_strided_axis_f64_n1048576 † | strided_axis | 87.490 (0.163) | 10 | 266.091 (2.305) | 14 | 916.361 (0.625) | 56.790 (3.975) |
 | masked_softmax_f64_n1048576 † | — | 116.282 (0.123) (superseded) | — | — | — | unsupported (superseded) | 530.866 (11.516) (superseded) |
-| masked_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 116.220 (0.135) | 10 | 326.129 (0.869) | 15 | unsupported | 767.128 (34.198) |
-| masked_softmax_strided_axis_f64_n1048576 † | strided_axis | 113.078 (0.084) | 10 | 316.787 (0.928) | 15 | unsupported | 736.001 (94.200) |
+| masked_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 143.723 (0.266) | 11 | 389.096 (1.408) | 17 | unsupported | 600.108 (35.069) |
+| masked_softmax_strided_axis_f64_n1048576 † | strided_axis | 140.477 (0.362) | 11 | 378.718 (1.306) | 17 | unsupported | 618.620 (18.377) |
 | masked_log_softmax_f64_n1048576 | — | 114.346 (0.149) (superseded) | — | — | — | unsupported (superseded) | 39.287 (1.342) (superseded) |
-| masked_log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 114.409 (0.153) | 11 | 326.704 (0.732) | 16 | unsupported | 53.038 (0.825) |
-| masked_log_softmax_strided_axis_f64_n1048576 † | strided_axis | 111.261 (0.109) | 11 | 316.686 (0.825) | 16 | unsupported | 70.783 (1.673) |
+| masked_log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 141.231 (0.164) | 12 | 390.457 (1.721) | 18 | unsupported | 49.650 (1.608) |
+| masked_log_softmax_strided_axis_f64_n1048576 † | strided_axis | 137.226 (0.338) | 12 | 381.355 (1.098) | 18 | unsupported | 56.137 (2.052) |
 | layer_norm_f64_n1048576 | — | 87.836 (0.101) (superseded) | — | — | — | 30.616 (0.047) (superseded) | 103.348 (4.837) (superseded) |
-| layer_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 80.746 (0.101) | 10 | 270.415 (0.449) | 15 | 30.765 (0.092) | 147.130 (11.171) |
-| layer_norm_strided_axis_f64_n1048576 † | strided_axis | 80.493 (0.108) | 10 | 262.253 (0.861) | 15 | 48.243 (0.070) | 132.493 (2.708) |
+| layer_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 80.957 (0.137) | 10 | 273.664 (0.852) | 15 | 30.427 (0.079) | 109.755 (3.670) |
+| layer_norm_strided_axis_f64_n1048576 † | strided_axis | 81.152 (0.097) | 10 | 266.127 (1.291) | 15 | 49.193 (0.244) | 111.501 (1.935) |
 | rms_norm_f64_n1048576 | — | 48.772 (0.076) (superseded) | — | — | — | 30.500 (0.063) (superseded) | unsupported (superseded) |
-| rms_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 42.896 (0.093) | 6 | 150.210 (1.167) | 9 | 30.600 (0.066) | unsupported |
-| rms_norm_strided_axis_f64_n1048576 † | strided_axis | 43.931 (0.047) | 6 | 149.032 (1.012) | 9 | 48.053 (0.085) | unsupported |
+| rms_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 43.249 (0.281) | 6 | 152.038 (0.321) | 9 | 30.177 (0.195) | unsupported |
+| rms_norm_strided_axis_f64_n1048576 † | strided_axis | 44.051 (0.150) | 6 | 150.423 (1.178) | 9 | 48.527 (0.055) | unsupported |
 
 ## API-inclusive eager results
 
@@ -54,29 +54,29 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 
 | Case | Layout class | tenferro-cuda-eager | tenferro-cuda-eager launches/op |
 | --- | --- | ---: | ---: |
-| sigmoid_f64_n1048576 † | — | 16.739 (0.042) | 1 |
-| silu_f64_n1048576 | — | 16.942 (0.058) | 1 |
-| softplus_f64_n1048576 | — | 28.054 (0.034) | 1 |
-| gelu_f64_n1048576 † | — | 20.805 (0.052) | 1 |
-| gelu_tanh_f64_n1048576 † | — | 15.508 (0.061) | 1 |
+| sigmoid_f64_n1048576 † | — | 17.154 (0.207) | 1 |
+| silu_f64_n1048576 | — | 17.236 (0.055) | 1 |
+| softplus_f64_n1048576 | — | 28.434 (0.021) | 1 |
+| gelu_f64_n1048576 † | — | 21.028 (0.089) | 1 |
+| gelu_tanh_f64_n1048576 † | — | 15.758 (0.047) | 1 |
 | softmax_f64_n1048576 † | — | 90.999 (0.090) (superseded) | — |
-| softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 87.899 (0.243) | 9 |
-| softmax_strided_axis_f64_n1048576 † | strided_axis | 84.810 (0.144) | 9 |
+| softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 88.542 (3.137) | 9 |
+| softmax_strided_axis_f64_n1048576 † | strided_axis | 85.978 (0.123) | 9 |
 | log_softmax_f64_n1048576 | — | 92.682 (0.106) (superseded) | — |
-| log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 90.034 (0.227) | 10 |
-| log_softmax_strided_axis_f64_n1048576 † | strided_axis | 86.991 (0.098) | 10 |
+| log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 90.600 (0.138) | 10 |
+| log_softmax_strided_axis_f64_n1048576 † | strided_axis | 88.079 (0.109) | 10 |
 | masked_softmax_f64_n1048576 † | — | 116.732 (0.137) (superseded) | — |
-| masked_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 116.250 (0.215) | 10 |
-| masked_softmax_strided_axis_f64_n1048576 † | strided_axis | 113.737 (0.120) | 10 |
+| masked_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 143.896 (1.386) | 11 |
+| masked_softmax_strided_axis_f64_n1048576 † | strided_axis | 141.339 (22.206) | 11 |
 | masked_log_softmax_f64_n1048576 | — | 114.632 (0.096) (superseded) | — |
-| masked_log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 113.634 (0.152) | 11 |
-| masked_log_softmax_strided_axis_f64_n1048576 † | strided_axis | 110.523 (0.060) | 11 |
+| masked_log_softmax_contiguous_axis_f64_n1048576 † | contiguous_axis | 141.400 (0.164) | 12 |
+| masked_log_softmax_strided_axis_f64_n1048576 † | strided_axis | 137.577 (0.173) | 12 |
 | layer_norm_f64_n1048576 | — | 87.597 (0.173) (superseded) | — |
-| layer_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 79.848 (0.153) | 10 |
-| layer_norm_strided_axis_f64_n1048576 † | strided_axis | 80.274 (0.127) | 10 |
+| layer_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 80.750 (0.190) | 10 |
+| layer_norm_strided_axis_f64_n1048576 † | strided_axis | 81.261 (0.093) | 10 |
 | rms_norm_f64_n1048576 | — | 48.623 (0.117) (superseded) | — |
-| rms_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 42.615 (0.160) | 6 |
-| rms_norm_strided_axis_f64_n1048576 † | strided_axis | 43.894 (0.245) | 6 |
+| rms_norm_contiguous_axis_f64_n1048576 † | contiguous_axis | 43.620 (0.258) | 6 |
+| rms_norm_strided_axis_f64_n1048576 † | strided_axis | 44.398 (0.183) | 6 |
 
 ## Trace launch counts
 
@@ -93,10 +93,10 @@ Per-operation CUDA kernel launches (`CudaRuntime::stats().retirement.launches`) 
 | softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 13 | 13 | 13 | 0 (0) | 0 | 0 |
 | log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 14 | 14 | 14 | 0 (0) | 0 | 0 |
 | log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 14 | 14 | 14 | 0 (0) | 0 | 0 |
-| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 15 | 16 | 16 | 0 (0) | 0 | 0 |
-| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 15 | 16 | 16 | 0 (0) | 0 | 0 |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 16 | 17 | 17 | 0 (0) | 0 | 0 |
-| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 16 | 17 | 17 | 0 (0) | 0 | 0 |
+| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 17 | 19 | 19 | 0 (0) | 0 | 0 |
+| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 17 | 19 | 19 | 0 (0) | 0 | 0 |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 18 | 20 | 20 | 0 (0) | 0 | 0 |
+| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 18 | 20 | 20 | 0 (0) | 0 | 0 |
 | layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 15 | 15 | 15 | 1 (2) | 0 | 1 |
 | layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | 15 | 15 | 15 | 1 (2) | 0 | 1 |
 | rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 9 | 9 | 9 | 1 (2) | 0 | 1 |
@@ -106,91 +106,91 @@ Per-operation CUDA kernel launches (`CudaRuntime::stats().retirement.launches`) 
 
 | Case | Backend | Ops/sample | Samples | Median batch ms | Bytes/op | Copy ratio | Verification error/tolerance |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gelu_f64_n1048576 | jax-cuda | 4 | 15 | 2.466 | 16777216 | 0.019 | 4.81e-08 |
-| gelu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.482 | 16777216 | 0.768 | 4.899e-08 |
-| gelu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.667 | 16777216 | 0.555 | 4.899e-08 |
-| gelu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.666 | 16777216 | 0.557 | 4.899e-08 |
-| gelu_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 1.012 | 16777216 | 0.366 | 4.899e-08 |
-| gelu_tanh_f64_n1048576 | jax-cuda | 4 | 15 | 3.774 | 16777216 | 0.012 | 4.349e-08 |
-| gelu_tanh_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.304 | 16777216 | 1.221 | 4.349e-08 |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.501 | 16777216 | 0.740 | 4.349e-08 |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.496 | 16777216 | 0.747 | 4.349e-08 |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 0.838 | 16777216 | 0.442 | 4.349e-08 |
-| layer_norm_contiguous_axis_f64_n1048576 | jax-cuda | 16 | 15 | 2.354 | 16777216 | 0.079 | 3.398e-07 |
-| layer_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.984 | 16777216 | 0.376 | 3.138e-07 |
-| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.584 | 16777216 | 0.143 | 2.598e-07 |
-| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.555 | 16777216 | 0.145 | 2.598e-07 |
-| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.163 | 16777216 | 0.043 | 2.598e-07 |
-| layer_norm_strided_axis_f64_n1048576 | jax-cuda | 16 | 15 | 2.120 | 16777216 | 0.087 | 9.901e-07 |
-| layer_norm_strided_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 1.544 | 16777216 | 0.240 | 9.901e-07 |
-| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.576 | 16777216 | 0.144 | 9.901e-07 |
-| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.569 | 16777216 | 0.144 | 9.901e-07 |
-| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.098 | 16777216 | 0.044 | 9.901e-07 |
-| log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | 32 | 15 | 1.653 | 16777216 | 0.224 | 2.377e-07 |
-| log_softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.412 | 16777216 | 0.900 | 2.377e-07 |
-| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.875 | 16777216 | 0.129 | 2.376e-07 |
-| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.881 | 16777216 | 0.129 | 2.376e-07 |
-| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.169 | 16777216 | 0.043 | 2.376e-07 |
-| log_softmax_strided_axis_f64_n1048576 | jax-cuda | 32 | 15 | 1.917 | 16777216 | 0.193 | 2.377e-07 |
-| log_softmax_strided_axis_f64_n1048576 | pytorch-cuda | 4 | 15 | 3.668 | 16777216 | 0.013 | 0 |
-| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.789 | 16777216 | 0.133 | 2.377e-07 |
-| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.784 | 16777216 | 0.133 | 2.377e-07 |
-| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.113 | 16777216 | 0.044 | 2.377e-07 |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | 32 | 15 | 1.697 | 17825792 | 0.232 | 2.489e-07 |
+| gelu_f64_n1048576 | jax-cuda | 4 | 15 | 2.154 | 16777216 | 0.022 | 4.81e-08 |
+| gelu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.485 | 16777216 | 0.800 | 4.899e-08 |
+| gelu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.670 | 16777216 | 0.579 | 4.899e-08 |
+| gelu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.673 | 16777216 | 0.576 | 4.899e-08 |
+| gelu_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 1.024 | 16777216 | 0.379 | 4.899e-08 |
+| gelu_tanh_f64_n1048576 | jax-cuda | 4 | 15 | 3.000 | 16777216 | 0.016 | 4.349e-08 |
+| gelu_tanh_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.304 | 16777216 | 1.274 | 4.349e-08 |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.503 | 16777216 | 0.771 | 4.349e-08 |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.504 | 16777216 | 0.769 | 4.349e-08 |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 0.850 | 16777216 | 0.456 | 4.349e-08 |
+| layer_norm_contiguous_axis_f64_n1048576 | jax-cuda | 32 | 15 | 3.512 | 16777216 | 0.110 | 3.398e-07 |
+| layer_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.974 | 16777216 | 0.398 | 3.138e-07 |
+| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.591 | 16777216 | 0.150 | 2.598e-07 |
+| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.584 | 16777216 | 0.150 | 2.598e-07 |
+| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.189 | 16777216 | 0.044 | 2.598e-07 |
+| layer_norm_strided_axis_f64_n1048576 | jax-cuda | 32 | 15 | 3.568 | 16777216 | 0.109 | 9.901e-07 |
+| layer_norm_strided_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 1.574 | 16777216 | 0.246 | 9.901e-07 |
+| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.597 | 16777216 | 0.149 | 9.901e-07 |
+| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.600 | 16777216 | 0.149 | 9.901e-07 |
+| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.129 | 16777216 | 0.046 | 9.901e-07 |
+| log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | 32 | 15 | 1.526 | 16777216 | 0.254 | 2.377e-07 |
+| log_softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.428 | 16777216 | 0.905 | 2.377e-07 |
+| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.894 | 16777216 | 0.134 | 2.376e-07 |
+| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.899 | 16777216 | 0.134 | 2.376e-07 |
+| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.197 | 16777216 | 0.044 | 2.376e-07 |
+| log_softmax_strided_axis_f64_n1048576 | jax-cuda | 32 | 15 | 1.817 | 16777216 | 0.213 | 2.377e-07 |
+| log_softmax_strided_axis_f64_n1048576 | pytorch-cuda | 4 | 15 | 3.665 | 16777216 | 0.013 | 0 |
+| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.800 | 16777216 | 0.139 | 2.377e-07 |
+| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.819 | 16777216 | 0.138 | 2.377e-07 |
+| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.129 | 16777216 | 0.046 | 2.377e-07 |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | 32 | 15 | 1.589 | 17825792 | 0.259 | 2.489e-07 |
 | masked_log_softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | — | — | — | 17825792 | unavailable | No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract. |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.661 | 17825792 | 0.108 | 2.489e-07 |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.636 | 17825792 | 0.108 | 2.489e-07 |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.614 | 17825792 | 0.038 | 2.489e-07 |
-| masked_log_softmax_strided_axis_f64_n1048576 | jax-cuda | 32 | 15 | 2.265 | 17825792 | 0.174 | 2.49e-07 |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 2.260 | 17825792 | 0.091 | 2.489e-07 |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 2.262 | 17825792 | 0.091 | 2.489e-07 |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 3.124 | 17825792 | 0.033 | 2.489e-07 |
+| masked_log_softmax_strided_axis_f64_n1048576 | jax-cuda | 32 | 15 | 1.796 | 17825792 | 0.229 | 2.49e-07 |
 | masked_log_softmax_strided_axis_f64_n1048576 | pytorch-cuda | — | — | — | 17825792 | unavailable | No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract. |
-| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.560 | 17825792 | 0.111 | 4.959e-07 |
-| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.537 | 17825792 | 0.111 | 4.959e-07 |
-| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.533 | 17825792 | 0.039 | 4.959e-07 |
-| masked_softmax_contiguous_axis_f64_n1048576 | jax-cuda | 4 | 15 | 3.069 | 17825792 | 0.016 | 8.659e-10 |
+| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 2.196 | 17825792 | 0.094 | 4.959e-07 |
+| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 2.201 | 17825792 | 0.094 | 4.959e-07 |
+| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 3.051 | 17825792 | 0.034 | 4.959e-07 |
+| masked_softmax_contiguous_axis_f64_n1048576 | jax-cuda | 4 | 15 | 2.400 | 17825792 | 0.021 | 8.659e-10 |
 | masked_softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | — | — | — | 17825792 | unavailable | No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract. |
-| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.719 | 17825792 | 0.106 | 8.659e-10 |
-| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.720 | 17825792 | 0.106 | 8.659e-10 |
-| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.609 | 17825792 | 0.038 | 8.659e-10 |
-| masked_softmax_strided_axis_f64_n1048576 | jax-cuda | 4 | 15 | 2.944 | 17825792 | 0.017 | 3.895e-09 |
+| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 2.300 | 17825792 | 0.090 | 8.659e-10 |
+| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 2.302 | 17825792 | 0.089 | 8.659e-10 |
+| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 3.113 | 17825792 | 0.033 | 8.659e-10 |
+| masked_softmax_strided_axis_f64_n1048576 | jax-cuda | 4 | 15 | 2.474 | 17825792 | 0.021 | 3.895e-09 |
 | masked_softmax_strided_axis_f64_n1048576 | pytorch-cuda | — | — | — | 17825792 | unavailable | No equivalent stable single PyTorch public masked-softmax operation; masked_fill plus softmax would change the operation contract. |
-| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 3.619 | 17825792 | 0.109 | 4.328e-09 |
-| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 3.640 | 17825792 | 0.108 | 4.328e-09 |
-| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.534 | 17825792 | 0.039 | 4.328e-09 |
+| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 16 | 15 | 2.248 | 17825792 | 0.092 | 4.328e-09 |
+| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 16 | 15 | 2.261 | 17825792 | 0.091 | 4.328e-09 |
+| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 3.030 | 17825792 | 0.034 | 4.328e-09 |
 | rms_norm_contiguous_axis_f64_n1048576 | jax-cuda | — | — | — | 16777216 | unavailable | No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API. |
-| rms_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.979 | 16777216 | 0.378 | 2.654e-07 |
-| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.373 | 16777216 | 0.270 | 2.64e-07 |
-| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.364 | 16777216 | 0.272 | 2.64e-07 |
-| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 16 | 15 | 2.403 | 16777216 | 0.077 | 2.64e-07 |
+| rms_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.966 | 16777216 | 0.402 | 2.654e-07 |
+| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.384 | 16777216 | 0.280 | 2.64e-07 |
+| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.396 | 16777216 | 0.278 | 2.64e-07 |
+| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 16 | 15 | 2.433 | 16777216 | 0.080 | 2.64e-07 |
 | rms_norm_strided_axis_f64_n1048576 | jax-cuda | — | — | — | 16777216 | unavailable | No equivalent single public JAX RMS-normalization operation; a composition is not timed as the missing API. |
-| rms_norm_strided_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 1.538 | 16777216 | 0.241 | 1.022e-06 |
-| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.406 | 16777216 | 0.264 | 1.097e-06 |
-| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.405 | 16777216 | 0.264 | 1.097e-06 |
-| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | 16 | 15 | 2.385 | 16777216 | 0.078 | 1.097e-06 |
-| sigmoid_f64_n1048576 | jax-cuda | 32 | 15 | 1.748 | 16777216 | 0.212 | 7.964e-08 |
-| sigmoid_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.320 | 16777216 | 1.158 | 7.964e-08 |
-| sigmoid_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.539 | 16777216 | 0.687 | 8.044e-08 |
-| sigmoid_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.536 | 16777216 | 0.692 | 8.044e-08 |
-| sigmoid_f64_n1048576 | tenferro-cuda-trace | 2 | 15 | 0.054 | 16777216 | 0.428 | 8.044e-08 |
-| silu_f64_n1048576 | jax-cuda | 32 | 15 | 1.880 | 16777216 | 0.197 | 4.848e-08 |
-| silu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.358 | 16777216 | 1.034 | 4.848e-08 |
-| silu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.546 | 16777216 | 0.679 | 4.912e-08 |
-| silu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.542 | 16777216 | 0.684 | 4.912e-08 |
-| silu_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 0.893 | 16777216 | 0.415 | 4.912e-08 |
-| softmax_contiguous_axis_f64_n1048576 | jax-cuda | 8 | 15 | 3.530 | 16777216 | 0.026 | 6.499e-10 |
-| softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.527 | 16777216 | 0.703 | 8.661e-10 |
-| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.822 | 16777216 | 0.131 | 8.661e-10 |
-| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.813 | 16777216 | 0.132 | 8.661e-10 |
-| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.143 | 16777216 | 0.043 | 8.661e-10 |
-| softmax_strided_axis_f64_n1048576 | jax-cuda | 8 | 15 | 3.673 | 16777216 | 0.025 | 2.598e-09 |
-| softmax_strided_axis_f64_n1048576 | pytorch-cuda | 2 | 15 | 2.859 | 16777216 | 0.008 | 4.333e-10 |
-| softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.743 | 16777216 | 0.135 | 3.032e-09 |
-| softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.714 | 16777216 | 0.137 | 3.032e-09 |
-| softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.076 | 16777216 | 0.045 | 3.032e-09 |
-| softplus_f64_n1048576 | jax-cuda | 32 | 15 | 1.618 | 16777216 | 0.229 | 1.467e-07 |
-| softplus_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.823 | 16777216 | 0.450 | 1.467e-07 |
-| softplus_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.903 | 16777216 | 0.411 | 1.467e-07 |
-| softplus_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.898 | 16777216 | 0.413 | 1.467e-07 |
-| softplus_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 1.244 | 16777216 | 0.298 | 1.467e-07 |
+| rms_norm_strided_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 1.553 | 16777216 | 0.250 | 1.022e-06 |
+| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 1.410 | 16777216 | 0.275 | 1.097e-06 |
+| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 1.421 | 16777216 | 0.273 | 1.097e-06 |
+| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | 16 | 15 | 2.407 | 16777216 | 0.081 | 1.097e-06 |
+| sigmoid_f64_n1048576 | jax-cuda | 32 | 15 | 1.711 | 16777216 | 0.227 | 7.964e-08 |
+| sigmoid_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.324 | 16777216 | 1.196 | 7.964e-08 |
+| sigmoid_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.541 | 16777216 | 0.717 | 8.044e-08 |
+| sigmoid_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.549 | 16777216 | 0.706 | 8.044e-08 |
+| sigmoid_f64_n1048576 | tenferro-cuda-trace | 2 | 15 | 0.055 | 16777216 | 0.444 | 8.044e-08 |
+| silu_f64_n1048576 | jax-cuda | 32 | 15 | 1.603 | 16777216 | 0.242 | 4.848e-08 |
+| silu_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.361 | 16777216 | 1.075 | 4.848e-08 |
+| silu_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.549 | 16777216 | 0.706 | 4.912e-08 |
+| silu_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.552 | 16777216 | 0.703 | 4.912e-08 |
+| silu_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 0.886 | 16777216 | 0.438 | 4.912e-08 |
+| softmax_contiguous_axis_f64_n1048576 | jax-cuda | 8 | 15 | 2.938 | 16777216 | 0.033 | 6.499e-10 |
+| softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.533 | 16777216 | 0.728 | 8.661e-10 |
+| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.834 | 16777216 | 0.137 | 8.661e-10 |
+| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.833 | 16777216 | 0.137 | 8.661e-10 |
+| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.164 | 16777216 | 0.045 | 8.661e-10 |
+| softmax_strided_axis_f64_n1048576 | jax-cuda | 8 | 15 | 2.960 | 16777216 | 0.033 | 2.598e-09 |
+| softmax_strided_axis_f64_n1048576 | pytorch-cuda | 2 | 15 | 2.849 | 16777216 | 0.009 | 4.333e-10 |
+| softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 2.747 | 16777216 | 0.141 | 3.032e-09 |
+| softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 2.751 | 16777216 | 0.141 | 3.032e-09 |
+| softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | 8 | 15 | 2.098 | 16777216 | 0.046 | 3.032e-09 |
+| softplus_f64_n1048576 | jax-cuda | 32 | 15 | 1.453 | 16777216 | 0.267 | 1.467e-07 |
+| softplus_f64_n1048576 | pytorch-cuda | 32 | 15 | 0.827 | 16777216 | 0.469 | 1.467e-07 |
+| softplus_f64_n1048576 | tenferro-cuda-direct | 32 | 15 | 0.908 | 16777216 | 0.427 | 1.467e-07 |
+| softplus_f64_n1048576 | tenferro-cuda-eager | 32 | 15 | 0.910 | 16777216 | 0.426 | 1.467e-07 |
+| softplus_f64_n1048576 | tenferro-cuda-trace | 32 | 15 | 1.249 | 16777216 | 0.311 | 1.467e-07 |
 
 ## Superseded rows
 
@@ -209,18 +209,18 @@ The following legacy axis-specific rows are preserved with their original record
 schema_version: 1
 target_profile: nvidia-gpu
 suite_id: gpu/nn
-suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261219_082511/gpu_nn.yaml
-timestamp: '2026-12-19T08:25:11+00:00'
+suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_013009/gpu_nn.yaml
+timestamp: '2026-12-27T01:30:09+00:00'
 tenferro_rs:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
-  commit: 52861eea99e507c87c6e1d780b6b3b1df8e39ab2
+  commit: 4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
   dirty: false
   features:
   - cuda
   resolved_path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark
-  commit: 77af770a4a1ae9ed48b6629a5ccb59e012cb226a
+  commit: 0c8169e7625e9095ebaf50d602a8ab9ef00953db
   dirty: false
 resolved_deps:
   strided-perm:
@@ -337,8 +337,8 @@ build:
     target_cpu: null
 environment:
   container: devcontainer
-  hostname: ca2800b35361
-  os: Linux-6.8.0-138-generic-x86_64-with-glibc2.39
+  hostname: b1208dcd2193
+  os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
   arch: x86_64
   cpu: x86_64
   affinity:
@@ -377,7 +377,7 @@ environment:
     CUDA_HOME: /opt/tenferro-benchmark-ci/cuda
     CUDA_PATH: /opt/tenferro-benchmark-ci/cuda
     TENFERRO_CUTENSOR_PATH: /opt/tenferro-benchmark-ci/cutensor/lib/libcutensor.so.2
-    GPU_RUNTIME_SHA256: b0331f31934ce89c720414f333c5ec6437c2cffcaaaad76681634cd24998ab87
+    GPU_RUNTIME_SHA256: 6c570aee61e5c65ff784270426de74a90ea9e1222dd17345d99b1792c8aed6b7
     UV_PROJECT_ENVIRONMENT: /opt/tenferro-benchmark-ci/venv
     BENCH_RUNS: '15'
     BENCH_WARMUPS: '3'
@@ -444,9 +444,9 @@ julia:
 cuda:
   device_ordinal: 0
   device_name: NVIDIA A100 80GB PCIe
-  device_uuid: GPU-643dbc5c-49fa-dc70-e47b-0592120716c4
+  device_uuid: GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9
   device_memory_bytes: 85899345920
-  driver_version: 595.112.07
+  driver_version: 595.112.13
   runtime_version: '12.8'
   cuda_version: '13.2'
   toolkit_version: null
@@ -493,31 +493,31 @@ gpu_memory_calibration:
   traffic_model: one read plus one write of buffer_bytes per copy
   warmups: 3
   sample_ms:
-  - 0.09344
-  - 0.093321
-  - 0.09354
-  - 0.09264
-  - 0.09155
-  - 0.0924
-  - 0.0927
-  - 0.09327
-  - 0.09354
-  - 0.09197
-  - 0.0931
-  - 0.09167
-  - 0.09215
-  - 0.092611
-  - 0.09157
-  median_ms: 0.09264
-  bytes_per_second: 1448809671848.014
+  - 0.096251
+  - 0.097901
+  - 0.097751
+  - 0.096201
+  - 0.093471
+  - 0.101201
+  - 0.096941
+  - 0.093151
+  - 0.09572
+  - 0.097881
+  - 0.097451
+  - 0.094681
+  - 0.096661
+  - 0.098501
+  - 0.097401
+  median_ms: 0.096941
+  bytes_per_second: 1384530054362.963
   torch_version: 2.11.0+cu128
   cuda_version: '12.8'
-  timestamp: '2026-12-19T08:37:08.811202+00:00'
+  timestamp: '2026-12-27T01:41:55.671720+00:00'
 gpu_assignment:
   role: benchmark
   physical_device_index: 0
-  device_uuid: GPU-643dbc5c-49fa-dc70-e47b-0592120716c4
-  cuda_visible_devices: GPU-643dbc5c-49fa-dc70-e47b-0592120716c4
+  device_uuid: GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9
+  cuda_visible_devices: GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9
   process_device_ordinal: 0
   verification_only: false
 collection:
@@ -542,8 +542,8 @@ collection:
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/benchmark_gpu_public_api.py: cc2ff6a800ce0a232d944dcbafedf2f9c4e42f1c8638657bbb8d4100ca67480d
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/gpu_public_api_ops.py: b6f23e5407b1305bbf6bc5ec651dadc0106c99d6bd7adb59399ab638b61ce36e
     scripts/run_gpu_public_api.sh: b6e863eb405813766614d960a06b65d7469886a3c047519654ba8a27f66b3662
-    data/results/nvidia-gpu/gpu/nn/20261219_082511/fixtures/manifest.json: 70696ce1f22a68ab2a1c3667be396f9dd0c5a934208926d77ed850a2927d321a
-    target/release/benchmark_gpu_public_api: afe9d24f54727ad95acd7a348a04e93374e31e5ea096c4e8539b957403dd4bc2
+    data/results/nvidia-gpu/gpu/nn/20261227_013009/fixtures/manifest.json: 70696ce1f22a68ab2a1c3667be396f9dd0c5a934208926d77ed850a2927d321a
+    target/release/benchmark_gpu_public_api: b84e28778d330dd29ff609300472218c6d809c6104b15cce2aa393749cd380bb
   reference_numpy_version: 2.4.2
   measurement_cpu:
     policy: 'disabled (GPU_BENCH_CPU_SELECT unset): arms run on the allocation unpinned'
@@ -553,39 +553,39 @@ collection:
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:37:33Z'
+        finished_at: '2026-12-27T01:42:19Z'
       pytorch-cuda:
         arm: pytorch-cuda
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:37:24Z'
+        finished_at: '2026-12-27T01:42:11Z'
       tenferro-cuda-direct:
         arm: tenferro-cuda-direct
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:37:14Z'
+        finished_at: '2026-12-27T01:42:00Z'
       tenferro-cuda-eager:
         arm: tenferro-cuda-eager
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:37:17Z'
+        finished_at: '2026-12-27T01:42:04Z'
       tenferro-cuda-trace:
         arm: tenferro-cuda-trace
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-19T08:37:20Z'
+        finished_at: '2026-12-27T01:42:07Z'
   compile:
-    case_wall_seconds: 17.169
+    case_wall_seconds: 15.993
     compiling_processes: 1
     modules_compiled: 5
     compile_time_ms: null
     compile_time_scope: 'not measured: no compile interval was recorded; `compile_modules`
       counts the NVRTC modules and the untimed wall is the case wall'
-    untimed_wall_seconds: 0.785
+    untimed_wall_seconds: 0.683
 ```
 
 ## Untimed work over the recorded budget
@@ -594,82 +594,82 @@ Each row records the wall clock it spent outside its timed region. These cases s
 
 | Case | Backend | Warning |
 | --- | --- | --- |
-| sigmoid_f64_n1048576 | tenferro-cuda-direct | sigmoid_f64_n1048576 untimed 223.6 ms is 2763% of the 8.1 ms timed region (budget 20%) |
-| silu_f64_n1048576 | tenferro-cuda-direct | silu_f64_n1048576 untimed 146.6 ms is 1789% of the 8.2 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | tenferro-cuda-direct | softplus_f64_n1048576 untimed 152.3 ms is 1125% of the 13.5 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | tenferro-cuda-direct | gelu_f64_n1048576 untimed 124.1 ms is 1240% of the 10.0 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | gelu_tanh_f64_n1048576 untimed 137.9 ms is 1835% of the 7.5 ms timed region (budget 20%) |
-| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | softmax_contiguous_axis_f64_n1048576 untimed 143.0 ms is 336% of the 42.6 ms timed region (budget 20%) |
-| softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | softmax_strided_axis_f64_n1048576 untimed 136.6 ms is 331% of the 41.3 ms timed region (budget 20%) |
-| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | log_softmax_contiguous_axis_f64_n1048576 untimed 113.1 ms is 262% of the 43.1 ms timed region (budget 20%) |
-| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | log_softmax_strided_axis_f64_n1048576 untimed 123.6 ms is 295% of the 41.8 ms timed region (budget 20%) |
-| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | masked_softmax_contiguous_axis_f64_n1048576 untimed 128.3 ms is 229% of the 55.9 ms timed region (budget 20%) |
-| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | masked_softmax_strided_axis_f64_n1048576 untimed 134.7 ms is 247% of the 54.5 ms timed region (budget 20%) |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 91.9 ms is 167% of the 54.9 ms timed region (budget 20%) |
-| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | masked_log_softmax_strided_axis_f64_n1048576 untimed 105.3 ms is 197% of the 53.4 ms timed region (budget 20%) |
-| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | layer_norm_contiguous_axis_f64_n1048576 untimed 134.8 ms is 348% of the 38.8 ms timed region (budget 20%) |
-| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | layer_norm_strided_axis_f64_n1048576 untimed 134.2 ms is 347% of the 38.6 ms timed region (budget 20%) |
-| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | rms_norm_contiguous_axis_f64_n1048576 untimed 125.6 ms is 610% of the 20.6 ms timed region (budget 20%) |
-| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | rms_norm_strided_axis_f64_n1048576 untimed 129.8 ms is 615% of the 21.1 ms timed region (budget 20%) |
-| sigmoid_f64_n1048576 | tenferro-cuda-eager | sigmoid_f64_n1048576 untimed 163.0 ms is 2030% of the 8.0 ms timed region (budget 20%) |
-| silu_f64_n1048576 | tenferro-cuda-eager | silu_f64_n1048576 untimed 93.6 ms is 1152% of the 8.1 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | tenferro-cuda-eager | softplus_f64_n1048576 untimed 91.3 ms is 678% of the 13.5 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | tenferro-cuda-eager | gelu_f64_n1048576 untimed 88.9 ms is 891% of the 10.0 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | gelu_tanh_f64_n1048576 untimed 79.9 ms is 1074% of the 7.4 ms timed region (budget 20%) |
-| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | softmax_contiguous_axis_f64_n1048576 untimed 156.4 ms is 368% of the 42.5 ms timed region (budget 20%) |
-| softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | softmax_strided_axis_f64_n1048576 untimed 142.6 ms is 349% of the 40.9 ms timed region (budget 20%) |
-| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | log_softmax_contiguous_axis_f64_n1048576 untimed 114.4 ms is 265% of the 43.2 ms timed region (budget 20%) |
-| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | log_softmax_strided_axis_f64_n1048576 untimed 123.4 ms is 295% of the 41.8 ms timed region (budget 20%) |
-| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | masked_softmax_contiguous_axis_f64_n1048576 untimed 139.8 ms is 251% of the 55.8 ms timed region (budget 20%) |
-| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | masked_softmax_strided_axis_f64_n1048576 untimed 136.5 ms is 248% of the 55.1 ms timed region (budget 20%) |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 92.7 ms is 170% of the 54.6 ms timed region (budget 20%) |
-| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | masked_log_softmax_strided_axis_f64_n1048576 untimed 103.0 ms is 194% of the 53.1 ms timed region (budget 20%) |
-| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | layer_norm_contiguous_axis_f64_n1048576 untimed 134.2 ms is 350% of the 38.3 ms timed region (budget 20%) |
-| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | layer_norm_strided_axis_f64_n1048576 untimed 134.5 ms is 349% of the 38.5 ms timed region (budget 20%) |
-| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | rms_norm_contiguous_axis_f64_n1048576 untimed 126.8 ms is 619% of the 20.5 ms timed region (budget 20%) |
-| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | rms_norm_strided_axis_f64_n1048576 untimed 124.5 ms is 588% of the 21.2 ms timed region (budget 20%) |
-| sigmoid_f64_n1048576 | tenferro-cuda-trace | sigmoid_f64_n1048576 untimed 156.9 ms is 19952% of the 0.8 ms timed region (budget 20%) |
-| silu_f64_n1048576 | tenferro-cuda-trace | silu_f64_n1048576 untimed 106.0 ms is 790% of the 13.4 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | tenferro-cuda-trace | softplus_f64_n1048576 untimed 98.7 ms is 529% of the 18.7 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | tenferro-cuda-trace | gelu_f64_n1048576 untimed 94.0 ms is 620% of the 15.2 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | tenferro-cuda-trace | gelu_tanh_f64_n1048576 untimed 88.5 ms is 703% of the 12.6 ms timed region (budget 20%) |
-| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | softmax_contiguous_axis_f64_n1048576 untimed 139.4 ms is 431% of the 32.4 ms timed region (budget 20%) |
-| softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | softmax_strided_axis_f64_n1048576 untimed 133.4 ms is 428% of the 31.1 ms timed region (budget 20%) |
-| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | log_softmax_contiguous_axis_f64_n1048576 untimed 109.5 ms is 336% of the 32.6 ms timed region (budget 20%) |
-| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | log_softmax_strided_axis_f64_n1048576 untimed 120.1 ms is 379% of the 31.7 ms timed region (budget 20%) |
-| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | masked_softmax_contiguous_axis_f64_n1048576 untimed 128.7 ms is 327% of the 39.3 ms timed region (budget 20%) |
-| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | masked_softmax_strided_axis_f64_n1048576 untimed 130.0 ms is 341% of the 38.1 ms timed region (budget 20%) |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 89.9 ms is 229% of the 39.2 ms timed region (budget 20%) |
-| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | masked_log_softmax_strided_axis_f64_n1048576 untimed 101.2 ms is 266% of the 38.0 ms timed region (budget 20%) |
-| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | layer_norm_contiguous_axis_f64_n1048576 untimed 127.1 ms is 390% of the 32.6 ms timed region (budget 20%) |
-| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | layer_norm_strided_axis_f64_n1048576 untimed 127.6 ms is 403% of the 31.6 ms timed region (budget 20%) |
-| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | rms_norm_contiguous_axis_f64_n1048576 untimed 125.5 ms is 346% of the 36.3 ms timed region (budget 20%) |
-| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | rms_norm_strided_axis_f64_n1048576 untimed 130.4 ms is 363% of the 35.9 ms timed region (budget 20%) |
-| sigmoid_f64_n1048576 | pytorch-cuda | sigmoid_f64_n1048576 untimed 239.8 ms is 4991% of the 4.8 ms timed region (budget 20%) |
-| silu_f64_n1048576 | pytorch-cuda | silu_f64_n1048576 untimed 139.7 ms is 2598% of the 5.4 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | pytorch-cuda | softplus_f64_n1048576 untimed 137.9 ms is 1116% of the 12.4 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | pytorch-cuda | gelu_f64_n1048576 untimed 142.7 ms is 1972% of the 7.2 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | pytorch-cuda | gelu_tanh_f64_n1048576 untimed 141.2 ms is 3103% of the 4.6 ms timed region (budget 20%) |
-| softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | softmax_contiguous_axis_f64_n1048576 untimed 154.9 ms is 1958% of the 7.9 ms timed region (budget 20%) |
-| softmax_strided_axis_f64_n1048576 | pytorch-cuda | softmax_strided_axis_f64_n1048576 untimed 152.0 ms is 355% of the 42.9 ms timed region (budget 20%) |
-| log_softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | log_softmax_contiguous_axis_f64_n1048576 untimed 134.3 ms is 2167% of the 6.2 ms timed region (budget 20%) |
-| log_softmax_strided_axis_f64_n1048576 | pytorch-cuda | log_softmax_strided_axis_f64_n1048576 untimed 159.2 ms is 289% of the 55.0 ms timed region (budget 20%) |
-| layer_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | layer_norm_contiguous_axis_f64_n1048576 untimed 154.4 ms is 1046% of the 14.8 ms timed region (budget 20%) |
-| layer_norm_strided_axis_f64_n1048576 | pytorch-cuda | layer_norm_strided_axis_f64_n1048576 untimed 86.4 ms is 373% of the 23.2 ms timed region (budget 20%) |
-| rms_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | rms_norm_contiguous_axis_f64_n1048576 untimed 143.8 ms is 979% of the 14.7 ms timed region (budget 20%) |
-| rms_norm_strided_axis_f64_n1048576 | pytorch-cuda | rms_norm_strided_axis_f64_n1048576 untimed 77.0 ms is 334% of the 23.1 ms timed region (budget 20%) |
-| sigmoid_f64_n1048576 | jax-cuda | sigmoid_f64_n1048576 untimed 482.7 ms is 1783% of the 27.1 ms timed region (budget 20%) |
-| silu_f64_n1048576 | jax-cuda | silu_f64_n1048576 untimed 224.3 ms is 780% of the 28.8 ms timed region (budget 20%) |
-| softplus_f64_n1048576 | jax-cuda | softplus_f64_n1048576 untimed 261.4 ms is 1067% of the 24.5 ms timed region (budget 20%) |
-| gelu_f64_n1048576 | jax-cuda | gelu_f64_n1048576 untimed 506.7 ms is 1289% of the 39.3 ms timed region (budget 20%) |
-| gelu_tanh_f64_n1048576 | jax-cuda | gelu_tanh_f64_n1048576 untimed 409.2 ms is 622% of the 65.8 ms timed region (budget 20%) |
-| softmax_contiguous_axis_f64_n1048576 | jax-cuda | softmax_contiguous_axis_f64_n1048576 untimed 831.0 ms is 1568% of the 53.0 ms timed region (budget 20%) |
-| softmax_strided_axis_f64_n1048576 | jax-cuda | softmax_strided_axis_f64_n1048576 untimed 677.3 ms is 1228% of the 55.2 ms timed region (budget 20%) |
-| log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | log_softmax_contiguous_axis_f64_n1048576 untimed 288.1 ms is 1152% of the 25.0 ms timed region (budget 20%) |
-| log_softmax_strided_axis_f64_n1048576 | jax-cuda | log_softmax_strided_axis_f64_n1048576 untimed 558.6 ms is 1929% of the 29.0 ms timed region (budget 20%) |
-| masked_softmax_contiguous_axis_f64_n1048576 | jax-cuda | masked_softmax_contiguous_axis_f64_n1048576 untimed 657.5 ms is 1441% of the 45.6 ms timed region (budget 20%) |
-| masked_softmax_strided_axis_f64_n1048576 | jax-cuda | masked_softmax_strided_axis_f64_n1048576 untimed 371.4 ms is 810% of the 45.8 ms timed region (budget 20%) |
-| masked_log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 309.7 ms is 1213% of the 25.5 ms timed region (budget 20%) |
-| masked_log_softmax_strided_axis_f64_n1048576 | jax-cuda | masked_log_softmax_strided_axis_f64_n1048576 untimed 370.2 ms is 1086% of the 34.1 ms timed region (budget 20%) |
-| layer_norm_contiguous_axis_f64_n1048576 | jax-cuda | layer_norm_contiguous_axis_f64_n1048576 untimed 263.4 ms is 744% of the 35.4 ms timed region (budget 20%) |
-| layer_norm_strided_axis_f64_n1048576 | jax-cuda | layer_norm_strided_axis_f64_n1048576 untimed 381.6 ms is 1189% of the 32.1 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | tenferro-cuda-direct | sigmoid_f64_n1048576 untimed 186.2 ms is 2249% of the 8.3 ms timed region (budget 20%) |
+| silu_f64_n1048576 | tenferro-cuda-direct | silu_f64_n1048576 untimed 125.1 ms is 1518% of the 8.2 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | tenferro-cuda-direct | softplus_f64_n1048576 untimed 134.1 ms is 984% of the 13.6 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | tenferro-cuda-direct | gelu_f64_n1048576 untimed 113.1 ms is 1125% of the 10.1 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-direct | gelu_tanh_f64_n1048576 untimed 124.1 ms is 1644% of the 7.6 ms timed region (budget 20%) |
+| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | softmax_contiguous_axis_f64_n1048576 untimed 138.5 ms is 326% of the 42.5 ms timed region (budget 20%) |
+| softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | softmax_strided_axis_f64_n1048576 untimed 123.1 ms is 299% of the 41.2 ms timed region (budget 20%) |
+| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | log_softmax_contiguous_axis_f64_n1048576 untimed 101.6 ms is 234% of the 43.4 ms timed region (budget 20%) |
+| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | log_softmax_strided_axis_f64_n1048576 untimed 110.7 ms is 264% of the 42.0 ms timed region (budget 20%) |
+| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | masked_softmax_contiguous_axis_f64_n1048576 untimed 118.6 ms is 344% of the 34.5 ms timed region (budget 20%) |
+| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | masked_softmax_strided_axis_f64_n1048576 untimed 117.7 ms is 344% of the 34.2 ms timed region (budget 20%) |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 79.4 ms is 234% of the 33.9 ms timed region (budget 20%) |
+| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-direct | masked_log_softmax_strided_axis_f64_n1048576 untimed 91.2 ms is 272% of the 33.5 ms timed region (budget 20%) |
+| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | layer_norm_contiguous_axis_f64_n1048576 untimed 118.4 ms is 302% of the 39.2 ms timed region (budget 20%) |
+| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | layer_norm_strided_axis_f64_n1048576 untimed 124.1 ms is 319% of the 39.0 ms timed region (budget 20%) |
+| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-direct | rms_norm_contiguous_axis_f64_n1048576 untimed 115.9 ms is 556% of the 20.8 ms timed region (budget 20%) |
+| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-direct | rms_norm_strided_axis_f64_n1048576 untimed 120.0 ms is 567% of the 21.2 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | tenferro-cuda-eager | sigmoid_f64_n1048576 untimed 172.4 ms is 2093% of the 8.2 ms timed region (budget 20%) |
+| silu_f64_n1048576 | tenferro-cuda-eager | silu_f64_n1048576 untimed 88.6 ms is 1072% of the 8.3 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | tenferro-cuda-eager | softplus_f64_n1048576 untimed 85.8 ms is 629% of the 13.7 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | tenferro-cuda-eager | gelu_f64_n1048576 untimed 91.5 ms is 815% of the 11.2 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-eager | gelu_tanh_f64_n1048576 untimed 84.6 ms is 1117% of the 7.6 ms timed region (budget 20%) |
+| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | softmax_contiguous_axis_f64_n1048576 untimed 169.5 ms is 370% of the 45.8 ms timed region (budget 20%) |
+| softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | softmax_strided_axis_f64_n1048576 untimed 156.5 ms is 378% of the 41.4 ms timed region (budget 20%) |
+| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | log_softmax_contiguous_axis_f64_n1048576 untimed 115.2 ms is 265% of the 43.5 ms timed region (budget 20%) |
+| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | log_softmax_strided_axis_f64_n1048576 untimed 127.5 ms is 301% of the 42.4 ms timed region (budget 20%) |
+| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | masked_softmax_contiguous_axis_f64_n1048576 untimed 141.9 ms is 401% of the 35.4 ms timed region (budget 20%) |
+| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | masked_softmax_strided_axis_f64_n1048576 untimed 126.1 ms is 345% of the 36.5 ms timed region (budget 20%) |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 92.1 ms is 271% of the 33.9 ms timed region (budget 20%) |
+| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-eager | masked_log_softmax_strided_axis_f64_n1048576 untimed 103.5 ms is 306% of the 33.8 ms timed region (budget 20%) |
+| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | layer_norm_contiguous_axis_f64_n1048576 untimed 130.9 ms is 337% of the 38.9 ms timed region (budget 20%) |
+| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | layer_norm_strided_axis_f64_n1048576 untimed 136.0 ms is 344% of the 39.5 ms timed region (budget 20%) |
+| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-eager | rms_norm_contiguous_axis_f64_n1048576 untimed 126.2 ms is 602% of the 21.0 ms timed region (budget 20%) |
+| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-eager | rms_norm_strided_axis_f64_n1048576 untimed 126.5 ms is 585% of the 21.6 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | tenferro-cuda-trace | sigmoid_f64_n1048576 untimed 152.9 ms is 19170% of the 0.8 ms timed region (budget 20%) |
+| silu_f64_n1048576 | tenferro-cuda-trace | silu_f64_n1048576 untimed 91.4 ms is 676% of the 13.5 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | tenferro-cuda-trace | softplus_f64_n1048576 untimed 87.5 ms is 468% of the 18.7 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | tenferro-cuda-trace | gelu_f64_n1048576 untimed 86.5 ms is 563% of the 15.4 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | tenferro-cuda-trace | gelu_tanh_f64_n1048576 untimed 80.5 ms is 632% of the 12.7 ms timed region (budget 20%) |
+| softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | softmax_contiguous_axis_f64_n1048576 untimed 131.7 ms is 400% of the 32.9 ms timed region (budget 20%) |
+| softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | softmax_strided_axis_f64_n1048576 untimed 140.0 ms is 436% of the 32.1 ms timed region (budget 20%) |
+| log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | log_softmax_contiguous_axis_f64_n1048576 untimed 103.7 ms is 314% of the 33.0 ms timed region (budget 20%) |
+| log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | log_softmax_strided_axis_f64_n1048576 untimed 113.2 ms is 353% of the 32.1 ms timed region (budget 20%) |
+| masked_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | masked_softmax_contiguous_axis_f64_n1048576 untimed 113.2 ms is 242% of the 46.8 ms timed region (budget 20%) |
+| masked_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | masked_softmax_strided_axis_f64_n1048576 untimed 122.2 ms is 268% of the 45.5 ms timed region (budget 20%) |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 82.9 ms is 175% of the 47.3 ms timed region (budget 20%) |
+| masked_log_softmax_strided_axis_f64_n1048576 | tenferro-cuda-trace | masked_log_softmax_strided_axis_f64_n1048576 untimed 95.8 ms is 209% of the 45.8 ms timed region (budget 20%) |
+| layer_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | layer_norm_contiguous_axis_f64_n1048576 untimed 119.2 ms is 363% of the 32.8 ms timed region (budget 20%) |
+| layer_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | layer_norm_strided_axis_f64_n1048576 untimed 122.2 ms is 383% of the 31.9 ms timed region (budget 20%) |
+| rms_norm_contiguous_axis_f64_n1048576 | tenferro-cuda-trace | rms_norm_contiguous_axis_f64_n1048576 untimed 116.7 ms is 320% of the 36.5 ms timed region (budget 20%) |
+| rms_norm_strided_axis_f64_n1048576 | tenferro-cuda-trace | rms_norm_strided_axis_f64_n1048576 untimed 123.1 ms is 341% of the 36.1 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | pytorch-cuda | sigmoid_f64_n1048576 untimed 247.6 ms is 4942% of the 5.0 ms timed region (budget 20%) |
+| silu_f64_n1048576 | pytorch-cuda | silu_f64_n1048576 untimed 129.1 ms is 2383% of the 5.4 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | pytorch-cuda | softplus_f64_n1048576 untimed 126.7 ms is 1021% of the 12.4 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | pytorch-cuda | gelu_f64_n1048576 untimed 137.4 ms is 1890% of the 7.3 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | pytorch-cuda | gelu_tanh_f64_n1048576 untimed 132.9 ms is 2908% of the 4.6 ms timed region (budget 20%) |
+| softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | softmax_contiguous_axis_f64_n1048576 untimed 148.9 ms is 1863% of the 8.0 ms timed region (budget 20%) |
+| softmax_strided_axis_f64_n1048576 | pytorch-cuda | softmax_strided_axis_f64_n1048576 untimed 141.3 ms is 331% of the 42.7 ms timed region (budget 20%) |
+| log_softmax_contiguous_axis_f64_n1048576 | pytorch-cuda | log_softmax_contiguous_axis_f64_n1048576 untimed 125.9 ms is 1958% of the 6.4 ms timed region (budget 20%) |
+| log_softmax_strided_axis_f64_n1048576 | pytorch-cuda | log_softmax_strided_axis_f64_n1048576 untimed 153.7 ms is 280% of the 55.0 ms timed region (budget 20%) |
+| layer_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | layer_norm_contiguous_axis_f64_n1048576 untimed 149.6 ms is 1023% of the 14.6 ms timed region (budget 20%) |
+| layer_norm_strided_axis_f64_n1048576 | pytorch-cuda | layer_norm_strided_axis_f64_n1048576 untimed 86.9 ms is 360% of the 24.1 ms timed region (budget 20%) |
+| rms_norm_contiguous_axis_f64_n1048576 | pytorch-cuda | rms_norm_contiguous_axis_f64_n1048576 untimed 141.9 ms is 979% of the 14.5 ms timed region (budget 20%) |
+| rms_norm_strided_axis_f64_n1048576 | pytorch-cuda | rms_norm_strided_axis_f64_n1048576 untimed 75.1 ms is 322% of the 23.3 ms timed region (budget 20%) |
+| sigmoid_f64_n1048576 | jax-cuda | sigmoid_f64_n1048576 untimed 420.5 ms is 1573% of the 26.7 ms timed region (budget 20%) |
+| silu_f64_n1048576 | jax-cuda | silu_f64_n1048576 untimed 216.1 ms is 839% of the 25.8 ms timed region (budget 20%) |
+| softplus_f64_n1048576 | jax-cuda | softplus_f64_n1048576 untimed 249.2 ms is 1118% of the 22.3 ms timed region (budget 20%) |
+| gelu_f64_n1048576 | jax-cuda | gelu_f64_n1048576 untimed 461.5 ms is 1419% of the 32.5 ms timed region (budget 20%) |
+| gelu_tanh_f64_n1048576 | jax-cuda | gelu_tanh_f64_n1048576 untimed 335.6 ms is 726% of the 46.2 ms timed region (budget 20%) |
+| softmax_contiguous_axis_f64_n1048576 | jax-cuda | softmax_contiguous_axis_f64_n1048576 untimed 682.3 ms is 1524% of the 44.8 ms timed region (budget 20%) |
+| softmax_strided_axis_f64_n1048576 | jax-cuda | softmax_strided_axis_f64_n1048576 untimed 600.5 ms is 1355% of the 44.3 ms timed region (budget 20%) |
+| log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | log_softmax_contiguous_axis_f64_n1048576 untimed 278.1 ms is 1197% of the 23.2 ms timed region (budget 20%) |
+| log_softmax_strided_axis_f64_n1048576 | jax-cuda | log_softmax_strided_axis_f64_n1048576 untimed 525.8 ms is 1906% of the 27.6 ms timed region (budget 20%) |
+| masked_softmax_contiguous_axis_f64_n1048576 | jax-cuda | masked_softmax_contiguous_axis_f64_n1048576 untimed 623.6 ms is 1718% of the 36.3 ms timed region (budget 20%) |
+| masked_softmax_strided_axis_f64_n1048576 | jax-cuda | masked_softmax_strided_axis_f64_n1048576 untimed 340.6 ms is 911% of the 37.4 ms timed region (budget 20%) |
+| masked_log_softmax_contiguous_axis_f64_n1048576 | jax-cuda | masked_log_softmax_contiguous_axis_f64_n1048576 untimed 289.8 ms is 1212% of the 23.9 ms timed region (budget 20%) |
+| masked_log_softmax_strided_axis_f64_n1048576 | jax-cuda | masked_log_softmax_strided_axis_f64_n1048576 untimed 340.1 ms is 1239% of the 27.4 ms timed region (budget 20%) |
+| layer_norm_contiguous_axis_f64_n1048576 | jax-cuda | layer_norm_contiguous_axis_f64_n1048576 untimed 260.3 ms is 495% of the 52.6 ms timed region (budget 20%) |
+| layer_norm_strided_axis_f64_n1048576 | jax-cuda | layer_norm_strided_axis_f64_n1048576 untimed 354.4 ms is 658% of the 53.9 ms timed region (budget 20%) |
