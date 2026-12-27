@@ -461,9 +461,9 @@ jobs:
           bounded "CUDA smoke proof" 120s 10s env -u RUNNER_JIT_CONFIG python3 /tmp/cuda_smoke_test.py \
             --min-runtime-version 12.8 --full-runtime-version 12.8 --min-driver-version 12.8 --min-vram-gb 8 --skip-nvrtc-install
           cd /tmp
-          version=2.337.0
+          version=2.339.1
           step "download actions runner ${version}"
-          sha256=70920811a4f8ad4328818682bca5c6469c1c942fab52448868071d0063816613
+          sha256=54f810059f43463d2caf9d57fec2fc04fab8f57fd207c6d77be57ff7f07ba11f
           tarball="actions-runner-linux-x64-${version}.tar.gz"
           bounded "download actions runner" 120s 10s curl --connect-timeout 15 --max-time 110 -fsSL -o "${tarball}" "https://github.com/actions/runner/releases/download/v${version}/${tarball}"
           echo "${sha256}  ${tarball}" | sha256sum -c -
