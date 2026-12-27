@@ -3,14 +3,14 @@
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/permutation`
 - Suite file: `benchmarks/gpu/permutation.yaml`
-- Timestamp: `2026-12-27T01:30:09+00:00`
+- Timestamp: `2026-12-27T08:19:51+00:00`
 - tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-ffe68940-7635-62ad-804a-c6d9eb6979b9`
+- UUID: `GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5`
 - Memory: `80 GiB`
 - Driver version: `595.112.13`
 - CUDA version: `13.2`
@@ -26,7 +26,7 @@
 
 The GPU-only pattern set is intentionally larger than the CPU permutation set: most rows contain 2^29 f64 elements (4 GiB per tensor) so A100-class measurements exercise steady-state device throughput at roughly the 10 ms scale instead of launch/synchronization overhead.
 
-Device-copy baseline: `memcpy-d2d` median 5.138 ms, 1671.69 GB/s for `memcpy_24d_64x2`. It is a bandwidth reference, not a permutation participant, so it is not shown as a table column.
+Device-copy baseline: `memcpy-d2d` median 5.026 ms, 1708.95 GB/s for `memcpy_24d_64x2`. It is a bandwidth reference, not a permutation participant, so it is not shown as a table column.
 
 ## Allocating output
 
@@ -34,15 +34,15 @@ Median (p25 / p75) in ms. Missing backends are shown as `-`; the fastest backend
 
 | pattern | label | tenferro-rs CUDA transpose (ms) | tenferro-rs CUDA to_contiguous (ms) | PyTorch CUDA allocating (ms) |
 |---|---|---:|---:|---:|
-| `cyclic_18d_3` | 18D 3^18 cyclic [1,2,...,0] | 9.826 (9.825 / 9.831) | 9.822 (9.821 / 9.822) | **7.357 (7.354 / 7.362)** |
-| `reverse_18d_3` | 18D 3^18 reverse | 10.259 (10.234 / 10.268) | **10.253 (10.249 / 10.260)** | 33.209 (33.204 / 33.214) |
-| `reverse_23d_128x2` | 23D 128x2^22 reverse | 9.980 (9.976 / 9.987) | **9.958 (9.952 / 9.964)** | 45.687 (45.684 / 45.693) |
-| `rotation_6d_64_32_32_32_16_16` | 6D 64x32^3x16^2 rotation [5,0,4,1,3,2] | 7.202 (7.029 / 7.265) | 7.189 (7.145 / 7.281) | **5.945 (5.942 / 5.958)** |
-| `tn_light_415_24d_contiguous_same_perm_gpu` | 24D 2^29 contiguous source, TN light 415 permutation | 6.096 (6.072 / 6.192) | 6.141 (6.140 / 6.142) | **5.265 (5.261 / 5.268)** |
-| `tn_light_415_24d_scattered_to_colmajor_gpu` | 24D 2^29 scattered -> col-major | - | 7.636 (7.631 / 7.684) | **5.404 (5.400 / 5.405)** |
-| `transpose_2d_32768_16384` | 2D 32768x16384 transpose [1,0] | 5.580 (5.578 / 5.582) | **5.575 (5.573 / 5.578)** | 20.830 (20.825 / 20.835) |
-| `transpose_3d_1024_1024_512_102` | 3D 1024x1024x512 transpose [1,0,2] | 5.278 (5.275 / 5.282) | **5.267 (5.265 / 5.269)** | 7.512 (7.460 / 7.518) |
-| `transpose_3d_1024_1024_512_201` | 3D 1024x1024x512 transpose [2,0,1] | 5.196 (5.193 / 5.198) | **5.170 (5.167 / 5.171)** | 27.482 (27.479 / 27.495) |
+| `cyclic_18d_3` | 18D 3^18 cyclic [1,2,...,0] | 10.034 (9.847 / 10.041) | 10.034 (10.028 / 10.116) | **7.193 (7.191 / 7.197)** |
+| `reverse_18d_3` | 18D 3^18 reverse | **10.402 (10.322 / 10.437)** | 10.514 (10.501 / 10.527) | 29.502 (29.494 / 29.518) |
+| `reverse_23d_128x2` | 23D 128x2^22 reverse | 9.903 (9.899 / 9.908) | **9.881 (9.877 / 9.884)** | 40.553 (40.537 / 40.558) |
+| `rotation_6d_64_32_32_32_16_16` | 6D 64x32^3x16^2 rotation [5,0,4,1,3,2] | 7.359 (7.158 / 7.432) | 7.469 (7.285 / 7.488) | **5.588 (5.586 / 5.603)** |
+| `tn_light_415_24d_contiguous_same_perm_gpu` | 24D 2^29 contiguous source, TN light 415 permutation | 6.241 (6.058 / 6.244) | 6.189 (6.188 / 6.245) | **5.103 (5.100 / 5.114)** |
+| `tn_light_415_24d_scattered_to_colmajor_gpu` | 24D 2^29 scattered -> col-major | - | 7.792 (7.684 / 7.873) | **5.184 (5.181 / 5.190)** |
+| `transpose_2d_32768_16384` | 2D 32768x16384 transpose [1,0] | 5.389 (5.387 / 5.392) | **5.386 (5.385 / 5.388)** | 20.820 (20.816 / 20.825) |
+| `transpose_3d_1024_1024_512_102` | 3D 1024x1024x512 transpose [1,0,2] | 5.053 (5.050 / 5.054) | **5.045 (5.044 / 5.046)** | 7.582 (7.512 / 7.596) |
+| `transpose_3d_1024_1024_512_201` | 3D 1024x1024x512 transpose [2,0,1] | 5.021 (5.020 / 5.023) | **5.014 (5.012 / 5.015)** | 27.493 (27.491 / 27.520) |
 
 ## Reusing output
 
@@ -50,12 +50,12 @@ Median (p25 / p75) in ms. Missing backends are shown as `-`; the fastest backend
 
 | pattern | label | tenferro-rs CUDA copy_read_into (ms) | cuTENSOR (ms) | PyTorch CUDA (ms) |
 |---|---|---:|---:|---:|
-| `cyclic_18d_3` | 18D 3^18 cyclic [1,2,...,0] | 9.828 (9.827 / 9.833) | **6.228 (5.981 / 6.291)** | 7.360 (7.357 / 7.365) |
-| `reverse_18d_3` | 18D 3^18 reverse | **8.633 (8.466 / 8.798)** | 8.678 (8.631 / 8.728) | 33.207 (33.202 / 33.211) |
-| `reverse_23d_128x2` | 23D 128x2^22 reverse | 7.584 (7.582 / 7.587) | **7.582 (7.581 / 7.582)** | 45.682 (45.677 / 45.686) |
-| `rotation_6d_64_32_32_32_16_16` | 6D 64x32^3x16^2 rotation [5,0,4,1,3,2] | 7.227 (7.042 / 7.269) | **5.337 (5.333 / 5.339)** | 5.936 (5.929 / 5.946) |
-| `tn_light_415_24d_contiguous_same_perm_gpu` | 24D 2^29 contiguous source, TN light 415 permutation | 6.096 (6.064 / 6.193) | 5.489 (5.411 / 5.571) | **5.259 (5.257 / 5.263)** |
-| `tn_light_415_24d_scattered_to_colmajor_gpu` | 24D 2^29 scattered -> col-major | - | 5.489 (5.409 / 5.533) | **5.397 (5.393 / 5.398)** |
-| `transpose_2d_32768_16384` | 2D 32768x16384 transpose [1,0] | 5.574 (5.571 / 5.576) | **5.510 (5.502 / 5.518)** | 20.823 (20.821 / 20.827) |
-| `transpose_3d_1024_1024_512_102` | 3D 1024x1024x512 transpose [1,0,2] | 5.273 (5.270 / 5.275) | **5.235 (5.234 / 5.236)** | 7.464 (7.455 / 7.516) |
-| `transpose_3d_1024_1024_512_201` | 3D 1024x1024x512 transpose [2,0,1] | **5.169 (5.168 / 5.172)** | 5.313 (5.309 / 5.318) | 27.474 (27.471 / 27.481) |
+| `cyclic_18d_3` | 18D 3^18 cyclic [1,2,...,0] | 10.032 (9.929 / 10.070) | **6.438 (6.260 / 6.438)** | 7.153 (7.153 / 7.155) |
+| `reverse_18d_3` | 18D 3^18 reverse | **8.959 (8.769 / 8.962)** | 9.010 (8.909 / 9.015) | 29.429 (29.419 / 29.437) |
+| `reverse_23d_128x2` | 23D 128x2^22 reverse | 7.600 (7.597 / 7.603) | **7.587 (7.585 / 7.588)** | 40.431 (40.419 / 40.443) |
+| `rotation_6d_64_32_32_32_16_16` | 6D 64x32^3x16^2 rotation [5,0,4,1,3,2] | 7.437 (7.065 / 7.449) | **5.136 (5.134 / 5.138)** | 5.551 (5.548 / 5.558) |
+| `tn_light_415_24d_contiguous_same_perm_gpu` | 24D 2^29 contiguous source, TN light 415 permutation | 6.168 (5.984 / 6.248) | 5.764 (5.523 / 5.765) | **5.114 (5.111 / 5.117)** |
+| `tn_light_415_24d_scattered_to_colmajor_gpu` | 24D 2^29 scattered -> col-major | - | 5.688 (5.457 / 5.689) | **5.160 (5.154 / 5.164)** |
+| `transpose_2d_32768_16384` | 2D 32768x16384 transpose [1,0] | 5.374 (5.373 / 5.377) | **5.309 (5.303 / 5.313)** | 20.817 (20.812 / 20.821) |
+| `transpose_3d_1024_1024_512_102` | 3D 1024x1024x512 transpose [1,0,2] | **5.041 (5.032 / 5.046)** | 5.156 (5.150 / 5.163) | 7.579 (7.379 / 7.585) |
+| `transpose_3d_1024_1024_512_201` | 3D 1024x1024x512 transpose [2,0,1] | **5.019 (5.016 / 5.021)** | 5.144 (5.139 / 5.147) | 27.471 (27.460 / 27.479) |
