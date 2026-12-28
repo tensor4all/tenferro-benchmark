@@ -125,6 +125,31 @@ printf '%s\n' "$OLD_COMMIT" >"$TMP/project-pinned/pins/tenferro-rs.rev"
   test "$(git -C extern/tenferro-rs rev-parse HEAD)" = "$OLD_COMMIT"
 )
 
+# TENFERRO_SCI_RS_REF checks out tenferro-sci-rs beside tenferro-rs.
+mkdir -p "$TMP/sci-source"
+git -C "$TMP/sci-source" init -q
+git_config "$TMP/sci-source"
+printf 'sci\n' >"$TMP/sci-source/README.md"
+git -C "$TMP/sci-source" add README.md
+git -C "$TMP/sci-source" commit -qm 'sci main'
+git -C "$TMP/sci-source" branch -M main
+git -C "$TMP/sci-source" clone --bare "$TMP/sci-source" "$TMP/tenferro-sci-rs.git" >/dev/null 2>&1
+
+mkdir -p "$TMP/project-sci/scripts"
+cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-sci/scripts/setup_extern_deps.sh"
+(
+  cd "$TMP/project-sci"
+  unset TENFERRO_REF TENFERRO_UPDATE TENFERRO_RS_DIR TENFERRO_SCI_RS_DIR TENFERRO_SCI_RS_REF
+  export TENFERRO_REPO_URL="$TMP/tenferro-rs.git"
+  export TENFERRO_SCI_RS_REPO_URL="$TMP/tenferro-sci-rs.git"
+  export TENFERRO_REF=main
+  export TENFERRO_SCI_RS_REF=main
+  export TENFERRO_UPDATE=1
+  bash scripts/setup_extern_deps.sh >"$TMP/project-sci.log" 2>&1
+  test "$(git -C extern/tenferro-rs rev-parse HEAD)" = "$NEW_COMMIT"
+  test "$(git -C extern/tenferro-sci-rs rev-parse HEAD)" = "$(git -C "$TMP/tenferro-sci-rs.git" rev-parse main)"
+)
+
 test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-rs.rev")" != ""
 
 # A linked worktree records its checkout through a .git FILE; setup must reuse it
