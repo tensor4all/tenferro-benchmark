@@ -25,10 +25,7 @@ TENFERRO_DIR="${TENFERRO_RS_DIR:-$EXTERN_DIR/tenferro-rs}"
 # TENFERRO_SCI_RS_REF overrides the pin.
 TENFERRO_SCI_RS_REPO_URL="${TENFERRO_SCI_RS_REPO_URL:-https://github.com/tensor4all/tenferro-sci-rs.git}"
 TENFERRO_SCI_RS_PIN_FILE="$PROJECT_DIR/pins/tenferro-sci-rs.rev"
-TENFERRO_SCI_RS_REF="${TENFERRO_SCI_RS_REF:-}"
-if [[ -z "$TENFERRO_SCI_RS_REF" && -f "$TENFERRO_SCI_RS_PIN_FILE" ]]; then
-    TENFERRO_SCI_RS_REF="$(tr -d '[:space:]' < "$TENFERRO_SCI_RS_PIN_FILE")"
-fi
+TENFERRO_SCI_RS_REF="${TENFERRO_SCI_RS_REF:-$(tr -d '[:space:]' < "$TENFERRO_SCI_RS_PIN_FILE")}"
 TENFERRO_SCI_RS_DIR="${TENFERRO_SCI_RS_DIR:-$EXTERN_DIR/tenferro-sci-rs}"
 
 log() {
@@ -161,9 +158,7 @@ ensure_tenferro_checkout() {
 
 main() {
     ensure_tenferro_checkout
-    if [[ -n "$TENFERRO_SCI_RS_REF" ]]; then
-        clone_or_update_tenferro_sci_rs_checkout
-    fi
+    clone_or_update_tenferro_sci_rs_checkout
 
     export TENFERRO_RS_DIR="$TENFERRO_DIR"
     export TENFERRO_SCI_RS_DIR

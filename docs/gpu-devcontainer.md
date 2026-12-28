@@ -48,8 +48,9 @@ silently.
 Collectors pull an `extern/tenferro-rs` checkout on `main` by default. Offline
 compute nodes cannot reach GitHub, so `GPU_BENCH_NO_PULL=1` keeps the current
 revision; the collected commit is recorded in `run.yaml` (`tenferro_rs.commit`)
-either way. `extern/tenferro-rs` is the checkout the harness `Cargo.toml` path
-dependencies build, and it is what the metadata describes.
+either way. `extern/tenferro-rs` is the checkout the harness `Cargo.toml` core
+path dependencies build (tenferro-einsum and tenferro-fft come from
+`extern/tenferro-sci-rs`), and it is what the metadata describes.
 
 Each run records `environment.container` (`devcontainer` or `none`, detected
 from `/.dockerenv` only), the driver version and driver-supported CUDA version,

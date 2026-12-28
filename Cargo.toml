@@ -60,7 +60,8 @@ threadteam = { version = "0.1.0", features = ["parallel"], optional = true }
 # tenferro-einsum and tenferro-fft moved from tenferro-rs to tenferro-sci-rs
 # (tenferro-rs #3316). tenferro-sci-rs depends on released tenferro core
 # crates; redirect those registry dependencies to the same extern/tenferro-rs
-# checkout so the whole build uses one core source.
+# checkout so the whole build uses one core source. This applies while the
+# tenferro-rs checkout is 0.19.x (the versions tenferro-sci-rs requires).
 [patch.crates-io]
 tenferro-ad = { path = "extern/tenferro-rs/crates/tenferro-ad" }
 tenferro-cpu = { path = "extern/tenferro-rs/crates/tenferro-cpu" }

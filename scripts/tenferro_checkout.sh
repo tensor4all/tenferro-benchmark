@@ -2,8 +2,9 @@
 
 # Shared identity of the tenferro-rs checkout this harness builds against.
 #
-# Every tenferro-rs dependency in Cargo.toml is a path dependency on
-# extern/tenferro-rs, so collectors describe that checkout and never the
+# Every tenferro core dependency in Cargo.toml is a path dependency on
+# extern/tenferro-rs (tenferro-einsum and tenferro-fft come from
+# extern/tenferro-sci-rs), so collectors describe that checkout and never the
 # TENFERRO_RS_DIR clone location, which Cargo does not read.
 
 tenferro_checkout_commit() {
