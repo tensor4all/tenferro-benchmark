@@ -19,12 +19,16 @@ SETUP_EXTERN_MIGRATE_SIBLINGS="${SETUP_EXTERN_MIGRATE_SIBLINGS:-0}"
 
 TENFERRO_DIR="${TENFERRO_RS_DIR:-$EXTERN_DIR/tenferro-rs}"
 
-# tenferro-einsum and tenferro-fft moved from tenferro-rs to tenferro-sci-rs
-# (tenferro-rs #3316). Set TENFERRO_SCI_RS_REF (for example main) to also
-# check out tenferro-sci-rs; the smoke workflow builds tenferro-rs main with
-# the two crates from tenferro-sci-rs main.
+# tenferro-einsum and tenferro-fft live in tenferro-sci-rs (tenferro-rs
+# #3316). The harness routes both crates to extern/tenferro-sci-rs, whose
+# revision is pinned in pins/tenferro-sci-rs.rev; an explicit
+# TENFERRO_SCI_RS_REF overrides the pin.
 TENFERRO_SCI_RS_REPO_URL="${TENFERRO_SCI_RS_REPO_URL:-https://github.com/tensor4all/tenferro-sci-rs.git}"
+TENFERRO_SCI_RS_PIN_FILE="$PROJECT_DIR/pins/tenferro-sci-rs.rev"
 TENFERRO_SCI_RS_REF="${TENFERRO_SCI_RS_REF:-}"
+if [[ -z "$TENFERRO_SCI_RS_REF" && -f "$TENFERRO_SCI_RS_PIN_FILE" ]]; then
+    TENFERRO_SCI_RS_REF="$(tr -d '[:space:]' < "$TENFERRO_SCI_RS_PIN_FILE")"
+fi
 TENFERRO_SCI_RS_DIR="${TENFERRO_SCI_RS_DIR:-$EXTERN_DIR/tenferro-sci-rs}"
 
 log() {
