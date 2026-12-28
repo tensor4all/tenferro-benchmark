@@ -6,7 +6,8 @@ Two checks (tenferro-rs #1946 B1):
 ``entrypoints``
     Every ``Type::method`` / ``Type::{a,b}`` / ``Type`` spelling in the
     manifest (``coverage[].tenferro_apis`` and ``routes[].entrypoint``) must
-    exist in the tenferro-rs source the harness builds against: the type,
+    exist in the tenferro sources the harness builds against (tenferro-rs and
+    tenferro-sci-rs, where tenferro-einsum and tenferro-fft live): the type,
     trait or function is defined, and each method is defined in a file that
     defines or implements that type. Removed spellings fail deterministically.
 
@@ -32,6 +33,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "benchmarks/cpu/public_api_coverage.yaml"
 TENFERRO = ROOT / "extern/tenferro-rs"
+TENFERRO_SCI = ROOT / "extern/tenferro-sci-rs"
 SPELLING = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)(?:::(\{[^}]*\}|[a-z_][a-z0-9_]*))?(\s*\(.*\))?$")
 DEFINES = re.compile(r"\b(?:trait|struct|enum|type|fn|mod)\s+([A-Za-z_][A-Za-z0-9_]*)")
 FN = re.compile(r"\bfn\s+([a-z_][a-z0-9_]*)")
@@ -139,16 +141,21 @@ def registered_ops(root: Path) -> dict[str, set[str]]:
 
 
 class SourceIndex:
-    """Names defined in tenferro-rs and the methods callable through each."""
+    """Names defined in the tenferro checkouts and the methods callable through each."""
 
-    def __init__(self, root: Path):
+    def __init__(self, *roots: Path):
+        if not roots:
+            raise SystemExit("no tenferro source roots given")
         self.defined: set[str] = set()
         self.methods: dict[str, set[str]] = defaultdict(set)
-        for trait, names in registered_ops(root).items():
-            self.methods[trait] |= names
-        files = sorted(root.glob("crates/*/src/**/*.rs"))
-        if not files:
-            raise SystemExit(f"no tenferro-rs sources under {root}")
+        files: list[Path] = []
+        for root in roots:
+            for trait, names in registered_ops(root).items():
+                self.methods[trait] |= names
+            root_files = sorted(root.glob("crates/*/src/**/*.rs"))
+            if not root_files:
+                raise SystemExit(f"no tenferro sources under {root}")
+            files.extend(root_files)
         for path in files:
             text = path.read_text(errors="replace")
             self.defined |= set(DEFINES.findall(text))
@@ -260,6 +267,8 @@ def main() -> int:
     e = sub.add_parser("entrypoints")
     e.add_argument("--manifest", type=Path, default=MANIFEST)
     e.add_argument("--tenferro-dir", type=Path, default=TENFERRO)
+    e.add_argument("--tenferro-sci-dir", type=Path, default=None,
+                   help="tenferro-sci-rs checkout (default: extern/tenferro-sci-rs when present)")
     r = sub.add_parser("routes")
     r.add_argument("--manifest", type=Path, default=MANIFEST)
     r.add_argument("--runs", type=Path, nargs="+", required=True)
@@ -267,7 +276,13 @@ def main() -> int:
     args = parser.parse_args()
     manifest = yaml.safe_load(args.manifest.read_text())
     if args.command == "entrypoints":
-        problems = check_entrypoints(manifest, SourceIndex(args.tenferro_dir))
+        roots = [args.tenferro_dir]
+        sci_dir = args.tenferro_sci_dir
+        if sci_dir is None and TENFERRO_SCI.exists():
+            sci_dir = TENFERRO_SCI
+        if sci_dir is not None:
+            roots.append(sci_dir)
+        problems = check_entrypoints(manifest, SourceIndex(*roots))
         for problem in problems:
             print(problem, file=sys.stderr)
         print(f"{len(entrypoints(manifest))} spellings checked, {len(problems)} problems")

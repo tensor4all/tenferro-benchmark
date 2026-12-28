@@ -200,7 +200,9 @@ printf '%s\n' "$OLD_COMMIT" >"$TMP/project-sci-pinned/pins/tenferro-rs.rev"
 )
 
 test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-rs.rev")" != ""
-test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-rs-build.rev")" != ""
+if [[ -f "$ROOT/pins/tenferro-rs-build.rev" ]]; then
+  test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-rs-build.rev")" != ""
+fi
 test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-sci-rs.rev")" != ""
 
 # A linked worktree records its checkout through a .git FILE; setup must reuse it

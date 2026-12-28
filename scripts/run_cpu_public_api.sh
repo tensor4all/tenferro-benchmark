@@ -63,10 +63,12 @@ reset_benchmark_python_venv "$PROJECT_DIR"
 prepare_cpu_benchmark_python_venv "$PROJECT_DIR"
 
 
-# The coverage manifest must name only entrypoints of the tenferro-rs revision
-# under test; a removed spelling fails here instead of silently counting.
+# The coverage manifest must name only entrypoints of the tenferro-rs and
+# tenferro-sci-rs revisions under test; a removed spelling fails here instead
+# of silently counting.
 "$PROJECT_DIR/.venv/bin/python" "$SCRIPT_DIR/route_coverage.py" entrypoints \
-    --tenferro-dir "$PROJECT_DIR/extern/tenferro-rs"
+    --tenferro-dir "${TENFERRO_RS_DIR:-$PROJECT_DIR/extern/tenferro-rs}" \
+    --tenferro-sci-dir "${TENFERRO_SCI_RS_DIR:-$PROJECT_DIR/extern/tenferro-sci-rs}"
 
 # shellcheck source=scripts/benchmark_host_idle.sh
 source "$SCRIPT_DIR/benchmark_host_idle.sh"

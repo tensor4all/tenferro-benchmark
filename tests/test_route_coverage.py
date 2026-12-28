@@ -33,9 +33,32 @@ class EntrypointTest(unittest.TestCase):
                                         "f: TypedTensorView::try_reshape is not defined",
                                         "f: free-text entrypoint 'free text API' is not a real spelling"])
 
-    @unittest.skipUnless((rc.TENFERRO / "crates").exists(), "extern/tenferro-rs not checked out")
+    def test_split_repo_layout_indexes_both_checkouts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            core = Path(tmp) / "tenferro-rs"
+            sci = Path(tmp) / "tenferro-sci-rs"
+            (core / "crates/tenferro-core/src").mkdir(parents=True)
+            (core / "crates/tenferro-core/src/lib.rs").write_text(
+                "pub struct Tensor;\n"
+                "impl Tensor { pub fn shape(&self) {} }\n")
+            (sci / "crates/tenferro-einsum/src").mkdir(parents=True)
+            (sci / "crates/tenferro-einsum/src/lib.rs").write_text(
+                "pub trait EinsumOps { fn einsum(&self); }\n"
+                "pub struct ConcreteEinsumPlan;\n"
+                "impl ConcreteEinsumPlan { pub fn run(&self) {} }\n")
+            manifest = {"coverage": [{"family": "f", "disposition": "measured", "tenferro_apis": [
+                "Tensor::shape", "EinsumOps::einsum", "ConcreteEinsumPlan::run"]}]}
+            self.assertEqual(rc.check_entrypoints(manifest, rc.SourceIndex(core, sci)), [])
+            core_only = rc.SourceIndex(core)
+            self.assertEqual(rc.check_entrypoints(manifest, core_only), [
+                "f: EinsumOps is not defined",
+                "f: ConcreteEinsumPlan is not defined"])
+
+    @unittest.skipUnless((rc.TENFERRO / "crates").exists() and (rc.TENFERRO_SCI / "crates").exists(),
+                         "extern tenferro checkouts not checked out")
     def test_manifest_names_only_real_entrypoints(self):
-        self.assertEqual(rc.check_entrypoints(MANIFEST, rc.SourceIndex(rc.TENFERRO)), [])
+        self.assertEqual(
+            rc.check_entrypoints(MANIFEST, rc.SourceIndex(rc.TENFERRO, rc.TENFERRO_SCI)), [])
 
     def test_route_cases_exist_and_aliases_claim_no_routes(self):
         cases = {"cpu/session_matrix": {c["id"] for c in json.loads(
