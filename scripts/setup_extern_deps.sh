@@ -19,6 +19,14 @@ SETUP_EXTERN_MIGRATE_SIBLINGS="${SETUP_EXTERN_MIGRATE_SIBLINGS:-0}"
 
 TENFERRO_DIR="${TENFERRO_RS_DIR:-$EXTERN_DIR/tenferro-rs}"
 
+# tenferro-einsum and tenferro-fft moved from tenferro-rs to tenferro-sci-rs
+# (tenferro-rs #3316). Set TENFERRO_SCI_RS_REF (for example main) to also
+# check out tenferro-sci-rs; the smoke workflow builds tenferro-rs main with
+# the two crates from tenferro-sci-rs main.
+TENFERRO_SCI_RS_REPO_URL="${TENFERRO_SCI_RS_REPO_URL:-https://github.com/tensor4all/tenferro-sci-rs.git}"
+TENFERRO_SCI_RS_REF="${TENFERRO_SCI_RS_REF:-}"
+TENFERRO_SCI_RS_DIR="${TENFERRO_SCI_RS_DIR:-$EXTERN_DIR/tenferro-sci-rs}"
+
 log() {
     printf '[setup_extern_deps] %s\n' "$*" >&2
 }
@@ -114,16 +122,50 @@ EOF
     fi
 }
 
+clone_or_update_tenferro_sci_rs_checkout() {
+    local name="tenferro-sci-rs"
+    local dest="$TENFERRO_SCI_RS_DIR"
+
+    mkdir -p "$(dirname "$dest")"
+    if [[ -e "$dest/.git" ]]; then
+        log "$name already exists at ${dest#$PROJECT_DIR/}; reusing current checkout"
+        if [[ "$TENFERRO_UPDATE" == "1" ]]; then
+            checkout_git_ref "$name" "$dest" "$TENFERRO_SCI_RS_REF"
+        fi
+        return
+    fi
+    if [[ -e "$dest" ]]; then
+        cat >&2 <<EOF
+$name exists at $dest, but it is not a git checkout.
+Remove it or set TENFERRO_SCI_RS_DIR to a valid tenferro-sci-rs checkout.
+EOF
+        return 1
+    fi
+
+    log "cloning $name into ${dest#$PROJECT_DIR/}"
+    git clone --recursive "$TENFERRO_SCI_RS_REPO_URL" "$dest"
+    if [[ "$TENFERRO_UPDATE" == "1" ]]; then
+        checkout_git_ref "$name" "$dest" "$TENFERRO_SCI_RS_REF"
+    else
+        log "$name commit $(git -C "$dest" rev-parse --short HEAD)"
+    fi
+}
+
 ensure_tenferro_checkout() {
     clone_or_update_tenferro_checkout
 }
 
 main() {
     ensure_tenferro_checkout
+    if [[ -n "$TENFERRO_SCI_RS_REF" ]]; then
+        clone_or_update_tenferro_sci_rs_checkout
+    fi
 
     export TENFERRO_RS_DIR="$TENFERRO_DIR"
+    export TENFERRO_SCI_RS_DIR
 
     log "TENFERRO_RS_DIR=$TENFERRO_RS_DIR"
+    log "TENFERRO_SCI_RS_DIR=$TENFERRO_SCI_RS_DIR"
     return 0
 }
 

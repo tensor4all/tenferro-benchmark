@@ -16,13 +16,13 @@ remove_checkout() {
     local name="$1"
     local path="$EXTERN_DIR/$name"
 
-    if [[ ! -e "$path" ]]; then
+    if [[ ! -e "$path" && ! -L "$path" ]]; then
         log "$name not found at ${path#$PROJECT_DIR/}"
         return
     fi
 
     case "$path" in
-        "$PROJECT_DIR"/extern/tenferro-rs)
+        "$PROJECT_DIR"/extern/tenferro-rs|"$PROJECT_DIR"/extern/tenferro-sci-rs)
             log "removing ${path#$PROJECT_DIR/}"
             rm -rf "$path"
             ;;
@@ -34,6 +34,7 @@ remove_checkout() {
 }
 
 remove_checkout tenferro-rs
+remove_checkout tenferro-sci-rs
 
 if [[ -d "$EXTERN_DIR" ]] && ! find "$EXTERN_DIR" -mindepth 1 -maxdepth 1 | grep -q .; then
     log "removing empty extern directory"
