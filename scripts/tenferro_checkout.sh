@@ -2,8 +2,9 @@
 
 # Shared identity of the tenferro-rs checkout this harness builds against.
 #
-# Every tenferro-rs dependency in Cargo.toml is a path dependency on
-# extern/tenferro-rs, so collectors describe that checkout and never the
+# Every tenferro core dependency in Cargo.toml is a path dependency on
+# extern/tenferro-rs (tenferro-einsum and tenferro-fft come from
+# extern/tenferro-sci-rs), so collectors describe that checkout and never the
 # TENFERRO_RS_DIR clone location, which Cargo does not read.
 
 tenferro_checkout_commit() {
@@ -24,4 +25,16 @@ update_tenferro_checkout_if_main() {
     [[ "$(git -C "$checkout" branch --show-current 2>/dev/null)" == main ]] || return 0
     # GPU images have git but no SSH client; public GitHub fetches need no key.
     git -C "$checkout" -c 'url.https://github.com/.insteadOf=git@github.com:' pull --ff-only
+}
+
+# The tenferro-rs revision setup_extern_deps.sh checks out by default. While
+# the transitional build pin exists it takes precedence over the publication
+# pin; once it is removed the publication pin is the build revision again.
+tenferro_build_pin() {
+    local root="${1:?project root required}"
+    local pin_file="$root/pins/tenferro-rs.rev"
+    if [[ -f "$root/pins/tenferro-rs-build.rev" ]]; then
+        pin_file="$root/pins/tenferro-rs-build.rev"
+    fi
+    tr -d '[:space:]' < "$pin_file"
 }

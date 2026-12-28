@@ -149,7 +149,7 @@ Conditions of this run (2026-12-06):
   not otherwise quiesced, so absolute ns are inflated (about 2.4x the M2 numbers in #2769) and
   the run was not repeated. Read the ratios as indicative; the n = 4 `dot_general` gap (about 4x)
   matches the ~4x reported in #2769.
-- tenferro-rs `d87a554ba64117525dd5c2415b373f8ebd09891c` (the `pins/tenferro-rs.rev` pin), not current
+- tenferro-rs `d87a554ba64117525dd5c2415b373f8ebd09891c` (the pin at measurement time), not current
   tenferro-rs `main` (`a514c1da8`): `main` does not build against this checkout. It requires `dtype-*`
   features that `Cargo.toml` (`default-features = false`) does not enable, and after enabling them
   `tenferro-cpu` needs an `elem-simd-math` version that conflicts with the locked set.

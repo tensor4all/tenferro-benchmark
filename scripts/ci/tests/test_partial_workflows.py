@@ -126,7 +126,10 @@ class PartialWorkflowTest(unittest.TestCase):
         workflow = self.workflow('benchmark-runpod-gpu')
         steps = workflow['jobs']['prepare-benchmark']['steps']
         build = next(step['run'] for step in steps if step.get('id') == 'build')
-        pin = (ROOT/'pins/tenferro-rs.rev').read_text().strip()
+        pin = subprocess.run(
+            ['bash', '-c', 'source scripts/tenferro_checkout.sh; tenferro_build_pin .'],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        ).stdout.strip()
         # Stop at Cargo: exercise the actual build arguments without CUDA or artifacts.
         stubs = '''
             export CUDA_HOME=/unused REQUESTED_SUITE=all TENFERRO_REF="$1"

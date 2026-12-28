@@ -120,13 +120,20 @@ All profiles:
 - Rust toolchain (`cargo`).
 - [uv](https://docs.astral.sh/uv/) for the Python environment (`uv sync`
   creates `.venv` from `pyproject.toml`).
-- A tenferro-rs checkout at `extern/tenferro-rs` (or `TENFERRO_RS_DIR`),
-  cloned by `./scripts/setup_extern_deps.sh`; every `tenferro-*` dependency in
-  `Cargo.toml` is a path into it, so nothing builds before the script has run.
-  Only tenferro-rs is pinned by revision, in `pins/tenferro-rs.rev`:
-  `TENFERRO_UPDATE=1` checks out that revision (`TENFERRO_REF=<ref>` overrides
-  the pin); without it the script reuses an existing checkout as it is, or
-  clones the default branch. strided-perm / strided-view / threadteam come
+- A tenferro-rs checkout at `extern/tenferro-rs` (or `TENFERRO_RS_DIR`) and a
+  tenferro-sci-rs checkout at `extern/tenferro-sci-rs` (or
+  `TENFERRO_SCI_RS_DIR`), cloned by `./scripts/setup_extern_deps.sh`; every
+  `tenferro-*` dependency in `Cargo.toml` is a path into them (einsum and fft
+  live in tenferro-sci-rs), so nothing builds before the script has run.
+  Both are pinned by revision and must be version-compatible (see the
+  `[patch.crates-io]` note in `Cargo.toml`): tenferro-sci-rs in
+  `pins/tenferro-sci-rs.rev`, and tenferro-rs in `pins/tenferro-rs-build.rev`
+  while the publication pin `pins/tenferro-rs.rev` stays at the recorded
+  revision (without the build pin the script uses `pins/tenferro-rs.rev`).
+  `TENFERRO_UPDATE=1` checks out those revisions
+  (`TENFERRO_REF=<ref>` / `TENFERRO_SCI_RS_REF=<ref>` override the pins);
+  without it the script reuses existing checkouts as they are, or clones the
+  default branch. strided-perm / strided-view / threadteam come
   from crates.io (no strided-rs checkout is needed) and are recorded in
   `run.yaml` (`resolved_deps`). tenferro-rs 0.12 has one CPU backend
   (tenferro-rs #2608), so the build needs no BLAS/LAPACK prefix: the harness has

@@ -23,8 +23,9 @@ jobs:
     if: github.repository == 'tensor4all/tenferro-benchmark'
     runs-on: ubuntu-24.04
     env:
-      # setup_extern_deps.sh checks out the pinned revision
-      # (pins/tenferro-rs.rev). Latest upstream main is exercised separately by
+      # setup_extern_deps.sh checks out the harness build pin
+      # (pins/tenferro-rs-build.rev, falling back to pins/tenferro-rs.rev).
+      # Latest upstream main is exercised separately by
       # benchmark-smoke-tenferro-main.
       TENFERRO_UPDATE: "1"
     steps:
@@ -329,7 +330,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake build-essential
-      - name: Setup the pinned tenferro-rs revision
+      - name: Setup the harness build revision
         run: ./scripts/setup_extern_deps.sh
       - name: Build independent public-API MWE
         run: >-

@@ -1406,6 +1406,8 @@ class WorkerCellModeTest(FakeClusterTest):
         (self.repo / "scripts/evo2").mkdir(parents=True)
         for name in ("run.sbatch", "case_status_producers.py"):
             shutil.copy(EVO2 / name, self.repo / "scripts/evo2" / name)
+        shutil.copy(ROOT / "scripts/tenferro_checkout.sh",
+                    self.repo / "scripts/tenferro_checkout.sh")
         (self.repo / "data/results/evo2-zen5-16c/cpu").mkdir(parents=True)
         (self.repo / "Cargo.toml").write_text("[package]\nname = \"fake\"\n", encoding="utf-8")
         (self.repo / "pins/tenferro-rs.rev").write_text(
@@ -1442,7 +1444,7 @@ class WorkerCellModeTest(FakeClusterTest):
         subprocess.run(["git", "init", "-q"], cwd=self.repo, env=env, check=True)
         subprocess.run(["git", "add", "Cargo.toml", "scripts", "pins"], cwd=self.repo, env=env, check=True)
         subprocess.run(["git", "commit", "-q", "-m", "repo"], cwd=self.repo, env=env, check=True)
-        pinned = subprocess.run(
+        self.pinned = subprocess.run(
             ["git", "rev-parse", "HEAD"], cwd=self.extern, env=env,
             capture_output=True, text=True, check=True).stdout.strip()
 
@@ -1466,7 +1468,7 @@ class WorkerCellModeTest(FakeClusterTest):
             "EVO2_PROC_CPUINFO": str(self.cpuinfo),
             "EVO2_RUN_DIR": str(self.worker_run_dir),
             "EVO2_BENCH_RAM_ROOT": "",
-            "TENFERRO_REF": pinned,
+            "TENFERRO_REF": self.pinned,
             "SLURM_JOB_ID": "4242",
             "SLURM_JOB_PARTITION": "perf",
             "SLURM_JOB_TIME_LIMIT": "00:30:00",
@@ -1532,6 +1534,20 @@ sleep 0.01
         # BENCHMARK_RAW_ONLY=1: a cell never renders a page from its own runs.
         tools = self.tools_log.read_text(encoding="utf-8")
         self.assertNotIn("publish_suite_runs.py", tools)
+
+    def test_cell_resolves_the_harness_build_pin_by_default(self):
+        (self.repo / "pins/tenferro-rs-build.rev").write_text(
+            self.pinned + "\n", encoding="utf-8")
+        env = dict(self.env)
+        env.pop("TENFERRO_REF")
+        result = subprocess.run(
+            ["bash", str(WORKER), "--cell", "overhead_smoke"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(f"build: tenferro_ref={self.pinned}", result.stdout)
 
     def test_cell_switches_off_the_follow_up_suites_of_run_all(self):
         result = self.run_worker("--cell", "einsum-t1", extra_env={"SLURM_JOB_PARTITION": "bench"})

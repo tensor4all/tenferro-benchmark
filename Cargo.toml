@@ -7,8 +7,8 @@ build = "build.rs"
 
 [dependencies]
 tenferro-ad       = { path = "extern/tenferro-rs/crates/tenferro-ad" }
-tenferro-einsum   = { path = "extern/tenferro-rs/crates/tenferro-einsum" }
-tenferro-fft      = { path = "extern/tenferro-rs/crates/tenferro-fft" }
+tenferro-einsum   = { path = "extern/tenferro-sci-rs/crates/tenferro-einsum" }
+tenferro-fft      = { path = "extern/tenferro-sci-rs/crates/tenferro-fft" }
 tenferro-linalg   = { path = "extern/tenferro-rs/crates/tenferro-linalg" }
 tenferro-runtime  = { path = "extern/tenferro-rs/crates/tenferro-runtime" }
 tenferro-tensor   = { path = "extern/tenferro-rs/crates/tenferro-tensor" }
@@ -58,12 +58,10 @@ strided-view = { version = "0.7", optional = true }
 threadteam = { version = "0.1.0", features = ["parallel"], optional = true }
 
 # tenferro-einsum and tenferro-fft moved from tenferro-rs to tenferro-sci-rs
-# (tenferro-rs #3316). When the smoke build follows tenferro-rs main, it takes
-# the two crates from tenferro-sci-rs main (scripts/run_smoke_tenferro_main.sh).
-# tenferro-sci-rs depends on released tenferro core crates; redirect those
-# registry dependencies to the same extern/tenferro-rs checkout so the whole
-# build uses one core source. On the pin the path dependencies already cover
-# them, so these entries are inert.
+# (tenferro-rs #3316). tenferro-sci-rs depends on released tenferro core
+# crates; redirect those registry dependencies to the same extern/tenferro-rs
+# checkout so the whole build uses one core source. This applies while the
+# tenferro-rs checkout is 0.19.x (the versions tenferro-sci-rs requires).
 [patch.crates-io]
 tenferro-ad = { path = "extern/tenferro-rs/crates/tenferro-ad" }
 tenferro-cpu = { path = "extern/tenferro-rs/crates/tenferro-cpu" }

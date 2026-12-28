@@ -10,7 +10,7 @@ tenferro-ad = { path = "../../extern/tenferro-rs/crates/tenferro-ad" }
 tenferro-cpu = { path = "../../extern/tenferro-rs/crates/tenferro-cpu" }
 tenferro-tensor = { path = "../../extern/tenferro-rs/crates/tenferro-tensor" }
 tenferro-runtime = { path = "../../extern/tenferro-rs/crates/tenferro-runtime" }
-tenferro-fft = { path = "../../extern/tenferro-rs/crates/tenferro-fft", features = ["autodiff"] }
+tenferro-fft = { path = "../../extern/tenferro-sci-rs/crates/tenferro-fft", features = ["autodiff"] }
 tenferro-linalg = { path = "../../extern/tenferro-rs/crates/tenferro-linalg", features = ["autodiff"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -20,6 +20,13 @@ rayon = "1"
 threadteam = { version = "0.1.0", features = ["parallel"] }
 strided-perm = { version = "0.8", default-features = false, features = ["parallel"] }
 strided-view = "0.7"
+
+[patch.crates-io]
+tenferro-ad = { path = "../../extern/tenferro-rs/crates/tenferro-ad" }
+tenferro-cpu = { path = "../../extern/tenferro-rs/crates/tenferro-cpu" }
+tenferro-gpu = { path = "../../extern/tenferro-rs/crates/tenferro-gpu" }
+tenferro-runtime = { path = "../../extern/tenferro-rs/crates/tenferro-runtime" }
+tenferro-tensor = { path = "../../extern/tenferro-rs/crates/tenferro-tensor" }
 
 [profile.dev]
 debug = 0

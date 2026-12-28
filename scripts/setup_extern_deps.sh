@@ -10,21 +10,25 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 EXTERN_DIR="$PROJECT_DIR/extern"
 
 TENFERRO_REPO_URL="${TENFERRO_REPO_URL:-https://github.com/tensor4all/tenferro-rs.git}"
-# The tenferro-rs revision this harness builds against. An explicit
-# TENFERRO_REF (a branch, tag or commit) overrides the pin.
-TENFERRO_PIN_FILE="$PROJECT_DIR/pins/tenferro-rs.rev"
-TENFERRO_REF="${TENFERRO_REF:-$(tr -d '[:space:]' < "$TENFERRO_PIN_FILE")}"
+# The tenferro-rs revision this harness builds against. pins/tenferro-rs.rev
+# stays on the revision the published measurements were recorded at; while the
+# harness moves to 0.19.0 ahead of that recording, pins/tenferro-rs-build.rev
+# names the build checkout. An explicit TENFERRO_REF overrides both.
+# shellcheck source=scripts/tenferro_checkout.sh
+source "$SCRIPT_DIR/tenferro_checkout.sh"
+TENFERRO_REF="${TENFERRO_REF:-$(tenferro_build_pin "$PROJECT_DIR")}"
 TENFERRO_UPDATE="${TENFERRO_UPDATE:-0}"
 SETUP_EXTERN_MIGRATE_SIBLINGS="${SETUP_EXTERN_MIGRATE_SIBLINGS:-0}"
 
 TENFERRO_DIR="${TENFERRO_RS_DIR:-$EXTERN_DIR/tenferro-rs}"
 
-# tenferro-einsum and tenferro-fft moved from tenferro-rs to tenferro-sci-rs
-# (tenferro-rs #3316). Set TENFERRO_SCI_RS_REF (for example main) to also
-# check out tenferro-sci-rs; the smoke workflow builds tenferro-rs main with
-# the two crates from tenferro-sci-rs main.
+# tenferro-einsum and tenferro-fft live in tenferro-sci-rs (tenferro-rs
+# #3316). The harness routes both crates to extern/tenferro-sci-rs, whose
+# revision is pinned in pins/tenferro-sci-rs.rev; an explicit
+# TENFERRO_SCI_RS_REF overrides the pin.
 TENFERRO_SCI_RS_REPO_URL="${TENFERRO_SCI_RS_REPO_URL:-https://github.com/tensor4all/tenferro-sci-rs.git}"
-TENFERRO_SCI_RS_REF="${TENFERRO_SCI_RS_REF:-}"
+TENFERRO_SCI_RS_PIN_FILE="$PROJECT_DIR/pins/tenferro-sci-rs.rev"
+TENFERRO_SCI_RS_REF="${TENFERRO_SCI_RS_REF:-$(tr -d '[:space:]' < "$TENFERRO_SCI_RS_PIN_FILE")}"
 TENFERRO_SCI_RS_DIR="${TENFERRO_SCI_RS_DIR:-$EXTERN_DIR/tenferro-sci-rs}"
 
 log() {
@@ -157,9 +161,7 @@ ensure_tenferro_checkout() {
 
 main() {
     ensure_tenferro_checkout
-    if [[ -n "$TENFERRO_SCI_RS_REF" ]]; then
-        clone_or_update_tenferro_sci_rs_checkout
-    fi
+    clone_or_update_tenferro_sci_rs_checkout
 
     export TENFERRO_RS_DIR="$TENFERRO_DIR"
     export TENFERRO_SCI_RS_DIR

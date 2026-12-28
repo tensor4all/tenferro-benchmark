@@ -159,7 +159,8 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 "until scontrol show job -o ${job
 `scripts/evo2/run.sbatch` refuses to run outside Slurm, checks the CPU model
 (`Ryzen AI MAX+ 395`), verifies `cpufreq/boost=0`,
 `scaling_max_freq=3000000`, and `scaling_governor=performance` (before and
-after collection), builds `extern/tenferro-rs` at `pins/tenferro-rs.rev`
+after collection), builds `extern/tenferro-rs` at the harness build pin
+(`pins/tenferro-rs-build.rev`, falling back to `pins/tenferro-rs.rev`)
 inside the allocation, runs a `pinned.sh`-equivalent idle check across the
 allocated CPUs (exiting 75 if busy; `BENCHMARK_ALLOW_BUSY_HOST=1` is refused),
 and records the zen5 CPU suite set with `PINNED_PLACEMENT=allocated`:
