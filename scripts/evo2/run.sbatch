@@ -72,7 +72,7 @@
 #   EVO2_THREADS               space-separated thread counts (default: "1 4 8")
 #   EVO2_PUBLIC_API_THREADS    thread counts for cpu/public_api (default: "4 8")
 #   RUN_PERMUTATION_SUITE      1 to include cpu/permutation in `all` (default: 0)
-#   TENFERRO_REF               override pins/tenferro-rs.rev
+#   TENFERRO_REF               override the harness build pin
 #   PUBLICATION_GATE_PROFILE   full|quick (default: full)
 #   BENCHMARK_RAW_ONLY         1 to stop after raw run records without
 #                              publishing; default 1 for a cell (a page needs
@@ -666,10 +666,12 @@ main() {
         fi
     done
 
+    # shellcheck source=scripts/tenferro_checkout.sh
+    source "$project_dir/scripts/tenferro_checkout.sh"
     local tenferro_ref
-    tenferro_ref="${TENFERRO_REF:-$(grep -v '^#' pins/tenferro-rs.rev | grep -Em1 '^[0-9a-f]{40}')}"
+    tenferro_ref="${TENFERRO_REF:-$(tenferro_build_pin "$project_dir")}"
     if [[ -z "$tenferro_ref" ]]; then
-        echo "ERROR: could not resolve tenferro-rs revision from pins/tenferro-rs.rev" >&2
+        echo "ERROR: could not resolve the tenferro-rs build pin" >&2
         exit 2
     fi
 

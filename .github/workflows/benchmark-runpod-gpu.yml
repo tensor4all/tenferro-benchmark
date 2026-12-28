@@ -71,7 +71,7 @@ on:
       tenferro_ref:
         description: >-
           Optional tenferro-rs ref (branch, tag or full commit SHA) to build
-          instead of pins/tenferro-rs.rev; empty keeps the pin
+          instead of the harness build pin; empty keeps the build pin
         required: false
         default: ""
         type: string
@@ -148,13 +148,12 @@ jobs:
       tenferro_commit: ${{ steps.build.outputs.tenferro_commit }}
       rustc_version: ${{ steps.build.outputs.rustc_version }}
     env:
-      # Build the pinned tenferro-rs revision, not a fresh main checkout: CI
-      # checks the same pin, so the two cannot drift apart without a failing
-      # build, and a source change that needs a new API lands in the PR that
-      # syncs the pin (campaign-sync-pins owns it).
+      # Build the harness build pin, not a fresh main checkout: CI checks the
+      # same revision, so the two cannot drift apart without a failing build.
       TENFERRO_UPDATE: "1"
-      # Empty keeps the pin: setup_extern_deps.sh treats an empty TENFERRO_REF
-      # as unset and reads pins/tenferro-rs.rev.
+      # Empty keeps the build pin: setup_extern_deps.sh treats an empty
+      # TENFERRO_REF as unset and resolves pins/tenferro-rs-build.rev (falling
+      # back to pins/tenferro-rs.rev).
       TENFERRO_REF: ${{ inputs.tenferro_ref }}
     steps:
       - uses: actions/checkout@v4
@@ -208,7 +207,9 @@ jobs:
             build_args+=(--bin "$binary")
           done
           tenferro_commit=$(git -C extern/tenferro-rs rev-parse HEAD)
-          tenferro_pin=$(tr -d '[:space:]' < pins/tenferro-rs.rev)
+          # shellcheck source=scripts/tenferro_checkout.sh
+          source scripts/tenferro_checkout.sh
+          tenferro_pin=$(tenferro_build_pin .)
           lock_args=(--locked)
           if [[ "$tenferro_commit" != "$tenferro_pin" && -n "$TENFERRO_REF" ]]; then
             # An explicit non-pin checkout can have a different dependency graph.

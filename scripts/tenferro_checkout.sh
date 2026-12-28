@@ -26,3 +26,15 @@ update_tenferro_checkout_if_main() {
     # GPU images have git but no SSH client; public GitHub fetches need no key.
     git -C "$checkout" -c 'url.https://github.com/.insteadOf=git@github.com:' pull --ff-only
 }
+
+# The tenferro-rs revision setup_extern_deps.sh checks out by default. While
+# the transitional build pin exists it takes precedence over the publication
+# pin; once it is removed the publication pin is the build revision again.
+tenferro_build_pin() {
+    local root="${1:?project root required}"
+    local pin_file="$root/pins/tenferro-rs.rev"
+    if [[ -f "$root/pins/tenferro-rs-build.rev" ]]; then
+        pin_file="$root/pins/tenferro-rs-build.rev"
+    fi
+    tr -d '[:space:]' < "$pin_file"
+}

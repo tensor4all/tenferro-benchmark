@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tenferro_ref:
-        description: "tenferro-rs ref to benchmark (default: pins/tenferro-rs.rev)"
+        description: "tenferro-rs ref to benchmark (default: harness build pin)"
         required: false
         default: ""
 

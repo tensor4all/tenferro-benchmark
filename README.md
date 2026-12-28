@@ -125,9 +125,11 @@ All profiles:
   `TENFERRO_SCI_RS_DIR`), cloned by `./scripts/setup_extern_deps.sh`; every
   `tenferro-*` dependency in `Cargo.toml` is a path into them (einsum and fft
   live in tenferro-sci-rs), so nothing builds before the script has run.
-  Both are pinned by revision, in `pins/tenferro-rs.rev` and
-  `pins/tenferro-sci-rs.rev`, and must be version-compatible (see the
-  `[patch.crates-io]` note in `Cargo.toml`):
+  Both are pinned by revision and must be version-compatible (see the
+  `[patch.crates-io]` note in `Cargo.toml`): tenferro-sci-rs in
+  `pins/tenferro-sci-rs.rev`, and tenferro-rs in `pins/tenferro-rs-build.rev`
+  while the publication pin `pins/tenferro-rs.rev` stays at the recorded
+  revision (without the build pin the script uses `pins/tenferro-rs.rev`).
   `TENFERRO_UPDATE=1` checks out those revisions
   (`TENFERRO_REF=<ref>` / `TENFERRO_SCI_RS_REF=<ref>` override the pins);
   without it the script reuses existing checkouts as they are, or clones the

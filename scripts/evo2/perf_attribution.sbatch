@@ -36,7 +36,7 @@
 # Environment:
 #   EVO2_PERF_ROOT     campaign results root (default $HOME/work/p147-3148)
 #   EVO2_REPO_DIR      benchmark checkout (default $SLURM_SUBMIT_DIR)
-#   TENFERRO_REF       tenferro-rs revision (default pins/tenferro-rs.rev)
+#   TENFERRO_REF       tenferro-rs revision (default: harness build pin)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -102,6 +102,8 @@ if [[ "$CELL" == "-h" || "$CELL" == "--help" ]]; then
 fi
 
 cd "$REPO"
+# shellcheck source=scripts/tenferro_checkout.sh
+source "$REPO/scripts/tenferro_checkout.sh"
 export EVO2_SBATCH_SOURCE_ONLY=1
 # shellcheck source=scripts/evo2/run.sbatch
 source "$REPO/scripts/evo2/run.sbatch"
@@ -113,7 +115,7 @@ if [[ "$CELL" == "--test" ]]; then
     done
     verify_evo2_host
     verify_evo2_power_state
-    PIN="${TENFERRO_REF:-$(grep -v '^#' pins/tenferro-rs.rev | grep -Em1 '^[0-9a-f]{40}')}"
+    PIN="${TENFERRO_REF:-$(tenferro_build_pin "$REPO")}"
     [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo "ERROR: bad tenferro-rs pin '$PIN'" >&2; exit 2; }
     [[ -f src/bin/perf_issue_case/latency_exp_chain.rs ]] || { echo "ERROR: missing latency_exp_chain.rs" >&2; exit 2; }
     echo "test: pin=$PIN repo_head=$(git rev-parse HEAD) host=$(hostname) nproc_host=$(nproc)"
@@ -178,7 +180,7 @@ verify_evo2_host | tee "$CELLDIR/host.txt"
 verify_evo2_power_state | tee "$CELLDIR/power_before.txt"
 wait_for_idle_allocation "$REPO" "$CPUS_ALLOWED"
 
-PIN="${TENFERRO_REF:-$(grep -v '^#' pins/tenferro-rs.rev | grep -Em1 '^[0-9a-f]{40}')}"
+PIN="${TENFERRO_REF:-$(tenferro_build_pin "$REPO")}"
 [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo "ERROR: bad tenferro-rs pin '$PIN'" >&2; exit 2; }
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-4}"
 export RUSTC_WRAPPER=""

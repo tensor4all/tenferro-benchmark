@@ -140,7 +140,7 @@ Before building or collecting benchmarks, inspect `extern/tenferro-rs`. If the
 checkout is on the `main` branch, run `git pull` there so the build and
 benchmark use the latest `main` revision. Preserve an explicitly detached or
 pinned checkout unless the user asks to move it. The RunPod GPU workflow is the
-exception: it builds `pins/tenferro-rs.rev` (synced by `campaign-sync-pins`)
+exception: it builds the harness build pin (`pins/tenferro-rs-build.rev`, falling back to `pins/tenferro-rs.rev`; the publication pin is synced by `campaign-sync-pins`)
 rather than `main`, so its build matches CI and a break cannot hide between the
 two revisions.
 

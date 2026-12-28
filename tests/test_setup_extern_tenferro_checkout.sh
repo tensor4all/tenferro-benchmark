@@ -43,9 +43,19 @@ write_sci_pin() {
   printf '%s\n' "$SCI_OLD_COMMIT" >"$1/pins/tenferro-sci-rs.rev"
 }
 
+write_build_pin() {
+  mkdir -p "$1/pins"
+  printf '%s\n' "$2" >"$1/pins/tenferro-rs-build.rev"
+}
+
+copy_setup() {
+  cp "$ROOT/scripts/setup_extern_deps.sh" "$1/scripts/setup_extern_deps.sh"
+  cp "$ROOT/scripts/tenferro_checkout.sh" "$1/scripts/tenferro_checkout.sh"
+}
+
 mkdir -p "$TMP/project-main/scripts"
 write_sci_pin "$TMP/project-main"
-cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-main/scripts/setup_extern_deps.sh"
+copy_setup "$TMP/project-main"
 
 (
   cd "$TMP/project-main"
@@ -70,7 +80,7 @@ cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-main/scripts/setup_extern_
 
 mkdir -p "$TMP/project/scripts"
 write_sci_pin "$TMP/project"
-cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project/scripts/setup_extern_deps.sh"
+copy_setup "$TMP/project"
 
 (
   cd "$TMP/project"
@@ -110,7 +120,7 @@ cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project/scripts/setup_extern_deps.
 
 mkdir -p "$TMP/project-with-sibling/scripts"
 write_sci_pin "$TMP/project-with-sibling"
-cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-with-sibling/scripts/setup_extern_deps.sh"
+copy_setup "$TMP/project-with-sibling"
 git clone "$TMP/tenferro-rs.git" "$TMP/tenferro-rs" >/dev/null 2>&1
 git -C "$TMP/tenferro-rs" checkout -q --detach "$OLD_COMMIT"
 
@@ -130,11 +140,13 @@ git -C "$TMP/tenferro-rs" checkout -q --detach "$OLD_COMMIT"
   test "$(git -C extern/tenferro-rs rev-parse HEAD)" = "$NEW_COMMIT"
 )
 
-# Without TENFERRO_REF, an update checks out the revision in pins/tenferro-rs.rev.
+# Without TENFERRO_REF, an update checks out pins/tenferro-rs-build.rev while
+# that transitional build pin exists, ahead of the publication pin.
 mkdir -p "$TMP/project-pinned/scripts" "$TMP/project-pinned/pins"
 write_sci_pin "$TMP/project-pinned"
-cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-pinned/scripts/setup_extern_deps.sh"
-printf '%s\n' "$OLD_COMMIT" >"$TMP/project-pinned/pins/tenferro-rs.rev"
+write_build_pin "$TMP/project-pinned" "$OLD_COMMIT"
+copy_setup "$TMP/project-pinned"
+printf '%s\n' "$NEW_COMMIT" >"$TMP/project-pinned/pins/tenferro-rs.rev"
 
 (
   cd "$TMP/project-pinned"
@@ -156,7 +168,7 @@ printf '%s\n' "$OLD_COMMIT" >"$TMP/project-pinned/pins/tenferro-rs.rev"
 # TENFERRO_SCI_RS_REF overrides the sci pin beside tenferro-rs.
 mkdir -p "$TMP/project-sci/scripts"
 write_sci_pin "$TMP/project-sci"
-cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-sci/scripts/setup_extern_deps.sh"
+copy_setup "$TMP/project-sci"
 (
   cd "$TMP/project-sci"
   unset TENFERRO_REF TENFERRO_UPDATE TENFERRO_RS_DIR TENFERRO_SCI_RS_DIR TENFERRO_SCI_RS_REF
@@ -174,7 +186,7 @@ cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-sci/scripts/setup_extern_d
 # pins/tenferro-sci-rs.rev beside the tenferro-rs pin.
 mkdir -p "$TMP/project-sci-pinned/scripts" "$TMP/project-sci-pinned/pins"
 write_sci_pin "$TMP/project-sci-pinned"
-cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-sci-pinned/scripts/setup_extern_deps.sh"
+copy_setup "$TMP/project-sci-pinned"
 printf '%s\n' "$OLD_COMMIT" >"$TMP/project-sci-pinned/pins/tenferro-rs.rev"
 (
   cd "$TMP/project-sci-pinned"
@@ -188,13 +200,14 @@ printf '%s\n' "$OLD_COMMIT" >"$TMP/project-sci-pinned/pins/tenferro-rs.rev"
 )
 
 test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-rs.rev")" != ""
+test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-rs-build.rev")" != ""
 test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-sci-rs.rev")" != ""
 
 # A linked worktree records its checkout through a .git FILE; setup must reuse it
 # instead of refusing it as "exists, but it is not a git checkout".
 mkdir -p "$TMP/project-worktree/scripts" "$TMP/project-worktree/pins"
 write_sci_pin "$TMP/project-worktree"
-cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-worktree/scripts/setup_extern_deps.sh"
+copy_setup "$TMP/project-worktree"
 printf '%s\n' "$NEW_COMMIT" >"$TMP/project-worktree/pins/tenferro-rs.rev"
 git clone "$TMP/tenferro-rs.git" "$TMP/worktree-source" >/dev/null 2>&1
 git -C "$TMP/worktree-source" checkout -q --detach "$NEW_COMMIT"

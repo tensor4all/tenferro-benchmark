@@ -11,8 +11,8 @@
 #   EVO2_REPO_DIR     benchmark checkout on the cluster (default: this clone)
 #   EVO2_PERF_ROOT    campaign results root on the cluster
 #                     (default: $HOME/work/p147-3148)
-#   TENFERRO_REF      tenferro-rs full commit sha (default: pins/tenferro-rs.rev;
-#                     forwarded to every job's EVO2_PERF_ROOT export)
+#   TENFERRO_REF      tenferro-rs full commit sha (default: resolved in the job
+#                     from the harness build pin; forwarded to every job)
 #   EVO2_PERF_TIME    Slurm time limit (default: 00:30:00)
 set -euo pipefail
 

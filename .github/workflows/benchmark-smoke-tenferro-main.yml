@@ -12,7 +12,8 @@ on:
 # tenferro-rs #3316). This answers "can we clone upstream main and run a tiny
 # benchmark?" It is not a regression detector; use the full nightly suites for
 # that. This is the only workflow that follows main: everything else builds the
-# revision in pins/tenferro-rs.rev, so a main-only breakage shows up here first.
+# harness build pin (pins/tenferro-rs-build.rev, falling back to
+# pins/tenferro-rs.rev), so a main-only breakage shows up here first.
 permissions:
   contents: read
 

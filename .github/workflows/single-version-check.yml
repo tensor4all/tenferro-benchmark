@@ -27,8 +27,9 @@ jobs:
     timeout-minutes: 15
     env:
       CHECKER_SHA: 3058450480866f47f21574bb9eb06527a482f2eb
-      # setup_extern_deps.sh checks out the pinned revision
-      # (pins/tenferro-rs.rev), matching .github/workflows/ci.yml.
+      # setup_extern_deps.sh checks out the harness build pin
+      # (pins/tenferro-rs-build.rev, falling back to pins/tenferro-rs.rev),
+      # matching .github/workflows/ci.yml.
       TENFERRO_UPDATE: "1"
     steps:
       - name: Checkout consumer repository at evaluated SHA

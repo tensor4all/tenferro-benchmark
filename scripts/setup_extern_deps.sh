@@ -10,10 +10,13 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 EXTERN_DIR="$PROJECT_DIR/extern"
 
 TENFERRO_REPO_URL="${TENFERRO_REPO_URL:-https://github.com/tensor4all/tenferro-rs.git}"
-# The tenferro-rs revision this harness builds against. An explicit
-# TENFERRO_REF (a branch, tag or commit) overrides the pin.
-TENFERRO_PIN_FILE="$PROJECT_DIR/pins/tenferro-rs.rev"
-TENFERRO_REF="${TENFERRO_REF:-$(tr -d '[:space:]' < "$TENFERRO_PIN_FILE")}"
+# The tenferro-rs revision this harness builds against. pins/tenferro-rs.rev
+# stays on the revision the published measurements were recorded at; while the
+# harness moves to 0.19.0 ahead of that recording, pins/tenferro-rs-build.rev
+# names the build checkout. An explicit TENFERRO_REF overrides both.
+# shellcheck source=scripts/tenferro_checkout.sh
+source "$SCRIPT_DIR/tenferro_checkout.sh"
+TENFERRO_REF="${TENFERRO_REF:-$(tenferro_build_pin "$PROJECT_DIR")}"
 TENFERRO_UPDATE="${TENFERRO_UPDATE:-0}"
 SETUP_EXTERN_MIGRATE_SIBLINGS="${SETUP_EXTERN_MIGRATE_SIBLINGS:-0}"
 
