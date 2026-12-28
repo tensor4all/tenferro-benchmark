@@ -1,0 +1,32 @@
+name: single-version-check
+
+# Offline single-version check from tensor4all/tensor4all-meta, pinned by full
+# 40-character commit SHA (docs/design/single-version-rollout.md §3.3).
+# Reporting mode: non-blocking, not a required check. Move to enforcing only
+# after the baseline is recorded.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: single-version-check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  single-version-check:
+    uses: tensor4all/tensor4all-meta/.github/workflows/single-version-check.yml@3058450480866f47f21574bb9eb06527a482f2eb
+    with:
+      runs_on: ubuntu-24.04
+      manifest_path: Cargo.toml
+      lock_policy: tracked
+      config_id: manifest-default
+      target: x86_64-unknown-linux-gnu
+      default_features: true
+      features: ""
+      mode: reporting
+      artifact_name: single-version-check-root
