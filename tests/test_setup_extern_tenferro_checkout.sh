@@ -150,7 +150,25 @@ cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-sci/scripts/setup_extern_d
   test "$(git -C extern/tenferro-sci-rs rev-parse HEAD)" = "$(git -C "$TMP/tenferro-sci-rs.git" rev-parse main)"
 )
 
+# Without TENFERRO_SCI_RS_REF, setup checks out the revision in
+# pins/tenferro-sci-rs.rev beside the tenferro-rs pin.
+mkdir -p "$TMP/project-sci-pinned/scripts" "$TMP/project-sci-pinned/pins"
+cp "$ROOT/scripts/setup_extern_deps.sh" "$TMP/project-sci-pinned/scripts/setup_extern_deps.sh"
+printf '%s\n' "$OLD_COMMIT" >"$TMP/project-sci-pinned/pins/tenferro-rs.rev"
+printf '%s\n' "$(git -C "$TMP/tenferro-sci-rs.git" rev-parse main)" >"$TMP/project-sci-pinned/pins/tenferro-sci-rs.rev"
+(
+  cd "$TMP/project-sci-pinned"
+  unset TENFERRO_REF TENFERRO_UPDATE TENFERRO_RS_DIR TENFERRO_SCI_RS_DIR TENFERRO_SCI_RS_REF
+  export TENFERRO_REPO_URL="$TMP/tenferro-rs.git"
+  export TENFERRO_SCI_RS_REPO_URL="$TMP/tenferro-sci-rs.git"
+  export TENFERRO_UPDATE=1
+  bash scripts/setup_extern_deps.sh >"$TMP/project-sci-pinned.log" 2>&1
+  test "$(git -C extern/tenferro-rs rev-parse HEAD)" = "$OLD_COMMIT"
+  test "$(git -C extern/tenferro-sci-rs rev-parse HEAD)" = "$(git -C "$TMP/tenferro-sci-rs.git" rev-parse main)"
+)
+
 test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-rs.rev")" != ""
+test "$(tr -d '[:space:]' <"$ROOT/pins/tenferro-sci-rs.rev")" != ""
 
 # A linked worktree records its checkout through a .git FILE; setup must reuse it
 # instead of refusing it as "exists, but it is not a git checkout".
