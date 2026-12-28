@@ -1,9 +1,12 @@
 name: single-version-check
 
 # Offline single-version check from tensor4all/tensor4all-meta, pinned by full
-# 40-character commit SHA (docs/design/single-version-rollout.md §3.3).
+# 40-character commit SHA (tensor4all-meta docs/design/single-version-rollout.md §3.3).
 # Reporting mode: non-blocking, not a required check. Move to enforcing only
 # after the baseline is recorded.
+# The check is inlined instead of calling tensor4all-meta's reusable workflow:
+# PR workflows in this repository must declare a literal GitHub-hosted
+# `runs-on` (scripts/ci/tests/test_zen5_weekly_workflow.py).
 on:
   pull_request:
   push:
@@ -19,14 +22,76 @@ concurrency:
 
 jobs:
   single-version-check:
-    uses: tensor4all/tensor4all-meta/.github/workflows/single-version-check.yml@3058450480866f47f21574bb9eb06527a482f2eb
-    with:
-      runs_on: ubuntu-24.04
-      manifest_path: Cargo.toml
-      lock_policy: tracked
-      config_id: manifest-default
-      target: x86_64-unknown-linux-gnu
-      default_features: true
-      features: ""
-      mode: reporting
-      artifact_name: single-version-check-root
+    name: Single-version check (Cargo.toml)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CHECKER_SHA: 3058450480866f47f21574bb9eb06527a482f2eb
+      REPORT_DIR: ${{ runner.temp }}/single-version-report
+    steps:
+      - name: Checkout consumer repository at evaluated SHA
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout pinned tensor4all-meta checker and inventory
+        uses: actions/checkout@v4
+        with:
+          repository: tensor4all/tensor4all-meta
+          ref: 3058450480866f47f21574bb9eb06527a482f2eb
+          path: .single-version-checker
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify pinned checker/inventory commit SHA
+        run: |
+          set -euo pipefail
+          actual="$(git -C .single-version-checker rev-parse HEAD)"
+          if [ "${actual}" != "${CHECKER_SHA}" ]; then
+            echo "::error::pinned tensor4all-meta checkout is ${actual}, expected ${CHECKER_SHA}" >&2
+            exit 2
+          fi
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run offline single-version check
+        env:
+          CONSUMER_REPO: ${{ github.repository }}
+          CONSUMER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${REPORT_DIR}"
+          python3 .single-version-checker/scripts/run-single-version-check.py \
+            --repo-root . \
+            --repo "${CONSUMER_REPO}" \
+            --manifest-path Cargo.toml \
+            --inventory .single-version-checker/stack/owned.json \
+            --lock-policy tracked \
+            --mode reporting \
+            --consumer-sha "${CONSUMER_SHA}" \
+            --checker-sha "${CHECKER_SHA}" \
+            --require-pinned-checker-sha \
+            --config-id manifest-default \
+            --target x86_64-unknown-linux-gnu \
+            --prefetch \
+            --json-out "${REPORT_DIR}/report.json" \
+            --markdown-out "${REPORT_DIR}/report.md"
+
+      - name: Write job summary
+        if: always()
+        env:
+          REPORT_MD: ${{ runner.temp }}/single-version-report/report.md
+        run: |
+          if [ -f "${REPORT_MD}" ]; then
+            cat "${REPORT_MD}" >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+      - name: Upload structured single-version report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-version-check-root
+          path: ${{ runner.temp }}/single-version-report
+          if-no-files-found: error
+          retention-days: 30
