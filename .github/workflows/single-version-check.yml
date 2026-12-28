@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 15
     env:
       CHECKER_SHA: 3058450480866f47f21574bb9eb06527a482f2eb
+      # setup_extern_deps.sh checks out the pinned revision
+      # (pins/tenferro-rs.rev), matching .github/workflows/ci.yml.
+      TENFERRO_UPDATE: "1"
     steps:
       - name: Checkout consumer repository at evaluated SHA
         uses: actions/checkout@v4
@@ -53,6 +56,9 @@ jobs:
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup external dependencies
+        run: ./scripts/setup_extern_deps.sh
 
       - name: Run offline single-version check
         env:
