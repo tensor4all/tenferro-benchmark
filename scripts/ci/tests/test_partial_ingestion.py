@@ -31,7 +31,13 @@ class PartialDriverTest(unittest.TestCase):
 
     def invoke(self, artifacts=None, commit='fixture-commit'):
         artifacts = [self.artifact] if artifacts is None else artifacts
-        api = patch.object(driver, 'gh_json', side_effect=[self.run, {'total_count': len(artifacts), 'artifacts': artifacts}])
+        def fake_json(endpoint):
+            if '/artifacts?' in endpoint:
+                return {'total_count': len(artifacts), 'artifacts': artifacts}
+            if '/jobs?' in endpoint:
+                return {'jobs': [{'name': 'linux-cpu', 'conclusion': 'success'}]}
+            return self.run
+        api = patch.object(driver, 'gh_json', side_effect=fake_json)
         def download(artifact, path):
             shutil.copytree(self.fixture.bundle, path)
         self.commit = self.enterContext(patch.object(driver, 'commit_results'))
@@ -105,8 +111,16 @@ class PartialDriverTest(unittest.TestCase):
         diagnostic = dict(self.artifact, name='linux-cpu-benchmark-diagnostics-123')
         runtime = dict(self.artifact, name='gpu-runtime-123-00')
         older = dict(diagnostic, created_at='2026-10-17T22:00:00Z')
+        def fake_json(artifacts):
+            def call(endpoint):
+                if '/artifacts?' in endpoint:
+                    return {'total_count': len(artifacts), 'artifacts': artifacts}
+                if '/jobs?' in endpoint:
+                    return {'jobs': [{'name': 'linux-cpu', 'conclusion': 'success'}]}
+                return self.run
+            return call
         for artifacts, accepted in (([diagnostic, runtime], True), ([runtime], False), ([older], False)):
-            with self.subTest(artifacts=artifacts), patch.object(driver, 'gh_json', side_effect=[self.run, {'total_count':len(artifacts),'artifacts':artifacts}]):
+            with self.subTest(artifacts=artifacts), patch.object(driver, 'gh_json', side_effect=fake_json(artifacts)):
                 if accepted:
                     _, source, selected = driver.selected_source(123)
                     self.assertEqual(source['artifact_kind'], 'diagnostics')

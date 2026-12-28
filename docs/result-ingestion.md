@@ -365,8 +365,8 @@ Manual `run_id` dispatch uses the same validation as automatic ingestion. Prefer
 the exact results artifact; if absent on a `failure` run, select only that run's
 `linux-cpu-benchmark-diagnostics-<id>`, `mac-cpu-benchmark-diagnostics-<id>` or
 `runpod-gpu-diagnostics-<id>`, created within the selected attempt. Expired,
-ambiguous, missing or older-attempt artifacts are rejected. A GPU run whose
-collection job was skipped (a gated weekly slot or an upstream failure before
+ambiguous, missing or older-attempt artifacts are rejected. A run whose
+benchmark job was skipped (a gated weekly GPU slot or an upstream failure before
 collection) has nothing to ingest and is a clean no-op; a failed run that attempted
 collection without either its result artifact or its same-attempt diagnostics
 artifact is still rejected. Runtime/build artifacts are never substituted. GPU
