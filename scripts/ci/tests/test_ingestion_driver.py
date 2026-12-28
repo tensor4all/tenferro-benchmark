@@ -46,7 +46,9 @@ class SourceSelectionTest(unittest.TestCase):
         with patch('scripts.ci.ingest_benchmark_results.gh_json',side_effect=[run,{'total_count':2,'artifacts':[older,current]}]):
             profile,source,artifact=selected_source(123)
         self.assertEqual((profile,source['run_attempt'],artifact['id']),('amd-cpu',2,456))
-        with patch('scripts.ci.ingest_benchmark_results.gh_json',side_effect=[run,{'total_count':1,'artifacts':[older]}]):
+        cpu_jobs={'jobs':[{'name':'linux-cpu','conclusion':'success'}]}
+        with patch('scripts.ci.ingest_benchmark_results.gh_json',
+                   side_effect=[run,{'total_count':1,'artifacts':[older]},cpu_jobs]):
             with self.assertRaisesRegex(ValueError,'exactly one'):
                 selected_source(123)
         with patch('scripts.ci.ingest_benchmark_results.subprocess.run') as post:
@@ -72,9 +74,13 @@ class SourceSelectionTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'exactly one'):
                 selected_source(789)
         cpu=dict(run,path='.github/workflows/benchmark-nightly-linux-cpu.yml')
-        with patch('scripts.ci.ingest_benchmark_results.gh_json',side_effect=[cpu,no_artifacts]):
+        cpu_jobs={'jobs':[{'name':'linux-cpu','conclusion':'success'}]}
+        with patch('scripts.ci.ingest_benchmark_results.gh_json',side_effect=[cpu,no_artifacts,cpu_jobs]):
             with self.assertRaisesRegex(ValueError,'exactly one'):
                 selected_source(789)
+        with patch('scripts.ci.ingest_benchmark_results.gh_json',
+                   side_effect=[cpu,no_artifacts,{'jobs':[{'name':'linux-cpu','conclusion':'skipped'}]}]):
+            self.assertIsNone(selected_source(789))
 
     def test_failed_gpu_run_whose_collection_never_ran_is_a_no_op_but_a_lost_artifact_is_not(self):
         from scripts.ci.ingest_benchmark_results import selected_source
@@ -92,6 +98,37 @@ class SourceSelectionTest(unittest.TestCase):
         with patch('scripts.ci.ingest_benchmark_results.gh_json',side_effect=[run,no_artifacts,jobs('failure')]):
             with self.assertRaisesRegex(ValueError,'exactly one'):
                 selected_source(790)
+
+    def test_ingest_exits_zero_and_reports_skip_when_benchmark_job_was_skipped(self):
+        from scripts.ci import ingest_benchmark_results as driver
+        run={'id':791,'run_attempt':1,'path':'.github/workflows/benchmark-runpod-gpu.yml',
+             'run_started_at':'2026-12-26T08:00:00Z', 'head_branch':'main',
+             'repository':{'full_name':'tensor4all/tenferro-benchmark'},
+             'head_repository':{'full_name':'tensor4all/tenferro-benchmark'},
+             'status':'completed', 'conclusion':'failure'}
+        jobs={'jobs':[{'name':'Start ephemeral RunPod runner','conclusion':'failure'},
+                      {'name':'Run GPU benchmark on RunPod','conclusion':'skipped'}]}
+        output=io.StringIO()
+        with patch.object(driver,'gh_json',side_effect=[run,{'total_count':0,'artifacts':[]},jobs]), \
+             patch('sys.argv',['ingest','--run-id','791']), contextlib.redirect_stdout(output):
+            status=driver.main()
+        self.assertEqual(status,0)
+        self.assertIn('Run 791 skipped its collection job',output.getvalue())
+        self.assertIn('no results to ingest',output.getvalue())
+
+    def test_ingest_fails_when_benchmark_job_failed_and_artifact_is_missing(self):
+        from scripts.ci import ingest_benchmark_results as driver
+        run={'id':792,'run_attempt':1,'path':'.github/workflows/benchmark-runpod-gpu.yml',
+             'run_started_at':'2026-12-26T08:00:00Z', 'head_branch':'main',
+             'repository':{'full_name':'tensor4all/tenferro-benchmark'},
+             'head_repository':{'full_name':'tensor4all/tenferro-benchmark'},
+             'status':'completed', 'conclusion':'failure'}
+        jobs={'jobs':[{'name':'Start ephemeral RunPod runner','conclusion':'success'},
+                      {'name':'Run GPU benchmark on RunPod','conclusion':'failure'}]}
+        with patch.object(driver,'gh_json',side_effect=[run,{'total_count':0,'artifacts':[]},jobs]), \
+             patch('sys.argv',['ingest','--run-id','792']):
+            with self.assertRaisesRegex(ValueError,'exactly one'):
+                driver.main()
 
 
 class CommitRaceTest(unittest.TestCase):

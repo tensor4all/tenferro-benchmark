@@ -24,16 +24,18 @@ def gh_json(endpoint: str):
     return json.loads(subprocess.check_output(['gh', 'api', endpoint], text=True))
 
 
-# Workflows whose collection job can be skipped: by design in a successful run
-# (the weekly GPU gate skips later slots once that week's results exist), or
-# because an upstream job failed before the collection job could start.
-GATED_COLLECTION_JOBS = {
+# Workflows whose benchmark/collection job can be skipped: by design in a
+# successful GPU run (the weekly gate skips later slots once that week's results
+# exist), or because an upstream job failed before the benchmark job could start.
+COLLECTION_JOBS = {
+    '.github/workflows/benchmark-nightly-mac-cpu.yml': 'mac-cpu',
+    '.github/workflows/benchmark-nightly-linux-cpu.yml': 'linux-cpu',
     '.github/workflows/benchmark-runpod-gpu.yml': 'Run GPU benchmark on RunPod',
 }
 
 
 def collection_skipped(run: dict) -> bool:
-    job_name = GATED_COLLECTION_JOBS.get(run.get('path'))
+    job_name = COLLECTION_JOBS.get(run.get('path'))
     if job_name is None:
         return False
     jobs = gh_json(f"repos/{REPOSITORY}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")['jobs']
