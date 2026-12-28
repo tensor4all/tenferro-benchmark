@@ -31,3 +31,23 @@ chmod +x "$TMP/scripts/run_all_rust.sh"
   grep -q 'extern/tenferro-rs/crates/tenferro-fft' Cargo.toml
   test "$(cat Cargo.lock)" = "lock-original"
 )
+
+# A failing child still propagates its status and restores both files.
+cat >"$TMP/scripts/run_all_rust.sh" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+grep -q 'extern/tenferro-sci-rs/crates/tenferro-einsum' Cargo.toml
+printf 'patched\n' >Cargo.lock
+exit 7
+EOF
+chmod +x "$TMP/scripts/run_all_rust.sh"
+(
+  cd "$TMP"
+  set +e
+  ./scripts/run_smoke_tenferro_main.sh 1
+  rc=$?
+  set -e
+  test "$rc" -eq 7
+  grep -q 'extern/tenferro-rs/crates/tenferro-einsum' Cargo.toml
+  test "$(cat Cargo.lock)" = "lock-original"
+)

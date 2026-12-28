@@ -155,15 +155,11 @@ ensure_tenferro_checkout() {
     clone_or_update_tenferro_checkout
 }
 
-ensure_tenferro_sci_rs_checkout() {
+main() {
+    ensure_tenferro_checkout
     if [[ -n "$TENFERRO_SCI_RS_REF" ]]; then
         clone_or_update_tenferro_sci_rs_checkout
     fi
-}
-
-main() {
-    ensure_tenferro_checkout
-    ensure_tenferro_sci_rs_checkout
 
     export TENFERRO_RS_DIR="$TENFERRO_DIR"
     export TENFERRO_SCI_RS_DIR
