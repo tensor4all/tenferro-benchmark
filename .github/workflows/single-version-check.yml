@@ -27,7 +27,6 @@ jobs:
     timeout-minutes: 15
     env:
       CHECKER_SHA: 3058450480866f47f21574bb9eb06527a482f2eb
-      REPORT_DIR: ${{ runner.temp }}/single-version-report
     steps:
       - name: Checkout consumer repository at evaluated SHA
         uses: actions/checkout@v4
@@ -59,6 +58,7 @@ jobs:
         env:
           CONSUMER_REPO: ${{ github.repository }}
           CONSUMER_SHA: ${{ github.sha }}
+          REPORT_DIR: ${{ runner.temp }}/single-version-report
         run: |
           set -euo pipefail
           mkdir -p "${REPORT_DIR}"
