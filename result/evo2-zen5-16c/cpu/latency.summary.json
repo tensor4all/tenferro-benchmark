@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target_profile": "evo2-zen5-16c",
   "suite_id": "cpu/latency",
-  "timestamp": "2026-12-21T00:20:31Z",
-  "tenferro_commit": "4a9a7fdca885c1717fdf5a7c7c6246920e796dcd",
+  "timestamp": "2026-12-28T21:12:15Z",
+  "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
   "hardware": {
     "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
     "host": "EVO-X2",
@@ -17,7 +17,9 @@
       "at_set_num_threads": [
         1,
         8
-      ]
+      ],
+      "zip_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "zip_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
     },
     "tenferro_thread_budget": [
       1,
@@ -25,7 +27,7 @@
     ],
     "observed_cpu_mhz_after": {
       "1": {
-        "records": 48,
+        "records": 60,
         "cpu_set": [
           0
         ],
@@ -40,22 +42,22 @@
           15
         ],
         "measured_mhz": {
-          "samples": 48,
-          "min_mhz": 2972.633,
-          "median_mhz": 2977.645,
-          "max_mhz": 2981.306
+          "samples": 60,
+          "min_mhz": 2978.683,
+          "median_mhz": 2981.9885,
+          "max_mhz": 2984.82
         },
         "observer_mhz": {
-          "samples": 384,
+          "samples": 480,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2999.313
+          "max_mhz": 2991.786
         },
         "all_mhz": {
-          "samples": 768,
+          "samples": 960,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2999.313
+          "max_mhz": 2991.786
         },
         "active_frequency_check": {
           "scaling_min_khz": 2000000,
@@ -63,16 +65,16 @@
           "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
           "excluded_idle_readings": 0,
           "active_mhz": {
-            "samples": 48,
-            "min_mhz": 2972.633,
-            "median_mhz": 2977.645,
-            "max_mhz": 2981.306
+            "samples": 60,
+            "min_mhz": 2978.683,
+            "median_mhz": 2981.9885,
+            "max_mhz": 2984.82
           },
           "status": "pass"
         }
       },
       "8": {
-        "records": 48,
+        "records": 60,
         "cpu_set": [
           0,
           1,
@@ -94,33 +96,33 @@
           15
         ],
         "measured_mhz": {
-          "samples": 384,
+          "samples": 480,
           "min_mhz": 2000.0,
-          "median_mhz": 2466.8535,
-          "max_mhz": 2982.605
+          "median_mhz": 2000.0,
+          "max_mhz": 2986.662
         },
         "observer_mhz": {
-          "samples": 384,
+          "samples": 480,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2995.167
+          "max_mhz": 2990.721
         },
         "all_mhz": {
-          "samples": 768,
+          "samples": 960,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2995.167
+          "max_mhz": 2990.721
         },
         "active_frequency_check": {
           "scaling_min_khz": 2000000,
           "threshold_khz": 2850000,
           "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 192,
+          "excluded_idle_readings": 289,
           "active_mhz": {
-            "samples": 192,
-            "min_mhz": 2933.707,
-            "median_mhz": 2960.551,
-            "max_mhz": 2982.605
+            "samples": 191,
+            "min_mhz": 2937.107,
+            "median_mhz": 2966.044,
+            "max_mhz": 2986.662
           },
           "status": "pass"
         }
@@ -130,11 +132,12 @@
   "unit": "\u00b5s/op",
   "rows": [
     {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
       "case": "forward_backward_eager_tracked_t1",
       "group": "arm=forward_backward_eager_tracked / threads=1",
       "backend": "libtorch-cpp",
-      "median": 4.379689236111111,
-      "iqr": 0.01627241753472117,
+      "median": 4.448939887152777,
+      "iqr": 0.02573209635416697,
       "status": "ok",
       "verified": true,
       "observed_cpu_mhz_after": {
@@ -154,21 +157,21 @@
         ],
         "measured_mhz": {
           "samples": 6,
-          "min_mhz": 2977.601,
-          "median_mhz": 2978.688,
-          "max_mhz": 2980.197
+          "min_mhz": 2981.989,
+          "median_mhz": 2983.4275,
+          "max_mhz": 2984.73
         },
         "observer_mhz": {
           "samples": 48,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2999.313
+          "max_mhz": 2990.359
         },
         "all_mhz": {
           "samples": 96,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2999.313
+          "max_mhz": 2990.359
         },
         "active_frequency_check": {
           "scaling_min_khz": 2000000,
@@ -177,20 +180,28 @@
           "excluded_idle_readings": 0,
           "active_mhz": {
             "samples": 6,
-            "min_mhz": 2977.601,
-            "median_mhz": 2978.688,
-            "max_mhz": 2980.197
+            "min_mhz": 2981.989,
+            "median_mhz": 2983.4275,
+            "max_mhz": 2984.73
           },
           "status": "pass"
         }
-      }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
     },
     {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
       "case": "forward_backward_eager_tracked_t1",
       "group": "arm=forward_backward_eager_tracked / threads=1",
       "backend": "tenferro-rs",
-      "median": 3.266849001736111,
-      "iqr": 0.06188292100694434,
+      "median": 4.843127647569445,
+      "iqr": 0.016822048611111313,
       "status": "ok",
       "verified": true,
       "observed_cpu_mhz_after": {
@@ -210,21 +221,21 @@
         ],
         "measured_mhz": {
           "samples": 6,
-          "min_mhz": 2972.633,
-          "median_mhz": 2975.3630000000003,
-          "max_mhz": 2977.689
+          "min_mhz": 2978.683,
+          "median_mhz": 2979.326,
+          "max_mhz": 2980.261
         },
         "observer_mhz": {
           "samples": 48,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2992.494
+          "max_mhz": 2989.53
         },
         "all_mhz": {
           "samples": 96,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2992.494
+          "max_mhz": 2989.53
         },
         "active_frequency_check": {
           "scaling_min_khz": 2000000,
@@ -233,20 +244,28 @@
           "excluded_idle_readings": 0,
           "active_mhz": {
             "samples": 6,
-            "min_mhz": 2972.633,
-            "median_mhz": 2975.3630000000003,
-            "max_mhz": 2977.689
+            "min_mhz": 2978.683,
+            "median_mhz": 2979.326,
+            "max_mhz": 2980.261
           },
           "status": "pass"
         }
-      }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
     },
     {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
       "case": "forward_backward_eager_tracked_t8",
       "group": "arm=forward_backward_eager_tracked / threads=8",
       "backend": "libtorch-cpp",
-      "median": 4.414679600694444,
-      "iqr": 0.016931727430555838,
+      "median": 4.4705739583333335,
+      "iqr": 0.009372309027778102,
       "status": "ok",
       "verified": true,
       "observed_cpu_mhz_after": {
@@ -275,19 +294,19 @@
           "samples": 48,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2982.605
+          "max_mhz": 2986.662
         },
         "observer_mhz": {
           "samples": 48,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2993.774
+          "max_mhz": 2990.13
         },
         "all_mhz": {
           "samples": 96,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2993.774
+          "max_mhz": 2990.13
         },
         "active_frequency_check": {
           "scaling_min_khz": 2000000,
@@ -296,20 +315,227 @@
           "excluded_idle_readings": 42,
           "active_mhz": {
             "samples": 6,
-            "min_mhz": 2977.5,
-            "median_mhz": 2978.816,
-            "max_mhz": 2982.605
+            "min_mhz": 2983.406,
+            "median_mhz": 2984.0715,
+            "max_mhz": 2986.662
           },
           "status": "pass"
         }
-      }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
     },
     {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
       "case": "forward_backward_eager_tracked_t8",
       "group": "arm=forward_backward_eager_tracked / threads=8",
       "backend": "tenferro-rs",
-      "median": 3.3934470920138886,
-      "iqr": 0.03570256076388887,
+      "median": 4.993636935763889,
+      "iqr": 0.030877213541667517,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 48,
+          "min_mhz": 2945.67,
+          "median_mhz": 2956.7525,
+          "max_mhz": 2980.159
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.253
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2949.827,
+          "max_mhz": 2990.253
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 48,
+            "min_mhz": 2945.67,
+            "median_mhz": 2956.7525,
+            "max_mhz": 2980.159
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_direct_vs_inference_t1",
+      "group": "arm=forward_direct_vs_inference / threads=1",
+      "backend": "libtorch-cpp",
+      "median": 0.6039556315104166,
+      "iqr": 0.00039778374565969444,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 6,
+          "min_mhz": 2981.966,
+          "median_mhz": 2982.8064999999997,
+          "max_mhz": 2983.647
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2987.773
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2987.773
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2981.966,
+            "median_mhz": 2982.8064999999997,
+            "max_mhz": 2983.647
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_direct_vs_inference_t1",
+      "group": "arm=forward_direct_vs_inference / threads=1",
+      "backend": "tenferro-rs",
+      "median": 0.5858975531684028,
+      "iqr": 0.01812465277777778,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 6,
+          "min_mhz": 2979.832,
+          "median_mhz": 2980.988,
+          "max_mhz": 2982.228
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2988.397
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2988.397
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2979.832,
+            "median_mhz": 2980.988,
+            "max_mhz": 2982.228
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_direct_vs_inference_t8",
+      "group": "arm=forward_direct_vs_inference / threads=8",
+      "backend": "libtorch-cpp",
+      "median": 0.6029451714409723,
+      "iqr": 0.0008698296440971944,
       "status": "ok",
       "verified": true,
       "observed_cpu_mhz_after": {
@@ -337,20 +563,631 @@
         "measured_mhz": {
           "samples": 48,
           "min_mhz": 2000.0,
-          "median_mhz": 2945.4215,
-          "max_mhz": 2975.024
+          "median_mhz": 2000.0,
+          "max_mhz": 2986.55
         },
         "observer_mhz": {
           "samples": 48,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2993.291
+          "max_mhz": 2990.057
         },
         "all_mhz": {
           "samples": 96,
           "min_mhz": 2000.0,
           "median_mhz": 2000.0,
-          "max_mhz": 2993.291
+          "max_mhz": 2990.057
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 42,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2984.24,
+            "median_mhz": 2985.496,
+            "max_mhz": 2986.55
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_direct_vs_inference_t8",
+      "group": "arm=forward_direct_vs_inference / threads=8",
+      "backend": "tenferro-rs",
+      "median": 0.6284933268229166,
+      "iqr": 0.016006133355034764,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2957.73,
+          "max_mhz": 2982.842
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.354
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.354
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 19,
+          "active_mhz": {
+            "samples": 29,
+            "min_mhz": 2948.348,
+            "median_mhz": 2964.739,
+            "max_mhz": 2982.842
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_tracked_t1",
+      "group": "arm=forward_eager_tracked / threads=1",
+      "backend": "libtorch-cpp",
+      "median": 1.3187781358506945,
+      "iqr": 0.004409705946180566,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 6,
+          "min_mhz": 2982.63,
+          "median_mhz": 2983.2934999999998,
+          "max_mhz": 2984.82
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2991.786
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2991.786
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2982.63,
+            "median_mhz": 2983.2934999999998,
+            "max_mhz": 2984.82
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_tracked_t1",
+      "group": "arm=forward_eager_tracked / threads=1",
+      "backend": "tenferro-rs",
+      "median": 2.7167536783854165,
+      "iqr": 0.006041216362847081,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 6,
+          "min_mhz": 2979.82,
+          "median_mhz": 2980.9444999999996,
+          "max_mhz": 2982.948
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2989.125
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2989.125
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2979.82,
+            "median_mhz": 2980.9444999999996,
+            "max_mhz": 2982.948
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_tracked_t8",
+      "group": "arm=forward_eager_tracked / threads=8",
+      "backend": "libtorch-cpp",
+      "median": 1.3287803493923611,
+      "iqr": 0.005014040798610949,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2986.359
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.564
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.564
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 42,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2983.12,
+            "median_mhz": 2985.2185,
+            "max_mhz": 2986.359
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_tracked_t8",
+      "group": "arm=forward_eager_tracked / threads=8",
+      "backend": "tenferro-rs",
+      "median": 2.77115732421875,
+      "iqr": 0.010693945312500092,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2968.075,
+          "max_mhz": 2983.409
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.179
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2941.105,
+          "max_mhz": 2990.179
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 1,
+          "active_mhz": {
+            "samples": 47,
+            "min_mhz": 2937.107,
+            "median_mhz": 2968.298,
+            "max_mhz": 2983.409
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_untracked_t1",
+      "group": "arm=forward_eager_untracked / threads=1",
+      "backend": "libtorch-cpp",
+      "median": 0.7117781032986111,
+      "iqr": 0.00034073621961806566,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 6,
+          "min_mhz": 2981.803,
+          "median_mhz": 2983.0355,
+          "max_mhz": 2983.509
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2989.493
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2989.493
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2981.803,
+            "median_mhz": 2983.0355,
+            "max_mhz": 2983.509
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_untracked_t1",
+      "group": "arm=forward_eager_untracked / threads=1",
+      "backend": "tenferro-rs",
+      "median": 0.7609698242187499,
+      "iqr": 0.006184277343749955,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 6,
+          "min_mhz": 2978.833,
+          "median_mhz": 2980.096,
+          "max_mhz": 2980.78
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2988.381
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2988.381
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 0,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2978.833,
+            "median_mhz": 2980.096,
+            "max_mhz": 2980.78
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0",
+      "cpus_allowed_list": "0",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_untracked_t8",
+      "group": "arm=forward_eager_untracked / threads=8",
+      "backend": "libtorch-cpp",
+      "median": 0.7098367187500001,
+      "iqr": 0.003105221896701323,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2984.401
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2989.873
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2989.873
+        },
+        "active_frequency_check": {
+          "scaling_min_khz": 2000000,
+          "threshold_khz": 2850000,
+          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
+          "excluded_idle_readings": 42,
+          "active_mhz": {
+            "samples": 6,
+            "min_mhz": 2983.102,
+            "median_mhz": 2983.7405,
+            "max_mhz": 2984.401
+          },
+          "status": "pass"
+        }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
+    },
+    {
+      "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+      "case": "forward_eager_untracked_t8",
+      "group": "arm=forward_eager_untracked / threads=8",
+      "backend": "tenferro-rs",
+      "median": 0.79968642578125,
+      "iqr": 0.016326890733506957,
+      "status": "ok",
+      "verified": true,
+      "observed_cpu_mhz_after": {
+        "records": 6,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observer_cpu_set": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "measured_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2954.3775,
+          "max_mhz": 2981.905
+        },
+        "observer_mhz": {
+          "samples": 48,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.721
+        },
+        "all_mhz": {
+          "samples": 96,
+          "min_mhz": 2000.0,
+          "median_mhz": 2000.0,
+          "max_mhz": 2990.721
         },
         "active_frequency_check": {
           "scaling_min_khz": 2000000,
@@ -359,494 +1196,25 @@
           "excluded_idle_readings": 17,
           "active_mhz": {
             "samples": 31,
-            "min_mhz": 2935.159,
-            "median_mhz": 2956.922,
-            "max_mhz": 2975.024
+            "min_mhz": 2951.081,
+            "median_mhz": 2958.819,
+            "max_mhz": 2981.905
           },
           "status": "pass"
         }
-      }
-    },
-    {
-      "case": "forward_direct_vs_inference_t1",
-      "group": "arm=forward_direct_vs_inference / threads=1",
-      "backend": "libtorch-cpp",
-      "median": 0.6138608832465278,
-      "iqr": 0.000561140950520894,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 6,
-          "min_mhz": 2978.033,
-          "median_mhz": 2979.563,
-          "max_mhz": 2981.165
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2993.716
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2993.716
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 0,
-          "active_mhz": {
-            "samples": 6,
-            "min_mhz": 2978.033,
-            "median_mhz": 2979.563,
-            "max_mhz": 2981.165
-          },
-          "status": "pass"
-        }
-      }
-    },
-    {
-      "case": "forward_direct_vs_inference_t1",
-      "group": "arm=forward_direct_vs_inference / threads=1",
-      "backend": "tenferro-rs",
-      "median": 0.48065534396701387,
-      "iqr": 0.010503011067708371,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 6,
-          "min_mhz": 2973.867,
-          "median_mhz": 2976.361,
-          "max_mhz": 2977.345
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2994.292
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2994.292
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 0,
-          "active_mhz": {
-            "samples": 6,
-            "min_mhz": 2973.867,
-            "median_mhz": 2976.361,
-            "max_mhz": 2977.345
-          },
-          "status": "pass"
-        }
-      }
-    },
-    {
-      "case": "forward_direct_vs_inference_t8",
-      "group": "arm=forward_direct_vs_inference / threads=8",
-      "backend": "libtorch-cpp",
-      "median": 0.6135103949652778,
-      "iqr": 0.001124492730034717,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2981.258
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2991.726
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2991.726
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 41,
-          "active_mhz": {
-            "samples": 7,
-            "min_mhz": 2967.866,
-            "median_mhz": 2978.845,
-            "max_mhz": 2981.258
-          },
-          "status": "pass"
-        }
-      }
-    },
-    {
-      "case": "forward_direct_vs_inference_t8",
-      "group": "arm=forward_direct_vs_inference / threads=8",
-      "backend": "tenferro-rs",
-      "median": 0.48325203993055554,
-      "iqr": 0.004794533962673597,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2950.4285,
-          "max_mhz": 2976.52
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2992.585
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2944.116,
-          "max_mhz": 2992.585
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 2,
-          "active_mhz": {
-            "samples": 46,
-            "min_mhz": 2933.707,
-            "median_mhz": 2950.6765,
-            "max_mhz": 2976.52
-          },
-          "status": "pass"
-        }
-      }
-    },
-    {
-      "case": "forward_eager_untracked_t1",
-      "group": "arm=forward_eager_untracked / threads=1",
-      "backend": "libtorch-cpp",
-      "median": 0.6899007161458334,
-      "iqr": 0.00024929199218752274,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 6,
-          "min_mhz": 2978.704,
-          "median_mhz": 2979.4855,
-          "max_mhz": 2979.875
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2992.85
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2992.85
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 0,
-          "active_mhz": {
-            "samples": 6,
-            "min_mhz": 2978.704,
-            "median_mhz": 2979.4855,
-            "max_mhz": 2979.875
-          },
-          "status": "pass"
-        }
-      }
-    },
-    {
-      "case": "forward_eager_untracked_t1",
-      "group": "arm=forward_eager_untracked / threads=1",
-      "backend": "tenferro-rs",
-      "median": 0.6850894802517361,
-      "iqr": 0.012958466254340351,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 6,
-          "min_mhz": 2974.812,
-          "median_mhz": 2975.8450000000003,
-          "max_mhz": 2978.178
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2992.843
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2992.843
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 0,
-          "active_mhz": {
-            "samples": 6,
-            "min_mhz": 2974.812,
-            "median_mhz": 2975.8450000000003,
-            "max_mhz": 2978.178
-          },
-          "status": "pass"
-        }
-      }
-    },
-    {
-      "case": "forward_eager_untracked_t8",
-      "group": "arm=forward_eager_untracked / threads=8",
-      "backend": "libtorch-cpp",
-      "median": 0.6861705240885417,
-      "iqr": 0.005092116970486131,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2981.627
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2993.914
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2993.914
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 42,
-          "active_mhz": {
-            "samples": 6,
-            "min_mhz": 2977.395,
-            "median_mhz": 2980.1805,
-            "max_mhz": 2981.627
-          },
-          "status": "pass"
-        }
-      }
-    },
-    {
-      "case": "forward_eager_untracked_t8",
-      "group": "arm=forward_eager_untracked / threads=8",
-      "backend": "tenferro-rs",
-      "median": 0.6711739908854166,
-      "iqr": 0.01344534505208344,
-      "status": "ok",
-      "verified": true,
-      "observed_cpu_mhz_after": {
-        "records": 6,
-        "cpu_set": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "observer_cpu_set": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "measured_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2956.4325,
-          "max_mhz": 2976.606
-        },
-        "observer_mhz": {
-          "samples": 48,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2994.913
-        },
-        "all_mhz": {
-          "samples": 96,
-          "min_mhz": 2000.0,
-          "median_mhz": 2000.0,
-          "max_mhz": 2994.913
-        },
-        "active_frequency_check": {
-          "scaling_min_khz": 2000000,
-          "threshold_khz": 2850000,
-          "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 6,
-          "active_mhz": {
-            "samples": 42,
-            "min_mhz": 2942.817,
-            "median_mhz": 2958.1670000000004,
-            "max_mhz": 2976.606
-          },
-          "status": "pass"
-        }
-      }
+      },
+      "declared_cpus_allowed_list": "0-7",
+      "cpus_allowed_list": "0-7",
+      "harness_commit": "47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11",
+      "host": "EVO-X2",
+      "nproc": 16,
+      "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
     }
   ],
   "source_runs": [
     {
-      "run": "data/results/evo2-zen5-16c/cpu/latency/825",
+      "run": "data/results/evo2-zen5-16c/cpu/latency/8685",
       "threads": [
         1
       ],
@@ -926,7 +1294,7 @@
       "power": "boost off, performance, epp performance, max 3000000 kHz, amd-pstate active, smt {'active': '0', 'control': 'notsupported'}"
     },
     {
-      "run": "data/results/evo2-zen5-16c/cpu/latency/825",
+      "run": "data/results/evo2-zen5-16c/cpu/latency/8685",
       "threads": [
         8
       ],
