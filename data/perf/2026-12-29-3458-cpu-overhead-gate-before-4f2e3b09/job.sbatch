@@ -57,6 +57,7 @@ check_tree() {
 check_tree
 python3 -I -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$D/harness/$DIR/summarize.py"
 python3 -I -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$D/harness/$DIR/analyze.py"
+python3 -I -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$D/harness/$DIR/sampler.py"
 
 rustc_hash=$(rustc -vV | awk '/^commit-hash:/ {print $2}')
 verify_evo2_host
@@ -123,17 +124,15 @@ echo "loadavg_start=$(cat /proc/loadavg)" | tee -a "$OUT/meta.txt"
 
 # Active-only MHz sampler pinned to core 15 (outside measured cpu0):
 # epoch timestamp followed by scaling_cur_freq (kHz) of cpu0..cpu7.
-taskset -c 15 bash -c 'while :; do
-    l=$EPOCHREALTIME
-    for i in 0 1 2 3 4 5 6 7; do l+=" $(</sys/devices/system/cpu/cpu$i/cpufreq/scaling_cur_freq)"; done
-    echo "$l"; sleep 0.2
-done' >"$OUT/freq.txt" &
+# High-rate sampling because the whole harness run takes only ~50 ms.
+taskset -c 15 python3 -I "$D/harness/$DIR/sampler.py" >"$OUT/freq.txt" &
 SAMPLER=$!
 
-t0=$(date +%s)
+t0_ms=$(date +%s%3N)
 TENFERRO_BENCH_THREADS=1 taskset -c 0 "$D/target-before/release/examples/cpu_overhead_gate" 2>&1 |
     while IFS= read -r line; do printf '%s\t%s\n' "$EPOCHREALTIME" "$line"; done >"$OUT/raw.log"
-wall=$(( $(date +%s) - t0 ))
+t1_ms=$(date +%s%3N)
+wall=$(awk -v a="$t0_ms" -v b="$t1_ms" 'BEGIN { printf "%.3f", (b - a) / 1000 }')
 
 kill "$SAMPLER" 2>/dev/null || true
 SAMPLER=""
