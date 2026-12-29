@@ -93,10 +93,12 @@ for case in cases:
         return cells.get((side, form, rnd), {}).get(case)
 
     form = case.split("/", 1)[0]
-    b1 = get("before", form, "r1")
-    b2 = get("before", form, "r2")
-    a1 = get("after", form, "r1")
-    a2 = get("after", form, "r2")
+    tag_for = {"log_softmax": "log", "masked_softmax": "masked", "masked_log_softmax": "masked-log"}
+    tag = tag_for[form]
+    b1 = get("before", tag, "r1")
+    b2 = get("before", tag, "r2")
+    a1 = get("after", tag, "r1")
+    a2 = get("after", tag, "r2")
     if not (b1 and b2 and a1 and a2):
         print(f"WARN incomplete case {case}", file=sys.stderr)
         continue
