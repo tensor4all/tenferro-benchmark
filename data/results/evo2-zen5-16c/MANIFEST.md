@@ -78,3 +78,14 @@ guard fix. Six cells reuse saved runs from jobs 1052, 1464-1467 and 1472
 | `99666418ed3522d8b4369101ccf3826fdb006a39` | 8683 | `public_api` | `public_api/20261229_053308` | `run.yaml`, `run_t4.yaml`, `run_t8.yaml` |
 | `99666418ed3522d8b4369101ccf3826fdb006a39` | 8684 | `perf_issues` | `perf_issues/20261228_205505` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
 | `99666418ed3522d8b4369101ccf3826fdb006a39` | 8685 | `latency` | `latency/8685` | `run.yaml`, `run_t1.yaml`, `run_t8.yaml` |
+
+## 2026-12-26 p43.6 CPU public_api re-collection
+
+- tenferro-rs revision (40-hex): `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
+- harness revision (40-hex): `3b6edad70aca6b33b4a4e9c249d4e260b2ffd030`
+- host: `EVO-X2`, nproc 16, boost off, governor `performance`, `scaling_max_freq=3000000` kHz (3.0 GHz cap)
+- campaign dir on `evo2`: `/home/shinaoka/work/p43.6/run-20261225T2105Z`
+
+| tenferro-rs revision (40-hex) | Slurm job | Cell | Run directory (under `data/results/evo2-zen5-16c/cpu/`) | Job id read from |
+| --- | ---: | --- | --- | --- |
+| `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 4062 | `public_api` | `public_api/20261226_090438` | `run.yaml` `environment.env.SLURM_JOB_ID` |
