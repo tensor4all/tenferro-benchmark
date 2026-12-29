@@ -22,7 +22,7 @@ tag = sys.argv[9]
 ncpu = int(threads)
 
 meta = (out / "meta.txt").read_text()
-m = re.search(r"^nproc_all=(\S+)", meta, re.M)
+m = re.search(r"\bnproc_all=(\S+)", meta, re.M)
 nproc_all = m.group(1) if m else ""
 m = re.search(r"governor=(\S+)", meta)
 governor = m.group(1) if m else ""
@@ -32,7 +32,7 @@ m = re.search(r"^revision=(\S+)", meta, re.M)
 row_revision = m.group(1) if m else revision
 m = re.search(r"strided_rs=(\S+)", meta)
 strided_rs = m.group(1) if m else ""
-m = re.search(r"^round=(\S+)", meta, re.M)
+m = re.search(r"\bround=(\S+)", meta, re.M)
 round_tag = m.group(1) if m else ""
 
 # Active-only frequency samples on the pinned CPUs (cpu0 for 1T).
