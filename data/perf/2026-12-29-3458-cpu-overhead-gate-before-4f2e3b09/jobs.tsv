@@ -1,0 +1,4 @@
+kind	cell	job_id	dependency
+build		9096	none
+cell	before-r1	9097	afterok:9096
+cell	before-r2	9098	afterok:9096,afterany:9097

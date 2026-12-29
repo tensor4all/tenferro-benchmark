@@ -1,0 +1,4 @@
+revision	side	round	threads	n	reps	blocks	ours_median_ns	bare_median_ns	diff_median_ns	aa_median_abs_ns	aa_limit_ns	valid	ours_alloc_per_call	bare_alloc_per_call	gate	mhz_median	mhz_min	freq_samples	host	nproc	nproc_all	governor	boost	job
+4f2e3b095ca06c7408da52cfaca85aa80f549a4e	before	r1	1	4	2000	30	551.30	19.50	531.63	0.45	5.00	true	8.00	1.00	FAIL	2976.9	2974.9	49	EVO-X2	16	16	performance	0	9097
+4f2e3b095ca06c7408da52cfaca85aa80f549a4e	before	r1	1	64	300	30	620.05	95.33	523.95	0.23	9.53	true	8.00	1.00	REPORT	2974.8	2973.9	14	EVO-X2	16	16	performance	0	9097
+4f2e3b095ca06c7408da52cfaca85aa80f549a4e	before	r1	1	1024	20	30	2596.40	1956.95	640.45	2.45	195.70	true	8.00	1.00	REPORT	2975.2	2974.6	9	EVO-X2	16	16	performance	0	9097
