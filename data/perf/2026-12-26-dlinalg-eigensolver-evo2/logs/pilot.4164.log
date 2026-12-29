@@ -99,7 +99,7 @@ build: start=2026-12-26T06:50:31+00:00 repo_head=65b8868a232d29545d55e1edb6e2ad7
    Compiling colmat v0.37.0 (https://github.com/tensor4all/colmat-rs?rev=6e53d244fc4d04fda03d54df5a4e3dac596fc906#6e53d244)
    Compiling rsmpi-sys v0.2.4
    Compiling dlinalg v0.1.0 (https://github.com/tensor4all/dlinalg-rs?rev=73fc10b7f65937b48c4ef5fe9064e161f65ab0ba#73fc10b7)
-   Compiling dlinalg-eigensolver-probe v0.1.0 (/home/shinaoka/work/p296.1-dlinalg-eigensolver/repo/probes/dlinalg-eigensolver)
+   Compiling dlinalg-eigensolver-probe v0.1.0 (probes/dlinalg-eigensolver)
     Finished `release` profile [optimized] target(s) in 57.92s
 build: done=2026-12-26T06:51:29+00:00
 power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
