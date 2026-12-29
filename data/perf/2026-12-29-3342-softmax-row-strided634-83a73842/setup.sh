@@ -51,20 +51,22 @@ git -C "$D/strided-rs" merge-base --is-ancestor "$STRIDED_634" HEAD
 
 # Patch the after checkout onto the strided-rs main checkout (0.19.5 is not
 # published on crates.io).
-if ! grep -q '^\[patch.crates-io\]' "$D/after/Cargo.toml"; then
-    cat >> "$D/after/Cargo.toml" <<EOF
+(cd "$D/after" && git checkout -- Cargo.toml Cargo.lock)
+cat >> "$D/after/Cargo.toml" <<EOF
 
 [patch.crates-io]
 strided-traits = { path = "$D/strided-rs/strided-traits" }
 strided-view = { path = "$D/strided-rs/strided-view" }
 strided-perm = { path = "$D/strided-rs/strided-perm" }
 strided-basic = { path = "$D/strided-rs/strided-basic" }
-strided-multilinear = { path = "$D/strided-rs/strided-multilinear" }
 strided-kernel = { path = "$D/strided-rs/strided-kernel" }
 strided-fused = { path = "$D/strided-rs/strided-fused" }
 strided-nn = { path = "$D/strided-rs/strided-nn" }
 EOF
-fi
+(cd "$D/after" && cargo update \
+    -p strided-basic@0.19.3 -p strided-fused@0.19.3 -p strided-kernel@0.19.3 \
+    -p strided-nn@0.19.3 -p strided-perm@0.19.3 -p strided-traits@0.19.3 \
+    -p strided-view@0.19.3)
 
 for side in before after; do
     cp "$D/harness/$DIR/softmax_row.rs" "$D/$side/$BENCH"
