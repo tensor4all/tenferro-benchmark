@@ -1,0 +1,122 @@
+[
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "backward_t1",
+    "arm": "backward",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.8201259513529985,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "backward_t8",
+    "arm": "backward",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.8322215897896591,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_backward_eager_tracked_t1",
+    "arm": "forward_backward_eager_tracked",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 1.088602626786432,
+    "status": "above_target",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_backward_eager_tracked_t8",
+    "arm": "forward_backward_eager_tracked",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 1.1170013028093506,
+    "status": "above_target",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_direct_vs_inference_t1",
+    "arm": "forward_direct_vs_inference",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 0.9701003229378738,
+    "status": "met",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_direct_vs_inference_t8",
+    "arm": "forward_direct_vs_inference",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 1.0423722696391897,
+    "status": "above_target",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_eager_tracked_t1",
+    "arm": "forward_eager_tracked",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 2.0600536242837695,
+    "status": "above_target",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_eager_tracked_t8",
+    "arm": "forward_eager_tracked",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 2.085489392950441,
+    "status": "above_target",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_eager_untracked_t1",
+    "arm": "forward_eager_untracked",
+    "threads": 1,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 1.0691110343127561,
+    "status": "above_target",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  },
+  {
+    "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39",
+    "case_id": "forward_eager_untracked_t8",
+    "arm": "forward_eager_untracked",
+    "threads": 8,
+    "max_ratio": 1.0,
+    "source": "tenferro-rs#2775",
+    "blocking": false,
+    "measured_ratio": 1.1265779927382067,
+    "status": "above_target",
+    "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+  }
+]

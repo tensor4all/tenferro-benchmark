@@ -1,8 +1,8 @@
 {
-  "collected_at": "2026-12-21T00:20:31Z",
+  "collected_at": "2026-12-28T21:12:15Z",
   "files": {
-    "result/evo2-zen5-16c/cpu/latency.md": "351f16cad9832cf00ce04991462f42ce48da55afc548bd135fa059758e76561a",
-    "result/evo2-zen5-16c/cpu/latency.summary.json": "102bc88812df78e02f19a053ef3968bce3cc450b7ed448d0453e5aecc88a445f"
+    "result/evo2-zen5-16c/cpu/latency.md": "83b3502161beedc88040b10dd3f01263f732df195127d161bf9980f074e65c6d",
+    "result/evo2-zen5-16c/cpu/latency.summary.json": "5370b551cc9e4fbc83f511d2e09352e609f4c241dea9b3c2d87d84bbea3bb3f4"
   },
   "hardware": {
     "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -13,16 +13,18 @@
         8
       ],
       "build": "cpu",
-      "version": "2.7.0+cpu"
+      "version": "2.7.0+cpu",
+      "zip_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+      "zip_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4"
     },
     "observed_cpu_mhz_after": {
       "1": {
         "active_frequency_check": {
           "active_mhz": {
-            "max_mhz": 2981.306,
-            "median_mhz": 2977.645,
-            "min_mhz": 2972.633,
-            "samples": 48
+            "max_mhz": 2984.82,
+            "median_mhz": 2981.9885,
+            "min_mhz": 2978.683,
+            "samples": 60
           },
           "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
           "excluded_idle_readings": 0,
@@ -31,19 +33,19 @@
           "threshold_khz": 2850000
         },
         "all_mhz": {
-          "max_mhz": 2999.313,
+          "max_mhz": 2991.786,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
-          "samples": 768
+          "samples": 960
         },
         "cpu_set": [
           0
         ],
         "measured_mhz": {
-          "max_mhz": 2981.306,
-          "median_mhz": 2977.645,
-          "min_mhz": 2972.633,
-          "samples": 48
+          "max_mhz": 2984.82,
+          "median_mhz": 2981.9885,
+          "min_mhz": 2978.683,
+          "samples": 60
         },
         "observer_cpu_set": [
           8,
@@ -56,32 +58,32 @@
           15
         ],
         "observer_mhz": {
-          "max_mhz": 2999.313,
+          "max_mhz": 2991.786,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
-          "samples": 384
+          "samples": 480
         },
-        "records": 48
+        "records": 60
       },
       "8": {
         "active_frequency_check": {
           "active_mhz": {
-            "max_mhz": 2982.605,
-            "median_mhz": 2960.551,
-            "min_mhz": 2933.707,
-            "samples": 192
+            "max_mhz": 2986.662,
+            "median_mhz": 2966.044,
+            "min_mhz": 2937.107,
+            "samples": 191
           },
           "basis": "Post-subprocess measured CPUs only; exact scaling_min_freq matches are treated as idle inspection readings and excluded, not failures.",
-          "excluded_idle_readings": 192,
+          "excluded_idle_readings": 289,
           "scaling_min_khz": 2000000,
           "status": "pass",
           "threshold_khz": 2850000
         },
         "all_mhz": {
-          "max_mhz": 2995.167,
+          "max_mhz": 2990.721,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
-          "samples": 768
+          "samples": 960
         },
         "cpu_set": [
           0,
@@ -94,10 +96,10 @@
           7
         ],
         "measured_mhz": {
-          "max_mhz": 2982.605,
-          "median_mhz": 2466.8535,
+          "max_mhz": 2986.662,
+          "median_mhz": 2000.0,
           "min_mhz": 2000.0,
-          "samples": 384
+          "samples": 480
         },
         "observer_cpu_set": [
           8,
@@ -110,12 +112,12 @@
           15
         ],
         "observer_mhz": {
-          "max_mhz": 2995.167,
+          "max_mhz": 2990.721,
           "median_mhz": 2000.0,
           "min_mhz": 2000.0,
-          "samples": 384
+          "samples": 480
         },
-        "records": 48
+        "records": 60
       }
     },
     "tenferro_thread_budget": [
@@ -130,5 +132,5 @@
   "schema_version": 1,
   "suite_id": "cpu/latency",
   "target_profile": "evo2-zen5-16c",
-  "tenferro_commit": "4a9a7fdca885c1717fdf5a7c7c6246920e796dcd"
+  "tenferro_commit": "99666418ed3522d8b4369101ccf3826fdb006a39"
 }

@@ -58,3 +58,23 @@ guard fix. Six cells reuse saved runs from jobs 1052, 1464-1467 and 1472
 | `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 808, 822 | `overhead_smoke` | 1052 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `overhead_smoke/20261221_105417` | reused |
 | `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 809, 823 | `public_api` | 1467 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `public_api/20261223_193713` | reused |
 | `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 824 | `perf_issues` | 1472 | `43d0c6c4349dc7d5e7b73123902b112c109f4486` | `perf_issues/20261223_130317` | reused |
+
+## 2026-12-28 weekly refresh (p337.2)
+
+- tenferro-rs pin: `99666418ed3522d8b4369101ccf3826fdb006a39` (`pins/tenferro-rs.rev`; `tenferro_rs.commit` in every `run*.yaml` below)
+- tenferro-sci-rs pin: `50d51c00bcb2fad2f39cae63442c1686976bd556` (`pins/tenferro-sci-rs.rev`)
+- harness revision: `47ca37719f06c673a46a8f43f6b7cfe4cd7f9f11` (`harness.commit` in every `run*.yaml` below)
+- campaign dir on `evo2`: `/home/shinaoka/work/evo2-weekly-2026-12-28/run-20261228T152434Z`
+
+| tenferro-rs revision (40-hex) | Slurm job | Cell | Run directory (under `data/results/evo2-zen5-16c/cpu/`) | Job id read from |
+| --- | ---: | --- | --- | --- |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8676 | `einsum-t1` | `einsum/20261229_034422` | `run.yaml` `environment.env.SLURM_JOB_ID` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8677 | `einsum-t4` | `einsum/20261229_042749` | `run.yaml` `environment.env.SLURM_JOB_ID` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8678 | `einsum-t8` | `einsum/20261229_045751` | `run.yaml` `environment.env.SLURM_JOB_ID` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8679 | `fft` | `fft/20261229_052544` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8680 | `small_work` | `small_work/20261228_202633` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8681 | `session_matrix` | `session_matrix/20261228_203102` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8682 | `overhead_smoke` | `overhead_smoke/20261228_203249` | `run.yaml`, `run_t1.yaml` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8683 | `public_api` | `public_api/20261229_053308` | `run.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8684 | `perf_issues` | `perf_issues/20261228_205505` | `run.yaml`, `run_t1.yaml`, `run_t4.yaml`, `run_t8.yaml` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8685 | `latency` | `latency/8685` | `run.yaml`, `run_t1.yaml`, `run_t8.yaml` |
