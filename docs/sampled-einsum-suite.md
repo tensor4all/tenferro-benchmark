@@ -102,7 +102,9 @@ thread count. **The suite file decides what runs**: the script reads the
 `recorded` rows out of `benchmarks/cpu/sampled_einsum.yaml` that declare the
 requested thread count (`sampled_einsum.threads`), and prints every skipped
 declared row with its reason, so a declaration that is not collected is visible
-in the run log instead of silently absent.
+in the run log instead of silently absent. `BENCHMARK_SAMPLED_EINSUM_CASE=<case_id>`
+restricts the selection to that recorded row, so one Slurm cell can collect one
+row. On `evo2` the target profile is `evo2-zen5-16c` inside a Slurm allocation.
 
 - `n30m14_b10_c64` at 1 and 16 threads, 1 warmup + 3 runs (~40 s at 16 threads
   on the reference host);
