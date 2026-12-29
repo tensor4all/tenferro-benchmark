@@ -31,7 +31,9 @@ boost = m.group(1) if m else ""
 m = re.search(r"^revision=(\S+)", meta, re.M)
 row_revision = m.group(1) if m else revision
 m = re.search(r"strided_rs=(\S+)", meta)
-strided_rs = m.group(1) if m else ""
+# Only the after side is patched onto strided-rs main; before resolves
+# strided-* 0.19.3 from crates.io and has no strided-rs git revision.
+strided_rs = m.group(1) if (m and side == "after") else ""
 m = re.search(r"\bround=(\S+)", meta, re.M)
 round_tag = m.group(1) if m else ""
 

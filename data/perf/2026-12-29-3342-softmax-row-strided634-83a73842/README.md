@@ -25,8 +25,9 @@ not met for the `log_softmax` and `masked_log_softmax` forms**; the
   item 2 waits on the core lead to update the PR head onto strided-rs#634.
 - **Harness revision (40-hex):** `c2f909c301152a5a48348dbe55f58df03a6b3b4b`
   (first two cells record `8c85fb0f08708edaf05752258fcdf150e2fed509`; only
-  `summarize.py`'s round/nproc parsing changed after that, and all cell
-  summaries were regenerated with the final script; `job.sbatch` is identical).
+  `summarize.py` changed after that (round/nproc parsing, and leaving
+  `strided_rs` empty on `before` rows), and all cell summaries were regenerated
+  from the retained raw output with the final script; `job.sbatch` is identical).
 - **Host / environment:** `EVO-X2` (`evo2`, AMD Ryzen AI MAX+ 395, Zen 5 /
   AVX-512), `nproc=16`, `nproc --all=16` (16 logical CPUs, SMT off), Slurm
   `partition=perf` (`--exclusive`, `afterok` build gate, `afterany` cell chain,
@@ -42,7 +43,9 @@ not met for the `log_softmax` and `masked_log_softmax` forms**; the
   checkouts. `Cargo.lock` hashes: `before`
   `614956d86c4fd4d107c779b8c3b2f0a8e47415e189ea71fbef4f802090aa8536`; `after`
   `bffd5a1eff1ecf808fcd8afb1130090d728bacc98d32a00ff70e2ad2544e137c`
-  (the `after` lockfile resolves the patched strided-* crates to 0.19.5).
+  (`before` resolves strided-* 0.19.3 from crates.io; the `after` lockfile
+  resolves the patched strided-* crates to 0.19.5 from strided-rs main
+  `6fed7949cf7d6cb5ecdf5ac0b67f596b2bbd062c`).
 - **Cells:** three forms (`log_softmax`, `masked_softmax`,
   `masked_log_softmax`), `f64`, 1 thread (`cpus=0`), shapes `1024x1024` on both
   axes, `16x16` on both axes, and the long-row control `262144x4` axis 0. Two
@@ -137,7 +140,9 @@ host = EVO-X2, nproc = 16, governor = `performance`, boost = `0`.
 - `results/<side>-<tag>-<round>-<job>/`: per-cell `meta.txt`, `rows.tsv`,
   `rows.csv` (240 rows total; each row carries full 40-hex revision, side, tag,
   round, thread count, case id, median/IQR ns, active MHz median/min, host,
-  nproc, nproc_all, governor, boost, strided-rs revision, and Slurm job id).
+  nproc, nproc_all, governor, boost, `strided_rs` (the strided-rs main patch
+  revision `6fed7949cf7d6cb5ecdf5ac0b67f596b2bbd062c` on `after` rows, empty on
+  `before` rows, which resolve 0.19.3 from crates.io), and Slurm job id).
 - `rows.{tsv,csv}`: all 240 per-cell rows. `comparison.{tsv,csv}`: all 60
   paired cases (medians across `r1`/`r2`, per-round ratios, host/nproc/governor/
   boost, job ids).
