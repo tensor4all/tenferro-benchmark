@@ -26,6 +26,9 @@ set -euo pipefail
 #   e.g. ./scripts/run_sampled_einsum.sh 1 16
 #        ./scripts/run_sampled_einsum.sh 16
 #
+# Set BENCHMARK_SAMPLED_EINSUM_CASE=<case_id> to restrict the run to one
+# recorded row (one Slurm cell on evo2 collects one row).
+#
 # A thread count the suite does not declare a recorded row at records nothing:
 # `8` alone therefore exits 1 (no row at all, the same as any run that produced
 # no record), while `1 8` records the t1 rows, warns that 8 has nothing to run
@@ -66,11 +69,11 @@ default_target_profile() {
 
 BENCHMARK_TARGET_PROFILE="${BENCHMARK_TARGET_PROFILE:-$(default_target_profile)}"
 case "$BENCHMARK_TARGET_PROFILE" in
-    mac-cpu|amd-cpu)
+    mac-cpu|amd-cpu|evo2-zen5-16c)
         export BENCHMARK_TARGET_PROFILE
         ;;
     *)
-        echo "ERROR: BENCHMARK_TARGET_PROFILE must be mac-cpu or amd-cpu for cpu/sampled_einsum." >&2
+        echo "ERROR: BENCHMARK_TARGET_PROFILE must be mac-cpu, amd-cpu, or evo2-zen5-16c for cpu/sampled_einsum." >&2
         exit 1
         ;;
 esac
@@ -150,11 +153,13 @@ suite_cases() (
     cases="$(mktemp "${TMPDIR:-/tmp}/sampled_einsum_cases.XXXXXX")"
     "${PYTHON[@]}" - "$SUITE_FILE" "$threads" "$cases" <<'PY'
 import json
+import os
 import sys
 
 import yaml
 
 path, threads, cases_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+wanted = {c for c in os.environ.get("BENCHMARK_SAMPLED_EINSUM_CASE", "").split(",") if c}
 with open(path) as fh:
     suite = yaml.safe_load(fh)
 with open(cases_path, "w") as cases:
@@ -162,6 +167,8 @@ with open(cases_path, "w") as cases:
     declared_thread_counts = set()
     emitted = 0
     for problem in suite.get("problems") or []:
+        if wanted and problem["id"] not in wanted:
+            continue
         block = problem.get("sampled_einsum") or {}
         status = block.get("status", "recorded")
         if status != "recorded":
@@ -262,8 +269,8 @@ fi
 # ---------------------------------------------------------------------------
 # cpu/sampled_einsum has no scripts/render_run.py renderer, so its page is
 # formatted straight from the run directory and `regenerate_report_summaries.py
-# --check` cannot re-derive it; like cpu/elementwise it is a standalone
-# diagnostic, not a maintained profile page.
+# --check` cannot re-derive it. On the maintained evo2-zen5-16c profile the page
+# is therefore listed in benchmarks/unverified-pages.txt until a renderer exists.
 # ---------------------------------------------------------------------------
 finalize_benchmark_run "$PROJECT_DIR" "$RUN_DIR"
 if benchmark_raw_only; then

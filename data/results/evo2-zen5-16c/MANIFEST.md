@@ -89,3 +89,16 @@ guard fix. Six cells reuse saved runs from jobs 1052, 1464-1467 and 1472
 | tenferro-rs revision (40-hex) | Slurm job | Cell | Run directory (under `data/results/evo2-zen5-16c/cpu/`) | Job id read from |
 | --- | ---: | --- | --- | --- |
 | `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd` | 4062 | `public_api` | `public_api/20261226_090438` | `run.yaml` `environment.env.SLURM_JOB_ID` |
+
+## 2026-12-29 sampled-einsum CPU rows (p2.30)
+
+- tenferro-rs pin: `99666418ed3522d8b4369101ccf3826fdb006a39` (`tenferro_rs.commit` in every `run*.yaml` below)
+- tenferro-sci-rs pin: `50d51c00bcb2fad2f39cae63442c1686976bd556` (`pins/tenferro-sci-rs.rev`)
+- harness revision: `3aef3609c5e86070e9ca0509c145af672ea96888` (`harness.commit` in every `run*.yaml` below)
+- campaign dir on `evo2`: `/home/shinaoka/work/p2.30-sampled-einsum`
+
+| tenferro-rs revision (40-hex) | Slurm job | Cell | Run directory (under `data/results/evo2-zen5-16c/cpu/`) | Job id read from |
+| --- | ---: | --- | --- | --- |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8980 | `n30m14_b10_c64` t1 | `sampled_einsum/20261229_024813` | `run.yaml` `environment.env.SLURM_JOB_ID`, `meta.txt` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8983 | `n30m14_b10_c64` t16 | `sampled_einsum/20261229_042837` | `run.yaml` `environment.env.SLURM_JOB_ID`, `meta.txt` |
+| `99666418ed3522d8b4369101ccf3826fdb006a39` | 8984 | `n30m14_b100_c64` t16 | `sampled_einsum/20261229_042915` | `run.yaml` `environment.env.SLURM_JOB_ID`, `meta.txt` |

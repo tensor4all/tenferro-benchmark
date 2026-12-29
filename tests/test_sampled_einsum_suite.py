@@ -555,7 +555,9 @@ class SuiteCasesScriptTest(unittest.TestCase):
         self.assertIsNotNone(match, "suite_cases() subshell definition not found")
         return match.group(0)
 
-    def _run_suite_cases(self, suite_file: str, threads: int, tmpdir: str) -> subprocess.CompletedProcess:
+    def _run_suite_cases(
+        self, suite_file: str, threads: int, tmpdir: str, extra_env: dict | None = None
+    ) -> subprocess.CompletedProcess:
         fn = self._suite_cases_fn()
         cmd = (
             f'PYTHON=("{sys.executable}"); '
@@ -565,6 +567,8 @@ class SuiteCasesScriptTest(unittest.TestCase):
             f'printf "%s" "$out"'
         )
         env = dict(os.environ, TMPDIR=tmpdir)
+        if extra_env:
+            env.update(extra_env)
         return subprocess.run(
             ["bash", "-euo", "pipefail", "-c", cmd],
             cwd=ROOT,
@@ -595,6 +599,20 @@ class SuiteCasesScriptTest(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             self.assertEqual(res.stdout, "")
             self.assertIn("declared: no recorded row", res.stderr)
+            self.assertEqual(list(Path(td).glob("sampled_einsum_cases.*")), [])
+
+    def test_suite_cases_case_filter_selects_one_recorded_row(self):
+        with tempfile.TemporaryDirectory() as td:
+            res = self._run_suite_cases(
+                str(CPU_SUITE),
+                16,
+                td,
+                extra_env={"BENCHMARK_SAMPLED_EINSUM_CASE": "n30m14_b100_c64"},
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            lines = res.stdout.splitlines()
+            self.assertEqual(len(lines), 1, res.stdout)
+            self.assertTrue(lines[0].startswith("n30m14_b100_c64\t"))
             self.assertEqual(list(Path(td).glob("sampled_einsum_cases.*")), [])
 
 
