@@ -1,0 +1,105 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+build: start=2026-12-26T06:50:31+00:00 repo_head=65b8868a232d29545d55e1edb6e2ad79edaff9d6 dirty=0
+    Updating git repository `https://github.com/tensor4all/dlinalg-rs`
+    Updating git repository `https://github.com/tensor4all/colmat-rs`
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded smallvec v1.16.7
+  Downloaded rustc-hash v2.1.5
+  Downloaded proc-macro2 v1.0.109
+  Downloaded send_wrapper v0.6.0
+  Downloaded thiserror v2.0.24
+  Downloaded thiserror-impl v2.0.24
+   Compiling proc-macro2 v1.0.109
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling autocfg v1.5.2
+   Compiling bytemuck v1.25.2
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling bitflags v2.13.2
+   Compiling paste v1.0.15
+   Compiling version_check v0.9.5
+   Compiling libm v0.2.16
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling reborrow v0.5.5
+   Compiling cfg-if v1.0.5
+   Compiling glob v0.3.4
+   Compiling dyn-stack-macros v0.1.3
+   Compiling libc v0.2.192
+   Compiling memchr v2.8.4
+   Compiling regex-syntax v0.8.12
+   Compiling once_cell v1.21.4
+   Compiling minimal-lexical v0.2.1
+   Compiling raw-cpuid v11.6.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling dyn-stack v0.13.2
+   Compiling pulp v0.22.3
+   Compiling libloading v0.8.9
+   Compiling clang-sys v1.9.1
+   Compiling shell-words v1.1.1
+   Compiling bindgen v0.72.1
+   Compiling num-traits v0.2.19
+   Compiling syn v1.0.109
+   Compiling either v1.19.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling seq-macro v0.3.6
+   Compiling nom v7.1.3
+   Compiling pkg-config v0.3.34
+   Compiling itertools v0.13.0
+   Compiling shlex v2.0.1
+   Compiling rustc-hash v2.1.5
+   Compiling nano-gemm-core v0.2.1
+   Compiling crossbeam-deque v0.8.8
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.18
+   Compiling build-probe-mpi v0.1.6
+   Compiling cc v1.16.0
+   Compiling syn v2.0.119
+   Compiling rayon-core v1.13.0
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling defer v0.2.1
+   Compiling thiserror v1.0.69
+   Compiling syn v3.0.10
+   Compiling thiserror v2.0.24
+   Compiling num-complex v0.4.6
+   Compiling regex-automata v0.4.19
+   Compiling num_cpus v1.17.0
+   Compiling rsmpi-rt v0.9.0
+   Compiling cexpr v0.6.0
+   Compiling rayon v1.12.0
+   Compiling custom_derive v0.1.7
+   Compiling equator-macro v0.6.0
+   Compiling generativity v1.2.1
+   Compiling conv v0.3.3
+   Compiling regex v1.13.2
+   Compiling equator v0.6.0
+   Compiling send_wrapper v0.6.0
+   Compiling smallvec v1.16.7
+   Compiling thiserror-impl v2.0.24
+   Compiling interpol v0.2.1
+   Compiling t4a-private-gemm-x86 v0.1.34
+   Compiling equator-macro v0.2.1
+   Compiling thiserror-impl v1.0.69
+   Compiling equator v0.2.2
+   Compiling threadteam v0.7.4
+   Compiling t4a-gemm-common v0.22.0 (https://github.com/tensor4all/t4a-gemm.git?rev=6ce0eafc300746cdc75ce7e5da167605715491fd#6ce0eafc)
+   Compiling qd v0.8.0
+   Compiling colmat-traits v0.26.0 (https://github.com/tensor4all/colmat-rs?rev=6e53d244fc4d04fda03d54df5a4e3dac596fc906#6e53d244)
+   Compiling t4a-gemm-f32 v0.22.0 (https://github.com/tensor4all/t4a-gemm.git?rev=6ce0eafc300746cdc75ce7e5da167605715491fd#6ce0eafc)
+   Compiling t4a-gemm-c64 v0.22.0 (https://github.com/tensor4all/t4a-gemm.git?rev=6ce0eafc300746cdc75ce7e5da167605715491fd#6ce0eafc)
+   Compiling t4a-gemm-c32 v0.22.0 (https://github.com/tensor4all/t4a-gemm.git?rev=6ce0eafc300746cdc75ce7e5da167605715491fd#6ce0eafc)
+   Compiling t4a-gemm-f64 v0.22.0 (https://github.com/tensor4all/t4a-gemm.git?rev=6ce0eafc300746cdc75ce7e5da167605715491fd#6ce0eafc)
+   Compiling t4a-gemm v0.22.0 (https://github.com/tensor4all/t4a-gemm.git?rev=6ce0eafc300746cdc75ce7e5da167605715491fd#6ce0eafc)
+   Compiling dlinalg-flow v0.1.0 (https://github.com/tensor4all/dlinalg-rs?rev=73fc10b7f65937b48c4ef5fe9064e161f65ab0ba#73fc10b7)
+   Compiling nano-gemm v0.2.2
+   Compiling colmat v0.37.0 (https://github.com/tensor4all/colmat-rs?rev=6e53d244fc4d04fda03d54df5a4e3dac596fc906#6e53d244)
+   Compiling rsmpi-sys v0.2.4
+   Compiling dlinalg v0.1.0 (https://github.com/tensor4all/dlinalg-rs?rev=73fc10b7f65937b48c4ef5fe9064e161f65ab0ba#73fc10b7)
+   Compiling dlinalg-eigensolver-probe v0.1.0 (/home/shinaoka/work/p296.1-dlinalg-eigensolver/repo/probes/dlinalg-eigensolver)
+    Finished `release` profile [optimized] target(s) in 57.92s
+build: done=2026-12-26T06:51:29+00:00
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)

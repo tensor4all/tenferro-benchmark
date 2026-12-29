@@ -1,0 +1,6 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+build: start=2026-12-26T07:27:10+00:00 repo_head=6a6f1d403870ea1b09a3736f9e8991c144603cd5 dirty=0
+    Finished `release` profile [optimized] target(s) in 0.06s
+build: done=2026-12-26T07:27:10+00:00
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
