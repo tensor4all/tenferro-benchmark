@@ -1,0 +1,15 @@
+[package]
+name = "dlinalg-eigensolver-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+dlinalg = { git = "https://github.com/tensor4all/dlinalg-rs", rev = "73fc10b7f65937b48c4ef5fe9064e161f65ab0ba", features = ["mpi"] }
+dlinalg-flow = { git = "https://github.com/tensor4all/dlinalg-rs", rev = "73fc10b7f65937b48c4ef5fe9064e161f65ab0ba" }
+num-complex = "0.4"
+rsmpi-rt = { version = "0.9", default-features = false, features = ["mpi-sys-backend", "complex"] }
+threadteam = "0.7.4"
+
+[profile.release]
+debug = 0

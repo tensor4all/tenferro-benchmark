@@ -1,0 +1,4 @@
+rank=0 pinned=0-3 cpus_allowed=0-3 threads=4
+rank=1 pinned=4-7 cpus_allowed=4-7 threads=4
+rank=3 pinned=12-15 cpus_allowed=12-15 threads=4
+rank=2 pinned=8-11 cpus_allowed=8-11 threads=4
