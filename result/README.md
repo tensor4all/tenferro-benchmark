@@ -46,6 +46,7 @@ fast an operation is.
 - [fft](evo2-zen5-16c/cpu/fft.md) — CPU FFT Benchmark Results
 - [linalg_jvp_vjp](evo2-zen5-16c/cpu/linalg_jvp_vjp.md) — CPU Linalg JVP/VJP Benchmark Results
 - [public_api](evo2-zen5-16c/cpu/public_api.md) — CPU Public API Benchmark Results
+- [sampled_einsum](evo2-zen5-16c/cpu/sampled_einsum.md) — CPU Sampled Einsum (n30m14)
 
 `ryzen-9955hx-cpu` (AMD Ryzen 9 9955HX — manual reference profile):
 
