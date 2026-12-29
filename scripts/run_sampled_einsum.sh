@@ -269,8 +269,8 @@ fi
 # ---------------------------------------------------------------------------
 # cpu/sampled_einsum has no scripts/render_run.py renderer, so its page is
 # formatted straight from the run directory and `regenerate_report_summaries.py
-# --check` cannot re-derive it; like cpu/elementwise it is a standalone
-# diagnostic, not a maintained profile page.
+# --check` cannot re-derive it. On the maintained evo2-zen5-16c profile the page
+# is therefore listed in benchmarks/unverified-pages.txt until a renderer exists.
 # ---------------------------------------------------------------------------
 finalize_benchmark_run "$PROJECT_DIR" "$RUN_DIR"
 if benchmark_raw_only; then
