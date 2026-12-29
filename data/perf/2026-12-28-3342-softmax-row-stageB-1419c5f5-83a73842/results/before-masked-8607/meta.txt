@@ -1,0 +1,13 @@
+revision=1419c5f5d4814ffb932091fefecb38587fd69167 side=before stage=B cell=masked form=masked_softmax threads=1 cpus=0 job=8607 partition=perf
+revision_before=1419c5f5d4814ffb932091fefecb38587fd69167 revision_after=83a7384251d3dccba3f863c2c63f8d038e4fce92
+host=EVO-X2 nproc=16 nproc_all=16 start=2026-12-28T17:39:48+00:00
+harness=6776ee489e22d1a440b7cc7aeb17f74fefdb10bb
+cargo_lock_sha256=ca8e708fb46bc8224962292fb16c4d229600df65d5674cf5a32e609fb1b8ff94
+bench_sha256=3b289690c962ca7d778ee1827c96b6e8311a4e62583d9d323cc3d76b78c48a2e
+rustc 1.100.1 (20ddd0171 2026-11-25)
+rustc_commit_hash=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+loadavg_start=1.08 2.40 5.28 2/449 1548208
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+wall_s=276 end=2026-12-28T17:44:27+00:00
