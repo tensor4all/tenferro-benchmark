@@ -26,6 +26,10 @@ Quiet-host evo2 measurement for `tensor4all/tenferro-rs#3491`
 - **Data folder on evo2:** `/home/shinaoka/work/p395.1-tenferro3491/`
   (harness worktrees and target dirs under
   `/home/shinaoka/projects/workers/evo-w8/p395.1-tenferro3491/`).
+- **Harness revision:** `f817e5f25169abcab266cc64022290f194784243`.
+- **Slurm chain submitted and held (JobHeldUser):** build `10258`
+  (`afterok` gate), 1T cell `10259` (`afterok:10258`), 16T cell `10260`
+  (`afterok:10258,afterany:10259`); see `jobs.tsv`.
 
 Results are recorded in `rows.tsv`, `cells/`, `summary.md`, `summary.json`
 and `jobs.tsv` after the Slurm chain completes.
