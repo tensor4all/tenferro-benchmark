@@ -19,6 +19,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check-suites:
+    if: github.repository == 'tensor4all/tenferro-benchmark'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install campaign-toolkit at the repository pin
+        run: python3 -m pip install --quiet -r scripts/dashboard-requirements.txt
+      - name: Statically check every suite declaration
+        run: python3 -m campaign_toolkit.check_suites .
+
   validate:
     if: github.repository == 'tensor4all/tenferro-benchmark'
     runs-on: ubuntu-24.04
