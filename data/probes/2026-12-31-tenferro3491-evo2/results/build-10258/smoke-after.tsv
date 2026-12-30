@@ -1,0 +1,3 @@
+revision	other_revision	side	round	position	cell	op	dtype	shape	threads	engine_threads	rep	ns	mhz_median	mhz_min	mhz_max	freq_samples	host	nproc	nproc_all	governor	boost	job	cpu_list
+9362b0f41ceb52994a54cf8800073cc5ccd973a9	7e677e6b8c1b11912cc45eac44556aa4511ee8eb	after	smoke	smoke	qr_with/f64/256x128	qr_with	f64	256x128	1	1	0	423187.0	2989.8	2989.8	2992.5	4	EVO-X2	1	16	performance	0	10258	0
+9362b0f41ceb52994a54cf8800073cc5ccd973a9	7e677e6b8c1b11912cc45eac44556aa4511ee8eb	after	smoke	smoke	qr_into/c64/256x128	qr_into	c64	256x128	1	1	0	1293809.0	2991.9	2991.9	2992.9	4	EVO-X2	1	16	performance	0	10258	0

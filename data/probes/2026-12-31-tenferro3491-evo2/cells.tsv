@@ -1,0 +1,9 @@
+cell	op	dtype	shape	reps	warmup
+qr_with/f64/256x128	qr_with	f64	256x128	11	2
+qr_with/f64/768x384	qr_with	f64	768x384	11	2
+qr_with/c64/256x128	qr_with	c64	256x128	11	2
+qr_with/c64/768x384	qr_with	c64	768x384	11	2
+qr_into/f64/256x128	qr_into	f64	256x128	11	2
+qr_into/f64/768x384	qr_into	f64	768x384	11	2
+qr_into/c64/256x128	qr_into	c64	256x128	11	2
+qr_into/c64/768x384	qr_into	c64	768x384	11	2
