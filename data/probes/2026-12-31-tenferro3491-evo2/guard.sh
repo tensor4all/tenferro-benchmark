@@ -43,7 +43,7 @@ verify_evo2_host() {
         exit 2
     fi
     model="$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null || true)"
-    if ! grep -Eq 'Ryzen AI MAX\+ 395' <<< "$model"; then
+    if ! grep -Eqi 'Ryzen AI MAX\+ 395' <<< "$model"; then
         echo "ERROR: unexpected CPU model '$model' (expected Ryzen AI MAX+ 395)" >&2
         exit 2
     fi
