@@ -114,6 +114,7 @@ threads_list = sorted({r["_threads"] for r in all_rows})
 rounds = sorted({r["round"] for r in all_rows}, key=lambda x: int(x.lstrip("r")))
 
 summary_rows = []
+cell_artifacts = {}
 for threads in threads_list:
     for cell in cells:
         cell_rounds = {}
@@ -185,32 +186,17 @@ for threads in threads_list:
                 "boost": first["boost"],
             }
         )
-        # per-cell artifact
+        # per-cell artifact rows, written once per cell after all threads
         safe = cell.replace("/", "_")
-        with (cells_dir / f"{safe}.tsv").open("w", newline="") as fh:
-            hdr = [
-                "cell",
-                "threads",
-                "side",
-                "round",
-                "reps",
-                "median_ns",
-                "iqr_ns",
-                "mhz_median",
-                "mhz_min",
-                "revision",
-                "host",
-                "nproc",
-                "job",
-            ]
-            fh.write("\t".join(hdr) + "\n")
-            for side in ("before", "after"):
-                for rnd in rounds:
-                    if rnd not in cell_rounds.get(side, {}):
-                        continue
-                    d = cell_rounds[side][rnd]
-                    sample = groups[(threads, cell, side, rnd)][0]
-                    vals = [
+        artifact_rows = cell_artifacts.setdefault(safe, [])
+        for side in ("before", "after"):
+            for rnd in rounds:
+                if rnd not in cell_rounds.get(side, {}):
+                    continue
+                d = cell_rounds[side][rnd]
+                sample = groups[(threads, cell, side, rnd)][0]
+                artifact_rows.append(
+                    [
                         f"{cell}",
                         str(threads),
                         side,
@@ -225,7 +211,28 @@ for threads in threads_list:
                         sample["nproc"],
                         sample["job"],
                     ]
-                    fh.write("\t".join(vals) + "\n")
+                )
+
+artifact_header = [
+    "cell",
+    "threads",
+    "side",
+    "round",
+    "reps",
+    "median_ns",
+    "iqr_ns",
+    "mhz_median",
+    "mhz_min",
+    "revision",
+    "host",
+    "nproc",
+    "job",
+]
+for safe, artifact_rows in cell_artifacts.items():
+    with (cells_dir / f"{safe}.tsv").open("w", newline="") as fh:
+        fh.write("\t".join(artifact_header) + "\n")
+        for vals in artifact_rows:
+            fh.write("\t".join(vals) + "\n")
 
 summary = {
     "before_revision": next(
