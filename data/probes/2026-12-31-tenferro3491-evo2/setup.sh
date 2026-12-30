@@ -6,7 +6,7 @@ set -euo pipefail
 
 BEFORE_SHA=7e677e6b8c1b11912cc45eac44556aa4511ee8eb
 AFTER_SHA=9362b0f41ceb52994a54cf8800073cc5ccd973a9
-SLOT_ROOT="${P395_SLOT_ROOT:-/home/shinaoka/projects/workers/evo-w8/p395.1-tenferro3491}"
+SLOT_ROOT="${P395_SLOT_ROOT:-$HOME/work/p395.1-tenferro3491-slot}"
 WORK_ROOT="${P395_WORK_ROOT:-/home/shinaoka/work/p395.1-tenferro3491}"
 HARNESS_REPO_SHA="${HARNESS_REPO_SHA:?set HARNESS_REPO_SHA to the pushed harness commit}"
 DIR="data/probes/2026-12-31-tenferro3491-evo2"

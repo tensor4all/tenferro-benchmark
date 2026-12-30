@@ -1,0 +1,28 @@
+revision=7e677e6b8c1b11912cc45eac44556aa4511ee8eb
+other_revision=9362b0f41ceb52994a54cf8800073cc5ccd973a9
+side=before
+round=r2
+position=A
+threads=16
+cpu_list=0-15
+cells=8
+total_reps=88
+harness_revision=f817e5f25169abcab266cc64022290f194784243
+probe_sha256=1894d54b9972ed9c2b3308b2015ed05a6ee5f81100e03222e7aff7d564d87c0d
+binary_sha256=5bef5e74c2f4efac19aff37f626131a02f7bf9387d73f382699e757490dfa02a
+job_id=10260
+partition=perf
+host=EVO-X2
+nproc=1
+nproc_all=16
+alloc_cpus=0-15
+start=2026-12-30T21:15:29+00:00
+governor=performance
+boost=0
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25);
+power_check: OK governor=performance boost=0 max_freq=3000000 cpus=16
+idle_check: cpus=0-15 idle busy=0.0004 attempt=1/3
+loadavg_start=2.33 5.04 2.92 1/466 3722882
+power_check: OK governor=performance boost=0 max_freq=3000000 cpus=16
+end=2026-12-30T21:15:37+00:00
+rc=0

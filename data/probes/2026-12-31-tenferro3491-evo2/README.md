@@ -24,8 +24,7 @@ Quiet-host evo2 measurement for `tensor4all/tenferro-rs#3491`
   All jobs use `--exclusive`, `partition=perf`, at most 60 minutes each. All
   jobs are held immediately after submission; the lead releases them in order.
 - **Data folder on evo2:** `/home/shinaoka/work/p395.1-tenferro3491/`
-  (harness worktrees and target dirs under
-  `/home/shinaoka/projects/workers/evo-w8/p395.1-tenferro3491/`).
+  (harness worktrees and target dirs are kept outside the shared data folder).
 - **Harness revision:** `f817e5f25169abcab266cc64022290f194784243`.
 - **Slurm chain submitted and held (JobHeldUser):** build `10258`
   (`afterok` gate), 1T cell `10259` (`afterok:10258`), 16T cell `10260`
