@@ -1,0 +1,7 @@
+kind	cell	job_id	dependency	time_limit
+build-before		10396	-	00:30:00
+build-after		10397	-	00:30:00
+cell	before-r1	10398	afterok:10396	00:10:00
+cell	after-r1	10399	afterok:10397,afterany:10398	00:10:00
+cell	before-r2	10400	afterok:10396,afterany:10399	00:10:00
+cell	after-r2	10401	afterok:10397,afterany:10400	00:10:00
