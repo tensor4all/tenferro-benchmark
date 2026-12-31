@@ -1,0 +1,21 @@
+[package]
+name = "released_linalg_gate"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+tenferro-linalg = "=0.19.1"
+tenferro-cpu = "=0.19.1"
+tenferro-tensor = "=0.19.1"
+tlinalg = "0.17.0"
+strided-view = "0.19.6"
+tcontract-exec = "0.18.0"
+
+[patch.crates-io]
+tlinalg = { git = "https://github.com/tensor4all/tlinalg-rs", rev = "3c516caaf7571c7a2601cc0a971958ff5e216ce2" }
+strided-view = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-perm = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-basic = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-nn = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-fused = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-kernel = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
