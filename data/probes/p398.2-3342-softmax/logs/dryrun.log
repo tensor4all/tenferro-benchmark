@@ -1,0 +1,14 @@
+== Dry-run checks (no build, no timing) ==
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+dry-run ok: kind=build cellset=n/a forms=n/a before=7e677e6b8c1b11912cc45eac44556aa4511ee8eb after=02a5b4a0e745dd3eae7bf9267d436f1447835263 rustc_hash=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf rehearsal=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+dry-run ok: kind=cell cellset=log-masked-log forms=log_softmax masked_log_softmax before=7e677e6b8c1b11912cc45eac44556aa4511ee8eb after=02a5b4a0e745dd3eae7bf9267d436f1447835263 rustc_hash=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf rehearsal=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+dry-run ok: kind=cell cellset=masked forms=masked_softmax before=7e677e6b8c1b11912cc45eac44556aa4511ee8eb after=02a5b4a0e745dd3eae7bf9267d436f1447835263 rustc_hash=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf rehearsal=0
+dry-run verdict: ok

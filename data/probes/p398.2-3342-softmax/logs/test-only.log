@@ -1,0 +1,4 @@
+== sbatch --test-only dry run ==
+sbatch: Job 10327 to start at 2027-01-01T02:09:50 using 16 processors on nodes EVO-X2 in partition perf
+sbatch: Job 10328 to start at 2027-01-01T02:09:50 using 16 processors on nodes EVO-X2 in partition perf
+sbatch: Job 10329 to start at 2027-01-01T02:09:50 using 16 processors on nodes EVO-X2 in partition perf

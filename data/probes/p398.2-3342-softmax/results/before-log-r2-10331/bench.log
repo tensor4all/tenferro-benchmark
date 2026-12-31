@@ -1,0 +1,151 @@
+1798714016.647286	    Finished `bench` profile [optimized] target(s) in 0.08s
+1798714016.652224	     Running benches/softmax_row.rs (/home/shinaoka/projects/workers/evo-w12/p398.2-3342/target-before/release/build/tenferro-ad/9b54e032ed10965f/out/softmax_row-9b54e032ed10965f)
+1798714016.653318	Gnuplot not found, using plotters backend
+1798714016.853314	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_forward
+1798714016.853370	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_forward: Warming up for 3.0000 s
+1798714021.770579	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_forward: Collecting 20 samples in estimated 5.0430 s (4200 iterations)
+1798714026.816059	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_forward: Analyzing
+1798714026.907637	softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_forward
+1798714026.907662	                        time:   [1.2010 ms 1.2014 ms 1.2017 ms]
+1798714030.904328	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward
+1798714030.904371	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward: Warming up for 3.0000 s
+1798714035.625076	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward: Collecting 20 samples in estimated 5.0838 s (4410 iterations)
+1798714040.710024	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward: Analyzing
+1798714040.799755	softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward
+1798714040.799779	                        time:   [1.1525 ms 1.1528 ms 1.1532 ms]
+1798714044.675413	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward
+1798714044.675442	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward: Warming up for 3.0000 s
+1798714049.584186	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward: Collecting 20 samples in estimated 5.0346 s (4200 iterations)
+1798714054.607021	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward: Analyzing
+1798714054.696517	softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward
+1798714054.696542	                        time:   [1.1953 ms 1.1959 ms 1.1963 ms]
+1798714054.696556	Found 1 outliers among 20 measurements (5.00%)
+1798714054.696566	  1 (5.00%) high mild
+1798714058.642253	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward
+1798714058.642281	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Warming up for 3.0000 s
+1798714062.662118	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Collecting 20 samples in estimated 5.7762 s (1470 iterations)
+1798714068.426365	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Analyzing
+1798714068.516714	softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward
+1798714068.516744	                        time:   [3.9172 ms 3.9216 ms 3.9253 ms]
+1798714072.380893	
+1798714072.622015	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_forward
+1798714072.622066	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_forward: Warming up for 3.0000 s
+1798714075.838394	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_forward: Collecting 20 samples in estimated 5.2794 s (3360 iterations)
+1798714081.129239	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_forward: Analyzing
+1798714081.219676	softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_forward
+1798714081.219699	                        time:   [1.5744 ms 1.5746 ms 1.5748 ms]
+1798714081.219713	Found 1 outliers among 20 measurements (5.00%)
+1798714081.219723	  1 (5.00%) high severe
+1798714084.973755	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_backward
+1798714084.973784	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_backward: Warming up for 3.0000 s
+1798714090.464816	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_backward: Collecting 20 samples in estimated 5.0686 s (3780 iterations)
+1798714095.533183	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_backward: Analyzing
+1798714095.623546	softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_backward
+1798714095.623577	                        time:   [1.3397 ms 1.3406 ms 1.3417 ms]
+1798714099.673074	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward
+1798714099.673101	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward: Warming up for 3.0000 s
+1798714102.739604	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward: Collecting 20 samples in estimated 5.0334 s (3360 iterations)
+1798714107.773278	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward: Analyzing
+1798714107.863309	softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward
+1798714107.863333	                        time:   [1.4974 ms 1.4981 ms 1.4989 ms]
+1798714107.863347	Found 1 outliers among 20 measurements (5.00%)
+1798714107.863357	  1 (5.00%) high mild
+1798714111.679948	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward
+1798714111.679991	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward: Warming up for 3.0000 s
+1798714116.699663	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward: Collecting 20 samples in estimated 5.1521 s (1050 iterations)
+1798714121.816858	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward: Analyzing
+1798714121.906853	softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward
+1798714121.906882	                        time:   [4.8495 ms 4.8668 ms 4.8921 ms]
+1798714121.906897	Found 3 outliers among 20 measurements (15.00%)
+1798714121.906907	  3 (15.00%) high mild
+1798714125.732351	
+1798714125.788763	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_forward
+1798714125.788813	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_forward: Warming up for 3.0000 s
+1798714129.999284	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_forward: Collecting 20 samples in estimated 5.0000 s (2.5M iterations)
+1798714135.016424	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_forward: Analyzing
+1798714135.108918	softmax_row/t1/log_softmax/f64/16x16/axis0/eager_forward
+1798714135.108958	                        time:   [2.0136 µs 2.0142 µs 2.0149 µs]
+1798714139.074009	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_backward
+1798714139.074035	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_backward: Warming up for 3.0000 s
+1798714143.172134	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_backward: Collecting 20 samples in estimated 5.0007 s (1.3M iterations)
+1798714148.203361	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/eager_backward: Analyzing
+1798714148.293815	softmax_row/t1/log_softmax/f64/16x16/axis0/eager_backward
+1798714148.293837	                        time:   [3.9310 µs 3.9318 µs 3.9326 µs]
+1798714148.293852	Found 2 outliers among 20 measurements (10.00%)
+1798714148.293861	  1 (5.00%) low mild
+1798714148.293870	  1 (5.00%) high mild
+1798714152.177539	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward
+1798714152.177565	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward: Warming up for 3.0000 s
+1798714157.367801	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward: Collecting 20 samples in estimated 5.0002 s (2.0M iterations)
+1798714162.351968	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward: Analyzing
+1798714162.444827	softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward
+1798714162.444853	                        time:   [2.4653 µs 2.4663 µs 2.4677 µs]
+1798714166.392963	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward_backward
+1798714166.392991	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward_backward: Warming up for 3.0000 s
+1798714169.731366	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward_backward: Collecting 20 samples in estimated 5.0010 s (785k iterations)
+1798714174.736498	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward_backward: Analyzing
+1798714174.826905	softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward_backward
+1798714174.826928	                        time:   [6.3716 µs 6.3726 µs 6.3737 µs]
+1798714174.826943	Found 1 outliers among 20 measurements (5.00%)
+1798714174.826952	  1 (5.00%) low mild
+1798714178.739434	
+1798714178.740520	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_forward
+1798714178.740546	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_forward: Warming up for 3.0000 s
+1798714182.839836	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_forward: Collecting 20 samples in estimated 5.0001 s (2.6M iterations)
+1798714187.937201	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_forward: Analyzing
+1798714188.027502	softmax_row/t1/log_softmax/f64/16x16/axis1/eager_forward
+1798714188.027525	                        time:   [1.9919 µs 1.9931 µs 1.9943 µs]
+1798714191.959132	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_backward
+1798714191.959175	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_backward: Warming up for 3.0000 s
+1798714196.214823	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_backward: Collecting 20 samples in estimated 5.0004 s (1.2M iterations)
+1798714201.219913	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/eager_backward: Analyzing
+1798714201.310394	softmax_row/t1/log_softmax/f64/16x16/axis1/eager_backward
+1798714201.310417	                        time:   [4.0604 µs 4.0613 µs 4.0627 µs]
+1798714201.310432	Found 4 outliers among 20 measurements (20.00%)
+1798714201.310442	  3 (15.00%) high mild
+1798714201.310452	  1 (5.00%) high severe
+1798714204.919474	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward
+1798714204.919499	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward: Warming up for 3.0000 s
+1798714210.018701	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward: Collecting 20 samples in estimated 5.0004 s (2.1M iterations)
+1798714215.051266	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward: Analyzing
+1798714215.141510	softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward
+1798714215.141533	                        time:   [2.4426 µs 2.4460 µs 2.4503 µs]
+1798714215.141549	Found 1 outliers among 20 measurements (5.00%)
+1798714215.141559	  1 (5.00%) low mild
+1798714219.060952	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward_backward
+1798714219.060980	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward_backward: Warming up for 3.0000 s
+1798714222.503551	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward_backward: Collecting 20 samples in estimated 5.0011 s (762k iterations)
+1798714227.545945	Benchmarking softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward_backward: Analyzing
+1798714227.636879	softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward_backward
+1798714227.636904	                        time:   [6.6129 µs 6.6189 µs 6.6245 µs]
+1798714231.549984	
+1798714231.733305	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_forward
+1798714231.733357	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_forward: Warming up for 3.0000 s
+1798714237.403283	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_forward: Collecting 20 samples in estimated 5.2338 s (3780 iterations)
+1798714242.641049	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_forward: Analyzing
+1798714242.731808	softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_forward
+1798714242.731832	                        time:   [1.3855 ms 1.3859 ms 1.3862 ms]
+1798714246.659992	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_backward
+1798714246.660036	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_backward: Warming up for 3.0000 s
+1798714251.839413	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_backward: Collecting 20 samples in estimated 5.0466 s (3990 iterations)
+1798714256.880571	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_backward: Analyzing
+1798714256.970826	softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_backward
+1798714256.970858	                        time:   [1.2620 ms 1.2634 ms 1.2657 ms]
+1798714256.970873	Found 2 outliers among 20 measurements (10.00%)
+1798714256.970882	  1 (5.00%) high mild
+1798714256.970892	  1 (5.00%) high severe
+1798714260.844278	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward
+1798714260.844321	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward: Warming up for 3.0000 s
+1798714266.546661	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward: Collecting 20 samples in estimated 5.2637 s (3780 iterations)
+1798714271.806148	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward: Analyzing
+1798714271.896315	softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward
+1798714271.896339	                        time:   [1.3910 ms 1.3914 ms 1.3917 ms]
+1798714275.747203	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward_backward
+1798714275.747264	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward_backward: Warming up for 3.0000 s
+1798714280.557670	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward_backward: Collecting 20 samples in estimated 5.9248 s (1260 iterations)
+1798714286.475886	Benchmarking softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward_backward: Analyzing
+1798714286.566320	softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward_backward
+1798714286.566351	                        time:   [4.6935 ms 4.6980 ms 4.7022 ms]
+1798714286.566365	Found 1 outliers among 20 measurements (5.00%)
+1798714286.566376	  1 (5.00%) high mild
+1798714290.415349	
