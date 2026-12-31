@@ -20,7 +20,6 @@ boost=0
 scaling_max_freq=3000000
 rustc=rustc 1.100.1 (20ddd0171 2026-11-25);
 cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
-binary_path=/home/shinaoka/work/p409.1-3509/bin/cpu_overhead_gate-after
 binary_sha256=e0325a44f6f68e47197c800b8a9a0816818b78834d86714682e3b2e547b356c5
 power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
 idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
