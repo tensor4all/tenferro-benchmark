@@ -1,0 +1,16 @@
+case	smearing	width_ha
+t0.2-isolated-si-paw	gaussian	0.005
+t0.2-isolated-o-paw	gaussian	0.005
+t0.2-isolated-al-paw	gaussian	0.005
+t0.2-isolated-fe-paw	gaussian	0.005
+t0.2-isolated-ti-paw	gaussian	0.005
+t0.2-isolated-cu-paw	gaussian	0.005
+t0.2-isolated-v-paw	gaussian	0.005
+gate-si-diamond	gaussian	0.005
+gate-al-fcc	fermi-dirac	0.005
+gate-tio2-rutile	gaussian	0.005
+gate-al-slab	fermi-dirac	0.005
+t0.2-cu-nc-pbe	gaussian	0.005
+t0.2-v-nc-pbe	gaussian	0.005
+gate-si-large-gamma	gaussian	0.005
+t0.2-isolated-sr-paw	gaussian	0.005
