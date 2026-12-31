@@ -1,0 +1,7 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.025 rows=3
+ROW suite=fft row='fft n=4' ours=73.18 bare=21.59 diff=51.36 aa=0.35 limit=60 valid=true gate=PASS mhz=2971.4 min=2968.7 samples=10
+ROW suite=fft row='fft n=64' ours=141.53 bare=97.93 diff=44.17 aa=0.33 limit= valid=true gate=REPORT mhz=2974.0 min=2971.3 samples=4
+ROW suite=fft row='fft n=1024' ours=2058.40 bare=2054.45 diff=7.55 aa=4.00 limit= valid=true gate=REPORT mhz=2976.2 min=2975.7 samples=6

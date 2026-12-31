@@ -1,0 +1,124 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+build start=2026-12-31T20:51:23+00:00 side=after rev=1b426e72cb051c60ce54fc140260c2ec1cdd2e23 role=pr_head host=EVO-X2 nproc=16 job=10655
+   Compiling proc-macro2 v1.0.107
+   Compiling autocfg v1.5.1
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling bitflags v2.13.2
+   Compiling version_check v0.9.5
+   Compiling libm v0.2.16
+   Compiling either v1.19.0
+   Compiling paste v1.0.15
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling cfg-if v1.0.5
+   Compiling reborrow v0.5.5
+   Compiling thiserror v1.0.69
+   Compiling libc v0.2.191
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling tinyvec v1.13.3
+   Compiling raw-cpuid v11.6.0
+   Compiling dyn-stack-macros v0.1.3
+   Compiling once_cell v1.21.4
+   Compiling syn v1.0.109
+   Compiling pulp v0.22.3
+   Compiling seq-macro v0.3.6
+   Compiling thiserror v2.0.21
+   Compiling dyn-stack v0.13.2
+   Compiling num-traits v0.2.19
+   Compiling nano-gemm-core v0.2.1
+   Compiling hostbuf v0.1.1
+   Compiling cbrng v0.19.1 (after/crates/cbrng)
+   Compiling defer v0.2.1
+   Compiling fearless_simd v1.2.0
+   Compiling equator-macro v0.6.0
+   Compiling generativity v1.2.1
+   Compiling tenferro-core-ops v0.19.1 (after/crates/tenferro-core-ops)
+   Compiling foldhash v0.2.0
+   Compiling t4a-cost v0.1.0
+   Compiling crossbeam-queue v0.3.14
+   Compiling crossbeam-channel v0.5.17
+   Compiling t4a-desc v0.1.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling equator v0.6.0
+   Compiling hashbrown v0.17.1
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling computegraph v0.1.0
+   Compiling strength_reduce v0.2.4
+   Compiling crossbeam v0.8.5
+   Compiling num-complex v0.4.6
+   Compiling num-integer v0.1.47
+   Compiling atomic-wait v1.1.0
+   Compiling num_cpus v1.17.0
+   Compiling rayon v1.12.0
+   Compiling strided-traits v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tcontract-kernel v0.18.1
+   Compiling lru v0.18.5
+   Compiling transpose v0.2.3
+   Compiling primal-check v0.3.4
+   Compiling rustfft v6.4.1
+   Compiling thiserror-impl v2.0.21
+   Compiling interpol v0.2.1
+   Compiling thiserror-impl v1.0.69
+   Compiling equator-macro v0.4.2
+   Compiling equator-macro v0.2.1
+   Compiling t4a-private-gemm-x86 v0.1.34
+   Compiling tenferro-internal-extension-macros v0.19.1 (after/crates/tenferro-internal-extension-macros)
+   Compiling equator v0.2.2
+   Compiling equator v0.4.2
+   Compiling spindle v0.2.6
+   Compiling strided-view v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling threadteam v0.7.6
+   Compiling tenferro-tensor-core v0.19.1 (after/crates/tenferro-tensor-core)
+   Compiling tenferro-tensor v0.19.1 (after/crates/tenferro-tensor)
+   Compiling strided-perm v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling nano-gemm v0.2.2
+   Compiling strided-basic v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling t4a-gemm-common v0.21.0
+   Compiling elem-simd-math v0.1.3
+   Compiling qd v0.8.0
+   Compiling tenferro-internal-ops v0.19.1 (after/crates/tenferro-internal-ops)
+   Compiling colmat-traits v0.26.0
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling tenferro-runtime v0.19.1 (after/crates/tenferro-runtime)
+   Compiling t4a-gemm v0.21.0
+   Compiling colmat v0.37.1
+   Compiling strided-fused v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-cpu-basic v0.19.1 (after/crates/tenferro-cpu-basic)
+   Compiling tenferro-core v0.19.1 (after/crates/tenferro-core)
+   Compiling strided-nn v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling strided-kernel v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-cpu-fused v0.19.1 (after/crates/tenferro-cpu-fused)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (after/crates/tenferro-internal-cpu-kernels)
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1 (after/crates/tenferro-cpu)
+   Compiling tenferro-one-route-fft v0.19.1 (after/crates/tenferro-one-route-fft)
+    Finished `release` profile [optimized] target(s) in 2m 24s
+suite=fft example_rel=crates/tenferro-one-route-fft/examples/cpu_overhead_gate.rs example_sha256=a041dc30ead97b079a30eeddd02f15d7e67f9aaae7203caeaa2dccb5b1232813 binary=bin/cpu_overhead_gate-fft-after binary_sha256=6c1073769c3e0643a303ca35fcedaeb17ee0686f57ad02ce3febf56f2733fd2f
+   Compiling tlinalg v0.17.1 (https://github.com/tensor4all/tlinalg-rs?rev=3c516caaf7571c7a2601cc0a971958ff5e216ce2#3c516caa)
+   Compiling tenferro-one-route-linalg v0.19.1 (after/crates/tenferro-one-route-linalg)
+    Finished `release` profile [optimized] target(s) in 26.67s
+suite=linalg example_rel=crates/tenferro-one-route-linalg/examples/cpu_overhead_gate.rs example_sha256=0f1293696296f431e4f09cb3997db7b3236dccbd4e44450c6eefad6764550de2 binary=bin/cpu_overhead_gate-linalg-after binary_sha256=0c771a488f23a6a21292a3b6ec4aaf63bcaf39e860ef204e6065baad1f56ce07
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+revision=1b426e72cb051c60ce54fc140260c2ec1cdd2e23
+role=pr_head
+fft_example_sha256=a041dc30ead97b079a30eeddd02f15d7e67f9aaae7203caeaa2dccb5b1232813
+linalg_example_sha256=0f1293696296f431e4f09cb3997db7b3236dccbd4e44450c6eefad6764550de2
+fft_binary_sha256=6c1073769c3e0643a303ca35fcedaeb17ee0686f57ad02ce3febf56f2733fd2f
+linalg_binary_sha256=0c771a488f23a6a21292a3b6ec4aaf63bcaf39e860ef204e6065baad1f56ce07
+build done=2026-12-31T20:54:13+00:00

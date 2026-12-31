@@ -1,0 +1,6 @@
+job=10655 kind=build side=after rc=0
+job=10656 cell=before-fft-r1 rc=0 wall_s=3
+job=10657 cell=after-fft-r1 rc=0 wall_s=3
+job=10658 cell=after-fft-r2 rc=0 wall_s=3
+job=10659 cell=before-fft-r2 rc=0 wall_s=3
+job=10660 kind=linalg-launches before_sha256=cd3caae03bf104045cc576e4c3dbc2041ad9bf5c1a149ef7cee8905bdfa64e41 after_sha256=0c771a488f23a6a21292a3b6ec4aaf63bcaf39e860ef204e6065baad1f56ce07 rc=0 wall_s=79

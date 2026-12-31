@@ -1,0 +1,7 @@
+kind	cell	job_id	dependency	time_limit	state	exit	nice	runtime
+build-after		10655	-	00:30:00	COMPLETED	0:0	13000	00:02:51
+cell	before-fft-r1	10656	afterok:10655	00:10:00	COMPLETED	0:0	11000	00:00:04
+cell	after-fft-r1	10657	afterok:10655,afterany:10656	00:10:00	COMPLETED	0:0	11000	00:00:04
+cell	after-fft-r2	10658	afterok:10655,afterany:10657	00:10:00	COMPLETED	0:0	11000	00:00:04
+cell	before-fft-r2	10659	afterok:10655,afterany:10658	00:10:00	COMPLETED	0:0	11000	00:00:04
+launches	linalg-10launches	10660	afterok:10655,afterany:10659	00:15:00	COMPLETED	0:0	11500	00:01:19
