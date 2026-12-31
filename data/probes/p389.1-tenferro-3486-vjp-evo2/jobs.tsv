@@ -1,0 +1,10 @@
+kind	cell	threads	form	job_id	dependency	time_limit
+build	-	-	-	10360	afterany:10332	00:45:00
+cell	t1-softmax	1	softmax	10361	afterok:10360	00:45:00
+cell	t1-log	1	log_softmax	10362	afterok:10360,afterany:10361	00:45:00
+cell	t1-masked	1	masked_softmax	10363	afterok:10360,afterany:10362	00:45:00
+cell	t1-masked-log	1	masked_log_softmax	10364	afterok:10360,afterany:10363	00:45:00
+cell	t8-softmax	8	softmax	10365	afterok:10360,afterany:10364	00:45:00
+cell	t8-log	8	log_softmax	10366	afterok:10360,afterany:10365	00:45:00
+cell	t8-masked	8	masked_softmax	10367	afterok:10360,afterany:10366	00:45:00
+cell	t8-masked-log	8	masked_log_softmax	10368	afterok:10360,afterany:10367	00:45:00
