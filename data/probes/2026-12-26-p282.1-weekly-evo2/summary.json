@@ -1,0 +1,1219 @@
+{
+  "step": "p282.1",
+  "tenferro_rs_revision": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+  "tenferro_rs_version": "0.16.0",
+  "harness_revision": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+  "host": "EVO-X2",
+  "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "nproc": 16,
+  "smt_active": 0,
+  "governor": "performance",
+  "boost": 0,
+  "boost_per_cpu_all_zero": true,
+  "scaling_max_freq_khz": 3000000,
+  "collection_dates_utc": "2026-12-25..2026-12-26",
+  "harvest_date": "2026-12-31",
+  "source_run_dir_evo2": "~/work/tenferro-bench-weekly/run-p282.1-v016",
+  "slurm_jobs": [
+    "3775",
+    "3776",
+    "3777",
+    "3778",
+    "3779",
+    "3780",
+    "3781",
+    "3782",
+    "3783",
+    "3784"
+  ],
+  "total_cells": 10,
+  "total_summary_rows": 10081,
+  "jobs": [
+    {
+      "cell": "latency",
+      "job_id": "3775",
+      "partition": "bench",
+      "threads": "1 8",
+      "suites": "cpu/latency",
+      "run_id": "3775",
+      "timestamp": "2026-12-25T14:44:04Z",
+      "wall_s": "61.4",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cu130",
+      "status": "ok",
+      "rows": "16"
+    },
+    {
+      "cell": "einsum-t1",
+      "job_id": "3776",
+      "partition": "bench",
+      "threads": "1",
+      "suites": "cpu/einsum,cpu/cpu_ops,cpu/linalg_jvp_vjp",
+      "run_id": "20261225_234548",
+      "timestamp": "2026-12-25T14:45:48.862393+00:00",
+      "wall_s": "2689.1",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cpu",
+      "status": "ok",
+      "rows": "1756"
+    },
+    {
+      "cell": "einsum-t4",
+      "job_id": "3777",
+      "partition": "bench",
+      "threads": "4",
+      "suites": "cpu/einsum,cpu/cpu_ops,cpu/linalg_jvp_vjp",
+      "run_id": "20261226_011829",
+      "timestamp": "2026-12-25T16:18:29.254187+00:00",
+      "wall_s": "1789.2",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cpu",
+      "status": "ok",
+      "rows": "1756"
+    },
+    {
+      "cell": "einsum-t8",
+      "job_id": "3778",
+      "partition": "bench",
+      "threads": "8",
+      "suites": "cpu/einsum,cpu/cpu_ops,cpu/linalg_jvp_vjp",
+      "run_id": "20261226_054157",
+      "timestamp": "2026-12-25T20:41:57.159774+00:00",
+      "wall_s": "1648.3",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cpu",
+      "status": "ok",
+      "rows": "1756"
+    },
+    {
+      "cell": "fft",
+      "job_id": "3779",
+      "partition": "perf",
+      "threads": "1 4",
+      "suites": "cpu/fft",
+      "run_id": "20261226_003045",
+      "timestamp": "2026-12-25T15:30:45.932813+00:00",
+      "wall_s": "41.2",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cpu",
+      "status": "ok",
+      "rows": "96"
+    },
+    {
+      "cell": "small_work",
+      "job_id": "3780",
+      "partition": "perf",
+      "threads": "1 4 8",
+      "suites": "cpu/small_work",
+      "run_id": "20261225_153134",
+      "timestamp": "2026-12-25T15:31:35Z",
+      "wall_s": "228.9",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cu130",
+      "status": "ok",
+      "rows": "216"
+    },
+    {
+      "cell": "session_matrix",
+      "job_id": "3781",
+      "partition": "perf",
+      "threads": "1 4 8",
+      "suites": "cpu/session_matrix",
+      "run_id": "20261225_153531",
+      "timestamp": "2026-12-25T15:35:31Z",
+      "wall_s": "100.6",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cu130",
+      "status": "ok",
+      "rows": "129"
+    },
+    {
+      "cell": "overhead_smoke",
+      "job_id": "3782",
+      "partition": "perf",
+      "threads": "1",
+      "suites": "cpu/overhead_smoke",
+      "run_id": "20261225_153719",
+      "timestamp": "2026-12-25T15:37:19Z",
+      "wall_s": "6.9",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cu130",
+      "status": "ok",
+      "rows": "12"
+    },
+    {
+      "cell": "public_api",
+      "job_id": "3783",
+      "partition": "bench",
+      "threads": "4 8",
+      "suites": "cpu/public_api",
+      "run_id": "20261226_072615",
+      "timestamp": "2026-12-25T22:26:15.496147+00:00",
+      "wall_s": "1105.5",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cpu",
+      "status": "ok",
+      "rows": "3184"
+    },
+    {
+      "cell": "perf_issues",
+      "job_id": "3784",
+      "partition": "bench",
+      "threads": "1 4 8",
+      "suites": "cpu/perf_issues",
+      "run_id": "20261225_231124",
+      "timestamp": "2026-12-25T23:11:24Z",
+      "wall_s": "1021.2",
+      "tenferro_rs": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+      "harness": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+      "host": "EVO-X2",
+      "nproc": "16",
+      "governor": "performance",
+      "boost": "0",
+      "scaling_max_freq_khz": "3000000",
+      "pytorch_wheel": "2.12.0+cu130",
+      "status": "ok",
+      "rows": "1160"
+    }
+  ],
+  "throughput_suites": {
+    "cpu/einsum": {
+      "unit": "ms",
+      "job_ids": [
+        "3776",
+        "3777",
+        "3778"
+      ],
+      "total_rows": 720,
+      "statuses": {
+        "ok": 720
+      },
+      "backends": [
+        "jax-cpu",
+        "omeinsum_path",
+        "pytorch-cpu",
+        "tenferro-eager",
+        "tenferro-trace"
+      ],
+      "ratios": [
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 144,
+          "geomean_ratio": 0.5547,
+          "median_ratio": 0.4874
+        },
+        {
+          "tenferro_arm": "tenferro-eager",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 144,
+          "geomean_ratio": 0.5756,
+          "median_ratio": 0.5238
+        },
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "jax-cpu",
+          "pairs": 144,
+          "geomean_ratio": 0.3181,
+          "median_ratio": 0.3964
+        },
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "omeinsum_path",
+          "pairs": 144,
+          "geomean_ratio": 0.272,
+          "median_ratio": 0.3093
+        }
+      ]
+    },
+    "cpu/cpu_ops": {
+      "unit": "ms",
+      "job_ids": [
+        "3776",
+        "3777",
+        "3778"
+      ],
+      "total_rows": 3588,
+      "statuses": {
+        "ok": 3588
+      },
+      "backends": [
+        "jax-cpu",
+        "pytorch-cpu",
+        "tenferro-eager",
+        "tenferro-trace"
+      ],
+      "ratios": [
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 897,
+          "geomean_ratio": 0.4839,
+          "median_ratio": 0.5377
+        },
+        {
+          "tenferro_arm": "tenferro-eager",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 897,
+          "geomean_ratio": 0.6062,
+          "median_ratio": 0.6875
+        },
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "jax-cpu",
+          "pairs": 897,
+          "geomean_ratio": 0.6708,
+          "median_ratio": 0.7269
+        }
+      ]
+    },
+    "cpu/linalg_jvp_vjp": {
+      "unit": "ms",
+      "job_ids": [
+        "3776",
+        "3777",
+        "3778"
+      ],
+      "total_rows": 960,
+      "statuses": {
+        "ok": 960
+      },
+      "backends": [
+        "jax-cpu",
+        "pytorch-cpu",
+        "tenferro-eager",
+        "tenferro-trace"
+      ],
+      "ratios": [
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 240,
+          "geomean_ratio": 0.3707,
+          "median_ratio": 0.3724
+        },
+        {
+          "tenferro_arm": "tenferro-eager",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 240,
+          "geomean_ratio": 0.7389,
+          "median_ratio": 0.8019
+        },
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "jax-cpu",
+          "pairs": 240,
+          "geomean_ratio": 1.4027,
+          "median_ratio": 1.5536
+        }
+      ]
+    },
+    "cpu/fft": {
+      "unit": "ms",
+      "job_ids": [
+        "3779"
+      ],
+      "total_rows": 96,
+      "statuses": {
+        "ok": 64,
+        "skipped": 32
+      },
+      "backends": [
+        "pytorch-cpu",
+        "tenferro-fft-eager",
+        "tenferro-fft-executor-cached",
+        "tenferro-fft-immediate",
+        "tenferro-fft-read",
+        "tenferro-fft-trace"
+      ],
+      "ratios": [
+        {
+          "tenferro_arm": "tenferro-fft-executor-cached",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 16,
+          "geomean_ratio": 0.6307,
+          "median_ratio": 0.5947
+        },
+        {
+          "tenferro_arm": "tenferro-fft-trace",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 16,
+          "geomean_ratio": 0.6276,
+          "median_ratio": 0.5978
+        },
+        {
+          "tenferro_arm": "tenferro-fft-eager",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 16,
+          "geomean_ratio": 0.6327,
+          "median_ratio": 0.5973
+        }
+      ]
+    },
+    "cpu/public_api": {
+      "unit": "ms",
+      "job_ids": [
+        "3783"
+      ],
+      "total_rows": 3184,
+      "statuses": {
+        "ok": 3026,
+        "unsupported": 158
+      },
+      "backends": [
+        "jax-cpu",
+        "julia-base",
+        "pytorch-cpu",
+        "strided-jl",
+        "tenferro-direct",
+        "tenferro-eager",
+        "tenferro-trace"
+      ],
+      "ratios": [
+        {
+          "tenferro_arm": "tenferro-direct",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 680,
+          "geomean_ratio": 0.5769,
+          "median_ratio": 0.6341
+        },
+        {
+          "tenferro_arm": "tenferro-trace",
+          "ref_arm": "pytorch-cpu",
+          "pairs": 586,
+          "geomean_ratio": 0.5814,
+          "median_ratio": 0.7009
+        },
+        {
+          "tenferro_arm": "tenferro-direct",
+          "ref_arm": "jax-cpu",
+          "pairs": 662,
+          "geomean_ratio": 0.4136,
+          "median_ratio": 0.4104
+        },
+        {
+          "tenferro_arm": "tenferro-direct",
+          "ref_arm": "julia-base",
+          "pairs": 200,
+          "geomean_ratio": 0.3328,
+          "median_ratio": 0.3109
+        }
+      ]
+    }
+  },
+  "latency_suites": {
+    "cpu/latency": {
+      "unit": "\u00b5s/op",
+      "job_ids": [
+        "3775"
+      ],
+      "total_rows": 16,
+      "statuses": {
+        "ok": 16
+      },
+      "backends": [
+        "libtorch-cpp",
+        "tenferro-rs"
+      ]
+    },
+    "cpu/overhead_smoke": {
+      "unit": "ns",
+      "job_ids": [
+        "3782"
+      ],
+      "total_rows": 12,
+      "statuses": {
+        "ok": 12
+      },
+      "backends": [
+        "tenferro-rs"
+      ]
+    },
+    "cpu/small_work": {
+      "unit": "ns",
+      "job_ids": [
+        "3780"
+      ],
+      "total_rows": 216,
+      "statuses": {
+        "ok": 216
+      },
+      "backends": [
+        "tenferro-concrete-fresh",
+        "tenferro-concrete-scoped",
+        "tenferro-concrete-shared",
+        "tenferro-dot-general-into-shared",
+        "tenferro-eager-no-ad",
+        "tenferro-eager-shared",
+        "tenferro-prepared-into-repeat",
+        "tenferro-prepared-repeat"
+      ]
+    },
+    "cpu/session_matrix": {
+      "unit": "ns",
+      "job_ids": [
+        "3781"
+      ],
+      "total_rows": 129,
+      "statuses": {
+        "ok": 129
+      },
+      "backends": [
+        "pytorch-cpu",
+        "tenferro-faer"
+      ]
+    },
+    "cpu/perf_issues": {
+      "unit": "ns/op",
+      "job_ids": [
+        "3784"
+      ],
+      "total_rows": 1160,
+      "statuses": {
+        "ok": 1160
+      },
+      "backends": [
+        "faer-direct",
+        "jax-cpu",
+        "julia-base",
+        "matrixmultiply-sgemm",
+        "mkl-dfti",
+        "pytorch-cpu",
+        "rust-loop",
+        "strided-rs",
+        "tenferro-rs"
+      ]
+    }
+  },
+  "latency_pilot": {
+    "job_id": "3775",
+    "arms": [
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_direct_vs_inference_t1",
+        "arm": "forward_direct_vs_inference",
+        "label": "forward, direct vs inference",
+        "threads": 1,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 0.6023229763454861,
+        "libtorch_us": 0.6131390733506944,
+        "tenferro_iqr_us": 0.0036092529296875,
+        "libtorch_iqr_us": 0.0012123046875000228,
+        "ratio": 0.9823594719773766,
+        "rounds": 3,
+        "validation_kind": "single_step_exp",
+        "declared_cpus_allowed_list": "0",
+        "cpus_allowed_list": "0",
+        "tenferro_ns_by_n": {
+          "10": 10871.91259765625,
+          "100": 65080.98046875
+        },
+        "libtorch_ns_by_n": {
+          "10": 6436.4873046875,
+          "100": 61619.00390625
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_direct_vs_inference_t8",
+        "arm": "forward_direct_vs_inference",
+        "label": "forward, direct vs inference",
+        "threads": 8,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 0.6378418674045139,
+        "libtorch_us": 0.6120840549045139,
+        "tenferro_iqr_us": 0.013547745768229105,
+        "libtorch_iqr_us": 0.003622932942708303,
+        "ratio": 1.0420821491649839,
+        "rounds": 3,
+        "validation_kind": "single_step_exp",
+        "declared_cpus_allowed_list": "0-7",
+        "cpus_allowed_list": "0-7",
+        "tenferro_ns_by_n": {
+          "10": 11096.73486328125,
+          "100": 68669.50390625
+        },
+        "libtorch_ns_by_n": {
+          "10": 6354.11865234375,
+          "100": 61441.68359375
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_eager_untracked_t1",
+        "arm": "forward_eager_untracked",
+        "label": "forward, eager untracked",
+        "threads": 1,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 0.8051148654513889,
+        "libtorch_us": 0.7022621907552082,
+        "tenferro_iqr_us": 0.023635234917534716,
+        "libtorch_iqr_us": 0.0007169053819444571,
+        "ratio": 1.1464590804547994,
+        "rounds": 3,
+        "validation_kind": "single_step_exp",
+        "declared_cpus_allowed_list": "0",
+        "cpus_allowed_list": "0",
+        "tenferro_ns_by_n": {
+          "10": 12802.283203125,
+          "100": 85119.4609375
+        },
+        "libtorch_ns_by_n": {
+          "10": 7362.09033203125,
+          "100": 70557.55078125
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_eager_untracked_t8",
+        "arm": "forward_eager_untracked",
+        "label": "forward, eager untracked",
+        "threads": 8,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 0.8367412380642361,
+        "libtorch_us": 0.700721799045139,
+        "tenferro_iqr_us": 0.010398811848958417,
+        "libtorch_iqr_us": 0.0005298177083333257,
+        "ratio": 1.1941133260081938,
+        "rounds": 3,
+        "validation_kind": "single_step_exp",
+        "declared_cpus_allowed_list": "0-7",
+        "cpus_allowed_list": "0-7",
+        "tenferro_ns_by_n": {
+          "10": 13130.61669921875,
+          "100": 88437.328125
+        },
+        "libtorch_ns_by_n": {
+          "10": 7373.2275390625,
+          "100": 70433.04296875
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_eager_tracked_t1",
+        "arm": "forward_eager_tracked",
+        "label": "forward, eager tracked",
+        "threads": 1,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 2.735773904079861,
+        "libtorch_us": 1.3064681966145832,
+        "tenferro_iqr_us": 0.004595464409721899,
+        "libtorch_iqr_us": 0.0033098632812500455,
+        "ratio": 2.094022580242673,
+        "rounds": 3,
+        "validation_kind": "single_step_exp",
+        "declared_cpus_allowed_list": "0",
+        "cpus_allowed_list": "0",
+        "tenferro_ns_by_n": {
+          "10": 23587.5986328125,
+          "100": 269816.3671875
+        },
+        "libtorch_ns_by_n": {
+          "10": 13160.0888671875,
+          "100": 130742.2265625
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_eager_tracked_t8",
+        "arm": "forward_eager_tracked",
+        "label": "forward, eager tracked",
+        "threads": 8,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 2.776576649305556,
+        "libtorch_us": 1.3146927191840276,
+        "tenferro_iqr_us": 0.011355528428819525,
+        "libtorch_iqr_us": 0.009220062934027738,
+        "ratio": 2.1119586415819325,
+        "rounds": 3,
+        "validation_kind": "single_step_exp",
+        "declared_cpus_allowed_list": "0-7",
+        "cpus_allowed_list": "0-7",
+        "tenferro_ns_by_n": {
+          "10": 24168.9345703125,
+          "100": 274064.359375
+        },
+        "libtorch_ns_by_n": {
+          "10": 13251.51171875,
+          "100": 131547.1484375
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_backward_eager_tracked_t1",
+        "arm": "forward_backward_eager_tracked",
+        "label": "forward + backward, eager tracked",
+        "threads": 1,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 4.876818967013889,
+        "libtorch_us": 4.353574652777778,
+        "tenferro_iqr_us": 0.024351302083334303,
+        "libtorch_iqr_us": 0.036288151041667334,
+        "ratio": 1.1201872842360145,
+        "rounds": 3,
+        "validation_kind": "single_step_gradient",
+        "declared_cpus_allowed_list": "0",
+        "cpus_allowed_list": "0",
+        "tenferro_ns_by_n": {
+          "10": 58261.0625,
+          "100": 497170.3125
+        },
+        "libtorch_ns_by_n": {
+          "10": 52959.9375,
+          "100": 444781.65625
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "forward_backward_eager_tracked_t8",
+        "arm": "forward_backward_eager_tracked",
+        "label": "forward + backward, eager tracked",
+        "threads": 8,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 4.974353385416666,
+        "libtorch_us": 4.363745182291667,
+        "tenferro_iqr_us": 0.019935763888888687,
+        "libtorch_iqr_us": 0.027394270833332485,
+        "ratio": 1.139927557090841,
+        "rounds": 3,
+        "validation_kind": "single_step_gradient",
+        "declared_cpus_allowed_list": "0-7",
+        "cpus_allowed_list": "0-7",
+        "tenferro_ns_by_n": {
+          "10": 59305.5390625,
+          "100": 506910.15625
+        },
+        "libtorch_ns_by_n": {
+          "10": 53666.921875,
+          "100": 445615.5
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "backward_t1",
+        "arm": "backward",
+        "label": "backward",
+        "threads": 1,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 2.399148893229167,
+        "libtorch_us": 2.851539453125,
+        "tenferro_iqr_us": 0.010545149739583395,
+        "libtorch_iqr_us": 0.02527262369791697,
+        "ratio": 0.8413521652663586,
+        "rounds": 3,
+        "validation_kind": "single_step_gradient",
+        "declared_cpus_allowed_list": "0",
+        "cpus_allowed_list": "0",
+        "tenferro_ns_by_n": {
+          "10": 32533.978515625,
+          "100": 247939.25
+        },
+        "libtorch_ns_by_n": {
+          "10": 37250.79296875,
+          "100": 294345.296875
+        }
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+        "host": "EVO-X2",
+        "nproc": 16,
+        "libtorch_version": "2.7.0+cpu",
+        "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+        "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+        "case_id": "backward_t8",
+        "arm": "backward",
+        "label": "backward",
+        "threads": 8,
+        "n_values": [
+          10,
+          100
+        ],
+        "tenferro_us": 2.468470703125,
+        "libtorch_us": 2.849683029513889,
+        "tenferro_iqr_us": 0.03778756510416633,
+        "libtorch_iqr_us": 0.013522732204860858,
+        "ratio": 0.866226410993535,
+        "rounds": 3,
+        "validation_kind": "single_step_gradient",
+        "declared_cpus_allowed_list": "0-7",
+        "cpus_allowed_list": "0-7",
+        "tenferro_ns_by_n": {
+          "10": 33016.90234375,
+          "100": 255076.125
+        },
+        "libtorch_ns_by_n": {
+          "10": 37501.72265625,
+          "100": 294251.625
+        }
+      }
+    ],
+    "gates": [
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "backward_t1",
+        "arm": "backward",
+        "threads": 1,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 0.8413521652663586,
+        "status": "met",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "backward_t8",
+        "arm": "backward",
+        "threads": 8,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 0.866226410993535,
+        "status": "met",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_backward_eager_tracked_t1",
+        "arm": "forward_backward_eager_tracked",
+        "threads": 1,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 1.1201872842360145,
+        "status": "above_target",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_backward_eager_tracked_t8",
+        "arm": "forward_backward_eager_tracked",
+        "threads": 8,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 1.139927557090841,
+        "status": "above_target",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_direct_vs_inference_t1",
+        "arm": "forward_direct_vs_inference",
+        "threads": 1,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 0.9823594719773766,
+        "status": "met",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_direct_vs_inference_t8",
+        "arm": "forward_direct_vs_inference",
+        "threads": 8,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 1.0420821491649839,
+        "status": "above_target",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_eager_tracked_t1",
+        "arm": "forward_eager_tracked",
+        "threads": 1,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 2.094022580242673,
+        "status": "above_target",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_eager_tracked_t8",
+        "arm": "forward_eager_tracked",
+        "threads": 8,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 2.1119586415819325,
+        "status": "above_target",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_eager_untracked_t1",
+        "arm": "forward_eager_untracked",
+        "threads": 1,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 1.1464590804547994,
+        "status": "above_target",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      },
+      {
+        "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+        "case_id": "forward_eager_untracked_t8",
+        "arm": "forward_eager_untracked",
+        "threads": 8,
+        "max_ratio": 1.0,
+        "source": "tenferro-rs#2775",
+        "blocking": false,
+        "measured_ratio": 1.1941133260081938,
+        "status": "above_target",
+        "note": "tenferro-rs#2775 goal <= 1.0 (report-only)"
+      }
+    ],
+    "observed_cpu_mhz_after": {
+      "t1": {
+        "records": 60,
+        "missing_mhz": 0,
+        "measured_cpus": [
+          0
+        ],
+        "measured_min_mhz": 2974.6,
+        "measured_median_mhz": 2982.7,
+        "measured_max_mhz": 2987.2,
+        "observer_min_mhz": 2000.0,
+        "observer_median_mhz": 2000.0,
+        "observer_max_mhz": 2992.6
+      },
+      "t8": {
+        "records": 60,
+        "missing_mhz": 0,
+        "measured_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "measured_min_mhz": 2000.0,
+        "measured_median_mhz": 2000.0,
+        "measured_max_mhz": 2987.1,
+        "observer_min_mhz": 2000.0,
+        "observer_median_mhz": 2000.0,
+        "observer_max_mhz": 2993.4
+      }
+    }
+  },
+  "data_quality": {
+    "case_status": {
+      "small_work": {
+        "complete": true,
+        "counts": {
+          "expected": 216,
+          "selected": 216,
+          "executed": 216,
+          "unsupported": 0,
+          "failed": 0,
+          "missing": 0,
+          "noisy": 0,
+          "skipped": 0
+        }
+      },
+      "session_matrix": {
+        "complete": true,
+        "counts": {
+          "expected": 129,
+          "selected": 129,
+          "executed": 129,
+          "unsupported": 0,
+          "failed": 0,
+          "missing": 0,
+          "noisy": 2,
+          "skipped": 0
+        }
+      },
+      "perf_issues": {
+        "complete": true,
+        "counts": {
+          "expected": 1160,
+          "selected": 1160,
+          "executed": 1160,
+          "unsupported": 0,
+          "failed": 0,
+          "missing": 0,
+          "noisy": 64,
+          "skipped": 0
+        }
+      }
+    },
+    "perf_issues_below_calibration_target_count": 18,
+    "perf_issues_below_calibration_target": [
+      {
+        "threads": "t1",
+        "case_id": "followup_metadata_transpose_view_julia-base",
+        "elapsed_ns": 888182,
+        "target_ns": 2000000,
+        "iterations": 1864135
+      },
+      {
+        "threads": "t1",
+        "case_id": "followup_metadata_slice_view_julia-base",
+        "elapsed_ns": 29989,
+        "target_ns": 2000000,
+        "iterations": 16256
+      },
+      {
+        "threads": "t1",
+        "case_id": "followup_metadata_reshape_view_julia-base",
+        "elapsed_ns": 571812,
+        "target_ns": 2000000,
+        "iterations": 63550
+      },
+      {
+        "threads": "t1",
+        "case_id": "eager_leaf_import_f32_variable_from_784x128",
+        "elapsed_ns": 841643,
+        "target_ns": 2000000,
+        "iterations": 1337
+      },
+      {
+        "threads": "t1",
+        "case_id": "eager_leaf_import_f32_variable_from_1024x1024",
+        "elapsed_ns": 71208,
+        "target_ns": 2000000,
+        "iterations": 128
+      },
+      {
+        "threads": "t1",
+        "case_id": "erased_construct_f64_col_n65536",
+        "elapsed_ns": 96567,
+        "target_ns": 2000000,
+        "iterations": 1024
+      },
+      {
+        "threads": "t1",
+        "case_id": "eager_leaf_owned_f64_constant_from_2048x2048_t1",
+        "elapsed_ns": 19230,
+        "target_ns": 2000000,
+        "iterations": 16
+      },
+      {
+        "threads": "t1",
+        "case_id": "eager_leaf_owned_f64_variable_from_2048x2048_t1",
+        "elapsed_ns": 19169,
+        "target_ns": 2000000,
+        "iterations": 16
+      },
+      {
+        "threads": "t4",
+        "case_id": "followup_metadata_transpose_view_julia-base",
+        "elapsed_ns": 1019809,
+        "target_ns": 2000000,
+        "iterations": 1864135
+      },
+      {
+        "threads": "t4",
+        "case_id": "followup_metadata_slice_view_julia-base",
+        "elapsed_ns": 33099,
+        "target_ns": 2000000,
+        "iterations": 16256
+      },
+      {
+        "threads": "t4",
+        "case_id": "followup_metadata_reshape_view_julia-base",
+        "elapsed_ns": 517944,
+        "target_ns": 2000000,
+        "iterations": 63550
+      },
+      {
+        "threads": "t4",
+        "case_id": "erased_construct_f64_col_n65536",
+        "elapsed_ns": 91117,
+        "target_ns": 2000000,
+        "iterations": 1024
+      },
+      {
+        "threads": "t4",
+        "case_id": "eager_leaf_owned_f64_constant_from_2048x2048_t4",
+        "elapsed_ns": 17309,
+        "target_ns": 2000000,
+        "iterations": 16
+      },
+      {
+        "threads": "t4",
+        "case_id": "eager_leaf_owned_f64_variable_from_2048x2048_t4",
+        "elapsed_ns": 18639,
+        "target_ns": 2000000,
+        "iterations": 16
+      },
+      {
+        "threads": "t8",
+        "case_id": "followup_metadata_transpose_view_julia-base",
+        "elapsed_ns": 970799,
+        "target_ns": 2000000,
+        "iterations": 1864135
+      },
+      {
+        "threads": "t8",
+        "case_id": "followup_metadata_slice_view_julia-base",
+        "elapsed_ns": 31769,
+        "target_ns": 2000000,
+        "iterations": 16256
+      },
+      {
+        "threads": "t8",
+        "case_id": "followup_metadata_reshape_view_julia-base",
+        "elapsed_ns": 567202,
+        "target_ns": 2000000,
+        "iterations": 63550
+      },
+      {
+        "threads": "t8",
+        "case_id": "erased_construct_f64_col_n65536",
+        "elapsed_ns": 90627,
+        "target_ns": 2000000,
+        "iterations": 1024
+      }
+    ],
+    "small_work_wall_budget_note": "228.9s vs 120.0s diagnostic budget (over_budget; diagnostic only)",
+    "freq_samples_note": "cpu/latency (job 3775) records observed_cpu_mhz_after on 120/120 samples (0 missing; 8T post-subprocess median drops to 2000.0 MHz on idle cores under amd-pstate-epp). The 9 standard weekly cells (jobs 3776-3784) verify boost=0, scaling_max_freq=3000000, governor=performance before and after each job via run.sbatch but do not record per-case CPU MHz samples.",
+    "pytorch_wheel_note": "Jobs 3776-3779 and 3783 recorded torch 2.12.0+cpu (MKL); jobs 3775, 3780-3782, and 3784 recorded torch 2.12.0+cu130 (MKL) from uv.lock. Both use Intel MKL 2024.2 on CPU."
+  }
+}

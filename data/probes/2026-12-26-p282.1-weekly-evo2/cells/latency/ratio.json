@@ -1,0 +1,342 @@
+[
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_direct_vs_inference_t1",
+    "arm": "forward_direct_vs_inference",
+    "label": "forward, direct vs inference",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.6023229763454861,
+    "libtorch_us": 0.6131390733506944,
+    "tenferro_iqr_us": 0.0036092529296875,
+    "libtorch_iqr_us": 0.0012123046875000228,
+    "ratio": 0.9823594719773766,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "declared_cpus_allowed_list": "0",
+    "cpus_allowed_list": "0",
+    "tenferro_ns_by_n": {
+      "10": 10871.91259765625,
+      "100": 65080.98046875
+    },
+    "libtorch_ns_by_n": {
+      "10": 6436.4873046875,
+      "100": 61619.00390625
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_direct_vs_inference_t8",
+    "arm": "forward_direct_vs_inference",
+    "label": "forward, direct vs inference",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.6378418674045139,
+    "libtorch_us": 0.6120840549045139,
+    "tenferro_iqr_us": 0.013547745768229105,
+    "libtorch_iqr_us": 0.003622932942708303,
+    "ratio": 1.0420821491649839,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "declared_cpus_allowed_list": "0-7",
+    "cpus_allowed_list": "0-7",
+    "tenferro_ns_by_n": {
+      "10": 11096.73486328125,
+      "100": 68669.50390625
+    },
+    "libtorch_ns_by_n": {
+      "10": 6354.11865234375,
+      "100": 61441.68359375
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_eager_untracked_t1",
+    "arm": "forward_eager_untracked",
+    "label": "forward, eager untracked",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.8051148654513889,
+    "libtorch_us": 0.7022621907552082,
+    "tenferro_iqr_us": 0.023635234917534716,
+    "libtorch_iqr_us": 0.0007169053819444571,
+    "ratio": 1.1464590804547994,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "declared_cpus_allowed_list": "0",
+    "cpus_allowed_list": "0",
+    "tenferro_ns_by_n": {
+      "10": 12802.283203125,
+      "100": 85119.4609375
+    },
+    "libtorch_ns_by_n": {
+      "10": 7362.09033203125,
+      "100": 70557.55078125
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_eager_untracked_t8",
+    "arm": "forward_eager_untracked",
+    "label": "forward, eager untracked",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 0.8367412380642361,
+    "libtorch_us": 0.700721799045139,
+    "tenferro_iqr_us": 0.010398811848958417,
+    "libtorch_iqr_us": 0.0005298177083333257,
+    "ratio": 1.1941133260081938,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "declared_cpus_allowed_list": "0-7",
+    "cpus_allowed_list": "0-7",
+    "tenferro_ns_by_n": {
+      "10": 13130.61669921875,
+      "100": 88437.328125
+    },
+    "libtorch_ns_by_n": {
+      "10": 7373.2275390625,
+      "100": 70433.04296875
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_eager_tracked_t1",
+    "arm": "forward_eager_tracked",
+    "label": "forward, eager tracked",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 2.735773904079861,
+    "libtorch_us": 1.3064681966145832,
+    "tenferro_iqr_us": 0.004595464409721899,
+    "libtorch_iqr_us": 0.0033098632812500455,
+    "ratio": 2.094022580242673,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "declared_cpus_allowed_list": "0",
+    "cpus_allowed_list": "0",
+    "tenferro_ns_by_n": {
+      "10": 23587.5986328125,
+      "100": 269816.3671875
+    },
+    "libtorch_ns_by_n": {
+      "10": 13160.0888671875,
+      "100": 130742.2265625
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_eager_tracked_t8",
+    "arm": "forward_eager_tracked",
+    "label": "forward, eager tracked",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 2.776576649305556,
+    "libtorch_us": 1.3146927191840276,
+    "tenferro_iqr_us": 0.011355528428819525,
+    "libtorch_iqr_us": 0.009220062934027738,
+    "ratio": 2.1119586415819325,
+    "rounds": 3,
+    "validation_kind": "single_step_exp",
+    "declared_cpus_allowed_list": "0-7",
+    "cpus_allowed_list": "0-7",
+    "tenferro_ns_by_n": {
+      "10": 24168.9345703125,
+      "100": 274064.359375
+    },
+    "libtorch_ns_by_n": {
+      "10": 13251.51171875,
+      "100": 131547.1484375
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_backward_eager_tracked_t1",
+    "arm": "forward_backward_eager_tracked",
+    "label": "forward + backward, eager tracked",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 4.876818967013889,
+    "libtorch_us": 4.353574652777778,
+    "tenferro_iqr_us": 0.024351302083334303,
+    "libtorch_iqr_us": 0.036288151041667334,
+    "ratio": 1.1201872842360145,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "declared_cpus_allowed_list": "0",
+    "cpus_allowed_list": "0",
+    "tenferro_ns_by_n": {
+      "10": 58261.0625,
+      "100": 497170.3125
+    },
+    "libtorch_ns_by_n": {
+      "10": 52959.9375,
+      "100": 444781.65625
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "forward_backward_eager_tracked_t8",
+    "arm": "forward_backward_eager_tracked",
+    "label": "forward + backward, eager tracked",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 4.974353385416666,
+    "libtorch_us": 4.363745182291667,
+    "tenferro_iqr_us": 0.019935763888888687,
+    "libtorch_iqr_us": 0.027394270833332485,
+    "ratio": 1.139927557090841,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "declared_cpus_allowed_list": "0-7",
+    "cpus_allowed_list": "0-7",
+    "tenferro_ns_by_n": {
+      "10": 59305.5390625,
+      "100": 506910.15625
+    },
+    "libtorch_ns_by_n": {
+      "10": 53666.921875,
+      "100": 445615.5
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "backward_t1",
+    "arm": "backward",
+    "label": "backward",
+    "threads": 1,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 2.399148893229167,
+    "libtorch_us": 2.851539453125,
+    "tenferro_iqr_us": 0.010545149739583395,
+    "libtorch_iqr_us": 0.02527262369791697,
+    "ratio": 0.8413521652663586,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "declared_cpus_allowed_list": "0",
+    "cpus_allowed_list": "0",
+    "tenferro_ns_by_n": {
+      "10": 32533.978515625,
+      "100": 247939.25
+    },
+    "libtorch_ns_by_n": {
+      "10": 37250.79296875,
+      "100": 294345.296875
+    }
+  },
+  {
+    "tenferro_commit": "a377cca1a6698cd8767038dd5b1476dd5ee4afe1",
+    "harness_commit": "f4baf7a9e53c614801e5d242bf509bc393c048d3",
+    "host": "EVO-X2",
+    "nproc": 16,
+    "libtorch_version": "2.7.0+cpu",
+    "libtorch_archive_name": "libtorch-cxx11-abi-shared-with-deps-2.7.0+cpu.zip",
+    "libtorch_archive_sha256": "76c93177bb7715024cc3f563778e3aa627b159f685d0cad1d54e334be8c188b4",
+    "case_id": "backward_t8",
+    "arm": "backward",
+    "label": "backward",
+    "threads": 8,
+    "n_values": [
+      10,
+      100
+    ],
+    "tenferro_us": 2.468470703125,
+    "libtorch_us": 2.849683029513889,
+    "tenferro_iqr_us": 0.03778756510416633,
+    "libtorch_iqr_us": 0.013522732204860858,
+    "ratio": 0.866226410993535,
+    "rounds": 3,
+    "validation_kind": "single_step_gradient",
+    "declared_cpus_allowed_list": "0-7",
+    "cpus_allowed_list": "0-7",
+    "tenferro_ns_by_n": {
+      "10": 33016.90234375,
+      "100": 255076.125
+    },
+    "libtorch_ns_by_n": {
+      "10": 37501.72265625,
+      "100": 294251.625
+    }
+  }
+]

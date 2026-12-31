@@ -1,0 +1,35 @@
+{
+  "t1": {
+    "records": 60,
+    "missing_mhz": 0,
+    "measured_cpus": [
+      0
+    ],
+    "measured_min_mhz": 2974.6,
+    "measured_median_mhz": 2982.7,
+    "measured_max_mhz": 2987.2,
+    "observer_min_mhz": 2000.0,
+    "observer_median_mhz": 2000.0,
+    "observer_max_mhz": 2992.6
+  },
+  "t8": {
+    "records": 60,
+    "missing_mhz": 0,
+    "measured_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "measured_min_mhz": 2000.0,
+    "measured_median_mhz": 2000.0,
+    "measured_max_mhz": 2987.1,
+    "observer_min_mhz": 2000.0,
+    "observer_median_mhz": 2000.0,
+    "observer_max_mhz": 2993.4
+  }
+}
