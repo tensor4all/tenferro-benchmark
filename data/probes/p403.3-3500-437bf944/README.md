@@ -32,11 +32,11 @@ process launches of the AFTER linalg gate.
   TimeLimit 00:30:00, 03:20:06–03:22:57); cells 10602–10607 (Nice 11000,
   TimeLimit 00:10:00, 03:20:02–03:23:19, four FFT rounds in ABBA order and two
   AFTER linalg rounds); ten-launch job 10636 (Nice 11000, TimeLimit 00:10:00,
-  04:08:28–04:09:08, 39 s wall).
-- **Part 2:** the released route (tenferro 0.19.1 from crates.io, eager
-  concrete call on the same input, same baseline build) is measured in a
-  separate Slurm job (10647, COMPLETED, exit 0:0, Nice 11500, TimeLimit
-  00:15:00); its rows are not in this PR.
+  04:08:28–04:09:08, 39 s wall); released-route job 10647 (Nice 11500,
+  TimeLimit 00:15:00, 04:38:23–04:41:30, RunTime 00:03:07).
+- **Part 2:** the released comparison is a job of its own: Slurm job 10647
+  (`A-p403.3-3500-linalg-released`), separate from the gate chain and the
+  ten-launch job, with ten separate process launches of the released route.
 
 ## Gate criterion and results
 
@@ -76,7 +76,7 @@ round-by-round gate tables are in `table.md`.
 Job 10636 (`A-p403.3-3500-linalg-10launches`) ran the existing AFTER linalg
 binary (`cd3caae0…`, example `0f129369…`) in ten separate processes
 `launch-1` … `launch-10` under `results/launches-10636/`. `summary.tsv` and
-`launches-diff.tsv` are produced by `launches/summarize.py`; the diff is
+`launches-diff.tsv` are produced by `scripts/summarize.py`; the diff is
 `ours - bare` in ns, median over the 30 paired blocks in each launch.
 
 | row | launches | diff median ns | diff range ns | ours median ns | bare median ns |
@@ -92,13 +92,65 @@ The earlier 42.2 ns Cholesky `n = 2` round was a single-round outlier: across
 the ten launches the Cholesky `n = 2` diff median is 96.5 ns (range
 73.9–132.2 ns), and SVD `n = 2` diff median is 255.9 ns (range 244.3–265.8 ns).
 
+## Released route (tenferro 0.19.1 from crates.io, job 10647)
+
+The released comparison is a job of its own (Slurm 10647, COMPLETED, exit 0:0,
+Nice 11500, TimeLimit 00:15:00, 04:38:23–04:41:30, RunTime 00:03:07, partition
+`perf`, `--exclusive`, 16 CPUs, 29000M, measured CPU 0, observer CPU 1). It
+measures `tenferro-linalg`, `tenferro-cpu` and `tenferro-tensor` at `0.19.1`
+from crates.io, using the released eager concrete call (`Tensor::svd` /
+`Tensor::cholesky`) alternating against the same bare `tlinalg` call on the
+same input matrix as the one-route linalg gate. Same baseline build: release
+profile, baseline target features, one process and one thread per launch, 30
+blocks with alternating order, median of the 30 paired differences, bare-vs-bare
+A/A control, allocations counted. The harness is `scripts/released/`
+(`Cargo.toml`, `Cargo.lock`, `src/main.rs` SHA-256
+`7d1c66842bc2a7328562ff12c8083ff389bbe6178246b2158d07ed86c4a0b280`, Cargo.lock
+SHA-256 `ca22814129e1b6de40c866effd785f71fd6358b0a9cd26554c025a92b4a596fd`);
+the built binary SHA-256 is
+`2d5a18ca33c6675f201e38676f8f1c1cc623470c571b056e18a341e03639ffcd` (not
+included). Patches in `[patch.crates-io]`: `tlinalg` rev
+`3c516caaf7571c7a2601cc0a971958ff5e216ce2` and `strided-view`,
+`strided-perm`, `strided-basic`, `strided-nn`, `strided-fused`,
+`strided-kernel` rev `05e1942ea5cf83d552a81499f5bfec75841e7a39` from git.
+Cargo.lock registry checksums: `tenferro-linalg` 0.19.1
+`86eb579fe9e901fa305efb0cbb3324ad175b6b8f14919952fbc43e34b91290c2`,
+`tenferro-cpu` 0.19.1
+`930148fb7acb5020905b3ac73d2a31ce9795db7575fa9a17de60175695cc585c`,
+`tenferro-tensor` 0.19.1
+`bca337e66546d01ad935cb1af58081769101736e8a4f7f5f6bbc311844e41203`.
+Ten separate launches `launch-1` … `launch-10` under `results/released-10647/`;
+`summary.tsv` and `launches-diff.tsv` are produced by
+`scripts/summarize.py`. Time above the same bare call (`ours - bare`, ns,
+median and range over the 10 launches):
+
+| row | launches | diff median ns | diff range ns | ours median ns (range) | bare median ns (range) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| svd n=2 | 10 | 1347.9 | 1335.5–1397.2 | 2623.1 (2598.0–2664.0) | 1265.7 (1257.4–1292.5) |
+| svd n=8 | 10 | 1423.3 | 1366.5–1526.0 | 7316.6 (7277.2–7368.4) | 5882.5 (5811.3–5920.0) |
+| svd n=32 | 10 | 3269.2 | 2757.3–3491.7 | 54301.8 (54068.8–54571.2) | 51087.9 (50766.4–51444.2) |
+| cholesky n=2 | 10 | 671.7 | 651.6–704.9 | 905.0 (896.5–950.3) | 234.8 (232.0–245.8) |
+| cholesky n=8 | 10 | 665.1 | 636.8–700.3 | 1091.7 (1076.9–1131.6) | 429.2 (416.6–439.9) |
+| cholesky n=32 | 10 | 515.8 | 483.4–554.0 | 2585.8 (2558.0–2625.9) | 2069.7 (2046.0–2103.6) |
+
+Every released-route row is valid (A/A control within limit); no gate limit is
+applied on this route (all rows `REPORT`). CPU MHz medians across the 60
+released rows are 2972.6–2981.5 with minimums 2969.3–2973.4. The released eager
+route's time above bare is larger than the AFTER one-route medians above
+(e.g. SVD `n = 2` 1347.9 ns vs 255.9 ns; Cholesky `n = 2` 671.7 ns vs 96.5 ns).
+
 ## Files
 
 `rows.tsv` has one row per gate cell × length/operation (24 rows) with the
 full recorder columns; `rows.csv` is the same data in CSV and `table.md` is
-the harvest table. Raw per-cell records are in `results/` (six gate cells and
-`launches-10636/` with `launch-1` … `launch-10`, `summary.tsv` and
-`launches-diff.tsv`); job stdout logs are in `logs/` (with the local
-work-directory path prefix removed), and the Slurm job table is `jobs.tsv`.
-`meta.txt` files keep every recorder field except `binary_path`, which is
-omitted; `binary_sha256` is retained. No binaries are included.
+the harvest table (with the released-route summary appended). Raw per-cell
+records are in `results/` (six gate cells, `launches-10636/` with `launch-1` …
+`launch-10`, and `released-10647/` with `launch-1` … `launch-10`, each with
+`summary.tsv` and `launches-diff.tsv`); job stdout logs are in `logs/` (with
+the local work-directory path prefix removed), and the Slurm job table is
+`jobs.tsv`. Scripts are in `scripts/` (`job.sbatch`, `run_cell.py`,
+`harvest.py`, `launch.sbatch` with the `REHEARSE` switch, `released.sbatch`,
+`summarize.py`, and the released harness under `scripts/released/`); the
+scripts have the local home-directory prefix replaced by `$HOME`. `meta.txt`
+files keep every recorder field except `binary_path`, which is omitted;
+`binary_sha256` is retained. No binaries are included.

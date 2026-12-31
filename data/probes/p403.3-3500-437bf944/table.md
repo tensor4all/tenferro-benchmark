@@ -55,3 +55,22 @@ Ratio = AFTER / BEFORE on diff_median_ns (ours - bare overhead); < 1 means AFTER
 | r2 | 4 | 65.38 | 51.34 | 0.7853 |
 | r2 | 64 | 55.63 | 42.46 | 0.7633 |
 | r2 | 1024 | -8.45 | -9.55 | 1.1302 |
+
+### Released route (tenferro 0.19.1 from crates.io, job 10647)
+
+Separate job of its own, ten launches `launch-1` … `launch-10`; released eager
+concrete call alternating against the same bare `tlinalg` call on the same
+input. Time above bare (`diff_median_ns`, ns), median and range over the 10
+launches (`results/released-10647/summary.tsv`). All rows valid; all REPORT.
+
+| row | launches | diff median ns | diff min ns | diff max ns | ours median ns | bare median ns | A/A abs median ns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| svd n=2 | 10 | 1347.9 | 1335.5 | 1397.2 | 2623.1 | 1265.7 | 1.4 |
+| svd n=8 | 10 | 1423.3 | 1366.5 | 1526.0 | 7316.6 | 5882.5 | 10.7 |
+| svd n=32 | 10 | 3269.2 | 2757.3 | 3491.7 | 54301.8 | 51087.9 | 1245.2 |
+| cholesky n=2 | 10 | 671.7 | 651.6 | 704.9 | 905.0 | 234.8 | 0.9 |
+| cholesky n=8 | 10 | 665.1 | 636.8 | 700.3 | 1091.7 | 429.2 | 1.5 |
+| cholesky n=32 | 10 | 515.8 | 483.4 | 554.0 | 2585.8 | 2069.7 | 3.8 |
+
+Per-launch diffs are in `results/released-10647/launches-diff.tsv`; raw
+per-launch records are in `results/released-10647/launch-1` … `launch-10`.
