@@ -16,7 +16,7 @@ Quiet-host evo2 measurement of the FFT CPU-overhead gate for
 - **Slurm job ids:** builds 10285, 10286; cells 10287, 10288, 10289, 10290
   (all COMPLETED, exit 0). Chain: 10285 (build AFTER) -> 10287 (after-r1),
   10289 (after-r2); 10286 (build BEFORE) -> 10288 (before-r1), 10290 (before-r2).
-- **Data folder on evo2:** `/home/shinaoka/work/p397.1-fft-gate/`.
+- **Data folder on evo2:** `~/work/p397.1-fft-gate/`.
 
 ## Swapped job/log names
 
@@ -69,4 +69,4 @@ harvested `diff_median_ns` (`ours - bare`, the gate metric) and `gate` is
 `PASS` at `n = 4` and `REPORT` at `n = 64, 1024`. Per-call allocations were
 0.00 (ours) vs 1.00 (bare) in every row; median measured CPU MHz was
 2963-2982 across cells. Raw per-cell records remain under
-`/home/shinaoka/work/p397.1-fft-gate/results/` on evo2.
+`~/work/p397.1-fft-gate/results/` on evo2.
