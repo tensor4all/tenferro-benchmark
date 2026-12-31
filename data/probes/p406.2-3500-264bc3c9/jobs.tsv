@@ -1,0 +1,9 @@
+kind	cell	job_id	dependency	time_limit
+build-before		10475	-	00:30:00
+build-after		10476	-	00:30:00
+cell	before-fft-r1	10478	afterok:10475	00:10:00
+cell	after-fft-r1	10479	afterok:10476,afterany:10478	00:10:00
+cell	after-fft-r2	10480	afterok:10476,afterany:10479	00:10:00
+cell	before-fft-r2	10481	afterok:10475,afterany:10480	00:10:00
+cell	after-linalg-r1	10482	afterok:10476,afterany:10481	00:10:00
+cell	after-linalg-r2	10483	afterok:10476,afterany:10482	00:10:00
