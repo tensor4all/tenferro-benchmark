@@ -97,7 +97,7 @@ else
 fi
 
 if (( DRY )); then
-    echo "dry-run ok: kind=$KIND ${DRY_EXTRA}before=$BEFORE_SHA after=$AFTER_SHA harness_repo=$HARNESS_REVISION bench_sha256=$BENCH_SHA rustc_hash=$RUSTC_HASH rehearsal=$REHEARSAL"
+    echo "dry-run ok: kind=$KIND ${DRY_EXTRA:+$DRY_EXTRA }before=$BEFORE_SHA after=$AFTER_SHA harness_repo=$HARNESS_REVISION bench_sha256=$BENCH_SHA rustc_hash=$RUSTC_HASH rehearsal=$REHEARSAL"
     exit 0
 fi
 
