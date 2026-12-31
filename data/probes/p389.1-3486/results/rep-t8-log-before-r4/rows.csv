@@ -1,0 +1,2 @@
+revision,side,tag,round,threads,id,median_ns,iqr_ns,mhz_median,mhz_min,freq_samples,host,nproc,nproc_all,governor,boost,job
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,log,r4,8,softmax_row/t8/log_softmax/f64/1024x1024/axis0/traced_forward_backward,590073.0,807.8,2966.5,2962.4,25,EVO-X2,16,16,performance,0,10517

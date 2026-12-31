@@ -1,0 +1,2 @@
+revision	side	tag	round	threads	id	median_ns	iqr_ns	mhz_median	mhz_min	freq_samples	host	nproc	nproc_all	governor	boost	job
+ce5ea26abbb0d127b87583c53e5b64799a55a2e3	after	log	r2	8	softmax_row/t8/log_softmax/f64/1024x1024/axis0/traced_forward_backward	614944.6	2523.7	2966.4	2956.7	25	EVO-X2	16	16	performance	0	10517

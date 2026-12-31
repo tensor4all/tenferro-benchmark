@@ -1,0 +1,14 @@
+job=10360 kind=build rc=0
+job=10361 kind=cell threads=1 form=softmax rc=0 wall_s=2139
+job=10362 kind=cell threads=1 form=log rc=0 wall_s=1358
+job=10427 kind=build rc=0
+job=10428 kind=cell threads=1 form=log rc=0 wall_s=423
+job=10429 kind=cell threads=1 form=masked rc=0 wall_s=434
+job=10430 kind=cell threads=1 form=masked-log rc=0 wall_s=448
+job=10431 kind=cell threads=8 form=softmax rc=0 wall_s=317
+job=10432 kind=cell threads=8 form=log rc=0 wall_s=321
+job=10433 kind=cell threads=8 form=masked rc=0 wall_s=327
+job=10434 kind=cell threads=8 form=masked-log rc=0 wall_s=330
+job=rehearsal kind=repeat rc=1 wall_s=0
+job=rehearsal kind=repeat rc=0 wall_s=87
+job=10517 kind=repeat rc=0 wall_s=679
