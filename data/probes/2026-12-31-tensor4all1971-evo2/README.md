@@ -30,4 +30,11 @@ Quiet-host evo2 measurement for `tensor4all/tensor4all-rs#1971`
   into 10 cells (each well below the 60-minute limit).
 - **Data folder on evo2:** `/home/shinaoka/work/p398.3-tensor4all1971/`.
 - **Harvest command:** `ssh evo2 'python3 ~/work/p398.3-tensor4all1971/harvest.py'`.
-- **Slurm chain:** pending submission; see `jobs.tsv` once submitted.
+- **Slurm chain (submitted 2026-12-31):** build `10333` (`afterany:10332`, the
+  last p398.2 job); cells `10334`–`10343`, one per round, each
+  `afterok:10333` and `afterany` on the previous cell. Job names `p398.3-*`.
+  The chain is pending behind 9797 and the p398.1/p398.4/p398.2 chains;
+  its own wall time is about 3–4.5 h once it starts (build ~12 min + ten
+  rounds of ~17–25 min each). All jobs were submitted through
+  campaign-toolkit's `submit` module (`run_submit`), with the build's first
+  dependency set by `scontrol update`.
