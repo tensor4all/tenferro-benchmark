@@ -14,12 +14,18 @@ Quiet-host evo2 measurement of the SoftmaxRow VJP change for
   `eb27617abadfd079fd9dc9b9e28558089ca6ec78`.
 - **Host:** `EVO-X2` (Ryzen AI MAX+ 395), `nproc` 16, governor `performance`,
   boost `0`, Slurm partition `perf`, `--exclusive`, 16 CPUs, 29000M.
+  Measured CPU frequency from `rows.tsv` (`freq.txt` samples): `mhz_median`
+  2961.8-2982.9 MHz, `mhz_min` 2944.9-2980.3 MHz; `scaling_max_freq` 3000 MHz
+  (`max_freq=3000000` in `meta.txt`); 0 rows below 2850 MHz.
 - **Slurm job ids:** build 10360; t1 softmax full 4-round job 10361 (20 cases,
   kept); cut build 10427; cut cells 10428-10434 (1T log/masked/masked-log, 8T
   softmax/log/masked/masked-log, 16 cases each); repeat job 10517 (4 alternating
   rounds ABBA over the six cut-slower cells, reusing the cut build binaries; no
-  rebuild). All jobs COMPLETED, exit 0. `scontrol show job 10517`: JobState
-  COMPLETED, ExitCode 0:0, RunTime 00:11:20, NodeList EVO-X2, NumCPUs 16.
+  rebuild). All jobs used in `rows.tsv` COMPLETED, exit 0. `scontrol show job
+  10517`: JobState COMPLETED, ExitCode 0:0, RunTime 00:11:20, NodeList EVO-X2,
+  NumCPUs 16. Jobs 10362-10368 were cancelled/superseded and are unused in
+  `results/` and `rows.tsv`; `events.log` records job 10362 (rc=0), while
+  10363-10368 have no `events.log` entry (they appear only in `jobs.tsv`).
 - **Data folder on evo2:** `~/work/p389.1-tenferro3486/`.
 
 ## Method
@@ -81,5 +87,5 @@ Cases above 1.05:
 
 Files: `rows.tsv`, `rows.csv`, `summary.tsv`, `summary.csv`, `summary.md`,
 `table.md` (repeat table), `jobs.tsv`, `events.log`, `results/` (raw per-cell
-records verbatim, including `bench.log`, `freq.txt`, `meta.txt`, `rows.tsv`,
-`rows.csv`), and `logs/` (Slurm job logs).
+records verbatim: `freq.txt`, `meta.txt`, `rows.tsv`, `rows.csv`; Slurm job
+logs and `bench.log` files are not committed).
