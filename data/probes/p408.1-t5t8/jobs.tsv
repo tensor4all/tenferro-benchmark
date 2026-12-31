@@ -1,0 +1,11 @@
+kind	cell	job_id	dependency	time_limit
+build-before		10469	-	00:30:00
+build-after-t5		10470	-	00:30:00
+build-after-t6		10473	-	00:30:00
+build-after-t7		10474	-	00:30:00
+build-after-t8		10477	-	00:30:00
+cell	t5-cell	10484	afterok:10469:10470	00:10:00
+cell	t6-cell	10485	afterok:10469:10473,afterany:10484	00:10:00
+cell	t7-cell	10486	afterok:10469:10474,afterany:10485	00:10:00
+cell	t8-cell	10487	afterok:10469:10477,afterany:10486	00:10:00
+cell	t5-repeat2	10544	-	00:10:00
