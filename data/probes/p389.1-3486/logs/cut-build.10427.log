@@ -1,0 +1,11 @@
+host_check: OK host=EVO-X2 nproc=16 nproc_all=16 cpu=model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power_check: OK governor=performance boost=0 max_freq=3000000 cpus=16
+build before start=2026-12-31T11:04:27+00:00 sha=3ad34cdb6f4fb9ea16d710a921764c43fc4bea87
+    Finished `bench` profile [optimized] target(s) in 0.14s
+  Executable benches/softmax_row.rs (/home/shinaoka/projects/workers/evo-w8/p389.1-3486/target-before/release/build/tenferro-ad/9b54e032ed10965f/out/softmax_row-9b54e032ed10965f)
+built before end=2026-12-31T11:04:27+00:00
+build after start=2026-12-31T11:04:27+00:00 sha=ce5ea26abbb0d127b87583c53e5b64799a55a2e3
+    Finished `bench` profile [optimized] target(s) in 0.16s
+  Executable benches/softmax_row.rs (/home/shinaoka/projects/workers/evo-w8/p389.1-3486/target-after/release/build/tenferro-ad/9b54e032ed10965f/out/softmax_row-9b54e032ed10965f)
+built after end=2026-12-31T11:04:27+00:00
+BUILD_OK job=10427 before=3ad34cdb6f4fb9ea16d710a921764c43fc4bea87 after=ce5ea26abbb0d127b87583c53e5b64799a55a2e3

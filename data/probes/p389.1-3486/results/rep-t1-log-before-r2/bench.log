@@ -1,0 +1,25 @@
+1798721385.600413	    Finished `bench` profile [optimized] target(s) in 0.08s
+1798721385.605343	     Running benches/softmax_row.rs (/home/shinaoka/projects/workers/evo-w8/p389.1-3486/target-before/release/build/tenferro-ad/9b54e032ed10965f/out/softmax_row-9b54e032ed10965f)
+1798721385.606438	Gnuplot not found, using plotters backend
+1798721385.808618	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward
+1798721385.808664	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward: Warming up for 3.0000 s
+1798721390.556941	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward: Collecting 20 samples in estimated 5.1135 s (4410 iterations)
+1798721395.629306	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward: Analyzing
+1798721395.722115	softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward
+1798721395.722142	                        time:   [1.1418 ms 1.1482 ms 1.1582 ms]
+1798721395.722156	Found 1 outliers among 20 measurements (5.00%)
+1798721395.722165	  1 (5.00%) high mild
+1798721399.382385	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward
+1798721399.382429	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Warming up for 3.0000 s
+1798721403.442886	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Collecting 20 samples in estimated 5.0011 s (1260 iterations)
+1798721408.439675	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Analyzing
+1798721408.530346	softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward
+1798721408.530390	                        time:   [3.9619 ms 3.9673 ms 3.9726 ms]
+1798721412.384803	
+1798721412.653270	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward
+1798721412.653323	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward: Warming up for 3.0000 s
+1798721417.723367	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward: Collecting 20 samples in estimated 5.2038 s (1050 iterations)
+1798721422.917245	Benchmarking softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward: Analyzing
+1798721423.007526	softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward
+1798721423.007556	                        time:   [4.9339 ms 4.9453 ms 4.9571 ms]
+1798721426.949515	

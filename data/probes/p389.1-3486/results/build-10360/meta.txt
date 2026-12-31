@@ -1,0 +1,23 @@
+harness_revision=eb27617abadfd079fd9dc9b9e28558089ca6ec78
+bench_sha256=3b289690c962ca7d778ee1827c96b6e8311a4e62583d9d323cc3d76b78c48a2e
+before_sha=3ad34cdb6f4fb9ea16d710a921764c43fc4bea87
+after_sha=ce5ea26abbb0d127b87583c53e5b64799a55a2e3
+job_id=10360
+partition=perf
+host=EVO-X2
+nproc=16
+nproc_all=16
+alloc_cpus=0-15
+start=2026-12-31T09:06:37+00:00
+governor=performance
+boost=0
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25)
+rustc_commit_hash=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+rehearsal=0
+power_check: OK governor=performance boost=0 max_freq=3000000 cpus=16
+cargo_lock_sha256[before]=ada3f5127db87da7f6205d438f2e7d9a594603c1d94b41c1b67a8daa4875b9dd
+strided_nn_version[before]="0.19.6"
+cargo_lock_sha256[after]=ada3f5127db87da7f6205d438f2e7d9a594603c1d94b41c1b67a8daa4875b9dd
+strided_nn_version[after]="0.19.6"
+end=2026-12-31T09:11:09+00:00

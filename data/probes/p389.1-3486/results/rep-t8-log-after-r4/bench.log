@@ -1,0 +1,13 @@
+1798721685.589817	    Finished `bench` profile [optimized] target(s) in 0.08s
+1798721685.594793	     Running benches/softmax_row.rs (/home/shinaoka/projects/workers/evo-w8/p389.1-3486/target-after/release/build/tenferro-ad/9b54e032ed10965f/out/softmax_row-9b54e032ed10965f)
+1798721685.596008	Gnuplot not found, using plotters backend
+1798721685.821609	Benchmarking softmax_row/t8/log_softmax/f64/1024x1024/axis0/traced_forward_backward
+1798721685.821674	Benchmarking softmax_row/t8/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Warming up for 3.0000 s
+1798721690.840911	Benchmarking softmax_row/t8/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Collecting 20 samples in estimated 5.0182 s (8190 iterations)
+1798721695.847277	Benchmarking softmax_row/t8/log_softmax/f64/1024x1024/axis0/traced_forward_backward: Analyzing
+1798721695.869281	softmax_row/t8/log_softmax/f64/1024x1024/axis0/traced_forward_backward
+1798721695.869331	                        time:   [610.29 µs 611.03 µs 612.13 µs]
+1798721695.869347	Found 2 outliers among 20 measurements (10.00%)
+1798721695.869357	  1 (5.00%) high mild
+1798721695.869366	  1 (5.00%) high severe
+1798721696.377991	

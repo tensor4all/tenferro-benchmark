@@ -1,0 +1,17 @@
+revision,side,tag,round,threads,id,median_ns,iqr_ns,mhz_median,mhz_min,freq_samples,host,nproc,nproc_all,governor,boost,job
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/1024x1024/axis0/eager_backward,132861.0,1588.0,2967.5,2949.2,24,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/1024x1024/axis0/traced_forward_backward,377479.4,182.4,2968.1,2954.0,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/1024x1024/axis1/eager_backward,227003.8,1948.2,2967.0,2952.0,24,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/1024x1024/axis1/traced_forward_backward,704143.8,6306.1,2969.0,2950.6,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/16x16/axis0/eager_backward,4401.4,16.1,2975.3,2960.7,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/16x16/axis0/traced_forward_backward,7460.2,12.3,2977.6,2960.9,24,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/16x16/axis1/eager_backward,4594.5,9.9,2980.5,2978.6,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f32/16x16/axis1/traced_forward_backward,7909.9,8.9,2979.4,2977.5,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/1024x1024/axis0/eager_backward,120405.3,9863.5,2965.5,2953.2,24,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/1024x1024/axis0/traced_forward_backward,634583.1,2073.4,2971.1,2956.3,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/1024x1024/axis1/eager_backward,310052.2,263.3,2966.8,2951.0,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/1024x1024/axis1/traced_forward_backward,1366257.3,1274.4,2970.9,2951.3,26,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/16x16/axis0/eager_backward,4393.6,10.2,2980.9,2978.4,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/16x16/axis0/traced_forward_backward,7543.8,36.4,2979.9,2978.5,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/16x16/axis1/eager_backward,4601.0,11.6,2980.6,2976.0,25,EVO-X2,16,16,performance,0,10433
+3ad34cdb6f4fb9ea16d710a921764c43fc4bea87,before,masked,r1,8,softmax_row/t8/masked_softmax/f64/16x16/axis1/traced_forward_backward,7593.1,12.4,2980.2,2976.7,24,EVO-X2,16,16,performance,0,10433

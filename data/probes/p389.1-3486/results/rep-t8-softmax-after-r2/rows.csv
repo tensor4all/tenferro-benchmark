@@ -1,0 +1,3 @@
+revision,side,tag,round,threads,id,median_ns,iqr_ns,mhz_median,mhz_min,freq_samples,host,nproc,nproc_all,governor,boost,job
+ce5ea26abbb0d127b87583c53e5b64799a55a2e3,after,softmax,r2,8,softmax_row/t8/softmax/f64/1024x1024/axis1/eager_backward,265084.1,1751.9,2967.3,2955.9,24,EVO-X2,16,16,performance,0,10517
+ce5ea26abbb0d127b87583c53e5b64799a55a2e3,after,softmax,r2,8,softmax_row/t8/softmax/f64/1024x1024/axis1/traced_forward_backward,1032681.7,5028.1,2968.4,2952.9,26,EVO-X2,16,16,performance,0,10517
