@@ -1,0 +1,50 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+run: cell=fft-before-r1 revision=852e153543f4d67661506349fbd751490773650c side=before round=1 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.026 rows=3
+ROW length=4 ours=92.70 bare=22.55 constant=18.98 diff=70.22 within60=false valid=true mhz=2974.4 min=2970.4 samples=10
+ROW length=64 ours=159.53 bare=97.93 constant=96.80 diff=61.80 within60=false valid=true mhz=2974.5 min=2970.3 samples=5
+ROW length=1024 ours=2047.40 bare=2068.45 constant=1960.45 diff=-17.00 within60=true valid=true mhz=2976.0 min=2975.2 samples=6
+run: cell=fft-after-r1 revision=f064be93e11de41e3bfd83d5aaa8773577bfc368 side=after round=1 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.025 rows=3
+ROW length=4 ours=74.33 bare=21.54 constant=19.70 diff=52.79 within60=true valid=true mhz=2973.8 min=2972.1 samples=9
+ROW length=64 ours=140.83 bare=96.83 constant=97.50 diff=43.90 within60=true valid=true mhz=2975.1 min=2972.2 samples=5
+ROW length=1024 ours=2063.95 bare=2038.95 constant=1957.45 diff=25.50 within60=true valid=true mhz=2977.4 min=2976.8 samples=7
+run: cell=fft-after-r2 revision=f064be93e11de41e3bfd83d5aaa8773577bfc368 side=after round=2 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.025 rows=3
+ROW length=4 ours=73.49 bare=21.55 constant=19.77 diff=51.98 within60=true valid=true mhz=2972.8 min=2970.8 samples=8
+ROW length=64 ours=139.43 bare=97.60 constant=95.80 diff=42.00 within60=true valid=true mhz=2975.7 min=2970.2 samples=5
+ROW length=1024 ours=2032.95 bare=2053.45 constant=1964.40 diff=-22.55 within60=true valid=true mhz=2976.8 min=2975.0 samples=7
+run: cell=fft-before-r2 revision=852e153543f4d67661506349fbd751490773650c side=before round=2 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.027 rows=3
+ROW length=4 ours=93.78 bare=21.52 constant=19.62 diff=72.26 within60=false valid=true mhz=2977.5 min=2974.7 samples=10
+ROW length=64 ours=162.16 bare=97.70 constant=96.93 diff=64.50 within60=false valid=true mhz=2975.0 min=2973.0 samples=5
+ROW length=1024 ours=2044.45 bare=2044.90 constant=1960.45 diff=2.50 within60=true valid=true mhz=2977.5 min=2976.3 samples=7
+run: cell=fft-before-r3 revision=852e153543f4d67661506349fbd751490773650c side=before round=3 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.026 rows=3
+ROW length=4 ours=86.12 bare=21.56 constant=19.69 diff=64.46 within60=false valid=true mhz=2974.0 min=2968.8 samples=10
+ROW length=64 ours=153.90 bare=98.30 constant=98.93 diff=55.80 within60=true valid=true mhz=2974.5 min=2972.8 samples=5
+ROW length=1024 ours=2053.95 bare=2049.45 constant=1959.45 diff=2.55 within60=true valid=true mhz=2976.5 min=2975.3 samples=7
+run: cell=fft-after-r3 revision=f064be93e11de41e3bfd83d5aaa8773577bfc368 side=after round=3 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.025 rows=3
+ROW length=4 ours=73.68 bare=21.53 constant=19.68 diff=51.93 within60=true valid=true mhz=2976.7 min=2975.4 samples=9
+ROW length=64 ours=139.93 bare=96.66 constant=97.03 diff=43.03 within60=true valid=true mhz=2976.1 min=2973.4 samples=5
+ROW length=1024 ours=2029.45 bare=2036.95 constant=1956.95 diff=-6.45 within60=true valid=true mhz=2977.1 min=2976.1 samples=6
+run: cell=fft-after-r4 revision=f064be93e11de41e3bfd83d5aaa8773577bfc368 side=after round=4 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.025 rows=3
+ROW length=4 ours=73.65 bare=21.55 constant=19.41 diff=52.13 within60=true valid=true mhz=2972.8 min=2970.3 samples=9
+ROW length=64 ours=145.16 bare=98.43 constant=98.03 diff=47.03 within60=true valid=true mhz=2974.5 min=2971.6 samples=5
+ROW length=1024 ours=2045.45 bare=2040.95 constant=1960.95 diff=3.50 within60=true valid=true mhz=2976.6 min=2976.2 samples=7
+run: cell=fft-before-r4 revision=852e153543f4d67661506349fbd751490773650c side=before round=4 job=10572
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.026 rows=3
+ROW length=4 ours=85.76 bare=21.52 constant=19.64 diff=64.25 within60=false valid=true mhz=2977.2 min=2975.4 samples=10
+ROW length=64 ours=155.53 bare=98.46 constant=97.80 diff=56.66 within60=true valid=true mhz=2976.5 min=2974.7 samples=4
+ROW length=1024 ours=2065.40 bare=2055.95 constant=1961.95 diff=14.00 within60=true valid=true mhz=2978.1 min=2977.0 samples=6
