@@ -1,0 +1,21 @@
+revision	side	tag	round	threads	id	median_ns	iqr_ns	mhz_median	mhz_min	freq_samples	host	nproc	nproc_all	governor	boost	strided_rs	job
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_backward	1153107.2	2240.8	2979.6	2973.9	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis0/eager_forward	1201356.8	1222.4	2979.6	2973.8	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward	1196286.3	1741.0	2979.4	2974.0	24	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis0/traced_forward_backward	3922217.2	13468.1	2980.2	2975.0	29	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_backward	1339799.6	3183.2	2979.8	2977.4	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis1/eager_forward	1574664.0	699.8	2980.0	2975.7	26	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward	1497449.4	2254.3	2978.3	2973.5	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/1024x1024/axis1/traced_forward_backward	4850158.4	56969.8	2980.9	2975.4	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis0/eager_backward	3932.5	1.4	2974.6	2972.0	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis0/eager_forward	2015.5	2.3	2976.9	2972.8	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward	2467.2	4.9	2976.8	2972.1	24	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis0/traced_forward_backward	6373.0	4.1	2973.7	2970.2	24	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis1/eager_backward	4061.5	3.9	2972.6	2970.7	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis1/eager_forward	1991.2	4.3	2973.1	2970.0	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward	2448.2	6.1	2974.1	2970.9	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/16x16/axis1/traced_forward_backward	6622.9	11.8	2973.5	2971.4	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_backward	1262878.9	1550.3	2978.6	2971.6	25	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/262144x4/axis0/eager_forward	1385128.4	1786.7	2976.6	2970.8	26	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward	1391480.0	931.0	2980.3	2973.6	26	EVO-X2	16	16	performance	0		10331
+7e677e6b8c1b11912cc45eac44556aa4511ee8eb	before	log	r2	1	softmax_row/t1/log_softmax/f64/262144x4/axis0/traced_forward_backward	4697527.3	8111.1	2977.4	2972.2	29	EVO-X2	16	16	performance	0		10331

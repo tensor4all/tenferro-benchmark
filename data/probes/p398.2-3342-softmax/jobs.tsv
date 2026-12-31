@@ -1,0 +1,4 @@
+kind	cell	job_id	dependency	wall
+build	-	10330	afterany:10300	00:45:00
+cell	log-masked-log	10331	afterok:10330	01:00:00
+cell	masked	10332	afterok:10330,afterany:10331	00:45:00
