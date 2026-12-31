@@ -2,31 +2,31 @@
 
 - Target profile: `amd-cpu`
 - tenferro-rs commit: `99666418ed3522d8b4369101ccf3826fdb006a39`
-- Benchmark commit: `67ff54bf243d39d5f3ff9253ded701fd1e06d6e1`
+- Benchmark commit: `e66381fb70bb385b0b916c95aceb46bbabb9759f`
 
 Generated from the explicit runs below; each section retains its own provenance and thread settings.
 
 ## Threads: 1
 
-Source report: `data/results/amd-cpu/cpu/einsum/20261230_175201/cpu_ops_report.md`.
+Source report: `data/results/amd-cpu/cpu/einsum/20261231_175207/cpu_ops_report.md`.
 
 
 - Suite: `cpu/cpu_ops`
 - Target profile: `amd-cpu`
 - Suite file: `benchmarks/cpu/einsum.yaml`
-- Run metadata: `data/results/amd-cpu/cpu/einsum/20261230_175201/run.yaml`
-- Timestamp: `2026-12-30T17:52:01.364930+00:00`
+- Run metadata: `data/results/amd-cpu/cpu/einsum/20261231_175207/run.yaml`
+- Timestamp: `2026-12-31T17:52:07.405492+00:00`
 
 Latest run: `./scripts/run_all.sh 1`.
 
-This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/einsum/20261230_175201`.
+This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/einsum/20261231_175207`.
 
 - tenferro-rs commit: `99666418ed3522d8b4369101ccf3826fdb006a39`
 
 ### CPU Information
 
-- Model: `Intel(R) Xeon(R) 6975P-C`
-- Vendor: `GenuineIntel`
+- Model: `AMD EPYC 7763 64-Core Processor`
+- Vendor: `AuthenticAMD`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -34,7 +34,7 @@ This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/eins
 - NUMA nodes: `1`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-7.0.0-1021-aws-x86_64-with-glibc2.39`
+- Python platform: `Linux-7.0.0-1024-azure-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3`
 - Container: `devcontainer`
 
@@ -64,7 +64,7 @@ This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/eins
 - JAX: dot backend `xla_cpu`, version `0.10.1`, jaxlib `0.10.1`, default backend `cpu`, LAPACK provider `none_detected`
 
 
-- CSV: `data/results/amd-cpu/cpu/einsum/20261230_175201/cpu_ops_t1_20261230_175201.csv`
+- CSV: `data/results/amd-cpu/cpu/einsum/20261231_175207/cpu_ops_t1_20261231_175207.csv`
 
 ### CPU Benchmark Items
 
@@ -74,229 +74,196 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 
 | suite | benchmark | dtype | threads | shape | tenferro-rs direct API (ms) | tenferro-rs eager mode (ms) | tenferro-rs trace mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU) (ms) | Julia (Base/LinearAlgebra) (ms) | Julia (Strided.jl) (ms) |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| batched | `batched_eigh` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.009 ± 0.000 | 0.009 ± 0.000 | 0.011 ± 0.000 | 0.013 ± 0.000 | - | - |
-| batched | `batched_eigh` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.026 ± 0.000 | 0.025 ± 0.001 | 0.028 ± 0.000 | 0.024 ± 0.000 | - | - |
-| batched | `batched_eigh` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.025 ± 0.000 | 0.024 ± 0.000 | 0.028 ± 0.000 | 0.029 ± 0.000 | - | - |
-| batched | `batched_eigh` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.091 ± 0.001 | 0.090 ± 0.001 | 0.093 ± 0.001 | 0.092 ± 0.002 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.001 ± 0.000 | 0.002 ± 0.000 | 0.009 ± 0.000 | 0.098 ± 0.001 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.001 ± 0.000 | 0.002 ± 0.000 | 0.011 ± 0.000 | 0.104 ± 0.001 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `4x4xbatch1024 (native batch layout)` | - | 0.016 ± 0.001 | 0.013 ± 0.001 | 0.117 ± 0.007 | 0.118 ± 0.004 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.002 ± 0.000 | 0.002 ± 0.000 | 0.011 ± 0.000 | 0.105 ± 0.003 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.002 ± 0.000 | 0.003 ± 0.000 | 0.017 ± 0.000 | 0.106 ± 0.001 | - | - |
-| batched | `batched_qr` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.007 ± 0.000 | 0.006 ± 0.000 | 0.007 ± 0.000 | 0.011 ± 0.000 | - | - |
-| batched | `batched_qr` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.016 ± 0.000 | 0.016 ± 0.000 | 0.015 ± 0.000 | 0.020 ± 0.000 | - | - |
-| batched | `batched_qr` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.011 ± 0.000 | 0.010 ± 0.000 | 0.013 ± 0.000 | 0.018 ± 0.001 | - | - |
-| batched | `batched_qr` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.033 ± 0.000 | 0.033 ± 0.000 | 0.038 ± 0.001 | 0.043 ± 0.001 | - | - |
-| batched | `batched_solve` | f64 | 1 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.006 ± 0.000 | 0.005 ± 0.000 | 0.011 ± 0.000 | 0.011 ± 0.000 | - | - |
-| batched | `batched_solve` | f64 | 1 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.012 ± 0.000 | 0.010 ± 0.000 | 0.015 ± 0.000 | 0.018 ± 0.000 | - | - |
-| batched | `batched_solve` | f64 | 1 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.007 ± 0.000 | 0.006 ± 0.000 | 0.012 ± 0.000 | 0.014 ± 0.000 | - | - |
-| batched | `batched_solve` | f64 | 1 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.016 ± 0.000 | 0.014 ± 0.000 | 0.016 ± 0.000 | 0.026 ± 0.001 | - | - |
-| batched | `batched_svd` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.014 ± 0.000 | 0.014 ± 0.000 | 0.019 ± 0.000 | 0.022 ± 0.001 | - | - |
-| batched | `batched_svd` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.044 ± 0.000 | 0.043 ± 0.000 | 0.056 ± 0.000 | 0.062 ± 0.001 | - | - |
-| batched | `batched_svd` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.037 ± 0.000 | 0.036 ± 0.000 | 0.054 ± 0.000 | 0.052 ± 0.001 | - | - |
-| batched | `batched_svd` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.134 ± 0.001 | 0.134 ± 0.001 | 0.193 ± 0.001 | 0.180 ± 0.003 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.016 ± 0.000 | 0.006 ± 0.000 | 0.063 ± 0.001 | 0.010 ± 0.001 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.015 ± 0.000 | 0.007 ± 0.000 | 0.068 ± 0.001 | 0.019 ± 0.001 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.015 ± 0.003 | 0.007 ± 0.000 | 0.068 ± 0.000 | 0.019 ± 0.001 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.017 ± 0.000 | 0.009 ± 0.000 | 0.089 ± 0.001 | 0.028 ± 0.001 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.026 ± 0.001 | 0.030 ± 0.000 | 0.051 ± 0.001 | 0.019 ± 0.000 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.037 ± 0.006 | 0.053 ± 0.000 | 0.058 ± 0.001 | 0.035 ± 0.000 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.027 ± 0.007 | 0.034 ± 0.000 | 0.053 ± 0.000 | 0.019 ± 0.001 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.043 ± 0.001 | 0.068 ± 0.001 | 0.065 ± 0.000 | 0.048 ± 0.001 | - | - |
-| large | `eigh` | f64 | 1 | `64x64` | - | 0.190 ± 0.002 | 0.173 ± 0.001 | 0.188 ± 0.000 | 0.258 ± 0.002 | - | - |
-| large | `grad_sum_eigh_jvp` | f64 | 1 | `256x256` | - | 3.529 ± 0.019 | 5.335 ± 0.203 | 4.903 ± 0.075 | 6.008 ± 0.125 | - | - |
-| large | `grad_sum_eigh_jvp` | f64 | 1 | `512x512` | - | 19.823 ± 0.432 | 29.723 ± 0.306 | 29.250 ± 0.265 | 39.140 ± 0.406 | - | - |
-| large | `grad_sum_eigh_vjp` | f64 | 1 | `256x256` | - | 3.446 ± 0.034 | 5.254 ± 0.066 | 4.084 ± 0.016 | 5.978 ± 0.084 | - | - |
-| large | `grad_sum_eigh_vjp` | f64 | 1 | `512x512` | - | 19.695 ± 0.120 | 29.742 ± 0.160 | 22.919 ± 0.167 | 38.597 ± 0.230 | - | - |
-| large | `grad_sum_lu_jvp` | f64 | 1 | `256x256` | - | 5.107 ± 0.027 | 2.939 ± 0.025 | 4.178 ± 0.020 | 4.198 ± 0.049 | - | - |
-| large | `grad_sum_lu_jvp` | f64 | 1 | `512x512` | - | 38.476 ± 0.331 | 19.471 ± 0.054 | 36.253 ± 0.563 | 29.017 ± 0.315 | - | - |
-| large | `grad_sum_lu_vjp` | f64 | 1 | `256x256` | - | 5.087 ± 0.035 | 3.006 ± 0.027 | 2.465 ± 0.011 | 4.091 ± 0.058 | - | - |
-| large | `grad_sum_lu_vjp` | f64 | 1 | `512x512` | - | 38.684 ± 0.408 | 23.526 ± 0.423 | 19.791 ± 0.306 | 30.670 ± 0.344 | - | - |
-| large | `grad_sum_matmul` | f64 | 1 | `64x64` | - | 0.011 ± 0.000 | 0.010 ± 0.000 | 0.019 ± 0.000 | 0.032 ± 0.001 | - | - |
-| large | `grad_sum_matmul_backward` | f64 | 1 | `64x64` | - | 0.039 ± 0.003 | 0.027 ± 0.000 | 0.065 ± 0.001 | 0.075 ± 0.000 | - | - |
-| large | `grad_sum_qr_jvp` | f64 | 1 | `256x256` | - | 6.052 ± 0.066 | 4.113 ± 0.045 | 3.431 ± 0.066 | 5.413 ± 0.152 | - | - |
-| large | `grad_sum_qr_jvp` | f64 | 1 | `512x512` | - | 55.424 ± 1.101 | 32.258 ± 0.584 | 23.796 ± 0.376 | 34.056 ± 0.616 | - | - |
-| large | `grad_sum_qr_vjp` | f64 | 1 | `256x256` | - | 5.949 ± 0.059 | 4.090 ± 0.017 | 3.359 ± 0.062 | 5.358 ± 0.122 | - | - |
-| large | `grad_sum_qr_vjp` | f64 | 1 | `512x512` | - | 54.285 ± 1.006 | 31.303 ± 0.149 | 23.637 ± 0.153 | 39.425 ± 0.414 | - | - |
-| large | `grad_sum_solve_backward` | f64 | 1 | `64x64,rhs=1` | - | 0.131 ± 0.022 | 0.070 ± 0.001 | 0.082 ± 0.001 | 0.047 ± 0.001 | - | - |
-| large | `grad_sum_solve_jvp` | f64 | 1 | `256x256,rhs=1` | - | 0.403 ± 0.002 | 0.636 ± 0.014 | 0.724 ± 0.023 | 0.540 ± 0.011 | - | - |
-| large | `grad_sum_solve_jvp` | f64 | 1 | `512x512,rhs=1` | - | 1.906 ± 0.017 | 3.711 ± 0.027 | 2.970 ± 0.135 | 3.267 ± 0.093 | - | - |
-| large | `grad_sum_solve_vjp` | f64 | 1 | `256x256,rhs=1` | - | 0.415 ± 0.006 | 0.649 ± 0.006 | 1.099 ± 0.032 | 0.563 ± 0.010 | - | - |
-| large | `grad_sum_solve_vjp` | f64 | 1 | `512x512,rhs=1` | - | 1.869 ± 0.072 | 3.643 ± 0.092 | 4.534 ± 0.116 | 3.079 ± 0.085 | - | - |
-| large | `grad_sum_svd_s_backward` | f64 | 1 | `64x64` | - | 0.447 ± 0.023 | 0.578 ± 0.003 | 0.444 ± 0.007 | 0.441 ± 0.005 | - | - |
-| large | `grad_sum_svd_s_jvp` | f64 | 1 | `256x256` | - | 8.918 ± 0.085 | 13.165 ± 0.015 | 8.908 ± 0.311 | 10.080 ± 0.115 | - | - |
-| large | `grad_sum_svd_s_jvp` | f64 | 1 | `512x512` | - | 65.230 ± 0.655 | 87.508 ± 1.257 | 61.398 ± 1.741 | 68.453 ± 0.433 | - | - |
-| large | `grad_sum_svd_s_vjp` | f64 | 1 | `256x256` | - | 8.789 ± 0.066 | 13.063 ± 0.048 | 7.186 ± 0.080 | 11.332 ± 0.078 | - | - |
-| large | `grad_sum_svd_s_vjp` | f64 | 1 | `512x512` | - | 58.803 ± 0.486 | 84.534 ± 0.301 | 45.303 ± 0.142 | 72.177 ± 1.141 | - | - |
-| large | `matmul` | f64 | 1 | `128x128` | - | 0.052 ± 0.003 | 0.047 ± 0.001 | 0.098 ± 0.001 | 0.168 ± 0.006 | - | - |
-| large | `matmul` | f64 | 1 | `256x256` | - | 0.370 ± 0.008 | 0.358 ± 0.006 | 0.526 ± 0.004 | 1.166 ± 0.018 | - | - |
-| large | `matmul_rect` | f64 | 1 | `256x1024 * 1024x256` | - | 1.520 ± 0.055 | 1.479 ± 0.040 | 1.789 ± 0.179 | 3.937 ± 0.346 | - | - |
-| large | `qr` | f64 | 1 | `64x64` | - | 0.054 ± 0.002 | 0.052 ± 0.001 | 0.055 ± 0.001 | 0.076 ± 0.003 | - | - |
-| large | `solve` | f64 | 1 | `64x64,rhs=1` | - | 0.032 ± 0.001 | 0.017 ± 0.001 | 0.034 ± 0.000 | 0.035 ± 0.001 | - | - |
-| large | `solve` | f64 | 1 | `64x64,rhs=16` | - | 0.027 ± 0.000 | 0.019 ± 0.001 | 0.037 ± 0.001 | 0.054 ± 0.006 | - | - |
-| large | `solve` | f64 | 1 | `64x64,rhs=64` | - | 0.043 ± 0.000 | 0.030 ± 0.000 | 0.054 ± 0.007 | 0.129 ± 0.016 | - | - |
-| large | `svd` | f64 | 1 | `64x64` | - | 0.385 ± 0.002 | 0.367 ± 0.001 | 0.363 ± 0.003 | 0.414 ± 0.008 | - | - |
-| small | `eigh` | f64 | 1 | `2x2` | - | 0.055 ± 0.000 | 0.003 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.001 | - | - |
-| small | `eigh` | f64 | 1 | `4x4` | - | 0.052 ± 0.001 | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.010 ± 0.000 | - | - |
-| small | `eigh` | f64 | 1 | `8x8` | - | 0.042 ± 0.000 | 0.007 ± 0.000 | 0.009 ± 0.000 | 0.013 ± 0.000 | - | - |
-| small | `einsum_ij_jk_ik` | f64 | 1 | `2x2` | - | 0.026 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.000 | 0.095 ± 0.002 | - | - |
-| small | `einsum_ij_jk_ik` | f64 | 1 | `4x4` | - | 0.013 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.000 | 0.097 ± 0.001 | - | - |
-| small | `einsum_ij_jk_ik` | f64 | 1 | `8x8` | - | 0.013 ± 0.000 | 0.005 ± 0.000 | 0.009 ± 0.000 | 0.101 ± 0.002 | - | - |
-| small | `grad_sum_eigh_jvp` | f64 | 1 | `2x2` | - | 0.356 ± 0.004 | 0.018 ± 0.000 | 0.085 ± 0.002 | 0.008 ± 0.000 | - | - |
-| small | `grad_sum_eigh_jvp` | f64 | 1 | `4x4` | - | 0.192 ± 0.002 | 0.020 ± 0.000 | 0.086 ± 0.002 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_eigh_jvp` | f64 | 1 | `8x8` | - | 0.171 ± 0.001 | 0.025 ± 0.001 | 0.091 ± 0.001 | 0.015 ± 0.001 | - | - |
-| small | `grad_sum_eigh_vjp` | f64 | 1 | `2x2` | - | 0.349 ± 0.002 | 0.016 ± 0.000 | 0.079 ± 0.001 | 0.008 ± 0.000 | - | - |
-| small | `grad_sum_eigh_vjp` | f64 | 1 | `4x4` | - | 0.190 ± 0.001 | 0.019 ± 0.000 | 0.080 ± 0.001 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_eigh_vjp` | f64 | 1 | `8x8` | - | 0.167 ± 0.002 | 0.024 ± 0.000 | 0.083 ± 0.001 | 0.016 ± 0.000 | - | - |
-| small | `grad_sum_lu_jvp` | f64 | 1 | `2x2` | - | 1.214 ± 0.007 | 0.021 ± 0.000 | 0.131 ± 0.004 | 0.009 ± 0.001 | - | - |
-| small | `grad_sum_lu_jvp` | f64 | 1 | `4x4` | - | 0.557 ± 0.004 | 0.022 ± 0.000 | 0.129 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_lu_jvp` | f64 | 1 | `8x8` | - | 0.582 ± 0.006 | 0.023 ± 0.000 | 0.131 ± 0.001 | 0.018 ± 0.000 | - | - |
-| small | `grad_sum_lu_vjp` | f64 | 1 | `2x2` | - | 1.183 ± 0.009 | 0.020 ± 0.000 | 0.111 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_lu_vjp` | f64 | 1 | `4x4` | - | 0.521 ± 0.004 | 0.020 ± 0.000 | 0.110 ± 0.002 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_lu_vjp` | f64 | 1 | `8x8` | - | 0.536 ± 0.009 | 0.022 ± 0.000 | 0.111 ± 0.001 | 0.017 ± 0.000 | - | - |
-| small | `grad_sum_matmul_backward` | f64 | 1 | `2x2` | - | 0.154 ± 0.005 | 0.006 ± 0.000 | 0.027 ± 0.001 | 0.010 ± 0.001 | - | - |
-| small | `grad_sum_matmul_backward` | f64 | 1 | `4x4` | - | 0.067 ± 0.001 | 0.006 ± 0.000 | 0.029 ± 0.001 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_matmul_backward` | f64 | 1 | `8x8` | - | 0.067 ± 0.001 | 0.007 ± 0.000 | 0.028 ± 0.000 | 0.018 ± 0.000 | - | - |
-| small | `grad_sum_qr_jvp` | f64 | 1 | `2x2` | - | 1.221 ± 0.007 | 0.027 ± 0.000 | 0.098 ± 0.003 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_qr_jvp` | f64 | 1 | `4x4` | - | 0.587 ± 0.004 | 0.028 ± 0.000 | 0.095 ± 0.002 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_qr_jvp` | f64 | 1 | `8x8` | - | 0.586 ± 0.004 | 0.031 ± 0.000 | 0.098 ± 0.002 | 0.017 ± 0.001 | - | - |
-| small | `grad_sum_qr_vjp` | f64 | 1 | `2x2` | - | 1.217 ± 0.009 | 0.028 ± 0.000 | 0.104 ± 0.001 | 0.008 ± 0.000 | - | - |
-| small | `grad_sum_qr_vjp` | f64 | 1 | `4x4` | - | 0.562 ± 0.004 | 0.028 ± 0.000 | 0.104 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_qr_vjp` | f64 | 1 | `8x8` | - | 0.552 ± 0.006 | 0.031 ± 0.001 | 0.105 ± 0.001 | 0.015 ± 0.001 | - | - |
-| small | `grad_sum_solve_backward` | f64 | 1 | `2x2,rhs=1` | - | 0.287 ± 0.011 | 0.021 ± 0.000 | 0.042 ± 0.001 | 0.012 ± 0.000 | - | - |
-| small | `grad_sum_solve_backward` | f64 | 1 | `4x4,rhs=1` | - | 0.234 ± 0.012 | 0.020 ± 0.000 | 0.045 ± 0.001 | 0.013 ± 0.000 | - | - |
-| small | `grad_sum_solve_backward` | f64 | 1 | `8x8,rhs=1` | - | 0.211 ± 0.015 | 0.022 ± 0.000 | 0.045 ± 0.000 | 0.013 ± 0.000 | - | - |
-| small | `grad_sum_solve_jvp` | f64 | 1 | `2x2,rhs=1` | - | 0.246 ± 0.001 | 0.015 ± 0.000 | 0.209 ± 0.003 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_jvp` | f64 | 1 | `4x4,rhs=1` | - | 0.222 ± 0.001 | 0.015 ± 0.000 | 0.208 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_jvp` | f64 | 1 | `8x8,rhs=1` | - | 0.190 ± 0.001 | 0.016 ± 0.000 | 0.209 ± 0.003 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_vjp` | f64 | 1 | `2x2,rhs=1` | - | 0.282 ± 0.001 | 0.014 ± 0.000 | 0.101 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_vjp` | f64 | 1 | `4x4,rhs=1` | - | 0.238 ± 0.001 | 0.014 ± 0.000 | 0.100 ± 0.014 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_solve_vjp` | f64 | 1 | `8x8,rhs=1` | - | 0.205 ± 0.001 | 0.015 ± 0.000 | 0.101 ± 0.001 | 0.010 ± 0.002 | - | - |
-| small | `grad_sum_svd_s_backward` | f64 | 1 | `2x2` | - | 0.271 ± 0.011 | 0.012 ± 0.000 | 0.034 ± 0.000 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_backward` | f64 | 1 | `4x4` | - | 0.157 ± 0.010 | 0.015 ± 0.000 | 0.038 ± 0.001 | 0.011 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_backward` | f64 | 1 | `8x8` | - | 0.135 ± 0.007 | 0.023 ± 0.000 | 0.045 ± 0.001 | 0.017 ± 0.001 | - | - |
-| small | `grad_sum_svd_s_jvp` | f64 | 1 | `2x2` | - | 0.237 ± 0.000 | 0.013 ± 0.000 | 0.121 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_jvp` | f64 | 1 | `4x4` | - | 0.146 ± 0.002 | 0.016 ± 0.000 | 0.126 ± 0.002 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_jvp` | f64 | 1 | `8x8` | - | 0.125 ± 0.001 | 0.024 ± 0.000 | 0.135 ± 0.003 | 0.016 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_vjp` | f64 | 1 | `2x2` | - | 0.226 ± 0.000 | 0.012 ± 0.000 | 0.085 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_vjp` | f64 | 1 | `4x4` | - | 0.114 ± 0.000 | 0.015 ± 0.000 | 0.087 ± 0.001 | 0.011 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_vjp` | f64 | 1 | `8x8` | - | 0.106 ± 0.000 | 0.023 ± 0.000 | 0.095 ± 0.001 | 0.015 ± 0.001 | - | - |
-| small | `matmul` | f64 | 1 | `2x2` | - | 0.014 ± 0.000 | 0.002 ± 0.000 | 0.001 ± 0.000 | 0.007 ± 0.000 | - | - |
-| small | `matmul` | f64 | 1 | `32x32` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.004 ± 0.000 | 0.012 ± 0.001 | - | - |
-| small | `matmul` | f64 | 1 | `4x4` | - | 0.013 ± 0.000 | 0.002 ± 0.000 | 0.002 ± 0.000 | 0.007 ± 0.000 | - | - |
-| small | `matmul` | f64 | 1 | `64x64` | - | 0.009 ± 0.001 | 0.008 ± 0.000 | 0.023 ± 0.000 | 0.035 ± 0.002 | - | - |
-| small | `matmul` | f64 | 1 | `8x8` | - | 0.008 ± 0.000 | 0.002 ± 0.000 | 0.002 ± 0.000 | 0.010 ± 0.000 | - | - |
-| small | `qr` | f64 | 1 | `2x2` | - | 0.055 ± 0.000 | 0.003 ± 0.000 | 0.004 ± 0.001 | 0.008 ± 0.001 | - | - |
-| small | `qr` | f64 | 1 | `4x4` | - | 0.027 ± 0.000 | 0.003 ± 0.000 | 0.004 ± 0.000 | 0.009 ± 0.001 | - | - |
-| small | `qr` | f64 | 1 | `8x8` | - | 0.028 ± 0.000 | 0.004 ± 0.000 | 0.005 ± 0.000 | 0.010 ± 0.000 | - | - |
-| small | `solve` | f64 | 1 | `2x2,rhs=1` | - | 0.030 ± 0.000 | 0.003 ± 0.000 | 0.009 ± 0.000 | 0.008 ± 0.000 | - | - |
-| small | `solve` | f64 | 1 | `2x2,rhs=4` | - | 0.016 ± 0.000 | 0.003 ± 0.000 | 0.009 ± 0.000 | 0.008 ± 0.000 | - | - |
-| small | `solve` | f64 | 1 | `4x4,rhs=1` | - | 0.052 ± 0.000 | 0.003 ± 0.000 | 0.009 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `solve` | f64 | 1 | `4x4,rhs=4` | - | 0.016 ± 0.000 | 0.003 ± 0.000 | 0.010 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `solve` | f64 | 1 | `8x8,rhs=1` | - | 0.026 ± 0.000 | 0.004 ± 0.000 | 0.010 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `solve` | f64 | 1 | `8x8,rhs=4` | - | 0.026 ± 0.000 | 0.004 ± 0.000 | 0.011 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `svd` | f64 | 1 | `2x2` | - | 0.082 ± 0.001 | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.010 ± 0.001 | - | - |
-| small | `svd` | f64 | 1 | `4x4` | - | 0.065 ± 0.001 | 0.006 ± 0.000 | 0.009 ± 0.000 | 0.012 ± 0.000 | - | - |
-| small | `svd` | f64 | 1 | `8x8` | - | 0.056 ± 0.000 | 0.010 ± 0.000 | 0.014 ± 0.000 | 0.017 ± 0.001 | - | - |
+| batched | `batched_eigh` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.013 ± 0.000 | 0.013 ± 0.000 | 0.017 ± 0.000 | 0.019 ± 0.002 | - | - |
+| batched | `batched_eigh` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.039 ± 0.000 | 0.039 ± 0.000 | 0.042 ± 0.000 | 0.032 ± 0.001 | - | - |
+| batched | `batched_eigh` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.036 ± 0.000 | 0.035 ± 0.000 | 0.041 ± 0.001 | 0.045 ± 0.001 | - | - |
+| batched | `batched_eigh` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.129 ± 0.000 | 0.130 ± 0.002 | 0.136 ± 0.001 | 0.148 ± 0.002 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.002 ± 0.000 | 0.003 ± 0.000 | 0.015 ± 0.000 | 0.183 ± 0.007 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.017 ± 0.001 | 0.184 ± 0.003 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `4x4xbatch1024 (native batch layout)` | - | 0.019 ± 0.000 | 0.017 ± 0.001 | 0.178 ± 0.002 | 0.202 ± 0.007 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.018 ± 0.001 | 0.184 ± 0.002 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.003 ± 0.000 | 0.004 ± 0.000 | 0.026 ± 0.000 | 0.188 ± 0.005 | - | - |
+| batched | `batched_qr` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.009 ± 0.000 | 0.009 ± 0.000 | 0.010 ± 0.000 | 0.017 ± 0.001 | - | - |
+| batched | `batched_qr` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.023 ± 0.000 | 0.022 ± 0.000 | 0.021 ± 0.000 | 0.032 ± 0.001 | - | - |
+| batched | `batched_qr` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.015 ± 0.000 | 0.015 ± 0.003 | 0.015 ± 0.000 | 0.027 ± 0.000 | - | - |
+| batched | `batched_qr` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.045 ± 0.000 | 0.045 ± 0.000 | 0.040 ± 0.000 | 0.081 ± 0.001 | - | - |
+| batched | `batched_solve` | f64 | 1 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.009 ± 0.001 | 0.008 ± 0.000 | 0.021 ± 0.001 | 0.016 ± 0.000 | - | - |
+| batched | `batched_solve` | f64 | 1 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.018 ± 0.000 | 0.015 ± 0.000 | 0.025 ± 0.000 | 0.023 ± 0.016 | - | - |
+| batched | `batched_solve` | f64 | 1 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.011 ± 0.000 | 0.010 ± 0.000 | 0.022 ± 0.001 | 0.019 ± 0.001 | - | - |
+| batched | `batched_solve` | f64 | 1 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.025 ± 0.000 | 0.023 ± 0.000 | 0.028 ± 0.000 | 0.030 ± 0.001 | - | - |
+| batched | `batched_svd` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.023 ± 0.000 | 0.022 ± 0.000 | 0.030 ± 0.001 | 0.039 ± 0.001 | - | - |
+| batched | `batched_svd` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.071 ± 0.000 | 0.070 ± 0.000 | 0.083 ± 0.001 | 0.098 ± 0.001 | - | - |
+| batched | `batched_svd` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.052 ± 0.001 | 0.051 ± 0.000 | 0.077 ± 0.003 | 0.077 ± 0.002 | - | - |
+| batched | `batched_svd` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.189 ± 0.000 | 0.189 ± 0.001 | 0.266 ± 0.003 | 0.255 ± 0.001 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `2x2xbatch16 (native batch layout)` | - | 0.032 ± 0.001 | 0.010 ± 0.000 | 0.151 ± 0.003 | 0.013 ± 0.001 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `2x2xbatch64 (native batch layout)` | - | 0.035 ± 0.001 | 0.011 ± 0.000 | 0.155 ± 0.003 | 0.017 ± 0.001 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `4x4xbatch16 (native batch layout)` | - | 0.034 ± 0.000 | 0.011 ± 0.000 | 0.153 ± 0.003 | 0.017 ± 0.002 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 1 | `4x4xbatch64 (native batch layout)` | - | 0.037 ± 0.001 | 0.014 ± 0.001 | 0.188 ± 0.015 | 0.035 ± 0.001 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.072 ± 0.014 | 0.056 ± 0.001 | 0.140 ± 0.003 | 0.025 ± 0.001 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.087 ± 0.000 | 0.094 ± 0.002 | 0.151 ± 0.002 | 0.062 ± 0.021 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.074 ± 0.008 | 0.063 ± 0.000 | 0.141 ± 0.005 | 0.025 ± 0.001 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 1 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.097 ± 0.001 | 0.120 ± 0.005 | 0.160 ± 0.007 | 0.056 ± 0.000 | - | - |
+| large | `eigh` | f64 | 1 | `64x64` | - | 0.230 ± 0.004 | 0.227 ± 0.000 | 0.324 ± 0.010 | 0.404 ± 0.008 | - | - |
+| large | `grad_sum_eigh_jvp` | f64 | 1 | `256x256` | - | 5.317 ± 0.036 | 8.065 ± 0.060 | 10.786 ± 0.208 | 9.011 ± 0.171 | - | - |
+| large | `grad_sum_eigh_jvp` | f64 | 1 | `512x512` | - | 35.090 ± 0.525 | 49.719 ± 0.435 | 66.567 ± 0.688 | 58.365 ± 0.620 | - | - |
+| large | `grad_sum_eigh_vjp` | f64 | 1 | `256x256` | - | 5.353 ± 0.053 | 8.102 ± 0.029 | 8.905 ± 0.090 | 9.090 ± 0.162 | - | - |
+| large | `grad_sum_eigh_vjp` | f64 | 1 | `512x512` | - | 35.268 ± 0.206 | 49.720 ± 0.514 | 52.742 ± 0.617 | 57.698 ± 0.344 | - | - |
+| large | `grad_sum_lu_jvp` | f64 | 1 | `256x256` | - | 8.585 ± 0.146 | 4.832 ± 0.083 | 13.431 ± 0.387 | 4.385 ± 0.073 | - | - |
+| large | `grad_sum_lu_jvp` | f64 | 1 | `512x512` | - | 68.579 ± 0.640 | 34.954 ± 0.349 | 81.796 ± 0.396 | 32.106 ± 0.632 | - | - |
+| large | `grad_sum_lu_vjp` | f64 | 1 | `256x256` | - | 8.596 ± 0.143 | 5.126 ± 0.136 | 5.730 ± 0.269 | 4.381 ± 0.095 | - | - |
+| large | `grad_sum_lu_vjp` | f64 | 1 | `512x512` | - | 68.537 ± 0.663 | 39.091 ± 1.015 | 43.119 ± 1.128 | 32.916 ± 0.457 | - | - |
+| large | `grad_sum_matmul` | f64 | 1 | `64x64` | - | 0.022 ± 0.001 | 0.018 ± 0.000 | 0.034 ± 0.000 | 0.035 ± 0.002 | - | - |
+| large | `grad_sum_matmul_backward` | f64 | 1 | `64x64` | - | 0.089 ± 0.001 | 0.053 ± 0.001 | 0.161 ± 0.009 | 0.082 ± 0.002 | - | - |
+| large | `grad_sum_qr_jvp` | f64 | 1 | `256x256` | - | 10.983 ± 0.141 | 7.444 ± 0.079 | 7.476 ± 0.289 | 7.113 ± 0.051 | - | - |
+| large | `grad_sum_qr_jvp` | f64 | 1 | `512x512` | - | 91.452 ± 1.162 | 51.936 ± 1.300 | 52.701 ± 0.144 | 48.368 ± 2.848 | - | - |
+| large | `grad_sum_qr_vjp` | f64 | 1 | `256x256` | - | 10.829 ± 0.301 | 7.308 ± 0.076 | 7.828 ± 0.651 | 7.385 ± 0.120 | - | - |
+| large | `grad_sum_qr_vjp` | f64 | 1 | `512x512` | - | 89.950 ± 1.788 | 50.682 ± 0.412 | 52.855 ± 0.750 | 50.868 ± 0.530 | - | - |
+| large | `grad_sum_solve_backward` | f64 | 1 | `64x64,rhs=1` | - | 0.102 ± 0.003 | 0.119 ± 0.001 | 0.188 ± 0.006 | 0.060 ± 0.001 | - | - |
+| large | `grad_sum_solve_jvp` | f64 | 1 | `256x256,rhs=1` | - | 0.616 ± 0.036 | 1.023 ± 0.014 | 1.269 ± 0.024 | 0.690 ± 0.042 | - | - |
+| large | `grad_sum_solve_jvp` | f64 | 1 | `512x512,rhs=1` | - | 3.217 ± 0.035 | 6.239 ± 0.037 | 5.636 ± 0.226 | 4.249 ± 0.112 | - | - |
+| large | `grad_sum_solve_vjp` | f64 | 1 | `256x256,rhs=1` | - | 0.607 ± 0.008 | 1.015 ± 0.017 | 1.795 ± 0.056 | 0.700 ± 0.012 | - | - |
+| large | `grad_sum_solve_vjp` | f64 | 1 | `512x512,rhs=1` | - | 3.216 ± 0.043 | 6.115 ± 0.087 | 9.820 ± 0.233 | 4.113 ± 0.042 | - | - |
+| large | `grad_sum_svd_s_backward` | f64 | 1 | `64x64` | - | 0.606 ± 0.019 | 0.789 ± 0.172 | 0.783 ± 0.032 | 0.658 ± 0.030 | - | - |
+| large | `grad_sum_svd_s_jvp` | f64 | 1 | `256x256` | - | 12.734 ± 0.165 | 18.467 ± 0.574 | 19.560 ± 0.769 | 15.745 ± 0.396 | - | - |
+| large | `grad_sum_svd_s_jvp` | f64 | 1 | `512x512` | - | 89.943 ± 1.579 | 117.609 ± 0.524 | 137.816 ± 0.984 | 108.709 ± 4.603 | - | - |
+| large | `grad_sum_svd_s_vjp` | f64 | 1 | `256x256` | - | 12.460 ± 0.027 | 18.245 ± 0.319 | 16.720 ± 0.333 | 15.956 ± 0.198 | - | - |
+| large | `grad_sum_svd_s_vjp` | f64 | 1 | `512x512` | - | 86.036 ± 0.633 | 114.689 ± 0.550 | 109.456 ± 0.659 | 114.014 ± 0.399 | - | - |
+| large | `matmul` | f64 | 1 | `128x128` | - | 0.121 ± 0.045 | 0.097 ± 0.001 | 0.204 ± 0.003 | 0.203 ± 0.004 | - | - |
+| large | `matmul` | f64 | 1 | `256x256` | - | 0.735 ± 0.016 | 0.724 ± 0.010 | 1.088 ± 0.016 | 1.524 ± 0.061 | - | - |
+| large | `matmul_rect` | f64 | 1 | `256x1024 * 1024x256` | - | 3.055 ± 0.053 | 3.164 ± 0.070 | 3.734 ± 0.188 | 4.559 ± 0.179 | - | - |
+| large | `qr` | f64 | 1 | `64x64` | - | 0.069 ± 0.001 | 0.066 ± 0.000 | 0.116 ± 0.001 | 0.113 ± 0.003 | - | - |
+| large | `solve` | f64 | 1 | `64x64,rhs=1` | - | 0.030 ± 0.001 | 0.026 ± 0.000 | 0.052 ± 0.002 | 0.049 ± 0.001 | - | - |
+| large | `solve` | f64 | 1 | `64x64,rhs=16` | - | 0.037 ± 0.004 | 0.031 ± 0.002 | 0.068 ± 0.004 | 0.076 ± 0.005 | - | - |
+| large | `solve` | f64 | 1 | `64x64,rhs=64` | - | 0.067 ± 0.001 | 0.048 ± 0.001 | 0.121 ± 0.003 | 0.171 ± 0.013 | - | - |
+| large | `svd` | f64 | 1 | `64x64` | - | 0.490 ± 0.005 | 0.504 ± 0.003 | 0.636 ± 0.005 | 0.599 ± 0.008 | - | - |
+| small | `eigh` | f64 | 1 | `2x2` | - | 0.008 ± 0.000 | 0.004 ± 0.000 | 0.008 ± 0.000 | 0.012 ± 0.001 | - | - |
+| small | `eigh` | f64 | 1 | `4x4` | - | 0.015 ± 0.000 | 0.006 ± 0.000 | 0.010 ± 0.000 | 0.015 ± 0.001 | - | - |
+| small | `eigh` | f64 | 1 | `8x8` | - | 0.017 ± 0.001 | 0.010 ± 0.000 | 0.014 ± 0.001 | 0.020 ± 0.001 | - | - |
+| small | `einsum_ij_jk_ik` | f64 | 1 | `2x2` | - | 0.004 ± 0.000 | 0.008 ± 0.000 | 0.014 ± 0.000 | 0.169 ± 0.006 | - | - |
+| small | `einsum_ij_jk_ik` | f64 | 1 | `4x4` | - | 0.004 ± 0.000 | 0.008 ± 0.000 | 0.013 ± 0.000 | 0.168 ± 0.004 | - | - |
+| small | `einsum_ij_jk_ik` | f64 | 1 | `8x8` | - | 0.003 ± 0.000 | 0.008 ± 0.000 | 0.014 ± 0.000 | 0.185 ± 0.010 | - | - |
+| small | `grad_sum_eigh_jvp` | f64 | 1 | `2x2` | - | 0.094 ± 0.005 | 0.042 ± 0.006 | 0.194 ± 0.005 | 0.012 ± 0.001 | - | - |
+| small | `grad_sum_eigh_jvp` | f64 | 1 | `4x4` | - | 0.103 ± 0.001 | 0.047 ± 0.001 | 0.200 ± 0.003 | 0.014 ± 0.000 | - | - |
+| small | `grad_sum_eigh_jvp` | f64 | 1 | `8x8` | - | 0.097 ± 0.002 | 0.056 ± 0.001 | 0.206 ± 0.006 | 0.013 ± 0.003 | - | - |
+| small | `grad_sum_eigh_vjp` | f64 | 1 | `2x2` | - | 0.086 ± 0.001 | 0.043 ± 0.001 | 0.191 ± 0.003 | 0.012 ± 0.000 | - | - |
+| small | `grad_sum_eigh_vjp` | f64 | 1 | `4x4` | - | 0.099 ± 0.001 | 0.049 ± 0.001 | 0.198 ± 0.004 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_eigh_vjp` | f64 | 1 | `8x8` | - | 0.093 ± 0.002 | 0.058 ± 0.001 | 0.203 ± 0.010 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_lu_jvp` | f64 | 1 | `2x2` | - | 0.254 ± 0.005 | 0.039 ± 0.001 | 0.276 ± 0.009 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_lu_jvp` | f64 | 1 | `4x4` | - | 0.282 ± 0.011 | 0.040 ± 0.000 | 0.274 ± 0.002 | 0.013 ± 0.001 | - | - |
+| small | `grad_sum_lu_jvp` | f64 | 1 | `8x8` | - | 0.241 ± 0.002 | 0.044 ± 0.000 | 0.274 ± 0.003 | 0.015 ± 0.001 | - | - |
+| small | `grad_sum_lu_vjp` | f64 | 1 | `2x2` | - | 0.282 ± 0.002 | 0.037 ± 0.000 | 0.257 ± 0.003 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_lu_vjp` | f64 | 1 | `4x4` | - | 0.272 ± 0.002 | 0.038 ± 0.000 | 0.256 ± 0.006 | 0.016 ± 0.006 | - | - |
+| small | `grad_sum_lu_vjp` | f64 | 1 | `8x8` | - | 0.237 ± 0.010 | 0.044 ± 0.000 | 0.262 ± 0.015 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_matmul_backward` | f64 | 1 | `2x2` | - | 0.042 ± 0.010 | 0.010 ± 0.000 | 0.072 ± 0.001 | 0.012 ± 0.001 | - | - |
+| small | `grad_sum_matmul_backward` | f64 | 1 | `4x4` | - | 0.047 ± 0.001 | 0.010 ± 0.000 | 0.075 ± 0.001 | 0.014 ± 0.001 | - | - |
+| small | `grad_sum_matmul_backward` | f64 | 1 | `8x8` | - | 0.041 ± 0.005 | 0.011 ± 0.000 | 0.076 ± 0.003 | 0.018 ± 0.003 | - | - |
+| small | `grad_sum_qr_jvp` | f64 | 1 | `2x2` | - | 0.279 ± 0.003 | 0.061 ± 0.002 | 0.218 ± 0.006 | 0.013 ± 0.001 | - | - |
+| small | `grad_sum_qr_jvp` | f64 | 1 | `4x4` | - | 0.291 ± 0.001 | 0.064 ± 0.000 | 0.217 ± 0.005 | 0.014 ± 0.000 | - | - |
+| small | `grad_sum_qr_jvp` | f64 | 1 | `8x8` | - | 0.263 ± 0.003 | 0.073 ± 0.001 | 0.220 ± 0.006 | 0.018 ± 0.000 | - | - |
+| small | `grad_sum_qr_vjp` | f64 | 1 | `2x2` | - | 0.286 ± 0.004 | 0.068 ± 0.001 | 0.245 ± 0.004 | 0.013 ± 0.001 | - | - |
+| small | `grad_sum_qr_vjp` | f64 | 1 | `4x4` | - | 0.307 ± 0.008 | 0.071 ± 0.001 | 0.247 ± 0.007 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_qr_vjp` | f64 | 1 | `8x8` | - | 0.259 ± 0.003 | 0.079 ± 0.001 | 0.247 ± 0.002 | 0.015 ± 0.001 | - | - |
+| small | `grad_sum_solve_backward` | f64 | 1 | `2x2,rhs=1` | - | 0.080 ± 0.003 | 0.042 ± 0.001 | 0.120 ± 0.001 | 0.018 ± 0.002 | - | - |
+| small | `grad_sum_solve_backward` | f64 | 1 | `4x4,rhs=1` | - | 0.122 ± 0.029 | 0.042 ± 0.002 | 0.123 ± 0.002 | 0.018 ± 0.001 | - | - |
+| small | `grad_sum_solve_backward` | f64 | 1 | `8x8,rhs=1` | - | 0.092 ± 0.012 | 0.045 ± 0.000 | 0.124 ± 0.009 | 0.020 ± 0.002 | - | - |
+| small | `grad_sum_solve_jvp` | f64 | 1 | `2x2,rhs=1` | - | 0.055 ± 0.001 | 0.028 ± 0.000 | 0.407 ± 0.008 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_solve_jvp` | f64 | 1 | `4x4,rhs=1` | - | 0.069 ± 0.003 | 0.028 ± 0.001 | 0.408 ± 0.003 | 0.013 ± 0.001 | - | - |
+| small | `grad_sum_solve_jvp` | f64 | 1 | `8x8,rhs=1` | - | 0.064 ± 0.004 | 0.030 ± 0.000 | 0.417 ± 0.028 | 0.014 ± 0.000 | - | - |
+| small | `grad_sum_solve_vjp` | f64 | 1 | `2x2,rhs=1` | - | 0.067 ± 0.001 | 0.030 ± 0.000 | 0.243 ± 0.003 | 0.014 ± 0.000 | - | - |
+| small | `grad_sum_solve_vjp` | f64 | 1 | `4x4,rhs=1` | - | 0.081 ± 0.002 | 0.030 ± 0.000 | 0.245 ± 0.005 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_solve_vjp` | f64 | 1 | `8x8,rhs=1` | - | 0.078 ± 0.002 | 0.032 ± 0.000 | 0.247 ± 0.003 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_backward` | f64 | 1 | `2x2` | - | 0.075 ± 0.000 | 0.024 ± 0.000 | 0.109 ± 0.001 | 0.015 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_backward` | f64 | 1 | `4x4` | - | 0.098 ± 0.011 | 0.028 ± 0.000 | 0.116 ± 0.001 | 0.018 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_backward` | f64 | 1 | `8x8` | - | 0.093 ± 0.007 | 0.040 ± 0.000 | 0.128 ± 0.002 | 0.021 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_jvp` | f64 | 1 | `2x2` | - | 0.069 ± 0.001 | 0.026 ± 0.000 | 0.262 ± 0.006 | 0.014 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_jvp` | f64 | 1 | `4x4` | - | 0.080 ± 0.002 | 0.031 ± 0.000 | 0.269 ± 0.005 | 0.017 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_jvp` | f64 | 1 | `8x8` | - | 0.082 ± 0.005 | 0.041 ± 0.001 | 0.286 ± 0.010 | 0.019 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_vjp` | f64 | 1 | `2x2` | - | 0.051 ± 0.001 | 0.023 ± 0.000 | 0.213 ± 0.005 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_vjp` | f64 | 1 | `4x4` | - | 0.057 ± 0.001 | 0.029 ± 0.000 | 0.217 ± 0.006 | 0.018 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_vjp` | f64 | 1 | `8x8` | - | 0.059 ± 0.002 | 0.040 ± 0.001 | 0.232 ± 0.003 | 0.020 ± 0.001 | - | - |
+| small | `matmul` | f64 | 1 | `2x2` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.002 ± 0.001 | 0.009 ± 0.000 | - | - |
+| small | `matmul` | f64 | 1 | `32x32` | - | 0.004 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.000 | 0.018 ± 0.001 | - | - |
+| small | `matmul` | f64 | 1 | `4x4` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.002 ± 0.000 | 0.009 ± 0.000 | - | - |
+| small | `matmul` | f64 | 1 | `64x64` | - | 0.015 ± 0.000 | 0.016 ± 0.000 | 0.043 ± 0.001 | 0.050 ± 0.002 | - | - |
+| small | `matmul` | f64 | 1 | `8x8` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.013 ± 0.001 | - | - |
+| small | `qr` | f64 | 1 | `2x2` | - | 0.008 ± 0.000 | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.013 ± 0.000 | - | - |
+| small | `qr` | f64 | 1 | `4x4` | - | 0.010 ± 0.000 | 0.005 ± 0.000 | 0.006 ± 0.000 | 0.014 ± 0.001 | - | - |
+| small | `qr` | f64 | 1 | `8x8` | - | 0.008 ± 0.000 | 0.006 ± 0.000 | 0.007 ± 0.000 | 0.016 ± 0.001 | - | - |
+| small | `solve` | f64 | 1 | `2x2,rhs=1` | - | 0.007 ± 0.000 | 0.005 ± 0.000 | 0.017 ± 0.000 | 0.011 ± 0.001 | - | - |
+| small | `solve` | f64 | 1 | `2x2,rhs=4` | - | 0.006 ± 0.000 | 0.005 ± 0.000 | 0.017 ± 0.000 | 0.010 ± 0.001 | - | - |
+| small | `solve` | f64 | 1 | `4x4,rhs=1` | - | 0.013 ± 0.000 | 0.005 ± 0.000 | 0.017 ± 0.000 | 0.011 ± 0.001 | - | - |
+| small | `solve` | f64 | 1 | `4x4,rhs=4` | - | 0.009 ± 0.000 | 0.005 ± 0.000 | 0.017 ± 0.000 | 0.011 ± 0.001 | - | - |
+| small | `solve` | f64 | 1 | `8x8,rhs=1` | - | 0.010 ± 0.001 | 0.006 ± 0.000 | 0.017 ± 0.000 | 0.012 ± 0.001 | - | - |
+| small | `solve` | f64 | 1 | `8x8,rhs=4` | - | 0.008 ± 0.000 | 0.006 ± 0.000 | 0.018 ± 0.001 | 0.012 ± 0.000 | - | - |
+| small | `svd` | f64 | 1 | `2x2` | - | 0.011 ± 0.001 | 0.006 ± 0.000 | 0.012 ± 0.000 | 0.017 ± 0.002 | - | - |
+| small | `svd` | f64 | 1 | `4x4` | - | 0.021 ± 0.000 | 0.008 ± 0.000 | 0.015 ± 0.000 | 0.021 ± 0.001 | - | - |
+| small | `svd` | f64 | 1 | `8x8` | - | 0.021 ± 0.000 | 0.014 ± 0.000 | 0.024 ± 0.000 | 0.028 ± 0.001 | - | - |
 
 ### Cross-Backend Spread Audit
 
 Rows with a successful cell more than 10x faster than the slowest successful cell are flagged for operation-specific review. This cross-backend spread check is a warning, not a correctness verdict.
 
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `pytorch-cpu` is 10.8x faster than the slowest successful cell (`jax-cpu`, 0.098 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `tenferro-eager` is 76.1x faster than the slowest successful cell (`jax-cpu`, 0.098 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 51.5x faster than the slowest successful cell (`jax-cpu`, 0.098 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch64 (native batch layout)`): `tenferro-eager` is 70.0x faster than the slowest successful cell (`jax-cpu`, 0.104 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 50.6x faster than the slowest successful cell (`jax-cpu`, 0.104 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch16 (native batch layout)`): `tenferro-eager` is 65.4x faster than the slowest successful cell (`jax-cpu`, 0.105 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch16 (native batch layout)`): `tenferro-trace` is 47.6x faster than the slowest successful cell (`jax-cpu`, 0.105 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch64 (native batch layout)`): `tenferro-eager` is 45.6x faster than the slowest successful cell (`jax-cpu`, 0.106 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch64 (native batch layout)`): `tenferro-trace` is 36.8x faster than the slowest successful cell (`jax-cpu`, 0.106 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/grad_sum_batched_matmul_backward` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 10.0x faster than the slowest successful cell (`pytorch-cpu`, 0.063 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/grad_sum_batched_matmul_backward` (f64, threads=1, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 10.3x faster than the slowest successful cell (`pytorch-cpu`, 0.068 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/eigh` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 11.4x faster than the slowest successful cell (`tenferro-eager`, 0.055 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/eigh` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 18.6x faster than the slowest successful cell (`tenferro-eager`, 0.055 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/eigh` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 13.2x faster than the slowest successful cell (`tenferro-eager`, 0.052 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 11.8x faster than the slowest successful cell (`jax-cpu`, 0.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 19.5x faster than the slowest successful cell (`jax-cpu`, 0.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`4x4`): `pytorch-cpu` is 11.5x faster than the slowest successful cell (`jax-cpu`, 0.097 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 19.6x faster than the slowest successful cell (`jax-cpu`, 0.097 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`8x8`): `pytorch-cpu` is 11.5x faster than the slowest successful cell (`jax-cpu`, 0.101 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`8x8`): `tenferro-trace` is 20.1x faster than the slowest successful cell (`jax-cpu`, 0.101 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 46.3x faster than the slowest successful cell (`tenferro-eager`, 0.356 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 20.2x faster than the slowest successful cell (`tenferro-eager`, 0.356 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 21.5x faster than the slowest successful cell (`tenferro-eager`, 0.192 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 11.4x faster than the slowest successful cell (`tenferro-eager`, 0.171 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 44.2x faster than the slowest successful cell (`tenferro-eager`, 0.349 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 21.3x faster than the slowest successful cell (`tenferro-eager`, 0.349 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 19.6x faster than the slowest successful cell (`tenferro-eager`, 0.190 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 10.3x faster than the slowest successful cell (`tenferro-eager`, 0.190 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 10.4x faster than the slowest successful cell (`tenferro-eager`, 0.167 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 131.8x faster than the slowest successful cell (`tenferro-eager`, 1.214 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 56.7x faster than the slowest successful cell (`tenferro-eager`, 1.214 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 60.9x faster than the slowest successful cell (`tenferro-eager`, 0.557 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 25.8x faster than the slowest successful cell (`tenferro-eager`, 0.557 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 32.2x faster than the slowest successful cell (`tenferro-eager`, 0.582 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`8x8`): `tenferro-trace` is 24.9x faster than the slowest successful cell (`tenferro-eager`, 0.582 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 136.3x faster than the slowest successful cell (`tenferro-eager`, 1.183 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 10.7x faster than the slowest successful cell (`tenferro-eager`, 1.183 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 59.6x faster than the slowest successful cell (`tenferro-eager`, 1.183 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 53.9x faster than the slowest successful cell (`tenferro-eager`, 0.521 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 25.7x faster than the slowest successful cell (`tenferro-eager`, 0.521 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 30.7x faster than the slowest successful cell (`tenferro-eager`, 0.536 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`8x8`): `tenferro-trace` is 24.2x faster than the slowest successful cell (`tenferro-eager`, 0.536 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=1, shape=`2x2`): `jax-cpu` is 14.8x faster than the slowest successful cell (`tenferro-eager`, 0.154 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 26.0x faster than the slowest successful cell (`tenferro-eager`, 0.154 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 11.0x faster than the slowest successful cell (`tenferro-eager`, 0.067 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=1, shape=`8x8`): `tenferro-trace` is 10.3x faster than the slowest successful cell (`tenferro-eager`, 0.067 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 142.0x faster than the slowest successful cell (`tenferro-eager`, 1.221 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 12.5x faster than the slowest successful cell (`tenferro-eager`, 1.221 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 44.7x faster than the slowest successful cell (`tenferro-eager`, 1.221 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 64.5x faster than the slowest successful cell (`tenferro-eager`, 0.587 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 20.9x faster than the slowest successful cell (`tenferro-eager`, 0.587 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 34.4x faster than the slowest successful cell (`tenferro-eager`, 0.586 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`8x8`): `tenferro-trace` is 19.2x faster than the slowest successful cell (`tenferro-eager`, 0.586 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 148.0x faster than the slowest successful cell (`tenferro-eager`, 1.217 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 11.7x faster than the slowest successful cell (`tenferro-eager`, 1.217 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 44.0x faster than the slowest successful cell (`tenferro-eager`, 1.217 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 60.8x faster than the slowest successful cell (`tenferro-eager`, 0.562 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 19.8x faster than the slowest successful cell (`tenferro-eager`, 0.562 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 36.8x faster than the slowest successful cell (`tenferro-eager`, 0.552 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`8x8`): `tenferro-trace` is 17.7x faster than the slowest successful cell (`tenferro-eager`, 0.552 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=1, shape=`2x2,rhs=1`): `jax-cpu` is 23.6x faster than the slowest successful cell (`tenferro-eager`, 0.287 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=1, shape=`2x2,rhs=1`): `tenferro-trace` is 13.8x faster than the slowest successful cell (`tenferro-eager`, 0.287 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=1, shape=`4x4,rhs=1`): `jax-cpu` is 18.1x faster than the slowest successful cell (`tenferro-eager`, 0.234 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=1, shape=`4x4,rhs=1`): `tenferro-trace` is 11.4x faster than the slowest successful cell (`tenferro-eager`, 0.234 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=1, shape=`8x8,rhs=1`): `jax-cpu` is 16.2x faster than the slowest successful cell (`tenferro-eager`, 0.211 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`2x2,rhs=1`): `jax-cpu` is 28.2x faster than the slowest successful cell (`tenferro-eager`, 0.246 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`2x2,rhs=1`): `tenferro-trace` is 16.5x faster than the slowest successful cell (`tenferro-eager`, 0.246 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`4x4,rhs=1`): `jax-cpu` is 25.0x faster than the slowest successful cell (`tenferro-eager`, 0.222 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`4x4,rhs=1`): `tenferro-trace` is 14.8x faster than the slowest successful cell (`tenferro-eager`, 0.222 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`8x8,rhs=1`): `jax-cpu` is 22.4x faster than the slowest successful cell (`pytorch-cpu`, 0.209 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`8x8,rhs=1`): `tenferro-trace` is 13.0x faster than the slowest successful cell (`pytorch-cpu`, 0.209 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`2x2,rhs=1`): `jax-cpu` is 30.3x faster than the slowest successful cell (`tenferro-eager`, 0.282 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`2x2,rhs=1`): `tenferro-trace` is 19.5x faster than the slowest successful cell (`tenferro-eager`, 0.282 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`4x4,rhs=1`): `jax-cpu` is 24.9x faster than the slowest successful cell (`tenferro-eager`, 0.238 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`4x4,rhs=1`): `tenferro-trace` is 16.7x faster than the slowest successful cell (`tenferro-eager`, 0.238 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`8x8,rhs=1`): `jax-cpu` is 20.0x faster than the slowest successful cell (`tenferro-eager`, 0.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`8x8,rhs=1`): `tenferro-trace` is 13.3x faster than the slowest successful cell (`tenferro-eager`, 0.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=1, shape=`2x2`): `jax-cpu` is 27.8x faster than the slowest successful cell (`tenferro-eager`, 0.271 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 23.4x faster than the slowest successful cell (`tenferro-eager`, 0.271 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=1, shape=`4x4`): `jax-cpu` is 14.2x faster than the slowest successful cell (`tenferro-eager`, 0.157 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 10.6x faster than the slowest successful cell (`tenferro-eager`, 0.157 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 27.6x faster than the slowest successful cell (`tenferro-eager`, 0.237 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_jvp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 18.2x faster than the slowest successful cell (`tenferro-eager`, 0.237 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 14.0x faster than the slowest successful cell (`tenferro-eager`, 0.146 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 24.9x faster than the slowest successful cell (`tenferro-eager`, 0.226 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_vjp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 19.3x faster than the slowest successful cell (`tenferro-eager`, 0.226 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 10.6x faster than the slowest successful cell (`tenferro-eager`, 0.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/matmul` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 10.3x faster than the slowest successful cell (`tenferro-eager`, 0.014 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/qr` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 15.2x faster than the slowest successful cell (`tenferro-eager`, 0.055 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/qr` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 19.4x faster than the slowest successful cell (`tenferro-eager`, 0.055 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/solve` (f64, threads=1, shape=`4x4,rhs=1`): `tenferro-trace` is 15.0x faster than the slowest successful cell (`tenferro-eager`, 0.052 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/svd` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 12.8x faster than the slowest successful cell (`tenferro-eager`, 0.082 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/svd` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 19.7x faster than the slowest successful cell (`tenferro-eager`, 0.082 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/svd` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 11.6x faster than the slowest successful cell (`tenferro-eager`, 0.065 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `pytorch-cpu` is 12.4x faster than the slowest successful cell (`jax-cpu`, 0.183 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `tenferro-eager` is 74.2x faster than the slowest successful cell (`jax-cpu`, 0.183 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 57.2x faster than the slowest successful cell (`jax-cpu`, 0.183 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch64 (native batch layout)`): `pytorch-cpu` is 10.7x faster than the slowest successful cell (`jax-cpu`, 0.184 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch64 (native batch layout)`): `tenferro-eager` is 70.0x faster than the slowest successful cell (`jax-cpu`, 0.184 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 55.6x faster than the slowest successful cell (`jax-cpu`, 0.184 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch1024 (native batch layout)`): `tenferro-eager` is 10.8x faster than the slowest successful cell (`jax-cpu`, 0.202 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch1024 (native batch layout)`): `tenferro-trace` is 12.1x faster than the slowest successful cell (`jax-cpu`, 0.202 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch16 (native batch layout)`): `pytorch-cpu` is 10.4x faster than the slowest successful cell (`jax-cpu`, 0.184 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch16 (native batch layout)`): `tenferro-eager` is 69.7x faster than the slowest successful cell (`jax-cpu`, 0.184 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch16 (native batch layout)`): `tenferro-trace` is 53.0x faster than the slowest successful cell (`jax-cpu`, 0.184 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch64 (native batch layout)`): `tenferro-eager` is 56.6x faster than the slowest successful cell (`jax-cpu`, 0.188 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=1, shape=`4x4xbatch64 (native batch layout)`): `tenferro-trace` is 46.0x faster than the slowest successful cell (`jax-cpu`, 0.188 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `jax-cpu` is 11.4x faster than the slowest successful cell (`pytorch-cpu`, 0.151 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=1, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 14.8x faster than the slowest successful cell (`pytorch-cpu`, 0.151 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=1, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 14.6x faster than the slowest successful cell (`pytorch-cpu`, 0.155 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=1, shape=`4x4xbatch16 (native batch layout)`): `tenferro-trace` is 13.9x faster than the slowest successful cell (`pytorch-cpu`, 0.153 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=1, shape=`4x4xbatch64 (native batch layout)`): `tenferro-trace` is 13.4x faster than the slowest successful cell (`pytorch-cpu`, 0.188 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`2x2`): `pytorch-cpu` is 12.2x faster than the slowest successful cell (`jax-cpu`, 0.169 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`2x2`): `tenferro-eager` is 45.2x faster than the slowest successful cell (`jax-cpu`, 0.169 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 21.8x faster than the slowest successful cell (`jax-cpu`, 0.169 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`4x4`): `pytorch-cpu` is 12.5x faster than the slowest successful cell (`jax-cpu`, 0.168 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`4x4`): `tenferro-eager` is 45.9x faster than the slowest successful cell (`jax-cpu`, 0.168 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`4x4`): `tenferro-trace` is 20.8x faster than the slowest successful cell (`jax-cpu`, 0.168 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`8x8`): `pytorch-cpu` is 13.1x faster than the slowest successful cell (`jax-cpu`, 0.185 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`8x8`): `tenferro-eager` is 53.6x faster than the slowest successful cell (`jax-cpu`, 0.185 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=1, shape=`8x8`): `tenferro-trace` is 22.2x faster than the slowest successful cell (`jax-cpu`, 0.185 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 16.5x faster than the slowest successful cell (`pytorch-cpu`, 0.194 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 14.6x faster than the slowest successful cell (`pytorch-cpu`, 0.200 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_jvp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 15.5x faster than the slowest successful cell (`pytorch-cpu`, 0.206 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 15.6x faster than the slowest successful cell (`pytorch-cpu`, 0.191 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 12.6x faster than the slowest successful cell (`pytorch-cpu`, 0.198 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_vjp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 13.9x faster than the slowest successful cell (`pytorch-cpu`, 0.203 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 21.1x faster than the slowest successful cell (`pytorch-cpu`, 0.276 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 21.3x faster than the slowest successful cell (`tenferro-eager`, 0.282 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_jvp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 18.6x faster than the slowest successful cell (`pytorch-cpu`, 0.274 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 21.6x faster than the slowest successful cell (`tenferro-eager`, 0.282 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 17.5x faster than the slowest successful cell (`tenferro-eager`, 0.272 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_vjp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 16.6x faster than the slowest successful cell (`pytorch-cpu`, 0.262 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 21.4x faster than the slowest successful cell (`tenferro-eager`, 0.279 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 20.6x faster than the slowest successful cell (`tenferro-eager`, 0.291 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_jvp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 14.9x faster than the slowest successful cell (`tenferro-eager`, 0.263 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 21.8x faster than the slowest successful cell (`tenferro-eager`, 0.286 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 20.2x faster than the slowest successful cell (`tenferro-eager`, 0.307 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_vjp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 17.8x faster than the slowest successful cell (`tenferro-eager`, 0.259 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`2x2,rhs=1`): `jax-cpu` is 32.1x faster than the slowest successful cell (`pytorch-cpu`, 0.407 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`2x2,rhs=1`): `tenferro-trace` is 14.6x faster than the slowest successful cell (`pytorch-cpu`, 0.407 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`4x4,rhs=1`): `jax-cpu` is 30.2x faster than the slowest successful cell (`pytorch-cpu`, 0.408 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`4x4,rhs=1`): `tenferro-trace` is 14.4x faster than the slowest successful cell (`pytorch-cpu`, 0.408 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`8x8,rhs=1`): `jax-cpu` is 29.6x faster than the slowest successful cell (`pytorch-cpu`, 0.417 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=1, shape=`8x8,rhs=1`): `tenferro-trace` is 14.0x faster than the slowest successful cell (`pytorch-cpu`, 0.417 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`2x2,rhs=1`): `jax-cpu` is 17.4x faster than the slowest successful cell (`pytorch-cpu`, 0.243 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`4x4,rhs=1`): `jax-cpu` is 16.5x faster than the slowest successful cell (`pytorch-cpu`, 0.245 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_vjp` (f64, threads=1, shape=`8x8,rhs=1`): `jax-cpu` is 15.8x faster than the slowest successful cell (`pytorch-cpu`, 0.247 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 18.8x faster than the slowest successful cell (`pytorch-cpu`, 0.262 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=1, shape=`2x2`): `tenferro-trace` is 10.2x faster than the slowest successful cell (`pytorch-cpu`, 0.262 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 15.8x faster than the slowest successful cell (`pytorch-cpu`, 0.269 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 15.0x faster than the slowest successful cell (`pytorch-cpu`, 0.286 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_vjp` (f64, threads=1, shape=`2x2`): `jax-cpu` is 14.6x faster than the slowest successful cell (`pytorch-cpu`, 0.213 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_vjp` (f64, threads=1, shape=`4x4`): `jax-cpu` is 12.1x faster than the slowest successful cell (`pytorch-cpu`, 0.217 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_vjp` (f64, threads=1, shape=`8x8`): `jax-cpu` is 11.9x faster than the slowest successful cell (`pytorch-cpu`, 0.232 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 
 ### Physical Bound Audit
 
@@ -306,25 +273,25 @@ No cell exceeded the conservative physical bound by more than 10x.
 
 ## Threads: 4
 
-Source report: `data/results/amd-cpu/cpu/einsum/20261230_182310/cpu_ops_report.md`.
+Source report: `data/results/amd-cpu/cpu/einsum/20261231_183706/cpu_ops_report.md`.
 
 
 - Suite: `cpu/cpu_ops`
 - Target profile: `amd-cpu`
 - Suite file: `benchmarks/cpu/einsum.yaml`
-- Run metadata: `data/results/amd-cpu/cpu/einsum/20261230_182310/run.yaml`
-- Timestamp: `2026-12-30T18:23:10.684608+00:00`
+- Run metadata: `data/results/amd-cpu/cpu/einsum/20261231_183706/run.yaml`
+- Timestamp: `2026-12-31T18:37:06.691742+00:00`
 
 Latest run: `./scripts/run_all.sh 4`.
 
-This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/einsum/20261230_182310`.
+This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/einsum/20261231_183706`.
 
 - tenferro-rs commit: `99666418ed3522d8b4369101ccf3826fdb006a39`
 
 ### CPU Information
 
-- Model: `Intel(R) Xeon(R) 6975P-C`
-- Vendor: `GenuineIntel`
+- Model: `AMD EPYC 7763 64-Core Processor`
+- Vendor: `AuthenticAMD`
 - Logical CPUs: `4`
 - Sockets: `1`
 - Cores per socket: `2`
@@ -332,7 +299,7 @@ This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/eins
 - NUMA nodes: `1`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
-- Python platform: `Linux-7.0.0-1021-aws-x86_64-with-glibc2.39`
+- Python platform: `Linux-7.0.0-1024-azure-x86_64-with-glibc2.39`
 - L3 domains (shared CPUs): `0-3`
 - Container: `devcontainer`
 
@@ -362,7 +329,7 @@ This file is generated from one CPU ops run under `data/results/amd-cpu/cpu/eins
 - JAX: dot backend `xla_cpu`, version `0.10.1`, jaxlib `0.10.1`, default backend `cpu`, LAPACK provider `none_detected`
 
 
-- CSV: `data/results/amd-cpu/cpu/einsum/20261230_182310/cpu_ops_t4_20261230_182310.csv`
+- CSV: `data/results/amd-cpu/cpu/einsum/20261231_183706/cpu_ops_t4_20261231_183706.csv`
 
 ### CPU Benchmark Items
 
@@ -372,227 +339,193 @@ Median ± IQR (ms). Missing backends are shown as `-`.
 
 | suite | benchmark | dtype | threads | shape | tenferro-rs direct API (ms) | tenferro-rs eager mode (ms) | tenferro-rs trace mode (ms) | PyTorch Python (ms) | JAX Python (XLA CPU) (ms) | Julia (Base/LinearAlgebra) (ms) | Julia (Strided.jl) (ms) |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| batched | `batched_eigh` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.009 ± 0.000 | 0.009 ± 0.000 | 0.011 ± 0.000 | 0.012 ± 0.001 | - | - |
-| batched | `batched_eigh` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.026 ± 0.000 | 0.025 ± 0.000 | 0.027 ± 0.000 | 0.030 ± 0.005 | - | - |
-| batched | `batched_eigh` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.025 ± 0.000 | 0.024 ± 0.000 | 0.028 ± 0.001 | 0.029 ± 0.000 | - | - |
-| batched | `batched_eigh` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.090 ± 0.001 | 0.090 ± 0.001 | 0.091 ± 0.000 | 0.104 ± 0.003 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.002 ± 0.000 | 0.002 ± 0.000 | 0.009 ± 0.000 | 0.096 ± 0.001 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.002 ± 0.000 | 0.002 ± 0.000 | 0.011 ± 0.000 | 0.107 ± 0.000 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `4x4xbatch1024 (native batch layout)` | - | 0.016 ± 0.001 | 0.016 ± 0.001 | 0.088 ± 0.004 | 0.205 ± 0.012 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.002 ± 0.000 | 0.002 ± 0.000 | 0.011 ± 0.000 | 0.109 ± 0.001 | - | - |
-| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.002 ± 0.000 | 0.003 ± 0.000 | 0.017 ± 0.000 | 0.114 ± 0.001 | - | - |
-| batched | `batched_qr` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.007 ± 0.000 | 0.006 ± 0.000 | 0.011 ± 0.000 | 0.011 ± 0.000 | - | - |
-| batched | `batched_qr` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.016 ± 0.000 | 0.016 ± 0.000 | 0.022 ± 0.001 | 0.020 ± 0.000 | - | - |
-| batched | `batched_qr` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.011 ± 0.000 | 0.010 ± 0.000 | 0.019 ± 0.000 | 0.017 ± 0.001 | - | - |
-| batched | `batched_qr` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.033 ± 0.000 | 0.032 ± 0.000 | 0.052 ± 0.001 | 0.055 ± 0.001 | - | - |
-| batched | `batched_solve` | f64 | 4 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.006 ± 0.000 | 0.005 ± 0.000 | 0.017 ± 0.000 | 0.011 ± 0.000 | - | - |
-| batched | `batched_solve` | f64 | 4 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.012 ± 0.000 | 0.010 ± 0.000 | 0.023 ± 0.000 | 0.022 ± 0.001 | - | - |
-| batched | `batched_solve` | f64 | 4 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.007 ± 0.000 | 0.006 ± 0.000 | 0.019 ± 0.001 | 0.013 ± 0.000 | - | - |
-| batched | `batched_solve` | f64 | 4 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.016 ± 0.000 | 0.014 ± 0.000 | 0.026 ± 0.000 | 0.027 ± 0.001 | - | - |
-| batched | `batched_svd` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.014 ± 0.000 | 0.014 ± 0.000 | 0.018 ± 0.000 | 0.022 ± 0.000 | - | - |
-| batched | `batched_svd` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.044 ± 0.001 | 0.044 ± 0.000 | 0.054 ± 0.001 | 0.062 ± 0.001 | - | - |
-| batched | `batched_svd` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.036 ± 0.000 | 0.036 ± 0.000 | 0.052 ± 0.000 | 0.051 ± 0.001 | - | - |
-| batched | `batched_svd` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.134 ± 0.000 | 0.134 ± 0.001 | 0.185 ± 0.003 | 0.174 ± 0.005 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.015 ± 0.000 | 0.006 ± 0.000 | 0.064 ± 0.001 | 0.009 ± 0.000 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.015 ± 0.000 | 0.007 ± 0.000 | 0.068 ± 0.000 | 0.013 ± 0.000 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.015 ± 0.000 | 0.007 ± 0.000 | 0.069 ± 0.001 | 0.018 ± 0.001 | - | - |
-| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.019 ± 0.000 | 0.009 ± 0.000 | 0.088 ± 0.001 | 0.049 ± 0.008 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.026 ± 0.000 | 0.030 ± 0.000 | 0.065 ± 0.001 | 0.019 ± 0.000 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.037 ± 0.001 | 0.053 ± 0.000 | 0.074 ± 0.001 | 0.046 ± 0.005 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.028 ± 0.001 | 0.034 ± 0.000 | 0.068 ± 0.001 | 0.022 ± 0.001 | - | - |
-| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.042 ± 0.001 | 0.066 ± 0.001 | 0.085 ± 0.004 | 0.057 ± 0.006 | - | - |
-| large | `eigh` | f64 | 4 | `64x64` | - | 0.189 ± 0.002 | 0.176 ± 0.001 | 0.185 ± 0.002 | 0.276 ± 0.003 | - | - |
-| large | `grad_sum_eigh_jvp` | f64 | 4 | `256x256` | - | 3.928 ± 0.041 | 5.995 ± 0.075 | 4.022 ± 0.159 | 7.988 ± 0.724 | - | - |
-| large | `grad_sum_eigh_jvp` | f64 | 4 | `512x512` | - | 13.677 ± 0.242 | 23.134 ± 0.292 | 21.196 ± 0.360 | 37.165 ± 4.724 | - | - |
-| large | `grad_sum_eigh_vjp` | f64 | 4 | `256x256` | - | 3.890 ± 0.050 | 6.007 ± 0.068 | 3.478 ± 0.099 | 7.442 ± 0.069 | - | - |
-| large | `grad_sum_eigh_vjp` | f64 | 4 | `512x512` | - | 13.586 ± 0.207 | 23.140 ± 0.112 | 14.680 ± 0.449 | 38.062 ± 2.465 | - | - |
-| large | `grad_sum_lu_jvp` | f64 | 4 | `256x256` | - | 4.089 ± 0.074 | 2.707 ± 0.022 | 3.044 ± 0.100 | 4.656 ± 0.253 | - | - |
-| large | `grad_sum_lu_jvp` | f64 | 4 | `512x512` | - | 22.227 ± 0.141 | 13.653 ± 0.112 | 21.050 ± 0.361 | 27.952 ± 5.079 | - | - |
-| large | `grad_sum_lu_vjp` | f64 | 4 | `256x256` | - | 3.945 ± 0.015 | 2.695 ± 0.038 | 2.236 ± 0.046 | 4.594 ± 0.510 | - | - |
-| large | `grad_sum_lu_vjp` | f64 | 4 | `512x512` | - | 22.579 ± 0.319 | 14.754 ± 0.116 | 11.535 ± 0.551 | 29.026 ± 1.113 | - | - |
-| large | `grad_sum_matmul` | f64 | 4 | `64x64` | - | 0.016 ± 0.001 | 0.014 ± 0.000 | 0.021 ± 0.001 | 0.036 ± 0.003 | - | - |
-| large | `grad_sum_matmul_backward` | f64 | 4 | `64x64` | - | 0.055 ± 0.008 | 0.039 ± 0.000 | 0.073 ± 0.002 | 0.076 ± 0.001 | - | - |
-| large | `grad_sum_qr_jvp` | f64 | 4 | `256x256` | - | 4.511 ± 0.024 | 3.533 ± 0.072 | 2.656 ± 0.018 | 7.959 ± 2.879 | - | - |
-| large | `grad_sum_qr_jvp` | f64 | 4 | `512x512` | - | 29.534 ± 0.239 | 19.218 ± 0.115 | 13.658 ± 0.186 | 40.933 ± 9.426 | - | - |
-| large | `grad_sum_qr_vjp` | f64 | 4 | `256x256` | - | 4.439 ± 0.046 | 3.467 ± 0.077 | 2.576 ± 0.022 | 7.987 ± 2.738 | - | - |
-| large | `grad_sum_qr_vjp` | f64 | 4 | `512x512` | - | 29.651 ± 0.370 | 18.928 ± 0.247 | 12.903 ± 0.200 | 42.713 ± 9.915 | - | - |
-| large | `grad_sum_solve_backward` | f64 | 4 | `64x64,rhs=1` | - | 0.191 ± 0.003 | 0.110 ± 0.001 | 0.082 ± 0.001 | 0.056 ± 0.006 | - | - |
-| large | `grad_sum_solve_jvp` | f64 | 4 | `256x256,rhs=1` | - | 0.512 ± 0.005 | 0.843 ± 0.007 | 2.579 ± 1.847 | 0.710 ± 0.163 | - | - |
-| large | `grad_sum_solve_jvp` | f64 | 4 | `512x512,rhs=1` | - | 1.818 ± 0.025 | 3.346 ± 0.048 | 1.951 ± 0.066 | 2.945 ± 0.132 | - | - |
-| large | `grad_sum_solve_vjp` | f64 | 4 | `256x256,rhs=1` | - | 0.524 ± 0.014 | 0.833 ± 0.042 | 2.907 ± 2.557 | 0.739 ± 0.133 | - | - |
-| large | `grad_sum_solve_vjp` | f64 | 4 | `512x512,rhs=1` | - | 1.813 ± 0.033 | 3.368 ± 0.036 | 2.794 ± 0.103 | 2.699 ± 0.083 | - | - |
-| large | `grad_sum_svd_s_backward` | f64 | 4 | `64x64` | - | 0.520 ± 0.030 | 0.655 ± 0.003 | 0.494 ± 0.009 | 0.592 ± 0.023 | - | - |
-| large | `grad_sum_svd_s_jvp` | f64 | 4 | `256x256` | - | 9.039 ± 0.021 | 13.414 ± 0.103 | 8.050 ± 0.159 | 11.238 ± 1.866 | - | - |
-| large | `grad_sum_svd_s_jvp` | f64 | 4 | `512x512` | - | 43.096 ± 0.208 | 66.439 ± 2.166 | 44.749 ± 0.788 | 73.947 ± 3.343 | - | - |
-| large | `grad_sum_svd_s_vjp` | f64 | 4 | `256x256` | - | 9.048 ± 0.255 | 13.411 ± 0.242 | 6.880 ± 0.092 | 12.009 ± 0.570 | - | - |
-| large | `grad_sum_svd_s_vjp` | f64 | 4 | `512x512` | - | 41.627 ± 0.365 | 65.495 ± 0.487 | 33.531 ± 0.243 | 74.774 ± 3.555 | - | - |
-| large | `matmul` | f64 | 4 | `128x128` | - | 0.038 ± 0.000 | 0.035 ± 0.001 | 0.066 ± 0.003 | 0.131 ± 0.009 | - | - |
-| large | `matmul` | f64 | 4 | `256x256` | - | 0.204 ± 0.005 | 0.196 ± 0.004 | 0.287 ± 0.008 | 0.630 ± 0.057 | - | - |
-| large | `matmul_rect` | f64 | 4 | `256x1024 * 1024x256` | - | 0.763 ± 0.022 | 0.771 ± 0.027 | 0.937 ± 0.058 | 2.551 ± 0.224 | - | - |
-| large | `qr` | f64 | 4 | `64x64` | - | 0.054 ± 0.001 | 0.052 ± 0.001 | 0.077 ± 0.001 | 0.090 ± 0.004 | - | - |
-| large | `solve` | f64 | 4 | `64x64,rhs=1` | - | 0.045 ± 0.001 | 0.029 ± 0.000 | 0.034 ± 0.001 | 0.046 ± 0.001 | - | - |
-| large | `solve` | f64 | 4 | `64x64,rhs=16` | - | 0.041 ± 0.003 | 0.032 ± 0.001 | 0.051 ± 0.006 | 0.097 ± 0.005 | - | - |
-| large | `solve` | f64 | 4 | `64x64,rhs=64` | - | 0.073 ± 0.001 | 0.058 ± 0.004 | 0.072 ± 0.010 | 0.141 ± 0.008 | - | - |
-| large | `svd` | f64 | 4 | `64x64` | - | 0.382 ± 0.002 | 0.382 ± 0.006 | 0.409 ± 0.008 | 0.539 ± 0.034 | - | - |
-| small | `eigh` | f64 | 4 | `2x2` | - | 0.054 ± 0.000 | 0.003 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.000 | - | - |
-| small | `eigh` | f64 | 4 | `4x4` | - | 0.051 ± 0.001 | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `eigh` | f64 | 4 | `8x8` | - | 0.042 ± 0.000 | 0.007 ± 0.000 | 0.009 ± 0.000 | 0.012 ± 0.000 | - | - |
-| small | `einsum_ij_jk_ik` | f64 | 4 | `2x2` | - | 0.026 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.000 | 0.096 ± 0.002 | - | - |
-| small | `einsum_ij_jk_ik` | f64 | 4 | `4x4` | - | 0.013 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.000 | 0.095 ± 0.003 | - | - |
-| small | `einsum_ij_jk_ik` | f64 | 4 | `8x8` | - | 0.013 ± 0.000 | 0.005 ± 0.000 | 0.009 ± 0.000 | 0.109 ± 0.001 | - | - |
-| small | `grad_sum_eigh_jvp` | f64 | 4 | `2x2` | - | 0.355 ± 0.004 | 0.018 ± 0.000 | 0.086 ± 0.001 | 0.008 ± 0.000 | - | - |
-| small | `grad_sum_eigh_jvp` | f64 | 4 | `4x4` | - | 0.191 ± 0.002 | 0.020 ± 0.000 | 0.087 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_eigh_jvp` | f64 | 4 | `8x8` | - | 0.169 ± 0.001 | 0.025 ± 0.001 | 0.090 ± 0.001 | 0.014 ± 0.001 | - | - |
-| small | `grad_sum_eigh_vjp` | f64 | 4 | `2x2` | - | 0.350 ± 0.001 | 0.017 ± 0.000 | 0.078 ± 0.001 | 0.008 ± 0.000 | - | - |
-| small | `grad_sum_eigh_vjp` | f64 | 4 | `4x4` | - | 0.189 ± 0.002 | 0.019 ± 0.000 | 0.079 ± 0.001 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_eigh_vjp` | f64 | 4 | `8x8` | - | 0.167 ± 0.010 | 0.024 ± 0.000 | 0.082 ± 0.001 | 0.015 ± 0.000 | - | - |
-| small | `grad_sum_lu_jvp` | f64 | 4 | `2x2` | - | 1.210 ± 0.004 | 0.022 ± 0.000 | 0.168 ± 0.004 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_lu_jvp` | f64 | 4 | `4x4` | - | 0.554 ± 0.002 | 0.023 ± 0.000 | 0.167 ± 0.003 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_lu_jvp` | f64 | 4 | `8x8` | - | 0.575 ± 0.002 | 0.024 ± 0.000 | 0.167 ± 0.005 | 0.016 ± 0.001 | - | - |
-| small | `grad_sum_lu_vjp` | f64 | 4 | `2x2` | - | 1.176 ± 0.005 | 0.020 ± 0.000 | 0.134 ± 0.002 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_lu_vjp` | f64 | 4 | `4x4` | - | 0.523 ± 0.002 | 0.021 ± 0.000 | 0.134 ± 0.001 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_lu_vjp` | f64 | 4 | `8x8` | - | 0.532 ± 0.002 | 0.023 ± 0.000 | 0.137 ± 0.001 | 0.015 ± 0.001 | - | - |
-| small | `grad_sum_matmul_backward` | f64 | 4 | `2x2` | - | 0.153 ± 0.012 | 0.006 ± 0.000 | 0.026 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_matmul_backward` | f64 | 4 | `4x4` | - | 0.066 ± 0.000 | 0.006 ± 0.000 | 0.028 ± 0.001 | 0.011 ± 0.001 | - | - |
-| small | `grad_sum_matmul_backward` | f64 | 4 | `8x8` | - | 0.068 ± 0.000 | 0.007 ± 0.000 | 0.028 ± 0.000 | 0.012 ± 0.001 | - | - |
-| small | `grad_sum_qr_jvp` | f64 | 4 | `2x2` | - | 1.220 ± 0.008 | 0.027 ± 0.000 | 0.121 ± 0.002 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_qr_jvp` | f64 | 4 | `4x4` | - | 0.582 ± 0.005 | 0.028 ± 0.000 | 0.120 ± 0.002 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_qr_jvp` | f64 | 4 | `8x8` | - | 0.583 ± 0.004 | 0.031 ± 0.000 | 0.122 ± 0.001 | 0.017 ± 0.001 | - | - |
-| small | `grad_sum_qr_vjp` | f64 | 4 | `2x2` | - | 1.219 ± 0.002 | 0.028 ± 0.000 | 0.123 ± 0.002 | 0.008 ± 0.000 | - | - |
-| small | `grad_sum_qr_vjp` | f64 | 4 | `4x4` | - | 0.557 ± 0.002 | 0.029 ± 0.000 | 0.125 ± 0.002 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_qr_vjp` | f64 | 4 | `8x8` | - | 0.547 ± 0.008 | 0.031 ± 0.000 | 0.125 ± 0.001 | 0.015 ± 0.000 | - | - |
-| small | `grad_sum_solve_backward` | f64 | 4 | `2x2,rhs=1` | - | 0.286 ± 0.014 | 0.021 ± 0.000 | 0.042 ± 0.000 | 0.012 ± 0.000 | - | - |
-| small | `grad_sum_solve_backward` | f64 | 4 | `4x4,rhs=1` | - | 0.242 ± 0.011 | 0.021 ± 0.000 | 0.044 ± 0.001 | 0.012 ± 0.001 | - | - |
-| small | `grad_sum_solve_backward` | f64 | 4 | `8x8,rhs=1` | - | 0.203 ± 0.013 | 0.023 ± 0.000 | 0.044 ± 0.001 | 0.012 ± 0.000 | - | - |
-| small | `grad_sum_solve_jvp` | f64 | 4 | `2x2,rhs=1` | - | 0.243 ± 0.001 | 0.015 ± 0.000 | 0.209 ± 0.002 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_jvp` | f64 | 4 | `4x4,rhs=1` | - | 0.220 ± 0.001 | 0.015 ± 0.000 | 0.205 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_jvp` | f64 | 4 | `8x8,rhs=1` | - | 0.189 ± 0.000 | 0.016 ± 0.000 | 0.210 ± 0.002 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_vjp` | f64 | 4 | `2x2,rhs=1` | - | 0.280 ± 0.002 | 0.014 ± 0.000 | 0.099 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_vjp` | f64 | 4 | `4x4,rhs=1` | - | 0.236 ± 0.002 | 0.014 ± 0.000 | 0.099 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_solve_vjp` | f64 | 4 | `8x8,rhs=1` | - | 0.203 ± 0.001 | 0.015 ± 0.000 | 0.100 ± 0.002 | 0.010 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_backward` | f64 | 4 | `2x2` | - | 0.273 ± 0.014 | 0.012 ± 0.000 | 0.033 ± 0.001 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_backward` | f64 | 4 | `4x4` | - | 0.164 ± 0.011 | 0.015 ± 0.000 | 0.037 ± 0.000 | 0.011 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_backward` | f64 | 4 | `8x8` | - | 0.135 ± 0.003 | 0.023 ± 0.000 | 0.044 ± 0.001 | 0.017 ± 0.001 | - | - |
-| small | `grad_sum_svd_s_jvp` | f64 | 4 | `2x2` | - | 0.233 ± 0.001 | 0.013 ± 0.000 | 0.120 ± 0.002 | 0.008 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_jvp` | f64 | 4 | `4x4` | - | 0.144 ± 0.001 | 0.016 ± 0.000 | 0.124 ± 0.002 | 0.011 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_jvp` | f64 | 4 | `8x8` | - | 0.124 ± 0.001 | 0.024 ± 0.000 | 0.133 ± 0.001 | 0.016 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_vjp` | f64 | 4 | `2x2` | - | 0.225 ± 0.001 | 0.012 ± 0.000 | 0.085 ± 0.003 | 0.009 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_vjp` | f64 | 4 | `4x4` | - | 0.112 ± 0.001 | 0.015 ± 0.000 | 0.086 ± 0.002 | 0.011 ± 0.000 | - | - |
-| small | `grad_sum_svd_s_vjp` | f64 | 4 | `8x8` | - | 0.105 ± 0.000 | 0.023 ± 0.000 | 0.094 ± 0.002 | 0.016 ± 0.000 | - | - |
-| small | `matmul` | f64 | 4 | `2x2` | - | 0.014 ± 0.000 | 0.002 ± 0.000 | 0.001 ± 0.000 | 0.007 ± 0.000 | - | - |
-| small | `matmul` | f64 | 4 | `32x32` | - | 0.006 ± 0.000 | 0.006 ± 0.000 | 0.004 ± 0.000 | 0.012 ± 0.001 | - | - |
-| small | `matmul` | f64 | 4 | `4x4` | - | 0.013 ± 0.000 | 0.002 ± 0.000 | 0.002 ± 0.000 | 0.007 ± 0.000 | - | - |
-| small | `matmul` | f64 | 4 | `64x64` | - | 0.012 ± 0.000 | 0.011 ± 0.000 | 0.024 ± 0.000 | 0.036 ± 0.008 | - | - |
-| small | `matmul` | f64 | 4 | `8x8` | - | 0.007 ± 0.000 | 0.002 ± 0.000 | 0.001 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `qr` | f64 | 4 | `2x2` | - | 0.054 ± 0.000 | 0.003 ± 0.000 | 0.006 ± 0.000 | 0.008 ± 0.000 | - | - |
-| small | `qr` | f64 | 4 | `4x4` | - | 0.027 ± 0.000 | 0.003 ± 0.000 | 0.007 ± 0.000 | 0.009 ± 0.001 | - | - |
-| small | `qr` | f64 | 4 | `8x8` | - | 0.027 ± 0.000 | 0.004 ± 0.000 | 0.009 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `solve` | f64 | 4 | `2x2,rhs=1` | - | 0.029 ± 0.000 | 0.004 ± 0.000 | 0.010 ± 0.000 | 0.008 ± 0.000 | - | - |
-| small | `solve` | f64 | 4 | `2x2,rhs=4` | - | 0.016 ± 0.000 | 0.004 ± 0.000 | 0.009 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `solve` | f64 | 4 | `4x4,rhs=1` | - | 0.052 ± 0.000 | 0.004 ± 0.000 | 0.009 ± 0.000 | 0.008 ± 0.000 | - | - |
-| small | `solve` | f64 | 4 | `4x4,rhs=4` | - | 0.016 ± 0.000 | 0.004 ± 0.000 | 0.009 ± 0.000 | 0.008 ± 0.000 | - | - |
-| small | `solve` | f64 | 4 | `8x8,rhs=1` | - | 0.026 ± 0.000 | 0.004 ± 0.000 | 0.010 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `solve` | f64 | 4 | `8x8,rhs=4` | - | 0.026 ± 0.000 | 0.004 ± 0.000 | 0.012 ± 0.000 | 0.009 ± 0.000 | - | - |
-| small | `svd` | f64 | 4 | `2x2` | - | 0.081 ± 0.000 | 0.004 ± 0.000 | 0.006 ± 0.000 | 0.010 ± 0.000 | - | - |
-| small | `svd` | f64 | 4 | `4x4` | - | 0.064 ± 0.000 | 0.006 ± 0.000 | 0.009 ± 0.000 | 0.012 ± 0.000 | - | - |
-| small | `svd` | f64 | 4 | `8x8` | - | 0.055 ± 0.000 | 0.010 ± 0.000 | 0.014 ± 0.001 | 0.017 ± 0.001 | - | - |
+| batched | `batched_eigh` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.013 ± 0.000 | 0.013 ± 0.000 | 0.017 ± 0.000 | 0.019 ± 0.000 | - | - |
+| batched | `batched_eigh` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.039 ± 0.000 | 0.039 ± 0.000 | 0.041 ± 0.000 | 0.055 ± 0.001 | - | - |
+| batched | `batched_eigh` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.036 ± 0.005 | 0.035 ± 0.000 | 0.040 ± 0.001 | 0.045 ± 0.002 | - | - |
+| batched | `batched_eigh` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.129 ± 0.001 | 0.128 ± 0.000 | 0.133 ± 0.001 | 0.136 ± 0.006 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.002 ± 0.000 | 0.003 ± 0.000 | 0.014 ± 0.000 | 0.172 ± 0.003 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.017 ± 0.000 | 0.186 ± 0.030 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `4x4xbatch1024 (native batch layout)` | - | 0.023 ± 0.001 | 0.027 ± 0.000 | 0.122 ± 0.003 | 0.242 ± 0.049 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.003 ± 0.000 | 0.004 ± 0.000 | 0.017 ± 0.000 | 0.215 ± 0.043 | - | - |
+| batched | `batched_matmul_ikb_kjb_ijb` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.003 ± 0.000 | 0.004 ± 0.000 | 0.026 ± 0.000 | 0.231 ± 0.005 | - | - |
+| batched | `batched_qr` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.010 ± 0.000 | 0.009 ± 0.000 | 0.017 ± 0.001 | 0.016 ± 0.002 | - | - |
+| batched | `batched_qr` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.024 ± 0.000 | 0.022 ± 0.000 | 0.032 ± 0.000 | 0.030 ± 0.000 | - | - |
+| batched | `batched_qr` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.016 ± 0.000 | 0.015 ± 0.000 | 0.024 ± 0.000 | 0.026 ± 0.001 | - | - |
+| batched | `batched_qr` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.048 ± 0.001 | 0.046 ± 0.001 | 0.060 ± 0.001 | 0.065 ± 0.002 | - | - |
+| batched | `batched_solve` | f64 | 4 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.009 ± 0.000 | 0.008 ± 0.000 | 0.031 ± 0.007 | 0.016 ± 0.001 | - | - |
+| batched | `batched_solve` | f64 | 4 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.019 ± 0.000 | 0.015 ± 0.000 | 0.038 ± 0.001 | 0.035 ± 0.001 | - | - |
+| batched | `batched_solve` | f64 | 4 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.011 ± 0.000 | 0.010 ± 0.000 | 0.033 ± 0.000 | 0.020 ± 0.000 | - | - |
+| batched | `batched_solve` | f64 | 4 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.026 ± 0.001 | 0.023 ± 0.000 | 0.041 ± 0.000 | 0.053 ± 0.001 | - | - |
+| batched | `batched_svd` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.023 ± 0.001 | 0.022 ± 0.000 | 0.028 ± 0.001 | 0.036 ± 0.001 | - | - |
+| batched | `batched_svd` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.072 ± 0.000 | 0.071 ± 0.000 | 0.081 ± 0.001 | 0.097 ± 0.001 | - | - |
+| batched | `batched_svd` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.052 ± 0.000 | 0.051 ± 0.000 | 0.077 ± 0.000 | 0.078 ± 0.001 | - | - |
+| batched | `batched_svd` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.190 ± 0.000 | 0.188 ± 0.001 | 0.263 ± 0.003 | 0.257 ± 0.001 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `2x2xbatch16 (native batch layout)` | - | 0.031 ± 0.000 | 0.010 ± 0.000 | 0.146 ± 0.004 | 0.013 ± 0.001 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `2x2xbatch64 (native batch layout)` | - | 0.035 ± 0.003 | 0.011 ± 0.000 | 0.153 ± 0.004 | 0.017 ± 0.006 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `4x4xbatch16 (native batch layout)` | - | 0.032 ± 0.001 | 0.011 ± 0.002 | 0.157 ± 0.016 | 0.022 ± 0.002 | - | - |
+| batched | `grad_sum_batched_matmul_backward` | f64 | 4 | `4x4xbatch64 (native batch layout)` | - | 0.035 ± 0.001 | 0.014 ± 0.001 | 0.178 ± 0.003 | 0.059 ± 0.002 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `2x2xbatch16 (native batch layout),rhs=1` | - | 0.071 ± 0.001 | 0.057 ± 0.000 | 0.177 ± 0.004 | 0.027 ± 0.001 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `2x2xbatch64 (native batch layout),rhs=1` | - | 0.088 ± 0.001 | 0.092 ± 0.001 | 0.199 ± 0.014 | 0.058 ± 0.006 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `4x4xbatch16 (native batch layout),rhs=1` | - | 0.073 ± 0.001 | 0.063 ± 0.000 | 0.192 ± 0.006 | 0.031 ± 0.001 | - | - |
+| batched | `grad_sum_batched_solve_backward` | f64 | 4 | `4x4xbatch64 (native batch layout),rhs=1` | - | 0.097 ± 0.001 | 0.117 ± 0.002 | 0.207 ± 0.005 | 0.064 ± 0.001 | - | - |
+| large | `eigh` | f64 | 4 | `64x64` | - | 0.231 ± 0.002 | 0.231 ± 0.002 | 0.342 ± 0.002 | 0.522 ± 0.030 | - | - |
+| large | `grad_sum_eigh_jvp` | f64 | 4 | `256x256` | - | 7.179 ± 0.055 | 10.610 ± 0.065 | 7.260 ± 3.148 | 10.878 ± 1.099 | - | - |
+| large | `grad_sum_eigh_jvp` | f64 | 4 | `512x512` | - | 33.910 ± 0.610 | 49.847 ± 0.629 | 41.993 ± 1.161 | 57.634 ± 4.125 | - | - |
+| large | `grad_sum_eigh_vjp` | f64 | 4 | `256x256` | - | 6.898 ± 0.114 | 10.588 ± 0.064 | 6.207 ± 0.450 | 10.990 ± 2.268 | - | - |
+| large | `grad_sum_eigh_vjp` | f64 | 4 | `512x512` | - | 33.754 ± 0.285 | 49.532 ± 0.349 | 31.891 ± 5.503 | 56.372 ± 1.221 | - | - |
+| large | `grad_sum_lu_jvp` | f64 | 4 | `256x256` | - | 5.954 ± 0.157 | 3.842 ± 0.034 | 8.919 ± 0.299 | 6.926 ± 1.760 | - | - |
+| large | `grad_sum_lu_jvp` | f64 | 4 | `512x512` | - | 37.610 ± 0.738 | 21.389 ± 0.134 | 47.571 ± 4.150 | 33.991 ± 7.088 | - | - |
+| large | `grad_sum_lu_vjp` | f64 | 4 | `256x256` | - | 5.862 ± 0.058 | 3.947 ± 0.049 | 3.637 ± 0.067 | 6.294 ± 1.711 | - | - |
+| large | `grad_sum_lu_vjp` | f64 | 4 | `512x512` | - | 38.143 ± 0.462 | 23.032 ± 1.252 | 24.348 ± 1.082 | 33.251 ± 7.558 | - | - |
+| large | `grad_sum_matmul` | f64 | 4 | `64x64` | - | 0.035 ± 0.000 | 0.037 ± 0.000 | 0.036 ± 0.001 | 0.040 ± 0.002 | - | - |
+| large | `grad_sum_matmul_backward` | f64 | 4 | `64x64` | - | 0.140 ± 0.004 | 0.104 ± 0.002 | 0.186 ± 0.047 | 0.080 ± 0.003 | - | - |
+| large | `grad_sum_qr_jvp` | f64 | 4 | `256x256` | - | 8.851 ± 0.375 | 8.218 ± 0.195 | 4.971 ± 0.066 | 7.592 ± 1.503 | - | - |
+| large | `grad_sum_qr_jvp` | f64 | 4 | `512x512` | - | 49.514 ± 1.464 | 31.787 ± 0.388 | 33.851 ± 0.480 | 54.271 ± 13.255 | - | - |
+| large | `grad_sum_qr_vjp` | f64 | 4 | `256x256` | - | 8.772 ± 0.240 | 8.113 ± 0.048 | 5.346 ± 0.041 | 9.044 ± 4.601 | - | - |
+| large | `grad_sum_qr_vjp` | f64 | 4 | `512x512` | - | 48.938 ± 0.489 | 31.495 ± 0.213 | 33.032 ± 0.626 | 51.363 ± 10.394 | - | - |
+| large | `grad_sum_solve_backward` | f64 | 4 | `64x64,rhs=1` | - | 0.148 ± 0.024 | 0.126 ± 0.001 | 0.187 ± 0.010 | 0.091 ± 0.030 | - | - |
+| large | `grad_sum_solve_jvp` | f64 | 4 | `256x256,rhs=1` | - | 0.628 ± 0.002 | 0.999 ± 0.033 | 1.085 ± 0.018 | 0.894 ± 0.159 | - | - |
+| large | `grad_sum_solve_jvp` | f64 | 4 | `512x512,rhs=1` | - | 2.364 ± 0.008 | 4.496 ± 0.096 | 3.004 ± 0.071 | 3.763 ± 0.024 | - | - |
+| large | `grad_sum_solve_vjp` | f64 | 4 | `256x256,rhs=1` | - | 0.644 ± 0.012 | 1.062 ± 0.008 | 1.266 ± 0.011 | 0.979 ± 0.046 | - | - |
+| large | `grad_sum_solve_vjp` | f64 | 4 | `512x512,rhs=1` | - | 2.389 ± 0.084 | 4.456 ± 0.052 | 4.790 ± 0.082 | 3.693 ± 0.081 | - | - |
+| large | `grad_sum_svd_s_backward` | f64 | 4 | `64x64` | - | 0.867 ± 0.004 | 1.121 ± 0.007 | 0.991 ± 0.023 | 0.932 ± 0.083 | - | - |
+| large | `grad_sum_svd_s_jvp` | f64 | 4 | `256x256` | - | 14.792 ± 0.434 | 20.175 ± 0.102 | 16.706 ± 0.377 | 17.654 ± 0.849 | - | - |
+| large | `grad_sum_svd_s_jvp` | f64 | 4 | `512x512` | - | 85.245 ± 0.786 | 112.262 ± 2.922 | 94.192 ± 1.940 | 105.963 ± 7.236 | - | - |
+| large | `grad_sum_svd_s_vjp` | f64 | 4 | `256x256` | - | 14.533 ± 0.085 | 20.540 ± 0.059 | 14.941 ± 0.400 | 18.819 ± 0.960 | - | - |
+| large | `grad_sum_svd_s_vjp` | f64 | 4 | `512x512` | - | 82.166 ± 0.574 | 111.872 ± 1.022 | 83.624 ± 1.186 | 114.521 ± 1.942 | - | - |
+| large | `matmul` | f64 | 4 | `128x128` | - | 0.072 ± 0.003 | 0.070 ± 0.001 | 0.155 ± 0.009 | 0.172 ± 0.030 | - | - |
+| large | `matmul` | f64 | 4 | `256x256` | - | 0.395 ± 0.005 | 0.397 ± 0.006 | 1.057 ± 1.048 | 0.750 ± 0.075 | - | - |
+| large | `matmul_rect` | f64 | 4 | `256x1024 * 1024x256` | - | 1.707 ± 0.018 | 1.620 ± 0.022 | 2.523 ± 0.206 | 2.713 ± 0.082 | - | - |
+| large | `qr` | f64 | 4 | `64x64` | - | 0.068 ± 0.001 | 0.067 ± 0.000 | 0.186 ± 0.032 | 0.117 ± 0.006 | - | - |
+| large | `solve` | f64 | 4 | `64x64,rhs=1` | - | 0.029 ± 0.000 | 0.028 ± 0.000 | 0.052 ± 0.001 | 0.060 ± 0.018 | - | - |
+| large | `solve` | f64 | 4 | `64x64,rhs=16` | - | 0.048 ± 0.003 | 0.043 ± 0.002 | 0.096 ± 0.004 | 0.165 ± 0.197 | - | - |
+| large | `solve` | f64 | 4 | `64x64,rhs=64` | - | 0.080 ± 0.000 | 0.061 ± 0.005 | 0.136 ± 0.015 | 0.194 ± 0.005 | - | - |
+| large | `svd` | f64 | 4 | `64x64` | - | 0.486 ± 0.004 | 0.488 ± 0.003 | 0.832 ± 0.011 | 0.866 ± 0.035 | - | - |
+| small | `eigh` | f64 | 4 | `2x2` | - | 0.008 ± 0.000 | 0.005 ± 0.000 | 0.008 ± 0.000 | 0.012 ± 0.000 | - | - |
+| small | `eigh` | f64 | 4 | `4x4` | - | 0.010 ± 0.000 | 0.006 ± 0.000 | 0.010 ± 0.000 | 0.015 ± 0.001 | - | - |
+| small | `eigh` | f64 | 4 | `8x8` | - | 0.014 ± 0.000 | 0.010 ± 0.000 | 0.014 ± 0.000 | 0.019 ± 0.000 | - | - |
+| small | `einsum_ij_jk_ik` | f64 | 4 | `2x2` | - | 0.004 ± 0.000 | 0.008 ± 0.000 | 0.013 ± 0.000 | 0.168 ± 0.004 | - | - |
+| small | `einsum_ij_jk_ik` | f64 | 4 | `4x4` | - | 0.003 ± 0.000 | 0.008 ± 0.000 | 0.013 ± 0.001 | 0.174 ± 0.002 | - | - |
+| small | `einsum_ij_jk_ik` | f64 | 4 | `8x8` | - | 0.004 ± 0.000 | 0.009 ± 0.000 | 0.014 ± 0.000 | 0.180 ± 0.002 | - | - |
+| small | `grad_sum_eigh_jvp` | f64 | 4 | `2x2` | - | 0.094 ± 0.001 | 0.042 ± 0.001 | 0.198 ± 0.006 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_eigh_jvp` | f64 | 4 | `4x4` | - | 0.090 ± 0.002 | 0.048 ± 0.002 | 0.202 ± 0.042 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_eigh_jvp` | f64 | 4 | `8x8` | - | 0.096 ± 0.003 | 0.058 ± 0.001 | 0.210 ± 0.003 | 0.019 ± 0.001 | - | - |
+| small | `grad_sum_eigh_vjp` | f64 | 4 | `2x2` | - | 0.088 ± 0.001 | 0.043 ± 0.001 | 0.194 ± 0.004 | 0.019 ± 0.001 | - | - |
+| small | `grad_sum_eigh_vjp` | f64 | 4 | `4x4` | - | 0.089 ± 0.002 | 0.049 ± 0.000 | 0.199 ± 0.004 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_eigh_vjp` | f64 | 4 | `8x8` | - | 0.093 ± 0.001 | 0.059 ± 0.000 | 0.205 ± 0.010 | 0.020 ± 0.003 | - | - |
+| small | `grad_sum_lu_jvp` | f64 | 4 | `2x2` | - | 0.271 ± 0.007 | 0.040 ± 0.000 | 0.384 ± 0.004 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_lu_jvp` | f64 | 4 | `4x4` | - | 0.227 ± 0.007 | 0.041 ± 0.001 | 0.376 ± 0.003 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_lu_jvp` | f64 | 4 | `8x8` | - | 0.242 ± 0.008 | 0.045 ± 0.000 | 0.382 ± 0.033 | 0.020 ± 0.002 | - | - |
+| small | `grad_sum_lu_vjp` | f64 | 4 | `2x2` | - | 0.284 ± 0.003 | 0.038 ± 0.000 | 0.334 ± 0.005 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_lu_vjp` | f64 | 4 | `4x4` | - | 0.237 ± 0.004 | 0.039 ± 0.000 | 0.337 ± 0.010 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_lu_vjp` | f64 | 4 | `8x8` | - | 0.253 ± 0.004 | 0.046 ± 0.001 | 0.337 ± 0.007 | 0.018 ± 0.003 | - | - |
+| small | `grad_sum_matmul_backward` | f64 | 4 | `2x2` | - | 0.040 ± 0.001 | 0.010 ± 0.000 | 0.072 ± 0.001 | 0.012 ± 0.000 | - | - |
+| small | `grad_sum_matmul_backward` | f64 | 4 | `4x4` | - | 0.039 ± 0.006 | 0.010 ± 0.000 | 0.074 ± 0.002 | 0.014 ± 0.001 | - | - |
+| small | `grad_sum_matmul_backward` | f64 | 4 | `8x8` | - | 0.036 ± 0.001 | 0.011 ± 0.000 | 0.075 ± 0.001 | 0.019 ± 0.007 | - | - |
+| small | `grad_sum_qr_jvp` | f64 | 4 | `2x2` | - | 0.284 ± 0.005 | 0.063 ± 0.001 | 0.289 ± 0.005 | 0.014 ± 0.000 | - | - |
+| small | `grad_sum_qr_jvp` | f64 | 4 | `4x4` | - | 0.244 ± 0.007 | 0.067 ± 0.001 | 0.286 ± 0.005 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_qr_jvp` | f64 | 4 | `8x8` | - | 0.285 ± 0.003 | 0.074 ± 0.001 | 0.290 ± 0.006 | 0.022 ± 0.001 | - | - |
+| small | `grad_sum_qr_vjp` | f64 | 4 | `2x2` | - | 0.287 ± 0.005 | 0.070 ± 0.001 | 0.319 ± 0.010 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_qr_vjp` | f64 | 4 | `4x4` | - | 0.252 ± 0.004 | 0.074 ± 0.001 | 0.315 ± 0.010 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_qr_vjp` | f64 | 4 | `8x8` | - | 0.271 ± 0.015 | 0.083 ± 0.002 | 0.318 ± 0.007 | 0.019 ± 0.001 | - | - |
+| small | `grad_sum_solve_backward` | f64 | 4 | `2x2,rhs=1` | - | 0.082 ± 0.006 | 0.043 ± 0.000 | 0.120 ± 0.001 | 0.019 ± 0.002 | - | - |
+| small | `grad_sum_solve_backward` | f64 | 4 | `4x4,rhs=1` | - | 0.084 ± 0.002 | 0.043 ± 0.002 | 0.124 ± 0.003 | 0.019 ± 0.004 | - | - |
+| small | `grad_sum_solve_backward` | f64 | 4 | `8x8,rhs=1` | - | 0.086 ± 0.004 | 0.047 ± 0.000 | 0.124 ± 0.001 | 0.019 ± 0.000 | - | - |
+| small | `grad_sum_solve_jvp` | f64 | 4 | `2x2,rhs=1` | - | 0.061 ± 0.001 | 0.029 ± 0.000 | 0.410 ± 0.003 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_solve_jvp` | f64 | 4 | `4x4,rhs=1` | - | 0.072 ± 0.002 | 0.030 ± 0.000 | 0.414 ± 0.004 | 0.013 ± 0.000 | - | - |
+| small | `grad_sum_solve_jvp` | f64 | 4 | `8x8,rhs=1` | - | 0.062 ± 0.001 | 0.032 ± 0.000 | 0.416 ± 0.007 | 0.014 ± 0.000 | - | - |
+| small | `grad_sum_solve_vjp` | f64 | 4 | `2x2,rhs=1` | - | 0.071 ± 0.003 | 0.031 ± 0.000 | 0.247 ± 0.003 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_solve_vjp` | f64 | 4 | `4x4,rhs=1` | - | 0.077 ± 0.002 | 0.031 ± 0.000 | 0.247 ± 0.005 | 0.015 ± 0.000 | - | - |
+| small | `grad_sum_solve_vjp` | f64 | 4 | `8x8,rhs=1` | - | 0.074 ± 0.001 | 0.034 ± 0.001 | 0.246 ± 0.003 | 0.016 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_backward` | f64 | 4 | `2x2` | - | 0.076 ± 0.006 | 0.025 ± 0.000 | 0.108 ± 0.004 | 0.014 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_backward` | f64 | 4 | `4x4` | - | 0.077 ± 0.005 | 0.029 ± 0.000 | 0.115 ± 0.001 | 0.019 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_backward` | f64 | 4 | `8x8` | - | 0.084 ± 0.008 | 0.042 ± 0.001 | 0.127 ± 0.001 | 0.028 ± 0.002 | - | - |
+| small | `grad_sum_svd_s_jvp` | f64 | 4 | `2x2` | - | 0.070 ± 0.002 | 0.026 ± 0.000 | 0.264 ± 0.002 | 0.014 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_jvp` | f64 | 4 | `4x4` | - | 0.071 ± 0.001 | 0.031 ± 0.000 | 0.269 ± 0.004 | 0.018 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_jvp` | f64 | 4 | `8x8` | - | 0.091 ± 0.002 | 0.044 ± 0.001 | 0.284 ± 0.002 | 0.026 ± 0.000 | - | - |
+| small | `grad_sum_svd_s_vjp` | f64 | 4 | `2x2` | - | 0.052 ± 0.001 | 0.025 ± 0.000 | 0.213 ± 0.010 | 0.015 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_vjp` | f64 | 4 | `4x4` | - | 0.051 ± 0.000 | 0.030 ± 0.001 | 0.216 ± 0.003 | 0.019 ± 0.001 | - | - |
+| small | `grad_sum_svd_s_vjp` | f64 | 4 | `8x8` | - | 0.068 ± 0.001 | 0.042 ± 0.001 | 0.229 ± 0.003 | 0.032 ± 0.000 | - | - |
+| small | `matmul` | f64 | 4 | `2x2` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.002 ± 0.000 | 0.009 ± 0.000 | - | - |
+| small | `matmul` | f64 | 4 | `32x32` | - | 0.004 ± 0.000 | 0.005 ± 0.000 | 0.017 ± 4.227 | 0.013 ± 0.001 | - | - |
+| small | `matmul` | f64 | 4 | `4x4` | - | 0.003 ± 0.000 | 0.003 ± 0.000 | 0.002 ± 0.000 | 0.010 ± 0.000 | - | - |
+| small | `matmul` | f64 | 4 | `64x64` | - | 0.032 ± 0.000 | 0.031 ± 0.001 | 0.035 ± 0.001 | 0.039 ± 0.002 | - | - |
+| small | `matmul` | f64 | 4 | `8x8` | - | 0.003 ± 0.000 | 0.003 ± 0.002 | 0.003 ± 0.000 | 0.015 ± 0.005 | - | - |
+| small | `qr` | f64 | 4 | `2x2` | - | 0.008 ± 0.000 | 0.004 ± 0.000 | 0.011 ± 0.000 | 0.012 ± 0.000 | - | - |
+| small | `qr` | f64 | 4 | `4x4` | - | 0.007 ± 0.000 | 0.005 ± 0.000 | 0.012 ± 0.000 | 0.012 ± 0.001 | - | - |
+| small | `qr` | f64 | 4 | `8x8` | - | 0.008 ± 0.000 | 0.006 ± 0.000 | 0.013 ± 0.001 | 0.015 ± 0.000 | - | - |
+| small | `solve` | f64 | 4 | `2x2,rhs=1` | - | 0.008 ± 0.000 | 0.005 ± 0.000 | 0.016 ± 0.000 | 0.011 ± 0.000 | - | - |
+| small | `solve` | f64 | 4 | `2x2,rhs=4` | - | 0.006 ± 0.000 | 0.006 ± 0.000 | 0.016 ± 0.000 | 0.011 ± 0.000 | - | - |
+| small | `solve` | f64 | 4 | `4x4,rhs=1` | - | 0.009 ± 0.000 | 0.006 ± 0.000 | 0.016 ± 0.000 | 0.012 ± 0.001 | - | - |
+| small | `solve` | f64 | 4 | `4x4,rhs=4` | - | 0.007 ± 0.000 | 0.006 ± 0.000 | 0.016 ± 0.000 | 0.011 ± 0.000 | - | - |
+| small | `solve` | f64 | 4 | `8x8,rhs=1` | - | 0.009 ± 0.000 | 0.006 ± 0.000 | 0.017 ± 0.000 | 0.012 ± 0.000 | - | - |
+| small | `solve` | f64 | 4 | `8x8,rhs=4` | - | 0.008 ± 0.000 | 0.006 ± 0.000 | 0.017 ± 0.000 | 0.012 ± 0.000 | - | - |
+| small | `svd` | f64 | 4 | `2x2` | - | 0.012 ± 0.000 | 0.006 ± 0.000 | 0.011 ± 0.000 | 0.016 ± 0.001 | - | - |
+| small | `svd` | f64 | 4 | `4x4` | - | 0.013 ± 0.001 | 0.008 ± 0.000 | 0.016 ± 0.001 | 0.019 ± 0.001 | - | - |
+| small | `svd` | f64 | 4 | `8x8` | - | 0.019 ± 0.000 | 0.015 ± 0.000 | 0.024 ± 0.000 | 0.027 ± 0.001 | - | - |
 
 ### Cross-Backend Spread Audit
 
 Rows with a successful cell more than 10x faster than the slowest successful cell are flagged for operation-specific review. This cross-backend spread check is a warning, not a correctness verdict.
 
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `pytorch-cpu` is 10.6x faster than the slowest successful cell (`jax-cpu`, 0.096 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `tenferro-eager` is 51.7x faster than the slowest successful cell (`jax-cpu`, 0.096 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 49.3x faster than the slowest successful cell (`jax-cpu`, 0.096 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch64 (native batch layout)`): `tenferro-eager` is 70.2x faster than the slowest successful cell (`jax-cpu`, 0.107 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 51.8x faster than the slowest successful cell (`jax-cpu`, 0.107 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch1024 (native batch layout)`): `tenferro-eager` is 12.7x faster than the slowest successful cell (`jax-cpu`, 0.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch1024 (native batch layout)`): `tenferro-trace` is 12.6x faster than the slowest successful cell (`jax-cpu`, 0.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch16 (native batch layout)`): `tenferro-eager` is 66.7x faster than the slowest successful cell (`jax-cpu`, 0.109 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch16 (native batch layout)`): `tenferro-trace` is 49.2x faster than the slowest successful cell (`jax-cpu`, 0.109 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch64 (native batch layout)`): `tenferro-eager` is 48.8x faster than the slowest successful cell (`jax-cpu`, 0.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch64 (native batch layout)`): `tenferro-trace` is 38.6x faster than the slowest successful cell (`jax-cpu`, 0.114 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/grad_sum_batched_matmul_backward` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 10.2x faster than the slowest successful cell (`pytorch-cpu`, 0.064 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `batched/grad_sum_batched_matmul_backward` (f64, threads=4, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 10.2x faster than the slowest successful cell (`pytorch-cpu`, 0.068 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/eigh` (f64, threads=4, shape=`2x2`): `pytorch-cpu` is 11.8x faster than the slowest successful cell (`tenferro-eager`, 0.054 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/eigh` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 18.0x faster than the slowest successful cell (`tenferro-eager`, 0.054 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/eigh` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 12.8x faster than the slowest successful cell (`tenferro-eager`, 0.051 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`2x2`): `pytorch-cpu` is 11.7x faster than the slowest successful cell (`jax-cpu`, 0.096 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 19.6x faster than the slowest successful cell (`jax-cpu`, 0.096 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`4x4`): `pytorch-cpu` is 11.5x faster than the slowest successful cell (`jax-cpu`, 0.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 19.2x faster than the slowest successful cell (`jax-cpu`, 0.095 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`8x8`): `pytorch-cpu` is 12.1x faster than the slowest successful cell (`jax-cpu`, 0.109 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`8x8`): `tenferro-trace` is 21.7x faster than the slowest successful cell (`jax-cpu`, 0.109 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 46.3x faster than the slowest successful cell (`tenferro-eager`, 0.355 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 20.1x faster than the slowest successful cell (`tenferro-eager`, 0.355 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 20.4x faster than the slowest successful cell (`tenferro-eager`, 0.191 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_jvp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 11.7x faster than the slowest successful cell (`tenferro-eager`, 0.169 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 44.8x faster than the slowest successful cell (`tenferro-eager`, 0.350 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 21.1x faster than the slowest successful cell (`tenferro-eager`, 0.350 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 19.7x faster than the slowest successful cell (`tenferro-eager`, 0.189 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 10.1x faster than the slowest successful cell (`tenferro-eager`, 0.189 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_eigh_vjp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 11.1x faster than the slowest successful cell (`tenferro-eager`, 0.167 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 138.7x faster than the slowest successful cell (`tenferro-eager`, 1.210 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 54.7x faster than the slowest successful cell (`tenferro-eager`, 1.210 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 58.5x faster than the slowest successful cell (`tenferro-eager`, 0.554 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 24.6x faster than the slowest successful cell (`tenferro-eager`, 0.554 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 36.0x faster than the slowest successful cell (`tenferro-eager`, 0.575 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`8x8`): `tenferro-trace` is 23.9x faster than the slowest successful cell (`tenferro-eager`, 0.575 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 133.0x faster than the slowest successful cell (`tenferro-eager`, 1.176 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 57.8x faster than the slowest successful cell (`tenferro-eager`, 1.176 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 54.6x faster than the slowest successful cell (`tenferro-eager`, 0.523 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 25.1x faster than the slowest successful cell (`tenferro-eager`, 0.523 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 36.2x faster than the slowest successful cell (`tenferro-eager`, 0.532 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`8x8`): `tenferro-trace` is 23.5x faster than the slowest successful cell (`tenferro-eager`, 0.532 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=4, shape=`2x2`): `jax-cpu` is 16.7x faster than the slowest successful cell (`tenferro-eager`, 0.153 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 25.7x faster than the slowest successful cell (`tenferro-eager`, 0.153 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 10.9x faster than the slowest successful cell (`tenferro-eager`, 0.066 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_matmul_backward` (f64, threads=4, shape=`8x8`): `tenferro-trace` is 10.2x faster than the slowest successful cell (`tenferro-eager`, 0.068 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 143.2x faster than the slowest successful cell (`tenferro-eager`, 1.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`2x2`): `pytorch-cpu` is 10.1x faster than the slowest successful cell (`tenferro-eager`, 1.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 44.8x faster than the slowest successful cell (`tenferro-eager`, 1.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 58.8x faster than the slowest successful cell (`tenferro-eager`, 0.582 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 20.7x faster than the slowest successful cell (`tenferro-eager`, 0.582 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 35.1x faster than the slowest successful cell (`tenferro-eager`, 0.583 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`8x8`): `tenferro-trace` is 18.8x faster than the slowest successful cell (`tenferro-eager`, 0.583 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 148.9x faster than the slowest successful cell (`tenferro-eager`, 1.219 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 44.1x faster than the slowest successful cell (`tenferro-eager`, 1.219 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 59.1x faster than the slowest successful cell (`tenferro-eager`, 0.557 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 19.5x faster than the slowest successful cell (`tenferro-eager`, 0.557 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 37.0x faster than the slowest successful cell (`tenferro-eager`, 0.547 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`8x8`): `tenferro-trace` is 17.5x faster than the slowest successful cell (`tenferro-eager`, 0.547 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=4, shape=`2x2,rhs=1`): `jax-cpu` is 23.8x faster than the slowest successful cell (`tenferro-eager`, 0.286 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=4, shape=`2x2,rhs=1`): `tenferro-trace` is 13.4x faster than the slowest successful cell (`tenferro-eager`, 0.286 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=4, shape=`4x4,rhs=1`): `jax-cpu` is 19.3x faster than the slowest successful cell (`tenferro-eager`, 0.242 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=4, shape=`4x4,rhs=1`): `tenferro-trace` is 11.5x faster than the slowest successful cell (`tenferro-eager`, 0.242 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_backward` (f64, threads=4, shape=`8x8,rhs=1`): `jax-cpu` is 16.2x faster than the slowest successful cell (`tenferro-eager`, 0.203 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`2x2,rhs=1`): `jax-cpu` is 28.1x faster than the slowest successful cell (`tenferro-eager`, 0.243 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`2x2,rhs=1`): `tenferro-trace` is 16.3x faster than the slowest successful cell (`tenferro-eager`, 0.243 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`4x4,rhs=1`): `jax-cpu` is 25.3x faster than the slowest successful cell (`tenferro-eager`, 0.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`4x4,rhs=1`): `tenferro-trace` is 14.7x faster than the slowest successful cell (`tenferro-eager`, 0.220 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`8x8,rhs=1`): `jax-cpu` is 22.9x faster than the slowest successful cell (`pytorch-cpu`, 0.210 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`8x8,rhs=1`): `tenferro-trace` is 13.1x faster than the slowest successful cell (`pytorch-cpu`, 0.210 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`2x2,rhs=1`): `jax-cpu` is 30.2x faster than the slowest successful cell (`tenferro-eager`, 0.280 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`2x2,rhs=1`): `tenferro-trace` is 19.4x faster than the slowest successful cell (`tenferro-eager`, 0.280 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`4x4,rhs=1`): `jax-cpu` is 24.9x faster than the slowest successful cell (`tenferro-eager`, 0.236 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`4x4,rhs=1`): `tenferro-trace` is 16.5x faster than the slowest successful cell (`tenferro-eager`, 0.236 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`8x8,rhs=1`): `jax-cpu` is 20.4x faster than the slowest successful cell (`tenferro-eager`, 0.203 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`8x8,rhs=1`): `tenferro-trace` is 13.4x faster than the slowest successful cell (`tenferro-eager`, 0.203 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=4, shape=`2x2`): `jax-cpu` is 29.4x faster than the slowest successful cell (`tenferro-eager`, 0.273 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 23.2x faster than the slowest successful cell (`tenferro-eager`, 0.273 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=4, shape=`4x4`): `jax-cpu` is 14.7x faster than the slowest successful cell (`tenferro-eager`, 0.164 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_backward` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 11.0x faster than the slowest successful cell (`tenferro-eager`, 0.164 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 27.9x faster than the slowest successful cell (`tenferro-eager`, 0.233 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_jvp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 17.9x faster than the slowest successful cell (`tenferro-eager`, 0.233 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 13.3x faster than the slowest successful cell (`tenferro-eager`, 0.144 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_vjp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 25.6x faster than the slowest successful cell (`tenferro-eager`, 0.225 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/grad_sum_svd_s_vjp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 19.2x faster than the slowest successful cell (`tenferro-eager`, 0.225 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/matmul` (f64, threads=4, shape=`2x2`): `pytorch-cpu` is 10.4x faster than the slowest successful cell (`tenferro-eager`, 0.014 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/qr` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 18.2x faster than the slowest successful cell (`tenferro-eager`, 0.054 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/solve` (f64, threads=4, shape=`4x4,rhs=1`): `tenferro-trace` is 14.3x faster than the slowest successful cell (`tenferro-eager`, 0.052 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/svd` (f64, threads=4, shape=`2x2`): `pytorch-cpu` is 13.1x faster than the slowest successful cell (`tenferro-eager`, 0.081 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/svd` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 19.1x faster than the slowest successful cell (`tenferro-eager`, 0.081 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
-- `small/svd` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 11.4x faster than the slowest successful cell (`tenferro-eager`, 0.064 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `pytorch-cpu` is 11.9x faster than the slowest successful cell (`jax-cpu`, 0.172 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `tenferro-eager` is 71.2x faster than the slowest successful cell (`jax-cpu`, 0.172 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 53.0x faster than the slowest successful cell (`jax-cpu`, 0.172 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch64 (native batch layout)`): `pytorch-cpu` is 11.1x faster than the slowest successful cell (`jax-cpu`, 0.186 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch64 (native batch layout)`): `tenferro-eager` is 73.9x faster than the slowest successful cell (`jax-cpu`, 0.186 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 54.6x faster than the slowest successful cell (`jax-cpu`, 0.186 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch1024 (native batch layout)`): `tenferro-eager` is 10.3x faster than the slowest successful cell (`jax-cpu`, 0.242 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch16 (native batch layout)`): `pytorch-cpu` is 12.3x faster than the slowest successful cell (`jax-cpu`, 0.215 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch16 (native batch layout)`): `tenferro-eager` is 78.2x faster than the slowest successful cell (`jax-cpu`, 0.215 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch16 (native batch layout)`): `tenferro-trace` is 60.4x faster than the slowest successful cell (`jax-cpu`, 0.215 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch64 (native batch layout)`): `tenferro-eager` is 67.3x faster than the slowest successful cell (`jax-cpu`, 0.231 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/batched_matmul_ikb_kjb_ijb` (f64, threads=4, shape=`4x4xbatch64 (native batch layout)`): `tenferro-trace` is 56.0x faster than the slowest successful cell (`jax-cpu`, 0.231 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `jax-cpu` is 11.0x faster than the slowest successful cell (`pytorch-cpu`, 0.146 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=4, shape=`2x2xbatch16 (native batch layout)`): `tenferro-trace` is 14.2x faster than the slowest successful cell (`pytorch-cpu`, 0.146 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=4, shape=`2x2xbatch64 (native batch layout)`): `tenferro-trace` is 14.1x faster than the slowest successful cell (`pytorch-cpu`, 0.153 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=4, shape=`4x4xbatch16 (native batch layout)`): `tenferro-trace` is 13.9x faster than the slowest successful cell (`pytorch-cpu`, 0.157 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `batched/grad_sum_batched_matmul_backward` (f64, threads=4, shape=`4x4xbatch64 (native batch layout)`): `tenferro-trace` is 12.6x faster than the slowest successful cell (`pytorch-cpu`, 0.178 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`2x2`): `pytorch-cpu` is 13.1x faster than the slowest successful cell (`jax-cpu`, 0.168 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`2x2`): `tenferro-eager` is 45.3x faster than the slowest successful cell (`jax-cpu`, 0.168 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 21.1x faster than the slowest successful cell (`jax-cpu`, 0.168 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`4x4`): `pytorch-cpu` is 13.3x faster than the slowest successful cell (`jax-cpu`, 0.174 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`4x4`): `tenferro-eager` is 59.1x faster than the slowest successful cell (`jax-cpu`, 0.174 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`4x4`): `tenferro-trace` is 21.8x faster than the slowest successful cell (`jax-cpu`, 0.174 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`8x8`): `pytorch-cpu` is 13.0x faster than the slowest successful cell (`jax-cpu`, 0.180 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`8x8`): `tenferro-eager` is 51.3x faster than the slowest successful cell (`jax-cpu`, 0.180 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/einsum_ij_jk_ik` (f64, threads=4, shape=`8x8`): `tenferro-trace` is 20.7x faster than the slowest successful cell (`jax-cpu`, 0.180 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 15.7x faster than the slowest successful cell (`pytorch-cpu`, 0.198 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 13.1x faster than the slowest successful cell (`pytorch-cpu`, 0.202 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_jvp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 11.1x faster than the slowest successful cell (`pytorch-cpu`, 0.210 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_vjp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 12.4x faster than the slowest successful cell (`pytorch-cpu`, 0.199 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_eigh_vjp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 10.5x faster than the slowest successful cell (`pytorch-cpu`, 0.205 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 28.8x faster than the slowest successful cell (`pytorch-cpu`, 0.384 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 25.1x faster than the slowest successful cell (`pytorch-cpu`, 0.376 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_jvp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 18.8x faster than the slowest successful cell (`pytorch-cpu`, 0.382 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 25.0x faster than the slowest successful cell (`pytorch-cpu`, 0.334 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 21.6x faster than the slowest successful cell (`pytorch-cpu`, 0.337 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_lu_vjp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 18.4x faster than the slowest successful cell (`pytorch-cpu`, 0.337 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 20.7x faster than the slowest successful cell (`pytorch-cpu`, 0.289 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 18.1x faster than the slowest successful cell (`pytorch-cpu`, 0.286 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_jvp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 13.1x faster than the slowest successful cell (`pytorch-cpu`, 0.290 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 24.7x faster than the slowest successful cell (`pytorch-cpu`, 0.319 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 20.2x faster than the slowest successful cell (`pytorch-cpu`, 0.315 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_qr_vjp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 16.9x faster than the slowest successful cell (`pytorch-cpu`, 0.318 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`2x2,rhs=1`): `jax-cpu` is 31.5x faster than the slowest successful cell (`pytorch-cpu`, 0.410 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`2x2,rhs=1`): `tenferro-trace` is 14.2x faster than the slowest successful cell (`pytorch-cpu`, 0.410 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`4x4,rhs=1`): `jax-cpu` is 31.3x faster than the slowest successful cell (`pytorch-cpu`, 0.414 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`4x4,rhs=1`): `tenferro-trace` is 14.0x faster than the slowest successful cell (`pytorch-cpu`, 0.414 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`8x8,rhs=1`): `jax-cpu` is 28.8x faster than the slowest successful cell (`pytorch-cpu`, 0.416 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_jvp` (f64, threads=4, shape=`8x8,rhs=1`): `tenferro-trace` is 13.1x faster than the slowest successful cell (`pytorch-cpu`, 0.416 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`2x2,rhs=1`): `jax-cpu` is 16.6x faster than the slowest successful cell (`pytorch-cpu`, 0.247 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`4x4,rhs=1`): `jax-cpu` is 16.2x faster than the slowest successful cell (`pytorch-cpu`, 0.247 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_solve_vjp` (f64, threads=4, shape=`8x8,rhs=1`): `jax-cpu` is 15.2x faster than the slowest successful cell (`pytorch-cpu`, 0.246 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 18.9x faster than the slowest successful cell (`pytorch-cpu`, 0.264 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=4, shape=`2x2`): `tenferro-trace` is 10.0x faster than the slowest successful cell (`pytorch-cpu`, 0.264 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 14.8x faster than the slowest successful cell (`pytorch-cpu`, 0.269 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_jvp` (f64, threads=4, shape=`8x8`): `jax-cpu` is 10.9x faster than the slowest successful cell (`pytorch-cpu`, 0.284 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_vjp` (f64, threads=4, shape=`2x2`): `jax-cpu` is 14.1x faster than the slowest successful cell (`pytorch-cpu`, 0.213 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
+- `small/grad_sum_svd_s_vjp` (f64, threads=4, shape=`4x4`): `jax-cpu` is 11.4x faster than the slowest successful cell (`pytorch-cpu`, 0.216 ms). Audit fixture semantics, synchronization, labels, and operation-specific bandwidth/FLOP bounds.
 
 ### Physical Bound Audit
 
