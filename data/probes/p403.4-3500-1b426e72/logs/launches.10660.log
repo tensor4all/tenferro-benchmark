@@ -1,0 +1,222 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+job=10660 host=EVO-X2 start=2026-12-31T20:54:32+00:00 launches_per_arm=10 out=results/launches-10660
+before_rev=437bf9445ff8e20e4b43e5472e6d149142c85a69 before_binary_sha256=cd3caae03bf104045cc576e4c3dbc2041ad9bf5c1a149ef7cee8905bdfa64e41
+after_rev=1b426e72cb051c60ce54fc140260c2ec1cdd2e23 after_binary_sha256=0c771a488f23a6a21292a3b6ec4aaf63bcaf39e860ef204e6065baad1f56ce07 example_sha256=0f1293696296f431e4f09cb3997db7b3236dccbd4e44450c6eefad6764550de2
+alloc_cpus=0-15 measured_cpu=0 observer_cpu=1
+governor=performance boost=0 scaling_max_freq=3000000
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.786 rows=6
+ROW suite=linalg row='svd n=2' ours=1545.8 bare=1298.7 diff=247.1 aa=2.2 limit=200 valid=true gate=FAIL mhz=2976.0 min=2969.5 samples=732
+ROW suite=linalg row='svd n=8' ours=6194.2 bare=5890.4 diff=293.2 aa=6.8 limit= valid=true gate=REPORT mhz=2975.7 min=2969.5 samples=611
+ROW suite=linalg row='svd n=32' ours=50385.0 bare=50038.4 diff=391.8 aa=189.5 limit= valid=true gate=REPORT mhz=2975.4 min=2969.5 samples=468
+ROW suite=linalg row='cholesky n=2' ours=359.5 bare=233.5 diff=125.5 aa=0.6 limit=60 valid=true gate=FAIL mhz=2975.3 min=2969.5 samples=359
+ROW suite=linalg row='cholesky n=8' ours=545.7 bare=408.5 diff=137.6 aa=1.0 limit= valid=true gate=REPORT mhz=2974.6 min=2969.5 samples=233
+ROW suite=linalg row='cholesky n=32' ours=2156.9 bare=2181.3 diff=-26.7 aa=4.5 limit= valid=true gate=REPORT mhz=2972.6 min=2969.5 samples=109
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.770 rows=6
+ROW suite=linalg row='svd n=2' ours=1553.9 bare=1314.0 diff=233.0 aa=1.9 limit=200 valid=true gate=FAIL mhz=2974.8 min=2967.5 samples=717
+ROW suite=linalg row='svd n=8' ours=6232.5 bare=5984.1 diff=245.8 aa=16.8 limit= valid=true gate=REPORT mhz=2974.6 min=2967.5 samples=597
+ROW suite=linalg row='svd n=32' ours=49734.7 bare=49632.9 diff=132.7 aa=240.2 limit= valid=true gate=REPORT mhz=2974.4 min=2967.5 samples=456
+ROW suite=linalg row='cholesky n=2' ours=309.3 bare=256.5 diff=52.7 aa=0.5 limit=60 valid=true gate=PASS mhz=2974.2 min=2967.5 samples=343
+ROW suite=linalg row='cholesky n=8' ours=498.9 bare=429.6 diff=68.9 aa=0.8 limit= valid=true gate=REPORT mhz=2973.0 min=2967.5 samples=225
+ROW suite=linalg row='cholesky n=32' ours=2006.6 bare=2117.9 diff=-113.6 aa=4.8 limit= valid=true gate=REPORT mhz=2972.0 min=2968.9 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.773 rows=6
+ROW suite=linalg row='svd n=2' ours=1553.9 bare=1310.4 diff=244.3 aa=15.4 limit=200 valid=true gate=FAIL mhz=2974.4 min=2968.9 samples=720
+ROW suite=linalg row='svd n=8' ours=6182.1 bare=5937.6 diff=243.1 aa=6.2 limit= valid=true gate=REPORT mhz=2974.2 min=2968.9 samples=598
+ROW suite=linalg row='svd n=32' ours=50261.3 bare=50138.2 diff=104.7 aa=174.5 limit= valid=true gate=REPORT mhz=2974.0 min=2968.9 samples=455
+ROW suite=linalg row='cholesky n=2' ours=320.4 bare=246.4 diff=74.1 aa=0.5 limit=60 valid=true gate=FAIL mhz=2974.3 min=2968.9 samples=346
+ROW suite=linalg row='cholesky n=8' ours=515.5 bare=423.2 diff=93.3 aa=0.7 limit= valid=true gate=REPORT mhz=2973.2 min=2968.9 samples=225
+ROW suite=linalg row='cholesky n=32' ours=2128.1 bare=2184.8 diff=-56.0 aa=7.3 limit= valid=true gate=REPORT mhz=2972.1 min=2968.9 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.778 rows=6
+ROW suite=linalg row='svd n=2' ours=1551.1 bare=1305.7 diff=245.3 aa=1.4 limit=200 valid=true gate=FAIL mhz=2975.5 min=2970.4 samples=726
+ROW suite=linalg row='svd n=8' ours=6230.5 bare=5977.2 diff=257.7 aa=9.3 limit= valid=true gate=REPORT mhz=2975.2 min=2970.4 samples=604
+ROW suite=linalg row='svd n=32' ours=50016.9 bare=49888.7 diff=88.2 aa=172.8 limit= valid=true gate=REPORT mhz=2974.8 min=2970.4 samples=463
+ROW suite=linalg row='cholesky n=2' ours=301.1 bare=232.2 diff=68.8 aa=0.8 limit=60 valid=true gate=FAIL mhz=2974.6 min=2970.4 samples=350
+ROW suite=linalg row='cholesky n=8' ours=481.9 bare=404.0 diff=78.4 aa=0.9 limit= valid=true gate=REPORT mhz=2974.1 min=2970.4 samples=228
+ROW suite=linalg row='cholesky n=32' ours=1991.3 bare=2077.0 diff=-81.9 aa=3.4 limit= valid=true gate=REPORT mhz=2972.5 min=2970.4 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.770 rows=6
+ROW suite=linalg row='svd n=2' ours=1544.0 bare=1298.1 diff=246.0 aa=1.2 limit=200 valid=true gate=FAIL mhz=2974.2 min=2967.0 samples=718
+ROW suite=linalg row='svd n=8' ours=6177.2 bare=5952.5 diff=230.2 aa=8.2 limit= valid=true gate=REPORT mhz=2973.8 min=2967.0 samples=596
+ROW suite=linalg row='svd n=32' ours=50249.7 bare=49967.9 diff=232.3 aa=168.4 limit= valid=true gate=REPORT mhz=2973.5 min=2967.0 samples=454
+ROW suite=linalg row='cholesky n=2' ours=321.1 bare=261.7 diff=59.8 aa=0.5 limit=60 valid=true gate=PASS mhz=2973.3 min=2967.0 samples=346
+ROW suite=linalg row='cholesky n=8' ours=522.5 bare=434.8 diff=87.6 aa=0.6 limit= valid=true gate=REPORT mhz=2973.0 min=2967.0 samples=227
+ROW suite=linalg row='cholesky n=32' ours=2136.3 bare=2202.4 diff=-68.1 aa=4.6 limit= valid=true gate=REPORT mhz=2971.7 min=2967.3 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.773 rows=6
+ROW suite=linalg row='svd n=2' ours=1554.1 bare=1304.1 diff=250.2 aa=0.7 limit=200 valid=true gate=FAIL mhz=2974.5 min=2967.7 samples=721
+ROW suite=linalg row='svd n=8' ours=6163.5 bare=6005.2 diff=162.8 aa=14.3 limit= valid=true gate=REPORT mhz=2974.2 min=2967.7 samples=599
+ROW suite=linalg row='svd n=32' ours=49356.7 bare=49306.4 diff=-45.5 aa=195.0 limit= valid=true gate=REPORT mhz=2974.0 min=2967.7 samples=457
+ROW suite=linalg row='cholesky n=2' ours=301.1 bare=232.5 diff=68.4 aa=0.7 limit=60 valid=true gate=FAIL mhz=2974.0 min=2967.7 samples=345
+ROW suite=linalg row='cholesky n=8' ours=479.8 bare=405.4 diff=73.9 aa=11.4 limit= valid=true gate=REPORT mhz=2971.8 min=2967.7 samples=224
+ROW suite=linalg row='cholesky n=32' ours=1998.5 bare=2104.7 diff=-108.1 aa=3.6 limit= valid=true gate=REPORT mhz=2970.4 min=2968.0 samples=107
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.782 rows=6
+ROW suite=linalg row='svd n=2' ours=1541.9 bare=1295.9 diff=245.6 aa=1.8 limit=200 valid=true gate=FAIL mhz=2975.2 min=2969.8 samples=729
+ROW suite=linalg row='svd n=8' ours=6169.3 bare=5913.3 diff=258.9 aa=24.7 limit= valid=true gate=REPORT mhz=2975.1 min=2969.8 samples=607
+ROW suite=linalg row='svd n=32' ours=50177.4 bare=49892.9 diff=239.8 aa=137.2 limit= valid=true gate=REPORT mhz=2974.9 min=2969.8 samples=465
+ROW suite=linalg row='cholesky n=2' ours=337.5 bare=233.2 diff=104.4 aa=0.6 limit=60 valid=true gate=FAIL mhz=2974.6 min=2969.8 samples=351
+ROW suite=linalg row='cholesky n=8' ours=530.3 bare=419.6 diff=110.6 aa=0.8 limit= valid=true gate=REPORT mhz=2974.1 min=2969.8 samples=226
+ROW suite=linalg row='cholesky n=32' ours=2143.0 bare=2204.3 diff=-59.5 aa=4.4 limit= valid=true gate=REPORT mhz=2972.5 min=2969.8 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.774 rows=6
+ROW suite=linalg row='svd n=2' ours=1539.8 bare=1295.1 diff=245.5 aa=1.6 limit=200 valid=true gate=FAIL mhz=2975.6 min=2969.5 samples=721
+ROW suite=linalg row='svd n=8' ours=6221.8 bare=5997.7 diff=220.0 aa=16.1 limit= valid=true gate=REPORT mhz=2975.6 min=2969.5 samples=600
+ROW suite=linalg row='svd n=32' ours=49810.7 bare=49689.7 diff=157.0 aa=153.7 limit= valid=true gate=REPORT mhz=2975.3 min=2969.5 samples=459
+ROW suite=linalg row='cholesky n=2' ours=286.8 bare=245.5 diff=41.5 aa=0.7 limit=60 valid=true gate=PASS mhz=2975.0 min=2969.5 samples=346
+ROW suite=linalg row='cholesky n=8' ours=470.5 bare=430.9 diff=39.0 aa=2.7 limit= valid=true gate=REPORT mhz=2974.2 min=2969.5 samples=227
+ROW suite=linalg row='cholesky n=32' ours=1989.8 bare=2078.1 diff=-95.4 aa=6.2 limit= valid=true gate=REPORT mhz=2972.4 min=2969.5 samples=109
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.775 rows=6
+ROW suite=linalg row='svd n=2' ours=1556.6 bare=1309.3 diff=248.0 aa=1.6 limit=200 valid=true gate=FAIL mhz=2975.5 min=2970.0 samples=722
+ROW suite=linalg row='svd n=8' ours=6169.9 bare=5845.0 diff=320.9 aa=9.1 limit= valid=true gate=REPORT mhz=2975.2 min=2970.0 samples=600
+ROW suite=linalg row='svd n=32' ours=51108.7 bare=50381.8 diff=734.2 aa=152.4 limit= valid=true gate=REPORT mhz=2974.9 min=2970.0 samples=459
+ROW suite=linalg row='cholesky n=2' ours=338.9 bare=245.4 diff=93.1 aa=0.6 limit=60 valid=true gate=FAIL mhz=2974.9 min=2970.0 samples=350
+ROW suite=linalg row='cholesky n=8' ours=526.7 bare=414.6 diff=111.8 aa=0.6 limit= valid=true gate=REPORT mhz=2974.0 min=2970.0 samples=229
+ROW suite=linalg row='cholesky n=32' ours=2150.6 bare=2195.0 diff=-42.1 aa=4.5 limit= valid=true gate=REPORT mhz=2972.4 min=2970.6 samples=107
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.777 rows=6
+ROW suite=linalg row='svd n=2' ours=1532.7 bare=1309.0 diff=224.2 aa=2.2 limit=200 valid=true gate=FAIL mhz=2975.7 min=2968.8 samples=724
+ROW suite=linalg row='svd n=8' ours=6128.6 bare=6007.1 diff=122.8 aa=7.9 limit= valid=true gate=REPORT mhz=2975.7 min=2968.8 samples=603
+ROW suite=linalg row='svd n=32' ours=50048.2 bare=49741.9 diff=264.8 aa=158.5 limit= valid=true gate=REPORT mhz=2975.7 min=2968.8 samples=462
+ROW suite=linalg row='cholesky n=2' ours=306.9 bare=238.6 diff=68.0 aa=0.3 limit=60 valid=true gate=FAIL mhz=2975.8 min=2968.8 samples=349
+ROW suite=linalg row='cholesky n=8' ours=491.8 bare=432.9 diff=58.8 aa=1.5 limit= valid=true gate=REPORT mhz=2974.8 min=2968.8 samples=227
+ROW suite=linalg row='cholesky n=32' ours=2013.6 bare=2064.9 diff=-50.4 aa=5.0 limit= valid=true gate=REPORT mhz=2972.8 min=2968.8 samples=109
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.781 rows=6
+ROW suite=linalg row='svd n=2' ours=1539.3 bare=1297.1 diff=242.9 aa=1.4 limit=200 valid=true gate=FAIL mhz=2974.4 min=2968.6 samples=728
+ROW suite=linalg row='svd n=8' ours=6101.8 bare=5866.8 diff=238.2 aa=7.3 limit= valid=true gate=REPORT mhz=2974.1 min=2968.6 samples=606
+ROW suite=linalg row='svd n=32' ours=50367.9 bare=49772.2 diff=513.7 aa=244.5 limit= valid=true gate=REPORT mhz=2973.8 min=2968.6 samples=467
+ROW suite=linalg row='cholesky n=2' ours=335.3 bare=232.0 diff=103.2 aa=0.9 limit=60 valid=true gate=FAIL mhz=2973.7 min=2968.6 samples=353
+ROW suite=linalg row='cholesky n=8' ours=523.0 bare=425.9 diff=97.1 aa=1.3 limit= valid=true gate=REPORT mhz=2973.7 min=2968.6 samples=228
+ROW suite=linalg row='cholesky n=32' ours=2179.5 bare=2220.8 diff=-36.8 aa=5.8 limit= valid=true gate=REPORT mhz=2972.7 min=2970.4 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.771 rows=6
+ROW suite=linalg row='svd n=2' ours=1541.0 bare=1304.2 diff=237.4 aa=1.3 limit=200 valid=true gate=FAIL mhz=2974.8 min=2969.9 samples=719
+ROW suite=linalg row='svd n=8' ours=6247.6 bare=5967.4 diff=281.4 aa=7.1 limit= valid=true gate=REPORT mhz=2974.6 min=2969.9 samples=597
+ROW suite=linalg row='svd n=32' ours=49489.4 bare=49194.5 diff=328.5 aa=188.8 limit= valid=true gate=REPORT mhz=2974.5 min=2969.9 samples=456
+ROW suite=linalg row='cholesky n=2' ours=290.9 bare=245.2 diff=45.8 aa=0.6 limit=60 valid=true gate=PASS mhz=2974.3 min=2970.2 samples=344
+ROW suite=linalg row='cholesky n=8' ours=478.1 bare=416.9 diff=61.3 aa=1.0 limit= valid=true gate=REPORT mhz=2974.0 min=2970.2 samples=225
+ROW suite=linalg row='cholesky n=32' ours=1975.6 bare=2079.5 diff=-105.9 aa=5.6 limit= valid=true gate=REPORT mhz=2972.3 min=2970.2 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.774 rows=6
+ROW suite=linalg row='svd n=2' ours=1545.3 bare=1299.5 diff=246.0 aa=2.0 limit=200 valid=true gate=FAIL mhz=2974.6 min=2970.1 samples=721
+ROW suite=linalg row='svd n=8' ours=6089.2 bare=5818.3 diff=274.0 aa=11.2 limit= valid=true gate=REPORT mhz=2974.3 min=2970.1 samples=599
+ROW suite=linalg row='svd n=32' ours=50086.9 bare=49868.4 diff=109.8 aa=192.2 limit= valid=true gate=REPORT mhz=2973.9 min=2970.1 samples=457
+ROW suite=linalg row='cholesky n=2' ours=291.9 bare=246.1 diff=46.5 aa=0.7 limit=60 valid=true gate=PASS mhz=2973.5 min=2970.1 samples=344
+ROW suite=linalg row='cholesky n=8' ours=506.5 bare=422.8 diff=83.5 aa=1.2 limit= valid=true gate=REPORT mhz=2972.9 min=2970.1 samples=225
+ROW suite=linalg row='cholesky n=32' ours=2094.2 bare=2176.2 diff=-82.7 aa=4.8 limit= valid=true gate=REPORT mhz=2972.0 min=2970.4 samples=107
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.767 rows=6
+ROW suite=linalg row='svd n=2' ours=1529.5 bare=1304.1 diff=225.0 aa=1.5 limit=200 valid=true gate=FAIL mhz=2975.7 min=2969.2 samples=715
+ROW suite=linalg row='svd n=8' ours=6152.1 bare=5898.8 diff=261.5 aa=11.7 limit= valid=true gate=REPORT mhz=2975.4 min=2969.2 samples=594
+ROW suite=linalg row='svd n=32' ours=50044.2 bare=49754.7 diff=219.5 aa=163.2 limit= valid=true gate=REPORT mhz=2975.1 min=2969.2 samples=452
+ROW suite=linalg row='cholesky n=2' ours=294.2 bare=252.7 diff=41.4 aa=0.4 limit=60 valid=true gate=PASS mhz=2974.8 min=2969.2 samples=339
+ROW suite=linalg row='cholesky n=8' ours=478.8 bare=426.3 diff=51.5 aa=9.6 limit= valid=true gate=REPORT mhz=2973.9 min=2969.2 samples=220
+ROW suite=linalg row='cholesky n=32' ours=1970.3 bare=2082.4 diff=-115.3 aa=4.3 limit= valid=true gate=REPORT mhz=2972.4 min=2969.3 samples=101
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.779 rows=6
+ROW suite=linalg row='svd n=2' ours=1590.6 bare=1306.7 diff=284.7 aa=1.8 limit=200 valid=true gate=FAIL mhz=2974.7 min=2967.0 samples=726
+ROW suite=linalg row='svd n=8' ours=6248.9 bare=5989.5 diff=261.3 aa=9.5 limit= valid=true gate=REPORT mhz=2974.5 min=2968.3 samples=603
+ROW suite=linalg row='svd n=32' ours=50092.4 bare=50108.9 diff=-138.0 aa=190.3 limit= valid=true gate=REPORT mhz=2974.4 min=2968.3 samples=460
+ROW suite=linalg row='cholesky n=2' ours=291.4 bare=244.6 diff=47.1 aa=0.6 limit=60 valid=true gate=PASS mhz=2974.2 min=2968.3 samples=346
+ROW suite=linalg row='cholesky n=8' ours=496.4 bare=419.6 diff=76.9 aa=0.7 limit= valid=true gate=REPORT mhz=2973.4 min=2968.3 samples=227
+ROW suite=linalg row='cholesky n=32' ours=2128.3 bare=2324.7 diff=-193.0 aa=4.3 limit= valid=true gate=REPORT mhz=2972.2 min=2968.3 samples=107
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.773 rows=6
+ROW suite=linalg row='svd n=2' ours=1528.1 bare=1304.6 diff=224.1 aa=1.0 limit=200 valid=true gate=FAIL mhz=2974.5 min=2970.1 samples=721
+ROW suite=linalg row='svd n=8' ours=6076.9 bare=5869.8 diff=204.9 aa=10.1 limit= valid=true gate=REPORT mhz=2974.2 min=2970.3 samples=600
+ROW suite=linalg row='svd n=32' ours=49903.7 bare=49666.7 diff=330.0 aa=203.8 limit= valid=true gate=REPORT mhz=2974.1 min=2970.3 samples=458
+ROW suite=linalg row='cholesky n=2' ours=285.4 bare=244.2 diff=41.4 aa=0.7 limit=60 valid=true gate=PASS mhz=2974.2 min=2970.3 samples=345
+ROW suite=linalg row='cholesky n=8' ours=465.3 bare=415.0 diff=50.3 aa=0.7 limit= valid=true gate=REPORT mhz=2974.3 min=2970.3 samples=226
+ROW suite=linalg row='cholesky n=32' ours=1984.4 bare=2069.1 diff=-86.3 aa=4.3 limit= valid=true gate=REPORT mhz=2972.8 min=2970.3 samples=109
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.772 rows=6
+ROW suite=linalg row='svd n=2' ours=1550.5 bare=1310.6 diff=240.0 aa=1.5 limit=200 valid=true gate=FAIL mhz=2974.8 min=2965.0 samples=719
+ROW suite=linalg row='svd n=8' ours=6116.1 bare=5856.2 diff=265.7 aa=16.2 limit= valid=true gate=REPORT mhz=2974.6 min=2969.5 samples=597
+ROW suite=linalg row='svd n=32' ours=49864.2 bare=49589.2 diff=377.0 aa=197.0 limit= valid=true gate=REPORT mhz=2974.4 min=2969.5 samples=455
+ROW suite=linalg row='cholesky n=2' ours=291.1 bare=250.8 diff=40.5 aa=0.5 limit=60 valid=true gate=PASS mhz=2974.2 min=2969.5 samples=342
+ROW suite=linalg row='cholesky n=8' ours=479.6 bare=424.7 diff=55.0 aa=1.0 limit= valid=true gate=REPORT mhz=2973.3 min=2969.5 samples=224
+ROW suite=linalg row='cholesky n=32' ours=2091.7 bare=2211.7 diff=-117.8 aa=6.1 limit= valid=true gate=REPORT mhz=2971.7 min=2969.5 samples=106
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.776 rows=6
+ROW suite=linalg row='svd n=2' ours=1527.0 bare=1298.6 diff=228.4 aa=1.1 limit=200 valid=true gate=FAIL mhz=2975.4 min=2968.7 samples=724
+ROW suite=linalg row='svd n=8' ours=6046.9 bare=5833.2 diff=224.6 aa=4.5 limit= valid=true gate=REPORT mhz=2975.3 min=2969.0 samples=603
+ROW suite=linalg row='svd n=32' ours=49744.2 bare=49475.4 diff=213.0 aa=161.0 limit= valid=true gate=REPORT mhz=2975.3 min=2969.0 samples=461
+ROW suite=linalg row='cholesky n=2' ours=301.9 bare=231.2 diff=70.7 aa=0.8 limit=60 valid=true gate=FAIL mhz=2975.4 min=2969.0 samples=349
+ROW suite=linalg row='cholesky n=8' ours=480.6 bare=406.0 diff=74.4 aa=0.8 limit= valid=true gate=REPORT mhz=2974.5 min=2969.0 samples=228
+ROW suite=linalg row='cholesky n=32' ours=1990.5 bare=2043.7 diff=-51.5 aa=4.7 limit= valid=true gate=REPORT mhz=2972.9 min=2969.9 samples=109
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.768 rows=6
+ROW suite=linalg row='svd n=2' ours=1548.4 bare=1305.5 diff=243.1 aa=1.2 limit=200 valid=true gate=FAIL mhz=2974.0 min=2964.9 samples=716
+ROW suite=linalg row='svd n=8' ours=6083.1 bare=5840.8 diff=243.4 aa=7.6 limit= valid=true gate=REPORT mhz=2974.0 min=2964.9 samples=594
+ROW suite=linalg row='svd n=32' ours=50199.2 bare=50325.3 diff=-134.4 aa=162.1 limit= valid=true gate=REPORT mhz=2974.1 min=2967.8 samples=453
+ROW suite=linalg row='cholesky n=2' ours=293.1 bare=245.8 diff=47.6 aa=0.7 limit=60 valid=true gate=PASS mhz=2974.1 min=2970.8 samples=344
+ROW suite=linalg row='cholesky n=8' ours=500.7 bare=454.1 diff=46.6 aa=2.1 limit= valid=true gate=REPORT mhz=2973.9 min=2970.8 samples=225
+ROW suite=linalg row='cholesky n=32' ours=2155.2 bare=2210.2 diff=-52.8 aa=4.7 limit= valid=true gate=REPORT mhz=2972.9 min=2970.8 samples=108
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.776 rows=6
+ROW suite=linalg row='svd n=2' ours=1533.1 bare=1303.0 diff=230.2 aa=1.4 limit=200 valid=true gate=FAIL mhz=2973.6 min=2964.8 samples=723
+ROW suite=linalg row='svd n=8' ours=6091.9 bare=5817.0 diff=271.7 aa=5.0 limit= valid=true gate=REPORT mhz=2973.5 min=2968.0 samples=604
+ROW suite=linalg row='svd n=32' ours=50122.7 bare=49713.7 diff=426.0 aa=113.2 limit= valid=true gate=REPORT mhz=2973.3 min=2968.4 samples=462
+ROW suite=linalg row='cholesky n=2' ours=298.1 bare=248.2 diff=49.7 aa=0.3 limit=60 valid=true gate=PASS mhz=2973.5 min=2968.4 samples=349
+ROW suite=linalg row='cholesky n=8' ours=475.1 bare=414.7 diff=60.4 aa=0.6 limit= valid=true gate=REPORT mhz=2972.5 min=2968.4 samples=227
+ROW suite=linalg row='cholesky n=32' ours=1978.0 bare=2073.7 diff=-96.0 aa=3.9 limit= valid=true gate=REPORT mhz=2970.8 min=2968.7 samples=109
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+svd n=2	10	1547.1	1539.3	1590.6	51.3	1302.5	1295.9	1310.6	14.7	245.8	240.0	284.7	44.7	1.7	1.2	15.4	14.2
+svd n=8	10	6169.6	6083.1	6248.9	165.8	5878.6	5818.3	5989.5	171.2	260.1	230.2	320.9	90.7	8.6	6.2	24.7	18.5
+svd n=32	10	50224.4	49864.2	51108.7	1244.5	50003.2	49589.2	50381.8	792.6	236.1	-138.0	734.2	872.2	182.0	137.2	244.5	107.3
+cholesky n=2	10	320.8	291.1	359.5	68.4	245.6	232.0	261.7	29.7	66.9	40.5	125.5	85.0	0.6	0.5	0.9	0.4
+cholesky n=8	10	519.0	479.6	545.7	66.1	423.0	408.5	454.1	45.6	90.4	46.6	137.6	91.0	0.9	0.6	2.1	1.5
+cholesky n=32	10	2139.7	2091.7	2179.5	87.8	2203.4	2176.2	2324.7	148.5	-57.8	-193.0	-26.7	166.3	4.7	4.3	7.3	3.0
+
+launch	svd n=2	svd n=8	svd n=32	cholesky n=2	cholesky n=8	cholesky n=32
+launch-1	247.1	293.2	391.8	125.5	137.6	-26.7
+launch-2	244.3	243.1	104.7	74.1	93.3	-56.0
+launch-3	246.0	230.2	232.3	59.8	87.6	-68.1
+launch-4	245.6	258.9	239.8	104.4	110.6	-59.5
+launch-5	248.0	320.9	734.2	93.1	111.8	-42.1
+launch-6	242.9	238.2	513.7	103.2	97.1	-36.8
+launch-7	246.0	274.0	109.8	46.5	83.5	-82.7
+launch-8	284.7	261.3	-138.0	47.1	76.9	-193.0
+launch-9	240.0	265.7	377.0	40.5	55.0	-117.8
+launch-10	243.1	243.4	-134.4	47.6	46.6	-52.8
+
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+svd n=2	10	1536.4	1527.0	1554.1	27.1	1304.2	1295.1	1314.0	18.9	231.6	224.1	250.2	26.1	1.4	0.7	2.2	1.5
+svd n=8	10	6157.8	6046.9	6247.6	200.7	5972.3	5817.0	6007.1	190.1	235.2	122.8	281.4	158.6	9.7	4.5	16.8	12.3
+svd n=32	10	49857.2	49356.7	50122.7	766.0	49678.2	49194.5	49888.7	694.2	216.2	-45.5	426.0	471.5	168.0	113.2	240.2	127.0
+cholesky n=2	10	299.6	285.4	309.3	23.9	244.7	231.2	256.5	25.3	51.2	41.4	70.7	29.3	0.6	0.3	0.8	0.5
+cholesky n=8	10	479.3	465.3	498.9	33.6	415.9	404.0	432.9	28.9	60.8	39.0	78.4	39.4	0.9	0.6	11.4	10.8
+cholesky n=32	10	1990.2	1970.3	2013.6	43.3	2077.6	2043.7	2117.9	74.2	-95.7	-115.3	-50.4	64.9	4.5	3.4	6.2	2.8
+
+launch	svd n=2	svd n=8	svd n=32	cholesky n=2	cholesky n=8	cholesky n=32
+launch-1	233.0	245.8	132.7	52.7	68.9	-113.6
+launch-2	245.3	257.7	88.2	68.8	78.4	-81.9
+launch-3	250.2	162.8	-45.5	68.4	73.9	-108.1
+launch-4	245.5	220.0	157.0	41.5	39.0	-95.4
+launch-5	224.2	122.8	264.8	68.0	58.8	-50.4
+launch-6	237.4	281.4	328.5	45.8	61.3	-105.9
+launch-7	225.0	261.5	219.5	41.4	51.5	-115.3
+launch-8	224.1	204.9	330.0	41.4	50.3	-86.3
+launch-9	228.4	224.6	213.0	70.7	74.4	-51.5
+launch-10	230.2	271.7	426.0	49.7	60.4	-96.0
+
+row	arm	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range
+svd n=2	before	10	1547.1	1539.3	1590.6	51.3	1302.5	1295.9	1310.6	14.7	245.8	240.0	284.7	44.7
+svd n=2	after	10	1536.4	1527.0	1554.1	27.1	1304.2	1295.1	1314.0	18.9	231.6	224.1	250.2	26.1
+svd n=8	before	10	6169.6	6083.1	6248.9	165.8	5878.6	5818.3	5989.5	171.2	260.1	230.2	320.9	90.7
+svd n=8	after	10	6157.8	6046.9	6247.6	200.7	5972.3	5817.0	6007.1	190.1	235.2	122.8	281.4	158.6
+svd n=32	before	10	50224.4	49864.2	51108.7	1244.5	50003.2	49589.2	50381.8	792.6	236.1	-138.0	734.2	872.2
+svd n=32	after	10	49857.2	49356.7	50122.7	766.0	49678.2	49194.5	49888.7	694.2	216.2	-45.5	426.0	471.5
+cholesky n=2	before	10	320.8	291.1	359.5	68.4	245.6	232.0	261.7	29.7	66.9	40.5	125.5	85.0
+cholesky n=2	after	10	299.6	285.4	309.3	23.9	244.7	231.2	256.5	25.3	51.2	41.4	70.7	29.3
+cholesky n=8	before	10	519.0	479.6	545.7	66.1	423.0	408.5	454.1	45.6	90.4	46.6	137.6	91.0
+cholesky n=8	after	10	479.3	465.3	498.9	33.6	415.9	404.0	432.9	28.9	60.8	39.0	78.4	39.4
+cholesky n=32	before	10	2139.7	2091.7	2179.5	87.8	2203.4	2176.2	2324.7	148.5	-57.8	-193.0	-26.7	166.3
+cholesky n=32	after	10	1990.2	1970.3	2013.6	43.3	2077.6	2043.7	2117.9	74.2	-95.7	-115.3	-50.4	64.9
+
