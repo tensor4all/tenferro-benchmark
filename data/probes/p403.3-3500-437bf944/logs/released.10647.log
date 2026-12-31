@@ -1,0 +1,229 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded tenferro-core-ops v0.19.1
+  Downloaded thiserror-impl v2.0.28
+  Downloaded thiserror v2.0.28
+  Downloaded cbrng v0.19.1
+  Downloaded tenferro-cpu-basic v0.19.1
+  Downloaded tenferro-cpu-fused v0.19.1
+  Downloaded tenferro-internal-cpu-kernels v0.19.1
+  Downloaded tenferro-internal-extension-macros v0.19.1
+  Downloaded tenferro-tensor-core v0.19.1
+  Downloaded tenferro-internal-ops v0.19.1
+  Downloaded syn v3.0.15
+  Downloaded tenferro-tensor v0.19.1
+  Downloaded tenferro-cpu v0.19.1
+  Downloaded tenferro-gpu v0.19.1
+  Downloaded tenferro-ad v0.19.1
+  Downloaded tenferro-linalg v0.19.1
+  Downloaded tenferro-runtime v0.19.1
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.2
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling paste v1.0.15
+   Compiling libm v0.2.16
+   Compiling either v1.19.0
+   Compiling bitflags v2.13.4
+   Compiling version_check v0.9.5
+   Compiling thiserror v1.0.69
+   Compiling cfg-if v1.0.5
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling reborrow v0.5.5
+   Compiling libc v0.2.192
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling tinyvec v1.13.3
+   Compiling dyn-stack-macros v0.1.3
+   Compiling once_cell v1.21.4
+   Compiling syn v1.0.109
+   Compiling seq-macro v0.3.6
+   Compiling raw-cpuid v11.6.0
+   Compiling nano-gemm-core v0.2.1
+   Compiling pulp v0.22.3
+   Compiling thiserror v2.0.28
+   Compiling dyn-stack v0.13.2
+   Compiling num-traits v0.2.19
+   Compiling defer v0.2.1
+   Compiling cbrng v0.19.1
+   Compiling equator-macro v0.6.0
+   Compiling fearless_simd v1.4.0
+   Compiling hostbuf v0.1.1
+   Compiling tenferro-core-ops v0.19.1
+   Compiling generativity v1.2.1
+   Compiling t4a-cost v0.1.0
+   Compiling foldhash v0.2.0
+   Compiling computegraph v0.1.0
+   Compiling crossbeam-queue v0.3.14
+   Compiling crossbeam-channel v0.5.17
+   Compiling equator v0.6.0
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling hashbrown v0.17.2
+   Compiling t4a-desc v0.1.1
+   Compiling syn v2.0.119
+   Compiling syn v3.0.15
+   Compiling crossbeam v0.8.5
+   Compiling num-complex v0.4.6
+   Compiling atomic-wait v1.1.0
+   Compiling rayon v1.12.0
+   Compiling strided-traits v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling num_cpus v1.17.0
+   Compiling tcontract-kernel v0.18.1
+   Compiling lru v0.18.5
+   Compiling thiserror-impl v2.0.28
+   Compiling interpol v0.2.1
+   Compiling thiserror-impl v1.0.69
+   Compiling equator-macro v0.4.2
+   Compiling equator-macro v0.2.1
+   Compiling tenferro-internal-extension-macros v0.19.1
+   Compiling t4a-private-gemm-x86 v0.1.35
+   Compiling equator v0.2.2
+   Compiling equator v0.4.2
+   Compiling spindle v0.2.6
+   Compiling strided-view v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling threadteam v0.7.6
+   Compiling tenferro-tensor-core v0.19.1
+   Compiling tenferro-tensor v0.19.1
+   Compiling strided-perm v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling nano-gemm v0.2.2
+   Compiling tenferro-internal-ops v0.19.1
+   Compiling t4a-gemm-common v0.21.0
+   Compiling strided-basic v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling qd v0.8.0
+   Compiling elem-simd-math v0.1.3
+   Compiling tenferro-runtime v0.19.1
+   Compiling colmat-traits v0.26.0
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling t4a-gemm v0.21.0
+   Compiling colmat v0.37.1
+   Compiling strided-fused v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-cpu-basic v0.19.1
+   Compiling strided-nn v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling strided-kernel v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-cpu-fused v0.19.1
+   Compiling tenferro-internal-cpu-kernels v0.19.1
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling tlinalg v0.17.1 (https://github.com/tensor4all/tlinalg-rs?rev=3c516caaf7571c7a2601cc0a971958ff5e216ce2#3c516caa)
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1
+   Compiling tenferro-linalg v0.19.1
+   Compiling released_linalg_gate v0.0.0 (released)
+    Finished `release` profile [optimized] target(s) in 2m 24s
+job=10647 host=EVO-X2 start=2026-12-31T19:40:49+00:00 launches=10 out=results/released-10647
+released_route=tenferro-0.19.1-crates.io eager-concrete binary=released/target/release/released_linalg_gate binary_sha256=2d5a18ca33c6675f201e38676f8f1c1cc623470c571b056e18a341e03639ffcd main_sha256=7d1c66842bc2a7328562ff12c8083ff389bbe6178246b2158d07ed86c4a0b280 lock_sha256=ca22814129e1b6de40c866effd785f71fd6358b0a9cd26554c025a92b4a596fd build_s=145
+alloc_cpus=0-15 measured_cpu=0 observer_cpu=1
+governor=performance boost=0 scaling_max_freq=3000000
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.937 rows=6
+ROW suite=linalg row='svd n=2' ours=2613.2 bare=1271.2 diff=1341.9 aa=1.9 limit= valid=true gate=REPORT mhz=2981.3 min=2972.6 samples=873
+ROW suite=linalg row='svd n=8' ours=7278.3 bare=5888.2 diff=1383.8 aa=11.0 limit= valid=true gate=REPORT mhz=2981.1 min=2972.6 samples=727
+ROW suite=linalg row='svd n=32' ours=54300.8 bare=50836.7 diff=3340.4 aa=1276.0 limit= valid=true gate=REPORT mhz=2980.9 min=2972.6 samples=575
+ROW suite=linalg row='cholesky n=2' ours=904.4 bare=244.2 diff=659.5 aa=0.8 limit= valid=true gate=REPORT mhz=2980.7 min=2972.6 samples=456
+ROW suite=linalg row='cholesky n=8' ours=1092.9 bare=430.8 diff=663.0 aa=1.5 limit= valid=true gate=REPORT mhz=2980.5 min=2972.6 samples=271
+ROW suite=linalg row='cholesky n=32' ours=2591.3 bare=2052.7 diff=541.9 aa=2.0 limit= valid=true gate=REPORT mhz=2979.2 min=2972.6 samples=116
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.951 rows=6
+ROW suite=linalg row='svd n=2' ours=2625.6 bare=1257.4 diff=1367.6 aa=0.9 limit= valid=true gate=REPORT mhz=2980.8 min=2972.7 samples=887
+ROW suite=linalg row='svd n=8' ours=7358.7 bare=5827.8 diff=1526.0 aa=5.4 limit= valid=true gate=REPORT mhz=2980.6 min=2972.7 samples=741
+ROW suite=linalg row='svd n=32' ours=54129.6 bare=50924.4 diff=3161.6 aa=1409.4 limit= valid=true gate=REPORT mhz=2980.3 min=2972.7 samples=590
+ROW suite=linalg row='cholesky n=2' ours=921.9 bare=236.2 diff=685.7 aa=0.9 limit= valid=true gate=REPORT mhz=2980.1 min=2972.7 samples=470
+ROW suite=linalg row='cholesky n=8' ours=1104.8 bare=417.9 diff=686.3 aa=1.2 limit= valid=true gate=REPORT mhz=2979.4 min=2972.7 samples=272
+ROW suite=linalg row='cholesky n=32' ours=2619.9 bare=2103.6 diff=515.0 aa=4.2 limit= valid=true gate=REPORT mhz=2977.9 min=2972.7 samples=116
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.944 rows=6
+ROW suite=linalg row='svd n=2' ours=2634.7 bare=1259.5 diff=1375.5 aa=1.3 limit= valid=true gate=REPORT mhz=2981.0 min=2973.0 samples=880
+ROW suite=linalg row='svd n=8' ours=7277.2 bare=5913.0 diff=1366.5 aa=12.8 limit= valid=true gate=REPORT mhz=2981.2 min=2973.0 samples=734
+ROW suite=linalg row='svd n=32' ours=54068.8 bare=50766.4 diff=3201.9 aa=1705.2 limit= valid=true gate=REPORT mhz=2981.2 min=2973.0 samples=584
+ROW suite=linalg row='cholesky n=2' ours=925.6 bare=232.0 diff=692.6 aa=0.6 limit= valid=true gate=REPORT mhz=2981.4 min=2973.0 samples=465
+ROW suite=linalg row='cholesky n=8' ours=1107.7 bare=418.4 diff=688.6 aa=0.9 limit= valid=true gate=REPORT mhz=2981.0 min=2973.0 samples=273
+ROW suite=linalg row='cholesky n=32' ours=2609.1 bare=2057.2 diff=554.0 aa=3.4 limit= valid=true gate=REPORT mhz=2979.7 min=2973.0 samples=116
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.941 rows=6
+ROW suite=linalg row='svd n=2' ours=2598.0 bare=1259.8 diff=1338.8 aa=1.8 limit= valid=true gate=REPORT mhz=2980.9 min=2970.1 samples=877
+ROW suite=linalg row='svd n=8' ours=7286.8 bare=5903.7 diff=1367.8 aa=13.3 limit= valid=true gate=REPORT mhz=2981.1 min=2973.0 samples=731
+ROW suite=linalg row='svd n=32' ours=54453.3 bare=51125.3 diff=3374.4 aa=1207.3 limit= valid=true gate=REPORT mhz=2981.3 min=2973.4 samples=581
+ROW suite=linalg row='cholesky n=2' ours=950.3 bare=245.1 diff=704.9 aa=1.2 limit= valid=true gate=REPORT mhz=2981.5 min=2973.4 samples=467
+ROW suite=linalg row='cholesky n=8' ours=1131.6 bare=431.1 diff=700.3 aa=1.5 limit= valid=true gate=REPORT mhz=2981.1 min=2973.4 samples=276
+ROW suite=linalg row='cholesky n=32' ours=2625.9 bare=2084.9 diff=546.1 aa=3.3 limit= valid=true gate=REPORT mhz=2979.3 min=2973.4 samples=117
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.942 rows=6
+ROW suite=linalg row='svd n=2' ours=2664.0 bare=1266.1 diff=1397.2 aa=1.1 limit= valid=true gate=REPORT mhz=2977.5 min=2969.4 samples=878
+ROW suite=linalg row='svd n=8' ours=7368.4 bare=5865.7 diff=1507.1 aa=6.5 limit= valid=true gate=REPORT mhz=2978.2 min=2969.4 samples=731
+ROW suite=linalg row='svd n=32' ours=54451.2 bare=51444.2 diff=2757.3 aa=1214.5 limit= valid=true gate=REPORT mhz=2978.7 min=2969.4 samples=580
+ROW suite=linalg row='cholesky n=2' ours=897.1 bare=233.3 diff=663.7 aa=0.5 limit= valid=true gate=REPORT mhz=2978.7 min=2969.4 samples=465
+ROW suite=linalg row='cholesky n=8' ours=1079.5 bare=417.3 diff=662.4 aa=5.8 limit= valid=true gate=REPORT mhz=2978.4 min=2969.4 samples=274
+ROW suite=linalg row='cholesky n=32' ours=2558.0 bare=2046.0 diff=516.6 aa=11.0 limit= valid=true gate=REPORT mhz=2977.6 min=2969.4 samples=116
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.928 rows=6
+ROW suite=linalg row='svd n=2' ours=2620.7 bare=1265.3 diff=1353.1 aa=1.5 limit= valid=true gate=REPORT mhz=2976.4 min=2971.3 samples=865
+ROW suite=linalg row='svd n=8' ours=7320.7 bare=5811.3 diff=1508.7 aa=11.3 limit= valid=true gate=REPORT mhz=2976.6 min=2971.3 samples=719
+ROW suite=linalg row='svd n=32' ours=54207.8 bare=51327.9 diff=3094.3 aa=1285.7 limit= valid=true gate=REPORT mhz=2976.9 min=2971.3 samples=570
+ROW suite=linalg row='cholesky n=2' ours=896.5 bare=244.6 diff=651.6 aa=0.4 limit= valid=true gate=REPORT mhz=2977.9 min=2971.3 samples=456
+ROW suite=linalg row='cholesky n=8' ours=1076.9 bare=439.9 diff=636.8 aa=2.0 limit= valid=true gate=REPORT mhz=2978.3 min=2971.3 samples=270
+ROW suite=linalg row='cholesky n=32' ours=2586.8 bare=2082.8 diff=503.1 aa=4.8 limit= valid=true gate=REPORT mhz=2978.1 min=2971.3 samples=116
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.938 rows=6
+ROW suite=linalg row='svd n=2' ours=2626.9 bare=1292.5 diff=1335.5 aa=17.1 limit= valid=true gate=REPORT mhz=2976.2 min=2971.9 samples=875
+ROW suite=linalg row='svd n=8' ours=7300.4 bare=5876.8 diff=1426.8 aa=14.6 limit= valid=true gate=REPORT mhz=2976.2 min=2971.9 samples=730
+ROW suite=linalg row='svd n=32' ours=54571.2 bare=51197.9 diff=3299.4 aa=1822.6 limit= valid=true gate=REPORT mhz=2976.3 min=2971.9 samples=578
+ROW suite=linalg row='cholesky n=2' ours=903.7 bare=233.3 diff=670.4 aa=0.8 limit= valid=true gate=REPORT mhz=2976.4 min=2971.9 samples=464
+ROW suite=linalg row='cholesky n=8' ours=1090.5 bare=433.3 diff=657.1 aa=1.3 limit= valid=true gate=REPORT mhz=2976.1 min=2971.9 samples=272
+ROW suite=linalg row='cholesky n=32' ours=2582.5 bare=2068.5 diff=514.4 aa=5.0 limit= valid=true gate=REPORT mhz=2975.2 min=2971.9 samples=117
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.934 rows=6
+ROW suite=linalg row='svd n=2' ours=2615.0 bare=1271.4 diff=1342.2 aa=1.7 limit= valid=true gate=REPORT mhz=2975.5 min=2969.7 samples=871
+ROW suite=linalg row='svd n=8' ours=7321.1 bare=5866.4 diff=1450.2 aa=10.1 limit= valid=true gate=REPORT mhz=2975.1 min=2969.7 samples=725
+ROW suite=linalg row='svd n=32' ours=54301.1 bare=51050.4 diff=3248.7 aa=1184.2 limit= valid=true gate=REPORT mhz=2975.0 min=2969.7 samples=576
+ROW suite=linalg row='cholesky n=2' ours=901.3 bare=245.8 diff=655.3 aa=0.9 limit= valid=true gate=REPORT mhz=2975.3 min=2969.7 samples=457
+ROW suite=linalg row='cholesky n=8' ours=1089.2 bare=431.8 diff=656.8 aa=6.2 limit= valid=true gate=REPORT mhz=2975.6 min=2969.7 samples=272
+ROW suite=linalg row='cholesky n=32' ours=2579.0 bare=2091.5 diff=483.4 aa=15.7 limit= valid=true gate=REPORT mhz=2973.5 min=2970.0 samples=115
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.941 rows=6
+ROW suite=linalg row='svd n=2' ours=2644.5 bare=1268.1 diff=1376.3 aa=1.4 limit= valid=true gate=REPORT mhz=2975.2 min=2969.5 samples=876
+ROW suite=linalg row='svd n=8' ours=7312.5 bare=5920.0 diff=1394.3 aa=10.4 limit= valid=true gate=REPORT mhz=2975.0 min=2969.5 samples=729
+ROW suite=linalg row='svd n=32' ours=54302.6 bare=50946.4 diff=3289.7 aa=927.5 limit= valid=true gate=REPORT mhz=2974.7 min=2969.5 samples=578
+ROW suite=linalg row='cholesky n=2' ours=913.8 bare=232.8 diff=681.5 aa=1.2 limit= valid=true gate=REPORT mhz=2974.7 min=2969.5 samples=459
+ROW suite=linalg row='cholesky n=8' ours=1094.7 bare=427.6 diff=667.3 aa=1.9 limit= valid=true gate=REPORT mhz=2974.6 min=2969.5 samples=272
+ROW suite=linalg row='cholesky n=32' ours=2577.8 bare=2070.9 diff=509.0 aa=3.1 limit= valid=true gate=REPORT mhz=2972.6 min=2969.5 samples=116
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.948 rows=6
+ROW suite=linalg row='svd n=2' ours=2603.6 bare=1261.1 diff=1342.7 aa=0.8 limit= valid=true gate=REPORT mhz=2976.0 min=2969.3 samples=884
+ROW suite=linalg row='svd n=8' ours=7320.6 bare=5895.5 diff=1419.9 aa=6.9 limit= valid=true gate=REPORT mhz=2975.7 min=2969.3 samples=738
+ROW suite=linalg row='svd n=32' ours=54368.3 bare=51196.3 diff=3491.7 aa=1193.9 limit= valid=true gate=REPORT mhz=2975.4 min=2969.3 samples=586
+ROW suite=linalg row='cholesky n=2' ours=905.7 bare=232.7 diff=673.0 aa=1.0 limit= valid=true gate=REPORT mhz=2975.6 min=2969.3 samples=471
+ROW suite=linalg row='cholesky n=8' ours=1088.2 bare=416.6 diff=671.0 aa=1.4 limit= valid=true gate=REPORT mhz=2974.9 min=2969.3 samples=276
+ROW suite=linalg row='cholesky n=32' ours=2584.8 bare=2057.5 diff=528.9 aa=3.0 limit= valid=true gate=REPORT mhz=2973.0 min=2969.3 samples=117
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+svd n=2	10	2623.1	2598.0	2664.0	66.0	1265.7	1257.4	1292.5	35.1	1347.9	1335.5	1397.2	61.7	1.4	0.8	17.1	16.3
+svd n=8	10	7316.6	7277.2	7368.4	91.2	5882.5	5811.3	5920.0	108.7	1423.3	1366.5	1526.0	159.5	10.7	5.4	14.6	9.2
+svd n=32	10	54301.8	54068.8	54571.2	502.4	51087.9	50766.4	51444.2	677.8	3269.2	2757.3	3491.7	734.4	1245.2	927.5	1822.6	895.1
+cholesky n=2	10	905.0	896.5	950.3	53.8	234.8	232.0	245.8	13.8	671.7	651.6	704.9	53.3	0.9	0.4	1.2	0.8
+cholesky n=8	10	1091.7	1076.9	1131.6	54.7	429.2	416.6	439.9	23.3	665.1	636.8	700.3	63.5	1.5	0.9	6.2	5.3
+cholesky n=32	10	2585.8	2558.0	2625.9	67.9	2069.7	2046.0	2103.6	57.6	515.8	483.4	554.0	70.6	3.8	2.0	15.7	13.7
+
+launch	svd n=2	svd n=8	svd n=32	cholesky n=2	cholesky n=8	cholesky n=32
+launch-1	1341.9	1383.8	3340.4	659.5	663.0	541.9
+launch-2	1367.6	1526.0	3161.6	685.7	686.3	515.0
+launch-3	1375.5	1366.5	3201.9	692.6	688.6	554.0
+launch-4	1338.8	1367.8	3374.4	704.9	700.3	546.1
+launch-5	1397.2	1507.1	2757.3	663.7	662.4	516.6
+launch-6	1353.1	1508.7	3094.3	651.6	636.8	503.1
+launch-7	1335.5	1426.8	3299.4	670.4	657.1	514.4
+launch-8	1342.2	1450.2	3248.7	655.3	656.8	483.4
+launch-9	1376.3	1394.3	3289.7	681.5	667.3	509.0
+launch-10	1342.7	1419.9	3491.7	673.0	671.0	528.9
+

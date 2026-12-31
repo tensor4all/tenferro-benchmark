@@ -2,7 +2,8 @@
 
 Quiet-host evo2 measurement of the one-route FFT and linalg CPU-overhead gates
 for `tensor4all/tenferro-rs#3500` at `437bf944`, followed by ten separate
-process launches of the AFTER linalg gate.
+process launches of the AFTER linalg gate and a separate released-route
+comparison (`tenferro 0.19.1` from crates.io, ten separate launches).
 
 - **BEFORE (40-hex):** `852e153543f4d67661506349fbd751490773650c` —
   `redesign/one-route` base, revision role `pr_base`; FFT binary SHA-256
@@ -29,11 +30,13 @@ process launches of the AFTER linalg gate.
   CPU MHz medians 2974.8–2983.6, minimums 2968.7–2983.1 across the 24 gate
   cells.
 - **Slurm jobs:** all COMPLETED, exit 0:0. Build 10601 (Nice 13000,
-  TimeLimit 00:30:00, 03:20:06–03:22:57); cells 10602–10607 (Nice 11000,
-  TimeLimit 00:10:00, 03:20:02–03:23:19, four FFT rounds in ABBA order and two
-  AFTER linalg rounds); ten-launch job 10636 (Nice 11000, TimeLimit 00:10:00,
-  04:08:28–04:09:08, 39 s wall); released-route job 10647 (Nice 11500,
-  TimeLimit 00:15:00, 04:38:23–04:41:30, RunTime 00:03:07).
+  TimeLimit 00:30:00, 03:20:06–03:22:57 JST); cells 10602–10607 (Nice 11000,
+  TimeLimit 00:10:00, 03:20:02–03:23:19 JST, two rounds r1/r2 × two sides
+  before/after in ABBA order for FFT and two AFTER linalg rounds); ten-launch
+  job 10636 (Nice 11000, TimeLimit 00:10:00, 04:08:28–04:09:08 JST, 39 s
+  wall); released-route job 10647 (Nice 11500, TimeLimit 00:15:00,
+  04:38:23–04:41:30 JST, RunTime 00:03:07). Wall-clock times in this README are
+  JST; `meta.txt` timestamps are UTC.
 - **Part 2:** the released comparison is a job of its own: Slurm job 10647
   (`A-p403.3-3500-linalg-released`), separate from the gate chain and the
   ten-launch job, with ten separate process launches of the released route.
@@ -82,11 +85,11 @@ binary (`cd3caae0…`, example `0f129369…`) in ten separate processes
 | row | launches | diff median ns | diff range ns | ours median ns | bare median ns |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | svd n=2 | 10 | 255.9 | 244.3–265.8 | 1560.0 | 1302.9 |
-| svd n=8 | 10 | 368.5 | 308.1–508.6 |  |  |
-| svd n=32 | 10 | 331.9 | 48.9–555.5 |  |  |
+| svd n=8 | 10 | 368.5 | 308.1–508.6 | 6314.6 | 5928.2 |
+| svd n=32 | 10 | 331.9 | 48.9–555.5 | 50194.4 | 49860.1 |
 | cholesky n=2 | 10 | 96.5 | 73.9–132.2 | 331.1 | 239.1 |
-| cholesky n=8 | 10 | 103.2 | 72.8–179.2 |  |  |
-| cholesky n=32 | 10 | -50.1 | -92.0–43.6 |  |  |
+| cholesky n=8 | 10 | 103.2 | 72.8–179.2 | 518.5 | 419.3 |
+| cholesky n=32 | 10 | -50.1 | -92.0–43.6 | 2146.8 | 2194.6 |
 
 The earlier 42.2 ns Cholesky `n = 2` round was a single-round outlier: across
 the ten launches the Cholesky `n = 2` diff median is 96.5 ns (range
@@ -95,7 +98,7 @@ the ten launches the Cholesky `n = 2` diff median is 96.5 ns (range
 ## Released route (tenferro 0.19.1 from crates.io, job 10647)
 
 The released comparison is a job of its own (Slurm 10647, COMPLETED, exit 0:0,
-Nice 11500, TimeLimit 00:15:00, 04:38:23–04:41:30, RunTime 00:03:07, partition
+Nice 11500, TimeLimit 00:15:00, 04:38:23–04:41:30 JST, RunTime 00:03:07, partition
 `perf`, `--exclusive`, 16 CPUs, 29000M, measured CPU 0, observer CPU 1). It
 measures `tenferro-linalg`, `tenferro-cpu` and `tenferro-tensor` at `0.19.1`
 from crates.io, using the released eager concrete call (`Tensor::svd` /
@@ -104,9 +107,11 @@ same input matrix as the one-route linalg gate. Same baseline build: release
 profile, baseline target features, one process and one thread per launch, 30
 blocks with alternating order, median of the 30 paired differences, bare-vs-bare
 A/A control, allocations counted. The harness is `scripts/released/`
-(`Cargo.toml`, `Cargo.lock`, `src/main.rs` SHA-256
-`7d1c66842bc2a7328562ff12c8083ff389bbe6178246b2158d07ed86c4a0b280`, Cargo.lock
-SHA-256 `ca22814129e1b6de40c866effd785f71fd6358b0a9cd26554c025a92b4a596fd`);
+(`Cargo.toml` SHA-256
+`3179a58fbeb13d36f6e4603989008064cfa28f4fe0d099d81c53c01d89e1d9d7`, `Cargo.lock`
+SHA-256 `ca22814129e1b6de40c866effd785f71fd6358b0a9cd26554c025a92b4a596fd`,
+`src/main.rs` SHA-256
+`7d1c66842bc2a7328562ff12c8083ff389bbe6178246b2158d07ed86c4a0b280`);
 the built binary SHA-256 is
 `2d5a18ca33c6675f201e38676f8f1c1cc623470c571b056e18a341e03639ffcd` (not
 included). Patches in `[patch.crates-io]`: `tlinalg` rev
@@ -148,9 +153,10 @@ records are in `results/` (six gate cells, `launches-10636/` with `launch-1` …
 `launch-10`, and `released-10647/` with `launch-1` … `launch-10`, each with
 `summary.tsv` and `launches-diff.tsv`); job stdout logs are in `logs/` (with
 the local work-directory path prefix removed), and the Slurm job table is
-`jobs.tsv`. Scripts are in `scripts/` (`job.sbatch`, `run_cell.py`,
-`harvest.py`, `launch.sbatch` with the `REHEARSE` switch, `released.sbatch`,
-`summarize.py`, and the released harness under `scripts/released/`); the
+`jobs.tsv`. Scripts are in `scripts/` (`job.sbatch`, `cells.tsv` read by
+`job.sbatch`, `run_cell.py`, `harvest.py`, `launch.sbatch` with the `REHEARSE`
+switch, `released.sbatch`, `summarize.py`, and the released harness under
+`scripts/released/`); the
 scripts have the local home-directory prefix replaced by `$HOME`. `meta.txt`
 files keep every recorder field except `binary_path`, which is omitted;
 `binary_sha256` is retained. No binaries are included.
