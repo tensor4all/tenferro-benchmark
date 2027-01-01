@@ -27,7 +27,41 @@ Top-level summary of the 10 gated outcomes: **1 PASS, 9 FAIL**.
 - Slurm jobs used `--exclusive` on partition `perf` with `afterok` chaining (`10857` build → `10858` threaded, `10859` 1t).
 - MHz was not recorded by the harness logs.
 
+## Protocol
+
+The 424 T14 rows are run only after the owner releases them; the existing
+p430.3 results are not re-run by this harness change.
+
+- **Environment arm:** plain — the six thread-limit variables
+  `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`,
+  `BLIS_NUM_THREADS`, `RAYON_NUM_THREADS`, `NUMEXPR_NUM_THREADS` are left
+  unset (no `=1` arm is used for these rows). The other arm used by p442.1 is
+  the same six variables set to `1`.
+- **CPU pins:** each 1T launch is pinned with `taskset -c 0`; the threaded
+  linalg/contraction launch keeps its existing pin `taskset -c 0-3`.
+- **Idle gate:** a 3 s idle gate (`BENCHMARK_MEASURED_CPUS=0` or `0-3`,
+  `BENCHMARK_IDLE_WINDOW_SECONDS=3`, `BENCHMARK_IDLE_MAX_BUSY=0.05`) runs
+  before every launch and refuses a busy host (exit 75).
+- **Launches:** the existing T14 harness launch counts are unchanged; when the
+  424-row run is repeated across arms, use at least 3 ABBA rounds / 6 launches
+  per arm as in job 10861 / p442.1.
+- **Recorded per launch:** every run script writes
+  `results/meta/<suite>.meta.txt` (and `logs/build.meta.txt` for the build)
+  via `scripts/record_meta.py`: the six thread-limit variables as
+  `SET=<value>` or `UNSET`, every variable the script itself sets, the exact
+  command line including the `taskset` prefix, `nproc`, `nproc --all`,
+  `SLURM_CPUS_PER_TASK`, `SLURM_JOB_CPUS_PER_NODE`, `Cpus_allowed_list` of the
+  launching shell, the Slurm job id/name, and the pin/idle-gate fields.
+  `scripts/harvest.py` copies these into a header line above every table in
+  `table.md` and `README.md` (env arm, cpus-per-task, nproc, Cpus_allowed_list).
+- **CPU availability:** evo2's Slurm is `OverSubscribe=EXCLUSIVE`, so every job
+  gets the whole node; the recorded `Cpus_allowed_list`, not
+  `SLURM_CPUS_PER_TASK`, is what describes the CPU availability. `nproc` is
+  recorded next to it for comparison.
+
 ## Slurm jobs
+
+Run env: env_arm=plain (no thread-limit variables set by the build script); build job 10857 A-p430.3-t14-build, cpus_per_task=4; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc/Cpus_allowed_list not recorded in this pre-p442.2 run).
 
 | job_id | name | state | exit | cpus | time_limit | nice | start (JST) | end (JST) | elapsed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -38,6 +72,8 @@ Top-level summary of the 10 gated outcomes: **1 PASS, 9 FAIL**.
 Build wall time: **9m24s** (cargo: `tenferro-one-route-fft` 6m09s, `tenferro-one-route-linalg` 51.00s, `tenferro-ops` 2m22s). `build.log` ends with `BUILD_OK`; `run-1t.log` with `ALL_1T_OK`; `run-threaded.log` with `ALL_THREADED_OK`.
 
 ## SUMMARY row counts
+
+Run env: env_arm=plain (six thread-limit variables not set by the scripts); 1t job 10859 A-p430.3-t14-1t (cpus_per_task=1, pin taskset -c 0); threaded job 10858 A-p430.3-t14-threaded (cpus_per_task=4, pin taskset -c 0-3); Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc/Cpus_allowed_list not recorded in this pre-p442.2 run).
 
 | harness | rows |
 | --- | --- |
@@ -55,6 +91,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 
 ## fft (6 rows)
 
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10859 A-p430.3-t14-1t; cpus_per_task=1; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0.
+
 | length | ours_ns | bare_ns | diff_ns | constant_ns | constant_diff_ns | gate |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4 | 124.96 | 21.48 | 103.47 | 19.76 | 105.20 | FAIL |
@@ -65,6 +103,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 | 1024 | 2068.95 | 2038.45 | 28.05 | 1953.45 | 116.45 | REPORT |
 
 ## ops (18 rows)
+
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10859 A-p430.3-t14-1t; cpus_per_task=1; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0.
 
 | case | length | ours_ns | bare_ns | diff_ns | gate |
 | --- | --- | --- | --- | --- | --- |
@@ -89,6 +129,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 
 ## structural (6 rows)
 
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10859 A-p430.3-t14-1t; cpus_per_task=1; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0.
+
 | length | ours_ns | bare_ns | diff_ns | ours_alloc | bare_alloc | gate |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4 | 315.87 | 104.33 | 211.44 | 0.00 | 1.00 | FAIL |
@@ -99,6 +141,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 | 1024 | 392.50 | 196.50 | 196.50 | 0.00 | 1.00 | REPORT |
 
 ## indexing (6 rows)
+
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10859 A-p430.3-t14-1t; cpus_per_task=1; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0.
 
 | length | ours_ns | bare_ns | diff_ns | ours_alloc | bare_alloc | gate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -111,6 +155,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 
 ## reduce (6 rows)
 
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10859 A-p430.3-t14-1t; cpus_per_task=1; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0.
+
 | length | ours_ns | bare_ns | diff_ns | ours_alloc | bare_alloc | gate |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4 | 815.84 | 127.06 | 689.03 | 1.00 | 1.00 | FAIL |
@@ -121,6 +167,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 | 1024 | 870.95 | 190.00 | 681.45 | 1.00 | 1.00 | REPORT |
 
 ## softmax (6 rows)
+
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10859 A-p430.3-t14-1t; cpus_per_task=1; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0.
 
 | length | ours_ns | bare_ns | diff_ns | ours_alloc | bare_alloc | gate |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -133,6 +181,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 
 ## norm (6 rows)
 
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10859 A-p430.3-t14-1t; cpus_per_task=1; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0.
+
 | length | ours_ns | bare_ns | diff_ns | ours_alloc | bare_alloc | gate |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4 | 222.59 | 85.51 | 136.93 | 1.00 | 1.00 | FAIL |
@@ -143,6 +193,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 | 1024 | 1788.45 | 1283.95 | 504.95 | 1.00 | 1.00 | REPORT |
 
 ## linalg (46 rows)
+
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10858 A-p430.3-t14-threaded; cpus_per_task=4; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0-3.
 
 | op | n | dtype | threads | baseline | calls | ours | bare | difference | control | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -194,6 +246,8 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 | eigh | 60 | c64 | 4 | token-per-call | 5 | 210730.4 | 210452.4 | 295.0 | 151.0 | REPORT |
 
 ## contraction (60 rows)
+
+Run env: env_arm=plain (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, RAYON_NUM_THREADS, NUMEXPR_NUM_THREADS: not set by the script; this pre-p442.2 run did not record SET/UNSET); job=10858 A-p430.3-t14-threaded; cpus_per_task=4; Slurm OverSubscribe=EXCLUSIVE gives the whole-node cpuset (nproc and Cpus_allowed_list were not recorded in this pre-p442.2 run); pin=taskset -c 0-3.
 
 | shape/case | dtype/bare | threads | baseline | reps | ours_ns | bare_ns | diff_ns | gate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -263,5 +317,7 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 - `results/*.log` — raw harness logs (SUMMARY + RAW lines).
 - `logs/build.log`, `logs/run-1t.log`, `logs/run-threaded.log` — sanitized Slurm stdout (`~/work/...` paths).
 - `scripts/build.sh`, `scripts/run-1t.sh`, `scripts/run-threaded.sh` — Slurm scripts.
+- `scripts/record_meta.py`, `scripts/harvest.py`, `scripts/benchmark_host_idle.sh` — per-launch meta recorder, table harvester, and 3 s idle gate.
+- `results/meta/*.meta.txt`, `logs/build.meta.txt` — per-launch meta records (written by future runs).
 - `jobs.tsv`, `events.log` — Slurm accounting / status records.
 - `table.md` — exact copy of this `README.md`.
