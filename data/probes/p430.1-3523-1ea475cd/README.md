@@ -86,6 +86,18 @@ difference <= `max(5 ns, 10% of the bare median)`, otherwise `INVALID` (never
 | ops | add_vs_loop n=16384 | report | — | 2757.05 (2737.68–2828.90) | — | — | — -> REPORT=6 |
 | ops | add_vs_loop n=262144 | report | — | 81045.45 (73687.70–84457.30) | — | — | — -> INVALID=1/REPORT=5 |
 
+## Limits of the BEFORE/AFTER comparison
+
+- The BEFORE example (`4611b2d6`) emits only `ops neg` at n=4/64/1024 and the gate
+  `matmul 2x2 bare=plan` (plus the 40 T14 rows); it has NO `add` n=4..1024 timing
+  rows.
+- `neg_vs_loop`/`add_vs_loop` at n=1024/16384/262144 and the non-gate MatMul
+  shapes / `bare=one_item` rows are AFTER-only.
+- `add` n=4/64 appear only in `results/path-counts-after.txt` (non-timed).
+- The arm summary for `ops add_vs_loop n=262144` AFTER includes the INVALID
+  launch-2 in its 6-launch median/range (5 valid launches alone: median 84154.30,
+  range 77184.60–84457.30), as `harvest.py` aggregates all 6 launches.
+
 ## contraction MatMul shape rows (primary metric: diff for gate row, ours otherwise)
 
 | suite | row | role | BEFORE med ns (min–max) | AFTER med ns (min–max) | ratio A/B | delta | gate BEFORE -> AFTER |
@@ -170,4 +182,5 @@ values:
   `~/work/...`); `jobs.tsv` is the final job table and `events.log` has the
   completion lines. `build-provenance.tsv` records revisions, example hashes,
   binary hashes and build jobs. Scripts are in `scripts/` and the harness
-  helpers under `scripts/harness/`. No binaries are included.
+  helpers under `harness/scripts/` (e.g. `harness/scripts/benchmark_host_idle.sh`,
+  `harness/scripts/evo2/run.sbatch`). No binaries are included.
