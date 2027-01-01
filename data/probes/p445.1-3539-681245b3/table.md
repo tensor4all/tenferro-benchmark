@@ -56,7 +56,7 @@ Built in jobs 10877 (BEFORE) / 10878 (AFTER) with `rustc 1.100.1 (20ddd0171 2026
   `10878` (same); cell 1T `10879` (`afterok:10877:10878`, 15 min, nice 11500,
   pin `taskset -c 0`); cell 4T `10880` (`afterok:10877:10878,afterany:10879`,
   15 min, nice 11500, pin `taskset -c 0-3`). All COMPLETED, exit `0:0`
-  (`jobcomp.log`; `events.log`). Work folder on evo2: `~/work/p445.1-3539-681245b3`.
+  (`jobcomp.log`). Work folder on evo2: `~/work/p445.1-3539-681245b3`.
 - **Pins:** 1T `taskset -c 0` (job 10879), 4T `taskset -c 0-3` (job 10880). The five
   gate harnesses are single-threaded by design (one process, one thread), so the 4T
   job differs only in the allowed CPU set; 4T is secondary.

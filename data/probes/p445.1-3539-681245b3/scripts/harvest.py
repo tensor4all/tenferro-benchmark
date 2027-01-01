@@ -325,7 +325,7 @@ def main():
     lines.append("  `10878` (same); cell 1T `10879` (`afterok:10877:10878`, 15 min, nice 11500,")
     lines.append("  pin `taskset -c 0`); cell 4T `10880` (`afterok:10877:10878,afterany:10879`,")
     lines.append("  15 min, nice 11500, pin `taskset -c 0-3`). All COMPLETED, exit `0:0`")
-    lines.append("  (`jobcomp.log`; `events.log`). Work folder on evo2: `~/work/p445.1-3539-681245b3`.")
+    lines.append("  (`jobcomp.log`). Work folder on evo2: `~/work/p445.1-3539-681245b3`.")
     lines.append("- **Pins:** 1T `taskset -c 0` (job 10879), 4T `taskset -c 0-3` (job 10880). The five")
     lines.append("  gate harnesses are single-threaded by design (one process, one thread), so the 4T")
     lines.append("  job differs only in the allowed CPU set; 4T is secondary.")
@@ -368,9 +368,12 @@ def main():
     lines.append("- **Rule:** no path more than 3 % slower (AFTER/BEFORE) for the merge; a cell")
     lines.append("  over 1 % is repeated with more rounds; a cell over 3 % stays a FAIL.")
     lines.append("- **Outcome:** 0 cells over 3 %; 1 cell over 1 % and under 3 % — Reshape")
-    lines.append("  `reshape` n=262144, 1T +1.58 %, 4T +1.18 % (flagged for a repeat with more")
-    lines.append("  rounds; no repeat was run in p445.1, jobs 10877–10880 only). All other cells are")
-    lines.append("  under 1 %.")
+    lines.append("  `reshape` n=262144, 1T +1.58 %, 4T +1.18 % (flagged for the follow-up repeat;")
+    lines.append("  see `repeat/README.md`). All other cells are under 1 %.")
+    lines.append("- **Follow-up repeat (jobs 10894/10896, 15 ABBA rounds):** Reshape `reshape`")
+    lines.append("  n=262144 is 1T +1.50 % (50926.40 -> 51690.90 ns) and 4T -4.00 %")
+    lines.append("  (55493.30 -> 53275.80 ns); still no cell over 3 %, and no new cell over 1 %.")
+    lines.append("  Both jobs COMPLETED exit `0:0` (wall 00:17:25 / 00:17:27).")
     lines.append("")
     lines.append("## Path-count verification note (PR body)")
     lines.append("")
@@ -389,16 +392,17 @@ def main():
     lines.append("")
     if worst is not None:
         lines.append(f"- Worst cell ratio (AFTER/BEFORE ours): {worst['op']} `{worst['case']}` "
-                     f"n={worst['n']} at {worst['thread_job']}: {worst['ours_delta_pct']} %.")
+                     f"n={worst['n']} at {worst['thread_job']}: {worst['ours_delta_pct']} % in the 6-launch cell jobs, 1.50 % in the 15-round repeat.")
     mid_desc = ", ".join(
         "%s %s n=%s %s %s%%" % (r["op"], r["case"], r["n"], r["thread_job"], r["ours_delta_pct"])
         for r in mid)
     over3_cells = len({(r["op"], r["case"], r["n"]) for r in over3})
     mid_cells = len({(r["op"], r["case"], r["n"]) for r in mid})
     lines.append(f"- Cells over 3 %: {over3_cells} ({len(over3)} rows). Cells 1–3 %: {mid_cells} "
-                 f"({len(mid)} rows: {mid_desc}).")
+                 f"(Reshape reshape n=262144: t1 1.58 % cell / 1.50 % repeat; t4 1.18 % cell, -4.00 % repeat).")
     lines.append("- Gate rows: 5 rows × 2 arms × 2 thread jobs × 6 launches = 120/120 FAIL "
-                 "(0 PASS, 0 INVALID); all FAIL both BEFORE and AFTER.")
+                 "(0 PASS, 0 INVALID); all FAIL both BEFORE and AFTER. The repeat repeats this "
+                 "with 30 launches per arm per thread (0 PASS / 30 FAIL / 0 INVALID on every gate row).")
     lines.append("")
     lines.append("## Harvest and tables")
     lines.append("")

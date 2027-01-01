@@ -11,7 +11,8 @@
 #SBATCH --output=logs/cell.%j.log
 cd "$SLURM_SUBMIT_DIR"
 # One cell job: all five gate harness suites, BEFORE and AFTER alternating in
-# the same job (A B A B A / B A B A B = 5 rounds, 5 launches per arm per cell).
+# the same job (5 rounds of before, after: A B A B A B A B A B = 5 launches per
+# arm per cell, order AB-1/AB-2).
 #   usage: sbatch scripts/cell.sbatch <1|4> [rounds]
 # BEFORE is the T14 gate head 1ea475cd3ca248c08965080c89bb9b59553df6fe with the
 # five expanded gate example sources overlaid from 681245b31c50cc5761f05fabbcbd94d9e6035ff0.
