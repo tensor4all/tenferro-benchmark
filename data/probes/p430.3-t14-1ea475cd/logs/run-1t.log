@@ -1,0 +1,15 @@
+=== fft ===
+RUN_OK fft
+=== ops ===
+RUN_OK ops
+=== structural ===
+RUN_OK structural
+=== indexing ===
+RUN_OK indexing
+=== reduce ===
+RUN_OK reduce
+=== softmax ===
+RUN_OK softmax
+=== norm ===
+RUN_OK norm
+ALL_1T_OK 2027-01-01T22:01:57+09:00
