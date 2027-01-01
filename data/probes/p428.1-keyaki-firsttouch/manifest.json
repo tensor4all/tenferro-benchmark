@@ -1,0 +1,45 @@
+{
+  "revisions": {
+    "gemm71": "6330e804800ab07eaeb61c263599cb8ea14598a7",
+    "tf_main_base": "fe8ea54f856cb3fc66ad4168a4fc90422310e2fa",
+    "tf_main_proto": "16ae10cd63ebf643d893cce5940b55f263aa1d8b",
+    "tf_oneroute_proto": "4ab55ac3c1166c448cb0a168916afe928d67d2ca"
+  },
+  "variants": [
+    {
+      "name": "main_base",
+      "tf_dir": "tf_main_base",
+      "git_head": "fe8ea54f856cb3fc66ad4168a4fc90422310e2fa",
+      "gemm_head": "crates.io:t4a-private-gemm-x86@0.1.34",
+      "with_gemm71": false
+    },
+    {
+      "name": "main_proto",
+      "tf_dir": "tf_main_proto",
+      "git_head": "16ae10cd63ebf643d893cce5940b55f263aa1d8b",
+      "gemm_head": "crates.io:t4a-private-gemm-x86@0.1.34",
+      "with_gemm71": false
+    },
+    {
+      "name": "main_proto_71",
+      "tf_dir": "tf_main_proto",
+      "git_head": "16ae10cd63ebf643d893cce5940b55f263aa1d8b",
+      "gemm_head": "6330e804800ab07eaeb61c263599cb8ea14598a7",
+      "with_gemm71": true
+    },
+    {
+      "name": "oneroute_proto",
+      "tf_dir": "tf_oneroute_proto",
+      "git_head": "4ab55ac3c1166c448cb0a168916afe928d67d2ca",
+      "gemm_head": "crates.io:t4a-private-gemm-x86@0.1.34",
+      "with_gemm71": false
+    },
+    {
+      "name": "oneroute_proto_71",
+      "tf_dir": "tf_oneroute_proto",
+      "git_head": "4ab55ac3c1166c448cb0a168916afe928d67d2ca",
+      "gemm_head": "6330e804800ab07eaeb61c263599cb8ea14598a7",
+      "with_gemm71": true
+    }
+  ]
+}

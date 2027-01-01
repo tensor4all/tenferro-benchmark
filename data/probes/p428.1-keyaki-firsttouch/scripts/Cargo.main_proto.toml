@@ -1,0 +1,11 @@
+[workspace]
+
+[package]
+name = "bench_main_proto"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tenferro-cpu = { path = "../../src/tf_main_proto/crates/tenferro-cpu" }
+tenferro-tensor = { path = "../../src/tf_main_proto/crates/tenferro-tensor" }
+libc = "0.2"

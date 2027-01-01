@@ -1,0 +1,150 @@
+job 19058 on keyaki, 2027-01-01T16:35:19+09:00, CPUs 0-59
+boost 0, governor performance, huge pages always [madvise] never, load 0.29 1.16 6.09
+[2027-01-01T07:35:19Z] Building gemm71 first_touch test binary...
+[2027-01-01T07:35:24Z] Built gemm71_first_touch in 5.2s sha=d8f64949b1b903a17cfe1ba3c2a182193be02553dc4b26b2964668090f2acd54
+[2027-01-01T07:35:24Z] Building bench_main_base...
+   Compiling unicode-ident v1.0.27
+   Compiling bytemuck v1.25.2
+   Compiling num-traits v0.2.19
+   Compiling either v1.19.0
+   Compiling pulp v0.22.3
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling rayon v1.12.0
+   Compiling tinyvec v1.13.3
+   Compiling dyn-stack v0.13.2
+   Compiling thiserror v2.0.21
+   Compiling nano-gemm-core v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling quote v1.0.47
+   Compiling syn v2.0.119
+   Compiling thiserror-impl v1.0.69
+   Compiling syn v3.0.9
+   Compiling syn v1.0.109
+   Compiling thiserror-impl v2.0.21
+   Compiling interpol v0.2.1
+   Compiling equator-macro v0.4.2
+   Compiling cbrng v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/cbrng)
+   Compiling threadteam v0.7.6
+   Compiling t4a-private-gemm-x86 v0.1.34
+   Compiling equator v0.4.2
+   Compiling equator-macro v0.2.1
+   Compiling num-complex v0.4.6
+   Compiling atomic-wait v1.1.0
+   Compiling strided-traits v0.19.6
+   Compiling fearless_simd v1.2.0
+   Compiling strided-view v0.19.6
+   Compiling hostbuf v0.1.1
+   Compiling elem-simd-math v0.1.3
+   Compiling spindle v0.2.6
+   Compiling tenferro-core-ops v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-core-ops)
+   Compiling equator v0.2.2
+   Compiling num_cpus v1.17.0
+   Compiling generativity v1.2.1
+   Compiling equator-macro v0.6.0
+   Compiling strided-perm v0.19.6
+   Compiling nano-gemm v0.2.2
+   Compiling tenferro-tensor-core v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-tensor-core)
+   Compiling equator v0.6.0
+   Compiling t4a-cost v0.1.0
+   Compiling foldhash v0.2.0
+   Compiling tcontract-kernel v0.18.1
+   Compiling t4a-gemm-common v0.21.0
+   Compiling strided-basic v0.19.6
+   Compiling qd v0.8.0
+   Compiling tenferro-internal-extension-macros v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-internal-extension-macros)
+   Compiling t4a-desc v0.1.1
+   Compiling hashbrown v0.17.1
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling colmat-traits v0.26.0
+   Compiling strided-fused v0.19.6
+   Compiling computegraph v0.1.0
+   Compiling strided-kernel v0.19.6
+   Compiling lru v0.18.5
+   Compiling strided-nn v0.19.6
+   Compiling t4a-gemm v0.21.0
+   Compiling colmat v0.37.1
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-tensor v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-tensor)
+   Compiling tenferro-cpu-basic v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-ops v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-internal-ops)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-cpu-fused v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-cpu-fused)
+   Compiling tenferro-runtime v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-runtime)
+   Compiling tenferro-cpu v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_base/crates/tenferro-cpu)
+   Compiling bench_main_base v0.1.0 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/harness/main_base)
+    Finished `release` profile [optimized] target(s) in 2m 31s
+[2027-01-01T07:37:56Z] Built bench_main_base in 152.1s sha=49446025653419d37158fd96d1e049ce156a3527e161f4ea0f42a6e73b7349e8 lock=34a8ff1e0ead
+[2027-01-01T07:37:56Z] Building bench_main_proto...
+   Compiling cbrng v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/cbrng)
+   Compiling tenferro-tensor-core v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-tensor-core)
+   Compiling tenferro-internal-extension-macros v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-internal-extension-macros)
+   Compiling tenferro-core-ops v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-core-ops)
+   Compiling tenferro-tensor v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-tensor)
+   Compiling tenferro-cpu-basic v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-ops v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-internal-ops)
+   Compiling tenferro-runtime v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-runtime)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-cpu-fused v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-cpu-fused)
+   Compiling tenferro-cpu v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-cpu)
+   Compiling bench_main_proto v0.1.0 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/harness/main_proto)
+    Finished `release` profile [optimized] target(s) in 2m 17s
+[2027-01-01T07:40:14Z] Built bench_main_proto in 137.8s sha=15d0518517135855313ab082aee1416fb2390c5e04a82ba3e97b093592b24661 lock=8e392c821005
+[2027-01-01T07:40:14Z] Building bench_main_proto_71...
+   Compiling t4a-private-gemm-x86 v0.1.35 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/gemm71)
+   Compiling colmat v0.37.1
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/src/tf_main_proto/crates/tenferro-cpu)
+   Compiling bench_main_proto_71 v0.1.0 (<work>/lab-jobs/p428-1-j1-20270101-163508-2747852/harness/main_proto_71)
+    Finished `release` profile [optimized] target(s) in 3m 33s
+[2027-01-01T07:43:48Z] Built bench_main_proto_71 in 214.0s sha=501d1a75e1af54e0fc62eb5dc13f0f591d4ee4a697dfcf81abffa32979480fd6 lock=a96c459145ce
+[2027-01-01T07:43:48Z] === JOB 1 / STAGE 1: Hero 500x2000x250000 at 60,32,16,8T ===
+[2027-01-01T07:43:48Z] Stage 1 main 500x2000x250000 60T (4 rounds ABBA, 11 arms)
+[2027-01-01T07:49:05Z] Stage 1 main 500x2000x250000 32T (3 rounds ABBA, 8 arms)
+[2027-01-01T07:51:49Z] Stage 1 main 500x2000x250000 16T (3 rounds ABBA, 8 arms)
+[2027-01-01T07:54:46Z] Stage 1 main 500x2000x250000 8T (3 rounds ABBA, 8 arms)
+[2027-01-01T07:58:08Z] Stage 1 done (+14.3 min)
+[2027-01-01T07:58:08Z] === JOB 1 / STAGE 2: gemm71 direct suite ===
+[2027-01-01T07:58:08Z] Stage 2a gemm71 fresh 500x64x250000 60T
+[2027-01-01T07:58:17Z] Stage 2a gemm71 fresh 500x64x250000 8T
+[2027-01-01T07:58:27Z] Stage 2a gemm71 fresh 500x65x250000 60T
+[2027-01-01T07:58:49Z] Stage 2a gemm71 fresh 500x65x250000 32T
+[2027-01-01T07:59:09Z] Stage 2a gemm71 fresh 500x65x250000 16T
+[2027-01-01T07:59:29Z] Stage 2a gemm71 fresh 500x65x250000 8T
+[2027-01-01T07:59:45Z] Stage 2a gemm71 fresh 500x2000x250000 60T
+[2027-01-01T08:01:02Z] Stage 2a gemm71 fresh 500x2000x250000 32T
+[2027-01-01T08:02:20Z] Stage 2a gemm71 fresh 500x2000x250000 16T
+[2027-01-01T08:03:46Z] Stage 2b gemm71 touched 2000x2000x2000 60T
+[2027-01-01T08:03:48Z] Stage 2b gemm71 touched 2000x2000x2000 32T
+[2027-01-01T08:03:50Z] Stage 2b gemm71 touched 2000x2000x2000 16T
+[2027-01-01T08:03:51Z] Stage 2b gemm71 touched 2000x2000x2000 8T
+[2027-01-01T08:03:54Z] Stage 2b gemm71 touched 2000x2000x2000 1T
+[2027-01-01T08:04:01Z] Stage 2b gemm71 touched 62500x2000x500 60T
+[2027-01-01T08:04:18Z] Stage 2b gemm71 touched 62500x2000x500 32T
+[2027-01-01T08:04:34Z] Stage 2b gemm71 touched 62500x2000x500 16T
+[2027-01-01T08:04:51Z] Stage 2b gemm71 touched 62500x2000x500 8T
+[2027-01-01T08:05:17Z] Stage 2b gemm71 touched 62500x2000x500 1T
+[2027-01-01T08:06:10Z] Stage 2b gemm71 touched 500x2000x62500 60T
+[2027-01-01T08:06:22Z] Stage 2b gemm71 touched 500x2000x62500 32T
+[2027-01-01T08:06:34Z] Stage 2b gemm71 touched 500x2000x62500 16T
+[2027-01-01T08:06:50Z] Stage 2b gemm71 touched 500x2000x62500 8T
+[2027-01-01T08:07:10Z] Stage 2b gemm71 touched 500x2000x62500 1T
+[2027-01-01T08:08:03Z] Stage 2b gemm71 touched 500x2000x250000 60T
+[2027-01-01T08:08:43Z] Stage 2b gemm71 touched 500x2000x250000 32T
+[2027-01-01T08:09:25Z] Stage 2b gemm71 touched 500x2000x250000 16T
+[2027-01-01T08:10:13Z] Stage 2b gemm71 touched 500x2000x250000 8T
+[2027-01-01T08:11:11Z] === JOB 1 COMPLETE (+27.4 min) ===
+end 2027-01-01T17:11:11+09:00, status 0
