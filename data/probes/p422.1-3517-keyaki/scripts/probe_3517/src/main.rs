@@ -53,6 +53,9 @@ enum Arm {
     B,
     C,
     D,
+    E,
+    F,
+    G,
 }
 
 impl Arm {
@@ -62,7 +65,10 @@ impl Arm {
             "b" | "B" => Ok(Self::B),
             "c" | "C" => Ok(Self::C),
             "d" | "D" => Ok(Self::D),
-            _ => Err(format!("invalid arm '{s}', expected a|b|c|d")),
+            "e" | "E" => Ok(Self::E),
+            "f" | "F" => Ok(Self::F),
+            "g" | "G" => Ok(Self::G),
+            _ => Err(format!("invalid arm '{s}', expected a|b|c|d|e|f|g")),
         }
     }
 
@@ -72,6 +78,9 @@ impl Arm {
             Self::B => "b_dot_into",
             Self::C => "c_panels_serial_into",
             Self::D => "d_colmat_direct",
+            Self::E => "e_dot_into_fresh_zero",
+            Self::F => "f_panels_fresh_zero",
+            Self::G => "g_dot_pooled",
         }
     }
 }
@@ -180,7 +189,8 @@ fn make_b_all(engine: &mut CpuEngine, threads: usize, k: usize, n: usize) -> (Te
 
 fn make_c_touched(m: usize, n: usize) -> Tensor {
     let len = m * n;
-    let data = vec![0.0_f64; len];
+    // Non-zero fill forces physical backing of every 4 KiB page before timing.
+    let data = vec![1.0_f64; len];
     Tensor::from_vec_col_major(vec![m, n], data).expect("make_c_touched")
 }
 
@@ -510,6 +520,157 @@ fn run_arm_d(
     (elapsed.as_secs_f64() * 1000.0, route, f1.saturating_sub(f0), act)
 }
 
+fn run_arm_e(
+    engine: &mut CpuEngine,
+    shape: Shape,
+    a: &Tensor,
+    b: &Tensor,
+    cfg: &DotGeneralConfig,
+) -> (f64, String, Tensor, u64, ThreadActivity) {
+    let _ = take_last_dot_route();
+    let f0 = read_minflt();
+    let s0 = read_schedstat_map();
+    let t0 = Instant::now();
+    let mut c = Tensor::from_vec_col_major(
+        vec![shape.m, shape.n],
+        vec![0.0_f64; shape.m * shape.n],
+    )
+    .expect("arm e fresh zero c");
+    engine
+        .dot_general_read_into(
+            TensorRead::from_tensor(a),
+            TensorRead::from_tensor(b),
+            cfg,
+            TensorWrite::from_tensor(&mut c),
+        )
+        .expect("arm e dot_general_read_into failed");
+    let elapsed = t0.elapsed();
+    let s1 = read_schedstat_map();
+    let f1 = read_minflt();
+    let route = format_route(take_last_dot_route());
+    let wall_ns = elapsed.as_nanos() as u64;
+    let act = summarize_activity(&s0, &s1, wall_ns);
+    (elapsed.as_secs_f64() * 1000.0, route, c, f1.saturating_sub(f0), act)
+}
+
+fn run_arm_f(
+    engine: &mut CpuEngine,
+    threads: usize,
+    shape: Shape,
+    a: &Tensor,
+    b: &Tensor,
+    cfg: &DotGeneralConfig,
+) -> (f64, String, Tensor, u64, ThreadActivity) {
+    let Shape { m, k, n } = shape;
+    let panel_w = n.div_ceil(3 * threads).max(1);
+    let num_panels = n.div_ceil(panel_w);
+    let b_slice = b.as_slice::<f64>().expect("b slice");
+    let next_panel = AtomicUsize::new(0);
+    let panel0_route: Mutex<Option<String>> = Mutex::new(None);
+
+    let f0 = read_minflt();
+    let s0 = read_schedstat_map();
+    let t0 = Instant::now();
+
+    let mut c = Tensor::from_vec_col_major(vec![m, n], vec![0.0_f64; m * n])
+        .expect("arm f fresh zero c");
+    {
+        let c_slice = c.as_slice_mut::<f64>().expect("c slice mut");
+        let c_ptr = SendMutPtr(c_slice.as_mut_ptr());
+
+        let worker_body = || {
+            SERIAL_ENGINE.with(|cell| {
+                let mut serial = cell.borrow_mut();
+                let a_read = TensorRead::from_tensor(a);
+                loop {
+                    let p = next_panel.fetch_add(1, Ordering::Relaxed);
+                    if p >= num_panels {
+                        break;
+                    }
+                    let col_start = p * panel_w;
+                    let col_end = (col_start + panel_w).min(n);
+                    let w = col_end - col_start;
+                    let b_panel = &b_slice[col_start * k..col_end * k];
+                    let c_panel = unsafe {
+                        std::slice::from_raw_parts_mut(c_ptr.ptr().add(col_start * m), w * m)
+                    };
+                    let b_view = TypedTensorView::from_slice([k, w], [1, k as isize], 0, b_panel)
+                        .expect("b panel view");
+                    let c_view =
+                        TypedTensorViewMut::from_slice([m, w], [1, m as isize], 0, c_panel)
+                            .expect("c panel view mut");
+                    if p == 0 {
+                        let _ = take_last_dot_route();
+                    }
+                    serial
+                        .dot_general_read_into(
+                            a_read.clone(),
+                            TensorRead::from_view(TensorView::F64(b_view)),
+                            cfg,
+                            TensorWrite::from_view(TensorViewMut::F64(c_view)),
+                        )
+                        .expect("arm f panel dot_general_read_into failed");
+                    if p == 0 {
+                        let r = format_route(take_last_dot_route());
+                        *panel0_route.lock().unwrap() = Some(r);
+                    }
+                }
+            });
+        };
+
+        if threads <= 1 {
+            worker_body();
+        } else {
+            let mut exec = engine.exec().expect("exec for arm f");
+            let mut token = exec.token();
+            token
+                .team(|team| {
+                    team.run(|_idx, _size| {
+                        worker_body();
+                    });
+                })
+                .expect("team for arm f");
+        }
+    }
+
+    let elapsed = t0.elapsed();
+    let s1 = read_schedstat_map();
+    let f1 = read_minflt();
+    let wall_ns = elapsed.as_nanos() as u64;
+    let act = summarize_activity(&s0, &s1, wall_ns);
+    let last_w = n - (num_panels - 1) * panel_w;
+    let route = format!(
+        "panels={num_panels};w={panel_w};last_w={last_w};p0=({})",
+        panel0_route
+            .into_inner()
+            .unwrap()
+            .unwrap_or_else(|| "none".to_string())
+    );
+    (elapsed.as_secs_f64() * 1000.0, route, c, f1.saturating_sub(f0), act)
+}
+
+fn run_arm_g(
+    engine: &mut CpuEngine,
+    a: &Tensor,
+    b: &Tensor,
+    cfg: &DotGeneralConfig,
+) -> (f64, String, Tensor, u64, ThreadActivity) {
+    let _ = take_last_dot_route();
+    let f0 = read_minflt();
+    let s0 = read_schedstat_map();
+    let t0 = Instant::now();
+    let out = engine
+        .dot_general_read(TensorRead::from_tensor(a), TensorRead::from_tensor(b), cfg)
+        .expect("arm g dot_general_read failed");
+    let elapsed = t0.elapsed();
+    let s1 = read_schedstat_map();
+    let f1 = read_minflt();
+    let route = format_route(take_last_dot_route());
+    let wall_ns = elapsed.as_nanos() as u64;
+    let act = summarize_activity(&s0, &s1, wall_ns);
+    (elapsed.as_secs_f64() * 1000.0, route, out, f1.saturating_sub(f0), act)
+}
+
 fn max_abs_and_rel_diff(x: &Tensor, y: &Tensor) -> (f64, f64) {
     let xs = x.as_slice::<f64>().expect("x slice");
     let ys = y.as_slice::<f64>().expect("y slice");
@@ -691,9 +852,60 @@ fn run_cell(
                 shape.label()
             );
         }
+        if arms.contains(&Arm::E) {
+            let (_, _, out_e, _, _) = run_arm_e(engine, shape, a, b, &cfg);
+            let (ma, mr) = max_abs_and_rel_diff(&c_ref, &out_e);
+            drop(out_e);
+            writeln!(
+                verify_out,
+                "{version}\t{mode}\t{b_touch}\t{}\t{threads}\tb_vs_e\t{ma:.6e}\t{mr:.6e}",
+                shape.label()
+            )
+            .unwrap();
+            verify_out.flush().unwrap();
+            assert!(
+                mr < 1e-12,
+                "b vs e mismatch at {} t={threads}: max_abs={ma:e} rel={mr:e}",
+                shape.label()
+            );
+        }
+        if arms.contains(&Arm::F) {
+            let (_, _, out_f, _, _) = run_arm_f(engine, threads, shape, a, b, &cfg);
+            let (ma, mr) = max_abs_and_rel_diff(&c_ref, &out_f);
+            drop(out_f);
+            writeln!(
+                verify_out,
+                "{version}\t{mode}\t{b_touch}\t{}\t{threads}\tb_vs_f\t{ma:.6e}\t{mr:.6e}",
+                shape.label()
+            )
+            .unwrap();
+            verify_out.flush().unwrap();
+            assert!(
+                mr < 1e-12,
+                "b vs f mismatch at {} t={threads}: max_abs={ma:e} rel={mr:e}",
+                shape.label()
+            );
+        }
+        if arms.contains(&Arm::G) {
+            let (_, _, out_g, _, _) = run_arm_g(engine, a, b, &cfg);
+            let (ma, mr) = max_abs_and_rel_diff(&c_ref, &out_g);
+            drop(out_g);
+            writeln!(
+                verify_out,
+                "{version}\t{mode}\t{b_touch}\t{}\t{threads}\tb_vs_g\t{ma:.6e}\t{mr:.6e}",
+                shape.label()
+            )
+            .unwrap();
+            verify_out.flush().unwrap();
+            assert!(
+                mr < 1e-12,
+                "b vs g mismatch at {} t={threads}: max_abs={ma:e} rel={mr:e}",
+                shape.label()
+            );
+        }
     } else {
-        // Lightweight warmup of plan cache & pool (one call of first arm if small, or skip extra 25s warmup on 1t main).
-        if !(threads == 1 && shape.n >= 200_000) {
+        // Lightweight warmup of plan cache & pool (skip extra full-cost warmup on 1t large shapes).
+        if !(threads == 1 && shape.n >= 50_000) {
             for &arm in arms {
                 match arm {
                     Arm::A => {
@@ -708,6 +920,18 @@ fn run_cell(
                     }
                     Arm::D => {
                         let _ = run_arm_d(engine, threads, shape, a, b, c_buf);
+                    }
+                    Arm::E => {
+                        let (_, _, out_e, _, _) = run_arm_e(engine, shape, a, b, &cfg);
+                        drop(out_e);
+                    }
+                    Arm::F => {
+                        let (_, _, out_f, _, _) = run_arm_f(engine, threads, shape, a, b, &cfg);
+                        drop(out_f);
+                    }
+                    Arm::G => {
+                        let (_, _, out_g, _, _) = run_arm_g(engine, a, b, &cfg);
+                        drop(out_g);
                     }
                 }
             }
@@ -734,6 +958,21 @@ fn run_cell(
                 Arm::B => run_arm_b(engine, a, b, c_buf, &cfg),
                 Arm::C => run_arm_c(engine, threads, shape, a, b, c_buf, &cfg),
                 Arm::D => run_arm_d(engine, threads, shape, a, b, c_buf),
+                Arm::E => {
+                    let (ms, r, out_e, mf, act) = run_arm_e(engine, shape, a, b, &cfg);
+                    drop(out_e);
+                    (ms, r, mf, act)
+                }
+                Arm::F => {
+                    let (ms, r, out_f, mf, act) = run_arm_f(engine, threads, shape, a, b, &cfg);
+                    drop(out_f);
+                    (ms, r, mf, act)
+                }
+                Arm::G => {
+                    let (ms, r, out_g, mf, act) = run_arm_g(engine, a, b, &cfg);
+                    drop(out_g);
+                    (ms, r, mf, act)
+                }
             };
             let mhz_after = read_cpu_mhz();
             let mhz = (
@@ -838,34 +1077,6 @@ fn main() {
     let mut verify_out = write_header_if_empty(&verify_path, verify_header);
 
     match mode.as_str() {
-        "rehearsal" | "sweep" | "probe_once" => {
-            for &shape in &shapes {
-                let a = make_a(shape.m, shape.k);
-                let (b, b_minflt) = make_b_1t(shape.k, shape.n);
-                let mut c_buf = make_c_touched(shape.m, shape.n);
-                for &threads in &threads_list {
-                    let mut engine = build_engine(threads);
-                    let do_verify = verify_threads.contains(&threads);
-                    run_cell(
-                        &mut out,
-                        &mut verify_out,
-                        &version,
-                        &mode,
-                        "1t",
-                        b_minflt,
-                        shape,
-                        threads,
-                        &arms,
-                        repeats,
-                        do_verify,
-                        &mut engine,
-                        &a,
-                        &b,
-                        &mut c_buf,
-                    );
-                }
-            }
-        }
         "first_touch" => {
             for &shape in &shapes {
                 let a = make_a(shape.m, shape.k);
@@ -919,6 +1130,33 @@ fn main() {
                 }
             }
         }
-        other => panic!("unknown mode: {other}"),
+        _ => {
+            for &shape in &shapes {
+                let a = make_a(shape.m, shape.k);
+                let (b, b_minflt) = make_b_1t(shape.k, shape.n);
+                let mut c_buf = make_c_touched(shape.m, shape.n);
+                for &threads in &threads_list {
+                    let mut engine = build_engine(threads);
+                    let do_verify = verify_threads.contains(&threads);
+                    run_cell(
+                        &mut out,
+                        &mut verify_out,
+                        &version,
+                        &mode,
+                        "1t",
+                        b_minflt,
+                        shape,
+                        threads,
+                        &arms,
+                        repeats,
+                        do_verify,
+                        &mut engine,
+                        &a,
+                        &b,
+                        &mut c_buf,
+                    );
+                }
+            }
+        }
     }
 }
