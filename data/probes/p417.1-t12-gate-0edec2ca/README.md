@@ -30,7 +30,11 @@ dropped by the owner (no Det above n=64).
 - **Host:** `EVO-X2` (AMD RYZEN AI MAX+ 395 w/ Radeon 8060S), `nproc` 16,
   governor `performance`, boost `0`, `scaling_max_freq` 3000000 kHz, Slurm
   partition `perf`, `--exclusive`, 16 CPUs (0-15), measured CPU 0, observer
-  CPU 8. Observed MHz per launch: median 2974.0-2984.2, min 2971.3-2978.4.
+  CPU 8. Observed MHz: the per-cell summary columns (median of launch
+  medians / min of launch mins) span 2974.0-2984.2 / 2971.3-2978.4; across the
+  per-launch rows `mhz_median` spans 2971.3-2986.8 and `mhz_min` spans
+  2969.1-2985.6 on 179/180 rows, plus 2000.0 on FFT n=4 BEFORE launch-2 (two
+  initial ramp-up samples).
 - **Slurm job ids:** build-after 10711 (Nice 13000, 30 min); fft launches 10712
   (Nice 11000, 10 min, `afterok:10711`); linalg launches 10713 (Nice 11500,
   15 min, `afterok:10711`, `afterany:10712`). All COMPLETED, exit 0. Build
@@ -95,7 +99,11 @@ launch exited 0.
 recorder columns; `rows.csv` is the same data in CSV and `table.md` is the
 harvest table. Raw per-launch records are in `results/fft-launches-10712/` and
 `results/linalg-launches-10713/` (`before`/`after` x `launch-1..10`, each with
-`freq.txt`, `meta.txt`, `raw.log`, `rows.tsv`, `rows.csv`). The build and launch
+`freq.txt`, `meta.txt`, `rows.tsv`, `rows.csv`; the raw per-launch logs are
+omitted from the PR, only the sanitized Slurm job logs in `logs/` are kept).
+The arm-level summary files live alongside them:
+`results/{fft-launches-10712,linalg-launches-10713}/summary-arms.tsv` and
+`before|after/{summary.tsv,launches-diff.tsv}`. The build and launch
 scripts are in `scripts/`, sanitized Slurm logs in `logs/`, the job table in
 `jobs.tsv` and job outcomes in `events.log`. No binaries are included;
 `binary_sha256` in the per-launch `meta.txt` and logs is retained.
