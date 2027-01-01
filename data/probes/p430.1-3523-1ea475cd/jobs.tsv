@@ -1,0 +1,5 @@
+kind	cell	job_id	dependency	time_limit	state	exit	nice	runtime
+build	before	10824	-	00:30:00	COMPLETED	0:0	13000	00:02:18
+build	after	10825	-	00:30:00	COMPLETED	0:0	13000	00:04:49
+cell	ops-short	10826	afterok:10824:10825	00:15:00	COMPLETED	0:0	11500	00:00:40
+cell	contraction-short	10827	afterok:10824:10825,afterany:10826	00:15:00	COMPLETED	0:0	11500	00:03:41

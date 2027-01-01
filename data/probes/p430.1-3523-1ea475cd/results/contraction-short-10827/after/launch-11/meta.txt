@@ -1,0 +1,31 @@
+revision=1ea475cd3ca248c08965080c89bb9b59553df6fe
+side=after
+revision_role=pr_head
+suite=contraction
+cell_label=short
+round=round-3
+order=ABBA-3
+launch=11
+cell=after-contraction-short-launch-11
+example_rel=crates/tenferro-ops/examples/contraction_cpu_overhead_gate.rs
+example_sha256=297b5524376c31a402db655f9bd1ad3892366d0930c8b64970a1fa5ebffdb86b
+job=10827
+partition=perf
+host=EVO-X2
+nproc=16
+nproc_all=16
+alloc_cpus=0-15
+measured_cpu=0
+observer_cpu=8
+start=2027-01-01T10:57:19+00:00
+governor=performance
+boost=0
+scaling_max_freq=3000000
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25);
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+binary_sha256=568940bfbf61945a23615fa878d17d664894520c862d0dbd7eff1ff6774d3433
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+end=2027-01-01T10:57:38+00:00
+rc=0

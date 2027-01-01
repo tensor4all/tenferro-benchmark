@@ -1,0 +1,767 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+job=10827 suite=contraction label=short rounds=3 host=EVO-X2 start=2027-01-01T10:54:15+00:00 out=~/work/p430.1-3523-1ea475cd/results/contraction-short-10827
+before_rev=4611b2d66e55ca9e94ad090841f779bd44930402 before_binary_sha256=6b2ca5c8e1fd51bdd9de1c0df03ec7f61b3e1637c0177bcb40dc4fa6ed6c3b6f
+after_rev=1ea475cd3ca248c08965080c89bb9b59553df6fe after_binary_sha256=568940bfbf61945a23615fa878d17d664894520c862d0dbd7eff1ff6774d3433
+alloc_cpus=0-15 measured_cpu=0 observer_cpu=8
+governor=performance boost=0 scaling_max_freq=3000000
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.182 rows=41
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=520.46 bare=124.66 diff=395.65 aa=1.30 limit=60 valid=true gate=FAIL mhz=2982.9 min=2981.4 samples=51
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2712.02 bare=2092.23 diff=620.29 aa=3.21 limit= valid=true gate=REPORT mhz=2982.0 min=2980.3 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9595.80 bare=8824.52 diff=831.87 aa=82.30 limit= valid=true gate=REPORT mhz=2984.3 min=2982.7 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9575.20 bare=15691.10 diff=-6046.40 aa=92.29 limit= valid=true gate=REPORT mhz=2986.9 min=2984.9 samples=154
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=13193.58 bare=12321.51 diff=1023.57 aa=184.59 limit= valid=true gate=REPORT mhz=2984.1 min=2981.9 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13301.28 bare=35426.79 diff=-21969.01 aa=185.99 limit= valid=true gate=REPORT mhz=2985.1 min=2981.2 samples=325
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=3426.06 bare=2694.14 diff=734.98 aa=22.03 limit= valid=true gate=REPORT mhz=2972.6 min=2970.4 samples=40
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=10629.59 bare=9471.66 diff=1203.09 aa=78.12 limit= valid=true gate=REPORT mhz=2982.4 min=2979.8 samples=137
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=10271.32 bare=16169.41 diff=-5786.08 aa=117.89 limit= valid=true gate=REPORT mhz=2984.7 min=2982.2 samples=204
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13887.70 bare=12833.89 diff=1098.87 aa=183.98 limit= valid=true gate=REPORT mhz=2983.1 min=2979.7 samples=184
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13976.05 bare=35973.63 diff=-21848.84 aa=128.05 limit= valid=true gate=REPORT mhz=2983.6 min=2979.2 samples=425
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=3120.95 bare=2300.86 diff=823.62 aa=18.23 limit= valid=true gate=REPORT mhz=2975.3 min=2974.0 samples=26
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=10133.54 bare=9007.84 diff=1219.14 aa=123.44 limit= valid=true gate=REPORT mhz=2983.5 min=2981.5 samples=97
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=10067.29 bare=15914.19 diff=-5754.81 aa=125.00 limit= valid=true gate=REPORT mhz=2985.9 min=2983.4 samples=151
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13730.19 bare=12552.21 diff=1311.64 aa=243.12 limit= valid=true gate=REPORT mhz=2983.7 min=2981.1 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13847.27 bare=35738.77 diff=-21860.25 aa=210.31 limit= valid=true gate=REPORT mhz=2984.1 min=2968.8 samples=317
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1428.45 bare=735.88 diff=693.19 aa=2.70 limit= valid=true gate=REPORT mhz=2980.1 min=2979.5 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1464.45 bare=802.68 diff=661.48 aa=1.40 limit= valid=true gate=REPORT mhz=2979.1 min=2977.6 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1423.16 bare=7946.25 diff=-6524.70 aa=20.30 limit= valid=true gate=REPORT mhz=2985.9 min=2983.9 samples=69
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1475.65 bare=733.97 diff=741.88 aa=8.40 limit= valid=true gate=REPORT mhz=2980.7 min=2978.9 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1493.75 bare=23383.67 diff=-21891.20 aa=26.00 limit= valid=true gate=REPORT mhz=2986.4 min=2984.1 samples=195
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1996.58 bare=1096.77 diff=896.70 aa=4.52 limit= valid=true gate=REPORT mhz=2971.4 min=2968.4 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=2007.36 bare=1156.21 diff=854.74 aa=3.52 limit= valid=true gate=REPORT mhz=2974.1 min=2970.9 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=2003.30 bare=8196.07 diff=-6189.65 aa=8.98 limit= valid=true gate=REPORT mhz=2984.9 min=2981.4 samples=93
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=2095.95 bare=1176.92 diff=920.05 aa=6.56 limit= valid=true gate=REPORT mhz=2973.5 min=2972.1 samples=22
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=2120.88 bare=23754.25 diff=-21630.18 aa=11.40 limit= valid=true gate=REPORT mhz=2986.0 min=2980.9 samples=256
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1743.18 bare=752.06 diff=992.16 aa=1.34 limit= valid=true gate=REPORT mhz=2975.0 min=2972.5 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1750.05 bare=866.01 diff=886.12 aa=5.30 limit= valid=true gate=REPORT mhz=2977.2 min=2976.0 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1743.27 bare=7990.17 diff=-6244.06 aa=17.82 limit= valid=true gate=REPORT mhz=2984.8 min=2983.2 samples=67
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1772.65 bare=846.12 diff=927.99 aa=9.36 limit= valid=true gate=REPORT mhz=2977.8 min=2976.2 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1764.42 bare=23439.26 diff=-21671.81 aa=25.95 limit= valid=true gate=REPORT mhz=2985.3 min=2982.8 samples=189
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3681.98 bare=3067.80 diff=624.57 aa=32.00 limit= valid=true gate=REPORT mhz=2981.1 min=2978.4 samples=36
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10717.36 bare=9775.79 diff=1042.96 aa=82.80 limit= valid=true gate=REPORT mhz=2984.3 min=2982.9 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10695.67 bare=16713.18 diff=-5928.02 aa=86.89 limit= valid=true gate=REPORT mhz=2985.6 min=2983.5 samples=165
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14159.65 bare=13197.28 diff=1133.17 aa=187.59 limit= valid=true gate=REPORT mhz=2984.8 min=2982.2 samples=147
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14265.35 bare=36290.36 diff=-21899.20 aa=213.99 limit= valid=true gate=REPORT mhz=2984.7 min=2981.9 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132519.32 bare=131810.35 diff=699.37 aa=81.00 limit= valid=true gate=REPORT mhz=2982.2 min=2979.1 samples=1440
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=207383.17 bare=148758.62 diff=58589.35 aa=185.00 limit= valid=true gate=REPORT mhz=2982.3 min=2979.2 samples=1784
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=207018.38 bare=156344.48 diff=50632.10 aa=180.60 limit= valid=true gate=REPORT mhz=2982.2 min=2979.0 samples=1843
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=248111.08 bare=167278.23 diff=80662.17 aa=356.40 limit= valid=true gate=REPORT mhz=2982.6 min=2979.2 samples=2047
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247784.19 bare=190021.62 diff=57619.80 aa=122.40 limit= valid=true gate=REPORT mhz=2981.2 min=2977.9 samples=2231
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.280 rows=50
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=510.63 bare=207.79 diff=302.64 aa=0.34 limit= valid=true gate=REPORT mhz=2980.1 min=2979.8 samples=6
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=510.44 bare=343.79 diff=164.80 aa=12.65 limit= valid=true gate=REPORT mhz=2980.0 min=2978.8 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=227.36 bare=16.82 diff=210.53 aa=0.00 limit= valid=true gate=REPORT mhz=2979.6 min=2978.2 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=219.43 bare=119.36 diff=99.90 aa=1.35 limit=60 valid=true gate=FAIL mhz=2980.6 min=2978.5 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=255.59 bare=22.90 diff=232.29 aa=0.01 limit= valid=true gate=REPORT mhz=2978.1 min=2977.5 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=249.40 bare=135.36 diff=114.03 aa=0.48 limit= valid=true gate=REPORT mhz=2980.5 min=2979.5 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=413.75 bare=133.66 diff=284.55 aa=0.16 limit= valid=true gate=REPORT mhz=2979.7 min=2978.9 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=415.73 bare=252.63 diff=162.76 aa=0.44 limit= valid=true gate=REPORT mhz=2980.8 min=2979.0 samples=17
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=382.41 bare=64.47 diff=317.50 aa=0.14 limit= valid=true gate=REPORT mhz=2979.8 min=2978.4 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=380.63 bare=197.46 diff=182.91 aa=8.86 limit= valid=true gate=REPORT mhz=2980.1 min=2978.9 samples=55
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2413.52 bare=2148.94 diff=263.19 aa=4.80 limit= valid=true gate=REPORT mhz=2979.5 min=2976.8 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9385.80 bare=8763.12 diff=693.88 aa=87.89 limit= valid=true gate=REPORT mhz=2982.9 min=2980.7 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9389.61 bare=15909.40 diff=-6409.21 aa=104.00 limit= valid=true gate=REPORT mhz=2984.7 min=2982.4 samples=155
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=12994.59 bare=12401.81 diff=754.28 aa=117.40 limit= valid=true gate=REPORT mhz=2984.4 min=2980.9 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13124.99 bare=35561.48 diff=-22333.70 aa=167.59 limit= valid=true gate=REPORT mhz=2985.8 min=2982.9 samples=326
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=2950.54 bare=2665.16 diff=283.98 aa=15.85 limit= valid=true gate=REPORT mhz=2971.4 min=2970.1 samples=38
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=9801.80 bare=9139.16 diff=726.08 aa=39.06 limit= valid=true gate=REPORT mhz=2980.6 min=2978.8 samples=130
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=9800.87 bare=16156.84 diff=-6284.27 aa=76.80 limit= valid=true gate=REPORT mhz=2983.9 min=2981.0 samples=203
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13410.20 bare=12777.64 diff=751.62 aa=151.48 limit= valid=true gate=REPORT mhz=2982.9 min=2981.1 samples=182
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13549.57 bare=35941.52 diff=-22244.70 aa=184.30 limit= valid=true gate=REPORT mhz=2984.3 min=2979.8 samples=423
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=2641.90 bare=2350.76 diff=301.14 aa=16.47 limit= valid=true gate=REPORT mhz=2973.4 min=2969.2 samples=26
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=9632.30 bare=8936.59 diff=769.46 aa=124.27 limit= valid=true gate=REPORT mhz=2981.6 min=2979.9 samples=95
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=9671.78 bare=15963.14 diff=-6246.99 aa=154.17 limit= valid=true gate=REPORT mhz=2984.2 min=2982.2 samples=150
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13319.17 bare=12618.77 diff=864.86 aa=221.04 limit= valid=true gate=REPORT mhz=2982.8 min=2980.7 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13377.60 bare=35705.12 diff=-22181.27 aa=233.33 limit= valid=true gate=REPORT mhz=2984.9 min=2980.7 samples=315
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1056.97 bare=724.68 diff=334.39 aa=2.71 limit= valid=true gate=REPORT mhz=2976.1 min=2975.2 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1155.17 bare=806.28 diff=349.60 aa=2.70 limit= valid=true gate=REPORT mhz=2976.1 min=2975.6 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1123.36 bare=7925.25 diff=-6801.49 aa=15.00 limit= valid=true gate=REPORT mhz=2984.1 min=2982.5 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1159.66 bare=742.88 diff=416.30 aa=6.50 limit= valid=true gate=REPORT mhz=2980.0 min=2978.9 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1163.06 bare=23447.76 diff=-22280.59 aa=19.91 limit= valid=true gate=REPORT mhz=2985.7 min=2983.6 samples=196
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1452.46 bare=1104.41 diff=348.27 aa=4.91 limit= valid=true gate=REPORT mhz=2968.8 min=2967.4 samples=16
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=1521.12 bare=1181.30 diff=340.61 aa=5.47 limit= valid=true gate=REPORT mhz=2970.5 min=2969.2 samples=18
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=1533.47 bare=8225.20 diff=-6692.44 aa=7.57 limit= valid=true gate=REPORT mhz=2983.3 min=2979.1 samples=91
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=1546.44 bare=1165.74 diff=378.98 aa=5.70 limit= valid=true gate=REPORT mhz=2972.7 min=2970.8 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=1541.20 bare=23732.62 diff=-22188.98 aa=8.90 limit= valid=true gate=REPORT mhz=2985.9 min=2980.8 samples=254
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1195.17 bare=743.52 diff=451.75 aa=3.45 limit= valid=true gate=REPORT mhz=2970.6 min=2967.4 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1259.75 bare=852.57 diff=406.85 aa=3.54 limit= valid=true gate=REPORT mhz=2974.4 min=2972.6 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1238.60 bare=7979.12 diff=-6744.69 aa=22.71 limit= valid=true gate=REPORT mhz=2983.6 min=2980.6 samples=66
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1294.54 bare=855.80 diff=439.48 aa=4.91 limit= valid=true gate=REPORT mhz=2976.8 min=2974.5 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1268.92 bare=23502.39 diff=-22231.28 aa=24.06 limit= valid=true gate=REPORT mhz=2985.8 min=2982.5 samples=188
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3595.59 bare=3008.50 diff=590.77 aa=16.61 limit= valid=true gate=REPORT mhz=2979.4 min=2976.8 samples=34
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10612.77 bare=9749.79 diff=951.66 aa=107.79 limit= valid=true gate=REPORT mhz=2982.7 min=2980.9 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10613.27 bare=16792.77 diff=-6134.40 aa=102.20 limit= valid=true gate=REPORT mhz=2985.3 min=2983.2 samples=166
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14074.66 bare=13200.78 diff=1020.37 aa=209.90 limit= valid=true gate=REPORT mhz=2984.0 min=2981.7 samples=147
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14182.35 bare=36360.15 diff=-21980.22 aa=143.78 limit= valid=true gate=REPORT mhz=2984.4 min=2981.3 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=131016.48 bare=130698.48 diff=326.39 aa=79.10 limit= valid=true gate=REPORT mhz=2980.9 min=2978.1 samples=1427
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=207776.46 bare=148424.32 diff=59426.23 aa=156.49 limit= valid=true gate=REPORT mhz=2980.9 min=2978.0 samples=1781
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=209000.22 bare=156098.89 diff=52592.44 aa=272.90 limit= valid=true gate=REPORT mhz=2982.0 min=2978.9 samples=1847
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247523.40 bare=166161.27 diff=81334.93 aa=192.69 limit= valid=true gate=REPORT mhz=2982.2 min=2979.1 samples=2037
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=248650.47 bare=190024.81 diff=58625.66 aa=365.99 limit= valid=true gate=REPORT mhz=2980.9 min=2977.7 samples=2232
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.460 rows=50
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=509.44 bare=208.40 diff=300.99 aa=0.21 limit= valid=true gate=REPORT mhz=2981.3 min=2980.4 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=512.68 bare=334.24 diff=177.09 aa=12.45 limit= valid=true gate=REPORT mhz=2981.2 min=2980.5 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=232.89 bare=18.86 diff=213.44 aa=0.00 limit= valid=true gate=REPORT mhz=2979.2 min=2977.4 samples=17
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=232.31 bare=117.66 diff=114.49 aa=1.10 limit=60 valid=true gate=FAIL mhz=2981.3 min=2979.5 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=254.93 bare=22.92 diff=231.98 aa=0.03 limit= valid=true gate=REPORT mhz=2980.2 min=2978.4 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=249.96 bare=134.62 diff=115.07 aa=0.79 limit= valid=true gate=REPORT mhz=2981.1 min=2979.6 samples=18
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=414.93 bare=130.86 diff=283.23 aa=0.14 limit= valid=true gate=REPORT mhz=2981.4 min=2980.0 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=417.13 bare=248.25 diff=167.27 aa=3.44 limit= valid=true gate=REPORT mhz=2980.9 min=2979.8 samples=17
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=381.87 bare=65.23 diff=315.40 aa=0.16 limit= valid=true gate=REPORT mhz=2982.2 min=2980.8 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=381.01 bare=188.58 diff=192.65 aa=4.72 limit= valid=true gate=REPORT mhz=2981.8 min=2980.2 samples=54
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2428.93 bare=2134.23 diff=293.29 aa=2.59 limit= valid=true gate=REPORT mhz=2981.3 min=2979.3 samples=24
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=10374.17 bare=9597.20 diff=813.27 aa=162.70 limit= valid=true gate=REPORT mhz=2985.2 min=2983.4 samples=107
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9354.10 bare=15867.00 diff=-6431.61 aa=85.10 limit= valid=true gate=REPORT mhz=2984.4 min=2982.7 samples=154
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=12992.69 bare=12450.31 diff=633.98 aa=202.29 limit= valid=true gate=REPORT mhz=2983.9 min=2981.7 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13113.69 bare=35630.37 diff=-22329.40 aa=176.00 limit= valid=true gate=REPORT mhz=2984.1 min=2981.1 samples=326
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=2946.55 bare=2669.13 diff=281.32 aa=13.59 limit= valid=true gate=REPORT mhz=2973.7 min=2971.5 samples=38
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=11168.55 bare=10340.54 diff=817.79 aa=151.64 limit= valid=true gate=REPORT mhz=2982.1 min=2979.8 samples=148
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=9823.67 bare=16173.55 diff=-6280.66 aa=119.77 limit= valid=true gate=REPORT mhz=2982.1 min=2980.0 samples=204
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13412.70 bare=12787.88 diff=712.09 aa=146.16 limit= valid=true gate=REPORT mhz=2982.4 min=2980.5 samples=181
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13511.13 bare=35947.23 diff=-22290.30 aa=120.78 limit= valid=true gate=REPORT mhz=2984.5 min=2979.7 samples=423
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=2660.84 bare=2275.86 diff=385.41 aa=16.25 limit= valid=true gate=REPORT mhz=2974.1 min=2969.6 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=10715.70 bare=9891.77 diff=828.93 aa=174.57 limit= valid=true gate=REPORT mhz=2983.2 min=2981.9 samples=106
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=9678.03 bare=15994.08 diff=-6198.45 aa=148.01 limit= valid=true gate=REPORT mhz=2983.7 min=2981.8 samples=151
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13221.15 bare=12587.00 diff=812.36 aa=225.93 limit= valid=true gate=REPORT mhz=2983.0 min=2980.8 samples=135
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13360.09 bare=35778.67 diff=-22194.09 aa=192.08 limit= valid=true gate=REPORT mhz=2984.5 min=2980.0 samples=315
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1050.27 bare=727.78 diff=324.09 aa=2.21 limit= valid=true gate=REPORT mhz=2978.0 min=2975.8 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1275.26 bare=909.38 diff=364.78 aa=33.89 limit= valid=true gate=REPORT mhz=2981.0 min=2980.6 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1143.16 bare=7924.65 diff=-6779.70 aa=11.60 limit= valid=true gate=REPORT mhz=2983.5 min=2981.3 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1178.37 bare=740.58 diff=436.19 aa=3.40 limit= valid=true gate=REPORT mhz=2977.7 min=2976.7 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1162.66 bare=23478.06 diff=-22318.20 aa=26.50 limit= valid=true gate=REPORT mhz=2985.2 min=2983.4 samples=196
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1457.53 bare=1105.12 diff=352.58 aa=6.16 limit= valid=true gate=REPORT mhz=2971.4 min=2969.7 samples=16
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=1726.20 bare=1333.55 diff=368.59 aa=59.38 limit= valid=true gate=REPORT mhz=2973.3 min=2970.9 samples=20
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=1520.50 bare=8213.65 diff=-6688.30 aa=11.41 limit= valid=true gate=REPORT mhz=2982.6 min=2978.5 samples=92
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=1539.80 bare=1163.48 diff=378.97 aa=6.01 limit= valid=true gate=REPORT mhz=2971.5 min=2968.6 samples=20
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=1533.31 bare=23764.41 diff=-22228.75 aa=11.79 limit= valid=true gate=REPORT mhz=2985.3 min=2980.2 samples=255
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1190.17 bare=739.56 diff=450.08 aa=3.75 limit= valid=true gate=REPORT mhz=2972.9 min=2970.5 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1470.89 bare=979.14 diff=494.77 aa=47.50 limit= valid=true gate=REPORT mhz=2976.5 min=2975.5 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1270.91 bare=7976.10 diff=-6703.96 aa=21.15 limit= valid=true gate=REPORT mhz=2982.4 min=2980.8 samples=66
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1305.06 bare=857.68 diff=447.17 aa=7.39 limit= valid=true gate=REPORT mhz=2975.1 min=2972.9 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1292.25 bare=23529.36 diff=-22237.74 aa=20.31 limit= valid=true gate=REPORT mhz=2985.3 min=2982.8 samples=189
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3561.59 bare=3020.20 diff=551.37 aa=17.90 limit= valid=true gate=REPORT mhz=2980.4 min=2978.2 samples=34
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=11742.23 bare=10780.36 diff=1023.66 aa=114.70 limit= valid=true gate=REPORT mhz=2984.2 min=2982.1 samples=120
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10613.26 bare=16777.97 diff=-6076.60 aa=45.69 limit= valid=true gate=REPORT mhz=2984.4 min=2982.6 samples=166
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14100.56 bare=13214.69 diff=1032.76 aa=197.59 limit= valid=true gate=REPORT mhz=2983.3 min=2981.5 samples=147
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14204.75 bare=36366.75 diff=-22020.21 aa=78.79 limit= valid=true gate=REPORT mhz=2984.6 min=2981.8 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132260.24 bare=131472.26 diff=791.88 aa=145.60 limit= valid=true gate=REPORT mhz=2981.4 min=2978.3 samples=1464
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=208930.42 bare=149306.79 diff=59623.63 aa=208.49 limit= valid=true gate=REPORT mhz=2981.5 min=2977.2 samples=1839
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=206752.48 bare=156819.66 diff=49792.53 aa=185.60 limit= valid=true gate=REPORT mhz=2980.9 min=2965.4 samples=1846
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=248103.79 bare=166798.35 diff=81170.25 aa=108.50 limit= valid=true gate=REPORT mhz=2981.7 min=2977.6 samples=2044
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247795.79 bare=190059.02 diff=58043.17 aa=241.98 limit= valid=true gate=REPORT mhz=2981.1 min=2977.9 samples=2231
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.234 rows=41
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=513.47 bare=127.36 diff=385.82 aa=0.71 limit=60 valid=true gate=FAIL mhz=2982.4 min=2980.5 samples=51
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2682.41 bare=2102.63 diff=580.47 aa=3.60 limit= valid=true gate=REPORT mhz=2979.7 min=2978.6 samples=24
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9555.20 bare=8798.23 diff=827.27 aa=92.19 limit= valid=true gate=REPORT mhz=2985.1 min=2983.5 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9608.60 bare=15839.00 diff=-6149.80 aa=80.79 limit= valid=true gate=REPORT mhz=2984.8 min=2982.6 samples=156
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=13252.58 bare=12414.81 diff=969.38 aa=214.40 limit= valid=true gate=REPORT mhz=2983.7 min=2981.9 samples=139
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13362.68 bare=35631.57 diff=-22131.62 aa=184.70 limit= valid=true gate=REPORT mhz=2985.0 min=2980.8 samples=327
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=3389.58 bare=2693.66 diff=688.88 aa=13.36 limit= valid=true gate=REPORT mhz=2972.6 min=2971.3 samples=40
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=10233.34 bare=9173.07 diff=1087.54 aa=43.67 limit= valid=true gate=REPORT mhz=2981.1 min=2978.9 samples=132
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=10256.39 bare=16292.15 diff=-5955.99 aa=110.86 limit= valid=true gate=REPORT mhz=2982.9 min=2979.9 samples=207
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13912.77 bare=12873.03 diff=1094.66 aa=141.55 limit= valid=true gate=REPORT mhz=2982.5 min=2980.3 samples=186
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13964.41 bare=36008.00 diff=-22036.03 aa=115.78 limit= valid=true gate=REPORT mhz=2983.9 min=2979.0 samples=426
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=3078.34 bare=2303.27 diff=784.25 aa=27.29 limit= valid=true gate=REPORT mhz=2974.1 min=2970.2 samples=26
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=10046.66 bare=8952.22 diff=1171.83 aa=39.38 limit= valid=true gate=REPORT mhz=2982.7 min=2981.1 samples=97
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=10088.96 bare=15999.81 diff=-5864.60 aa=122.29 limit= valid=true gate=REPORT mhz=2984.1 min=2981.8 samples=152
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13693.42 bare=12591.38 diff=1302.66 aa=259.79 limit= valid=true gate=REPORT mhz=2983.2 min=2980.4 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13818.00 bare=35896.27 diff=-21995.25 aa=191.25 limit= valid=true gate=REPORT mhz=2984.4 min=2978.9 samples=317
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1387.46 bare=728.68 diff=661.37 aa=2.10 limit= valid=true gate=REPORT mhz=2977.8 min=2976.1 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1446.46 bare=859.07 diff=587.08 aa=3.80 limit= valid=true gate=REPORT mhz=2980.7 min=2979.0 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1439.46 bare=8017.05 diff=-6578.20 aa=14.00 limit= valid=true gate=REPORT mhz=2983.7 min=2982.0 samples=70
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1502.25 bare=790.88 diff=711.57 aa=3.49 limit= valid=true gate=REPORT mhz=2981.0 min=2979.9 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1485.75 bare=23524.46 diff=-22031.71 aa=25.80 limit= valid=true gate=REPORT mhz=2984.2 min=2981.9 samples=196
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1968.45 bare=1101.38 diff=868.33 aa=6.17 limit= valid=true gate=REPORT mhz=2970.3 min=2966.4 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=2089.78 bare=1232.70 diff=840.29 aa=4.77 limit= valid=true gate=REPORT mhz=2972.9 min=2969.8 samples=21
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=2009.47 bare=8310.91 diff=-6298.62 aa=12.90 limit= valid=true gate=REPORT mhz=2983.8 min=2980.3 samples=94
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=2129.70 bare=1226.45 diff=904.66 aa=8.20 limit= valid=true gate=REPORT mhz=2973.2 min=2968.8 samples=22
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=2050.95 bare=23830.58 diff=-21776.73 aa=11.95 limit= valid=true gate=REPORT mhz=2985.0 min=2980.7 samples=257
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1692.97 bare=752.06 diff=940.79 aa=3.85 limit= valid=true gate=REPORT mhz=2974.1 min=2972.0 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1773.91 bare=911.64 diff=867.17 aa=8.44 limit= valid=true gate=REPORT mhz=2977.5 min=2976.8 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1780.04 bare=8055.17 diff=-6267.73 aa=11.86 limit= valid=true gate=REPORT mhz=2984.4 min=2982.4 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1886.82 bare=916.54 diff=973.19 aa=9.07 limit= valid=true gate=REPORT mhz=2977.2 min=2975.5 samples=14
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1872.96 bare=23567.69 diff=-21686.28 aa=26.97 limit= valid=true gate=REPORT mhz=2984.5 min=2981.7 samples=190
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3703.88 bare=3057.00 diff=652.69 aa=17.81 limit= valid=true gate=REPORT mhz=2980.7 min=2977.8 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10754.56 bare=9748.70 diff=1021.46 aa=70.50 limit= valid=true gate=REPORT mhz=2983.2 min=2981.7 samples=110
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10710.16 bare=16833.07 diff=-6034.71 aa=103.60 limit= valid=true gate=REPORT mhz=2984.3 min=2982.4 samples=167
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14262.95 bare=13250.69 diff=1083.67 aa=196.49 limit= valid=true gate=REPORT mhz=2983.7 min=2981.6 samples=149
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14310.35 bare=36397.66 diff=-21959.21 aa=238.69 limit= valid=true gate=REPORT mhz=2983.9 min=2982.0 samples=337
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132461.42 bare=131896.24 diff=555.67 aa=89.19 limit= valid=true gate=REPORT mhz=2980.7 min=2977.2 samples=1441
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=206174.41 bare=151004.74 diff=55230.26 aa=92.80 limit= valid=true gate=REPORT mhz=2981.2 min=2977.9 samples=1798
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=206550.99 bare=157995.32 diff=48603.46 aa=144.30 limit= valid=true gate=REPORT mhz=2981.8 min=2979.1 samples=1857
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247742.79 bare=168477.70 diff=79561.99 aa=489.29 limit= valid=true gate=REPORT mhz=2981.0 min=2978.2 samples=2050
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247286.11 bare=190270.61 diff=57041.71 aa=486.79 limit= valid=true gate=REPORT mhz=2981.3 min=2974.7 samples=2231
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.181 rows=41
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=512.96 bare=125.93 diff=386.95 aa=1.14 limit=60 valid=true gate=FAIL mhz=2982.1 min=2980.8 samples=51
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2692.12 bare=2086.73 diff=605.09 aa=3.01 limit= valid=true gate=REPORT mhz=2980.5 min=2979.7 samples=24
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9570.30 bare=8773.12 diff=852.47 aa=79.91 limit= valid=true gate=REPORT mhz=2983.7 min=2981.4 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9593.60 bare=15758.50 diff=-6080.20 aa=132.29 limit= valid=true gate=REPORT mhz=2984.8 min=2982.7 samples=155
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=13196.79 bare=12358.81 diff=1015.78 aa=191.59 limit= valid=true gate=REPORT mhz=2984.1 min=2981.5 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13367.99 bare=35563.49 diff=-22135.41 aa=199.58 limit= valid=true gate=REPORT mhz=2984.9 min=2980.4 samples=327
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=3394.43 bare=2728.27 diff=667.09 aa=17.97 limit= valid=true gate=REPORT mhz=2974.1 min=2972.0 samples=40
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=10523.11 bare=9300.80 diff=1149.80 aa=81.71 limit= valid=true gate=REPORT mhz=2975.3 min=2967.4 samples=135
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=10307.26 bare=16251.75 diff=-5938.02 aa=98.35 limit= valid=true gate=REPORT mhz=2982.0 min=2979.4 samples=205
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13889.56 bare=12831.94 diff=1178.24 aa=159.21 limit= valid=true gate=REPORT mhz=2982.5 min=2980.6 samples=185
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=14038.62 bare=36003.80 diff=-21870.26 aa=155.93 limit= valid=true gate=REPORT mhz=2983.7 min=2979.0 samples=426
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=3095.31 bare=2340.54 diff=757.16 aa=14.16 limit= valid=true gate=REPORT mhz=2975.1 min=2970.3 samples=26
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=10156.35 bare=8993.99 diff=1169.14 aa=42.71 limit= valid=true gate=REPORT mhz=2981.5 min=2979.7 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=10197.59 bare=16083.25 diff=-5824.59 aa=145.09 limit= valid=true gate=REPORT mhz=2983.4 min=2981.0 samples=153
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13742.48 bare=12606.57 diff=1344.24 aa=245.41 limit= valid=true gate=REPORT mhz=2982.5 min=2980.4 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13866.24 bare=35834.62 diff=-21860.04 aa=226.97 limit= valid=true gate=REPORT mhz=2984.6 min=2979.3 samples=317
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1400.06 bare=739.08 diff=655.97 aa=3.39 limit= valid=true gate=REPORT mhz=2979.4 min=2978.7 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1453.15 bare=883.67 diff=568.99 aa=3.20 limit= valid=true gate=REPORT mhz=2979.5 min=2978.0 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1439.95 bare=8038.55 diff=-6599.20 aa=12.29 limit= valid=true gate=REPORT mhz=2984.1 min=2982.5 samples=69
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1494.16 bare=833.67 diff=661.57 aa=8.00 limit= valid=true gate=REPORT mhz=2980.2 min=2979.3 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1507.85 bare=23495.36 diff=-21990.61 aa=26.01 limit= valid=true gate=REPORT mhz=2985.3 min=2983.1 samples=196
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1956.12 bare=1086.37 diff=869.81 aa=4.52 limit= valid=true gate=REPORT mhz=2972.4 min=2969.3 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=2008.37 bare=1235.04 diff=782.55 aa=4.22 limit= valid=true gate=REPORT mhz=2971.7 min=2969.3 samples=21
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=2020.72 bare=8275.60 diff=-6251.12 aa=7.90 limit= valid=true gate=REPORT mhz=2982.8 min=2979.1 samples=94
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=2043.05 bare=1196.21 diff=849.74 aa=8.04 limit= valid=true gate=REPORT mhz=2971.6 min=2967.2 samples=22
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=2075.41 bare=23801.75 diff=-21720.72 aa=11.02 limit= valid=true gate=REPORT mhz=2984.7 min=2979.9 samples=256
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1700.25 bare=787.05 diff=912.90 aa=4.49 limit= valid=true gate=REPORT mhz=2975.9 min=2972.4 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1745.78 bare=913.72 diff=836.02 aa=8.85 limit= valid=true gate=REPORT mhz=2976.0 min=2973.6 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1743.69 bare=8036.94 diff=-6296.47 aa=27.60 limit= valid=true gate=REPORT mhz=2983.7 min=2982.2 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1783.18 bare=906.95 diff=876.85 aa=11.68 limit= valid=true gate=REPORT mhz=2977.0 min=2976.1 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1779.22 bare=23534.88 diff=-21752.64 aa=31.04 limit= valid=true gate=REPORT mhz=2984.8 min=2982.6 samples=190
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3669.18 bare=3027.11 diff=654.79 aa=18.91 limit= valid=true gate=REPORT mhz=2981.3 min=2978.4 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10741.07 bare=9755.09 diff=1063.77 aa=106.60 limit= valid=true gate=REPORT mhz=2982.5 min=2980.4 samples=110
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10735.66 bare=16790.07 diff=-5971.02 aa=43.91 limit= valid=true gate=REPORT mhz=2983.1 min=2981.6 samples=167
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14174.46 bare=13230.49 diff=1129.06 aa=201.00 limit= valid=true gate=REPORT mhz=2984.6 min=2982.7 samples=148
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14297.85 bare=36336.97 diff=-21871.52 aa=181.31 limit= valid=true gate=REPORT mhz=2985.2 min=2983.1 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132336.63 bare=131175.77 diff=1168.76 aa=97.51 limit= valid=true gate=REPORT mhz=2981.4 min=2978.0 samples=1435
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=205963.51 bare=149261.90 diff=56537.92 aa=320.80 limit= valid=true gate=REPORT mhz=2981.0 min=2978.1 samples=1782
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=205157.94 bare=156840.36 diff=48602.78 aa=587.79 limit= valid=true gate=REPORT mhz=2980.9 min=2977.3 samples=1843
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247162.52 bare=166761.15 diff=80487.57 aa=557.77 limit= valid=true gate=REPORT mhz=2981.3 min=2978.2 samples=2042
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247408.13 bare=189750.22 diff=57411.62 aa=248.49 limit= valid=true gate=REPORT mhz=2981.3 min=2977.9 samples=2228
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.299 rows=50
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=512.18 bare=207.84 diff=304.18 aa=0.25 limit= valid=true gate=REPORT mhz=2980.2 min=2979.7 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=513.68 bare=332.19 diff=180.39 aa=9.85 limit= valid=true gate=REPORT mhz=2979.9 min=2979.6 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=219.83 bare=18.88 diff=200.96 aa=0.01 limit= valid=true gate=REPORT mhz=2978.1 min=2975.6 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=220.58 bare=117.80 diff=102.72 aa=0.56 limit=60 valid=true gate=FAIL mhz=2981.3 min=2979.7 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=253.26 bare=22.90 diff=230.35 aa=0.01 limit= valid=true gate=REPORT mhz=2978.4 min=2977.8 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=249.91 bare=134.31 diff=115.35 aa=1.35 limit= valid=true gate=REPORT mhz=2980.4 min=2979.3 samples=18
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=415.79 bare=133.80 diff=285.61 aa=0.14 limit= valid=true gate=REPORT mhz=2980.4 min=2979.1 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=417.21 bare=249.81 diff=167.44 aa=0.44 limit= valid=true gate=REPORT mhz=2980.4 min=2979.9 samples=16
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=373.26 bare=65.93 diff=307.12 aa=0.20 limit= valid=true gate=REPORT mhz=2980.3 min=2979.1 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=373.03 bare=187.91 diff=184.64 aa=4.45 limit= valid=true gate=REPORT mhz=2980.9 min=2979.5 samples=53
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2441.63 bare=2164.83 diff=278.18 aa=5.30 limit= valid=true gate=REPORT mhz=2980.8 min=2979.1 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9354.11 bare=8780.13 diff=618.78 aa=92.49 limit= valid=true gate=REPORT mhz=2983.3 min=2981.2 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9360.31 bare=15875.00 diff=-6467.30 aa=86.50 limit= valid=true gate=REPORT mhz=2984.9 min=2982.3 samples=155
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=12977.10 bare=12432.02 diff=684.08 aa=190.60 limit= valid=true gate=REPORT mhz=2983.8 min=2980.7 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13087.19 bare=35579.20 diff=-22306.81 aa=242.18 limit= valid=true gate=REPORT mhz=2984.3 min=2981.7 samples=326
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=2981.08 bare=2690.08 diff=295.38 aa=13.45 limit= valid=true gate=REPORT mhz=2972.0 min=2968.8 samples=38
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=9863.60 bare=9208.94 diff=682.33 aa=88.27 limit= valid=true gate=REPORT mhz=2980.3 min=2977.8 samples=132
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=9831.65 bare=16205.36 diff=-6317.38 aa=100.23 limit= valid=true gate=REPORT mhz=2982.0 min=2978.4 samples=204
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13467.79 bare=12836.55 diff=731.77 aa=79.14 limit= valid=true gate=REPORT mhz=2980.5 min=2978.3 samples=183
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13567.55 bare=35972.24 diff=-22377.81 aa=163.58 limit= valid=true gate=REPORT mhz=2982.6 min=2977.5 samples=424
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=2659.08 bare=2303.89 diff=354.26 aa=11.56 limit= valid=true gate=REPORT mhz=2974.0 min=2970.0 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=9758.97 bare=9018.26 diff=753.43 aa=112.39 limit= valid=true gate=REPORT mhz=2981.0 min=2979.2 samples=96
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=9745.32 bare=15994.81 diff=-6217.94 aa=104.36 limit= valid=true gate=REPORT mhz=2983.3 min=2981.3 samples=151
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13312.41 bare=12634.93 diff=833.00 aa=213.42 limit= valid=true gate=REPORT mhz=2981.8 min=2979.3 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13389.27 bare=35752.65 diff=-22188.69 aa=232.49 limit= valid=true gate=REPORT mhz=2983.9 min=2979.3 samples=315
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1072.36 bare=725.38 diff=347.18 aa=3.19 limit= valid=true gate=REPORT mhz=2977.6 min=2976.4 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1149.26 bare=802.28 diff=346.28 aa=1.99 limit= valid=true gate=REPORT mhz=2978.7 min=2977.2 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1132.97 bare=7955.85 diff=-6818.78 aa=20.09 limit= valid=true gate=REPORT mhz=2984.2 min=2982.2 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1183.26 bare=743.48 diff=436.69 aa=7.00 limit= valid=true gate=REPORT mhz=2979.4 min=2978.1 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1179.87 bare=23452.98 diff=-22273.02 aa=20.61 limit= valid=true gate=REPORT mhz=2984.6 min=2982.7 samples=195
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1485.66 bare=1108.48 diff=376.40 aa=5.63 limit= valid=true gate=REPORT mhz=2969.9 min=2967.6 samples=17
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=1539.41 bare=1178.48 diff=361.16 aa=5.47 limit= valid=true gate=REPORT mhz=2971.8 min=2969.3 samples=18
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=1546.12 bare=8258.26 diff=-6715.10 aa=7.11 limit= valid=true gate=REPORT mhz=2983.3 min=2979.2 samples=92
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=1554.40 bare=1177.38 diff=377.55 aa=6.80 limit= valid=true gate=REPORT mhz=2971.8 min=2969.9 samples=20
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=1572.14 bare=23769.50 diff=-22193.69 aa=11.32 limit= valid=true gate=REPORT mhz=2984.2 min=2979.3 samples=255
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1188.08 bare=740.80 diff=446.23 aa=2.20 limit= valid=true gate=REPORT mhz=2971.3 min=2970.0 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1252.98 bare=850.08 diff=403.00 aa=2.93 limit= valid=true gate=REPORT mhz=2975.5 min=2973.5 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1255.79 bare=8000.90 diff=-6757.70 aa=16.56 limit= valid=true gate=REPORT mhz=2984.1 min=2981.1 samples=66
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1283.60 bare=864.34 diff=418.43 aa=5.42 limit= valid=true gate=REPORT mhz=2975.4 min=2974.7 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1287.98 bare=23515.52 diff=-22212.85 aa=20.83 limit= valid=true gate=REPORT mhz=2984.3 min=2980.6 samples=189
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3599.39 bare=3032.41 diff=572.18 aa=11.69 limit= valid=true gate=REPORT mhz=2980.2 min=2977.9 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10635.97 bare=9763.49 diff=966.87 aa=113.60 limit= valid=true gate=REPORT mhz=2982.4 min=2980.1 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10627.07 bare=16823.78 diff=-6110.91 aa=93.30 limit= valid=true gate=REPORT mhz=2984.4 min=2982.6 samples=166
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14129.96 bare=13205.59 diff=1104.08 aa=186.79 limit= valid=true gate=REPORT mhz=2982.3 min=2979.3 samples=148
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14243.16 bare=36333.38 diff=-21922.52 aa=182.89 limit= valid=true gate=REPORT mhz=2984.4 min=2981.6 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=131742.51 bare=131359.13 diff=398.88 aa=120.59 limit= valid=true gate=REPORT mhz=2980.8 min=2972.3 samples=1435
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=205123.34 bare=148871.78 diff=56485.75 aa=144.09 limit= valid=true gate=REPORT mhz=2980.9 min=2977.6 samples=1781
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=205851.12 bare=156286.56 diff=49672.16 aa=290.30 limit= valid=true gate=REPORT mhz=2980.9 min=2978.3 samples=1840
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247649.43 bare=167272.72 diff=80385.31 aa=342.79 limit= valid=true gate=REPORT mhz=2980.3 min=2977.4 samples=2046
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247662.42 bare=190450.60 diff=57382.63 aa=259.68 limit= valid=true gate=REPORT mhz=2981.1 min=2978.2 samples=2233
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.303 rows=50
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=508.13 bare=207.24 diff=300.94 aa=0.25 limit= valid=true gate=REPORT mhz=2981.4 min=2979.6 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=510.38 bare=337.69 diff=172.75 aa=10.10 limit= valid=true gate=REPORT mhz=2979.9 min=2979.2 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=218.57 bare=16.81 diff=201.76 aa=0.01 limit= valid=true gate=REPORT mhz=2979.6 min=2972.8 samples=15
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=217.15 bare=119.39 diff=97.69 aa=0.90 limit=60 valid=true gate=FAIL mhz=2981.5 min=2979.7 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=249.57 bare=21.89 diff=227.29 aa=0.01 limit= valid=true gate=REPORT mhz=2979.3 min=2974.1 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=245.77 bare=139.15 diff=106.60 aa=0.62 limit= valid=true gate=REPORT mhz=2980.6 min=2979.4 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=410.83 bare=132.58 diff=281.17 aa=0.14 limit= valid=true gate=REPORT mhz=2980.2 min=2979.9 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=412.91 bare=261.59 diff=150.97 aa=1.36 limit= valid=true gate=REPORT mhz=2980.8 min=2979.6 samples=16
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=377.96 bare=64.38 diff=312.66 aa=0.24 limit= valid=true gate=REPORT mhz=2980.5 min=2979.4 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=371.52 bare=188.26 diff=183.13 aa=4.67 limit= valid=true gate=REPORT mhz=2979.9 min=2978.9 samples=53
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2428.42 bare=2134.64 diff=293.98 aa=4.39 limit= valid=true gate=REPORT mhz=2980.2 min=2978.0 samples=24
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9352.31 bare=8767.63 diff=648.48 aa=92.60 limit= valid=true gate=REPORT mhz=2982.8 min=2981.0 samples=97
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9368.21 bare=15912.20 diff=-6542.89 aa=93.70 limit= valid=true gate=REPORT mhz=2983.6 min=2981.8 samples=155
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=12970.19 bare=12423.42 diff=611.18 aa=198.19 limit= valid=true gate=REPORT mhz=2983.6 min=2980.5 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13084.79 bare=35585.90 diff=-22311.10 aa=222.50 limit= valid=true gate=REPORT mhz=2984.8 min=2982.1 samples=326
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=2967.33 bare=2670.15 diff=313.11 aa=15.00 limit= valid=true gate=REPORT mhz=2972.0 min=2969.2 samples=39
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=9787.59 bare=9156.90 diff=650.61 aa=70.85 limit= valid=true gate=REPORT mhz=2981.3 min=2979.1 samples=132
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=9791.11 bare=16226.92 diff=-6395.20 aa=95.23 limit= valid=true gate=REPORT mhz=2982.3 min=2979.3 samples=205
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13399.98 bare=12794.76 diff=725.99 aa=155.62 limit= valid=true gate=REPORT mhz=2982.0 min=2979.8 samples=182
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13489.27 bare=35995.13 diff=-22359.70 aa=167.65 limit= valid=true gate=REPORT mhz=2983.6 min=2978.9 samples=423
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=2685.12 bare=2347.11 diff=334.47 aa=29.69 limit= valid=true gate=REPORT mhz=2972.6 min=2968.0 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=9703.66 bare=8979.83 diff=755.50 aa=132.70 limit= valid=true gate=REPORT mhz=2981.8 min=2979.9 samples=96
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=9648.24 bare=16075.54 diff=-6319.60 aa=139.16 limit= valid=true gate=REPORT mhz=2982.6 min=2980.3 samples=150
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13255.11 bare=12566.90 diff=851.65 aa=141.98 limit= valid=true gate=REPORT mhz=2982.8 min=2979.7 samples=135
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13387.40 bare=35751.60 diff=-22313.88 aa=233.31 limit= valid=true gate=REPORT mhz=2984.5 min=2980.5 samples=315
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1072.27 bare=717.08 diff=355.49 aa=3.49 limit= valid=true gate=REPORT mhz=2975.6 min=2974.9 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1149.76 bare=806.17 diff=342.98 aa=2.41 limit= valid=true gate=REPORT mhz=2977.9 min=2976.3 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1142.76 bare=7991.95 diff=-6849.30 aa=20.39 limit= valid=true gate=REPORT mhz=2982.6 min=2980.9 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1173.47 bare=736.78 diff=437.79 aa=7.10 limit= valid=true gate=REPORT mhz=2978.3 min=2977.8 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1173.27 bare=23474.67 diff=-22301.60 aa=20.00 limit= valid=true gate=REPORT mhz=2984.1 min=2982.2 samples=196
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1485.03 bare=1119.34 diff=363.82 aa=6.48 limit= valid=true gate=REPORT mhz=2970.0 min=2968.4 samples=17
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=1510.81 bare=1183.24 diff=328.35 aa=4.77 limit= valid=true gate=REPORT mhz=2970.3 min=2967.7 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=1509.56 bare=8287.48 diff=-6776.52 aa=7.66 limit= valid=true gate=REPORT mhz=2981.9 min=2978.3 samples=92
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=1527.92 bare=1180.66 diff=350.45 aa=4.29 limit= valid=true gate=REPORT mhz=2973.1 min=2970.4 samples=20
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=1540.66 bare=23764.57 diff=-22219.62 aa=14.38 limit= valid=true gate=REPORT mhz=2984.6 min=2979.5 samples=255
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1239.24 bare=742.69 diff=495.60 aa=2.28 limit= valid=true gate=REPORT mhz=2971.1 min=2968.3 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1245.38 bare=866.75 diff=382.06 aa=8.53 limit= valid=true gate=REPORT mhz=2975.0 min=2971.9 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1255.91 bare=8028.40 diff=-6779.79 aa=20.09 limit= valid=true gate=REPORT mhz=2982.6 min=2981.0 samples=67
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1272.67 bare=867.79 diff=405.93 aa=2.61 limit= valid=true gate=REPORT mhz=2976.1 min=2974.2 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1277.57 bare=23526.88 diff=-22239.42 aa=20.21 limit= valid=true gate=REPORT mhz=2984.3 min=2982.0 samples=188
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3569.79 bare=3026.50 diff=550.08 aa=14.81 limit= valid=true gate=REPORT mhz=2979.5 min=2977.6 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10619.27 bare=9755.50 diff=960.57 aa=99.80 limit= valid=true gate=REPORT mhz=2982.5 min=2980.4 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10619.87 bare=16842.88 diff=-6141.01 aa=49.09 limit= valid=true gate=REPORT mhz=2983.1 min=2981.0 samples=166
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14085.86 bare=13134.69 diff=1061.28 aa=198.99 limit= valid=true gate=REPORT mhz=2983.2 min=2979.9 samples=147
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14195.06 bare=36317.77 diff=-21968.12 aa=185.69 limit= valid=true gate=REPORT mhz=2984.4 min=2982.4 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132146.61 bare=131314.42 diff=823.79 aa=83.99 limit= valid=true gate=REPORT mhz=2980.9 min=2977.6 samples=1436
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=206403.70 bare=148870.88 diff=57663.61 aa=138.79 limit= valid=true gate=REPORT mhz=2980.9 min=2977.9 samples=1781
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=206227.71 bare=156356.35 diff=50150.55 aa=147.71 limit= valid=true gate=REPORT mhz=2980.3 min=2976.6 samples=1841
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247745.31 bare=167110.32 diff=80493.40 aa=309.39 limit= valid=true gate=REPORT mhz=2980.6 min=2977.2 samples=2046
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247819.12 bare=190188.80 diff=57677.81 aa=257.80 limit= valid=true gate=REPORT mhz=2981.2 min=2977.1 samples=2233
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.191 rows=41
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=513.92 bare=127.44 diff=386.69 aa=0.48 limit=60 valid=true gate=FAIL mhz=2983.7 min=2981.9 samples=51
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2678.12 bare=2093.64 diff=585.37 aa=4.11 limit= valid=true gate=REPORT mhz=2980.3 min=2978.6 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9556.91 bare=8808.63 diff=836.07 aa=93.40 limit= valid=true gate=REPORT mhz=2984.0 min=2982.7 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9605.90 bare=15799.61 diff=-6122.30 aa=89.59 limit= valid=true gate=REPORT mhz=2985.0 min=2982.9 samples=155
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=13231.99 bare=12376.62 diff=1006.57 aa=92.29 limit= valid=true gate=REPORT mhz=2986.0 min=2984.2 samples=139
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13359.89 bare=35576.30 diff=-22186.32 aa=217.20 limit= valid=true gate=REPORT mhz=2985.5 min=2967.5 samples=327
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=3397.23 bare=2703.04 diff=685.22 aa=18.59 limit= valid=true gate=REPORT mhz=2972.2 min=2969.5 samples=40
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=10231.40 bare=9191.43 diff=1061.22 aa=87.66 limit= valid=true gate=REPORT mhz=2981.5 min=2979.7 samples=133
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=10277.34 bare=16327.38 diff=-5998.88 aa=73.51 limit= valid=true gate=REPORT mhz=2983.0 min=2980.5 samples=206
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=14129.88 bare=12931.24 diff=1159.41 aa=150.47 limit= valid=true gate=REPORT mhz=2983.1 min=2981.0 samples=187
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13995.20 bare=35999.35 diff=-21929.24 aa=158.59 limit= valid=true gate=REPORT mhz=2984.6 min=2979.2 samples=426
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=3121.99 bare=2417.22 diff=703.61 aa=34.18 limit= valid=true gate=REPORT mhz=2973.5 min=2968.9 samples=27
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=10079.38 bare=9018.68 diff=1171.73 aa=115.42 limit= valid=true gate=REPORT mhz=2983.3 min=2981.1 samples=97
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=10172.29 bare=16044.81 diff=-5783.68 aa=178.53 limit= valid=true gate=REPORT mhz=2984.3 min=2979.4 samples=152
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13778.53 bare=12658.26 diff=1155.18 aa=163.23 limit= valid=true gate=REPORT mhz=2984.4 min=2982.3 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13901.55 bare=35894.30 diff=-21774.54 aa=253.44 limit= valid=true gate=REPORT mhz=2985.1 min=2979.6 samples=318
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1416.16 bare=743.78 diff=671.29 aa=3.29 limit= valid=true gate=REPORT mhz=2979.0 min=2977.9 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1466.86 bare=856.68 diff=611.27 aa=4.10 limit= valid=true gate=REPORT mhz=2979.8 min=2978.3 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1447.65 bare=8068.85 diff=-6621.29 aa=13.30 limit= valid=true gate=REPORT mhz=2985.0 min=2981.9 samples=70
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1517.05 bare=795.07 diff=722.47 aa=5.30 limit= valid=true gate=REPORT mhz=2982.6 min=2981.6 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1502.35 bare=23509.28 diff=-22006.73 aa=23.90 limit= valid=true gate=REPORT mhz=2986.4 min=2983.9 samples=197
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1972.44 bare=1090.83 diff=884.36 aa=7.18 limit= valid=true gate=REPORT mhz=2971.5 min=2967.3 samples=18
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=2016.97 bare=1211.52 diff=808.96 aa=7.73 limit= valid=true gate=REPORT mhz=2973.0 min=2969.2 samples=21
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=2015.09 bare=8304.74 diff=-6286.91 aa=7.58 limit= valid=true gate=REPORT mhz=2983.0 min=2978.6 samples=94
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=2064.08 bare=1188.33 diff=878.95 aa=6.65 limit= valid=true gate=REPORT mhz=2974.8 min=2970.4 samples=22
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=2049.94 bare=23809.49 diff=-21752.69 aa=9.15 limit= valid=true gate=REPORT mhz=2985.8 min=2981.3 samples=257
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1733.49 bare=766.54 diff=966.94 aa=2.20 limit= valid=true gate=REPORT mhz=2974.8 min=2973.3 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1796.72 bare=931.22 diff=868.40 aa=7.08 limit= valid=true gate=REPORT mhz=2978.2 min=2976.4 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1762.34 bare=8095.89 diff=-6335.01 aa=26.98 limit= valid=true gate=REPORT mhz=2983.9 min=2982.3 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1817.55 bare=900.81 diff=921.96 aa=2.72 limit= valid=true gate=REPORT mhz=2979.1 min=2977.9 samples=14
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1795.68 bare=23558.44 diff=-21762.65 aa=22.71 limit= valid=true gate=REPORT mhz=2986.0 min=2983.8 samples=190
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3709.98 bare=3025.20 diff=686.48 aa=18.61 limit= valid=true gate=REPORT mhz=2980.2 min=2978.1 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10766.47 bare=9761.20 diff=1010.36 aa=108.20 limit= valid=true gate=REPORT mhz=2983.8 min=2981.6 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10841.17 bare=16855.98 diff=-6003.70 aa=111.60 limit= valid=true gate=REPORT mhz=2984.4 min=2982.3 samples=168
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14188.16 bare=13233.49 diff=1099.06 aa=197.70 limit= valid=true gate=REPORT mhz=2985.3 min=2982.5 samples=148
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14309.85 bare=36407.07 diff=-21936.32 aa=103.10 limit= valid=true gate=REPORT mhz=2984.8 min=2981.8 samples=336
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132392.90 bare=132010.21 diff=397.68 aa=70.10 limit= valid=true gate=REPORT mhz=2981.9 min=2978.8 samples=1442
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=205455.23 bare=148661.69 diff=56482.44 aa=237.19 limit= valid=true gate=REPORT mhz=2981.7 min=2978.2 samples=1779
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=204377.87 bare=156340.16 diff=48162.52 aa=145.50 limit= valid=true gate=REPORT mhz=2981.9 min=2978.5 samples=1839
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247631.83 bare=167918.60 diff=79667.24 aa=269.49 limit= valid=true gate=REPORT mhz=2982.1 min=2979.1 samples=2052
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=246973.64 bare=189856.42 diff=57066.92 aa=342.99 limit= valid=true gate=REPORT mhz=2982.3 min=2979.1 samples=2227
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.160 rows=41
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=514.82 bare=128.45 diff=386.33 aa=1.42 limit=60 valid=true gate=FAIL mhz=2983.7 min=2979.3 samples=51
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2687.22 bare=2163.23 diff=522.99 aa=29.50 limit= valid=true gate=REPORT mhz=2982.0 min=2980.8 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9583.70 bare=8795.13 diff=866.57 aa=93.00 limit= valid=true gate=REPORT mhz=2985.3 min=2983.6 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9616.94 bare=15736.33 diff=-6056.50 aa=83.20 limit= valid=true gate=REPORT mhz=2985.0 min=2983.3 samples=155
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=13224.67 bare=12371.69 diff=1027.49 aa=202.19 limit= valid=true gate=REPORT mhz=2984.6 min=2982.2 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13327.07 bare=35492.79 diff=-21990.91 aa=200.30 limit= valid=true gate=REPORT mhz=2985.5 min=2981.6 samples=326
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=3382.47 bare=2762.02 diff=620.84 aa=15.62 limit= valid=true gate=REPORT mhz=2974.1 min=2971.0 samples=40
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=10204.30 bare=9156.59 diff=1109.51 aa=79.53 limit= valid=true gate=REPORT mhz=2982.3 min=2980.1 samples=132
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=10245.22 bare=16182.70 diff=-5919.04 aa=103.90 limit= valid=true gate=REPORT mhz=2982.3 min=2979.8 samples=205
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13848.66 bare=12788.84 diff=1171.23 aa=154.61 limit= valid=true gate=REPORT mhz=2982.6 min=2979.8 samples=184
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13946.33 bare=35911.57 diff=-21791.65 aa=177.25 limit= valid=true gate=REPORT mhz=2985.3 min=2980.6 samples=423
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=3116.57 bare=2413.57 diff=719.35 aa=26.03 limit= valid=true gate=REPORT mhz=2975.3 min=2970.0 samples=27
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=10099.06 bare=8972.53 diff=1202.46 aa=110.62 limit= valid=true gate=REPORT mhz=2983.6 min=2981.0 samples=97
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=10079.42 bare=15999.73 diff=-5827.91 aa=107.19 limit= valid=true gate=REPORT mhz=2983.8 min=2981.8 samples=152
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13724.76 bare=12557.59 diff=1347.05 aa=258.43 limit= valid=true gate=REPORT mhz=2983.2 min=2980.5 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13817.48 bare=35758.76 diff=-21706.29 aa=201.66 limit= valid=true gate=REPORT mhz=2985.3 min=2980.9 samples=316
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1382.45 bare=735.08 diff=647.39 aa=3.01 limit= valid=true gate=REPORT mhz=2980.4 min=2978.8 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1452.25 bare=875.37 diff=579.27 aa=4.20 limit= valid=true gate=REPORT mhz=2981.5 min=2980.0 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1447.67 bare=8011.26 diff=-6564.59 aa=12.50 limit= valid=true gate=REPORT mhz=2985.1 min=2983.3 samples=70
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1492.07 bare=812.49 diff=676.28 aa=3.10 limit= valid=true gate=REPORT mhz=2980.6 min=2979.7 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1486.47 bare=23438.90 diff=-21947.83 aa=26.30 limit= valid=true gate=REPORT mhz=2985.9 min=2984.0 samples=195
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1951.43 bare=1148.87 diff=805.05 aa=8.12 limit= valid=true gate=REPORT mhz=2973.6 min=2971.7 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=2037.36 bare=1249.80 diff=790.20 aa=6.25 limit= valid=true gate=REPORT mhz=2974.8 min=2970.6 samples=21
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=2014.58 bare=8242.52 diff=-6224.89 aa=11.41 limit= valid=true gate=REPORT mhz=2984.4 min=2979.5 samples=94
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=2034.50 bare=1205.68 diff=836.16 aa=5.23 limit= valid=true gate=REPORT mhz=2974.2 min=2970.6 samples=22
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=2044.41 bare=23741.62 diff=-21694.71 aa=9.69 limit= valid=true gate=REPORT mhz=2986.2 min=2981.7 samples=256
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1692.76 bare=754.46 diff=938.63 aa=2.08 limit= valid=true gate=REPORT mhz=2976.4 min=2973.5 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1750.57 bare=912.99 diff=843.92 aa=7.19 limit= valid=true gate=REPORT mhz=2978.9 min=2976.5 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1774.55 bare=8022.67 diff=-6244.36 aa=23.44 limit= valid=true gate=REPORT mhz=2984.7 min=2983.2 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1787.78 bare=910.71 diff=878.21 aa=4.90 limit= valid=true gate=REPORT mhz=2978.6 min=2977.5 samples=14
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1782.47 bare=23488.86 diff=-21704.52 aa=14.80 limit= valid=true gate=REPORT mhz=2985.4 min=2983.0 samples=189
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3687.79 bare=3039.51 diff=654.27 aa=23.49 limit= valid=true gate=REPORT mhz=2980.6 min=2978.0 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10711.67 bare=9749.10 diff=1057.85 aa=97.90 limit= valid=true gate=REPORT mhz=2984.5 min=2982.5 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10704.11 bare=16774.11 diff=-6006.99 aa=87.00 limit= valid=true gate=REPORT mhz=2984.8 min=2982.2 samples=166
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14187.16 bare=13211.87 diff=1130.48 aa=191.69 limit= valid=true gate=REPORT mhz=2984.0 min=2980.6 samples=148
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14300.16 bare=36297.37 diff=-21872.03 aa=170.20 limit= valid=true gate=REPORT mhz=2985.1 min=2983.0 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132273.50 bare=131971.20 diff=333.99 aa=89.20 limit= valid=true gate=REPORT mhz=2982.2 min=2979.6 samples=1441
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=205073.37 bare=148740.54 diff=56420.63 aa=131.20 limit= valid=true gate=REPORT mhz=2981.9 min=2977.5 samples=1778
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=205297.17 bare=155932.41 diff=49540.53 aa=159.99 limit= valid=true gate=REPORT mhz=2982.0 min=2976.8 samples=1836
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247200.65 bare=166816.93 diff=80498.81 aa=181.19 limit= valid=true gate=REPORT mhz=2981.6 min=2978.2 samples=2041
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=246502.25 bare=189844.23 diff=56690.82 aa=374.70 limit= valid=true gate=REPORT mhz=2983.1 min=2975.1 samples=2226
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.300 rows=50
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=509.39 bare=208.90 diff=300.60 aa=0.40 limit= valid=true gate=REPORT mhz=2982.1 min=2980.6 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=513.85 bare=335.79 diff=177.60 aa=10.10 limit= valid=true gate=REPORT mhz=2981.8 min=2981.3 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=219.61 bare=16.80 diff=202.82 aa=0.01 limit= valid=true gate=REPORT mhz=2981.1 min=2980.3 samples=15
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=219.01 bare=119.62 diff=99.84 aa=1.86 limit=60 valid=true gate=FAIL mhz=2980.6 min=2974.2 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=252.29 bare=22.90 diff=228.94 aa=0.01 limit= valid=true gate=REPORT mhz=2980.9 min=2980.2 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=248.90 bare=135.69 diff=112.41 aa=0.87 limit= valid=true gate=REPORT mhz=2981.8 min=2973.8 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=414.95 bare=133.86 diff=286.09 aa=0.14 limit= valid=true gate=REPORT mhz=2982.4 min=2980.9 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=416.91 bare=257.40 diff=157.78 aa=0.78 limit= valid=true gate=REPORT mhz=2982.7 min=2981.7 samples=16
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=375.03 bare=64.27 diff=310.65 aa=0.12 limit= valid=true gate=REPORT mhz=2981.4 min=2973.5 samples=32
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=371.91 bare=190.12 diff=182.19 aa=4.82 limit= valid=true gate=REPORT mhz=2981.9 min=2975.9 samples=54
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2414.56 bare=2137.36 diff=277.20 aa=4.79 limit= valid=true gate=REPORT mhz=2981.5 min=2976.0 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9362.83 bare=8808.95 diff=622.09 aa=73.60 limit= valid=true gate=REPORT mhz=2985.6 min=2983.5 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9399.40 bare=15873.59 diff=-6407.60 aa=89.00 limit= valid=true gate=REPORT mhz=2986.8 min=2982.7 samples=156
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=12968.29 bare=12420.21 diff=686.98 aa=200.19 limit= valid=true gate=REPORT mhz=2986.6 min=2985.0 samples=139
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13096.89 bare=35587.68 diff=-22335.39 aa=196.20 limit= valid=true gate=REPORT mhz=2987.1 min=2981.6 samples=326
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=2949.71 bare=2687.38 diff=266.02 aa=18.98 limit= valid=true gate=REPORT mhz=2972.3 min=2970.3 samples=39
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=9805.70 bare=9168.85 diff=656.94 aa=59.53 limit= valid=true gate=REPORT mhz=2981.7 min=2980.0 samples=130
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=9830.78 bare=16165.74 diff=-6297.77 aa=94.30 limit= valid=true gate=REPORT mhz=2984.9 min=2980.6 samples=205
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13381.91 bare=12791.71 diff=704.04 aa=147.81 limit= valid=true gate=REPORT mhz=2984.5 min=2982.1 samples=182
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13487.31 bare=36006.52 diff=-22511.55 aa=139.92 limit= valid=true gate=REPORT mhz=2985.9 min=2977.7 samples=423
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=2614.95 bare=2285.48 diff=329.06 aa=8.02 limit= valid=true gate=REPORT mhz=2974.6 min=2966.5 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=9678.69 bare=9002.24 diff=710.82 aa=61.56 limit= valid=true gate=REPORT mhz=2983.1 min=2981.1 samples=97
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=9716.16 bare=15985.01 diff=-6206.99 aa=167.28 limit= valid=true gate=REPORT mhz=2985.1 min=2982.3 samples=151
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13216.67 bare=12601.48 diff=792.38 aa=76.76 limit= valid=true gate=REPORT mhz=2985.4 min=2980.0 samples=135
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13353.44 bare=35760.54 diff=-22231.80 aa=221.24 limit= valid=true gate=REPORT mhz=2986.0 min=2977.6 samples=314
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1053.78 bare=712.09 diff=342.69 aa=2.19 limit= valid=true gate=REPORT mhz=2977.0 min=2976.4 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1138.38 bare=828.79 diff=312.09 aa=3.89 limit= valid=true gate=REPORT mhz=2981.2 min=2980.4 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1128.17 bare=7961.15 diff=-6832.48 aa=15.00 limit= valid=true gate=REPORT mhz=2985.9 min=2984.0 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1163.77 bare=728.48 diff=436.58 aa=4.80 limit= valid=true gate=REPORT mhz=2981.4 min=2976.4 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1163.57 bare=23453.76 diff=-22291.80 aa=23.59 limit= valid=true gate=REPORT mhz=2986.6 min=2980.4 samples=195
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1461.07 bare=1108.58 diff=351.32 aa=4.07 limit= valid=true gate=REPORT mhz=2971.1 min=2969.9 samples=16
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=1505.36 bare=1171.55 diff=333.81 aa=4.77 limit= valid=true gate=REPORT mhz=2972.6 min=2968.5 samples=18
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=1506.51 bare=8228.02 diff=-6721.43 aa=7.50 limit= valid=true gate=REPORT mhz=2984.6 min=2980.7 samples=91
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=1516.59 bare=1158.09 diff=359.44 aa=3.76 limit= valid=true gate=REPORT mhz=2973.9 min=2970.7 samples=20
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=1527.45 bare=23762.76 diff=-22235.39 aa=15.23 limit= valid=true gate=REPORT mhz=2986.3 min=2980.2 samples=255
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1200.60 bare=751.54 diff=448.22 aa=1.35 limit= valid=true gate=REPORT mhz=2972.4 min=2969.2 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1249.67 bare=885.30 diff=367.70 aa=3.65 limit= valid=true gate=REPORT mhz=2976.8 min=2974.0 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1245.39 bare=7989.01 diff=-6743.10 aa=19.48 limit= valid=true gate=REPORT mhz=2986.0 min=2983.6 samples=66
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1284.02 bare=855.92 diff=431.23 aa=5.62 limit= valid=true gate=REPORT mhz=2978.0 min=2975.1 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1270.90 bare=23521.75 diff=-22249.07 aa=17.50 limit= valid=true gate=REPORT mhz=2986.4 min=2979.1 samples=189
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3567.04 bare=3011.65 diff=554.39 aa=22.09 limit= valid=true gate=REPORT mhz=2979.5 min=2977.6 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10626.57 bare=9758.89 diff=941.86 aa=101.70 limit= valid=true gate=REPORT mhz=2984.0 min=2981.4 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10617.06 bare=16844.47 diff=-6207.11 aa=95.20 limit= valid=true gate=REPORT mhz=2985.9 min=2980.5 samples=166
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14080.55 bare=13261.98 diff=1002.26 aa=134.31 limit= valid=true gate=REPORT mhz=2985.3 min=2983.0 samples=148
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14207.55 bare=36407.54 diff=-22051.51 aa=164.90 limit= valid=true gate=REPORT mhz=2986.0 min=2979.9 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=131751.73 bare=130678.05 diff=1109.98 aa=117.30 limit= valid=true gate=REPORT mhz=2982.9 min=2974.9 samples=1429
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=206591.67 bare=148274.51 diff=58100.37 aa=190.90 limit= valid=true gate=REPORT mhz=2982.3 min=2978.5 samples=1777
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=205897.39 bare=156352.25 diff=49679.43 aa=183.59 limit= valid=true gate=REPORT mhz=2982.9 min=2963.3 samples=1845
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=248863.13 bare=167773.50 diff=80972.45 aa=349.38 limit= valid=true gate=REPORT mhz=2983.0 min=2976.0 samples=2052
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=248373.75 bare=190292.78 diff=58009.16 aa=556.59 limit= valid=true gate=REPORT mhz=2983.4 min=2977.0 samples=2234
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.345 rows=50
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=515.78 bare=207.59 diff=307.94 aa=0.25 limit= valid=true gate=REPORT mhz=2979.9 min=2978.8 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=515.28 bare=334.09 diff=181.04 aa=9.95 limit= valid=true gate=REPORT mhz=2980.3 min=2979.4 samples=8
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=232.84 bare=18.88 diff=213.61 aa=0.01 limit= valid=true gate=REPORT mhz=2978.7 min=2977.3 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=230.43 bare=117.92 diff=112.19 aa=1.35 limit=60 valid=true gate=FAIL mhz=2981.8 min=2980.5 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=263.35 bare=22.89 diff=240.46 aa=0.01 limit= valid=true gate=REPORT mhz=2980.2 min=2978.5 samples=10
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=260.55 bare=133.68 diff=126.03 aa=1.52 limit= valid=true gate=REPORT mhz=2981.4 min=2976.4 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=416.67 bare=134.42 diff=288.19 aa=0.14 limit= valid=true gate=REPORT mhz=2980.5 min=2975.3 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=420.09 bare=249.57 diff=169.62 aa=0.40 limit= valid=true gate=REPORT mhz=2981.3 min=2976.6 samples=17
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=385.47 bare=65.98 diff=319.48 aa=0.17 limit= valid=true gate=REPORT mhz=2981.0 min=2975.3 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=384.35 bare=188.22 diff=196.31 aa=4.51 limit= valid=true gate=REPORT mhz=2979.5 min=2973.1 samples=54
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2422.92 bare=2214.43 diff=205.99 aa=6.99 limit= valid=true gate=REPORT mhz=2981.9 min=2980.2 samples=25
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9437.90 bare=8792.12 diff=732.38 aa=96.19 limit= valid=true gate=REPORT mhz=2984.8 min=2979.7 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9420.21 bare=15926.10 diff=-6449.40 aa=104.80 limit= valid=true gate=REPORT mhz=2985.6 min=2980.6 samples=156
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=13082.59 bare=12437.51 diff=829.28 aa=195.30 limit= valid=true gate=REPORT mhz=2983.9 min=2977.8 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13205.48 bare=35592.47 diff=-22243.99 aa=204.99 limit= valid=true gate=REPORT mhz=2985.5 min=2980.6 samples=326
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=3025.61 bare=2770.62 diff=270.93 aa=14.60 limit= valid=true gate=REPORT mhz=2972.9 min=2970.2 samples=40
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=9914.53 bare=9206.27 diff=751.70 aa=87.73 limit= valid=true gate=REPORT mhz=2981.2 min=2979.1 samples=132
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=10132.73 bare=16427.60 diff=-6302.07 aa=93.99 limit= valid=true gate=REPORT mhz=2983.0 min=2979.6 samples=206
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13564.81 bare=12843.81 diff=815.59 aa=67.65 limit= valid=true gate=REPORT mhz=2982.5 min=2978.6 samples=184
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13656.68 bare=36003.86 diff=-22244.92 aa=146.71 limit= valid=true gate=REPORT mhz=2984.5 min=2977.7 samples=424
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=2681.38 bare=2348.77 diff=342.39 aa=33.96 limit= valid=true gate=REPORT mhz=2973.3 min=2969.6 samples=26
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=9782.08 bare=9013.77 diff=841.11 aa=88.65 limit= valid=true gate=REPORT mhz=2982.6 min=2980.3 samples=97
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=9753.03 bare=16065.64 diff=-6216.06 aa=165.09 limit= valid=true gate=REPORT mhz=2983.5 min=2976.9 samples=151
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13371.66 bare=12618.86 diff=906.33 aa=220.31 limit= valid=true gate=REPORT mhz=2982.6 min=2977.3 samples=135
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13520.30 bare=35825.85 diff=-22089.09 aa=198.31 limit= valid=true gate=REPORT mhz=2984.4 min=2977.3 samples=316
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1111.37 bare=780.47 diff=330.98 aa=2.31 limit= valid=true gate=REPORT mhz=2978.4 min=2976.9 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1191.96 bare=815.17 diff=376.49 aa=2.71 limit= valid=true gate=REPORT mhz=2979.0 min=2976.9 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1155.96 bare=7938.75 diff=-6783.08 aa=17.41 limit= valid=true gate=REPORT mhz=2985.0 min=2979.9 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1222.36 bare=734.68 diff=488.49 aa=7.70 limit= valid=true gate=REPORT mhz=2979.0 min=2977.8 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1226.06 bare=23442.76 diff=-22219.00 aa=27.90 limit= valid=true gate=REPORT mhz=2985.8 min=2980.7 samples=195
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1478.47 bare=1126.06 diff=355.30 aa=6.18 limit= valid=true gate=REPORT mhz=2970.2 min=2967.8 samples=17
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=1547.38 bare=1188.71 diff=362.87 aa=4.84 limit= valid=true gate=REPORT mhz=2971.0 min=2968.5 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=1540.03 bare=8241.61 diff=-6698.93 aa=8.12 limit= valid=true gate=REPORT mhz=2984.3 min=2977.5 samples=92
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=1573.86 bare=1171.68 diff=401.16 aa=3.12 limit= valid=true gate=REPORT mhz=2971.7 min=2968.8 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=1584.01 bare=23761.52 diff=-22175.70 aa=15.16 limit= valid=true gate=REPORT mhz=2985.1 min=2977.7 samples=255
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1195.28 bare=752.36 diff=442.92 aa=2.19 limit= valid=true gate=REPORT mhz=2971.1 min=2969.9 samples=9
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1295.48 bare=867.36 diff=428.74 aa=5.41 limit= valid=true gate=REPORT mhz=2974.9 min=2971.7 samples=11
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1269.33 bare=7980.06 diff=-6709.36 aa=23.23 limit= valid=true gate=REPORT mhz=2984.5 min=2979.9 samples=66
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1323.29 bare=855.07 diff=471.86 aa=5.11 limit= valid=true gate=REPORT mhz=2976.7 min=2973.9 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1322.15 bare=23506.76 diff=-22181.49 aa=20.31 limit= valid=true gate=REPORT mhz=2985.3 min=2977.7 samples=189
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3594.09 bare=3037.81 diff=557.39 aa=18.29 limit= valid=true gate=REPORT mhz=2979.9 min=2975.4 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10639.26 bare=9747.29 diff=975.27 aa=94.20 limit= valid=true gate=REPORT mhz=2983.1 min=2978.4 samples=110
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10625.57 bare=16831.87 diff=-6143.21 aa=106.00 limit= valid=true gate=REPORT mhz=2985.1 min=2979.6 samples=167
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14120.35 bare=13218.88 diff=1070.67 aa=65.80 limit= valid=true gate=REPORT mhz=2983.4 min=2978.1 samples=148
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14202.65 bare=36348.46 diff=-22028.41 aa=181.19 limit= valid=true gate=REPORT mhz=2985.2 min=2980.2 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132018.73 bare=131831.73 diff=237.89 aa=76.80 limit= valid=true gate=REPORT mhz=2981.2 min=2974.5 samples=1440
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=206268.48 bare=148929.99 diff=57544.48 aa=562.69 limit= valid=true gate=REPORT mhz=2981.5 min=2975.5 samples=1784
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=208126.22 bare=157230.23 diff=50774.80 aa=450.48 limit= valid=true gate=REPORT mhz=2982.0 min=2976.8 samples=1854
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247795.77 bare=167726.30 diff=80216.57 aa=311.48 limit= valid=true gate=REPORT mhz=2981.5 min=2977.3 samples=2049
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247657.88 bare=190541.28 diff=57096.50 aa=340.48 limit= valid=true gate=REPORT mhz=2981.8 min=2977.5 samples=2236
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=15.161 rows=41
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=511.62 bare=124.39 diff=387.06 aa=1.56 limit=60 valid=true gate=FAIL mhz=2982.7 min=2977.7 samples=48
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq' ours=2719.21 bare=2096.13 diff=622.39 aa=3.39 limit= valid=true gate=REPORT mhz=2980.7 min=2978.6 samples=24
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept' ours=9564.60 bare=8766.92 diff=787.06 aa=89.41 limit= valid=true gate=REPORT mhz=2984.4 min=2981.0 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call' ours=9579.50 bare=15770.81 diff=-6114.82 aa=59.99 limit= valid=true gate=REPORT mhz=2984.2 min=2978.1 samples=155
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept' ours=13222.68 bare=12359.11 diff=978.77 aa=204.79 limit= valid=true gate=REPORT mhz=2983.4 min=2979.1 samples=138
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call' ours=13328.88 bare=35569.59 diff=-22053.10 aa=175.99 limit= valid=true gate=REPORT mhz=2983.5 min=2978.9 samples=327
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq' ours=3455.05 bare=2776.00 diff=709.12 aa=13.52 limit= valid=true gate=REPORT mhz=2974.7 min=2972.3 samples=41
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept' ours=10238.43 bare=9188.15 diff=1118.09 aa=66.55 limit= valid=true gate=REPORT mhz=2981.1 min=2978.0 samples=132
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call' ours=10253.34 bare=16221.28 diff=-5931.68 aa=84.77 limit= valid=true gate=REPORT mhz=2983.1 min=2977.8 samples=204
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept' ours=13870.58 bare=12799.59 diff=1141.84 aa=150.94 limit= valid=true gate=REPORT mhz=2982.4 min=2977.5 samples=184
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call' ours=13968.39 bare=35959.50 diff=-21897.98 aa=104.60 limit= valid=true gate=REPORT mhz=2984.1 min=2977.3 samples=425
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq' ours=3158.14 bare=2343.16 diff=817.27 aa=25.10 limit= valid=true gate=REPORT mhz=2974.3 min=2969.6 samples=27
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept' ours=10061.04 bare=9012.11 diff=1150.57 aa=95.73 limit= valid=true gate=REPORT mhz=2981.3 min=2967.2 samples=98
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call' ours=10055.21 bare=16054.18 diff=-5869.92 aa=129.05 limit= valid=true gate=REPORT mhz=2983.2 min=2979.0 samples=152
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept' ours=13671.45 bare=12600.54 diff=1241.42 aa=216.88 limit= valid=true gate=REPORT mhz=2982.5 min=2979.0 samples=136
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call' ours=13877.48 bare=35881.38 diff=-21851.09 aa=206.86 limit= valid=true gate=REPORT mhz=2983.2 min=2976.5 samples=317
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq' ours=1382.75 bare=735.47 diff=647.27 aa=2.60 limit= valid=true gate=REPORT mhz=2978.9 min=2974.9 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept' ours=1453.35 bare=856.67 diff=597.19 aa=3.00 limit= valid=true gate=REPORT mhz=2980.2 min=2978.6 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call' ours=1435.26 bare=8019.65 diff=-6583.90 aa=15.81 limit= valid=true gate=REPORT mhz=2984.6 min=2980.9 samples=69
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept' ours=1503.15 bare=792.57 diff=711.27 aa=13.80 limit= valid=true gate=REPORT mhz=2981.3 min=2980.4 samples=12
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call' ours=1484.15 bare=23509.46 diff=-22024.31 aa=32.69 limit= valid=true gate=REPORT mhz=2984.4 min=2979.5 samples=197
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq' ours=1961.03 bare=1084.11 diff=876.38 aa=3.59 limit= valid=true gate=REPORT mhz=2971.4 min=2968.8 samples=19
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept' ours=2012.83 bare=1230.59 diff=789.04 aa=4.53 limit= valid=true gate=REPORT mhz=2973.5 min=2969.5 samples=21
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call' ours=2012.98 bare=8273.95 diff=-6257.85 aa=7.19 limit= valid=true gate=REPORT mhz=2982.5 min=2978.6 samples=94
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept' ours=2065.25 bare=1201.92 diff=865.76 aa=8.44 limit= valid=true gate=REPORT mhz=2973.0 min=2971.2 samples=22
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call' ours=2050.80 bare=23803.23 diff=-21751.10 aa=15.46 limit= valid=true gate=REPORT mhz=2984.2 min=2977.9 samples=256
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq' ours=1696.82 bare=756.01 diff=940.91 aa=2.61 limit= valid=true gate=REPORT mhz=2975.0 min=2974.5 samples=10
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept' ours=1783.49 bare=986.53 diff=801.75 aa=9.17 limit= valid=true gate=REPORT mhz=2977.8 min=2975.6 samples=13
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call' ours=1757.03 bare=8034.84 diff=-6280.65 aa=20.30 limit= valid=true gate=REPORT mhz=2984.3 min=2979.6 samples=68
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept' ours=1816.50 bare=903.42 diff=913.52 aa=13.64 limit= valid=true gate=REPORT mhz=2977.7 min=2976.5 samples=14
+ROW suite=contraction row='matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call' ours=1802.12 bare=23558.95 diff=-21749.84 aa=21.97 limit= valid=true gate=REPORT mhz=2984.3 min=2975.9 samples=190
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq' ours=3714.39 bare=3026.70 diff=695.29 aa=24.99 limit= valid=true gate=REPORT mhz=2982.2 min=2978.5 samples=35
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept' ours=10699.56 bare=9742.60 diff=1032.16 aa=100.90 limit= valid=true gate=REPORT mhz=2982.8 min=2979.2 samples=109
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call' ours=10706.66 bare=16775.47 diff=-5968.11 aa=85.30 limit= valid=true gate=REPORT mhz=2984.4 min=2978.7 samples=166
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept' ours=14163.25 bare=13206.08 diff=1134.76 aa=197.09 limit= valid=true gate=REPORT mhz=2984.3 min=2979.2 samples=148
+ROW suite=contraction row='dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call' ours=14289.85 bare=36346.46 diff=-21914.62 aa=166.59 limit= valid=true gate=REPORT mhz=2984.3 min=2976.7 samples=335
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq' ours=132978.10 bare=131506.15 diff=1466.74 aa=66.90 limit= valid=true gate=REPORT mhz=2981.8 min=2974.7 samples=1438
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept' ours=205018.92 bare=148612.40 diff=56519.61 aa=128.80 limit= valid=true gate=REPORT mhz=2981.1 min=2975.1 samples=1776
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call' ours=206076.19 bare=156200.86 diff=49947.23 aa=116.39 limit= valid=true gate=REPORT mhz=2981.7 min=2975.5 samples=1840
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept' ours=247002.69 bare=166532.64 diff=80480.45 aa=301.30 limit= valid=true gate=REPORT mhz=2982.0 min=2977.3 samples=2038
+ROW suite=contraction row='dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call' ours=247123.77 bare=189590.17 diff=57616.71 aa=349.18 limit= valid=true gate=REPORT mhz=2981.5 min=2973.6 samples=2225
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+matmul 2x2 bare=plan	6	513.69	511.62	520.46	8.84	126.65	124.39	128.45	4.06	386.82	385.82	395.65	9.83	1.22	0.48	1.56	1.08
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq	6	2689.67	2678.12	2719.21	41.09	2094.89	2086.73	2163.23	76.50	595.23	522.99	622.39	99.40	3.50	3.01	29.50	26.49
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept	6	9567.45	9555.20	9595.80	40.60	8796.68	8766.92	8824.52	57.60	833.97	787.06	866.57	79.51	90.80	79.91	93.40	13.49
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call	6	9599.75	9575.20	9616.94	41.74	15764.65	15691.10	15839.00	147.90	-6097.51	-6149.80	-6046.40	103.40	86.40	59.99	132.29	72.30
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept	6	13223.67	13193.58	13252.58	59.00	12365.40	12321.51	12414.81	93.30	1011.17	969.38	1027.49	58.11	196.89	92.29	214.40	122.11
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call	6	13344.38	13301.28	13367.99	66.71	35566.54	35426.79	35631.57	204.78	-22092.36	-22186.32	-21969.01	217.31	192.79	175.99	217.20	41.21
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq	6	3395.83	3382.47	3455.05	72.58	2715.65	2693.66	2776.00	82.34	687.05	620.84	734.98	114.14	16.79	13.36	22.03	8.67
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept	6	10235.89	10204.30	10629.59	425.29	9189.79	9156.59	9471.66	315.07	1113.80	1061.22	1203.09	141.87	78.83	43.67	87.66	43.99
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call	6	10263.85	10245.22	10307.26	62.04	16236.51	16169.41	16327.38	157.97	-5934.85	-5998.88	-5786.08	212.80	101.12	73.51	117.89	44.38
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept	6	13888.63	13848.66	14129.88	281.22	12832.92	12788.84	12931.24	142.40	1150.62	1094.66	1178.24	83.58	152.78	141.55	183.98	42.43
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call	6	13972.22	13946.33	14038.62	92.29	35986.49	35911.57	36008.00	96.43	-21884.12	-22036.03	-21791.65	244.38	141.99	104.60	177.25	72.65
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq	6	3118.76	3078.34	3158.14	79.80	2341.85	2300.86	2417.22	116.36	770.70	703.61	823.62	120.01	25.57	14.16	34.18	20.02
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept	6	10089.22	10046.66	10156.35	109.69	9000.92	8952.22	9018.68	66.46	1171.78	1150.57	1219.14	68.57	103.18	39.38	123.44	84.06
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call	6	10084.19	10055.21	10197.59	142.38	16022.31	15914.19	16083.25	169.06	-5826.25	-5869.92	-5754.81	115.11	127.03	107.19	178.53	71.34
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept	6	13727.48	13671.45	13778.53	107.08	12595.96	12552.21	12658.26	106.05	1307.15	1155.18	1347.05	191.87	244.26	163.23	259.79	96.56
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call	6	13856.76	13817.48	13901.55	84.07	35858.00	35738.77	35896.27	157.50	-21855.57	-21995.25	-21706.29	288.96	208.59	191.25	253.44	62.19
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq	6	1393.76	1382.45	1428.45	46.00	735.67	728.68	743.78	15.10	658.67	647.27	693.19	45.92	2.85	2.10	3.39	1.29
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept	6	1453.25	1446.46	1466.86	20.40	857.88	802.68	883.67	80.99	592.13	568.99	661.48	92.49	3.50	1.40	4.20	2.80
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call	6	1439.70	1423.16	1447.67	24.51	8018.35	7946.25	8068.85	122.60	-6581.05	-6621.29	-6524.70	96.59	13.65	12.29	20.30	8.01
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept	6	1498.20	1475.65	1517.05	41.40	793.82	733.97	833.67	99.70	711.42	661.57	741.88	80.31	6.65	3.10	13.80	10.70
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call	6	1490.11	1484.15	1507.85	23.70	23502.32	23383.67	23524.46	140.79	-21998.67	-22031.71	-21891.20	140.51	26.01	23.90	32.69	8.79
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq	6	1964.74	1951.43	1996.58	45.15	1093.80	1084.11	1148.87	64.76	873.10	805.05	896.70	91.65	5.34	3.59	8.12	4.53
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept	6	2014.90	2007.36	2089.78	82.42	1231.64	1156.21	1249.80	93.59	799.58	782.55	854.74	72.19	4.65	3.52	7.73	4.21
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call	6	2013.78	2003.30	2020.72	17.42	8274.78	8196.07	8310.91	114.84	-6254.49	-6298.62	-6189.65	108.97	8.44	7.19	12.90	5.71
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept	6	2064.66	2034.50	2129.70	95.20	1199.07	1176.92	1226.45	49.53	872.36	836.16	920.05	83.89	7.34	5.23	8.44	3.21
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call	6	2050.88	2044.41	2120.88	76.47	23802.49	23741.62	23830.58	88.96	-21735.91	-21776.73	-21630.18	146.55	11.21	9.15	15.46	6.31
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq	6	1698.53	1692.76	1743.18	50.42	755.24	752.06	787.05	34.99	940.85	912.90	992.16	79.26	2.41	1.34	4.49	3.15
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept	6	1762.24	1745.78	1796.72	50.94	913.36	866.01	986.53	120.52	855.54	801.75	886.12	84.37	7.81	5.30	9.17	3.87
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call	6	1759.68	1743.27	1780.04	36.77	8035.89	7990.17	8095.89	105.72	-6274.19	-6335.01	-6244.06	90.95	21.87	11.86	27.60	15.74
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept	6	1802.14	1772.65	1886.82	114.17	905.18	846.12	916.54	70.42	917.74	876.85	973.19	96.34	9.21	2.72	13.64	10.92
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call	6	1789.08	1764.42	1872.96	108.54	23546.66	23439.26	23567.69	128.43	-21727.18	-21762.65	-21671.81	90.84	24.33	14.80	31.04	16.24
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq	6	3695.84	3669.18	3714.39	45.21	3033.31	3025.20	3067.80	42.60	654.53	624.57	695.29	70.72	21.20	17.81	32.00	14.19
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept	6	10729.22	10699.56	10766.47	66.91	9752.10	9742.60	9775.79	33.19	1037.56	1010.36	1063.77	53.41	99.40	70.50	108.20	37.70
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call	6	10708.41	10695.67	10841.17	145.50	16782.77	16713.18	16855.98	142.80	-5987.36	-6034.71	-5928.02	106.69	86.94	43.91	111.60	67.69
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept	6	14180.81	14159.65	14262.95	103.30	13221.18	13197.28	13250.69	53.41	1129.77	1083.67	1134.76	51.09	196.79	187.59	201.00	13.41
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call	6	14299.01	14265.35	14310.35	45.00	36341.71	36290.36	36407.07	116.71	-21906.91	-21959.21	-21871.52	87.69	175.75	103.10	238.69	135.59
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq	6	132427.16	132273.50	132978.10	704.60	131853.29	131175.77	132010.21	834.44	627.52	333.99	1466.74	1132.75	85.09	66.90	97.51	30.61
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept	6	205709.37	205018.92	207383.17	2364.25	148749.58	148612.40	151004.74	2392.34	56501.03	55230.26	58589.35	3359.09	158.10	92.80	320.80	228.00
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call	6	205686.68	204377.87	207018.38	2640.51	156342.32	155932.41	157995.32	2062.91	49071.99	48162.52	50632.10	2469.58	152.75	116.39	587.79	471.40
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept	6	247416.24	247002.69	248111.08	1108.39	167047.58	166532.64	168477.70	1945.06	80484.01	79561.99	80662.17	1100.18	328.85	181.19	557.77	376.58
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call	6	247204.94	246502.25	247784.19	1281.94	189850.33	189590.17	190270.61	680.44	57239.27	56690.82	57619.80	928.98	346.09	122.40	486.79	364.39
+
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+matmul 16x16 bare=one_item	6	510.03	508.13	515.78	7.65	207.81	207.24	208.90	1.66	301.81	300.60	307.94	7.34	0.25	0.21	0.40	0.19
+matmul 16x16 bare=plan	6	513.18	510.38	515.28	4.90	335.01	332.19	343.79	11.60	177.34	164.80	181.04	16.24	10.10	9.85	12.65	2.80
+matmul 2x2 bare=one_item	6	223.60	218.57	232.89	14.32	17.84	16.80	18.88	2.08	206.68	200.96	213.61	12.65	0.01	0.00	0.01	0.01
+matmul 2x2 bare=plan	6	220.00	217.15	232.31	15.16	118.64	117.66	119.62	1.96	101.31	97.69	114.49	16.80	1.23	0.56	1.86	1.30
+matmul 4x4 bare=one_item	6	254.09	249.57	263.35	13.78	22.90	21.89	22.92	1.03	231.16	227.29	240.46	13.17	0.01	0.01	0.03	0.02
+matmul 4x4 bare=plan	6	249.66	245.77	260.55	14.78	134.99	133.68	139.15	5.47	114.55	106.60	126.03	19.43	0.83	0.48	1.52	1.04
+matmul 8x8 bare=one_item	6	414.94	410.83	416.67	5.84	133.73	130.86	134.42	3.56	285.08	281.17	288.19	7.02	0.14	0.14	0.16	0.02
+matmul 8x8 bare=plan	6	417.02	412.91	420.09	7.18	251.22	248.25	261.59	13.34	165.01	150.97	169.62	18.65	0.61	0.40	3.44	3.04
+matmul alt_2x2_3x2 bare=one_item	6	379.91	373.26	385.47	12.21	64.85	64.27	65.98	1.71	314.03	307.12	319.48	12.36	0.17	0.12	0.24	0.12
+matmul alt_2x2_3x2 bare=plan	6	376.83	371.52	384.35	12.83	188.42	187.91	197.46	9.55	183.88	182.19	196.31	14.12	4.70	4.45	8.86	4.41
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq	6	2425.67	2413.52	2441.63	28.11	2143.15	2134.23	2214.43	80.20	277.69	205.99	293.98	87.99	4.79	2.59	6.99	4.40
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept	6	9374.31	9352.31	10374.17	1021.86	8786.12	8763.12	9597.20	834.08	671.18	618.78	813.27	194.49	92.54	73.60	162.70	89.10
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call	6	9378.91	9354.10	9420.21	66.11	15892.20	15867.00	15926.10	59.10	-6440.50	-6542.89	-6407.60	135.29	91.35	85.10	104.80	19.70
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept	6	12984.90	12968.29	13082.59	114.30	12427.72	12401.81	12450.31	48.50	685.53	611.18	829.28	218.10	196.75	117.40	202.29	84.89
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call	6	13105.29	13084.79	13205.48	120.69	35586.79	35561.48	35630.37	68.89	-22320.25	-22335.39	-22243.99	91.40	200.59	167.59	242.18	74.59
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq	6	2958.93	2946.55	3025.61	79.06	2678.77	2665.16	2770.62	105.46	282.65	266.02	313.11	47.09	14.80	13.45	18.98	5.53
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept	6	9834.65	9787.59	11168.55	1380.96	9187.56	9139.16	10340.54	1201.38	704.21	650.61	817.79	167.18	79.29	39.06	151.64	112.58
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call	6	9827.23	9791.11	10132.73	341.62	16189.45	16156.84	16427.60	270.76	-6299.92	-6395.20	-6280.66	114.54	94.77	76.80	119.77	42.97
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept	6	13411.45	13381.91	13564.81	182.90	12793.24	12777.64	12843.81	66.17	728.88	704.04	815.59	111.55	146.99	67.65	155.62	87.97
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call	6	13530.35	13487.31	13656.68	169.37	35983.68	35941.52	36006.52	65.00	-22325.00	-22511.55	-22244.70	266.85	155.15	120.78	184.30	63.52
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq	6	2659.96	2614.95	2685.12	70.17	2325.50	2275.86	2350.76	74.90	338.43	301.14	385.41	84.27	16.36	8.02	33.96	25.94
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept	6	9731.31	9632.30	10715.70	1083.40	9008.01	8936.59	9891.77	955.18	762.48	710.82	841.11	130.29	118.33	61.56	174.57	113.01
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call	6	9697.10	9648.24	9753.03	104.79	15994.44	15963.14	16075.54	112.40	-6217.00	-6319.60	-6198.45	121.15	151.09	104.36	167.28	62.92
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept	6	13283.76	13216.67	13371.66	154.99	12610.12	12566.90	12634.93	68.03	842.33	792.38	906.33	113.95	216.87	76.76	225.93	149.17
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call	6	13382.50	13353.44	13520.30	166.86	35756.60	35705.12	35825.85	120.73	-22191.39	-22313.88	-22089.09	224.79	226.87	192.08	233.33	41.25
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq	6	1064.62	1050.27	1111.37	61.10	725.03	712.09	780.47	68.38	338.54	324.09	355.49	31.40	2.51	2.19	3.49	1.30
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept	6	1152.47	1138.38	1275.26	136.88	810.72	802.28	909.38	107.10	347.94	312.09	376.49	64.40	2.71	1.99	33.89	31.90
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call	6	1137.87	1123.36	1155.96	32.60	7947.30	7924.65	7991.95	67.30	-6810.14	-6849.30	-6779.70	69.60	16.20	11.60	20.39	8.79
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept	6	1175.92	1159.66	1222.36	62.70	738.68	728.48	743.48	15.00	436.63	416.30	488.49	72.19	6.75	3.40	7.70	4.30
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call	6	1168.42	1162.66	1226.06	63.40	23453.37	23442.76	23478.06	35.30	-22286.19	-22318.20	-22219.00	99.20	22.10	19.91	27.90	7.99
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq	6	1469.77	1452.46	1485.66	33.20	1108.53	1104.41	1126.06	21.65	353.94	348.27	376.40	28.13	5.89	4.07	6.48	2.41
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept	6	1530.26	1505.36	1726.20	220.84	1182.27	1171.55	1333.55	162.00	350.88	328.35	368.59	40.24	5.15	4.77	59.38	54.61
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call	6	1526.99	1506.51	1546.12	39.61	8234.82	8213.65	8287.48	73.83	-6707.02	-6776.52	-6688.30	88.22	7.62	7.11	11.41	4.30
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept	6	1543.12	1516.59	1573.86	57.27	1168.71	1158.09	1180.66	22.57	378.26	350.45	401.16	50.71	5.00	3.12	6.80	3.68
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call	6	1540.93	1527.45	1584.01	56.56	23763.58	23732.62	23769.50	36.88	-22206.65	-22235.39	-22175.70	59.69	13.09	8.90	15.23	6.33
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq	6	1195.22	1188.08	1239.24	51.16	743.11	739.56	752.36	12.80	449.15	442.92	495.60	52.68	2.24	1.35	3.75	2.40
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept	6	1256.37	1245.38	1470.89	225.51	867.06	850.08	979.14	129.06	404.93	367.70	494.77	127.07	4.53	2.93	47.50	44.57
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call	6	1255.85	1238.60	1270.91	32.31	7984.53	7976.10	8028.40	52.30	-6743.90	-6779.79	-6703.96	75.83	20.62	16.56	23.23	6.67
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept	6	1289.28	1272.67	1323.29	50.62	856.80	855.07	867.79	12.72	435.36	405.93	471.86	65.93	5.27	2.61	7.39	4.78
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call	6	1282.78	1268.92	1322.15	53.23	23518.64	23502.39	23529.36	26.97	-22234.51	-22249.07	-22181.49	67.58	20.31	17.50	24.06	6.56
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq	6	3581.94	3561.59	3599.39	37.80	3023.35	3008.50	3037.81	29.31	555.89	550.08	590.77	40.69	17.25	11.69	22.09	10.40
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept	6	10631.27	10612.77	11742.23	1129.46	9757.19	9747.29	10780.36	1033.07	963.72	941.86	1023.66	81.80	104.75	94.20	114.70	20.50
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call	6	10618.47	10613.26	10627.07	13.81	16827.82	16777.97	16844.47	66.50	-6137.70	-6207.11	-6076.60	130.51	94.25	45.69	106.00	60.31
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept	6	14093.21	14074.66	14129.96	55.30	13210.14	13134.69	13261.98	127.29	1047.02	1002.26	1104.08	101.82	192.19	65.80	209.90	144.10
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call	6	14203.70	14182.35	14243.16	60.81	36354.31	36317.77	36407.54	89.77	-22000.22	-22051.51	-21922.52	128.99	173.05	78.79	185.69	106.90
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq	6	131885.23	131016.48	132260.24	1243.76	131336.78	130678.05	131831.73	1153.68	595.38	237.89	1109.98	872.09	100.64	76.80	145.60	68.80
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept	6	206497.68	205123.34	208930.42	3807.08	148871.33	148274.51	149306.79	1032.28	57881.99	56485.75	59623.63	3137.88	173.69	138.79	562.69	423.90
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call	6	206490.10	205851.12	209000.22	3149.10	156354.30	156098.89	157230.23	1131.34	49971.54	49672.16	52592.44	2920.28	229.25	147.71	450.48	302.77
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept	6	247770.54	247523.40	248863.13	1339.73	167191.52	166161.27	167773.50	1612.23	80732.92	80216.57	81334.93	1118.36	310.44	108.50	349.38	240.88
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call	6	247807.46	247657.88	248650.47	992.59	190240.79	190024.81	190541.28	516.47	57843.49	57096.50	58625.66	1529.16	300.08	241.98	556.59	314.61
+
+row	arm	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+matmul 2x2 bare=plan	before	6	513.69	511.62	520.46	8.84	126.65	124.39	128.45	4.06	386.82	385.82	395.65	9.83	1.22	0.48	1.56	1.08
+matmul 2x2 bare=plan	after	6	220.00	217.15	232.31	15.16	118.64	117.66	119.62	1.96	101.31	97.69	114.49	16.80	1.23	0.56	1.86	1.30
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq	before	6	2689.67	2678.12	2719.21	41.09	2094.89	2086.73	2163.23	76.50	595.23	522.99	622.39	99.40	3.50	3.01	29.50	26.49
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=1 baseline=seq	after	6	2425.67	2413.52	2441.63	28.11	2143.15	2134.23	2214.43	80.20	277.69	205.99	293.98	87.99	4.79	2.59	6.99	4.40
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept	before	6	9567.45	9555.20	9595.80	40.60	8796.68	8766.92	8824.52	57.60	833.97	787.06	866.57	79.51	90.80	79.91	93.40	13.49
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=team-kept	after	6	9374.31	9352.31	10374.17	1021.86	8786.12	8763.12	9597.20	834.08	671.18	618.78	813.27	194.49	92.54	73.60	162.70	89.10
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call	before	6	9599.75	9575.20	9616.94	41.74	15764.65	15691.10	15839.00	147.90	-6097.51	-6149.80	-6046.40	103.40	86.40	59.99	132.29	72.30
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=2 baseline=token-per-call	after	6	9378.91	9354.10	9420.21	66.11	15892.20	15867.00	15926.10	59.10	-6440.50	-6542.89	-6407.60	135.29	91.35	85.10	104.80	19.70
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept	before	6	13223.67	13193.58	13252.58	59.00	12365.40	12321.51	12414.81	93.30	1011.17	969.38	1027.49	58.11	196.89	92.29	214.40	122.11
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=team-kept	after	6	12984.90	12968.29	13082.59	114.30	12427.72	12401.81	12450.31	48.50	685.53	611.18	829.28	218.10	196.75	117.40	202.29	84.89
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call	before	6	13344.38	13301.28	13367.99	66.71	35566.54	35426.79	35631.57	204.78	-22092.36	-22186.32	-21969.01	217.31	192.79	175.99	217.20	41.21
+matmul m=400 k=12 n=4 dtype=c64 shapes=1 threads=4 baseline=token-per-call	after	6	13105.29	13084.79	13205.48	120.69	35586.79	35561.48	35630.37	68.89	-22320.25	-22335.39	-22243.99	91.40	200.59	167.59	242.18	74.59
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq	before	6	3395.83	3382.47	3455.05	72.58	2715.65	2693.66	2776.00	82.34	687.05	620.84	734.98	114.14	16.79	13.36	22.03	8.67
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=1 baseline=seq	after	6	2958.93	2946.55	3025.61	79.06	2678.77	2665.16	2770.62	105.46	282.65	266.02	313.11	47.09	14.80	13.45	18.98	5.53
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept	before	6	10235.89	10204.30	10629.59	425.29	9189.79	9156.59	9471.66	315.07	1113.80	1061.22	1203.09	141.87	78.83	43.67	87.66	43.99
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=team-kept	after	6	9834.65	9787.59	11168.55	1380.96	9187.56	9139.16	10340.54	1201.38	704.21	650.61	817.79	167.18	79.29	39.06	151.64	112.58
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call	before	6	10263.85	10245.22	10307.26	62.04	16236.51	16169.41	16327.38	157.97	-5934.85	-5998.88	-5786.08	212.80	101.12	73.51	117.89	44.38
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=2 baseline=token-per-call	after	6	9827.23	9791.11	10132.73	341.62	16189.45	16156.84	16427.60	270.76	-6299.92	-6395.20	-6280.66	114.54	94.77	76.80	119.77	42.97
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept	before	6	13888.63	13848.66	14129.88	281.22	12832.92	12788.84	12931.24	142.40	1150.62	1094.66	1178.24	83.58	152.78	141.55	183.98	42.43
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=team-kept	after	6	13411.45	13381.91	13564.81	182.90	12793.24	12777.64	12843.81	66.17	728.88	704.04	815.59	111.55	146.99	67.65	155.62	87.97
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call	before	6	13972.22	13946.33	14038.62	92.29	35986.49	35911.57	36008.00	96.43	-21884.12	-22036.03	-21791.65	244.38	141.99	104.60	177.25	72.65
+matmul m=400 k=12 n=4 dtype=c64 shapes=64 threads=4 baseline=token-per-call	after	6	13530.35	13487.31	13656.68	169.37	35983.68	35941.52	36006.52	65.00	-22325.00	-22511.55	-22244.70	266.85	155.15	120.78	184.30	63.52
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq	before	6	3118.76	3078.34	3158.14	79.80	2341.85	2300.86	2417.22	116.36	770.70	703.61	823.62	120.01	25.57	14.16	34.18	20.02
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=1 baseline=seq	after	6	2659.96	2614.95	2685.12	70.17	2325.50	2275.86	2350.76	74.90	338.43	301.14	385.41	84.27	16.36	8.02	33.96	25.94
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept	before	6	10089.22	10046.66	10156.35	109.69	9000.92	8952.22	9018.68	66.46	1171.78	1150.57	1219.14	68.57	103.18	39.38	123.44	84.06
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=team-kept	after	6	9731.31	9632.30	10715.70	1083.40	9008.01	8936.59	9891.77	955.18	762.48	710.82	841.11	130.29	118.33	61.56	174.57	113.01
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call	before	6	10084.19	10055.21	10197.59	142.38	16022.31	15914.19	16083.25	169.06	-5826.25	-5869.92	-5754.81	115.11	127.03	107.19	178.53	71.34
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=2 baseline=token-per-call	after	6	9697.10	9648.24	9753.03	104.79	15994.44	15963.14	16075.54	112.40	-6217.00	-6319.60	-6198.45	121.15	151.09	104.36	167.28	62.92
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept	before	6	13727.48	13671.45	13778.53	107.08	12595.96	12552.21	12658.26	106.05	1307.15	1155.18	1347.05	191.87	244.26	163.23	259.79	96.56
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=team-kept	after	6	13283.76	13216.67	13371.66	154.99	12610.12	12566.90	12634.93	68.03	842.33	792.38	906.33	113.95	216.87	76.76	225.93	149.17
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call	before	6	13856.76	13817.48	13901.55	84.07	35858.00	35738.77	35896.27	157.50	-21855.57	-21995.25	-21706.29	288.96	208.59	191.25	253.44	62.19
+matmul m=400 k=12 n=4 dtype=c64 shapes=8 threads=4 baseline=token-per-call	after	6	13382.50	13353.44	13520.30	166.86	35756.60	35705.12	35825.85	120.73	-22191.39	-22313.88	-22089.09	224.79	226.87	192.08	233.33	41.25
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq	before	6	1393.76	1382.45	1428.45	46.00	735.67	728.68	743.78	15.10	658.67	647.27	693.19	45.92	2.85	2.10	3.39	1.29
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=1 baseline=seq	after	6	1064.62	1050.27	1111.37	61.10	725.03	712.09	780.47	68.38	338.54	324.09	355.49	31.40	2.51	2.19	3.49	1.30
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept	before	6	1453.25	1446.46	1466.86	20.40	857.88	802.68	883.67	80.99	592.13	568.99	661.48	92.49	3.50	1.40	4.20	2.80
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=team-kept	after	6	1152.47	1138.38	1275.26	136.88	810.72	802.28	909.38	107.10	347.94	312.09	376.49	64.40	2.71	1.99	33.89	31.90
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call	before	6	1439.70	1423.16	1447.67	24.51	8018.35	7946.25	8068.85	122.60	-6581.05	-6621.29	-6524.70	96.59	13.65	12.29	20.30	8.01
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=2 baseline=token-per-call	after	6	1137.87	1123.36	1155.96	32.60	7947.30	7924.65	7991.95	67.30	-6810.14	-6849.30	-6779.70	69.60	16.20	11.60	20.39	8.79
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept	before	6	1498.20	1475.65	1517.05	41.40	793.82	733.97	833.67	99.70	711.42	661.57	741.88	80.31	6.65	3.10	13.80	10.70
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=team-kept	after	6	1175.92	1159.66	1222.36	62.70	738.68	728.48	743.48	15.00	436.63	416.30	488.49	72.19	6.75	3.40	7.70	4.30
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call	before	6	1490.11	1484.15	1507.85	23.70	23502.32	23383.67	23524.46	140.79	-21998.67	-22031.71	-21891.20	140.51	26.01	23.90	32.69	8.79
+matmul m=400 k=12 n=4 dtype=f64 shapes=1 threads=4 baseline=token-per-call	after	6	1168.42	1162.66	1226.06	63.40	23453.37	23442.76	23478.06	35.30	-22286.19	-22318.20	-22219.00	99.20	22.10	19.91	27.90	7.99
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq	before	6	1964.74	1951.43	1996.58	45.15	1093.80	1084.11	1148.87	64.76	873.10	805.05	896.70	91.65	5.34	3.59	8.12	4.53
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=1 baseline=seq	after	6	1469.77	1452.46	1485.66	33.20	1108.53	1104.41	1126.06	21.65	353.94	348.27	376.40	28.13	5.89	4.07	6.48	2.41
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept	before	6	2014.90	2007.36	2089.78	82.42	1231.64	1156.21	1249.80	93.59	799.58	782.55	854.74	72.19	4.65	3.52	7.73	4.21
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=team-kept	after	6	1530.26	1505.36	1726.20	220.84	1182.27	1171.55	1333.55	162.00	350.88	328.35	368.59	40.24	5.15	4.77	59.38	54.61
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call	before	6	2013.78	2003.30	2020.72	17.42	8274.78	8196.07	8310.91	114.84	-6254.49	-6298.62	-6189.65	108.97	8.44	7.19	12.90	5.71
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=2 baseline=token-per-call	after	6	1526.99	1506.51	1546.12	39.61	8234.82	8213.65	8287.48	73.83	-6707.02	-6776.52	-6688.30	88.22	7.62	7.11	11.41	4.30
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept	before	6	2064.66	2034.50	2129.70	95.20	1199.07	1176.92	1226.45	49.53	872.36	836.16	920.05	83.89	7.34	5.23	8.44	3.21
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=team-kept	after	6	1543.12	1516.59	1573.86	57.27	1168.71	1158.09	1180.66	22.57	378.26	350.45	401.16	50.71	5.00	3.12	6.80	3.68
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call	before	6	2050.88	2044.41	2120.88	76.47	23802.49	23741.62	23830.58	88.96	-21735.91	-21776.73	-21630.18	146.55	11.21	9.15	15.46	6.31
+matmul m=400 k=12 n=4 dtype=f64 shapes=64 threads=4 baseline=token-per-call	after	6	1540.93	1527.45	1584.01	56.56	23763.58	23732.62	23769.50	36.88	-22206.65	-22235.39	-22175.70	59.69	13.09	8.90	15.23	6.33
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq	before	6	1698.53	1692.76	1743.18	50.42	755.24	752.06	787.05	34.99	940.85	912.90	992.16	79.26	2.41	1.34	4.49	3.15
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=1 baseline=seq	after	6	1195.22	1188.08	1239.24	51.16	743.11	739.56	752.36	12.80	449.15	442.92	495.60	52.68	2.24	1.35	3.75	2.40
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept	before	6	1762.24	1745.78	1796.72	50.94	913.36	866.01	986.53	120.52	855.54	801.75	886.12	84.37	7.81	5.30	9.17	3.87
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=team-kept	after	6	1256.37	1245.38	1470.89	225.51	867.06	850.08	979.14	129.06	404.93	367.70	494.77	127.07	4.53	2.93	47.50	44.57
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call	before	6	1759.68	1743.27	1780.04	36.77	8035.89	7990.17	8095.89	105.72	-6274.19	-6335.01	-6244.06	90.95	21.87	11.86	27.60	15.74
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=2 baseline=token-per-call	after	6	1255.85	1238.60	1270.91	32.31	7984.53	7976.10	8028.40	52.30	-6743.90	-6779.79	-6703.96	75.83	20.62	16.56	23.23	6.67
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept	before	6	1802.14	1772.65	1886.82	114.17	905.18	846.12	916.54	70.42	917.74	876.85	973.19	96.34	9.21	2.72	13.64	10.92
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=team-kept	after	6	1289.28	1272.67	1323.29	50.62	856.80	855.07	867.79	12.72	435.36	405.93	471.86	65.93	5.27	2.61	7.39	4.78
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call	before	6	1789.08	1764.42	1872.96	108.54	23546.66	23439.26	23567.69	128.43	-21727.18	-21762.65	-21671.81	90.84	24.33	14.80	31.04	16.24
+matmul m=400 k=12 n=4 dtype=f64 shapes=8 threads=4 baseline=token-per-call	after	6	1282.78	1268.92	1322.15	53.23	23518.64	23502.39	23529.36	26.97	-22234.51	-22249.07	-22181.49	67.58	20.31	17.50	24.06	6.56
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq	before	6	3695.84	3669.18	3714.39	45.21	3033.31	3025.20	3067.80	42.60	654.53	624.57	695.29	70.72	21.20	17.81	32.00	14.19
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=1 baseline=seq	after	6	3581.94	3561.59	3599.39	37.80	3023.35	3008.50	3037.81	29.31	555.89	550.08	590.77	40.69	17.25	11.69	22.09	10.40
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept	before	6	10729.22	10699.56	10766.47	66.91	9752.10	9742.60	9775.79	33.19	1037.56	1010.36	1063.77	53.41	99.40	70.50	108.20	37.70
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=team-kept	after	6	10631.27	10612.77	11742.23	1129.46	9757.19	9747.29	10780.36	1033.07	963.72	941.86	1023.66	81.80	104.75	94.20	114.70	20.50
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call	before	6	10708.41	10695.67	10841.17	145.50	16782.77	16713.18	16855.98	142.80	-5987.36	-6034.71	-5928.02	106.69	86.94	43.91	111.60	67.69
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=2 baseline=token-per-call	after	6	10618.47	10613.26	10627.07	13.81	16827.82	16777.97	16844.47	66.50	-6137.70	-6207.11	-6076.60	130.51	94.25	45.69	106.00	60.31
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept	before	6	14180.81	14159.65	14262.95	103.30	13221.18	13197.28	13250.69	53.41	1129.77	1083.67	1134.76	51.09	196.79	187.59	201.00	13.41
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=team-kept	after	6	14093.21	14074.66	14129.96	55.30	13210.14	13134.69	13261.98	127.29	1047.02	1002.26	1104.08	101.82	192.19	65.80	209.90	144.10
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call	before	6	14299.01	14265.35	14310.35	45.00	36341.71	36290.36	36407.07	116.71	-21906.91	-21959.21	-21871.52	87.69	175.75	103.10	238.69	135.59
+dot_general A^H B A=400x12 B=400x4 dtype=c64 threads=4 baseline=token-per-call	after	6	14203.70	14182.35	14243.16	60.81	36354.31	36317.77	36407.54	89.77	-22000.22	-22051.51	-21922.52	128.99	173.05	78.79	185.69	106.90
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq	before	6	132427.16	132273.50	132978.10	704.60	131853.29	131175.77	132010.21	834.44	627.52	333.99	1466.74	1132.75	85.09	66.90	97.51	30.61
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=1 baseline=seq	after	6	131885.23	131016.48	132260.24	1243.76	131336.78	130678.05	131831.73	1153.68	595.38	237.89	1109.98	872.09	100.64	76.80	145.60	68.80
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept	before	6	205709.37	205018.92	207383.17	2364.25	148749.58	148612.40	151004.74	2392.34	56501.03	55230.26	58589.35	3359.09	158.10	92.80	320.80	228.00
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=team-kept	after	6	206497.68	205123.34	208930.42	3807.08	148871.33	148274.51	149306.79	1032.28	57881.99	56485.75	59623.63	3137.88	173.69	138.79	562.69	423.90
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call	before	6	205686.68	204377.87	207018.38	2640.51	156342.32	155932.41	157995.32	2062.91	49071.99	48162.52	50632.10	2469.58	152.75	116.39	587.79	471.40
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=2 baseline=token-per-call	after	6	206490.10	205851.12	209000.22	3149.10	156354.30	156098.89	157230.23	1131.34	49971.54	49672.16	52592.44	2920.28	229.25	147.71	450.48	302.77
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept	before	6	247416.24	247002.69	248111.08	1108.39	167047.58	166532.64	168477.70	1945.06	80484.01	79561.99	80662.17	1100.18	328.85	181.19	557.77	376.58
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=team-kept	after	6	247770.54	247523.40	248863.13	1339.73	167191.52	166161.27	167773.50	1612.23	80732.92	80216.57	81334.93	1118.36	310.44	108.50	349.38	240.88
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call	before	6	247204.94	246502.25	247784.19	1281.94	189850.33	189590.17	190270.61	680.44	57239.27	56690.82	57619.80	928.98	346.09	122.40	486.79	364.39
+dot_general A^H B A=400x60 B=400x60 dtype=c64 threads=4 baseline=token-per-call	after	6	247807.46	247657.88	248650.47	992.59	190240.79	190024.81	190541.28	516.47	57843.49	57096.50	58625.66	1529.16	300.08	241.98	556.59	314.61
+matmul 16x16 bare=one_item	after	6	510.03	508.13	515.78	7.65	207.81	207.24	208.90	1.66	301.81	300.60	307.94	7.34	0.25	0.21	0.40	0.19
+matmul 16x16 bare=plan	after	6	513.18	510.38	515.28	4.90	335.01	332.19	343.79	11.60	177.34	164.80	181.04	16.24	10.10	9.85	12.65	2.80
+matmul 2x2 bare=one_item	after	6	223.60	218.57	232.89	14.32	17.84	16.80	18.88	2.08	206.68	200.96	213.61	12.65	0.01	0.00	0.01	0.01
+matmul 4x4 bare=one_item	after	6	254.09	249.57	263.35	13.78	22.90	21.89	22.92	1.03	231.16	227.29	240.46	13.17	0.01	0.01	0.03	0.02
+matmul 4x4 bare=plan	after	6	249.66	245.77	260.55	14.78	134.99	133.68	139.15	5.47	114.55	106.60	126.03	19.43	0.83	0.48	1.52	1.04
+matmul 8x8 bare=one_item	after	6	414.94	410.83	416.67	5.84	133.73	130.86	134.42	3.56	285.08	281.17	288.19	7.02	0.14	0.14	0.16	0.02
+matmul 8x8 bare=plan	after	6	417.02	412.91	420.09	7.18	251.22	248.25	261.59	13.34	165.01	150.97	169.62	18.65	0.61	0.40	3.44	3.04
+matmul alt_2x2_3x2 bare=one_item	after	6	379.91	373.26	385.47	12.21	64.85	64.27	65.98	1.71	314.03	307.12	319.48	12.36	0.17	0.12	0.24	0.12
+matmul alt_2x2_3x2 bare=plan	after	6	376.83	371.52	384.35	12.83	188.42	187.91	197.46	9.55	183.88	182.19	196.31	14.12	4.70	4.45	8.86	4.41
+
+cell done suite=contraction label=short job=10827 wall_s=221 end=2027-01-01T10:57:56+00:00
