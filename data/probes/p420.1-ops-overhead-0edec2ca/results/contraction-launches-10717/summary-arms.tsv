@@ -1,0 +1,3 @@
+row	arm	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range
+matmul n=2	before	10	534.8	530.3	538.5	8.2	126.2	125.7	128.0	2.3	408.3	403.7	412.5	8.8
+matmul n=2	after	10	483.8	482.9	485.7	2.7	128.4	127.9	141.1	13.2	355.4	342.1	357.1	15.0

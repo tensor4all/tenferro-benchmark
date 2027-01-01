@@ -1,0 +1,29 @@
+revision=1b426e72cb051c60ce54fc140260c2ec1cdd2e23
+side=before
+revision_role=previous_head
+suite=ops
+round=launch-2
+cell=before-ops-launch-2
+example_rel=crates/tenferro-ops/examples/ops_cpu_overhead_gate.rs
+example_sha256=1ea3d9a5bfee57e0ab278d77d44a7d7c3db6ca966d8ebba0308951a72a61e7e3
+job=10716
+partition=perf
+host=EVO-X2
+nproc=16
+nproc_all=16
+alloc_cpus=0-15
+measured_cpu=0
+observer_cpu=8
+launch=2
+start=2027-01-01T02:43:47+00:00
+governor=performance
+boost=0
+scaling_max_freq=3000000
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25);
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+binary_sha256=302e97f3492d2d0b52af5b5d1fb9e719b6560b9cc54fa195f3ba0140c27f69a1
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+end=2027-01-01T02:43:50+00:00
+rc=0

@@ -1,0 +1,2 @@
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+matmul n=2	10	483.8	482.9	485.7	2.7	128.4	127.9	141.1	13.2	355.4	342.1	357.1	15.0	1.1	0.6	1.4	0.9
