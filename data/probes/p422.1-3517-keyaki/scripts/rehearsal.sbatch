@@ -2,7 +2,10 @@
 #SBATCH --job-name=p422-3517-reh
 #SBATCH --partition=cpu
 #SBATCH --nodelist=keyaki
-#SBATCH --exclusive
+# Note: partition cpu has MaxCPUsPerNode=60 (4 cores reserved by Slurm), so --exclusive is rejected.
+# Requesting all 60 allowed CPUs and 240G/250G RAM reserves the node cleanly.
+#SBATCH --cpus-per-task=60
+#SBATCH --mem=240G
 #SBATCH --time=00:15:00
 #SBATCH --output=%x-%j.out
 #SBATCH --error=%x-%j.err
@@ -76,37 +79,37 @@ rm -f "$REH_OUT" "$REH_VER"
 
 "$WORK_DIR/bin/probe_3517_v0191-tt076" \
     --version v0191-tt076 --mode rehearsal \
-    --shapes 64x128x1024 --threads 1,8,16,32,64 --arms a,b,c,d \
-    --repeats 2 --verify-threads 1,8,16,32,64 \
+    --shapes 64x128x1024 --threads 1,8,16,32,60,64 --arms a,b,c,d \
+    --repeats 2 --verify-threads 1,8,16,32,60,64 \
     --out "$REH_OUT" --verify-out "$REH_VER"
 
 "$WORK_DIR/bin/probe_3517_v0191-tt076" \
     --version v0191-tt076 --mode first_touch \
-    --shapes 64x128x1024 --threads 64 --arms b,c \
+    --shapes 64x128x1024 --threads 60 --arms b,c \
     --repeats 2 \
     --out "$REH_OUT" --verify-out "$REH_VER"
 
 "$WORK_DIR/bin/probe_3517_v0191-tt075" \
     --version v0191-tt075 --mode rehearsal \
-    --shapes 64x128x1024 --threads 1,8,16,32,64 --arms a,c \
-    --repeats 2 --verify-threads 1,64 \
+    --shapes 64x128x1024 --threads 1,8,16,32,60,64 --arms a,c \
+    --repeats 2 --verify-threads 1,60 \
     --out "$REH_OUT" --verify-out "$REH_VER"
 
 "$WORK_DIR/bin/probe_3517_main" \
     --version main --mode rehearsal \
-    --shapes 64x128x1024 --threads 1,8,16,32,64 --arms a,b,c,d \
-    --repeats 2 --verify-threads 1,64 \
+    --shapes 64x128x1024 --threads 1,8,16,32,60,64 --arms a,b,c,d \
+    --repeats 2 --verify-threads 1,60 \
     --out "$REH_OUT" --verify-out "$REH_VER"
 
-echo "=== Running single-call timing probe on 500x2000x250000 (1t & 64t) at $(date -u +%H:%M:%SZ) ==="
+echo "=== Running single-call timing probe on 500x2000x250000 (60t, 64t & 1t) at $(date -u +%H:%M:%SZ) ==="
 PROBE_OUT="$WORK_DIR/results/probe_once_rows.tsv"
 PROBE_VER="$WORK_DIR/results/probe_once_verify.tsv"
 rm -f "$PROBE_OUT" "$PROBE_VER"
 
 "$WORK_DIR/bin/probe_3517_v0191-tt076" \
     --version v0191-tt076 --mode probe_once \
-    --shapes 500x2000x250000 --threads 64,1 --arms a,b,c,d \
-    --repeats 1 --verify-threads 64 \
+    --shapes 500x2000x250000 --threads 60,64,1 --arms a,b,c,d \
+    --repeats 1 --verify-threads 60 \
     --out "$PROBE_OUT" --verify-out "$PROBE_VER"
 
 echo "=== Rehearsal complete at $(date -u +%H:%M:%SZ) ==="
