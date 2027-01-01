@@ -1,0 +1,5 @@
+=== linalg ===
+RUN_OK linalg
+=== contraction ===
+RUN_OK contraction
+ALL_THREADED_OK 2027-01-01T22:01:56+09:00
