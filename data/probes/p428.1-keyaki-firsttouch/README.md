@@ -64,9 +64,9 @@ Snapshots captured at job start in `results/host_facts_keyaki-job1.txt` and `res
    - In `t4a-private-gemm-x86#71` (`6330e804`, `src/lib.rs:claims_strips`), column-strip claiming requires `strips >= 2 * dom_width`, with strip width `nf * nr = 32` columns for AVX2 `f64` (`nr = 4`, `nf = 32 / nr = 8` for both wide and square shapes).
    - For `2000x2000x2000` (`n = 2000`), `strips = ceil(2000 / 32) = 63`. On single-NUMA `keyaki` (`dom_width = threads`), `63 >= 2 * T` holds at `8T` (`16`) and `16T` (`32`), where `#71` activates strip-splitting (`7,814` faults = `1.00×`, `44.89 ms` vs `59.59 ms` at 16T). At **`32T` (`2 * 32 = 64 > 63`)** and **`60T` (`2 * 60 = 120 > 63`)**, `claims_strips` returns `false` and **no strip-splitting occurs**. Consequently, `main_71_first` and `main_71_all` revert to per-job claiming and suffer full page-fault amplification (`58,085` faults = `7.43×`, `69.02 ms` at 32T; `116,738` faults = `14.94×`, `123.45 ms` at 60T — matching `main_now` at `69.20 ms` / `121.47 ms`). By contrast, tenferro-side parallel first-touch (`main_touched_first` and `main_both_first`) holds `7,813` faults (`1.00×`) and achieves **27.07 / 27.28 ms** at 32T and **21.93 / 21.91 ms** at 60T.
    - The same `strips >= 2 * dom_width` cutoff appears in the `dot_general` size sweep at `4 MiB` (`n = 1048`, `33` strips: `#71` active at 8/16T, inactive at 32/60T where `main_71_first` takes `17.68 / 21.23 ms` vs `main_touched_first` `4.71 / 4.11 ms`) and `1 MiB` (`n = 262`, `9` strips: inactive at all multi-thread counts; note `500 * 262 * 8 = 1,048,000 B < 1 MiB` default `TENFERRO_FIRST_TOUCH_MIN_BYTES`, so tenferro-side first-touch is also skipped at `1 MiB`).
-3. **Direct `#71` `TOUCHED=1` regression gate (`K = 2000`, `<=3%` target)**:
-   - Wide shapes (`500x62500x2000`, `500x250000x2000`) speed up strongly (`-16.7%` to `-35.5%` for `strips_all`, `-3.4%` to `-11.4%` for `strips_first`).
-   - Square (`2000x2000x2000`) and tall (`62500x500x2000`) show regressions above `+3%` at intermediate thread counts: `2000x2000x2000` at 16T (`+11.46%` `all`, `+8.62%` `first`) and 8T (`+3.52%` `first`), and `62500x500x2000` at 8T (`+29.82%` `all`, `+19.05%` `first`) and 16T (`+3.44%` `all`).
+3. **Direct `#71` `TOUCHED=1` regression gate (`K = 2000`, `MxKxN`, `<=3%` target)**:
+   - Wide shapes (`500x2000x62500`, `500x2000x250000`) speed up strongly (`-16.7%` to `-35.5%` for `strips_all`, `-3.4%` to `-11.4%` for `strips_first`).
+   - Square (`2000x2000x2000`) and tall (`62500x2000x500`) show regressions above `+3%` at intermediate thread counts: `2000x2000x2000` at 16T (`+11.46%` `all`, `+8.62%` `first`) and 8T (`+3.52%` `first`), and `62500x2000x500` at 8T (`+29.82%` `all`, `+19.05%` `first`) and 16T (`+3.44%` `all`).
 4. **Elementwise `add` size sweep (`1..1024 MiB`)**:
    - Elementwise `add` already partitions output cleanly across threads (`1.00×` faults in `main_add_now`), so adding an explicit parallel `touch` pass (`main_add_touch`) adds memory-bandwidth overhead at `>=16 MiB` (`53.04 ms` → `79.89 ms` at 60T `1024 MiB`), whereas `MADV_HUGEPAGE` alone (`main_add_madvise`) drops faults to `0.01×` (`1,534`) and speeds up `1024 MiB` at 60T to `37.62 ms` (approaching reused `main_add_kept` `32.87 ms`).
 
@@ -149,29 +149,29 @@ Full 640-group harvested tables (Jobs 1–3 combined) are in `table.md` and `tab
 
 #### Touched (`TOUCHED=1`) regression gate (`K = 2000`, `<=3%` target)
 
-| shape (`MxNxK`) | threads | baseline ms | `strips_all` ms (delta%) | `strips_first` ms (delta%) |
+| shape (`MxKxN`) | threads | baseline ms | `strips_all` ms (delta%) | `strips_first` ms (delta%) |
 | --- | ---: | ---: | ---: | ---: |
 | `2000x2000x2000` | 1 | 618.34 | 620.54 (+0.36%) | 620.47 (+0.34%) |
 | `2000x2000x2000` | 8 | 90.31 | 91.77 (+1.62%) | 93.49 (+3.52%) |
 | `2000x2000x2000` | 16 | 49.65 | 55.34 (+11.46%) | 53.93 (+8.62%) |
 | `2000x2000x2000` | 32 | 30.68 | 31.15 (+1.53%) | 31.34 (+2.15%) |
 | `2000x2000x2000` | 60 | 38.09 | 34.54 (-9.32%) | 39.06 (+2.55%) |
-| `62500x500x2000` | 1 | 4776.14 | 4775.22 (-0.02%) | 4781.94 (+0.12%) |
-| `62500x500x2000` | 8 | 803.11 | 1042.58 (+29.82%) | 956.13 (+19.05%) |
-| `62500x500x2000` | 16 | 441.60 | 456.77 (+3.44%) | 445.37 (+0.85%) |
-| `62500x500x2000` | 32 | 353.41 | 359.15 (+1.62%) | 355.18 (+0.50%) |
-| `62500x500x2000` | 60 | 422.70 | 422.26 (-0.10%) | 424.63 (+0.46%) |
-| `500x62500x2000` | 1 | 4808.75 | 4783.25 (-0.53%) | 4773.62 (-0.73%) |
-| `500x62500x2000` | 8 | 657.93 | 548.07 (-16.70%) | 635.92 (-3.35%) |
-| `500x62500x2000` | 16 | 350.52 | 279.56 (-20.24%) | 337.80 (-3.63%) |
-| `500x62500x2000` | 32 | 204.39 | 147.29 (-27.94%) | 195.18 (-4.51%) |
-| `500x62500x2000` | 60 | 159.92 | 109.78 (-31.35%) | 141.62 (-11.44%) |
-| `500x250000x2000` | 8 | 2631.42 | 2173.12 (-17.42%) | 2536.19 (-3.62%) |
-| `500x250000x2000` | 16 | 1396.57 | 1099.08 (-21.30%) | 1334.41 (-4.45%) |
-| `500x250000x2000` | 32 | 793.87 | 566.48 (-28.64%) | 743.08 (-6.40%) |
-| `500x250000x2000` | 60 | 537.32 | 346.68 (-35.48%) | 484.07 (-9.91%) |
+| `62500x2000x500` | 1 | 4776.14 | 4775.22 (-0.02%) | 4781.94 (+0.12%) |
+| `62500x2000x500` | 8 | 803.11 | 1042.58 (+29.82%) | 956.13 (+19.05%) |
+| `62500x2000x500` | 16 | 441.60 | 456.77 (+3.44%) | 445.37 (+0.85%) |
+| `62500x2000x500` | 32 | 353.41 | 359.15 (+1.62%) | 355.18 (+0.50%) |
+| `62500x2000x500` | 60 | 422.70 | 422.26 (-0.10%) | 424.63 (+0.46%) |
+| `500x2000x62500` | 1 | 4808.75 | 4783.25 (-0.53%) | 4773.62 (-0.73%) |
+| `500x2000x62500` | 8 | 657.93 | 548.07 (-16.70%) | 635.92 (-3.35%) |
+| `500x2000x62500` | 16 | 350.52 | 279.56 (-20.24%) | 337.80 (-3.63%) |
+| `500x2000x62500` | 32 | 204.39 | 147.29 (-27.94%) | 195.18 (-4.51%) |
+| `500x2000x62500` | 60 | 159.92 | 109.78 (-31.35%) | 141.62 (-11.44%) |
+| `500x2000x250000` | 8 | 2631.42 | 2173.12 (-17.42%) | 2536.19 (-3.62%) |
+| `500x2000x250000` | 16 | 1396.57 | 1099.08 (-21.30%) | 1334.41 (-4.45%) |
+| `500x2000x250000` | 32 | 793.87 | 566.48 (-28.64%) | 743.08 (-6.40%) |
+| `500x2000x250000` | 60 | 537.32 | 346.68 (-35.48%) | 484.07 (-9.91%) |
 
-*(Note: `500x250000x2000` at 1T was scheduled in Stage 5 and not reached before Job 2 timeout; Job 3 completed all 9/9 rows — see §5.2.)*
+*(Note: All shapes in this report use `MxKxN` order to match `results/*.tsv` and `table.md`; the wide hero shape `500x2000x250000` is `M = 500, K = 2000, N = 250000` (`500x250000x2000` in `gemm71` `MxNxK` stdout), `244,141` output pages, digest `500f28d988441524`. Its 1T touched run was scheduled in Stage 5 and not reached before the Job 2 timeout; Job 3 completed all 9/9 rows — see §5.2.)*
 
 ### 4.4 `k = 64` vs `k = 65` boundary pair in `tenferro-rs` (`500xKx250000`)
 
@@ -337,7 +337,7 @@ Job 3 (`p428.2`, follow-on to PR #747) completed the Stage 5 1T measurements tru
   - **`minflt − ru_minflt = +1`** on all 5 `hero_3517_main` 1T rows: in `scripts/bench_main.rs`, `proc_self_minflt()` reads `/proc/self/stat` before `ru_minflt()` calls `getrusage(RUSAGE_SELF)` on `warmup=0` runs, causing a benign `+1`-page offset between the two sequential counter reads.
   - **`main_touched_output` records `1.003` faults/page (`244,892` faults) at 1T**: Stage 5 runs with `warmup=0`, leaving the `calloc`-backed `kept` output buffer untouched until `rep=0`.
 
-### 5.2 `gemm71_touched` 1T `500x2000x250000` (3 rounds ABBA × 3 arms = 9 rows)
+### 5.2 `gemm71_touched` 1T `500x2000x250000` (`MxKxN`, 3 rounds in alternating order × 3 arms = 9 rows)
 
 | arm | n | med_ms | iqr_ms | min..max ms | delta vs baseline | GF/s | med_faults | flt/page | digest |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -345,7 +345,7 @@ Job 3 (`p428.2`, follow-on to PR #747) completed the Stage 5 1T measurements tru
 | `strips_all` | 3 | 18897.60 | 19.56 | 18881.37..18900.93 | +0.04% | 26.46 | 514 | 0.002 | `500f28d988441524` |
 | `strips_first` | 3 | 18884.84 | 45.93 | 18870.48..18916.41 | -0.03% | 26.48 | 514 | 0.002 | `500f28d988441524` |
 
-*(Raw faults span `514–515`, `0.002` faults/page across all 9 rows. Both strip modes stay flat at 1T within `+0.04% / -0.03%`, well inside the `<= 3%` touched regression gate.)*
+*(Wide shape `M = 500, K = 2000, N = 250000`, `244,141` output pages — same case and digest as the `8/16/32/60T` rows in §4.3 — run in `fwd`/`rev`/`fwd` alternating order. Raw faults span `514–515`, `0.002` faults/page across all 9 rows. Both strip modes stay flat at 1T within `+0.04% / -0.03%`, well inside the `<= 3%` touched regression gate.)*
 
 ### 5.3 `hero_3517_main` 1T Round 2 missing 5 rows (`500x2000x250000`)
 
@@ -357,7 +357,9 @@ Job 3 (`p428.2`, follow-on to PR #747) completed the Stage 5 1T measurements tru
 | `main_71_all` | 2 | fwd | 19383.117 | 25.80 | 244,890 | 244,889 | 1.003 | 2000.0 | `c2f60821b74822bf` |
 | `main_both_first` | 2 | fwd | 19398.419 | 25.78 | 244,890 | 244,889 | 1.003 | 2000.0 | `c2f60821b74822bf` |
 
-### 5.4 Combined `hero_3517_main` 1T `500x2000x250000` (Job 2 R0/R1 + Job 3 R2, 3 rounds each)
+### 5.4 Combined `hero_3517_main` 1T `500x2000x250000` (Job 2 + Job 3, 3 rounds each)
+
+*(`main_base` and `main_now` already completed Round 2 in Job 2; Job 3 supplied Round 2 for the remaining five arms.)*
 
 | arm | n | med_ms | min..max ms | GF/s | med_minflt | flt/page |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
