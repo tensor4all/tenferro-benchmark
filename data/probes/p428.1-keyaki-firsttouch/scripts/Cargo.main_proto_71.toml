@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "bench_main_proto_71"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tenferro-cpu = { path = "../../src/tf_main_proto/crates/tenferro-cpu" }
+tenferro-tensor = { path = "../../src/tf_main_proto/crates/tenferro-tensor" }
+libc = "0.2"
+t4a-private-gemm-x86 = { version = "0.1.35", features = ["bench-internals"] }
+
+[patch.crates-io]
+t4a-private-gemm-x86 = { path = "../../src/gemm71" }
