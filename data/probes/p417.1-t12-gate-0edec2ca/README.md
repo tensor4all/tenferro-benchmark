@@ -31,7 +31,7 @@ dropped by the owner (no Det above n=64).
   governor `performance`, boost `0`, `scaling_max_freq` 3000000 kHz, Slurm
   partition `perf`, `--exclusive`, 16 CPUs (0-15), measured CPU 0, observer
   CPU 8. Observed MHz: the per-cell summary columns (median of launch
-  medians / min of launch mins) span 2974.0-2984.2 / 2971.3-2978.4; across the
+  medians / min of launch medians) span 2974.0-2984.2 / 2971.3-2978.4; across the
   per-launch rows `mhz_median` spans 2971.3-2986.8 and `mhz_min` spans
   2969.1-2985.6 on 179/180 rows, plus 2000.0 on FFT n=4 BEFORE launch-2 (two
   initial ramp-up samples).
