@@ -1,0 +1,5 @@
+kind	cell	job_id	dependency	time_limit	state	exit	nice	runtime
+build	before	10893	-	00:30:00	PENDING		16000	
+build	after	10895	-	00:30:00	PENDING		16000	
+cell	1t	10897	afterok:10893:10895	00:15:00	PENDING		14500	
+cell	4t	10898	afterok:10893:10895,afterany:10897	00:15:00	PENDING		14500	
