@@ -1,0 +1,14 @@
+=== Incremental rebuild v0191-tt076 at 03:53:33Z ===
+=== Built v0191-tt076 in 3s ===
+=== Incremental rebuild v0191-tt075 at 03:53:36Z ===
+=== Built v0191-tt075 in 3s ===
+=== Incremental rebuild main at 03:53:39Z ===
+=== Built main in 4s ===
+=== [1/7] v0191-tt076 main shape 500x2000x250000 (t=4,8,16,32,60 x 5 rep + t=1 x 3 rep) at 03:53:43Z ===
+=== [2/7] v0191-tt076 control shapes (62500, 10741 short-final-panel, 4096 narrow, 2000^3 square) at 04:08:00Z ===
+=== [3/7] v0191-tt076 first-touch control (b_touch=1t vs all) on 500x2000x250000 at t=60 at 04:13:24Z ===
+=== [4/7] v0191-tt076 BufferPool cap control (default 100 MiB vs 2 GiB) on 500x2000x250000 at t=60 at 04:14:53Z ===
+=== [5/7] v0191-tt076 strip-claim causal threshold check (k=64 vs k=65 on 500xKx250000 at t=60) at 04:15:57Z ===
+=== [6/7] v0191-tt075 (threadteam 0.7.5 control) at t=16,32,60 at 04:16:43Z ===
+=== [7/7] tenferro-rs main (colmat 0.37.2, threadteam 0.7.6) at 04:20:26Z ===
+=== Timed run complete at 04:27:34Z ===

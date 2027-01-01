@@ -1,0 +1,326 @@
+    Updating crates.io index
+     Locking 143 packages to highest compatible versions
+      Adding colmat v0.37.1 (available: v0.37.2)
+ Downloading crates ...
+  Downloaded colmat-traits v0.26.0
+  Downloaded autocfg v1.5.2
+  Downloaded bitflags v2.13.4
+  Downloaded cbrng v0.19.1
+  Downloaded cpueinsum v0.21.0
+  Downloaded colmat v0.37.1
+  Downloaded elem-simd-math v0.1.3
+  Downloaded fearless_simd v1.4.0
+  Downloaded hostbuf v0.1.1
+  Downloaded libc v0.2.192
+  Downloaded proc-macro2 v1.0.113
+  Downloaded strided-fused v0.19.6
+  Downloaded strided-view v0.19.6
+  Downloaded strided-traits v0.19.6
+  Downloaded strided-perm v0.19.6
+  Downloaded strided-kernel v0.19.6
+  Downloaded strided-basic v0.19.6
+  Downloaded syn v3.0.15
+  Downloaded t4a-desc v0.1.1
+  Downloaded t4a-gemm v0.21.0
+  Downloaded t4a-private-gemm-x86 v0.1.35
+  Downloaded t4a-gemm-c32 v0.21.0
+  Downloaded t4a-gemm-common v0.21.0
+  Downloaded t4a-gemm-f32 v0.21.0
+  Downloaded t4a-gemm-c64 v0.21.0
+  Downloaded tenferro-core-ops v0.19.1
+  Downloaded tenferro-internal-extension-macros v0.19.1
+  Downloaded tenferro-internal-ops v0.19.1
+  Downloaded t4a-gemm-f16 v0.21.0
+  Downloaded tenferro-cpu-fused v0.19.1
+  Downloaded t4a-gemm-f64 v0.21.0
+  Downloaded tenferro-cpu-basic v0.19.1
+  Downloaded tenferro-tensor-core v0.19.1
+  Downloaded tcontract-exec v0.18.0
+  Downloaded tenferro-internal-cpu-kernels v0.19.1
+  Downloaded tcontract-kernel v0.18.1
+  Downloaded thiserror v2.0.30
+  Downloaded thiserror-impl v2.0.30
+  Downloaded tcontract v0.23.0
+  Downloaded tenferro-tensor v0.19.1
+  Downloaded tenferro-cpu v0.19.1
+  Downloaded tenferro-runtime v0.19.1
+  Downloaded threadteam v0.7.6
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.2
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling version_check v0.9.5
+   Compiling either v1.19.0
+   Compiling libm v0.2.16
+   Compiling bitflags v2.13.4
+   Compiling paste v1.0.15
+   Compiling num-traits v0.2.19
+   Compiling rayon v1.12.0
+   Compiling raw-cpuid v11.6.0
+   Compiling pulp v0.22.3
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling reborrow v0.5.5
+   Compiling thiserror v1.0.69
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.192
+   Compiling syn v2.0.119
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling tinyvec v1.13.3
+   Compiling num-complex v0.4.6
+   Compiling dyn-stack-macros v0.1.3
+   Compiling dyn-stack v0.13.2
+   Compiling strided-traits v0.19.6
+   Compiling once_cell v1.21.4
+   Compiling syn v1.0.109
+   Compiling seq-macro v0.3.6
+   Compiling nano-gemm-core v0.2.1
+   Compiling syn v3.0.15
+   Compiling thiserror-impl v1.0.69
+   Compiling strided-view v0.19.6
+   Compiling threadteam v0.7.6
+   Compiling thiserror v2.0.30
+   Compiling interpol v0.2.1
+   Compiling thiserror-impl v2.0.30
+   Compiling equator-macro v0.4.2
+   Compiling strided-perm v0.19.6
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling t4a-gemm-common v0.21.0
+   Compiling crossbeam-channel v0.5.17
+   Compiling crossbeam-queue v0.3.14
+   Compiling defer v0.2.1
+   Compiling t4a-private-gemm-x86 v0.1.35
+   Compiling crossbeam v0.8.5
+   Compiling strided-basic v0.19.6
+   Compiling equator v0.4.2
+   Compiling equator-macro v0.2.1
+   Compiling atomic-wait v1.1.0
+   Compiling cbrng v0.19.1
+   Compiling tenferro-core-ops v0.19.1
+   Compiling spindle v0.2.6
+   Compiling equator v0.2.2
+   Compiling tenferro-tensor-core v0.19.1
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling qd v0.8.0
+   Compiling num_cpus v1.17.0
+   Compiling hostbuf v0.1.1
+   Compiling equator-macro v0.6.0
+   Compiling generativity v1.2.1
+   Compiling colmat-traits v0.26.0
+   Compiling equator v0.6.0
+   Compiling tenferro-tensor v0.19.1
+   Compiling t4a-gemm v0.21.0
+   Compiling nano-gemm v0.2.2
+   Compiling fearless_simd v1.4.0
+   Compiling elem-simd-math v0.1.3
+   Compiling colmat v0.37.1
+   Compiling foldhash v0.2.0
+   Compiling t4a-cost v0.1.0
+   Compiling hashbrown v0.17.2
+   Compiling strided-fused v0.19.6
+   Compiling tenferro-internal-extension-macros v0.19.1
+   Compiling tcontract-kernel v0.18.1
+   Compiling computegraph v0.1.0
+   Compiling t4a-desc v0.1.1
+   Compiling tenferro-internal-ops v0.19.1
+   Compiling strided-kernel v0.19.6
+   Compiling lru v0.18.5
+   Compiling tenferro-cpu-basic v0.19.1
+   Compiling tenferro-internal-cpu-kernels v0.19.1
+   Compiling tenferro-runtime v0.19.1
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1
+   Compiling probe_3517 v0.1.0 ($HOME/work/p422.1-3517-keyaki/build_v0191-tt076)
+    Finished `release` profile [optimized] target(s) in 4m 58s
+    Updating crates.io index
+     Locking 143 packages to highest compatible versions
+      Adding colmat v0.37.1 (available: v0.37.2)
+      Adding threadteam v0.7.5 (available: v0.7.6)
+ Downloading crates ...
+  Downloaded threadteam v0.7.5
+   Compiling threadteam v0.7.5
+   Compiling strided-perm v0.19.6
+   Compiling colmat v0.37.1
+   Compiling strided-basic v0.19.6
+   Compiling strided-fused v0.19.6
+   Compiling tenferro-cpu-basic v0.19.1
+   Compiling strided-kernel v0.19.6
+   Compiling tenferro-internal-cpu-kernels v0.19.1
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1
+   Compiling probe_3517 v0.1.0 ($HOME/work/p422.1-3517-keyaki/build_v0191-tt075)
+    Finished `release` profile [optimized] target(s) in 2m 49s
+    Updating crates.io index
+     Locking 143 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded colmat v0.37.2
+   Compiling cbrng v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/cbrng)
+   Compiling tenferro-tensor-core v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-tensor-core)
+   Compiling colmat v0.37.2
+   Compiling tenferro-internal-extension-macros v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-internal-extension-macros)
+   Compiling tenferro-core-ops v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-core-ops)
+   Compiling tenferro-tensor v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-tensor)
+   Compiling tenferro-internal-ops v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-internal-ops)
+   Compiling tenferro-cpu-basic v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-cpu-basic)
+   Compiling tenferro-runtime v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-runtime)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-internal-cpu-kernels)
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1 ($HOME/work/p422.1-3517-keyaki/tenferro-rs-main/crates/tenferro-cpu)
+   Compiling probe_3517 v0.1.0 ($HOME/work/p422.1-3517-keyaki/build_main)
+    Finished `release` profile [optimized] target(s) in 2m 40s
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=0(fwd) a_dot_fresh] 0.83 ms (20.2 GF/s) active50=1 active10=1 cpu/wall=0.15 minflt=111 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=0(fwd) b_dot_into] 0.64 ms (26.3 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=0(fwd) c_panels_serial_into] 0.67 ms (25.2 GF/s) active50=1 active10=1 cpu/wall=0.90 minflt=0 mhz=2000 route=panels=3;w=342;last_w=340;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=0(fwd) d_colmat_direct] 0.64 ms (26.3 GF/s) active50=1 active10=1 cpu/wall=0.66 minflt=0 mhz=2000 route=colmat::matmul(Par::Seq)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=1(rev) d_colmat_direct] 0.65 ms (25.8 GF/s) active50=1 active10=1 cpu/wall=0.44 minflt=0 mhz=2000 route=colmat::matmul(Par::Seq)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=1(rev) c_panels_serial_into] 0.66 ms (25.4 GF/s) active50=1 active10=1 cpu/wall=0.22 minflt=0 mhz=2000 route=panels=3;w=342;last_w=340;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=1(rev) b_dot_into] 0.64 ms (26.4 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=1 rep=1(rev) a_dot_fresh] 0.64 ms (26.0 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=0(fwd) a_dot_fresh] 0.14 ms (119.3 GF/s) active50=7 active10=8 cpu/wall=51.44 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=0(fwd) b_dot_into] 0.13 ms (128.0 GF/s) active50=1 active10=1 cpu/wall=1.67 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=0(fwd) c_panels_serial_into] 0.13 ms (125.4 GF/s) active50=1 active10=1 cpu/wall=1.66 minflt=0 mhz=2000 route=panels=24;w=43;last_w=35;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=0(fwd) d_colmat_direct] 0.10 ms (165.8 GF/s) active50=1 active10=1 cpu/wall=1.88 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(8))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=1(rev) d_colmat_direct] 0.10 ms (169.5 GF/s) active50=1 active10=1 cpu/wall=1.89 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(8))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=1(rev) c_panels_serial_into] 0.12 ms (139.9 GF/s) active50=7 active10=8 cpu/wall=60.32 minflt=0 mhz=2000 route=panels=24;w=43;last_w=35;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=1(rev) b_dot_into] 0.11 ms (155.8 GF/s) active50=1 active10=1 cpu/wall=1.82 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=8 rep=1(rev) a_dot_fresh] 0.11 ms (150.5 GF/s) active50=1 active10=1 cpu/wall=1.79 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=0(fwd) a_dot_fresh] 0.09 ms (180.4 GF/s) active50=15 active10=16 cpu/wall=164.67 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=0(fwd) b_dot_into] 0.10 ms (169.5 GF/s) active50=15 active10=16 cpu/wall=154.70 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=0(fwd) c_panels_serial_into] 0.11 ms (148.8 GF/s) active50=15 active10=16 cpu/wall=135.99 minflt=1 mhz=2000 route=panels=47;w=22;last_w=12;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=0(fwd) d_colmat_direct] 0.07 ms (235.6 GF/s) active50=12 active10=13 cpu/wall=172.62 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(16))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=1(rev) d_colmat_direct] 0.07 ms (240.2 GF/s) active50=10 active10=11 cpu/wall=147.41 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(16))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=1(rev) c_panels_serial_into] 0.09 ms (182.5 GF/s) active50=8 active10=9 cpu/wall=90.56 minflt=1 mhz=2000 route=panels=47;w=22;last_w=12;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=1(rev) b_dot_into] 0.07 ms (223.8 GF/s) active50=4 active10=5 cpu/wall=57.99 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=16 rep=1(rev) a_dot_fresh] 0.08 ms (208.4 GF/s) active50=1 active10=1 cpu/wall=3.89 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=0(fwd) a_dot_fresh] 0.09 ms (176.9 GF/s) active50=32 active10=32 cpu/wall=332.96 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=0(fwd) b_dot_into] 0.09 ms (194.6 GF/s) active50=1 active10=1 cpu/wall=6.86 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=0(fwd) c_panels_serial_into] 0.24 ms (69.2 GF/s) active50=32 active10=32 cpu/wall=130.97 minflt=175 mhz=2000 route=panels=94;w=11;last_w=1;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=0(fwd) d_colmat_direct] 0.07 ms (227.9 GF/s) active50=20 active10=20 cpu/wall=265.65 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(32))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=1(rev) d_colmat_direct] 0.07 ms (240.8 GF/s) active50=14 active10=14 cpu/wall=194.87 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(32))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=1(rev) c_panels_serial_into] 0.16 ms (105.8 GF/s) active50=32 active10=32 cpu/wall=199.50 minflt=45 mhz=2000 route=panels=94;w=11;last_w=1;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=1(rev) b_dot_into] 0.08 ms (214.9 GF/s) active50=1 active10=1 cpu/wall=7.45 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=32 rep=1(rev) a_dot_fresh] 0.08 ms (205.0 GF/s) active50=32 active10=32 cpu/wall=385.93 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=0(fwd) a_dot_fresh] 0.10 ms (175.0 GF/s) active50=25 active10=60 cpu/wall=741.62 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=0(fwd) b_dot_into] 0.09 ms (186.4 GF/s) active50=15 active10=15 cpu/wall=163.52 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=0(fwd) c_panels_serial_into] 1.18 ms (14.2 GF/s) active50=37 active10=60 cpu/wall=84.19 minflt=2752 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=0(fwd) d_colmat_direct] 0.08 ms (206.4 GF/s) active50=22 active10=60 cpu/wall=849.59 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(60))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=1(rev) d_colmat_direct] 0.07 ms (233.9 GF/s) active50=60 active10=60 cpu/wall=832.89 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(60))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=1(rev) c_panels_serial_into] 0.40 ms (41.7 GF/s) active50=16 active10=60 cpu/wall=154.62 minflt=155 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=1(rev) b_dot_into] 0.08 ms (199.1 GF/s) active50=31 active10=60 cpu/wall=831.66 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=60 rep=1(rev) a_dot_fresh] 0.08 ms (198.8 GF/s) active50=60 active10=60 cpu/wall=712.20 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=0(fwd) a_dot_fresh] 0.13 ms (128.5 GF/s) active50=1 active10=1 cpu/wall=17.74 minflt=0 mhz=1999 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=0(fwd) b_dot_into] 0.17 ms (98.8 GF/s) active50=1 active10=1 cpu/wall=13.85 minflt=0 mhz=1999 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=0(fwd) c_panels_serial_into] 0.80 ms (21.1 GF/s) active50=1 active10=22 cpu/wall=12.84 minflt=1545 mhz=1999 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=0(fwd) d_colmat_direct] 0.10 ms (170.1 GF/s) active50=1 active10=1 cpu/wall=21.89 minflt=0 mhz=1999 route=colmat::matmul(Par::Team(64))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=1(rev) d_colmat_direct] 0.09 ms (187.5 GF/s) active50=1 active10=1 cpu/wall=22.74 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(64))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=1(rev) c_panels_serial_into] 0.55 ms (30.3 GF/s) active50=1 active10=6 cpu/wall=10.07 minflt=292 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=1(rev) b_dot_into] 0.13 ms (129.5 GF/s) active50=1 active10=1 cpu/wall=16.99 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 rehearsal 1t 64x128x1024 t=64 rep=1(rev) a_dot_fresh] 0.10 ms (161.3 GF/s) active50=1 active10=1 cpu/wall=19.71 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 first_touch 1t 64x128x1024 t=60 rep=0(fwd) b_dot_into] 0.09 ms (193.1 GF/s) active50=53 active10=53 cpu/wall=605.91 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 first_touch 1t 64x128x1024 t=60 rep=0(fwd) c_panels_serial_into] 0.78 ms (21.5 GF/s) active50=15 active10=60 cpu/wall=81.45 minflt=1545 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 first_touch 1t 64x128x1024 t=60 rep=1(rev) c_panels_serial_into] 0.22 ms (76.2 GF/s) active50=53 active10=53 cpu/wall=239.48 minflt=31 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 first_touch 1t 64x128x1024 t=60 rep=1(rev) b_dot_into] 0.08 ms (197.9 GF/s) active50=54 active10=54 cpu/wall=632.36 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 first_touch all 64x128x1024 t=60 rep=0(fwd) b_dot_into] 0.08 ms (208.0 GF/s) active50=23 active10=23 cpu/wall=280.64 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 first_touch all 64x128x1024 t=60 rep=0(fwd) c_panels_serial_into] 0.23 ms (74.4 GF/s) active50=60 active10=60 cpu/wall=265.19 minflt=32 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 first_touch all 64x128x1024 t=60 rep=1(rev) c_panels_serial_into] 0.17 ms (97.6 GF/s) active50=44 active10=44 cpu/wall=254.20 minflt=31 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 first_touch all 64x128x1024 t=60 rep=1(rev) b_dot_into] 0.08 ms (202.6 GF/s) active50=15 active10=15 cpu/wall=176.58 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=1 rep=0(fwd) a_dot_fresh] 0.83 ms (20.2 GF/s) active50=1 active10=1 cpu/wall=0.55 minflt=111 mhz=1998 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=1 rep=0(fwd) c_panels_serial_into] 0.66 ms (25.2 GF/s) active50=1 active10=1 cpu/wall=0.16 minflt=0 mhz=1998 route=panels=3;w=342;last_w=340;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=1 rep=1(rev) c_panels_serial_into] 0.65 ms (25.7 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=1998 route=panels=3;w=342;last_w=340;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=1 rep=1(rev) a_dot_fresh] 0.64 ms (26.1 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=1998 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=8 rep=0(fwd) a_dot_fresh] 0.11 ms (148.9 GF/s) active50=1 active10=1 cpu/wall=1.72 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=8 rep=0(fwd) c_panels_serial_into] 0.13 ms (127.5 GF/s) active50=7 active10=8 cpu/wall=54.88 minflt=0 mhz=2000 route=panels=24;w=43;last_w=35;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=8 rep=1(rev) c_panels_serial_into] 0.13 ms (125.9 GF/s) active50=1 active10=1 cpu/wall=1.66 minflt=0 mhz=2000 route=panels=24;w=43;last_w=35;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=8 rep=1(rev) a_dot_fresh] 0.11 ms (150.9 GF/s) active50=1 active10=1 cpu/wall=1.81 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=16 rep=0(fwd) a_dot_fresh] 0.08 ms (207.9 GF/s) active50=9 active10=10 cpu/wall=115.17 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=16 rep=0(fwd) c_panels_serial_into] 0.10 ms (175.1 GF/s) active50=15 active10=16 cpu/wall=159.85 minflt=1 mhz=2000 route=panels=47;w=22;last_w=12;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=16 rep=1(rev) c_panels_serial_into] 0.09 ms (195.2 GF/s) active50=15 active10=16 cpu/wall=178.09 minflt=0 mhz=2000 route=panels=47;w=22;last_w=12;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=16 rep=1(rev) a_dot_fresh] 0.08 ms (210.5 GF/s) active50=15 active10=16 cpu/wall=192.06 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=32 rep=0(fwd) a_dot_fresh] 0.08 ms (200.7 GF/s) active50=32 active10=32 cpu/wall=377.59 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=32 rep=0(fwd) c_panels_serial_into] 0.18 ms (94.7 GF/s) active50=3 active10=3 cpu/wall=8.70 minflt=130 mhz=2000 route=panels=94;w=11;last_w=1;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=32 rep=1(rev) c_panels_serial_into] 0.16 ms (103.7 GF/s) active50=32 active10=32 cpu/wall=195.60 minflt=45 mhz=2000 route=panels=94;w=11;last_w=1;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=32 rep=1(rev) a_dot_fresh] 0.08 ms (200.0 GF/s) active50=28 active10=28 cpu/wall=328.69 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=60 rep=0(fwd) a_dot_fresh] 0.09 ms (180.5 GF/s) active50=33 active10=60 cpu/wall=775.95 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=60 rep=0(fwd) c_panels_serial_into] 0.75 ms (22.4 GF/s) active50=60 active10=60 cpu/wall=151.62 minflt=1532 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=60 rep=1(rev) c_panels_serial_into] 0.37 ms (44.8 GF/s) active50=53 active10=60 cpu/wall=287.00 minflt=155 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=60 rep=1(rev) a_dot_fresh] 0.09 ms (179.4 GF/s) active50=38 active10=60 cpu/wall=738.76 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=64 rep=0(fwd) a_dot_fresh] 0.10 ms (161.9 GF/s) active50=1 active10=1 cpu/wall=20.41 minflt=0 mhz=1999 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt075 rehearsal 1t 64x128x1024 t=64 rep=0(fwd) c_panels_serial_into] 0.51 ms (32.9 GF/s) active50=1 active10=9 cpu/wall=14.68 minflt=983 mhz=1999 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=64 rep=1(rev) c_panels_serial_into] 0.48 ms (35.2 GF/s) active50=1 active10=5 cpu/wall=12.20 minflt=426 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt075 rehearsal 1t 64x128x1024 t=64 rep=1(rev) a_dot_fresh] 0.12 ms (143.1 GF/s) active50=1 active10=1 cpu/wall=19.30 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=1 rep=0(fwd) a_dot_fresh] 0.82 ms (20.3 GF/s) active50=1 active10=1 cpu/wall=0.79 minflt=111 mhz=1998 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=1 rep=0(fwd) b_dot_into] 0.64 ms (26.2 GF/s) active50=1 active10=1 cpu/wall=0.47 minflt=0 mhz=1998 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=1 rep=0(fwd) c_panels_serial_into] 0.67 ms (24.9 GF/s) active50=1 active10=1 cpu/wall=0.26 minflt=0 mhz=1999 route=panels=3;w=342;last_w=340;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=1 rep=0(fwd) d_colmat_direct] 0.64 ms (26.2 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=1998 route=colmat::matmul(Par::Seq)
+[main rehearsal 1t 64x128x1024 t=1 rep=1(rev) d_colmat_direct] 0.64 ms (26.2 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=1998 route=colmat::matmul(Par::Seq)
+[main rehearsal 1t 64x128x1024 t=1 rep=1(rev) c_panels_serial_into] 0.65 ms (25.6 GF/s) active50=0 active10=0 cpu/wall=0.00 minflt=0 mhz=1998 route=panels=3;w=342;last_w=340;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=1 rep=1(rev) b_dot_into] 0.64 ms (26.2 GF/s) active50=1 active10=1 cpu/wall=0.96 minflt=0 mhz=1998 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=1 rep=1(rev) a_dot_fresh] 0.65 ms (25.8 GF/s) active50=1 active10=1 cpu/wall=0.77 minflt=0 mhz=1998 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=8 rep=0(fwd) a_dot_fresh] 0.11 ms (149.6 GF/s) active50=7 active10=8 cpu/wall=64.20 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=8 rep=0(fwd) b_dot_into] 0.10 ms (160.6 GF/s) active50=1 active10=1 cpu/wall=1.84 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=8 rep=0(fwd) c_panels_serial_into] 0.13 ms (126.3 GF/s) active50=1 active10=1 cpu/wall=1.66 minflt=0 mhz=2000 route=panels=24;w=43;last_w=35;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=8 rep=0(fwd) d_colmat_direct] 0.10 ms (163.4 GF/s) active50=1 active10=1 cpu/wall=1.86 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(8))
+[main rehearsal 1t 64x128x1024 t=8 rep=1(rev) d_colmat_direct] 0.11 ms (157.7 GF/s) active50=7 active10=8 cpu/wall=67.59 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(8))
+[main rehearsal 1t 64x128x1024 t=8 rep=1(rev) c_panels_serial_into] 0.12 ms (142.8 GF/s) active50=1 active10=1 cpu/wall=1.75 minflt=0 mhz=2000 route=panels=24;w=43;last_w=35;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=8 rep=1(rev) b_dot_into] 0.11 ms (157.5 GF/s) active50=1 active10=1 cpu/wall=1.82 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=8 rep=1(rev) a_dot_fresh] 0.11 ms (153.7 GF/s) active50=1 active10=1 cpu/wall=1.82 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=16 rep=0(fwd) a_dot_fresh] 0.08 ms (208.6 GF/s) active50=12 active10=13 cpu/wall=152.92 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=16 rep=0(fwd) b_dot_into] 0.07 ms (231.1 GF/s) active50=14 active10=15 cpu/wall=196.84 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=16 rep=0(fwd) c_panels_serial_into] 0.09 ms (184.0 GF/s) active50=15 active10=16 cpu/wall=167.35 minflt=0 mhz=2000 route=panels=47;w=22;last_w=12;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=16 rep=0(fwd) d_colmat_direct] 0.07 ms (231.6 GF/s) active50=15 active10=16 cpu/wall=211.16 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(16))
+[main rehearsal 1t 64x128x1024 t=16 rep=1(rev) d_colmat_direct] 0.07 ms (244.1 GF/s) active50=15 active10=16 cpu/wall=222.38 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(16))
+[main rehearsal 1t 64x128x1024 t=16 rep=1(rev) c_panels_serial_into] 0.10 ms (175.2 GF/s) active50=15 active10=16 cpu/wall=159.96 minflt=1 mhz=2000 route=panels=47;w=22;last_w=12;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=16 rep=1(rev) b_dot_into] 0.08 ms (221.9 GF/s) active50=15 active10=16 cpu/wall=202.50 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=16 rep=1(rev) a_dot_fresh] 0.09 ms (193.4 GF/s) active50=15 active10=16 cpu/wall=176.49 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=32 rep=0(fwd) a_dot_fresh] 0.08 ms (205.8 GF/s) active50=32 active10=32 cpu/wall=387.56 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=32 rep=0(fwd) b_dot_into] 0.07 ms (225.6 GF/s) active50=1 active10=1 cpu/wall=7.90 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=32 rep=0(fwd) c_panels_serial_into] 0.20 ms (82.3 GF/s) active50=32 active10=32 cpu/wall=156.81 minflt=149 mhz=2000 route=panels=94;w=11;last_w=1;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=32 rep=0(fwd) d_colmat_direct] 0.07 ms (226.5 GF/s) active50=32 active10=32 cpu/wall=426.45 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(32))
+[main rehearsal 1t 64x128x1024 t=32 rep=1(rev) d_colmat_direct] 0.07 ms (245.8 GF/s) active50=1 active10=1 cpu/wall=8.59 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(32))
+[main rehearsal 1t 64x128x1024 t=32 rep=1(rev) c_panels_serial_into] 0.17 ms (101.6 GF/s) active50=30 active10=32 cpu/wall=181.91 minflt=45 mhz=2000 route=panels=94;w=11;last_w=1;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=32 rep=1(rev) b_dot_into] 0.08 ms (209.8 GF/s) active50=17 active10=17 cpu/wall=207.36 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=32 rep=1(rev) a_dot_fresh] 0.08 ms (205.6 GF/s) active50=14 active10=14 cpu/wall=166.57 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=60 rep=0(fwd) a_dot_fresh] 0.11 ms (158.8 GF/s) active50=39 active10=60 cpu/wall=672.92 minflt=7 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=60 rep=0(fwd) b_dot_into] 0.09 ms (189.3 GF/s) active50=14 active10=14 cpu/wall=158.99 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=60 rep=0(fwd) c_panels_serial_into] 0.62 ms (27.2 GF/s) active50=11 active10=60 cpu/wall=81.64 minflt=992 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=60 rep=0(fwd) d_colmat_direct] 0.08 ms (214.3 GF/s) active50=60 active10=60 cpu/wall=767.35 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(60))
+[main rehearsal 1t 64x128x1024 t=60 rep=1(rev) d_colmat_direct] 0.07 ms (242.5 GF/s) active50=21 active10=60 cpu/wall=983.46 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(60))
+[main rehearsal 1t 64x128x1024 t=60 rep=1(rev) c_panels_serial_into] 0.49 ms (34.0 GF/s) active50=28 active10=60 cpu/wall=121.01 minflt=155 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=60 rep=1(rev) b_dot_into] 0.08 ms (200.6 GF/s) active50=60 active10=60 cpu/wall=718.24 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=60 rep=1(rev) a_dot_fresh] 0.08 ms (197.9 GF/s) active50=11 active10=60 cpu/wall=826.40 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=64 rep=0(fwd) a_dot_fresh] 0.10 ms (164.2 GF/s) active50=1 active10=1 cpu/wall=20.14 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=64 rep=0(fwd) b_dot_into] 0.10 ms (175.5 GF/s) active50=1 active10=1 cpu/wall=21.46 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=64 rep=0(fwd) c_panels_serial_into] 0.60 ms (28.0 GF/s) active50=1 active10=5 cpu/wall=10.16 minflt=439 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=64 rep=0(fwd) d_colmat_direct] 0.10 ms (172.8 GF/s) active50=1 active10=1 cpu/wall=22.10 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(64))
+[main rehearsal 1t 64x128x1024 t=64 rep=1(rev) d_colmat_direct] 0.09 ms (191.8 GF/s) active50=1 active10=4 cpu/wall=18.16 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(64))
+[main rehearsal 1t 64x128x1024 t=64 rep=1(rev) c_panels_serial_into] 0.50 ms (33.2 GF/s) active50=1 active10=3 cpu/wall=10.94 minflt=304 mhz=2000 route=panels=171;w=6;last_w=4;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[main rehearsal 1t 64x128x1024 t=64 rep=1(rev) b_dot_into] 0.11 ms (159.6 GF/s) active50=1 active10=1 cpu/wall=20.62 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[main rehearsal 1t 64x128x1024 t=64 rep=1(rev) a_dot_fresh] 0.10 ms (162.5 GF/s) active50=1 active10=1 cpu/wall=19.71 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 probe_once 1t 500x2000x250000 t=60 rep=0(fwd) a_dot_fresh] 5144.07 ms (97.2 GF/s) active50=60 active10=60 cpu/wall=59.97 minflt=4736123 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 probe_once 1t 500x2000x250000 t=60 rep=0(fwd) b_dot_into] 501.98 ms (996.1 GF/s) active50=60 active10=60 cpu/wall=59.96 minflt=0 mhz=1999 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 probe_once 1t 500x2000x250000 t=60 rep=0(fwd) c_panels_serial_into] 416.08 ms (1201.7 GF/s) active50=60 active10=60 cpu/wall=59.81 minflt=1 mhz=2000 route=panels=180;w=1389;last_w=1369;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 probe_once 1t 500x2000x250000 t=60 rep=0(fwd) d_colmat_direct] 508.81 ms (982.7 GF/s) active50=60 active10=60 cpu/wall=60.01 minflt=0 mhz=2000 route=colmat::matmul(Par::Team(60))
+[v0191-tt076 probe_once 1t 500x2000x250000 t=64 rep=0(fwd) a_dot_fresh] 4993.23 ms (100.1 GF/s) active50=64 active10=64 cpu/wall=59.91 minflt=4566774 mhz=1999 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 probe_once 1t 500x2000x250000 t=64 rep=0(fwd) b_dot_into] 515.47 ms (970.0 GF/s) active50=62 active10=64 cpu/wall=59.69 minflt=0 mhz=1999 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 probe_once 1t 500x2000x250000 t=64 rep=0(fwd) c_panels_serial_into] 499.73 ms (1000.5 GF/s) active50=62 active10=64 cpu/wall=50.41 minflt=3 mhz=1999 route=panels=192;w=1303;last_w=1127;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 probe_once 1t 500x2000x250000 t=64 rep=0(fwd) d_colmat_direct] 517.49 ms (966.2 GF/s) active50=64 active10=64 cpu/wall=59.48 minflt=0 mhz=1999 route=colmat::matmul(Par::Team(64))
+[v0191-tt076 probe_once 1t 500x2000x250000 t=1 rep=0(fwd) a_dot_fresh] 19497.59 ms (25.6 GF/s) active50=1 active10=1 cpu/wall=1.00 minflt=244642 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 probe_once 1t 500x2000x250000 t=1 rep=0(fwd) b_dot_into] 19085.66 ms (26.2 GF/s) active50=1 active10=1 cpu/wall=1.00 minflt=0 mhz=2000 route=alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+[v0191-tt076 probe_once 1t 500x2000x250000 t=1 rep=0(fwd) c_panels_serial_into] 19066.04 ms (26.2 GF/s) active50=1 active10=1 cpu/wall=1.00 minflt=0 mhz=2000 route=panels=3;w=83334;last_w=83332;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+[v0191-tt076 probe_once 1t 500x2000x250000 t=1 rep=0(fwd) d_colmat_direct] 19048.61 ms (26.2 GF/s) active50=1 active10=1 cpu/wall=1.00 minflt=0 mhz=2000 route=colmat::matmul(Par::Seq)
