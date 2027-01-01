@@ -1,6 +1,6 @@
-# p428.1 keyaki first-touch — Full Harvested Tables
+# p428.1 / p428.2 keyaki first-touch — Full Harvested Tables
 
-Generated from `results/tenferro_rows.tsv` (1,650 rows) and `results/gemm71_rows.tsv` (306 rows) by `scripts/harvest.py`.
+Generated from `results/tenferro_rows.tsv` + `results/tenferro_rows_job3.tsv` (1,655 rows) and `results/gemm71_rows.tsv` + `results/gemm71_rows_job3.tsv` (315 rows) by `scripts/harvest.py`.
 
 ## Built Binaries & Lockfiles
 
@@ -547,13 +547,13 @@ Generated from `results/tenferro_rows.tsv` (1,650 rows) and `results/gemm71_rows
 | `sweep_dot_main` | `main_proto_71` | `main_both_first` | `dot` | `256MiB:500x2000x67108` | 1 | `fresh` | `touch` | `first` | `default` | 3 | 5242.97 | 15.87 | 5233.55..5249.42 | 25.6 | 66,130 | 1.01 | 2000/1600 |
 | `hero_3517_main` | `main_base` | `main_base` | `dot` | `500x2000x250000` | 1 | `fresh` | `unset` | `unset` | `default` | 3 | 19351.17 | 42.86 | 19351.13..19393.99 | 25.8 | 244,889 | 1.00 | 2000/1799 |
 | `hero_3517_main` | `main_proto` | `main_now` | `dot` | `500x2000x250000` | 1 | `fresh` | `off` | `unset` | `default` | 3 | 19332.85 | 33.00 | 19323.88..19356.88 | 25.9 | 244,890 | 1.00 | 2000/1799 |
-| `hero_3517_main` | `main_proto` | `main_touched_first` | `dot` | `500x2000x250000` | 1 | `fresh` | `touch` | `unset` | `default` | 2 | 19334.24 | 24.50 | 19321.99..19346.49 | 25.9 | 244,891 | 1.00 | 2000/1600 |
-| `hero_3517_main` | `main_proto` | `main_touched_output` | `dot` | `500x2000x250000` | 1 | `kept` | `off` | `unset` | `default` | 2 | 19345.54 | 14.76 | 19338.16..19352.92 | 25.9 | 244,892 | 1.00 | 2000/1788 |
-| `hero_3517_main` | `main_proto_71` | `main_71_first` | `dot` | `500x2000x250000` | 1 | `fresh` | `off` | `first` | `default` | 2 | 19358.01 | 1.50 | 19357.26..19358.76 | 25.8 | 244,890 | 1.00 | 2000/2000 |
-| `hero_3517_main` | `main_proto_71` | `main_71_all` | `dot` | `500x2000x250000` | 1 | `fresh` | `off` | `all` | `default` | 2 | 19373.53 | 44.74 | 19351.16..19395.90 | 25.8 | 244,892 | 1.00 | 2000/1747 |
-| `hero_3517_main` | `main_proto_71` | `main_both_first` | `dot` | `500x2000x250000` | 1 | `fresh` | `touch` | `first` | `default` | 2 | 19378.70 | 14.19 | 19371.61..19385.80 | 25.8 | 244,892 | 1.00 | 2000/1800 |
+| `hero_3517_main` | `main_proto` | `main_touched_first` | `dot` | `500x2000x250000` | 1 | `fresh` | `touch` | `unset` | `default` | 3 | 19326.61 | 24.50 | 19321.99..19346.49 | 25.9 | 244,891 | 1.00 | 2000/1600 |
+| `hero_3517_main` | `main_proto` | `main_touched_output` | `dot` | `500x2000x250000` | 1 | `kept` | `off` | `unset` | `default` | 3 | 19349.08 | 14.76 | 19338.16..19352.92 | 25.8 | 244,892 | 1.00 | 2000/1788 |
+| `hero_3517_main` | `main_proto_71` | `main_71_first` | `dot` | `500x2000x250000` | 1 | `fresh` | `off` | `first` | `default` | 3 | 19357.26 | 9.21 | 19349.55..19358.76 | 25.8 | 244,890 | 1.00 | 2000/2000 |
+| `hero_3517_main` | `main_proto_71` | `main_71_all` | `dot` | `500x2000x250000` | 1 | `fresh` | `off` | `all` | `default` | 3 | 19383.12 | 44.74 | 19351.16..19395.90 | 25.8 | 244,890 | 1.00 | 2000/1747 |
+| `hero_3517_main` | `main_proto_71` | `main_both_first` | `dot` | `500x2000x250000` | 1 | `fresh` | `touch` | `first` | `default` | 3 | 19385.80 | 26.81 | 19371.61..19398.42 | 25.8 | 244,890 | 1.00 | 2000/1799 |
 
-## Complete Grouped Summary (`gemm71_rows.tsv`: 102 groups)
+## Complete Grouped Summary (`gemm71_rows.tsv`: 105 groups)
 
 | suite | arm | shape (MxKxN) | T | mode | strips | n | med_ms | iqr_ms | min..max ms | GF/s | med_faults | flt/page | MHz med/min |
 | --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -659,3 +659,6 @@ Generated from `results/tenferro_rows.tsv` (1,650 rows) and `results/gemm71_rows
 | `gemm71_touched` | `baseline` | `500x2000x250000` | 8 | `touched` | `baseline` | 3 | 2631.42 | 2.44 | 2630.00..2632.44 | 190.0 | 876 | 0.00 | 1999/1718 |
 | `gemm71_touched` | `strips_all` | `500x2000x250000` | 8 | `touched` | `all` | 3 | 2173.12 | 4.93 | 2170.82..2175.75 | 230.1 | 876 | 0.00 | 1998/1598 |
 | `gemm71_touched` | `strips_first` | `500x2000x250000` | 8 | `touched` | `first` | 3 | 2536.19 | 8.45 | 2532.22..2540.67 | 197.2 | 876 | 0.00 | 1998/1690 |
+| `gemm71_touched` | `baseline` | `500x2000x250000` | 1 | `touched` | `baseline` | 3 | 18889.87 | 70.77 | 18874.22..18944.99 | 26.5 | 514 | 0.00 | 2000/1798 |
+| `gemm71_touched` | `strips_all` | `500x2000x250000` | 1 | `touched` | `all` | 3 | 18897.60 | 19.56 | 18881.37..18900.93 | 26.5 | 514 | 0.00 | 2000/1780 |
+| `gemm71_touched` | `strips_first` | `500x2000x250000` | 1 | `touched` | `first` | 3 | 18884.84 | 45.93 | 18870.48..18916.41 | 26.5 | 514 | 0.00 | 2000/1771 |

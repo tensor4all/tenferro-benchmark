@@ -23,12 +23,13 @@ All six binaries were compiled in `--release` mode on `keyaki` with `rustc 1.100
 | `oneroute_proto` | `4e26bc62b178c9e89c255b0021f5f448e2fa8bf52624a80d756de06f7e73e5a7` | `82f4ae1b60e9953b65e70f3675e9149e9200c6be177764c75aece4a4ee8ea4a2` | `4ab55ac3c1166c448cb0a168916afe928d67d2ca` | `crates.io:t4a-private-gemm-x86@0.1.34` |
 | `oneroute_proto_71` | `936b97546ddc86a56d7e2a9abaff1d3cd891a0d52fab7821f94c645c056cc92f` | `3d69d49ed1af6854e81dfa6a18e42513afb4bb00efe369b77ad08894f716808e` | `4ab55ac3c1166c448cb0a168916afe928d67d2ca` | `6330e804800ab07eaeb61c263599cb8ea14598a7` |
 
-### Slurm jobs (`lab-job -w keyaki -t 60`)
+### Slurm jobs (`lab-job -w keyaki`)
 
 Full Slurm accounting is in `jobs.tsv`; sanitized logs are in `logs/`.
 
 - **Job `19058` (`p428-1-j1`, Job 1)**: `cpu` partition, node `keyaki`, `-c 60`, `235000M`, timelimit `01:00:00`, `2027-01-01T16:35:18`–`17:11:11` JST, elapsed `00:35:53`, `COMPLETED`, exit `0:0`. Built `gemm71`, `main_base`, `main_proto`, `main_proto_71`; ran Stage 1 hero `500x2000x250000` at 60/32/16/8T (**116** `tenferro_rows.tsv` rows) and Stage 2 direct `gemm71` suite (**306** `gemm71_rows.tsv` rows).
-- **Job `19066` (`p428-1-j2`, Job 2)**: `cpu` partition, node `keyaki`, `-c 60`, `235000M`, timelimit `01:00:00`, `2027-01-01T17:24:39`–`18:25:05` JST, elapsed `01:00:26`, `TIMEOUT`, exit `0:0`. Verified SHA-256 of the 4 prebuilt Job 1 binaries, built `oneroute_proto` and `oneroute_proto_71`, and ran Stage 3 controls (`k=64` vs `k=65`, `BufferPool` cap, control shapes, one-route hero, A/A control), Stage 4 size sweeps (`1..1024 MiB` `add` and `dot_general`), and Stage 5 partial 1T hero (**1,534** additional `tenferro_rows.tsv` rows; combined total **1,650** rows).
+- **Job `19066` (`p428-1-j2`, Job 2)**: `cpu` partition, node `keyaki`, `-c 60`, `235000M`, timelimit `01:00:00`, `2027-01-01T17:24:39`–`18:25:05` JST, elapsed `01:00:26`, `TIMEOUT`, exit `0:0`. Verified SHA-256 of the 4 prebuilt Job 1 binaries, built `oneroute_proto` and `oneroute_proto_71`, and ran Stage 3 controls (`k=64` vs `k=65`, `BufferPool` cap, control shapes, one-route hero, A/A control), Stage 4 size sweeps (`1..1024 MiB` `add` and `dot_general`), and Stage 5 partial 1T hero (**1,534** additional `tenferro_rows.tsv` rows; Job 1+2 total **1,650** rows).
+- **Job `19071` (`p428-2-j3`, Job 3 — `p428.2` follow-on)**: `cpu` partition, node `keyaki`, `-c 60`, `235000M`, timelimit `00:30:00`, `2027-01-01T19:21:45`–`19:27:03` JST, elapsed `00:05:18`, `COMPLETED`, exit `0:0`. Reused and SHA-256-verified all 6 prebuilt Job 1/2 binaries (`0` mismatches) and completed the remaining Stage 5 1T measurements: `gemm71_touched` 1T `500x2000x250000` (**9** rows in `results/gemm71_rows_job3.tsv`) and the 5 missing Round 2 `hero_3517_main` 1T rows (**5** rows in `results/tenferro_rows_job3.tsv`; **14** Job 3 rows total). See §5.
 
 This probe extends the root-cause investigation in `data/probes/p422.1-3517-keyaki/` (PR #746) by evaluating the candidate fixes for [tensor4all/tenferro-rs#3527](https://github.com/tensor4all/tenferro-rs/issues/3527) (PR #3529 on `main`, PR #3530 on `redesign/one-route`) and [tensor4all/t4a-private-gemm-x86#71](https://github.com/tensor4all/t4a-private-gemm-x86/issues/71) individually and in combination.
 
@@ -46,11 +47,11 @@ Snapshots captured at job start in `results/host_facts_keyaki-job1.txt` and `res
   - `results/gemm71_rows.tsv`: **306** rows (Job 1). Every row recorded `host=keyaki`, `governor=performance`, `boost=0`, `nproc=60`, `cpus_allowed=0-59`, `mhz_med=1995.4..2000.0`, `mhz_min=1513.5..1999.8`, `mhz_max=2000.0..2007.8`, and `CHECK_FAULTS` failures: **0 / 306**.
 - **Output digest verification**: **0 mismatches** across all **18** `tenferro` `(op, shape)` pairs and all **6** `gemm71` shapes (bit-for-bit identical output digests across every arm and thread count).
 - **Minor page-fault counter audit**: **94 / 1,650** `tenferro_rows.tsv` rows differ by `±1` page between `/proc/self/stat` `minflt` and `getrusage(RUSAGE_SELF)` `ru_minflt` (`90` rows with `minflt - ru_minflt = +1`, `4` rows with `-1`). This is benign (sequential reads of the two counters bracketing the call) and does not affect any finding.
-- **Truncation disclosure (Job 2 `TIMEOUT` at `01:00:26`, exit `0:0`)**:
-  - Stages 1, 2, 3a–3e, and 4 completed **100%**.
-  - Only **Stage 5** was truncated:
-    - `hero_3517_main` at `1T` (`500x2000x250000`): **16 / 21** planned rows completed before timeout. All **7** scheduled 1T arms achieved `n >= 2` (`main_base` `n=3`, `main_now` `n=3`, `main_touched_first` `n=2`, `main_touched_output` `n=2`, `main_71_first` `n=2`, `main_71_all` `n=2`, `main_both_first` `n=2`; `main_both_all` was not scheduled at 1T).
-    - `gemm71_touched` at `1T` (`500x2000x250000`): **0 / 9** planned rows were reached before timeout.
+- **Truncation disclosure (Job 2 `TIMEOUT` at `01:00:26`, exit `0:0`; completed in Job 3 `p428.2`, see §5)**:
+  - Stages 1, 2, 3a–3e, and 4 completed **100%** in Jobs 1–2.
+  - Only **Stage 5** was truncated in Job 2 and subsequently completed in Job 3 (`19071`):
+    - `hero_3517_main` at `1T` (`500x2000x250000`): **16 / 21** planned rows completed in Job 2 (`main_base` `n=3`, `main_now` `n=3`, and `n=2` for the other 5 scheduled arms; `main_both_all` was not scheduled at 1T); Job 3 added the remaining **5** Round 2 rows so all **7** scheduled 1T arms reach `n = 3`.
+    - `gemm71_touched` at `1T` (`500x2000x250000`): **0 / 9** planned rows were reached in Job 2; Job 3 completed all **9 / 9** rows.
 
 ---
 
@@ -63,9 +64,9 @@ Snapshots captured at job start in `results/host_facts_keyaki-job1.txt` and `res
    - In `t4a-private-gemm-x86#71` (`6330e804`, `src/lib.rs:claims_strips`), column-strip claiming requires `strips >= 2 * dom_width`, with strip width `nf * nr = 32` columns for AVX2 `f64` (`nr = 4`, `nf = 32 / nr = 8` for both wide and square shapes).
    - For `2000x2000x2000` (`n = 2000`), `strips = ceil(2000 / 32) = 63`. On single-NUMA `keyaki` (`dom_width = threads`), `63 >= 2 * T` holds at `8T` (`16`) and `16T` (`32`), where `#71` activates strip-splitting (`7,814` faults = `1.00×`, `44.89 ms` vs `59.59 ms` at 16T). At **`32T` (`2 * 32 = 64 > 63`)** and **`60T` (`2 * 60 = 120 > 63`)**, `claims_strips` returns `false` and **no strip-splitting occurs**. Consequently, `main_71_first` and `main_71_all` revert to per-job claiming and suffer full page-fault amplification (`58,085` faults = `7.43×`, `69.02 ms` at 32T; `116,738` faults = `14.94×`, `123.45 ms` at 60T — matching `main_now` at `69.20 ms` / `121.47 ms`). By contrast, tenferro-side parallel first-touch (`main_touched_first` and `main_both_first`) holds `7,813` faults (`1.00×`) and achieves **27.07 / 27.28 ms** at 32T and **21.93 / 21.91 ms** at 60T.
    - The same `strips >= 2 * dom_width` cutoff appears in the `dot_general` size sweep at `4 MiB` (`n = 1048`, `33` strips: `#71` active at 8/16T, inactive at 32/60T where `main_71_first` takes `17.68 / 21.23 ms` vs `main_touched_first` `4.71 / 4.11 ms`) and `1 MiB` (`n = 262`, `9` strips: inactive at all multi-thread counts; note `500 * 262 * 8 = 1,048,000 B < 1 MiB` default `TENFERRO_FIRST_TOUCH_MIN_BYTES`, so tenferro-side first-touch is also skipped at `1 MiB`).
-3. **Direct `#71` `TOUCHED=1` regression gate (`K = 2000`, `<=3%` target)**:
-   - Wide shapes (`500x62500x2000`, `500x250000x2000`) speed up strongly (`-16.7%` to `-35.5%` for `strips_all`, `-3.4%` to `-11.4%` for `strips_first`).
-   - Square (`2000x2000x2000`) and tall (`62500x500x2000`) show regressions above `+3%` at intermediate thread counts: `2000x2000x2000` at 16T (`+11.46%` `all`, `+8.62%` `first`) and 8T (`+3.52%` `first`), and `62500x500x2000` at 8T (`+29.82%` `all`, `+19.05%` `first`) and 16T (`+3.44%` `all`).
+3. **Direct `#71` `TOUCHED=1` regression gate (`K = 2000`, `MxKxN`, `<=3%` target)**:
+   - Wide shapes (`500x2000x62500`, `500x2000x250000`) speed up strongly (`-16.7%` to `-35.5%` for `strips_all`, `-3.4%` to `-11.4%` for `strips_first`).
+   - Square (`2000x2000x2000`) and tall (`62500x2000x500`) show regressions above `+3%` at intermediate thread counts: `2000x2000x2000` at 16T (`+11.46%` `all`, `+8.62%` `first`) and 8T (`+3.52%` `first`), and `62500x2000x500` at 8T (`+29.82%` `all`, `+19.05%` `first`) and 16T (`+3.44%` `all`).
 4. **Elementwise `add` size sweep (`1..1024 MiB`)**:
    - Elementwise `add` already partitions output cleanly across threads (`1.00×` faults in `main_add_now`), so adding an explicit parallel `touch` pass (`main_add_touch`) adds memory-bandwidth overhead at `>=16 MiB` (`53.04 ms` → `79.89 ms` at 60T `1024 MiB`), whereas `MADV_HUGEPAGE` alone (`main_add_madvise`) drops faults to `0.01×` (`1,534`) and speeds up `1024 MiB` at 60T to `37.62 ms` (approaching reused `main_add_kept` `32.87 ms`).
 
@@ -73,7 +74,7 @@ Snapshots captured at job start in `results/host_facts_keyaki-job1.txt` and `res
 
 ## 4. Summary tables
 
-Full 637-group harvested tables are in `table.md` and `table.tsv`; raw rows are in `results/tenferro_rows.tsv` and `results/gemm71_rows.tsv`. Unless noted, cells show `median_ms (median_minflt / faults_per_page)`.
+Full 640-group harvested tables (Jobs 1–3 combined) are in `table.md` and `table.tsv`; raw rows are in `results/tenferro_rows.tsv`, `results/tenferro_rows_job3.tsv`, `results/gemm71_rows.tsv`, and `results/gemm71_rows_job3.tsv`. Unless noted, cells show `median_ms (median_minflt / faults_per_page)`. Section 4 preserves the Job 1/2 summary tables; see §5 for Job 3 (`p428.2`) and the complete 3-round 1T combined tables.
 
 ### 4.1 Hero `500x2000x250000` (953.7 MiB, 244,141 pages) — `main` PR #3529 (`16ae10cd`) + `#71` (`6330e804`)
 
@@ -148,29 +149,29 @@ Full 637-group harvested tables are in `table.md` and `table.tsv`; raw rows are 
 
 #### Touched (`TOUCHED=1`) regression gate (`K = 2000`, `<=3%` target)
 
-| shape (`MxNxK`) | threads | baseline ms | `strips_all` ms (delta%) | `strips_first` ms (delta%) |
+| shape (`MxKxN`) | threads | baseline ms | `strips_all` ms (delta%) | `strips_first` ms (delta%) |
 | --- | ---: | ---: | ---: | ---: |
 | `2000x2000x2000` | 1 | 618.34 | 620.54 (+0.36%) | 620.47 (+0.34%) |
 | `2000x2000x2000` | 8 | 90.31 | 91.77 (+1.62%) | 93.49 (+3.52%) |
 | `2000x2000x2000` | 16 | 49.65 | 55.34 (+11.46%) | 53.93 (+8.62%) |
 | `2000x2000x2000` | 32 | 30.68 | 31.15 (+1.53%) | 31.34 (+2.15%) |
 | `2000x2000x2000` | 60 | 38.09 | 34.54 (-9.32%) | 39.06 (+2.55%) |
-| `62500x500x2000` | 1 | 4776.14 | 4775.22 (-0.02%) | 4781.94 (+0.12%) |
-| `62500x500x2000` | 8 | 803.11 | 1042.58 (+29.82%) | 956.13 (+19.05%) |
-| `62500x500x2000` | 16 | 441.60 | 456.77 (+3.44%) | 445.37 (+0.85%) |
-| `62500x500x2000` | 32 | 353.41 | 359.15 (+1.62%) | 355.18 (+0.50%) |
-| `62500x500x2000` | 60 | 422.70 | 422.26 (-0.10%) | 424.63 (+0.46%) |
-| `500x62500x2000` | 1 | 4808.75 | 4783.25 (-0.53%) | 4773.62 (-0.73%) |
-| `500x62500x2000` | 8 | 657.93 | 548.07 (-16.70%) | 635.92 (-3.35%) |
-| `500x62500x2000` | 16 | 350.52 | 279.56 (-20.24%) | 337.80 (-3.63%) |
-| `500x62500x2000` | 32 | 204.39 | 147.29 (-27.94%) | 195.18 (-4.51%) |
-| `500x62500x2000` | 60 | 159.92 | 109.78 (-31.35%) | 141.62 (-11.44%) |
-| `500x250000x2000` | 8 | 2631.42 | 2173.12 (-17.42%) | 2536.19 (-3.62%) |
-| `500x250000x2000` | 16 | 1396.57 | 1099.08 (-21.30%) | 1334.41 (-4.45%) |
-| `500x250000x2000` | 32 | 793.87 | 566.48 (-28.64%) | 743.08 (-6.40%) |
-| `500x250000x2000` | 60 | 537.32 | 346.68 (-35.48%) | 484.07 (-9.91%) |
+| `62500x2000x500` | 1 | 4776.14 | 4775.22 (-0.02%) | 4781.94 (+0.12%) |
+| `62500x2000x500` | 8 | 803.11 | 1042.58 (+29.82%) | 956.13 (+19.05%) |
+| `62500x2000x500` | 16 | 441.60 | 456.77 (+3.44%) | 445.37 (+0.85%) |
+| `62500x2000x500` | 32 | 353.41 | 359.15 (+1.62%) | 355.18 (+0.50%) |
+| `62500x2000x500` | 60 | 422.70 | 422.26 (-0.10%) | 424.63 (+0.46%) |
+| `500x2000x62500` | 1 | 4808.75 | 4783.25 (-0.53%) | 4773.62 (-0.73%) |
+| `500x2000x62500` | 8 | 657.93 | 548.07 (-16.70%) | 635.92 (-3.35%) |
+| `500x2000x62500` | 16 | 350.52 | 279.56 (-20.24%) | 337.80 (-3.63%) |
+| `500x2000x62500` | 32 | 204.39 | 147.29 (-27.94%) | 195.18 (-4.51%) |
+| `500x2000x62500` | 60 | 159.92 | 109.78 (-31.35%) | 141.62 (-11.44%) |
+| `500x2000x250000` | 8 | 2631.42 | 2173.12 (-17.42%) | 2536.19 (-3.62%) |
+| `500x2000x250000` | 16 | 1396.57 | 1099.08 (-21.30%) | 1334.41 (-4.45%) |
+| `500x2000x250000` | 32 | 793.87 | 566.48 (-28.64%) | 743.08 (-6.40%) |
+| `500x2000x250000` | 60 | 537.32 | 346.68 (-35.48%) | 484.07 (-9.91%) |
 
-*(Note: `500x250000x2000` at 1T was scheduled in Stage 5 and not reached before Job 2 timeout: 0/9 rows.)*
+*(Note: All shapes in this report use `MxKxN` order to match `results/*.tsv` and `table.md`; the wide hero shape `500x2000x250000` is `M = 500, K = 2000, N = 250000` (`500x250000x2000` in `gemm71` `MxNxK` stdout), `244,141` output pages, digest `500f28d988441524`. Its 1T touched run was scheduled in Stage 5 and not reached before the Job 2 timeout; Job 3 completed all 9/9 rows — see §5.2.)*
 
 ### 4.4 `k = 64` vs `k = 65` boundary pair in `tenferro-rs` (`500xKx250000`)
 
@@ -308,17 +309,77 @@ Full 637-group harvested tables are in `table.md` and `table.tsv`; raw rows are 
 | `main_71_all` | 2 | 19373.53 | 44.74 | 19351.16..19395.90 | 25.8 | 244,892 | 1.00 |
 | `main_both_first` | 2 | 19378.70 | 14.18 | 19371.61..19385.80 | 25.8 | 244,892 | 1.00 |
 
-*(All 7 scheduled arms completed `n >= 2`; `gemm71_touched` 1T `500x2000x250000` was 0/9 rows and not reached.)*
+*(All 7 scheduled arms completed `n >= 2` in Job 2; Job 3 completed the 5 missing Round 2 rows and all 9/9 `gemm71_touched` 1T rows — see §5.)*
 
 ---
 
-## 5. Files in this directory
+## 5. Job 3 (`p428.2` — Stage 5 1T completion)
 
-- `README.md` — this report.
-- `jobs.tsv` — Slurm accounting table for Jobs `19058` and `19066`.
+Job 3 (`p428.2`, follow-on to PR #747) completed the Stage 5 1T measurements truncated by the Job 2 timeout, reusing the exact same six prebuilt `keyaki` release binaries and the same four 40-hex source revisions from §1:
+
+- `tensor4all/tenferro-rs` `main` before (`main_base`): `fe8ea54f856cb3fc66ad4168a4fc90422310e2fa`
+- `tensor4all/tenferro-rs` `main` PR #3529 (`main_proto`): `16ae10cd63ebf643d893cce5940b55f263aa1d8b`
+- `tensor4all/tenferro-rs` `redesign/one-route` PR #3530 (`oneroute_proto`): `4ab55ac3c1166c448cb0a168916afe928d67d2ca` (with `tensor4all/strided-rs` patched at `05e1942ea5cf83d552a81499f5bfec75841e7a39`)
+- `tensor4all/t4a-private-gemm-x86` #71 (`gemm71`): `6330e804800ab07eaeb61c263599cb8ea14598a7`
+
+### 5.1 Slurm accounting & provenance audit
+
+- **Slurm job**: `19071` (`p428-2-j3`), `cpu` partition, node `keyaki`, `-c 60`, `235000M`, timelimit `00:30:00`, `2027-01-01T19:21:45`–`19:27:03` JST (elapsed `00:05:18`), `COMPLETED`, exit `0:0`.
+- **Host & frequency**: `Cpus_allowed_list: 0-59`, `Mems_allowed_list: 0`, `boost=0`, `governor=performance`, `nproc=60`, `mhz_med=2000.0` across all 14 rows (`mhz_min=1771.3..2000.0`, `mhz_max=2000.0`). Host snapshot in `results/host_facts_keyaki-job3.txt`; sanitized log in `logs/lab-job-19071.log`.
+- **Binary verification**: All 6 prebuilt `keyaki` binaries from Job 1/2 were SHA-256 verified at Job 3 start with **0 mismatches** (`results/binaries_sha256.tsv` is identical to Job 1/2; per-row `bin_sha` mismatches: **0 / 14**).
+- **Row counts**: **14 rows = expected 14**:
+  - `results/gemm71_rows_job3.tsv`: **9** rows (30-column schema identical to `results/gemm71_rows.tsv`, `check_faults_ok=pass` on **9 / 9** rows, `mhz_med=2000.0`, `mhz_min=1771.3..1995.3`, `mhz_max=2000.0`).
+  - `results/tenferro_rows_job3.tsv`: **5** rows (36-column schema identical to `results/tenferro_rows.tsv`, `mhz_med=2000.0`, `mhz_min=1799.2..2000.0`, `mhz_max=2000.0`).
+- **Digest verification**:
+  - `gemm71_rows_job3.tsv` (`500x2000x250000`): `500f28d988441524` across all 9 rows — matches Job 1/2.
+  - `tenferro_rows_job3.tsv` (`500x2000x250000`): `c2f60821b74822bf` across all 5 rows — matches Job 1/2.
+- **Expected counter & warmup details (same as Job 2)**:
+  - **`minflt − ru_minflt = +1`** on all 5 `hero_3517_main` 1T rows: in `scripts/bench_main.rs`, `proc_self_minflt()` reads `/proc/self/stat` before `ru_minflt()` calls `getrusage(RUSAGE_SELF)` on `warmup=0` runs, causing a benign `+1`-page offset between the two sequential counter reads.
+  - **`main_touched_output` records `1.003` faults/page (`244,892` faults) at 1T**: Stage 5 runs with `warmup=0`, leaving the `calloc`-backed `kept` output buffer untouched until `rep=0`.
+
+### 5.2 `gemm71_touched` 1T `500x2000x250000` (`MxKxN`, 3 rounds in alternating order × 3 arms = 9 rows)
+
+| arm | n | med_ms | iqr_ms | min..max ms | delta vs baseline | GF/s | med_faults | flt/page | digest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `baseline` | 3 | 18889.87 | 70.77 | 18874.22..18944.99 | +0.00% | 26.47 | 514 | 0.002 | `500f28d988441524` |
+| `strips_all` | 3 | 18897.60 | 19.56 | 18881.37..18900.93 | +0.04% | 26.46 | 514 | 0.002 | `500f28d988441524` |
+| `strips_first` | 3 | 18884.84 | 45.93 | 18870.48..18916.41 | -0.03% | 26.48 | 514 | 0.002 | `500f28d988441524` |
+
+*(Wide shape `M = 500, K = 2000, N = 250000`, `244,141` output pages — same case and digest as the `8/16/32/60T` rows in §4.3 — run in `fwd`/`rev`/`fwd` alternating order. Raw faults span `514–515`, `0.002` faults/page across all 9 rows. Both strip modes stay flat at 1T within `+0.04% / -0.03%`, well inside the `<= 3%` touched regression gate.)*
+
+### 5.3 `hero_3517_main` 1T Round 2 missing 5 rows (`500x2000x250000`)
+
+| arm | round | order | elapsed_ms | GF/s | minflt | ru_minflt | flt/page | mhz_med | digest |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `main_touched_first` | 2 | fwd | 19326.607 | 25.87 | 244,891 | 244,890 | 1.003 | 2000.0 | `c2f60821b74822bf` |
+| `main_touched_output` | 2 | fwd | 19349.081 | 25.84 | 244,892 | 244,891 | 1.003 | 2000.0 | `c2f60821b74822bf` |
+| `main_71_first` | 2 | fwd | 19349.547 | 25.84 | 244,890 | 244,889 | 1.003 | 2000.0 | `c2f60821b74822bf` |
+| `main_71_all` | 2 | fwd | 19383.117 | 25.80 | 244,890 | 244,889 | 1.003 | 2000.0 | `c2f60821b74822bf` |
+| `main_both_first` | 2 | fwd | 19398.419 | 25.78 | 244,890 | 244,889 | 1.003 | 2000.0 | `c2f60821b74822bf` |
+
+### 5.4 Combined `hero_3517_main` 1T `500x2000x250000` (Job 2 + Job 3, 3 rounds each)
+
+*(`main_base` and `main_now` already completed Round 2 in Job 2; Job 3 supplied Round 2 for the remaining five arms.)*
+
+| arm | n | med_ms | min..max ms | GF/s | med_minflt | flt/page |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `main_base` | 3 | 19351.17 | 19351.13..19393.99 | 25.84 | 244,889 | 1.003 |
+| `main_now` | 3 | 19332.85 | 19323.88..19356.88 | 25.86 | 244,890 | 1.003 |
+| `main_touched_first` | 3 | 19326.61 | 19321.99..19346.49 | 25.87 | 244,891 | 1.003 |
+| `main_touched_output` | 3 | 19349.08 | 19338.16..19352.92 | 25.84 | 244,892 | 1.003 |
+| `main_71_first` | 3 | 19357.26 | 19349.55..19358.76 | 25.83 | 244,890 | 1.003 |
+| `main_71_all` | 3 | 19383.12 | 19351.16..19395.90 | 25.80 | 244,890 | 1.003 |
+| `main_both_first` | 3 | 19385.80 | 19371.61..19398.42 | 25.79 | 244,890 | 1.003 |
+
+---
+
+## 6. Files in this directory
+
+- `README.md` — this report (Jobs 1–2 `p428.1` + Job 3 `p428.2`).
+- `jobs.tsv` — Slurm accounting table for Jobs `19058`, `19066`, and `19071`.
 - `manifest.json` — exact revisions and variant configuration.
-- `table.md`, `table.tsv` — complete 637-group harvested summary tables from `results/tenferro_rows.tsv` and `results/gemm71_rows.tsv`.
-- `results/` — raw `tenferro_rows.tsv` (1,650 rows), `gemm71_rows.tsv` (306 rows), `binaries_sha256.tsv` (6 builds), `host_facts_keyaki-job1.txt`, and `host_facts_keyaki-job2.txt`.
+- `table.md`, `table.tsv` — complete 640-group harvested summary tables from Jobs 1–3 (`results/tenferro_rows.tsv` + `results/tenferro_rows_job3.tsv` and `results/gemm71_rows.tsv` + `results/gemm71_rows_job3.tsv`).
+- `results/` — raw `tenferro_rows.tsv` (1,650 rows, Jobs 1–2), `tenferro_rows_job3.tsv` (5 rows, Job 3), `gemm71_rows.tsv` (306 rows, Job 1), `gemm71_rows_job3.tsv` (9 rows, Job 3), `binaries_sha256.tsv` (6 builds, reused and verified in Job 3), `host_facts_keyaki-job1.txt`, `host_facts_keyaki-job2.txt`, and `host_facts_keyaki-job3.txt`.
 - `locks/` — exact `Cargo.<build_label>.lock` snapshots for all 6 builds.
-- `logs/` — sanitized Slurm logs (`lab-job-19058.log`, `lab-job-19066.log`).
-- `scripts/` — `harvest.py`, `run_matrix.py`, `run_job1.sh`, `run_job2.sh`, `bench_main.rs`, `bench_oneroute.rs`, and harness `Cargo.*.toml` manifests. No binaries are included.
+- `logs/` — sanitized Slurm logs (`lab-job-19058.log`, `lab-job-19066.log`, `lab-job-19071.log`).
+- `scripts/` — `harvest.py`, `harvest_job3.py`, `run_matrix.py`, `run_job1.sh`, `run_job2.sh`, `run_job3.sh`, `bench_main.rs`, `bench_oneroute.rs`, and harness `Cargo.*.toml` manifests. No binaries are included.

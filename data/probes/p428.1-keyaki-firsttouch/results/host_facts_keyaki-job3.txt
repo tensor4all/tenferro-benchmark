@@ -1,0 +1,67 @@
+=== date_utc ===
+2027-01-01T10:21:46Z
+=== hostname ===
+keyaki
+=== uname ===
+Linux keyaki 6.8.0-107-generic #107-Ubuntu SMP PREEMPT_DYNAMIC Fri Mar 13 19:51:50 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== rustc ===
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+=== cargo ===
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+=== nproc ===
+60
+=== lscpu ===
+アーキテクチャ:                      x86_64
+CPU 操作モード:                      32-bit, 64-bit
+アドレスサイズ:                      43 bits physical, 48 bits virtual
+バイト順序:                          Little Endian
+CPU:                                 64
+オンラインになっている CPU のリスト: 0-63
+ベンダー ID:                         AuthenticAMD
+モデル名:                            AMD EPYC 7702P 64-Core Processor
+CPU ファミリー:                      23
+モデル:                              49
+コアあたりのスレッド数:              1
+ソケットあたりのコア数:              64
+ソケット数:                          1
+ステッピング:                        0
+周波数ブースト:                      使用しない
+CPU スケーリング MHz:                91%
+CPU 最大 MHz:                        2183.5930
+CPU 最小 MHz:                        1500.0000
+BogoMIPS:                            3999.93
+フラグ:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip rdpid overflow_recov succor smca sev sev_es ibpb_exit_to_user
+仮想化:                              AMD-V
+L1d キャッシュ:                      2 MiB (64 インスタンス)
+L1i キャッシュ:                      2 MiB (64 インスタンス)
+L2 キャッシュ:                       32 MiB (64 インスタンス)
+L3 キャッシュ:                       256 MiB (16 インスタンス)
+NUMA ノード数:                       1
+NUMA ノード 0 CPU:                   0-63
+脆弱性 Gather data sampling:         Not affected
+脆弱性 Indirect target selection:    Not affected
+脆弱性 Itlb multihit:                Not affected
+脆弱性 L1tf:                         Not affected
+脆弱性 Mds:                          Not affected
+脆弱性 Meltdown:                     Not affected
+脆弱性 Mmio stale data:              Not affected
+脆弱性 Reg file data sampling:       Not affected
+脆弱性 Retbleed:                     Mitigation; untrained return thunk; SMT disabled
+脆弱性 Spec rstack overflow:         Mitigation; SMT disabled
+脆弱性 Spec store bypass:            Mitigation; Speculative Store Bypass disabled via prctl
+脆弱性 Spectre v1:                   Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+脆弱性 Spectre v2:                   Mitigation; Retpolines; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+脆弱性 Srbds:                        Not affected
+脆弱性 Tsa:                          Not affected
+脆弱性 Tsx async abort:              Not affected
+脆弱性 Vmscape:                      Mitigation; IBPB before exit to userspace
+=== sysfs_and_proc ===
+boost: 0
+governor: performance
+thp_enabled: always [madvise] never
+thp_defrag: always defer defer+madvise [madvise] never
+loadavg: 0.26 0.06 0.18 1/1701 1402030
+Cpus_allowed:	0fffffff,ffffffff
+Cpus_allowed_list:	0-59
+Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001
+Mems_allowed_list:	0

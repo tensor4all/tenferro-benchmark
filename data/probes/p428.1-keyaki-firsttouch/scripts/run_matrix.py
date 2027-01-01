@@ -913,11 +913,51 @@ def run_keyaki_job2(builds: dict[str, dict[str, str]], build_jobs: int | None) -
     print(f"[{ts()}] === JOB 2 COMPLETE (+{(time.monotonic()-t_start)/60:.1f} min) ===", flush=True)
 
 
+def run_keyaki_job3(builds: dict[str, dict[str, str]]) -> None:
+    """Job 3 (~5 min, <=30 min limit): gemm71_touched 1T (9 rows) + missing 5 hero_3517_main 1T R2 rows."""
+    out_tf = RESULTS_DIR / "tenferro_rows_job3.tsv"
+    out_g71 = RESULTS_DIR / "gemm71_rows_job3.tsv"
+    for p in (out_tf, out_g71):
+        if p.exists():
+            p.unlink()
+
+    t_start = time.monotonic()
+
+    # STAGE 1 (Priority 1): gemm71_touched 1T 500x2000x250000 (3 rounds x 3 arms = 9 rows)
+    print(f"[{ts()}] === JOB 3 / STAGE 1: gemm71_touched 1T 500x2000x250000 (3 rounds x 3 arms) ===", flush=True)
+    g71_touched_arms = [
+        {"arm": "baseline", "strips": "baseline", "touched": True, "populate": False, "check_faults": False},
+        {"arm": "strips_all", "strips": "all", "touched": True, "populate": False, "check_faults": False},
+        {"arm": "strips_first", "strips": "first", "touched": True, "populate": False, "check_faults": False},
+    ]
+    run_gemm71_abba(
+        builds, out_g71, "gemm71_touched", g71_touched_arms, 500, 2000, 250000, 1, rounds=3, reps=1,
+    )
+    print(f"[{ts()}] Stage 1 done (+{(time.monotonic()-t_start)/60:.1f} min)", flush=True)
+
+    # STAGE 2 (Priority 2): Missing 5 hero_3517_main 1T Round 2 (fwd) rows
+    print(f"[{ts()}] === JOB 3 / STAGE 2: hero_3517_main 1T Round 2 missing 5 rows ===", flush=True)
+    hero_1t_r2_missing_arms = [
+        {"arm": "main_touched_first", "build": "main_proto", "output_mode": "fresh", "env": {"TENFERRO_FIRST_TOUCH_MODE": "touch"}},
+        {"arm": "main_touched_output", "build": "main_proto", "output_mode": "kept", "env": {"TENFERRO_FIRST_TOUCH_MODE": "off"}},
+        {"arm": "main_71_first", "build": "main_proto_71", "output_mode": "fresh", "env": {"TENFERRO_FIRST_TOUCH_MODE": "off", "GEMM_71_STRIPS": "first"}},
+        {"arm": "main_71_all", "build": "main_proto_71", "output_mode": "fresh", "env": {"TENFERRO_FIRST_TOUCH_MODE": "off", "GEMM_71_STRIPS": "all"}},
+        {"arm": "main_both_first", "build": "main_proto_71", "output_mode": "fresh", "env": {"TENFERRO_FIRST_TOUCH_MODE": "touch", "GEMM_71_STRIPS": "first"}},
+    ]
+    for arm_cfg in hero_1t_r2_missing_arms:
+        print(f"[{ts()}] Stage 2 hero_3517_main 1T round=2 fwd arm={arm_cfg['arm']}", flush=True)
+        run_tenferro_arm(
+            builds, out_tf, "hero_3517_main", arm_cfg, "dot", 1, 2, "fwd",
+            shapes="500x2000x250000", reps=1, warmup=0,
+        )
+    print(f"[{ts()}] === JOB 3 COMPLETE (+{(time.monotonic()-t_start)/60:.1f} min) ===", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--mode",
-        choices=["rehearsal", "keyaki-job1", "keyaki-job2"],
+        choices=["rehearsal", "keyaki-job1", "keyaki-job2", "keyaki-job3"],
         required=True,
     )
     ap.add_argument("--build-jobs", type=int, default=None)
@@ -932,9 +972,12 @@ def main() -> None:
     elif args.mode == "keyaki-job1":
         builds = build_all(args.build_jobs)
         run_keyaki_job1(builds)
-    else:
+    elif args.mode == "keyaki-job2":
         builds = load_and_verify_prebuilt()
         run_keyaki_job2(builds, args.build_jobs)
+    else:
+        builds = load_and_verify_prebuilt()
+        run_keyaki_job3(builds)
 
 
 if __name__ == "__main__":
