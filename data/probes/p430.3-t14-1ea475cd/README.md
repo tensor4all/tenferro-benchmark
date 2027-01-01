@@ -4,11 +4,28 @@ Quiet-host evo2 measurement of the T14 CPU-overhead gate harnesses for `tensor4a
 
 ## Source and host
 
-- **tenferro-rs:** `1ea475cd3ca248c08965080c89bb9b59553df6fe` (clean checkout).
+- **tenferro-rs:** `1ea475cd3ca248c08965080c89bb9b59553df6fe` (branch `redesign/one-route`, clean checkout).
 - **strided-rs patch:** `05e1942ea5cf83d552a81499f5bfec75841e7a39` for `strided-view`, `strided-perm`, `strided-basic`, `strided-nn`, `strided-fused`, `strided-kernel`.
 - **Host:** `EVO-X2` (AMD Ryzen AI MAX+ 395, 32 threads), Slurm partition `perf`; jobs `10857` build (4 CPUs, 30 min, nice 13000), `10858` threaded (4 CPUs, 10 min, nice 11000), `10859` 1t (1 CPU, 10 min, nice 11000).
 - **Job status:** all three COMPLETED, exit `0:0` (confirmed in `/var/log/slurm/jobcomp.log`).
 - **MHz:** not recorded by these harness logs.
+
+## Gate rule
+
+Each harness reports the difference as the median of 30 paired per-call block differences (`ours − bare`). The upstream paired overhead-gate harness applies a gate limit of 60 ns to `fft` n=4, `ops` `neg_vs_strided` n=4, `structural` n=4, `indexing` n=4, `reduce` n=4, `softmax` n=4, `norm` n=4, `linalg` `cholesky` n=2, and `contraction` 2x2 `bare=plan`; the limit for `linalg` `svd` n=2 is 200 ns (`limit=Some(200.0)` in `results/linalg.log`). The A/A control is valid when the median absolute A/A paired difference is `<= max(5 ns, 10% of bare median)`; otherwise the row is INVALID (never PASS). `valid=true` on all 160 rows.
+
+Top-level summary of the 10 gated outcomes: **1 PASS, 9 FAIL**.
+
+- **PASS:** `ops` `neg_vs_strided` n=4, diff 6.87 ns.
+- **FAIL:** `fft` n=4 diff 103.47 ns (limit 60); `structural` n=4 diff 211.44 ns; `indexing` n=4 diff 340.45 ns; `reduce` n=4 diff 689.03 ns; `softmax` n=4 diff 148.23 ns; `norm` n=4 diff 136.93 ns; `linalg` `svd` n=2 1578.1 vs 1366.9 ns, diff ~212 ns (limit 200); `linalg` `cholesky` n=2 342.7 vs 247.4 ns, diff ~95.4 ns (limit 60); `contraction` 2x2 `bare=plan` 234.00 vs 126.48 ns, diff 107.22 ns.
+
+## Limits
+
+- All non-gate rows are **REPORT-only**.
+- The `linalg` and `contraction` rows with `threads=1/2/4` are emitted in a single process launch (`taskset -c 0-3`, `scripts/run-threaded.sh`), not one job per thread count.
+- The 1T harnesses ran pinned with `taskset -c 0`.
+- Slurm jobs used `--exclusive` on partition `perf` with `afterok` chaining (`10857` build → `10858` threaded, `10859` 1t).
+- MHz was not recorded by the harness logs.
 
 ## Slurm jobs
 
@@ -247,3 +264,4 @@ Total **160** SUMMARY rows (1t: 54; threaded: 106). Note: the 1t harness logs pr
 - `logs/build.log`, `logs/run-1t.log`, `logs/run-threaded.log` — sanitized Slurm stdout (`~/work/...` paths).
 - `scripts/build.sh`, `scripts/run-1t.sh`, `scripts/run-threaded.sh` — Slurm scripts.
 - `jobs.tsv`, `events.log` — Slurm accounting / status records.
+- `table.md` — exact copy of this `README.md`.
