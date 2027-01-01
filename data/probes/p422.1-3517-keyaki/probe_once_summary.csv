@@ -1,0 +1,13 @@
+version,mode,b_touch,shape,threads,arm,n_rep,med_ms,iqr_ms,min_ms,max_ms,med_gflops,act50_med,act10_med,cpu_wall_med,minflt_med,mhz_med,mhz_min,route
+v0191-tt076,probe_once,1t,500x2000x250000,1,a_dot_fresh,1,19497.59,0.00,19497.59,19497.59,25.6,1,1,1.00,244642,2000,1799,alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+v0191-tt076,probe_once,1t,500x2000x250000,1,b_dot_into,1,19085.66,0.00,19085.66,19085.66,26.2,1,1,1.00,0,2000,1799,alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+v0191-tt076,probe_once,1t,500x2000x250000,1,c_panels_serial_into,1,19066.04,0.00,19066.04,19066.04,26.2,1,1,1.00,0,2000,1736,panels=3;w=83334;last_w=83332;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+v0191-tt076,probe_once,1t,500x2000x250000,1,d_colmat_direct,1,19048.61,0.00,19048.61,19048.61,26.2,1,1,1.00,0,2000,1799,colmat::matmul(Par::Seq)
+v0191-tt076,probe_once,1t,500x2000x250000,60,a_dot_fresh,1,5144.07,0.00,5144.07,5144.07,97.2,60,60,59.97,4736123,2000,1599,alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+v0191-tt076,probe_once,1t,500x2000x250000,60,b_dot_into,1,501.98,0.00,501.98,501.98,996.1,60,60,59.96,0,2000,1599,alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+v0191-tt076,probe_once,1t,500x2000x250000,60,c_panels_serial_into,1,416.08,0.00,416.08,416.08,1201.7,60,60,59.81,1,2000,1676,panels=180;w=1389;last_w=1369;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+v0191-tt076,probe_once,1t,500x2000x250000,60,d_colmat_direct,1,508.81,0.00,508.81,508.81,982.7,60,60,60.01,0,2000,1799,colmat::matmul(Par::Team(60))
+v0191-tt076,probe_once,1t,500x2000x250000,64,a_dot_fresh,1,4993.23,0.00,4993.23,4993.23,100.1,64,64,59.91,4566774,1999,1608,alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+v0191-tt076,probe_once,1t,500x2000x250000,64,b_dot_into,1,515.47,0.00,515.47,515.47,970.0,62,64,59.69,0,1999,1643,alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)
+v0191-tt076,probe_once,1t,500x2000x250000,64,c_panels_serial_into,1,499.73,0.00,499.73,499.73,1000.5,62,64,50.41,3,1999,1785,panels=192;w=1303;last_w=1127;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))
+v0191-tt076,probe_once,1t,500x2000x250000,64,d_colmat_direct,1,517.49,0.00,517.49,517.49,966.2,64,64,59.48,0,1999,1798,colmat::matmul(Par::Team(64))

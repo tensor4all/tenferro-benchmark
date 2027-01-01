@@ -1,0 +1,9 @@
+=== Building v0191-tt076 (CARGO_BUILD_JOBS=4) at 03:29:14Z ===
+=== Built v0191-tt076 in 299s ===
+=== Building v0191-tt075 (CARGO_BUILD_JOBS=4) at 03:34:13Z ===
+=== Built v0191-tt075 in 169s ===
+=== Building main (CARGO_BUILD_JOBS=4) at 03:37:02Z ===
+=== Built main in 160s ===
+=== Running small rehearsal (64x128x1024) through all 3 binaries at 03:39:42Z ===
+=== Running single-call timing probe on 500x2000x250000 (60t, 64t & 1t) at 03:39:43Z ===
+=== Rehearsal complete at 03:41:36Z ===

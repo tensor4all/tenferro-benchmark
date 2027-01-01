@@ -1,0 +1,4 @@
+version	mode	b_touch	shape	threads	pair	max_abs_diff	rel_max_diff
+v0191-tt076	probe_once	1t	500x2000x250000	60	b_vs_c	0.000000e0	0.000000e0
+v0191-tt076	probe_once	1t	500x2000x250000	60	b_vs_a	0.000000e0	0.000000e0
+v0191-tt076	probe_once	1t	500x2000x250000	60	b_vs_d	0.000000e0	0.000000e0

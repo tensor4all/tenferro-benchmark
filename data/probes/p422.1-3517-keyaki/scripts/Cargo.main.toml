@@ -1,0 +1,8 @@
+[package]
+name = "probe_3517"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tenferro-cpu = { path = "../tenferro-rs-main/crates/tenferro-cpu", default-features = false, features = ["dtype-c64", "route-report"] }
+tenferro-tensor = { path = "../tenferro-rs-main/crates/tenferro-tensor" }
