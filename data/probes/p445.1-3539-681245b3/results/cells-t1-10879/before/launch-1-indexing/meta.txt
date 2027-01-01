@@ -1,0 +1,38 @@
+revision=555aa459d1314bff57befeae1ac8eb0e66e7bb52
+side=before
+revision_role=pr_base
+suite=indexing
+round=round-1
+order=ABBA-1
+launch=1
+cell=before-indexing-launch-1
+example_rel=crates/tenferro-ops/examples/indexing_cpu_overhead_gate.rs
+example_sha256=d413967562cda9d0365bdd79105201ae31f2e86e70ff7c80bb424bb3daf8e57e
+job=10879
+partition=perf
+host=EVO-X2
+nproc=16
+nproc_all=16
+cpus_allowed_list=0-15
+measured_cpus=0
+observer_cpu=8
+pin=taskset -c 0
+command=taskset -c 0 ~/work/p445.1-3539-681245b3/bin/indexing_cpu_overhead_gate-before
+start=2027-01-01T16:46:15+00:00
+governor=performance
+boost=0
+scaling_max_freq=3000000
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25);
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+binary_sha256=36b0aeef597cdaf9126359fd8d3f562b5ffdd8d6aac039770fb04e7bdb63ab8e
+OMP_NUM_THREADS=UNSET
+OPENBLAS_NUM_THREADS=UNSET
+MKL_NUM_THREADS=UNSET
+BLIS_NUM_THREADS=UNSET
+RAYON_NUM_THREADS=UNSET
+NUMEXPR_NUM_THREADS=UNSET
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+end=2027-01-01T16:46:18+00:00
+rc=0
