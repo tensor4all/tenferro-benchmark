@@ -1,0 +1,40 @@
+revision=1ea475cd3ca248c08965080c89bb9b59553df6fe
+binary_sha256=d1aacd7fc3ccbf71d29722de1f9553f2064dc112abbec789cdf0d6090092ebd8
+example_sha256=cb4a929901c24d8599d502bf90d43ddf90ab0ee80bead42be1ee3c6b04b03218
+job=10825
+host=EVO-X2
+nproc=16
+start=2027-01-01T10:53:33+00:00
+
+### Map path counts (`ops_cpu_overhead_gate` shapes + controls)
+
+| Op | Shape | Role | Calls | Direct flat-slice hits | `strided_kernel` hits |
+|---|---|---|---:|---:|---:|
+| `neg` | `n=4` | measured (direct) | 60200 | 60200 (100.0%) | 0 (0.0%) |
+| `neg` | `n=64` | measured (direct) | 9200 | 9200 (100.0%) | 0 (0.0%) |
+| `neg` | `n=1024` | measured (direct) | 3200 | 3200 (100.0%) | 0 (0.0%) |
+| `neg` | `n=16384` | control (> DIRECT_LIMIT) | 1240 | 0 (0.0%) | 1240 (100.0%) |
+| `neg` | `n=262144` | control (> DIRECT_LIMIT) | 310 | 0 (0.0%) | 310 (100.0%) |
+| `neg` | `n=64 (stride=2)` | control (strided) | 200 | 0 (0.0%) | 200 (100.0%) |
+| `add` | `n=4` | measured (direct) | 60200 | 60200 (100.0%) | 0 (0.0%) |
+| `add` | `n=64` | measured (direct) | 9200 | 9200 (100.0%) | 0 (0.0%) |
+| `add` | `n=1024` | measured (direct) | 3100 | 3100 (100.0%) | 0 (0.0%) |
+| `add` | `n=16384` | control (> DIRECT_LIMIT) | 1240 | 0 (0.0%) | 1240 (100.0%) |
+| `add` | `n=262144` | control (> DIRECT_LIMIT) | 310 | 0 (0.0%) | 310 (100.0%) |
+| `add` | `n=64 (stride=2)` | control (strided) | 200 | 0 (0.0%) | 200 (100.0%) |
+| `add` | `64x1 + 1x16 -> 64x16` | control (broadcast) | 200 | 0 (0.0%) | 200 (100.0%) |
+
+### MatMul path and plan-cache counts (`contraction_cpu_overhead_gate` shapes + controls)
+
+| Shape | Role | Calls (warmup+meas) | Compact `MatMulKey` | General `ContractionKey` | Lent-plan hits (`plan_with_workspace`) | Locked `PlanCache` hits | `PlanCache` misses | Measured-window lent |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `2x2` | measured (compact) | 60200 | 60200 (100.0%) | 0 (0.0%) | 60198 (100.0%) | 1 (0.0%) | 1 | 60000/60000 |
+| `4x4` | measured (compact) | 30200 | 30200 (100.0%) | 0 (0.0%) | 30198 (100.0%) | 1 (0.0%) | 1 | 30000/30000 |
+| `8x8` | measured (compact) | 15200 | 15200 (100.0%) | 0 (0.0%) | 15198 (100.0%) | 1 (0.0%) | 1 | 15000/15000 |
+| `16x16` | measured (compact) | 6200 | 6200 (100.0%) | 0 (0.0%) | 6198 (100.0%) | 1 (0.0%) | 1 | 6000/6000 |
+| `alt_2x2_3x2` | measured (compact, alternating) | 60400 | 60400 (100.0%) | 0 (0.0%) | 0 (0.0%) | 60398 (100.0%) | 2 | 0/60000 |
+| `4x4_transposed_lhs` | control (general: transposed) | 1200 | 0 (0.0%) | 1200 (100.0%) | 1198 (99.8%) | 1 (0.1%) | 1 | 1000/1000 |
+| `4x4_padded_lhs` | control (general: padded) | 1200 | 0 (0.0%) | 1200 (100.0%) | 1198 (99.8%) | 1 (0.1%) | 1 | 1000/1000 |
+| `4x4x1_batch_axis` | control (general: size-1 batch) | 1200 | 0 (0.0%) | 1200 (100.0%) | 1198 (99.8%) | 1 (0.1%) | 1 | 1000/1000 |
+
+end=2027-01-01T10:53:33+00:00
