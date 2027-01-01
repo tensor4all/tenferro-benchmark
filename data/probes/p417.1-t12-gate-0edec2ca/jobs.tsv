@@ -1,0 +1,5 @@
+kind	cell	job_id	dependency	time_limit	state	exit	nice	runtime
+build-before-reused-p403.4		10655	-	00:30:00	COMPLETED	0:0	13000	00:02:51
+build-after		10711	-	00:30:00	COMPLETED	0:0	13000	00:02:44
+cell	fft-10launches	10712	afterok:10711	00:10:00	COMPLETED	0:0	11000	00:01:05
+cell	linalg-10launches	10713	afterok:10711,afterany:10712	00:15:00	COMPLETED	0:0	11500	00:01:19

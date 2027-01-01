@@ -1,0 +1,7 @@
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+svd n=2	10	1583.8	1534.5	1603.6	69.1	1337.8	1315.6	1347.0	31.4	243.9	216.0	256.6	40.6	2.0	1.0	3.1	2.1
+svd n=8	10	6156.6	6042.9	6221.6	178.7	5900.4	5806.3	5947.8	141.5	252.7	227.9	291.4	63.5	6.7	4.3	9.1	4.8
+svd n=32	10	50205.8	49937.4	50486.7	549.3	49959.4	49764.4	50172.7	408.3	247.2	162.8	421.5	258.7	180.2	110.8	205.7	94.9
+cholesky n=2	10	301.2	285.2	306.8	21.6	232.3	229.6	246.3	16.7	69.4	40.6	77.1	36.5	0.5	0.3	0.9	0.6
+cholesky n=8	10	482.2	471.3	502.0	30.7	416.4	404.4	436.4	32.0	67.0	37.0	81.1	44.1	1.0	0.6	11.5	10.9
+cholesky n=32	10	1986.9	1960.9	2017.1	56.2	2077.8	2050.2	2090.5	40.3	-93.5	-128.0	-35.1	92.9	5.5	3.6	11.0	7.4
