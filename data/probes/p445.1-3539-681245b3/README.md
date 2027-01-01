@@ -104,9 +104,12 @@ report-only.
 - **Rule:** no path more than 3 % slower (AFTER/BEFORE) for the merge; a cell
   over 1 % is repeated with more rounds; a cell over 3 % stays a FAIL.
 - **Outcome:** 0 cells over 3 %; 1 cell over 1 % and under 3 % — Reshape
-  `reshape` n=262144, 1T +1.58 %, 4T +1.18 % (flagged for a repeat with more
-  rounds; no repeat was run in p445.1, jobs 10877–10880 only). All other cells are
-  under 1 %.
+  `reshape` n=262144, 1T +1.58 %, 4T +1.18 % (flagged for the follow-up repeat;
+  see `repeat/README.md`). All other cells are under 1 %.
+- **Follow-up repeat (jobs 10894/10896, 15 ABBA rounds):** Reshape `reshape`
+  n=262144 is 1T +1.50 % (50926.40 -> 51690.90 ns) and 4T -4.00 %
+  (55493.30 -> 53275.80 ns); still no cell over 3 %, and no new cell over 1 %.
+  Both jobs COMPLETED exit `0:0` (wall 00:17:25 / 00:17:27).
 
 ## Path-count verification note (PR body)
 
@@ -123,9 +126,9 @@ records the per-shape call counts.
 
 ## Summary
 
-- Worst cell ratio (AFTER/BEFORE ours): Reshape `reshape` n=262144 at t1: 1.58 %.
-- Cells over 3 %: 0 (0 rows). Cells 1–3 %: 1 (2 rows: Reshape reshape n=262144 t1 1.58%, Reshape reshape n=262144 t4 1.18%).
-- Gate rows: 5 rows × 2 arms × 2 thread jobs × 6 launches = 120/120 FAIL (0 PASS, 0 INVALID); all FAIL both BEFORE and AFTER.
+- Worst cell ratio (AFTER/BEFORE ours): Reshape `reshape` n=262144 at t1: 1.58 % in the 6-launch cell jobs, 1.50 % in the 15-round repeat.
+- Cells over 3 %: 0 (0 rows). Cells 1–3 %: 1 (Reshape reshape n=262144: t1 1.58 % cell / 1.50 % repeat; t4 1.18 % cell, -4.00 % repeat).
+- Gate rows: 5 rows × 2 arms × 2 thread jobs × 6 launches = 120/120 FAIL (0 PASS, 0 INVALID); all FAIL both BEFORE and AFTER. The repeat repeats this with 30 launches per arm per thread (0 PASS / 30 FAIL / 0 INVALID on every gate row).
 
 ## Harvest and tables
 
