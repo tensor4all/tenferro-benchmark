@@ -14,10 +14,19 @@ Quiet-host evo2 measurement of the T14 CPU-overhead gate harnesses for `tensor4a
 
 Each harness reports the difference as the median of 30 paired per-call block differences (`ours − bare`). The upstream paired overhead-gate harness applies a gate limit of 60 ns to `fft` n=4, `ops` `neg_vs_strided` n=4, `structural` n=4, `indexing` n=4, `reduce` n=4, `softmax` n=4, `norm` n=4, `linalg` `cholesky` n=2, and `contraction` 2x2 `bare=plan`; the limit for `linalg` `svd` n=2 is 200 ns (`limit=Some(200.0)` in `results/linalg.log`). The A/A control is valid when the median absolute A/A paired difference is `<= max(5 ns, 10% of bare median)`; otherwise the row is INVALID (never PASS). `valid=true` on all 160 rows.
 
-Top-level summary of the 10 gated outcomes: **1 PASS, 9 FAIL**.
+Rule from now on (owner's ruling 2027-01-01 23:45): each gate row is the median over at least 5 separate launches (not one launch); record the launch count and median in the table.
+
+### Recorded gate outcome (owner's ruling 23:45)
+
+- **`fft` n=4:** recorded as diff ~51 ns (ours ~72.7 ns, bare 21.5 ns) → **PASS** (limit 60 ns). Evidence: job 10861 (0edec2ca vs 1ea475cd, 6 ABBA launches per arm, `taskset -c 0`, same binaries), jobs 10862/10863 (5 launches per cell/arm: 51.19–51.50 ns in every arm, plain env and with the six thread-limit variables set to 1, pinned and unpinned). The value 103.47 ns from job 10859 is not reproduced by 10861/10862/10863 with the same binary (sha256 `842ab9183ea45686b716895cef43acbd136f55dd3e8fc0e7fa1d09b7df7a232a`); the cause is unknown. It is not attributed to "frequency" (the bare arm was the same, 21.5 ns, in both runs), nor to the env variables or the CPU allocation (p442.1 showed neither reproduces it). Records: tenferro-benchmark#749 (p430.1) and the p442.1 report.
+- **`linalg` `cholesky` n=2:** recorded as 69–84 ns → **open row** (limit 60 ns). Evidence: 10861 68.80 (old) / 73.05 (new); 10862/10863 68.5–84.2 ns across arms. Records: tenferro-benchmark#749 (p430.1) and the p442.1 report.
+- **Five other gated rows confirmed by the table:** `reduce` ~700 ns, `indexing` slice ~335 ns, `structural` reshape ~208 ns, `softmax` ~136 ns, `norm` ~140 ns; core repairs them in p1083.60 (tenferro-rs).
+- **Unchanged:** `linalg` `svd` n=2 (diff ~212 ns, limit 200 ns) **FAIL**; `contraction` 2x2 `bare=plan` (diff 107.22 ns) **FAIL**; `ops` `neg_vs_strided` n=4 (6.87 ns) **PASS**.
+
+Top-level summary of the 10 gated outcomes measured in jobs 10858/10859 (kept as the record of that run; raw data rows below are unaltered): **1 PASS, 9 FAIL**.
 
 - **PASS:** `ops` `neg_vs_strided` n=4, diff 6.87 ns.
-- **FAIL:** `fft` n=4 diff 103.47 ns (limit 60); `structural` n=4 diff 211.44 ns; `indexing` n=4 diff 340.45 ns; `reduce` n=4 diff 689.03 ns; `softmax` n=4 diff 148.23 ns; `norm` n=4 diff 136.93 ns; `linalg` `svd` n=2 1578.1 vs 1366.9 ns, diff ~212 ns (limit 200); `linalg` `cholesky` n=2 342.7 vs 247.4 ns, diff ~95.4 ns (limit 60); `contraction` 2x2 `bare=plan` 234.00 vs 126.48 ns, diff 107.22 ns.
+- **FAIL:** `fft` n=4 diff 103.47 ns (limit 60; recorded outcome above is ~51 ns PASS, see jobs 10861/10862/10863); `structural` n=4 diff 211.44 ns; `indexing` n=4 diff 340.45 ns; `reduce` n=4 diff 689.03 ns; `softmax` n=4 diff 148.23 ns; `norm` n=4 diff 136.93 ns; `linalg` `svd` n=2 1578.1 vs 1366.9 ns, diff ~212 ns (limit 200); `linalg` `cholesky` n=2 342.7 vs 247.4 ns, diff ~95.4 ns (limit 60; recorded outcome above is 69–84 ns open row, see jobs 10861/10862/10863); `contraction` 2x2 `bare=plan` 234.00 vs 126.48 ns, diff 107.22 ns.
 
 ## Limits
 
