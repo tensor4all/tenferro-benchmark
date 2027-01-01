@@ -1,0 +1,4 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+fatal: not a git repository (or any of the parent directories): .git
+ERROR: after tree not at 681245b31c50cc5761f05fabbcbd94d9e6035ff0
