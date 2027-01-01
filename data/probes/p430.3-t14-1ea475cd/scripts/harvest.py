@@ -49,9 +49,9 @@ def table_for(suite, lines):
         header = ["length", "ours_ns", "bare_ns", "diff_ns", "constant_ns",
                   "constant_diff_ns", "gate"]
         for line in lines:
-            f = fields_of(line[len("SUMMARY "):])
             if not line.startswith("SUMMARY "):
                 continue
+            f = fields_of(line[len("SUMMARY "):])
             rows.append([f.get("length", ""), f.get("ours_median_ns", ""),
                          f.get("bare_median_ns", ""), f.get("diff_median_ns", ""),
                          f.get("constant_median_ns", ""),
@@ -108,7 +108,8 @@ def table_for(suite, lines):
                              f.get("bare_median_ns", ""), f.get("diff_median_ns", ""),
                              f.get("gate", "")])
             else:
-                ident = rest.split(" reps=")[0]
+                ident = re.sub(r"\s+(?:dtype|threads|baseline)=\S+", "",
+                               rest.split(" reps=")[0])
                 rows.append([ident, f.get("dtype", ""), f.get("threads", "-"),
                              f.get("baseline", "-"), f.get("reps", ""),
                              f.get("ours_median_ns", ""), f.get("bare_median_ns", ""),

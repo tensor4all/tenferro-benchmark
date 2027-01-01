@@ -8,8 +8,11 @@
 #SBATCH --output=run-1t.log
 
 set -euo pipefail
-cd "$SLURM_SUBMIT_DIR"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
+SCRIPT_DIR="scripts"
+if [ ! -f "$SCRIPT_DIR/record_meta.py" ]; then
+  SCRIPT_DIR="."
+fi
 # shellcheck source=benchmark_host_idle.sh
 source "$SCRIPT_DIR/benchmark_host_idle.sh"
 mkdir -p results results/meta
