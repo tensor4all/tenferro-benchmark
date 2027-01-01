@@ -233,8 +233,12 @@ def write_table_md(
     path: Path,
 ) -> None:
     out: list[str] = []
-    out.append("# p428.1 keyaki first-touch — Full Harvested Tables\n")
-    out.append("Generated from `results/tenferro_rows.tsv` (1,650 rows) and `results/gemm71_rows.tsv` (306 rows) by `scripts/harvest.py`.\n")
+    out.append("# p428.1 / p428.2 keyaki first-touch — Full Harvested Tables\n")
+    out.append(
+        f"Generated from `results/tenferro_rows.tsv` + `results/tenferro_rows_job3.tsv` "
+        f"({len(tf_rows):,} rows) and `results/gemm71_rows.tsv` + `results/gemm71_rows_job3.tsv` "
+        f"({len(g71_rows):,} rows) by `scripts/harvest.py`.\n"
+    )
 
     out.append("## Built Binaries & Lockfiles\n")
     out.append("| build_label | bin_sha256 | lock_sha256 | git_head | gemm_head |")
@@ -278,8 +282,12 @@ def write_table_md(
 
 
 def main() -> None:
-    tf_rows = load_tsv(RES / "tenferro_rows.tsv")
-    g71_rows = load_tsv(RES / "gemm71_rows.tsv")
+    tf_rows = load_tsv(RES / "tenferro_rows.tsv") + load_tsv(
+        RES / "tenferro_rows_job3.tsv"
+    )
+    g71_rows = load_tsv(RES / "gemm71_rows.tsv") + load_tsv(
+        RES / "gemm71_rows_job3.tsv"
+    )
     bin_rows = load_tsv(RES / "binaries_sha256.tsv")
     summary = build_summary_rows(tf_rows, g71_rows)
     write_table_tsv(summary, PROBE_DIR / "table.tsv")

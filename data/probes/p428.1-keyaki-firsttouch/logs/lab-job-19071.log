@@ -1,0 +1,18 @@
+job 19071 on keyaki, 2027-01-01T19:21:46+09:00, CPUs 0-59
+boost 0, governor performance, huge pages always [madvise] never, load 0.26 0.06 0.18
+[2027-01-01T10:21:46Z] Verified prebuilt gemm71: sha=d8f64949b1b903a17cfe1ba3c2a182193be02553dc4b26b2964668090f2acd54
+[2027-01-01T10:21:46Z] Verified prebuilt main_base: sha=49446025653419d37158fd96d1e049ce156a3527e161f4ea0f42a6e73b7349e8
+[2027-01-01T10:21:46Z] Verified prebuilt main_proto: sha=15d0518517135855313ab082aee1416fb2390c5e04a82ba3e97b093592b24661
+[2027-01-01T10:21:46Z] Verified prebuilt main_proto_71: sha=501d1a75e1af54e0fc62eb5dc13f0f591d4ee4a697dfcf81abffa32979480fd6
+[2027-01-01T10:21:46Z] Verified prebuilt oneroute_proto: sha=4e26bc62b178c9e89c255b0021f5f448e2fa8bf52624a80d756de06f7e73e5a7
+[2027-01-01T10:21:46Z] Verified prebuilt oneroute_proto_71: sha=936b97546ddc86a56d7e2a9abaff1d3cd891a0d52fab7821f94c645c056cc92f
+[2027-01-01T10:21:46Z] === JOB 3 / STAGE 1: gemm71_touched 1T 500x2000x250000 (3 rounds x 3 arms) ===
+[2027-01-01T10:25:11Z] Stage 1 done (+3.4 min)
+[2027-01-01T10:25:11Z] === JOB 3 / STAGE 2: hero_3517_main 1T Round 2 missing 5 rows ===
+[2027-01-01T10:25:11Z] Stage 2 hero_3517_main 1T round=2 fwd arm=main_touched_first
+[2027-01-01T10:25:34Z] Stage 2 hero_3517_main 1T round=2 fwd arm=main_touched_output
+[2027-01-01T10:25:56Z] Stage 2 hero_3517_main 1T round=2 fwd arm=main_71_first
+[2027-01-01T10:26:19Z] Stage 2 hero_3517_main 1T round=2 fwd arm=main_71_all
+[2027-01-01T10:26:41Z] Stage 2 hero_3517_main 1T round=2 fwd arm=main_both_first
+[2027-01-01T10:27:03Z] === JOB 3 COMPLETE (+5.3 min) ===
+end 2027-01-01T19:27:03+09:00, status 0
