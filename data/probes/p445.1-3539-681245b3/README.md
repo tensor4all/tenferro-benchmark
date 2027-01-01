@@ -9,7 +9,10 @@ dispatch overhead), requested by the owner's merge condition.
   expanded gate harness examples are overlaid from `681245b3` (identical to
   `a0ddf738609b832a1e0f0ad58bfdaf7691fd14e0`, the harness revision of the PR
   body's local table), because the base tree still has the pre-expansion
-  harnesses without the 16384/262144/strided/masked cells.
+  harnesses without the 16384/262144/strided/masked cells. The before/after
+  trees are `git archive <rev>` extractions (BEFORE with the five example files
+  overlaid); each job verifies a SHA-256 manifest of its tree plus the five
+  example hashes.
 - **AFTER (pr_head):** `681245b31c50cc5761f05fabbcbd94d9e6035ff0` — PR head.
 - **Harness:** `crates/tenferro-ops/examples/{reduce,indexing,structural,softmax,norm}_cpu_overhead_gate.rs`
   at AFTER (the same five files as the PR body's local table). Each binary is
@@ -45,5 +48,9 @@ dispatch overhead), requested by the owner's merge condition.
   `BENCHMARK_IDLE_MAX_BUSY=0.05`) before every launch. Every launch records
   host, nproc, Cpus_allowed_list, thread-limit env SET/UNSET, exact command,
   binary sha256 and Slurm job id; every row records MHz median/p5/p95.
-- **Jobs:** pending submission (updated after `submit_evo2.sh`).
+- **Jobs:** build-before `10877` (30 min, nice 13000, 4 CPUs, `-j4`),
+  build-after `10878` (30 min, nice 13000, 4 CPUs, `-j4`); cell 1T `10879`
+  (`afterok:10877:10878`, 15 min, nice 11500, pin `taskset -c 0`); cell 4T
+  `10880` (`afterok:10877:10878,afterany:10879`, 15 min, nice 11500, pin
+  `taskset -c 0-3`). Work folder on evo2: `~/work/p445.1-3539-681245b3`.
 - **Harvest:** `python3 scripts/harvest.py .` from this probe directory.

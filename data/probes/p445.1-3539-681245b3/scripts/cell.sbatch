@@ -56,7 +56,8 @@ for pair in "before:$BEFORE_REV" "after:$AFTER_REV"; do
     rev="${pair#*:}"
     src="$D/$side"
     [[ -d "$src" ]] || { echo "ERROR: missing $src" >&2; exit 2; }
-    [[ "$(git -C "$src" rev-parse HEAD)" == "$rev" ]] || { echo "ERROR: $side tree not at $rev" >&2; exit 2; }
+    [[ "$(cat "$D/$side.rev")" == "$rev" ]] || { echo "ERROR: $side rev file mismatch" >&2; exit 2; }
+    (cd "$src" && sha256sum --quiet -c "$D/$side.manifest") || { echo "ERROR: $side tree manifest mismatch" >&2; exit 2; }
     for s in $SUITES; do
         rel="crates/tenferro-ops/examples/${s}_cpu_overhead_gate.rs"
         want="$(example_sha "$s")"

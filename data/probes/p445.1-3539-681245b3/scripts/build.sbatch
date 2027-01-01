@@ -53,20 +53,14 @@ verify_evo2_power_state
 
 src="$D/$SIDE"
 [[ -d "$src" ]] || { echo "ERROR: missing $src" >&2; exit 2; }
-[[ "$(git -C "$src" rev-parse HEAD)" == "$REV" ]] || { echo "ERROR: $SIDE tree not at $REV" >&2; exit 2; }
+[[ "$(cat "$D/$SIDE.rev")" == "$REV" ]] || { echo "ERROR: $SIDE rev file mismatch" >&2; exit 2; }
+(cd "$src" && sha256sum --quiet -c "$D/$SIDE.manifest") || { echo "ERROR: $SIDE tree manifest mismatch" >&2; exit 2; }
 for s in $SUITES; do
     rel="crates/tenferro-ops/examples/${s}_cpu_overhead_gate.rs"
     want="$(example_sha "$s")"
     got="$(sha256sum "$src/$rel" | awk '{print $1}')"
     [[ "$got" == "$want" ]] || { echo "ERROR: $SIDE $s example sha $got != $want" >&2; exit 2; }
 done
-if [[ "$SIDE" == before ]]; then
-    changed="$(git -C "$src" status --porcelain | awk '{print $2}' | sort | tr '\n' ' ')"
-    expected="crates/tenferro-ops/examples/indexing_cpu_overhead_gate.rs crates/tenferro-ops/examples/norm_cpu_overhead_gate.rs crates/tenferro-ops/examples/reduce_cpu_overhead_gate.rs crates/tenferro-ops/examples/softmax_cpu_overhead_gate.rs crates/tenferro-ops/examples/structural_cpu_overhead_gate.rs "
-    [[ "$changed" == "$expected" ]] || { echo "ERROR: BEFORE tree has unexpected changes: $changed" >&2; exit 2; }
-else
-    [[ -z "$(git -C "$src" status --porcelain)" ]] || { echo "ERROR: AFTER tree is dirty" >&2; exit 2; }
-fi
 
 : "${SLURM_JOB_ID:?must run inside a Slurm job}"
 mkdir -p "$D/logs" "$D/results" "$D/bin"
@@ -116,13 +110,7 @@ for s in $SUITES; do
     fsync_file "$D/bin/${s}_cpu_overhead_gate-$SIDE.sha256"
 done
 
-if [[ "$SIDE" == before ]]; then
-    changed="$(git -C "$src" status --porcelain | awk '{print $2}' | sort | tr '\n' ' ')"
-    expected="crates/tenferro-ops/examples/indexing_cpu_overhead_gate.rs crates/tenferro-ops/examples/norm_cpu_overhead_gate.rs crates/tenferro-ops/examples/reduce_cpu_overhead_gate.rs crates/tenferro-ops/examples/softmax_cpu_overhead_gate.rs crates/tenferro-ops/examples/structural_cpu_overhead_gate.rs "
-    [[ "$changed" == "$expected" ]] || { echo "ERROR: BEFORE tree changed during build: $changed" >&2; exit 2; }
-else
-    [[ -z "$(git -C "$src" status --porcelain)" ]] || { echo "ERROR: AFTER tree dirty after build" >&2; exit 2; }
-fi
+(cd "$src" && sha256sum --quiet -c "$D/$SIDE.manifest") || { echo "ERROR: $SIDE tree changed during build" >&2; exit 2; }
 
 {
     echo "rustc=$(rustc -V | tr '\n' ';')"
