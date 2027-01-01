@@ -1,0 +1,150 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+job=10716 suite=ops host=EVO-X2 start=2027-01-01T02:43:41+00:00 launches_per_arm=10 out=~/work/p420.1-ops-overhead-gate/results/ops-launches-10716
+before_rev=1b426e72cb051c60ce54fc140260c2ec1cdd2e23 before_binary_sha256=302e97f3492d2d0b52af5b5d1fb9e719b6560b9cc54fa195f3ba0140c27f69a1
+after_rev=0edec2cab3abc6dd0b389f2231221c32a8b64c69 after_binary_sha256=0f4824a8c643534e7efbfad0d6a9791b4b176b46bc5a4fae2c508d3cb48ac898 example_sha256=1ea3d9a5bfee57e0ab278d77d44a7d7c3db6ca966d8ebba0308951a72a61e7e3
+alloc_cpus=0-15 measured_cpu=0 observer_cpu=8
+governor=performance boost=0 scaling_max_freq=3000000
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.034 rows=3
+ROW suite=ops row='neg n=4' ours=237.74 bare=64.39 diff=172.96 aa=0.03 limit=60 valid=true gate=FAIL mhz=2969.8 min=2967.8 samples=25
+ROW suite=ops row='neg n=64' ours=266.89 bare=74.20 diff=192.76 aa=0.07 limit= valid=true gate=REPORT mhz=2969.6 min=2968.9 samples=4
+ROW suite=ops row='neg n=1024' ours=706.95 bare=174.50 diff=532.05 aa=1.00 limit= valid=true gate=REPORT mhz=2969.4 min=2969.4 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.034 rows=3
+ROW suite=ops row='neg n=4' ours=250.49 bare=62.19 diff=188.06 aa=0.06 limit=60 valid=true gate=FAIL mhz=2964.6 min=2961.6 samples=25
+ROW suite=ops row='neg n=64' ours=278.39 bare=73.36 diff=205.02 aa=0.07 limit= valid=true gate=REPORT mhz=2966.2 min=2963.8 samples=4
+ROW suite=ops row='neg n=1024' ours=718.50 bare=154.50 diff=564.00 aa=1.00 limit= valid=true gate=REPORT mhz=2961.4 min=2961.4 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.034 rows=3
+ROW suite=ops row='neg n=4' ours=233.62 bare=64.21 diff=169.33 aa=0.06 limit=60 valid=true gate=FAIL mhz=2966.6 min=2960.6 samples=24
+ROW suite=ops row='neg n=64' ours=261.63 bare=72.53 diff=189.10 aa=0.07 limit= valid=true gate=REPORT mhz=2964.2 min=2960.9 samples=4
+ROW suite=ops row='neg n=1024' ours=705.45 bare=157.00 diff=548.45 aa=1.55 limit= valid=true gate=REPORT mhz=2960.8 min=2960.8 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.036 rows=3
+ROW suite=ops row='neg n=4' ours=252.53 bare=63.81 diff=189.36 aa=1.42 limit=60 valid=true gate=FAIL mhz=2975.5 min=2965.3 samples=25
+ROW suite=ops row='neg n=64' ours=277.59 bare=72.57 diff=205.16 aa=0.07 limit= valid=true gate=REPORT mhz=2973.0 min=2970.2 samples=4
+ROW suite=ops row='neg n=1024' ours=721.45 bare=154.50 diff=566.50 aa=1.00 limit= valid=true gate=REPORT mhz=2975.0 min=2975.0 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.033 rows=3
+ROW suite=ops row='neg n=4' ours=237.04 bare=64.12 diff=172.53 aa=0.06 limit=60 valid=true gate=FAIL mhz=2982.3 min=2972.1 samples=24
+ROW suite=ops row='neg n=64' ours=266.06 bare=73.96 diff=192.13 aa=0.10 limit= valid=true gate=REPORT mhz=2979.1 min=2971.5 samples=4
+ROW suite=ops row='neg n=1024' ours=710.50 bare=155.45 diff=555.00 aa=1.00 limit= valid=true gate=REPORT mhz=2982.0 min=2961.7 samples=31
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.035 rows=3
+ROW suite=ops row='neg n=4' ours=251.90 bare=63.77 diff=188.86 aa=0.15 limit=60 valid=true gate=FAIL mhz=2981.0 min=2979.3 samples=25
+ROW suite=ops row='neg n=64' ours=276.09 bare=72.63 diff=203.43 aa=0.06 limit= valid=true gate=REPORT mhz=2979.8 min=2978.8 samples=4
+ROW suite=ops row='neg n=1024' ours=712.45 bare=154.00 diff=557.50 aa=1.50 limit= valid=true gate=REPORT mhz=2981.5 min=2981.5 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.033 rows=3
+ROW suite=ops row='neg n=4' ours=241.55 bare=64.07 diff=177.46 aa=0.02 limit=60 valid=true gate=FAIL mhz=2984.2 min=2981.4 samples=24
+ROW suite=ops row='neg n=64' ours=268.42 bare=73.86 diff=194.59 aa=0.10 limit= valid=true gate=REPORT mhz=2984.5 min=2984.0 samples=4
+ROW suite=ops row='neg n=1024' ours=713.50 bare=156.00 diff=557.50 aa=1.50 limit= valid=true gate=REPORT mhz=2984.3 min=2000.0 samples=31
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.033 rows=3
+ROW suite=ops row='neg n=4' ours=232.99 bare=65.41 diff=168.11 aa=0.03 limit=60 valid=true gate=FAIL mhz=2983.1 min=2980.8 samples=24
+ROW suite=ops row='neg n=64' ours=262.59 bare=72.33 diff=190.42 aa=0.10 limit= valid=true gate=REPORT mhz=2982.3 min=2982.1 samples=4
+ROW suite=ops row='neg n=1024' ours=708.45 bare=155.00 diff=553.00 aa=1.00 limit= valid=true gate=REPORT mhz=2983.0 min=2000.0 samples=31
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.036 rows=3
+ROW suite=ops row='neg n=4' ours=260.82 bare=63.69 diff=197.31 aa=1.32 limit=60 valid=true gate=FAIL mhz=2984.6 min=2982.6 samples=25
+ROW suite=ops row='neg n=64' ours=287.72 bare=72.43 diff=215.19 aa=0.06 limit= valid=true gate=REPORT mhz=2983.7 min=2982.6 samples=4
+ROW suite=ops row='neg n=1024' ours=716.45 bare=154.00 diff=562.45 aa=1.05 limit= valid=true gate=REPORT mhz=2984.3 min=2000.0 samples=32
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.033 rows=3
+ROW suite=ops row='neg n=4' ours=234.57 bare=63.75 diff=170.78 aa=0.02 limit=60 valid=true gate=FAIL mhz=2982.4 min=2980.4 samples=24
+ROW suite=ops row='neg n=64' ours=261.43 bare=73.77 diff=187.53 aa=0.06 limit= valid=true gate=REPORT mhz=2981.7 min=2980.9 samples=4
+ROW suite=ops row='neg n=1024' ours=696.50 bare=154.50 diff=542.00 aa=1.00 limit= valid=true gate=REPORT mhz=2980.5 min=2980.5 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.035 rows=3
+ROW suite=ops row='neg n=4' ours=250.68 bare=62.05 diff=188.72 aa=1.76 limit=60 valid=true gate=FAIL mhz=2982.4 min=2980.4 samples=25
+ROW suite=ops row='neg n=64' ours=279.89 bare=72.56 diff=207.26 aa=0.07 limit= valid=true gate=REPORT mhz=2981.6 min=2981.0 samples=4
+ROW suite=ops row='neg n=1024' ours=734.95 bare=154.50 diff=580.00 aa=1.00 limit= valid=true gate=REPORT mhz=2980.6 min=2980.6 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.036 rows=3
+ROW suite=ops row='neg n=4' ours=252.07 bare=63.72 diff=188.95 aa=1.91 limit=60 valid=true gate=FAIL mhz=2983.6 min=2982.1 samples=25
+ROW suite=ops row='neg n=64' ours=280.79 bare=72.60 diff=208.16 aa=0.07 limit= valid=true gate=REPORT mhz=2983.1 min=2981.6 samples=5
+ROW suite=ops row='neg n=1024' ours=712.50 bare=170.95 diff=542.50 aa=1.00 limit= valid=true gate=REPORT mhz=2982.9 min=2982.9 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.035 rows=3
+ROW suite=ops row='neg n=4' ours=237.15 bare=65.46 diff=172.29 aa=0.02 limit=60 valid=true gate=FAIL mhz=2981.0 min=2980.2 samples=24
+ROW suite=ops row='neg n=64' ours=266.13 bare=74.20 diff=191.93 aa=0.07 limit= valid=true gate=REPORT mhz=2982.1 min=2981.0 samples=5
+ROW suite=ops row='neg n=1024' ours=717.00 bare=161.45 diff=556.45 aa=1.50 limit= valid=true gate=REPORT mhz=2981.7 min=2981.7 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.035 rows=3
+ROW suite=ops row='neg n=4' ours=236.78 bare=63.76 diff=172.97 aa=0.02 limit=60 valid=true gate=FAIL mhz=2983.3 min=2981.8 samples=24
+ROW suite=ops row='neg n=64' ours=265.19 bare=72.00 diff=193.10 aa=0.07 limit= valid=true gate=REPORT mhz=2981.9 min=2981.6 samples=4
+ROW suite=ops row='neg n=1024' ours=707.50 bare=171.00 diff=536.50 aa=1.00 limit= valid=true gate=REPORT mhz=2983.1 min=2979.7 samples=31
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.036 rows=3
+ROW suite=ops row='neg n=4' ours=260.05 bare=63.57 diff=197.37 aa=1.69 limit=60 valid=true gate=FAIL mhz=2981.3 min=2978.7 samples=25
+ROW suite=ops row='neg n=64' ours=287.42 bare=73.80 diff=213.69 aa=0.06 limit= valid=true gate=REPORT mhz=2979.5 min=2979.2 samples=5
+ROW suite=ops row='neg n=1024' ours=724.00 bare=156.00 diff=567.95 aa=1.50 limit= valid=true gate=REPORT mhz=2980.6 min=2980.6 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.035 rows=3
+ROW suite=ops row='neg n=4' ours=238.35 bare=64.10 diff=174.30 aa=0.04 limit=60 valid=true gate=FAIL mhz=2982.7 min=2980.7 samples=25
+ROW suite=ops row='neg n=64' ours=264.43 bare=72.80 diff=191.66 aa=0.07 limit= valid=true gate=REPORT mhz=2982.9 min=2982.4 samples=4
+ROW suite=ops row='neg n=1024' ours=700.00 bare=155.50 diff=544.50 aa=1.05 limit= valid=true gate=REPORT mhz=2983.2 min=2983.2 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.035 rows=3
+ROW suite=ops row='neg n=4' ours=251.14 bare=63.77 diff=188.08 aa=1.91 limit=60 valid=true gate=FAIL mhz=2983.1 min=2981.2 samples=25
+ROW suite=ops row='neg n=64' ours=281.39 bare=72.53 diff=208.76 aa=0.07 limit= valid=true gate=REPORT mhz=2981.5 min=2981.0 samples=4
+ROW suite=ops row='neg n=1024' ours=718.45 bare=155.50 diff=562.00 aa=1.50 limit= valid=true gate=REPORT mhz=2982.0 min=2982.0 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.036 rows=3
+ROW suite=ops row='neg n=4' ours=251.39 bare=68.81 diff=182.21 aa=0.03 limit=60 valid=true gate=FAIL mhz=2982.1 min=2980.9 samples=26
+ROW suite=ops row='neg n=64' ours=276.19 bare=81.66 diff=194.53 aa=0.07 limit= valid=true gate=REPORT mhz=2982.0 min=2981.8 samples=4
+ROW suite=ops row='neg n=1024' ours=705.95 bare=178.00 diff=528.50 aa=1.50 limit= valid=true gate=REPORT mhz=2982.0 min=2000.0 samples=33
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.035 rows=3
+ROW suite=ops row='neg n=4' ours=243.91 bare=61.78 diff=182.14 aa=0.02 limit=60 valid=true gate=FAIL mhz=2981.7 min=2980.4 samples=24
+ROW suite=ops row='neg n=64' ours=272.36 bare=73.77 diff=198.56 aa=0.06 limit= valid=true gate=REPORT mhz=2982.0 min=2981.3 samples=5
+ROW suite=ops row='neg n=1024' ours=720.95 bare=155.00 diff=566.00 aa=1.50 limit= valid=true gate=REPORT mhz=2982.4 min=2982.4 samples=1
+idle_gate: cpus=0 idle (attempt 1/3, window=3s, max_busy=0.05)
+run wall_s=0.034 rows=3
+ROW suite=ops row='neg n=4' ours=236.08 bare=64.10 diff=171.93 aa=0.02 limit=60 valid=true gate=FAIL mhz=2982.0 min=2981.3 samples=24
+ROW suite=ops row='neg n=64' ours=264.86 bare=73.80 diff=191.16 aa=0.04 limit= valid=true gate=REPORT mhz=2983.7 min=2983.4 samples=4
+ROW suite=ops row='neg n=1024' ours=729.00 bare=155.00 diff=573.95 aa=1.45 limit= valid=true gate=REPORT mhz=2983.1 min=2983.1 samples=1
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+neg n=4	10	242.7	233.6	260.8	27.2	63.9	61.8	65.5	3.7	179.8	169.3	197.4	28.0	0.1	0.0	1.9	1.9
+neg n=64	10	270.4	261.6	287.7	26.1	73.8	72.4	74.2	1.8	196.6	189.1	215.2	26.1	0.1	0.1	0.1	0.0
+neg n=1024	10	716.7	705.5	735.0	29.5	155.8	154.0	174.5	20.5	559.8	532.0	580.0	48.0	1.5	1.0	1.6	0.6
+
+launch	neg n=4	neg n=64	neg n=1024
+launch-1	172.96	192.76	532.05
+launch-2	169.33	189.10	548.45
+launch-3	172.53	192.13	555.00
+launch-4	177.46	194.59	557.50
+launch-5	197.31	215.19	562.45
+launch-6	188.72	207.26	580.00
+launch-7	172.29	191.93	556.45
+launch-8	197.37	213.69	567.95
+launch-9	188.08	208.76	562.00
+launch-10	182.14	198.56	566.00
+
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+neg n=4	10	244.4	233.0	252.5	19.5	63.8	62.2	68.8	6.6	178.3	168.1	189.4	21.2	0.0	0.0	1.9	1.9
+neg n=64	10	270.6	261.4	280.8	19.4	72.7	72.0	81.7	9.7	193.8	187.5	208.2	20.6	0.1	0.0	0.1	0.1
+neg n=1024	10	710.5	696.5	729.0	32.5	155.0	154.0	178.0	24.0	548.8	528.5	574.0	45.5	1.0	1.0	1.5	0.5
+
+launch	neg n=4	neg n=64	neg n=1024
+launch-1	188.06	205.02	564.00
+launch-2	189.36	205.16	566.50
+launch-3	188.86	203.43	557.50
+launch-4	168.11	190.42	553.00
+launch-5	170.78	187.53	542.00
+launch-6	188.95	208.16	542.50
+launch-7	172.97	193.10	536.50
+launch-8	174.30	191.66	544.50
+launch-9	182.21	194.53	528.50
+launch-10	171.93	191.16	573.95
+
+row	arm	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range
+neg n=4	before	10	242.7	233.6	260.8	27.2	63.9	61.8	65.5	3.7	179.8	169.3	197.4	28.0
+neg n=4	after	10	244.4	233.0	252.5	19.5	63.8	62.2	68.8	6.6	178.3	168.1	189.4	21.2
+neg n=64	before	10	270.4	261.6	287.7	26.1	73.8	72.4	74.2	1.8	196.6	189.1	215.2	26.1
+neg n=64	after	10	270.6	261.4	280.8	19.4	72.7	72.0	81.7	9.7	193.8	187.5	208.2	20.6
+neg n=1024	before	10	716.7	705.5	735.0	29.5	155.8	154.0	174.5	20.5	559.8	532.0	580.0	48.0
+neg n=1024	after	10	710.5	696.5	729.0	32.5	155.0	154.0	178.0	24.0	548.8	528.5	574.0	45.5
+

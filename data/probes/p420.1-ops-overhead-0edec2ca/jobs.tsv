@@ -1,0 +1,4 @@
+kind	cell	job_id	dependency	time_limit	state	exit	nice	runtime
+build	ops+contraction	10715	-	00:30:00	COMPLETED	0:0	13000	00:04:37
+launches	ops-10launches	10716	afterok:10715	00:10:00	COMPLETED	0:0	11000	00:01:04
+launches	contraction-10launches	10717	afterok:10715,afterany:10716	00:10:00	COMPLETED	0:0	11000	00:01:04

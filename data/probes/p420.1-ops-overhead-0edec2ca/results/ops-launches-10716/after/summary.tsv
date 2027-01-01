@@ -1,0 +1,4 @@
+row	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	ours_median_ns_range	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	bare_median_ns_range	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	diff_median_ns_range	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	aa_median_abs_ns_range
+neg n=4	10	244.4	233.0	252.5	19.5	63.8	62.2	68.8	6.6	178.3	168.1	189.4	21.2	0.0	0.0	1.9	1.9
+neg n=64	10	270.6	261.4	280.8	19.4	72.7	72.0	81.7	9.7	193.8	187.5	208.2	20.6	0.1	0.0	0.1	0.1
+neg n=1024	10	710.5	696.5	729.0	32.5	155.0	154.0	178.0	24.0	548.8	528.5	574.0	45.5	1.0	1.0	1.5	0.5
