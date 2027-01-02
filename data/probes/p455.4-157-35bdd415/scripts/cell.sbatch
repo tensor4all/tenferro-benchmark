@@ -9,6 +9,7 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 
 CELL=${1:?cell name required}
+JOB_ID="${SLURM_JOB_ID:-$$}"
 W="$PWD"
 REH=${TT157_REHEARSE:-0}
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -17,9 +18,12 @@ unset OPENBLAS_NUM_THREADS OMP_NUM_THREADS RAYON_NUM_THREADS MKL_NUM_THREADS \
     BLIS_NUM_THREADS FLA_NUM_THREADS
 
 mkdir -p cells logs
-OUT="cells/$CELL.tsv"
-LOG="logs/cell-$CELL.log"
-: > "$OUT"
+OUT="cells/${CELL}-job${JOB_ID}.tsv"
+LOG="logs/cell-${CELL}-job${JOB_ID}.log"
+if ! ( set -o noclobber; : > "$OUT" ) 2>/dev/null; then
+    echo "ERROR: refusing to overwrite existing output $OUT" >&2
+    exit 2
+fi
 
 if [[ "$REH" == "1" ]]; then
     W_FULL=4; W_SPLIT=8; W_WIDE=8; LAUNCH_QR=2; ROUNDS=1
@@ -27,7 +31,7 @@ else
     W_FULL=8; W_SPLIT=16; W_WIDE=16; LAUNCH_QR=25; ROUNDS=3
 fi
 
-echo "=== p455.4 cell=$CELL job=${SLURM_JOB_ID:-manual} rehearse=$REH host=$(hostname) nproc=$(nproc) rounds=$ROUNDS start=$(date -Is) ===" | tee -a "$LOG"
+echo "=== p455.4 cell=$CELL job=$JOB_ID rehearse=$REH host=$(hostname) nproc=$(nproc) rounds=$ROUNDS start=$(date -Is) ===" | tee -a "$LOG"
 taskset -pc $$ 2>&1 | tee -a "$LOG" || true
 
 if [[ "$REH" != "1" ]]; then
@@ -40,12 +44,12 @@ idle_gate() {
         return 0
     fi
     for attempt in 1 2 3; do
-        if python3 scripts/idle.py 3 0.05 > "logs/idle-$CELL-$label-$attempt.log" 2>&1; then
-            cat "logs/idle-$CELL-$label-$attempt.log" >> "$LOG"
+        if python3 scripts/idle.py 3 0.05 > "logs/idle-${CELL}-job${JOB_ID}-${label}-${attempt}.log" 2>&1; then
+            cat "logs/idle-${CELL}-job${JOB_ID}-${label}-${attempt}.log" >> "$LOG"
             return 0
         fi
         echo "idle gate failed label=$label attempt=$attempt/3" | tee -a "$LOG"
-        cat "logs/idle-$CELL-$label-$attempt.log" >> "$LOG"
+        cat "logs/idle-${CELL}-job${JOB_ID}-${label}-${attempt}.log" >> "$LOG"
     done
     echo "ERROR: idle gate failed for label=$label" | tee -a "$LOG"
     return 1

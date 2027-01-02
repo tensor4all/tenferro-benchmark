@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Concatenate cells/*.tsv into rows.tsv and build summary.tsv/summary.md/rounds.tsv.
+"""Concatenate all cells/*.tsv into rows.tsv and build summary.tsv/summary.md/rounds.tsv.
+
+Reads every per-job file (`cells/<cell>-job<id>.tsv`) and the older single-file
+layout (`cells/<cell>.tsv`) in sorted path order.
 
 - QR raw rows: pooled across ABBA runs, split by launch index (first = index 0,
   later = index >= 1) per (threads, gap, arm).
