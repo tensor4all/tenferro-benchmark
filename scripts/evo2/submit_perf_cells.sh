@@ -12,9 +12,13 @@
 #
 # Environment:
 #   BENCH_HOST        default for --host (short name in campaign_toolkit/hosts.yaml)
-#   EVO2_SSH          ssh route override for evo2 (set to empty for local; a
-#                     value that is not a bench host name or table alias needs
-#                     --host <name>)
+#   EVO2_SSH          ssh route override for evo2 (set to empty for local;
+#                     an unregistered alias resolves to evo2 and checks
+#                     EVO-X2; a value matching another table host's name or
+#                     alias selects that host; another host via an
+#                     unregistered alias needs --host <name> --ssh-route
+#                     <alias> or that host's ssh_route_env, e.g. EVO3_SSH
+#                     with --host evo3)
 #   EVO2_REPO_DIR     benchmark checkout on the cluster (default: this clone)
 #   EVO2_PERF_ROOT    campaign results root on the cluster
 #                     (default: <host work_root>/p147-3148)

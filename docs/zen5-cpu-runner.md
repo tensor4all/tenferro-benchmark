@@ -73,10 +73,14 @@ hostname, and work root) come from `campaign_toolkit/hosts.yaml` (default
 `submit_perf_cells.sh`). All four drivers resolve the default `evo2` host and
 use SSH by default; `--local` or `EVO2_SSH=""` (with no explicit `--ssh-route`)
 selects local execution, where the local hostname is still checked against the
-resolved host's expected hostname. An unregistered `--ssh-route` requires
-`--host <name>`, and an `EVO2_SSH` value that is not a bench host name or table
-alias also requires `--host <name>`. Weekly runs stay on `evo2` (the default
-job prefix `tenferro-evo2-` does not move with `--host`), and before/after comparisons
+resolved host's expected hostname. `EVO2_SSH` overrides `evo2`'s SSH route: an
+unregistered alias resolves to `evo2` (and checks `EVO-X2`), while a value
+matching another table host's name or alias selects that host. Targeting
+another host through an unregistered alias requires `--host <name>
+--ssh-route <alias>` (or that host's `ssh_route_env`, e.g. `EVO3_SSH` with
+`--host evo3`); an unregistered `--ssh-route` requires `--host <name>`. Weekly
+runs stay on `evo2` (the default job prefix `tenferro-evo2-` does not move
+with `--host`), and before/after comparisons
 (`scripts/detect_regressions.py` and `campaign-toolkit`'s `compare_runs`) refuse
 runs recorded on different hosts:
 

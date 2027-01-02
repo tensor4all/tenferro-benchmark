@@ -55,7 +55,7 @@
 #                                [--dry-run] [--force]
 #
 #   --host NAME     bench host short name from campaign_toolkit/hosts.yaml
-#                   (default: evo2 when remote; weekly job name stays evo2)
+#                   (default: evo2; weekly job name stays evo2)
 #   --ssh-route R   override the SSH route (takes precedence over --host and
 #                   EVO2_SSH)
 #   --local         run sbatch locally without SSH
@@ -80,10 +80,13 @@
 #                            --run-dir; set when submitting over SSH without a
 #                            shared filesystem)
 #   EVO2_JOB_PREFIX          Slurm job-name prefix (default: tenferro-evo2-)
-#   EVO2_SSH                 ssh route override for evo2 (default: remote over
-#                            the resolved host route; set to empty for local
-#                            execution; a value that is not a bench host name
-#                            or table alias requires --host <name>)
+#   EVO2_SSH                 ssh route override for evo2 (set to empty for
+#                            local execution; an unregistered alias resolves
+#                            to evo2 and checks EVO-X2; a value matching another
+#                            table host's name or alias selects that host;
+#                            another host via an unregistered alias needs
+#                            --host <name> --ssh-route <alias> or that host's
+#                            ssh_route_env, e.g. EVO3_SSH with --host evo3)
 #   EVO2_SSH_CONNECT_TIMEOUT ssh ConnectTimeout in seconds (default: 10)
 #   EVO2_SSH_OPTS            optional extra ssh flags (space-separated)
 #   EVO2_SBATCH              sbatch executable/command (default: sbatch)

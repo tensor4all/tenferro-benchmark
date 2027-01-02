@@ -33,10 +33,13 @@
 #   BENCH_WORK_ROOT          override the host table's work root for latency
 #                            run discovery and import
 #   EVO2_REPO_DIR            local checkout root to render into (default: this clone)
-#   EVO2_SSH                 ssh route override for evo2 (default: remote over
-#                            the resolved host route; set to empty for local
-#                            execution; a value that is not a bench host name
-#                            or table alias requires --host <name>)
+#   EVO2_SSH                 ssh route override for evo2 (set to empty for
+#                            local execution; an unregistered alias resolves
+#                            to evo2 and checks EVO-X2; a value matching another
+#                            table host's name or alias selects that host;
+#                            another host via an unregistered alias needs
+#                            --host <name> --ssh-route <alias> or that host's
+#                            ssh_route_env, e.g. EVO3_SSH with --host evo3)
 #   EVO2_SSH_CONNECT_TIMEOUT ssh ConnectTimeout in seconds (default: 10)
 #   EVO2_SSH_OPTS            optional extra ssh flags (space-separated)
 #   EVO2_REMOTE_RUN_DIR      remote run dir holding `cells/<cell>.runs` in

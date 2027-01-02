@@ -374,6 +374,44 @@ class SecondHostTableTest(unittest.TestCase):
         self.assertEqual(via_evo2_env_to_evo3["hostname"], "EVO-X3")
         self.assertEqual(via_evo2_env_to_evo3["work_root"], "$HOME/bench-work")
 
+    def test_evo2_ssh_unregistered_alias_resolves_to_evo2_and_checks_evo_x2(self):
+        env = {"HOME": "/h", "EVO2_SSH": "unknown_alias"}
+        # The driver passes EVO2_SSH as --ssh-route; an unregistered alias
+        # still resolves to evo2 because it is evo2's route override.
+        info = bench_host.resolve_host_config(
+            ssh_route="unknown_alias", hosts_file=self.hosts_file, env=env
+        )
+        self.assertEqual(info["name"], "evo2")
+        self.assertEqual(info["ssh_route"], "unknown_alias")
+        self.assertEqual(info["hostname"], "EVO-X2")
+        self.assertEqual(info["work_root"], "$HOME/work")
+        default_info = bench_host.resolve_host_config(hosts_file=self.hosts_file, env=env)
+        self.assertEqual(default_info["name"], "evo2")
+        self.assertEqual(default_info["ssh_route"], "unknown_alias")
+
+        run_dir = self.tmp / "run-unknown-alias"
+        bad = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--run-dir", str(run_dir), "--cells", "fft"],
+            env={**self.base_env, "EVO2_SSH": "unknown_alias", "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(bad.returncode, 2, bad.stdout + bad.stderr)
+        self.assertIn("hostname mismatch", bad.stderr)
+        self.assertIn("EVO-X2", bad.stderr)
+        self.assertFalse((self.tmp / "sbatch").exists())
+
+        ok = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--run-dir", str(run_dir), "--cells", "fft"],
+            env={**self.base_env, "EVO2_SSH": "unknown_alias", "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" unknown_alias command -v sbatch" in c for c in calls), calls)
+        self.assertTrue(any(" unknown_alias sbatch --parsable " in c for c in calls), calls)
+
     def test_submit_cells_second_host_uses_route_work_root_checks_hostname_and_keeps_weekly_job_name(self):
         run_dir = self.tmp / "run-evo3"
         # Wrong remote hostname is refused before sbatch runs.
@@ -535,6 +573,12 @@ class SecondHostTableTest(unittest.TestCase):
     def test_submit_and_wait_cells_default_to_table_host_and_local_modes(self):
         write_executable(self.bin / "squeue", FAKE_SQUEUE)
         write_executable(self.bin / "scontrol", FAKE_SCONTROL)
+        fake_python = self.bin / "fake-python"
+        write_executable(
+            fake_python,
+            "#!/usr/bin/env bash\nset -euo pipefail\nprintf '%s\\n' \"$@\" > \"$FAKE_PYTHON_LOG\"\n",
+        )
+        python_log = self.tmp / "python.argv"
         env = {**self.base_env, "FAKE_HOSTNAME": "EVO-X2"}
 
         # EVO2_SSH unset: resolve default evo2 from the table and use SSH.
@@ -559,7 +603,35 @@ class SecondHostTableTest(unittest.TestCase):
         calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
         self.assertTrue(any(" evo2 scontrol show job -o 20001" in c for c in calls), calls)
 
-        # EVO2_SSH="" selects local execution for both submit and wait.
+        # aggregate_cells.sh also defaults to the evo2 route in remote mode.
+        remote_repo = self.tmp / "remote-repo"
+        remote_run = remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000001"
+        remote_run.mkdir(parents=True)
+        (remote_run / "run.yaml").write_text("suite_id: cpu/fft\n", encoding="utf-8")
+        (run_dir / "cells").mkdir(exist_ok=True)
+        (run_dir / "cells/fft.runs").write_text(f"{remote_run}\n", encoding="utf-8")
+        dest_repo = self.tmp / "dest-repo"
+        dest_repo.mkdir()
+        agg_res = subprocess.run(
+            ["bash", str(AGGREGATE_CELLS), str(run_dir)],
+            env={**env, "EVO2_REPO_DIR": str(dest_repo),
+                 "EVO2_PYTHON": str(fake_python), "FAKE_PYTHON_LOG": str(python_log)},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(agg_res.returncode, 0, agg_res.stdout + agg_res.stderr)
+        fetched = dest_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000001/run.yaml"
+        self.assertTrue(fetched.is_file())
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo2 hostname" in c for c in calls), calls)
+        self.assertTrue(any(" evo2 cat " in c and "cells/fft.runs" in c for c in calls), calls)
+        self.assertTrue(any(" evo2 tar " in c for c in calls), calls)
+        self.assertEqual(
+            python_log.read_text(encoding="utf-8").splitlines()[0],
+            "scripts/publish_suite_runs.py",
+        )
+
+        # EVO2_SSH="" selects local execution for submit, wait and aggregate.
         (self.tmp / "ssh.calls").unlink()
         local_run = self.tmp / "run-local-host"
         local_res = subprocess.run(
@@ -579,6 +651,26 @@ class SecondHostTableTest(unittest.TestCase):
         )
         self.assertEqual(local_wait.returncode, 0, local_wait.stderr)
         self.assertFalse((self.tmp / "ssh.calls").exists())
+
+        local_repo = self.tmp / "local-repo"
+        local_result = local_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000002"
+        local_result.mkdir(parents=True)
+        (local_result / "run.yaml").write_text("suite_id: cpu/fft\n", encoding="utf-8")
+        (local_run / "cells").mkdir(exist_ok=True)
+        (local_run / "cells/fft.runs").write_text(f"{local_result}\n", encoding="utf-8")
+        local_agg = subprocess.run(
+            ["bash", str(AGGREGATE_CELLS), str(local_run)],
+            env={**env, "EVO2_SSH": "", "EVO2_REPO_DIR": str(local_repo),
+                 "EVO2_PYTHON": str(fake_python), "FAKE_PYTHON_LOG": str(python_log)},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(local_agg.returncode, 0, local_agg.stdout + local_agg.stderr)
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+        self.assertEqual(
+            python_log.read_text(encoding="utf-8").splitlines(),
+            ["scripts/publish_suite_runs.py", str(local_result.resolve())],
+        )
 
     def test_local_mode_refuses_hostname_mismatch(self):
         write_executable(self.bin / "squeue", FAKE_SQUEUE)
