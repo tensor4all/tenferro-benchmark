@@ -187,6 +187,14 @@ main() {
     local manifest="$run_dir/manifest.tsv"
     if (( ${#SSH_CMD[@]} > 0 )); then
         command -v ssh >/dev/null 2>&1 || die "ssh is not on PATH"
+        if [[ -n "$RESOLVED_HOST_NAME" ]]; then
+            local observed_hostname
+            if ! observed_hostname="$("${SSH_CMD[@]}" hostname </dev/null 2>&1)"; then
+                die "remote pre-flight failed on $RESOLVED_SSH_ROUTE (could not read hostname): $observed_hostname"
+            fi
+            evo2_check_remote_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+                || die "remote hostname check failed on $RESOLVED_SSH_ROUTE (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
+        fi
         if [[ -r "$manifest" ]]; then
             manifest_content="$(cat "$manifest")"
         else

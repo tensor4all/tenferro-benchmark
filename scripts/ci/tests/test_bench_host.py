@@ -396,9 +396,21 @@ class SecondHostTableTest(unittest.TestCase):
             "latency\t20001\tperf\t00:30:00\t15\n",
             encoding="utf-8",
         )
+        # wait_cells.sh refuses a wrong remote hostname before querying Slurm.
+        wait_bad = subprocess.run(
+            ["bash", str(WAIT_CELLS), "--host", "evo3", "--once", str(run_dir)],
+            env={**self.base_env, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(wait_bad.returncode, 2)
+        self.assertIn("hostname mismatch", wait_bad.stderr)
+        bad_calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertFalse(any(" evo3 squeue " in c or " evo3 scontrol " in c for c in bad_calls), bad_calls)
+
         wait_res = subprocess.run(
             ["bash", str(WAIT_CELLS), "--host", "evo3", "--once", str(run_dir)],
-            env=self.base_env,
+            env={**self.base_env, "FAKE_HOSTNAME": "EVO-X3"},
             capture_output=True,
             text=True,
         )
@@ -406,7 +418,8 @@ class SecondHostTableTest(unittest.TestCase):
         calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
         self.assertTrue(any(" evo3 scontrol show job -o 20001" in c for c in calls), calls)
 
-        # aggregate_cells.sh uses evo3's work_root ($HOME/bench-work) for latency runs.
+        # aggregate_cells.sh over SSH refuses a wrong remote hostname before reading or fetching.
+        (self.tmp / "ssh.calls").unlink()
         local_repo = self.tmp / "repo"
         local_repo.mkdir()
         fake_py = self.bin / "fake-py"
@@ -423,6 +436,29 @@ class SecondHostTableTest(unittest.TestCase):
             "EVO2_PYTHON": str(fake_py),
             "PY_LOG": str(py_log),
         }
+        agg_wrong_host = subprocess.run(
+            ["bash", str(AGGREGATE_CELLS), "--host", "evo3", str(run_dir)],
+            env={**agg_env, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(agg_wrong_host.returncode, 2)
+        self.assertIn("hostname mismatch", agg_wrong_host.stderr)
+        self.assertFalse(py_log.exists())
+        agg_bad_calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertFalse(any(" cat " in c or " tar " in c for c in agg_bad_calls), agg_bad_calls)
+
+        agg_ssh_ok = subprocess.run(
+            ["bash", str(AGGREGATE_CELLS), "--host", "evo3", str(run_dir)],
+            env={**agg_env, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(agg_ssh_ok.returncode, 0, agg_ssh_ok.stderr)
+        self.assertTrue(py_log.is_file())
+        py_log.unlink()
+
+        # aggregate_cells.sh uses evo3's work_root ($HOME/bench-work) for latency runs locally too.
         agg_ok = subprocess.run(
             ["bash", str(AGGREGATE_CELLS), "--host", "evo3", "--local", str(run_dir)],
             env=agg_env,
@@ -523,8 +559,19 @@ class CrossHostComparisonRefusalTest(unittest.TestCase):
                 sub = tmp / ("host_block" if use_host_block else "env_block")
                 before = self._write_detector_run(sub / "before", "EVO-X2", use_host_block=use_host_block)
                 after = self._write_detector_run(sub / "after", "EVO-X3", use_host_block=use_host_block)
+                json_out = sub / "scan.json"
                 res = subprocess.run(
-                    [sys.executable, str(DETECTOR), "scan", "--baseline", str(before), "--candidate", str(after)],
+                    [
+                        sys.executable,
+                        str(DETECTOR),
+                        "scan",
+                        "--baseline",
+                        str(before),
+                        "--candidate",
+                        str(after),
+                        "--json",
+                        str(json_out),
+                    ],
                     capture_output=True,
                     text=True,
                 )
@@ -533,6 +580,7 @@ class CrossHostComparisonRefusalTest(unittest.TestCase):
                 self.assertIn("different hosts", res.stdout)
                 self.assertIn("EVO-X2", res.stdout)
                 self.assertIn("EVO-X3", res.stdout)
+                self.assertEqual(json.loads(json_out.read_text(encoding="utf-8"))["timing"], [])
 
     def test_toolkit_compare_runs_refuses_different_hosts(self):
         with tempfile.TemporaryDirectory() as tmpdir:

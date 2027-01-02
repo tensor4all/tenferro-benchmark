@@ -206,6 +206,14 @@ preflight_slurm_tools() {
                 die "remote pre-flight failed on $RESOLVED_SSH_ROUTE ('$tool' unavailable or ssh failed): $out"
             fi
         done
+        if [[ -n "$RESOLVED_HOST_NAME" ]]; then
+            local observed_hostname
+            if ! observed_hostname="$("${SSH_CMD[@]}" hostname 2>&1)"; then
+                die "remote pre-flight failed on $RESOLVED_SSH_ROUTE (could not read hostname): $observed_hostname"
+            fi
+            evo2_check_remote_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+                || die "remote hostname check failed on $RESOLVED_SSH_ROUTE (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
+        fi
     else
         command -v "${RAW_SQUEUE_CMD[0]}" >/dev/null 2>&1 \
             || die "${RAW_SQUEUE_CMD[0]} is not on PATH (set EVO2_SQUEUE or EVO2_SSH)"

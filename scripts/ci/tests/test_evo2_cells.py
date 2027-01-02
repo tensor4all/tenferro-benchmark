@@ -998,7 +998,7 @@ while (( $# > 0 )); do
     esac
 done
 shift
-if [[ "$1" == "command" ]]; then
+if [[ "$1" == "command" || "$1" == "hostname" ]]; then
     "$@"
     exit $?
 fi
@@ -1254,7 +1254,7 @@ shift
         argv = self.python_log.read_text(encoding="utf-8").splitlines()
         self.assertEqual(argv, ["scripts/publish_suite_runs.py", *expected_dirs])
         calls = ssh_calls.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(calls), 9, calls)  # 4 cat cells/*.runs + 5 tar fetches
+        self.assertEqual(len(calls), 10, calls)  # 1 hostname check + 4 cat cells/*.runs + 5 tar fetches
         for call in calls:
             self.assertIn("-n", call.split(), call)
 

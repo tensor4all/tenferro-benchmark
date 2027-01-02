@@ -63,8 +63,8 @@ def _key(row: dict) -> str:
     return cs.case_key(row["case_id"], row["threads"], row.get("provider"))
 
 
-def _extract_hostname(data: dict) -> tuple[str | None, str | None]:
-    """Return ``(hostname, conflict_detail)`` from ``host.hostname`` and ``environment.hostname``."""
+def _extract_hostname(data: dict) -> tuple[list[str], str | None]:
+    """Return ``(hostnames, conflict_detail)`` from ``host.hostname`` and ``environment.hostname``."""
     host_block = data.get("host")
     env_block = data.get("environment")
     host_name = host_block.get("hostname") if isinstance(host_block, dict) else None
@@ -72,8 +72,11 @@ def _extract_hostname(data: dict) -> tuple[str | None, str | None]:
     host_name = str(host_name).strip() if isinstance(host_name, str) and host_name.strip() else None
     env_name = str(env_name).strip() if isinstance(env_name, str) and env_name.strip() else None
     if host_name and env_name and host_name != env_name:
-        return host_name, f"host.hostname {host_name!r} disagrees with environment.hostname {env_name!r}"
-    return host_name or env_name, None
+        return sorted({host_name, env_name}), (
+            f"host.hostname {host_name!r} disagrees with environment.hostname {env_name!r}"
+        )
+    chosen = host_name or env_name
+    return ([chosen] if chosen else []), None
 
 
 def load_run(run_dir: Path) -> dict:
@@ -92,21 +95,44 @@ def load_run(run_dir: Path) -> dict:
     meta_paths = sorted(run_dir.glob("run_t*.yaml"))
     if not meta_paths and (run_dir / "run.yaml").exists():
         meta_paths = [run_dir / "run.yaml"]
+    observed_hosts: set[str] = set()
+    file_host_map: dict[str, list[str]] = {}
+    hostname_conflicts: list[str] = []
     for path in meta_paths:
         data = yaml.safe_load(path.read_text())
         if not isinstance(data, dict):
             continue
-        hostname, hostname_conflict = _extract_hostname(data)
-        meta = {
+        file_hosts, file_conflict = _extract_hostname(data)
+        if file_conflict:
+            detail = f"{path.name}: {file_conflict}" if len(meta_paths) > 1 else file_conflict
+            hostname_conflicts.append(detail)
+        if file_hosts:
+            observed_hosts.update(file_hosts)
+            file_host_map[path.name] = file_hosts
+        parsed = {
             "tenferro_commit": data.get("tenferro_rs", {}).get("commit"),
             "tenferro_dirty": data.get("tenferro_rs", {}).get("dirty"),
             "harness_commit": data.get("harness", {}).get("commit"),
             "harness_dirty": data.get("harness", {}).get("dirty"),
             "manifest_version": data.get("collection", {}).get("manifest_version"),
-            "hostname": hostname,
-            "hostname_conflict": hostname_conflict,
         }
-        break
+        if not meta:
+            meta = parsed
+        else:
+            for field, value in parsed.items():
+                if meta.get(field) is None and value is not None:
+                    meta[field] = value
+    distinct_hosts = sorted(observed_hosts)
+    if len(distinct_hosts) > 1 and len(file_host_map) > 1:
+        summary = ", ".join(
+            f"{name}={hosts[0]!r}" if len(hosts) == 1 else f"{name}={hosts!r}"
+            for name, hosts in file_host_map.items()
+        )
+        hostname_conflicts.append(f"metadata files disagree on hostname ({summary})")
+    meta["hostnames"] = distinct_hosts
+    meta["hostname"] = distinct_hosts[0] if len(distinct_hosts) == 1 else None
+    meta["hostname_conflicts"] = hostname_conflicts
+    meta["hostname_conflict"] = "; ".join(hostname_conflicts) if hostname_conflicts else None
     if status is not None:
         meta.setdefault("manifest_version", status["manifest_version"])
         if meta.get("manifest_version") is None:
@@ -114,8 +140,39 @@ def load_run(run_dir: Path) -> dict:
     return {"dir": str(run_dir), "rows": rows, "status": status, "meta": meta}
 
 
-def deterministic(baseline: dict | None, candidate: dict) -> list[dict]:
+def host_findings(baseline: dict | None, candidate: dict) -> list[dict]:
+    """Validate host metadata independently of ``case_status``.
+
+    Missing hostname metadata (no recorded hostname) is treated explicitly as
+    unknown rather than as a distinct host identity.
+    """
     findings = []
+    sides = [("candidate", candidate["meta"])]
+    if baseline is not None:
+        sides.insert(0, ("baseline", baseline["meta"]))
+    for side, meta in sides:
+        for conflict in meta.get("hostname_conflicts", ()):
+            findings.append({"kind": "CHANGED_BASELINE", "case": side, "detail": conflict})
+    if baseline is not None:
+        b_hosts = set(baseline["meta"].get("hostnames", ()))
+        c_hosts = set(candidate["meta"].get("hostnames", ()))
+        if b_hosts and c_hosts and b_hosts != c_hosts:
+            b_desc = next(iter(b_hosts)) if len(b_hosts) == 1 else sorted(b_hosts)
+            c_desc = next(iter(c_hosts)) if len(c_hosts) == 1 else sorted(c_hosts)
+            findings.append({
+                "kind": "CHANGED_BASELINE",
+                "case": "*",
+                "detail": (
+                    f"the two runs were recorded on different hosts "
+                    f"({b_desc!r} and {c_desc!r}); "
+                    "before and after must be measured on the same machine"
+                ),
+            })
+    return findings
+
+
+def deterministic(baseline: dict | None, candidate: dict) -> list[dict]:
+    findings = host_findings(baseline, candidate)
     status = candidate["status"]
     if status is None:
         findings.append({"kind": "MISSING", "case": "*", "detail": "candidate has no case_status"})
@@ -134,20 +191,6 @@ def deterministic(baseline: dict | None, candidate: dict) -> list[dict]:
                 findings.append({"kind": "NEWLY_UNSUPPORTED", "case": key,
                                  "detail": candidate["rows"].get(key, {}).get("unsupported_reason", "")})
         bm, cm = baseline["meta"], candidate["meta"]
-        for side, meta in (("baseline", bm), ("candidate", cm)):
-            if meta.get("hostname_conflict"):
-                findings.append({"kind": "CHANGED_BASELINE", "case": side,
-                                 "detail": meta["hostname_conflict"]})
-        if bm.get("hostname") != cm.get("hostname"):
-            findings.append({
-                "kind": "CHANGED_BASELINE",
-                "case": "*",
-                "detail": (
-                    f"the two runs were recorded on different hosts "
-                    f"({bm.get('hostname')!r} and {cm.get('hostname')!r}); "
-                    "before and after must be measured on the same machine"
-                ),
-            })
         if bm.get("manifest_version") != cm.get("manifest_version"):
             findings.append({"kind": "CHANGED_BASELINE", "case": "*",
                              "detail": f"manifest version {bm.get('manifest_version')} vs "
@@ -244,6 +287,7 @@ def confirm(config: dict, paired: dict, aa: dict | None) -> tuple[list[dict], li
     lib = config["library"]
     harnesses = set()
     hostnames = set()
+    host_errors = []
     declared_host = (config.get("host") or {}).get("hostname") if isinstance(config.get("host"), dict) else None
     declared_host = str(declared_host).strip() if isinstance(declared_host, str) and declared_host.strip() else None
     for arm, expected_commit in (("baseline", lib["baseline_commit"]),
@@ -251,13 +295,16 @@ def confirm(config: dict, paired: dict, aa: dict | None) -> tuple[list[dict], li
         for rnd, run in paired["arms"].get(arm, {}).items():
             meta = run["meta"]
             harnesses.add((meta.get("harness_commit"), meta.get("harness_dirty")))
-            if meta.get("hostname_conflict"):
-                findings.append({"kind": "CHANGED_BASELINE", "case": f"{arm} round {rnd}",
-                                 "detail": meta["hostname_conflict"]})
-            hostnames.add(meta.get("hostname"))
-            if declared_host is not None and meta.get("hostname") != declared_host:
-                findings.append({"kind": "CHANGED_BASELINE", "case": f"{arm} round {rnd}",
-                                 "detail": f"host {meta.get('hostname')!r} != declared {declared_host!r}"})
+            for conflict in meta.get("hostname_conflicts", ()):
+                host_errors.append({"kind": "CHANGED_BASELINE", "case": f"{arm} round {rnd}",
+                                    "detail": conflict})
+            run_hosts = meta.get("hostnames", ())
+            hostnames.update(run_hosts)
+            if declared_host is not None:
+                for host in run_hosts:
+                    if host != declared_host:
+                        host_errors.append({"kind": "CHANGED_BASELINE", "case": f"{arm} round {rnd}",
+                                            "detail": f"host {host!r} != declared {declared_host!r}"})
             if not str(meta.get("tenferro_commit", "")).startswith(str(expected_commit)[:12]):
                 findings.append({"kind": "CHANGED_BASELINE", "case": f"{arm} round {rnd}",
                                  "detail": f"tenferro-rs {meta.get('tenferro_commit')} != declared "
@@ -270,12 +317,12 @@ def confirm(config: dict, paired: dict, aa: dict | None) -> tuple[list[dict], li
         for arm, runs_by_round in aa["arms"].items():
             for rnd, run in runs_by_round.items():
                 meta = run["meta"]
-                if meta.get("hostname_conflict"):
-                    findings.append({"kind": "CHANGED_BASELINE", "case": f"aa {arm} round {rnd}",
-                                     "detail": meta["hostname_conflict"]})
-                hostnames.add(meta.get("hostname"))
+                for conflict in meta.get("hostname_conflicts", ()):
+                    host_errors.append({"kind": "CHANGED_BASELINE", "case": f"aa {arm} round {rnd}",
+                                        "detail": conflict})
+                hostnames.update(meta.get("hostnames", ()))
     if len(hostnames) > 1:
-        findings.append({
+        host_errors.append({
             "kind": "CHANGED_BASELINE",
             "case": "*",
             "detail": (
@@ -283,6 +330,7 @@ def confirm(config: dict, paired: dict, aa: dict | None) -> tuple[list[dict], li
                 "before and after must be measured on the same machine"
             ),
         })
+    findings.extend(host_errors)
     if len(harnesses) > 1:
         findings.append({"kind": "CHANGED_BASELINE", "case": "*",
                          "detail": f"rounds used different harness revisions {sorted(map(str, harnesses))}"})
@@ -306,6 +354,8 @@ def confirm(config: dict, paired: dict, aa: dict | None) -> tuple[list[dict], li
         if dirty:
             findings.append({"kind": "CHANGED_BASELINE", "case": "*",
                              "detail": "harness checkout was dirty during collection"})
+    if host_errors:
+        return findings, []
     is_balanced = balanced(plan["order"], ("baseline", "candidate"))
     keys = sorted(set().union(*(run["rows"].keys() for arm in paired["arms"].values()
                                 for run in arm.values())))
@@ -399,7 +449,9 @@ def render(result: dict) -> str:
     else:
         lines.append("None.")
     lines += ["", "## Timing", ""]
-    if result["mode"] == "scan":
+    if not result["timing"]:
+        lines.append("None.")
+    elif result["mode"] == "scan":
         lines += ["| Case | Label | Baseline median ns/op | Candidate median ns/op | Ratio | Noisy | Samples |",
                   "|---|---|---:|---:|---:|---|---|"]
         for t in result["timing"]:
@@ -439,7 +491,7 @@ def main() -> int:
     if args.mode == "scan":
         baseline, candidate = load_run(args.baseline), load_run(args.candidate)
         det = deterministic(baseline, candidate)
-        timing = scan(baseline, candidate)
+        timing = [] if host_findings(baseline, candidate) else scan(baseline, candidate)
         confirmed_regression = False
     else:
         try:
