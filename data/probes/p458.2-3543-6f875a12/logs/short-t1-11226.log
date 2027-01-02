@@ -1,0 +1,11 @@
+kind='short' threads=1 measured=0 observer=8,9,10,11,12,13,14,15
+launch round=1 arm=after
+launch round=1 arm=before
+launch round=2 arm=before
+launch round=2 arm=after
+launch round=3 arm=after
+launch round=3 arm=before
+launch round=4 arm=before
+launch round=4 arm=after
+launch round=5 arm=after
+launch round=5 arm=before

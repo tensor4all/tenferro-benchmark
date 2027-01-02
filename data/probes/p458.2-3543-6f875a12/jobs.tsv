@@ -1,0 +1,9 @@
+cell	job	minutes	nice	dependency
+build	11224	30	13000	-
+dry	11225	10	11000	afterok:11224
+short-t1	11226	15	11500	afterok:11224:11225
+short-t4	11227	15	11500	afterok:11224:11225,afterany:11226
+short-t8	11228	15	11500	afterok:11224:11225,afterany:11227
+large-t1	11229	15	11500	afterok:11224:11225,afterany:11228
+large-t4	11230	15	11500	afterok:11224:11225,afterany:11229
+large-t8	11231	15	11500	afterok:11224:11225,afterany:11230

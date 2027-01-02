@@ -1,0 +1,7 @@
+kind='short' threads=1 measured=0 observer=8,9,10,11,12,13,14,15
+launch round=1 arm=after
+kind='large' threads=1 measured=0 observer=8,9,10,11,12,13,14,15
+launch round=1 arm=after
+  22 rehearsal/short-t1.csv
+  19 rehearsal/large-t1.csv
+  41 total
