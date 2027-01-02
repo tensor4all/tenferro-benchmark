@@ -1,0 +1,17 @@
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.020
+cpu15 busy=0.023
+idle gate: window=3.0s max_busy=0.05 worst=0.023 ok

@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=11500 --time=00:15:00 --chdir=~/work/p460.4-157-8d024f6d --job-name=A-p460.4-tt157-dot --output=~/work/p460.4-157-8d024f6d/logs/%j.out --error=~/work/p460.4-157-8d024f6d/logs/%j.err --dependency=afterok:11239,afterany:11242 ~/work/p460.4-157-8d024f6d/scripts/cell.sbatch dot
+rc=0
+11243
+
+

@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=14200 --time=00:42:00 --chdir=~/work/p460.4-157-8d024f6d --job-name=A-p460.4-tt157-wakeup-t8 --output=~/work/p460.4-157-8d024f6d/logs/%j.out --error=~/work/p460.4-157-8d024f6d/logs/%j.err --dependency=afterok:11239,afterany:11243 ~/work/p460.4-157-8d024f6d/scripts/cell.sbatch wakeup 8
+rc=0
+11244
+
+
