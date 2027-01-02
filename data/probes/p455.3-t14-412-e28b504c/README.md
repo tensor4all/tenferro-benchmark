@@ -53,7 +53,7 @@ Quiet-host evo2 paired measurement of the 412 frozen T14 CPU benchmark rows comp
 | cell-threaded | 8 | `0-7 / 8` | before | 855 | 2972.3 | 2952.2 | 2995.2 | 2000.0 |
 | cell-threaded | 8 | `0-7 / 8` | after | 855 | 2971.8 | 2952.2 | 2995.7 | 2000.0 |
 
-**2000.0 MHz sampler note:** All 65 `cell-1t` summary rows run at `2962.9-2985.4 MHz` median (`cpu0` is the sole pinned CPU). In `cell-threaded`, 24 of 347 summary rows (tiny `2x2`/`64x64` `cpu_ops`, metadata views, `householder_qr 768x384`, `gemm_c64_mm256_t1`) record `2000.0 MHz` on `before` and/or `after` because the 1 ms sampler reads `cpu0/cpufreq/scaling_cur_freq` while work inside `taskset -c 0-3` or `0-7` executes on other allowed CPUs and `cpu0` idles at its 2000 MHz floor (the same sampler behavior documented in p442.3). All 12 `>5%` regressions have `2966.8-3000.7 MHz` medians on both arms.
+**2000.0 MHz sampler note:** All 65 `cell-1t` summary rows span `2970.7-2983.9 MHz` across both arms' summary medians (`2962.9-2985.4 MHz` across the 650 raw launches; `cpu0` is the sole pinned CPU). In `cell-threaded`, 23 of 347 summary rows (`12` at `T=4`, `11` at `T=8`; `21` on `before`, `22` on `after`, `20` on both — tiny `2x2`/`64x64` `cpu_ops`, metadata views, `householder_qr 768x384`, `gemm_c64_mm256_t1`) record `2000.0 MHz` on `before` and/or `after` because the 1 ms sampler reads `cpu0/cpufreq/scaling_cur_freq` while work inside `taskset -c 0-3` or `0-7` executes on other allowed CPUs and `cpu0` idles at its 2000 MHz floor (the same sampler behavior documented in p442.3). All 12 `>5%` regressions have `2966.8-3000.7 MHz` medians on both arms.
 
 ## Per-suite results
 
