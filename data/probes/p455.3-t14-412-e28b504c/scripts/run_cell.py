@@ -146,6 +146,39 @@ def public_api_key(row):
     return (group_suite, row["case"], row["dtype"], row["threads"], row["shape"])
 
 
+def ancestor_pids(start_pid=None):
+    """Return [pid, ppid, ...] walking /proc/<pid>/stat up to PID 1."""
+    cur = os.getpid() if start_pid is None else int(start_pid)
+    chain = []
+    seen = set()
+    while cur > 1 and cur not in seen and len(chain) < 64:
+        seen.add(cur)
+        chain.append(cur)
+        ppid = None
+        stat_path = Path(f"/proc/{cur}/stat")
+        try:
+            text = stat_path.read_text()
+            rparen = text.rfind(")")
+            if rparen != -1:
+                fields = text[rparen + 2:].split()
+                if len(fields) >= 2:
+                    ppid = int(fields[1])
+        except Exception:
+            pass
+        if ppid is None:
+            try:
+                out = subprocess.check_output(
+                    ["ps", "-o", "ppid=", "-p", str(cur)], text=True
+                ).strip()
+                ppid = int(out) if out else 0
+            except Exception:
+                break
+        if ppid <= 1 or ppid == cur:
+            break
+        cur = ppid
+    return chain
+
+
 def write_meta(path, fields):
     with open(path, "w") as fh:
         for k, v in fields.items():
@@ -298,13 +331,14 @@ def main():
     launch_start = time.time()
 
     def idle_gate(group_name):
-        if args.rehearse:
-            return "rehearsal=1 (idle gate skipped)"
         helper = Path(args.harness) / "scripts" / "idle_gate.sh"
         env = os.environ.copy()
+        env.pop("BENCHMARK_ALLOW_BUSY_HOST", None)
+        env["HARNESS"] = str(Path(args.harness))
         env["BENCHMARK_MEASURED_CPUS"] = args.pin
         env["BENCHMARK_IDLE_WINDOW_SECONDS"] = "3"
         env["BENCHMARK_IDLE_MAX_BUSY"] = "0.05"
+        env["BENCHMARK_IDLE_EXCLUDE_PIDS"] = ",".join(str(p) for p in ancestor_pids())
         p = subprocess.run(["bash", str(helper)], env=env, text=True,
                            capture_output=True)
         if p.returncode != 0:
@@ -316,7 +350,9 @@ def main():
         if args.rehearse:
             return "rehearsal=1"
         helper = Path(args.harness) / "scripts" / "power_check.sh"
-        p = subprocess.run(["bash", str(helper)], text=True, capture_output=True)
+        env = os.environ.copy()
+        env["HARNESS"] = str(Path(args.harness))
+        p = subprocess.run(["bash", str(helper)], env=env, text=True, capture_output=True)
         if p.returncode != 0:
             raise SystemExit(f"power check failed ({label}): {p.stdout}{p.stderr}")
         return (p.stdout + p.stderr).strip()
