@@ -24,9 +24,13 @@
 # EVO2_WAIT_MAX_MISSES consecutive polls instead of hanging forever.
 #
 # Usage:
-#   scripts/evo2/wait_cells.sh [--interval SECONDS] [--timeout SECONDS] [--once]
+#   scripts/evo2/wait_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
+#                              [--interval SECONDS] [--timeout SECONDS] [--once]
 #                              [--manifest FILE] [RUN_DIR]
 #
+#   --host NAME        bench host short name from campaign_toolkit/hosts.yaml
+#   --ssh-route ROUTE  override SSH route (overrides --host and EVO2_SSH)
+#   --local            query Slurm locally without SSH
 #   RUN_DIR            a run dir from submit_cells.sh (default: the manifest
 #                      $RUN_DIR/manifest.tsv)
 #   --manifest FILE    read this manifest instead
@@ -35,6 +39,7 @@
 #   --once             poll once, report, and exit
 #
 # Environment:
+#   BENCH_HOST               default for --host (short name in hosts.yaml)
 #   EVO2_SQUEUE              squeue executable/command (default: squeue)
 #   EVO2_SCONTROL            scontrol executable/command (default: scontrol)
 #   EVO2_JOBCOMP_LOG         Slurm job completion log fallback (default:
@@ -50,6 +55,10 @@
 #                            pending job is treated as lost (default: 3)
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=scripts/evo2/host_env.sh
+source "$SCRIPT_DIR/host_env.sh"
+
 read -r -a RAW_SQUEUE_CMD <<< "${EVO2_SQUEUE:-squeue}"
 (( ${#RAW_SQUEUE_CMD[@]} > 0 )) || { echo "ERROR: EVO2_SQUEUE is empty" >&2; exit 2; }
 read -r -a RAW_SCONTROL_CMD <<< "${EVO2_SCONTROL:-scontrol}"
@@ -63,17 +72,11 @@ SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
 SSH_CMD=()
 SQUEUE_CMD=("${RAW_SQUEUE_CMD[@]}")
 SCONTROL_CMD=("${RAW_SCONTROL_CMD[@]}")
-if [[ -n "${EVO2_SSH:-}" ]]; then
-    SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
-    if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
-        read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
-        SSH_CMD+=("${extra_ssh_opts[@]}")
-        unset extra_ssh_opts
-    fi
-    SSH_CMD+=("$EVO2_SSH")
-    SQUEUE_CMD=("${SSH_CMD[@]}" "${RAW_SQUEUE_CMD[@]}")
-    SCONTROL_CMD=("${SSH_CMD[@]}" "${RAW_SCONTROL_CMD[@]}")
-fi
+RESOLVED_HOST_NAME=""
+RESOLVED_SSH_ROUTE=""
+RESOLVED_EXPECTED_HOSTNAME=""
+RESOLVED_WORK_ROOT=""
+RESOLVED_WORK_ROOT_EXPANDED=""
 
 INTERVAL="${EVO2_WAIT_INTERVAL:-60}"
 MAX_MISSES="${EVO2_WAIT_MAX_MISSES:-3}"
@@ -83,9 +86,13 @@ MANIFEST=""
 
 usage() {
     cat <<'EOF'
-usage: scripts/evo2/wait_cells.sh [--interval SECONDS] [--timeout SECONDS]
+usage: scripts/evo2/wait_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
+                                  [--interval SECONDS] [--timeout SECONDS]
                                   [--once] [--manifest FILE] [RUN_DIR]
 
+  --host NAME        bench host short name from campaign_toolkit/hosts.yaml
+  --ssh-route ROUTE  override SSH route (overrides --host and EVO2_SSH)
+  --local            query Slurm locally without SSH
   RUN_DIR            run dir written by submit_cells.sh (manifest.tsv inside it)
   --manifest FILE    read this manifest instead
   --interval SEC     seconds between polls (default: $EVO2_WAIT_INTERVAL, 60)
@@ -196,7 +203,7 @@ preflight_slurm_tools() {
         local tool out
         for tool in "${RAW_SQUEUE_CMD[0]}" "${RAW_SCONTROL_CMD[0]}"; do
             if ! out="$("${SSH_CMD[@]}" command -v "$tool" 2>&1)"; then
-                die "remote pre-flight failed on $EVO2_SSH ('$tool' unavailable or ssh failed): $out"
+                die "remote pre-flight failed on $RESOLVED_SSH_ROUTE ('$tool' unavailable or ssh failed): $out"
             fi
         done
     else
@@ -209,8 +216,14 @@ preflight_slurm_tools() {
 
 main() {
     local run_dir=""
+    local host_arg="${BENCH_HOST:-}" ssh_route_arg="" local_mode=0
     while (( $# > 0 )); do
         case "$1" in
+            --host) [[ $# -ge 2 && -n "$2" ]] || die "--host needs a host name"; host_arg="$2"; shift 2 ;;
+            --host=*) host_arg="${1#*=}"; shift ;;
+            --ssh-route) [[ $# -ge 2 && -n "$2" ]] || die "--ssh-route needs an SSH route"; ssh_route_arg="$2"; shift 2 ;;
+            --ssh-route=*) ssh_route_arg="${1#*=}"; shift ;;
+            --local) local_mode=1; shift ;;
             --interval) [[ $# -ge 2 && -n "$2" ]] || die "--interval needs seconds"; INTERVAL="$2"; shift 2 ;;
             --interval=*) INTERVAL="${1#*=}"; shift ;;
             --timeout) [[ $# -ge 2 && -n "$2" ]] || die "--timeout needs seconds"; TIMEOUT="$2"; shift 2 ;;
@@ -223,6 +236,31 @@ main() {
             *) [[ -z "$run_dir" ]] || die "only one run dir may be given"; run_dir="$1"; shift ;;
         esac
     done
+
+    SSH_CMD=()
+    SQUEUE_CMD=("${RAW_SQUEUE_CMD[@]}")
+    SCONTROL_CMD=("${RAW_SCONTROL_CMD[@]}")
+    RESOLVED_HOST_NAME=""
+    RESOLVED_SSH_ROUTE=""
+    RESOLVED_EXPECTED_HOSTNAME=""
+    RESOLVED_WORK_ROOT=""
+    RESOLVED_WORK_ROOT_EXPANDED=""
+    if (( local_mode == 0 )) && [[ -n "$host_arg" || -n "$ssh_route_arg" || -n "${EVO2_SSH:-}" ]]; then
+        local effective_route="$ssh_route_arg"
+        if [[ -z "$effective_route" && -z "$host_arg" ]]; then
+            effective_route="${EVO2_SSH:-}"
+        fi
+        evo2_resolve_host "$host_arg" "$effective_route" || return $?
+        SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+        if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
+            read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
+            SSH_CMD+=("${extra_ssh_opts[@]}")
+            unset extra_ssh_opts
+        fi
+        SSH_CMD+=("$RESOLVED_SSH_ROUTE")
+        SQUEUE_CMD=("${SSH_CMD[@]}" "${RAW_SQUEUE_CMD[@]}")
+        SCONTROL_CMD=("${SSH_CMD[@]}" "${RAW_SCONTROL_CMD[@]}")
+    fi
 
     [[ "$INTERVAL" =~ ^[0-9]+$ ]] || die "--interval must be a whole number of seconds ('$INTERVAL')"
     [[ "$TIMEOUT" =~ ^[0-9]+$ ]] || die "--timeout must be a whole number of seconds ('$TIMEOUT')"

@@ -33,7 +33,7 @@ def row(key, per_op, *, status="passed", workers=4, noise=0.0):
             "error": "numerical mismatch" if status == "failed" else None}
 
 
-def write_run(path, rows, *, tenferro=BASE, manifest=3, expected=None, harness=HARNESS, dirty=False):
+def write_run(path, rows, *, tenferro=BASE, manifest=3, expected=None, harness=HARNESS, dirty=False, hostname="h"):
     path.mkdir(parents=True)
     keys = [r["case_key"] for r in rows]
     expected = expected or keys
@@ -52,7 +52,7 @@ def write_run(path, rows, *, tenferro=BASE, manifest=3, expected=None, harness=H
     (path / "run_t4.yaml").write_text(yaml.safe_dump({
         "tenferro_rs": {"commit": tenferro, "dirty": False},
         "harness": {"commit": harness, "dirty": dirty},
-        "collection": {"manifest_version": manifest}, "environment": {"hostname": "h"}}))
+        "collection": {"manifest_version": manifest}, "environment": {"hostname": hostname}}))
     return path
 
 
@@ -76,13 +76,18 @@ def declared_config(path, **overrides):
     return path
 
 
-def paired(root, arms, rows_for, *, order=None, tenferro=None):
+def paired(root, arms, rows_for, *, order=None, tenferro=None, hostnames=None):
     root.mkdir(parents=True)
     order = order or [(1, arms[0]), (1, arms[1]), (2, arms[1]), (2, arms[0])]
     entries = []
     for rnd, arm in order:
         name = f"r{rnd:02d}_{arm}"
-        write_run(root / name, rows_for(arm, rnd), tenferro=(tenferro or {}).get(arm, BASE if arm != "candidate" else CAND))
+        write_run(
+            root / name,
+            rows_for(arm, rnd),
+            tenferro=(tenferro or {}).get(arm, BASE if arm != "candidate" else CAND),
+            hostname=(hostnames or {}).get(arm, "h"),
+        )
         entries.append({"round": rnd, "arm": arm, "dir": name})
     (root / "plan.json").write_text(json.dumps({"order": entries, "threads": [4]}))
     return root
@@ -126,6 +131,14 @@ class ScanTest(unittest.TestCase):
         code, out = run("scan", "--baseline", b, "--candidate", c)
         self.assertEqual(code, 2, out)
         self.assertIn("CHANGED_BASELINE", out)
+
+    def test_different_hosts_are_refused_in_scan(self):
+        b = write_run(self.tmp / "b_host", [row(KEY_A, 1000)], hostname="EVO-X2")
+        c = write_run(self.tmp / "c_host", [row(KEY_A, 1000)], hostname="EVO-X3")
+        code, out = run("scan", "--baseline", b, "--candidate", c)
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("different hosts", out)
 
     def test_worker_or_provider_mismatch_is_deterministic(self):
         b = write_run(self.tmp / "b", [row(KEY_A, 1000), row(KEY_B, 500)])
@@ -223,6 +236,20 @@ class ConfirmTest(unittest.TestCase):
         code, out = self.confirm(pdir, declared_config(self.tmp / "c.yaml"))
         self.assertEqual(code, 2, out)
         self.assertIn("CHANGED_BASELINE", out)
+
+    def test_different_hosts_are_refused_in_confirm(self):
+        pdir = paired(self.tmp / "p_host", ("baseline", "candidate"), lambda arm, r: [row(KEY_A, 1000)],
+                      hostnames={"baseline": "EVO-X2", "candidate": "EVO-X3"})
+        code, out = self.confirm(
+            pdir,
+            declared_config(
+                self.tmp / "c_host.yaml",
+                host={"target_profile": "evo2-zen5-16c", "hostname": "EVO-X2", "affinity": "allocated", "provider": "faer"},
+            ),
+        )
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("different hosts", out)
 
 
 if __name__ == "__main__":

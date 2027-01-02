@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import re
 
@@ -35,10 +36,19 @@ def safe_target_profile(target_profile: str) -> str:
     return target_profile
 
 
-def latency_record_dir(path: Path, checkout: Path) -> Path:
+def latency_record_dir(
+    path: Path,
+    checkout: Path,
+    work_root: Path | None = None,
+) -> Path:
     """Resolve the recording destination on the host that writes it."""
     home = Path.home().resolve()
-    work = home / "work"
+    if work_root is not None:
+        work = Path(os.path.expandvars(str(work_root))).expanduser().resolve()
+    elif os.environ.get("BENCH_WORK_ROOT"):
+        work = Path(os.path.expandvars(os.environ["BENCH_WORK_ROOT"])).expanduser().resolve()
+    else:
+        work = home / "work"
     checkout = checkout.resolve()
     resolved = path.expanduser().resolve()
     # Do not accept a ~/work symlink that redirects the recording boundary,

@@ -125,6 +125,10 @@ printf 'JobId=%s JobName=tenferro-evo2-cell JobState=%s ExitCode=%s RunTime=%s\n
     "$jid" "$state" "$exit_code" "$elapsed"
 """
 
+FAKE_HOSTNAME = r"""#!/usr/bin/env bash
+printf '%s\n' "${FAKE_HOSTNAME:-EVO-X2}"
+"""
+
 # Fake `ssh` that records the full argv (including -o options), strips options
 # and host, and runs the remote command (supporting builtins like `command -v`).
 FAKE_SSH = r"""#!/usr/bin/env bash
@@ -410,6 +414,7 @@ class FakeClusterTest(unittest.TestCase):
         write_executable(self.bin / "sbatch", FAKE_SBATCH)
         write_executable(self.bin / "squeue", FAKE_SQUEUE)
         write_executable(self.bin / "scontrol", FAKE_SCONTROL)
+        write_executable(self.bin / "hostname", FAKE_HOSTNAME)
         (self.tmp / "home").mkdir()
         self.jobcomp_log = self.tmp / "jobcomp.log"
         self.env = {
