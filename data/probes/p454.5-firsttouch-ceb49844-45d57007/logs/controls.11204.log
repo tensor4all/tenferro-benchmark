@@ -1,0 +1,46 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+[2027-01-02T08:08:45Z] k64_vs_k65 main_base T=16 round=0 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:08:46Z] k64_vs_k65 main_head_off T=16 round=0 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:08:48Z] k64_vs_k65 main_head_touch T=16 round=0 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:08:52Z] k64_vs_k65 main_head_touch T=16 round=1 rev shapes=500x64x250000,500x65x250000
+[2027-01-02T08:08:53Z] k64_vs_k65 main_head_off T=16 round=1 rev shapes=500x64x250000,500x65x250000
+[2027-01-02T08:08:54Z] k64_vs_k65 main_base T=16 round=1 rev shapes=500x64x250000,500x65x250000
+[2027-01-02T08:08:59Z] k64_vs_k65 main_base T=16 round=2 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:01Z] k64_vs_k65 main_head_off T=16 round=2 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:02Z] k64_vs_k65 main_head_touch T=16 round=2 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:06Z] add_control main_base T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:07Z] add_control main_head_off T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:08Z] add_control main_head_touch T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:09Z] add_control main_head_kept T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:13Z] add_control main_head_kept T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:09:14Z] add_control main_head_touch T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:09:15Z] add_control main_head_off T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:09:16Z] add_control main_base T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:09:21Z] add_control main_base T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:09:22Z] add_control main_head_off T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:09:23Z] add_control main_head_touch T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:09:24Z] add_control main_head_kept T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:09:28Z] k64_vs_k65 or_base T=16 round=0 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:29Z] k64_vs_k65 or_head_off T=16 round=0 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:31Z] k64_vs_k65 or_head_touch T=16 round=0 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:35Z] k64_vs_k65 or_head_touch T=16 round=1 rev shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:35Z] k64_vs_k65 or_head_off T=16 round=1 rev shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:37Z] k64_vs_k65 or_base T=16 round=1 rev shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:42Z] k64_vs_k65 or_base T=16 round=2 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:44Z] k64_vs_k65 or_head_off T=16 round=2 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:45Z] k64_vs_k65 or_head_touch T=16 round=2 fwd shapes=500x64x250000,500x65x250000
+[2027-01-02T08:09:49Z] add_control or_base T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:50Z] add_control or_head_off T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:51Z] add_control or_head_touch T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:52Z] add_control or_head_kept T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:09:56Z] add_control or_head_kept T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:09:57Z] add_control or_head_touch T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:09:58Z] add_control or_head_off T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:09:59Z] add_control or_base T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:10:03Z] add_control or_base T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:10:04Z] add_control or_head_off T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:10:05Z] add_control or_head_touch T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:10:06Z] add_control or_head_kept T=16 round=2 fwd shapes=500x2000x250000
+[2027-01-02T08:10:07Z] cell controls done job=11204
+cell done cell=controls job=11204 end=2027-01-02T08:10:07+00:00

@@ -1,0 +1,24 @@
+p454.5 4T/8T addition rehearsal on the evo worker host (not evo2, non-authoritative)
+host=EVO-X1Pro nproc=8 cpus_allowed=4-11
+date=2027-01-02T08:23:10Z..08:25:15Z
+binaries=evo2 job 11202 (SHA-256 verified against evo2 binaries_sha256.tsv; no rebuild)
+
+cell rehearsal (4T, 1 round, full production shapes):
+  cell=sweep_4t8t rows=42 duration=1m33s status=ok
+    shapes=500x2000x{262,263,1049,4195,16778,67109,268436}
+  cell=add_4t8t   rows=8  duration=11s   status=ok
+    shape=500x2000x250000 (op=add -> 500x250000 output)
+  cell=k65_4t8t   rows=6  duration=5s    status=ok
+    shape=500x65x250000
+
+digest verification across all 4 revisions (main_base, main_head, or_base, or_head):
+  add_control 500x2000x250000: 6ec028f19348e067 (1 unique digest, 8/8 rows)
+  k64_vs_k65  500x65x250000:   ba89bbda3ebc7c86 (1 unique digest, 6/6 rows)
+  dot_sweep   500x2000x262:    e0d11c5924b02157 (1 unique digest, 6/6 rows)
+  dot_sweep   500x2000x263:    d2951cd740f06858 (1 unique digest, 6/6 rows)
+  dot_sweep   500x2000x1049:   4aeb15baa0f866bb (1 unique digest, 6/6 rows)
+  dot_sweep   500x2000x4195:   dd780b6deb708f6a (1 unique digest, 6/6 rows)
+  dot_sweep   500x2000x16778:  c0a6c1c6a8d5401d (1 unique digest, 6/6 rows)
+  dot_sweep   500x2000x67109:  8e18e824e5762fb7 (1 unique digest, 6/6 rows)
+  dot_sweep   500x2000x268436: d9ff763a92705fc0 (1 unique digest, 6/6 rows)
+  All digests match the authoritative 16T evo2 rows (jobs 11204 and 11205).

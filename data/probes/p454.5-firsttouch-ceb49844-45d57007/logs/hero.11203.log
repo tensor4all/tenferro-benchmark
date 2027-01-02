@@ -1,0 +1,52 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+[2027-01-02T08:06:02Z] hero main_base T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:06:05Z] hero main_head_off T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:06:09Z] hero main_head_touch T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:06:11Z] hero main_head_kept T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:06:14Z] hero main_aa1 T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:06:17Z] hero main_aa2 T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:06:22Z] hero main_aa2 T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:06:25Z] hero main_aa1 T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:06:27Z] hero main_head_kept T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:06:30Z] hero main_head_touch T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:06:33Z] hero main_head_off T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:06:36Z] hero main_base T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:06:43Z] hero main_aa2 T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:06:45Z] hero main_aa1 T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:06:48Z] hero main_head_kept T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:06:51Z] hero main_head_touch T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:06:53Z] hero main_head_off T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:06:57Z] hero main_base T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:07:03Z] hero main_base T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:07:06Z] hero main_head_off T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:07:10Z] hero main_head_touch T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:07:12Z] hero main_head_kept T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:07:15Z] hero main_aa1 T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:07:18Z] hero main_aa2 T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:07:23Z] hero or_base T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:07:26Z] hero or_head_off T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:07:30Z] hero or_head_touch T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:07:32Z] hero or_head_kept T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:07:35Z] hero or_aa1 T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:07:38Z] hero or_aa2 T=16 round=0 fwd shapes=500x2000x250000
+[2027-01-02T08:07:43Z] hero or_aa2 T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:07:46Z] hero or_aa1 T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:07:49Z] hero or_head_kept T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:07:51Z] hero or_head_touch T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:07:54Z] hero or_head_off T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:07:57Z] hero or_base T=16 round=1 rev shapes=500x2000x250000
+[2027-01-02T08:08:04Z] hero or_aa2 T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:08:06Z] hero or_aa1 T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:08:09Z] hero or_head_kept T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:08:12Z] hero or_head_touch T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:08:14Z] hero or_head_off T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:08:17Z] hero or_base T=16 round=2 rev shapes=500x2000x250000
+[2027-01-02T08:08:24Z] hero or_base T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:08:27Z] hero or_head_off T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:08:30Z] hero or_head_touch T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:08:33Z] hero or_head_kept T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:08:36Z] hero or_aa1 T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:08:38Z] hero or_aa2 T=16 round=3 fwd shapes=500x2000x250000
+[2027-01-02T08:08:41Z] cell hero done job=11203
+cell done cell=hero job=11203 end=2027-01-02T08:08:41+00:00

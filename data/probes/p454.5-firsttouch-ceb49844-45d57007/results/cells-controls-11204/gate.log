@@ -1,0 +1,72 @@
+[2027-01-02T08:08:45Z] k64_vs_k65-main-r0 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=k64_vs_k65-main-r0 pin=0-15 at=2027-01-02T08:08:45+00:00
+
+[2027-01-02T08:08:52Z] k64_vs_k65-main-r1 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=k64_vs_k65-main-r1 pin=0-15 at=2027-01-02T08:08:52+00:00
+
+[2027-01-02T08:08:59Z] k64_vs_k65-main-r2 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=k64_vs_k65-main-r2 pin=0-15 at=2027-01-02T08:08:59+00:00
+
+[2027-01-02T08:09:06Z] add_control-main-r0 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=add_control-main-r0 pin=0-15 at=2027-01-02T08:09:06+00:00
+
+[2027-01-02T08:09:13Z] add_control-main-r1 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=add_control-main-r1 pin=0-15 at=2027-01-02T08:09:13+00:00
+
+[2027-01-02T08:09:21Z] add_control-main-r2 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=add_control-main-r2 pin=0-15 at=2027-01-02T08:09:21+00:00
+
+[2027-01-02T08:09:28Z] k64_vs_k65-or-r0 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=k64_vs_k65-or-r0 pin=0-15 at=2027-01-02T08:09:28+00:00
+
+[2027-01-02T08:09:35Z] k64_vs_k65-or-r1 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=k64_vs_k65-or-r1 pin=0-15 at=2027-01-02T08:09:35+00:00
+
+[2027-01-02T08:09:42Z] k64_vs_k65-or-r2 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=k64_vs_k65-or-r2 pin=0-15 at=2027-01-02T08:09:42+00:00
+
+[2027-01-02T08:09:49Z] add_control-or-r0 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=add_control-or-r0 pin=0-15 at=2027-01-02T08:09:49+00:00
+
+[2027-01-02T08:09:56Z] add_control-or-r1 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=add_control-or-r1 pin=0-15 at=2027-01-02T08:09:56+00:00
+
+[2027-01-02T08:10:03Z] add_control-or-r2 rc=0
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+idle_gate: cpus=0-15 idle (attempt 1/3, window=3s, max_busy=0.05)
+gate_ok label=add_control-or-r2 pin=0-15 at=2027-01-02T08:10:03+00:00
+

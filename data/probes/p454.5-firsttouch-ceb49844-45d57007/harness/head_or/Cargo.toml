@@ -1,0 +1,28 @@
+[workspace]
+
+[package]
+name = "bench_or_head"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tenferro-core = { path = "../../src/head_or/crates/tenferro-core" }
+tenferro-cpu = { path = "../../src/head_or/crates/tenferro-cpu" }
+tenferro-ops = { path = "../../src/head_or/crates/tenferro-ops" }
+libc = "0.2"
+strided-basic = "=0.19.6"
+strided-fused = "=0.19.6"
+strided-kernel = "=0.19.6"
+strided-nn = "=0.19.6"
+strided-perm = "=0.19.6"
+strided-traits = "=0.19.6"
+strided-view = "=0.19.6"
+threadteam = "=0.7.6"
+
+[patch.crates-io]
+strided-view = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-perm = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-basic = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-nn = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-fused = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }
+strided-kernel = { git = "https://github.com/tensor4all/strided-rs", rev = "05e1942ea5cf83d552a81499f5bfec75841e7a39" }

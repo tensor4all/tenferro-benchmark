@@ -1,0 +1,22 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+[2027-01-02T08:11:50Z] serial_1t main_base T=1 round=0 fwd shapes=500x2000x62500
+[2027-01-02T08:11:53Z] serial_1t main_head_off T=1 round=0 fwd shapes=500x2000x62500
+[2027-01-02T08:11:57Z] serial_1t main_head_touch T=1 round=0 fwd shapes=500x2000x62500
+[2027-01-02T08:12:04Z] serial_1t main_head_touch T=1 round=1 rev shapes=500x2000x62500
+[2027-01-02T08:12:07Z] serial_1t main_head_off T=1 round=1 rev shapes=500x2000x62500
+[2027-01-02T08:12:11Z] serial_1t main_base T=1 round=1 rev shapes=500x2000x62500
+[2027-01-02T08:12:17Z] serial_1t main_base T=1 round=2 fwd shapes=500x2000x62500
+[2027-01-02T08:12:21Z] serial_1t main_head_off T=1 round=2 fwd shapes=500x2000x62500
+[2027-01-02T08:12:24Z] serial_1t main_head_touch T=1 round=2 fwd shapes=500x2000x62500
+[2027-01-02T08:12:31Z] serial_1t or_base T=1 round=0 fwd shapes=500x2000x62500
+[2027-01-02T08:12:34Z] serial_1t or_head_off T=1 round=0 fwd shapes=500x2000x62500
+[2027-01-02T08:12:38Z] serial_1t or_head_touch T=1 round=0 fwd shapes=500x2000x62500
+[2027-01-02T08:12:44Z] serial_1t or_head_touch T=1 round=1 rev shapes=500x2000x62500
+[2027-01-02T08:12:48Z] serial_1t or_head_off T=1 round=1 rev shapes=500x2000x62500
+[2027-01-02T08:12:51Z] serial_1t or_base T=1 round=1 rev shapes=500x2000x62500
+[2027-01-02T08:12:58Z] serial_1t or_base T=1 round=2 fwd shapes=500x2000x62500
+[2027-01-02T08:13:01Z] serial_1t or_head_off T=1 round=2 fwd shapes=500x2000x62500
+[2027-01-02T08:13:05Z] serial_1t or_head_touch T=1 round=2 fwd shapes=500x2000x62500
+[2027-01-02T08:13:08Z] cell serial done job=11206
+cell done cell=serial job=11206 end=2027-01-02T08:13:08+00:00

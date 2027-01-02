@@ -1,0 +1,14 @@
+cell=hero
+job=rehearsal
+partition=rehearsal
+host=EVO-X1Pro
+start_utc=2027-01-02T07:47:00Z
+nproc=8
+nproc_all=12
+cpus_allowed_list=4-11
+pin=
+threads_cell=16
+rehearse=1
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25);
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+end_utc=2027-01-02T07:47:01Z

@@ -1,0 +1,16 @@
+cell=serial
+job=11206
+partition=perf
+host=EVO-X2
+start_utc=2027-01-02T08:11:47Z
+nproc=16
+nproc_all=16
+cpus_allowed_list=0-15
+pin=0
+threads_cell=1
+rehearse=0
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25);
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+end_utc=2027-01-02T08:13:08Z
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)

@@ -1,0 +1,33 @@
+p454.5 rehearsal on the evo worker host (not evo2, non-authoritative)
+host=EVO-X1Pro nproc=8 cpus_allowed=4-11 rustc=1.100.1 cargo=1.100.1
+date=2027-01-02T07:41:07Z..07:47:05Z
+
+path fix: harness/{base_main,head_main,base_or,head_or}/Cargo.toml
+  dependencies changed from ../../../src/<tree>/... to ../../src/<tree>/...
+  (from harness/<tree>, ../../ is the work folder root, so ../../src/<tree>
+  resolves to $SLURM_SUBMIT_DIR/src/<tree>; ../../../ resolved one level too
+  high to ~/work/src/<tree>).
+
+build rehearsal: cd <work> && bash scripts/local_build.sh >logs/rehearsal-build.log 2>&1
+  cargo metadata + cargo build --release -j4 for all four revisions OK
+  (main_base, main_head, or_base, or_head; LOCAL_BUILD_OK)
+  binary sha256 recorded in rehearsal/binaries_sha256.tsv
+  or_head bin sha 37597e530c17c393740beef97bc14f88152b2928057091d6a4d6369425b76f3e
+
+cell rehearsal: cd <work> && for cell in hero controls sweep serial; do
+  SLURM_SUBMIT_DIR=$PWD REHEARSE=1 bash scripts/cell.sbatch $cell; done
+  >logs/rehearsal-cells.log 2>&1
+  cell=hero rows=12 status=ok
+  cell=controls rows=20 status=ok
+  cell=sweep rows=6 status=ok
+  cell=serial rows=6 status=ok
+  all four cell kinds ran to their record files (rehearsal/<cell>/rows.tsv)
+  with the fixed-path binaries (bin_sha in each row matches binaries_sha256.tsv)
+
+idle gate check: bash rehearsal/gate_exclusion_check.sh
+  (log rehearsal/gate_exclusion_check.log)
+  stub ps: ancestor matching busy regex excluded -> GATE_PASS
+  stub ps: unrelated competing process caught -> PASS
+  real ps: BUSY_SKIP on evo worker host (other slots' cargo test/rustc);
+  BENCHMARK_ALLOW_BUSY_HOST is not used anywhere; ancestor pid exclusion is
+  in harness/scripts/benchmark_host_idle.sh (gate -> run_cell.py -> cell job).
