@@ -1,0 +1,16 @@
+CELL_START job=11113 name=B-p442.3-t14-linalg pin=0-3 launches=5 suites=linalg host=EVO-X2 nproc=16 nproc_all=16 cpus_allowed_list=0-15 observer_cpu=4
+POWER_BEFORE power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=linalg launch=1 rows=46 rc=0 mhz_median_all=2000.0
+LAUNCH_OK suite=linalg launch=1 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=linalg launch=2 rows=46 rc=0 mhz_median_all=2000.0
+LAUNCH_OK suite=linalg launch=2 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=linalg launch=3 rows=46 rc=0 mhz_median_all=2000.0
+LAUNCH_OK suite=linalg launch=3 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=linalg launch=4 rows=46 rc=0 mhz_median_all=2000.0
+LAUNCH_OK suite=linalg launch=4 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=linalg launch=5 rows=46 rc=0 mhz_median_all=2000.0
+LAUNCH_OK suite=linalg launch=5 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+AGG_OK suite=linalg rows=46 gate_rows=2 launches=5
+SUITE_OK suite=linalg launches=5
+POWER_AFTER power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+ALL_OK job=11113 end=2027-01-02T10:18:49+09:00

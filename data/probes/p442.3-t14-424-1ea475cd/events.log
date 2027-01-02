@@ -1,0 +1,4 @@
+job=10905 kind=build rc=1
+job=11112 kind=cell pin=0 suites=fft ops launches=5 rc=0
+job=11113 kind=cell pin=0-3 suites=linalg launches=5 rc=0
+job=11114 kind=cell pin=0-3 suites=contraction launches=5 rc=0

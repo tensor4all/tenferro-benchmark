@@ -1,0 +1,1427 @@
+RAW svd n=2 block=0 ours=1518.7 bare=1298.5 control=1299.0 1297.5
+RAW svd n=2 block=1 ours=1512.8 bare=1299.2 control=1297.7 1298.3
+RAW svd n=2 block=2 ours=1579.3 bare=1302.7 control=1296.7 1298.2
+RAW svd n=2 block=3 ours=1511.8 bare=1299.7 control=1298.3 1297.2
+RAW svd n=2 block=4 ours=1512.8 bare=1297.3 control=1296.8 1298.0
+RAW svd n=2 block=5 ours=1511.1 bare=1297.4 control=1297.4 1297.3
+RAW svd n=2 block=6 ours=1513.1 bare=1298.5 control=1297.9 1298.9
+RAW svd n=2 block=7 ours=1516.2 bare=1298.3 control=1296.2 1297.2
+RAW svd n=2 block=8 ours=1510.1 bare=1298.3 control=1299.4 1298.0
+RAW svd n=2 block=9 ours=1512.5 bare=1296.8 control=1298.2 1297.7
+RAW svd n=2 block=10 ours=1512.9 bare=1297.4 control=1297.6 1298.2
+RAW svd n=2 block=11 ours=1511.1 bare=1297.7 control=1298.5 1297.5
+RAW svd n=2 block=12 ours=1509.6 bare=1297.9 control=1297.0 1298.0
+RAW svd n=2 block=13 ours=1515.0 bare=1296.8 control=1298.0 1299.0
+RAW svd n=2 block=14 ours=1507.9 bare=1297.4 control=1297.2 1298.1
+RAW svd n=2 block=15 ours=1513.2 bare=1298.1 control=1297.3 1298.8
+RAW svd n=2 block=16 ours=1509.9 bare=1302.3 control=1297.0 1297.4
+RAW svd n=2 block=17 ours=1512.2 bare=1297.6 control=1297.8 1296.5
+RAW svd n=2 block=18 ours=1510.1 bare=1298.1 control=1297.2 1297.8
+RAW svd n=2 block=19 ours=1515.0 bare=1298.1 control=1297.8 1297.9
+RAW svd n=2 block=20 ours=1509.5 bare=1297.3 control=1299.0 1297.2
+RAW svd n=2 block=21 ours=1511.6 bare=1298.3 control=1298.1 1297.5
+RAW svd n=2 block=22 ours=1514.6 bare=1300.2 control=1296.5 1296.3
+RAW svd n=2 block=23 ours=1511.4 bare=1298.0 control=1297.0 1291.7
+RAW svd n=2 block=24 ours=1511.9 bare=1296.8 control=1296.8 1298.0
+RAW svd n=2 block=25 ours=1513.3 bare=1298.1 control=1297.7 1299.2
+RAW svd n=2 block=26 ours=1511.5 bare=1297.4 control=1298.1 1297.8
+RAW svd n=2 block=27 ours=1512.1 bare=1298.6 control=1297.1 1297.3
+RAW svd n=2 block=28 ours=1509.5 bare=1297.9 control=1296.7 1297.5
+RAW svd n=2 block=29 ours=1511.7 bare=1298.6 control=1297.7 1296.8
+RAW svd n=8 block=0 ours=6141.3 bare=5875.1 control=5874.2 5868.4
+RAW svd n=8 block=1 ours=6146.5 bare=5869.6 control=5878.8 5889.5
+RAW svd n=8 block=2 ours=6166.5 bare=5901.3 control=5912.7 5913.0
+RAW svd n=8 block=3 ours=6177.5 bare=5908.1 control=5914.6 5913.2
+RAW svd n=8 block=4 ours=6181.3 bare=5873.0 control=5900.3 5893.9
+RAW svd n=8 block=5 ours=6161.2 bare=5942.1 control=5960.5 5965.7
+RAW svd n=8 block=6 ours=6164.9 bare=5960.2 control=5959.6 5964.1
+RAW svd n=8 block=7 ours=6162.8 bare=5967.1 control=5956.5 5957.5
+RAW svd n=8 block=8 ours=6156.5 bare=5949.8 control=5956.4 5993.8
+RAW svd n=8 block=9 ours=6179.6 bare=5898.0 control=5880.3 5869.5
+RAW svd n=8 block=10 ours=6146.2 bare=5874.2 control=5877.5 5879.5
+RAW svd n=8 block=11 ours=6132.2 bare=5875.3 control=5867.1 5861.2
+RAW svd n=8 block=12 ours=6139.5 bare=5873.8 control=5873.8 5869.3
+RAW svd n=8 block=13 ours=6148.6 bare=5877.7 control=5879.9 5874.9
+RAW svd n=8 block=14 ours=6146.1 bare=5871.9 control=5874.3 5897.0
+RAW svd n=8 block=15 ours=6176.9 bare=5964.5 control=5958.5 5965.9
+RAW svd n=8 block=16 ours=6167.3 bare=5961.9 control=5977.4 6060.2
+RAW svd n=8 block=17 ours=6162.2 bare=5962.3 control=5958.6 5960.8
+RAW svd n=8 block=18 ours=6158.7 bare=5959.6 control=5935.9 5958.2
+RAW svd n=8 block=19 ours=6128.6 bare=5961.2 control=5961.5 5961.6
+RAW svd n=8 block=20 ours=6154.9 bare=5962.0 control=5961.6 5947.6
+RAW svd n=8 block=21 ours=6154.5 bare=5935.8 control=5937.2 5964.6
+RAW svd n=8 block=22 ours=6176.2 bare=5962.6 control=5965.2 5960.2
+RAW svd n=8 block=23 ours=6148.2 bare=5968.3 control=5957.9 5973.9
+RAW svd n=8 block=24 ours=6166.4 bare=5956.5 control=5960.5 5962.8
+RAW svd n=8 block=25 ours=6166.9 bare=5955.5 control=5965.5 5949.6
+RAW svd n=8 block=26 ours=6170.6 bare=5966.2 control=5956.6 5964.6
+RAW svd n=8 block=27 ours=6176.8 bare=5953.6 control=5963.5 5957.4
+RAW svd n=8 block=28 ours=6160.6 bare=5951.8 control=5962.5 5967.6
+RAW svd n=8 block=29 ours=6162.3 bare=5967.0 control=5958.1 5956.8
+RAW svd n=32 block=0 ours=49854.4 bare=49708.9 control=49649.4 49368.4
+RAW svd n=32 block=1 ours=49593.4 bare=49281.4 control=49785.4 49808.4
+RAW svd n=32 block=2 ours=49870.9 bare=49646.4 control=49442.4 49321.4
+RAW svd n=32 block=3 ours=49587.4 bare=49513.9 control=49453.9 49281.5
+RAW svd n=32 block=4 ours=49894.9 bare=49559.4 control=49546.4 49645.9
+RAW svd n=32 block=5 ours=49669.4 bare=49602.9 control=49341.9 49508.4
+RAW svd n=32 block=6 ours=50102.4 bare=49872.4 control=49686.9 49387.4
+RAW svd n=32 block=7 ours=49989.9 bare=49377.4 control=49835.4 49574.9
+RAW svd n=32 block=8 ours=49900.9 bare=49672.4 control=49629.4 49853.4
+RAW svd n=32 block=9 ours=49760.4 bare=49463.4 control=49639.4 49487.9
+RAW svd n=32 block=10 ours=50101.9 bare=49776.9 control=49779.4 49711.4
+RAW svd n=32 block=11 ours=49744.4 bare=49650.4 control=49348.4 49584.4
+RAW svd n=32 block=12 ours=49983.4 bare=49453.4 control=49530.4 49480.9
+RAW svd n=32 block=13 ours=49727.4 bare=49580.9 control=49755.9 49530.4
+RAW svd n=32 block=14 ours=49622.4 bare=49597.9 control=49612.9 49784.4
+RAW svd n=32 block=15 ours=50303.9 bare=49771.4 control=50089.9 49658.9
+RAW svd n=32 block=16 ours=49919.9 bare=49506.9 control=49299.9 49609.9
+RAW svd n=32 block=17 ours=49794.9 bare=49686.4 control=49188.9 49261.4
+RAW svd n=32 block=18 ours=50003.4 bare=49514.9 control=49862.9 49401.9
+RAW svd n=32 block=19 ours=50139.9 bare=49557.9 control=49861.4 49735.9
+RAW svd n=32 block=20 ours=49855.4 bare=49592.9 control=49323.9 49147.5
+RAW svd n=32 block=21 ours=49265.4 bare=49122.4 control=49239.9 49597.9
+RAW svd n=32 block=22 ours=49813.4 bare=49476.4 control=49678.4 49498.9
+RAW svd n=32 block=23 ours=49823.9 bare=49563.4 control=49717.9 49644.9
+RAW svd n=32 block=24 ours=49695.4 bare=49378.9 control=49569.4 49865.4
+RAW svd n=32 block=25 ours=50061.4 bare=49560.4 control=49865.4 49624.9
+RAW svd n=32 block=26 ours=50017.4 bare=49794.4 control=49966.9 49691.4
+RAW svd n=32 block=27 ours=49721.4 bare=51762.9 control=49324.9 49695.4
+RAW svd n=32 block=28 ours=49747.4 bare=49780.9 control=49890.4 49744.4
+RAW svd n=32 block=29 ours=49659.9 bare=49473.4 control=49230.9 49274.4
+RAW cholesky n=2 block=0 ours=338.0 bare=245.5 control=245.3 245.5
+RAW cholesky n=2 block=1 ours=337.2 bare=243.5 control=243.1 243.9
+RAW cholesky n=2 block=2 ours=337.0 bare=242.7 control=243.5 243.5
+RAW cholesky n=2 block=3 ours=336.6 bare=241.7 control=242.6 242.5
+RAW cholesky n=2 block=4 ours=337.7 bare=242.5 control=242.6 243.2
+RAW cholesky n=2 block=5 ours=336.5 bare=244.9 control=245.8 245.9
+RAW cholesky n=2 block=6 ours=338.0 bare=245.4 control=245.3 244.9
+RAW cholesky n=2 block=7 ours=338.4 bare=245.4 control=245.6 244.7
+RAW cholesky n=2 block=8 ours=337.9 bare=245.9 control=245.7 245.4
+RAW cholesky n=2 block=9 ours=336.9 bare=245.4 control=245.0 244.6
+RAW cholesky n=2 block=10 ours=337.6 bare=245.1 control=245.3 245.3
+RAW cholesky n=2 block=11 ours=338.5 bare=245.4 control=245.6 245.2
+RAW cholesky n=2 block=12 ours=337.7 bare=245.5 control=247.0 246.2
+RAW cholesky n=2 block=13 ours=337.1 bare=246.0 control=245.0 246.0
+RAW cholesky n=2 block=14 ours=338.3 bare=246.1 control=245.5 246.4
+RAW cholesky n=2 block=15 ours=337.4 bare=245.7 control=244.9 245.9
+RAW cholesky n=2 block=16 ours=336.9 bare=246.2 control=246.0 246.1
+RAW cholesky n=2 block=17 ours=337.6 bare=245.9 control=244.8 245.7
+RAW cholesky n=2 block=18 ours=336.8 bare=245.1 control=245.5 245.9
+RAW cholesky n=2 block=19 ours=337.4 bare=245.8 control=245.8 245.6
+RAW cholesky n=2 block=20 ours=336.6 bare=246.1 control=245.3 245.4
+RAW cholesky n=2 block=21 ours=337.4 bare=246.1 control=246.1 246.3
+RAW cholesky n=2 block=22 ours=338.2 bare=245.8 control=245.1 244.8
+RAW cholesky n=2 block=23 ours=338.7 bare=245.5 control=245.8 245.6
+RAW cholesky n=2 block=24 ours=335.3 bare=245.0 control=245.3 246.4
+RAW cholesky n=2 block=25 ours=337.8 bare=245.9 control=245.5 246.4
+RAW cholesky n=2 block=26 ours=338.1 bare=246.4 control=245.8 245.9
+RAW cholesky n=2 block=27 ours=336.4 bare=245.4 control=246.6 245.4
+RAW cholesky n=2 block=28 ours=342.5 bare=245.0 control=245.5 245.3
+RAW cholesky n=2 block=29 ours=338.9 bare=244.9 control=245.3 244.9
+RAW cholesky n=8 block=0 ours=515.5 bare=422.5 control=422.4 422.7
+RAW cholesky n=8 block=1 ours=515.8 bare=423.0 control=422.5 422.2
+RAW cholesky n=8 block=2 ours=516.3 bare=421.8 control=421.5 421.4
+RAW cholesky n=8 block=3 ours=516.8 bare=422.1 control=421.8 421.8
+RAW cholesky n=8 block=4 ours=515.8 bare=421.9 control=422.5 422.0
+RAW cholesky n=8 block=5 ours=516.4 bare=422.3 control=422.5 422.8
+RAW cholesky n=8 block=6 ours=516.3 bare=421.9 control=421.4 422.2
+RAW cholesky n=8 block=7 ours=516.5 bare=422.3 control=421.6 422.1
+RAW cholesky n=8 block=8 ours=516.9 bare=422.3 control=421.8 422.9
+RAW cholesky n=8 block=9 ours=517.3 bare=422.0 control=421.2 421.8
+RAW cholesky n=8 block=10 ours=513.6 bare=421.7 control=421.3 421.3
+RAW cholesky n=8 block=11 ours=513.9 bare=422.7 control=422.3 421.6
+RAW cholesky n=8 block=12 ours=515.2 bare=420.4 control=420.3 421.5
+RAW cholesky n=8 block=13 ours=516.0 bare=424.1 control=422.5 420.6
+RAW cholesky n=8 block=14 ours=516.9 bare=422.6 control=422.3 421.9
+RAW cholesky n=8 block=15 ours=515.4 bare=422.4 control=422.6 422.4
+RAW cholesky n=8 block=16 ours=516.0 bare=422.1 control=422.6 421.1
+RAW cholesky n=8 block=17 ours=515.4 bare=421.3 control=422.3 422.8
+RAW cholesky n=8 block=18 ours=516.5 bare=421.1 control=421.2 421.5
+RAW cholesky n=8 block=19 ours=517.4 bare=422.5 control=421.7 421.8
+RAW cholesky n=8 block=20 ours=514.1 bare=421.0 control=422.1 422.5
+RAW cholesky n=8 block=21 ours=515.2 bare=421.7 control=421.2 422.1
+RAW cholesky n=8 block=22 ours=515.5 bare=421.9 control=421.1 420.3
+RAW cholesky n=8 block=23 ours=514.4 bare=422.2 control=422.1 420.9
+RAW cholesky n=8 block=24 ours=513.4 bare=420.6 control=421.4 421.8
+RAW cholesky n=8 block=25 ours=511.4 bare=420.9 control=421.7 423.2
+RAW cholesky n=8 block=26 ours=517.5 bare=422.7 control=423.3 422.3
+RAW cholesky n=8 block=27 ours=515.9 bare=422.1 control=421.9 421.7
+RAW cholesky n=8 block=28 ours=512.9 bare=424.2 control=422.0 422.3
+RAW cholesky n=8 block=29 ours=516.3 bare=421.0 control=421.3 421.7
+RAW cholesky n=32 block=0 ours=2135.4 bare=2115.3 control=2125.0 2120.2
+RAW cholesky n=32 block=1 ours=2033.1 bare=2120.4 control=2124.5 2120.6
+RAW cholesky n=32 block=2 ours=2007.0 bare=2116.8 control=2113.3 2114.7
+RAW cholesky n=32 block=3 ours=2052.3 bare=2110.0 control=2120.0 2111.1
+RAW cholesky n=32 block=4 ours=2053.7 bare=2119.6 control=2128.1 2119.4
+RAW cholesky n=32 block=5 ours=2007.7 bare=2125.6 control=2125.9 2121.2
+RAW cholesky n=32 block=6 ours=2013.3 bare=2116.9 control=2117.9 2124.8
+RAW cholesky n=32 block=7 ours=2021.0 bare=2127.2 control=2124.8 2124.8
+RAW cholesky n=32 block=8 ours=2013.3 bare=2111.4 control=2127.2 2131.1
+RAW cholesky n=32 block=9 ours=2057.1 bare=2127.7 control=2117.5 2114.8
+RAW cholesky n=32 block=10 ours=2032.5 bare=2126.1 control=2117.6 2119.4
+RAW cholesky n=32 block=11 ours=2027.5 bare=2117.3 control=2112.4 2112.5
+RAW cholesky n=32 block=12 ours=2011.6 bare=2132.5 control=2129.6 2121.1
+RAW cholesky n=32 block=13 ours=2058.9 bare=2125.0 control=2122.9 2117.4
+RAW cholesky n=32 block=14 ours=2016.5 bare=2179.9 control=2111.7 2117.5
+RAW cholesky n=32 block=15 ours=2026.1 bare=2118.6 control=2110.1 2117.2
+RAW cholesky n=32 block=16 ours=2031.9 bare=2118.6 control=2115.5 2123.3
+RAW cholesky n=32 block=17 ours=2018.6 bare=2111.6 control=2130.2 2124.0
+RAW cholesky n=32 block=18 ours=2058.7 bare=2124.9 control=2122.4 2123.4
+RAW cholesky n=32 block=19 ours=2002.0 bare=2118.3 control=2116.0 2105.8
+RAW cholesky n=32 block=20 ours=2072.4 bare=2119.4 control=2118.4 2120.2
+RAW cholesky n=32 block=21 ours=2002.0 bare=2123.3 control=2114.1 2124.8
+RAW cholesky n=32 block=22 ours=2013.9 bare=2118.1 control=2122.1 2125.6
+RAW cholesky n=32 block=23 ours=2030.1 bare=2115.5 control=2114.6 2120.6
+RAW cholesky n=32 block=24 ours=2039.3 bare=2117.7 control=2116.5 2105.3
+RAW cholesky n=32 block=25 ours=2043.8 bare=2114.5 control=2121.3 2114.8
+RAW cholesky n=32 block=26 ours=2048.2 bare=2120.1 control=2117.3 2111.1
+RAW cholesky n=32 block=27 ours=2024.4 bare=2114.0 control=2123.4 2122.8
+RAW cholesky n=32 block=28 ours=2023.6 bare=2120.8 control=2119.6 2116.9
+RAW cholesky n=32 block=29 ours=2017.1 bare=2113.6 control=2119.4 2117.4
+RAW eigh n=10 f64 threads=1 baseline=seq block=0 ours=5861.8 bare=5678.6 control=5673.2 5682.7
+RAW eigh n=10 f64 threads=1 baseline=seq block=1 ours=5853.2 bare=5683.2 control=5658.1 5659.7
+RAW eigh n=10 f64 threads=1 baseline=seq block=2 ours=5837.4 bare=5662.6 control=5659.6 5655.9
+RAW eigh n=10 f64 threads=1 baseline=seq block=3 ours=5841.7 bare=5662.4 control=5655.8 6022.7
+RAW eigh n=10 f64 threads=1 baseline=seq block=4 ours=5835.7 bare=5661.1 control=5655.0 5656.3
+RAW eigh n=10 f64 threads=1 baseline=seq block=5 ours=5827.4 bare=5661.5 control=5653.1 5650.5
+RAW eigh n=10 f64 threads=1 baseline=seq block=6 ours=5828.3 bare=5650.9 control=5648.9 5646.9
+RAW eigh n=10 f64 threads=1 baseline=seq block=7 ours=5831.4 bare=5649.0 control=5648.2 5646.4
+RAW eigh n=10 f64 threads=1 baseline=seq block=8 ours=5834.8 bare=5649.0 control=5652.5 5643.4
+RAW eigh n=10 f64 threads=1 baseline=seq block=9 ours=5826.5 bare=5646.1 control=5642.3 5646.1
+RAW eigh n=10 f64 threads=1 baseline=seq block=10 ours=5829.0 bare=5649.7 control=5636.0 5644.5
+RAW eigh n=10 f64 threads=1 baseline=seq block=11 ours=5828.2 bare=5650.6 control=5644.9 5643.9
+RAW eigh n=10 f64 threads=1 baseline=seq block=12 ours=5830.0 bare=5643.7 control=5654.4 5644.4
+RAW eigh n=10 f64 threads=1 baseline=seq block=13 ours=5826.5 bare=5646.8 control=5648.6 5645.1
+RAW eigh n=10 f64 threads=1 baseline=seq block=14 ours=5823.2 bare=5649.5 control=5649.8 5653.0
+RAW eigh n=10 f64 threads=1 baseline=seq block=15 ours=5829.1 bare=5646.3 control=5645.3 5653.7
+RAW eigh n=10 f64 threads=1 baseline=seq block=16 ours=5835.0 bare=5648.1 control=5645.0 5643.4
+RAW eigh n=10 f64 threads=1 baseline=seq block=17 ours=5829.2 bare=5648.0 control=5643.7 5644.4
+RAW eigh n=10 f64 threads=1 baseline=seq block=18 ours=5827.9 bare=5649.6 control=5646.1 5653.7
+RAW eigh n=10 f64 threads=1 baseline=seq block=19 ours=5821.6 bare=5654.5 control=5650.8 5650.3
+RAW eigh n=10 f64 threads=1 baseline=seq block=20 ours=5832.3 bare=5649.6 control=5640.3 5646.2
+RAW eigh n=10 f64 threads=1 baseline=seq block=21 ours=5825.6 bare=5651.5 control=5642.6 5654.0
+RAW eigh n=10 f64 threads=1 baseline=seq block=22 ours=5834.8 bare=5659.1 control=5662.9 5655.9
+RAW eigh n=10 f64 threads=1 baseline=seq block=23 ours=5838.7 bare=5657.4 control=5657.2 5648.2
+RAW eigh n=10 f64 threads=1 baseline=seq block=24 ours=5811.5 bare=5656.4 control=5632.7 5648.3
+RAW eigh n=10 f64 threads=1 baseline=seq block=25 ours=5842.0 bare=5640.4 control=5658.6 5669.5
+RAW eigh n=10 f64 threads=1 baseline=seq block=26 ours=5837.5 bare=5653.6 control=5654.0 5651.2
+RAW eigh n=10 f64 threads=1 baseline=seq block=27 ours=5836.8 bare=5654.7 control=5635.4 5650.0
+RAW eigh n=10 f64 threads=1 baseline=seq block=28 ours=5835.7 bare=5654.1 control=5655.7 5661.2
+RAW eigh n=10 f64 threads=1 baseline=seq block=29 ours=5835.6 bare=5655.5 control=5665.3 5652.8
+RAW eigh n=10 c64 threads=1 baseline=seq block=0 ours=8798.1 bare=8625.3 control=8620.8 8619.4
+RAW eigh n=10 c64 threads=1 baseline=seq block=1 ours=8792.6 bare=8627.6 control=8613.0 8623.0
+RAW eigh n=10 c64 threads=1 baseline=seq block=2 ours=8779.5 bare=8622.0 control=8612.9 8613.6
+RAW eigh n=10 c64 threads=1 baseline=seq block=3 ours=8781.0 bare=8610.3 control=8618.8 8602.8
+RAW eigh n=10 c64 threads=1 baseline=seq block=4 ours=8780.9 bare=8615.6 control=8611.2 8618.5
+RAW eigh n=10 c64 threads=1 baseline=seq block=5 ours=8787.3 bare=8617.5 control=8609.8 8604.6
+RAW eigh n=10 c64 threads=1 baseline=seq block=6 ours=8778.8 bare=8628.1 control=8618.1 8615.5
+RAW eigh n=10 c64 threads=1 baseline=seq block=7 ours=8777.5 bare=8614.9 control=8598.5 8603.6
+RAW eigh n=10 c64 threads=1 baseline=seq block=8 ours=8780.0 bare=8606.5 control=8629.2 8628.5
+RAW eigh n=10 c64 threads=1 baseline=seq block=9 ours=8801.3 bare=8631.9 control=8632.2 8628.8
+RAW eigh n=10 c64 threads=1 baseline=seq block=10 ours=8806.4 bare=8627.0 control=8622.2 8626.9
+RAW eigh n=10 c64 threads=1 baseline=seq block=11 ours=8794.4 bare=8633.5 control=8629.1 8632.4
+RAW eigh n=10 c64 threads=1 baseline=seq block=12 ours=8803.4 bare=8624.2 control=8633.5 8625.6
+RAW eigh n=10 c64 threads=1 baseline=seq block=13 ours=8789.3 bare=8618.7 control=8636.3 8619.0
+RAW eigh n=10 c64 threads=1 baseline=seq block=14 ours=8794.1 bare=8626.6 control=8608.1 8608.7
+RAW eigh n=10 c64 threads=1 baseline=seq block=15 ours=8787.2 bare=8605.8 control=8604.7 8609.3
+RAW eigh n=10 c64 threads=1 baseline=seq block=16 ours=8781.9 bare=8617.4 control=8672.1 8622.2
+RAW eigh n=10 c64 threads=1 baseline=seq block=17 ours=8784.3 bare=8618.3 control=8616.9 8632.3
+RAW eigh n=10 c64 threads=1 baseline=seq block=18 ours=8780.5 bare=8620.9 control=8614.5 8610.6
+RAW eigh n=10 c64 threads=1 baseline=seq block=19 ours=8775.0 bare=8609.9 control=8591.7 8601.6
+RAW eigh n=10 c64 threads=1 baseline=seq block=20 ours=8779.6 bare=8588.7 control=8614.4 8596.4
+RAW eigh n=10 c64 threads=1 baseline=seq block=21 ours=8766.9 bare=8587.8 control=8602.3 8595.2
+RAW eigh n=10 c64 threads=1 baseline=seq block=22 ours=8766.5 bare=8588.3 control=8596.9 8596.7
+RAW eigh n=10 c64 threads=1 baseline=seq block=23 ours=8762.8 bare=8589.7 control=8588.8 8594.1
+RAW eigh n=10 c64 threads=1 baseline=seq block=24 ours=8778.9 bare=8590.3 control=8606.8 8608.7
+RAW eigh n=10 c64 threads=1 baseline=seq block=25 ours=8779.2 bare=8619.8 control=8609.2 8608.4
+RAW eigh n=10 c64 threads=1 baseline=seq block=26 ours=8788.5 bare=8613.9 control=8608.6 8616.1
+RAW eigh n=10 c64 threads=1 baseline=seq block=27 ours=8779.5 bare=8609.2 control=8610.3 8616.9
+RAW eigh n=10 c64 threads=1 baseline=seq block=28 ours=8777.1 bare=8583.4 control=8613.7 8610.6
+RAW eigh n=10 c64 threads=1 baseline=seq block=29 ours=8770.3 bare=8599.6 control=8592.0 8596.5
+RAW eigh n=20 f64 threads=1 baseline=seq block=0 ours=18684.4 bare=18507.2 control=18480.9 18515.4
+RAW eigh n=20 f64 threads=1 baseline=seq block=1 ours=18689.6 bare=18567.4 control=18435.9 18485.9
+RAW eigh n=20 f64 threads=1 baseline=seq block=2 ours=18682.9 bare=18462.2 control=18462.9 18461.1
+RAW eigh n=20 f64 threads=1 baseline=seq block=3 ours=18662.8 bare=18481.8 control=18547.9 18493.9
+RAW eigh n=20 f64 threads=1 baseline=seq block=4 ours=18652.6 bare=18515.9 control=18457.6 18435.2
+RAW eigh n=20 f64 threads=1 baseline=seq block=5 ours=18648.3 bare=18457.4 control=18490.7 18452.9
+RAW eigh n=20 f64 threads=1 baseline=seq block=6 ours=18643.3 bare=18491.3 control=18482.0 18518.5
+RAW eigh n=20 f64 threads=1 baseline=seq block=7 ours=18686.4 bare=18531.5 control=18528.7 18558.3
+RAW eigh n=20 f64 threads=1 baseline=seq block=8 ours=18624.6 bare=18467.0 control=18476.5 18471.6
+RAW eigh n=20 f64 threads=1 baseline=seq block=9 ours=18677.4 bare=18482.0 control=18487.2 18502.8
+RAW eigh n=20 f64 threads=1 baseline=seq block=10 ours=18690.7 bare=18450.2 control=18454.6 18442.0
+RAW eigh n=20 f64 threads=1 baseline=seq block=11 ours=18596.6 bare=18443.5 control=18416.3 18462.2
+RAW eigh n=20 f64 threads=1 baseline=seq block=12 ours=18594.6 bare=18427.6 control=18484.4 18466.8
+RAW eigh n=20 f64 threads=1 baseline=seq block=13 ours=18635.7 bare=18446.1 control=18454.8 18455.9
+RAW eigh n=20 f64 threads=1 baseline=seq block=14 ours=18667.0 bare=18416.8 control=18459.0 18435.4
+RAW eigh n=20 f64 threads=1 baseline=seq block=15 ours=18602.4 bare=18436.8 control=18447.4 18415.7
+RAW eigh n=20 f64 threads=1 baseline=seq block=16 ours=18580.5 bare=18381.5 control=18427.0 18431.3
+RAW eigh n=20 f64 threads=1 baseline=seq block=17 ours=18552.9 bare=18404.8 control=18401.8 18407.2
+RAW eigh n=20 f64 threads=1 baseline=seq block=18 ours=18571.6 bare=18383.1 control=18391.6 18424.2
+RAW eigh n=20 f64 threads=1 baseline=seq block=19 ours=18585.7 bare=18443.3 control=18421.3 18415.9
+RAW eigh n=20 f64 threads=1 baseline=seq block=20 ours=18593.7 bare=18441.6 control=18444.4 18446.3
+RAW eigh n=20 f64 threads=1 baseline=seq block=21 ours=18623.1 bare=18447.4 control=18467.4 18434.1
+RAW eigh n=20 f64 threads=1 baseline=seq block=22 ours=18636.3 bare=18427.2 control=18437.0 18457.9
+RAW eigh n=20 f64 threads=1 baseline=seq block=23 ours=18584.4 bare=18468.9 control=18427.9 18407.0
+RAW eigh n=20 f64 threads=1 baseline=seq block=24 ours=18610.2 bare=18420.9 control=18431.6 18410.4
+RAW eigh n=20 f64 threads=1 baseline=seq block=25 ours=18592.0 bare=18397.9 control=18426.3 18449.8
+RAW eigh n=20 f64 threads=1 baseline=seq block=26 ours=18577.6 bare=18386.1 control=18395.4 18415.7
+RAW eigh n=20 f64 threads=1 baseline=seq block=27 ours=18602.4 bare=18409.2 control=18385.0 18394.6
+RAW eigh n=20 f64 threads=1 baseline=seq block=28 ours=18575.7 bare=18397.0 control=18410.0 18386.5
+RAW eigh n=20 f64 threads=1 baseline=seq block=29 ours=18549.8 bare=18386.6 control=18392.9 18400.7
+RAW eigh n=20 c64 threads=1 baseline=seq block=0 ours=30965.3 bare=30966.2 control=30989.3 30953.1
+RAW eigh n=20 c64 threads=1 baseline=seq block=1 ours=30918.1 bare=30942.2 control=30952.5 30952.5
+RAW eigh n=20 c64 threads=1 baseline=seq block=2 ours=30922.2 bare=30977.8 control=30945.9 30906.8
+RAW eigh n=20 c64 threads=1 baseline=seq block=3 ours=30937.5 bare=30954.3 control=30957.2 30922.2
+RAW eigh n=20 c64 threads=1 baseline=seq block=4 ours=30933.7 bare=30940.9 control=30878.7 30904.3
+RAW eigh n=20 c64 threads=1 baseline=seq block=5 ours=30973.4 bare=30940.6 control=30975.9 30940.0
+RAW eigh n=20 c64 threads=1 baseline=seq block=6 ours=30975.3 bare=30949.3 control=30954.3 30937.8
+RAW eigh n=20 c64 threads=1 baseline=seq block=7 ours=30823.4 bare=30913.1 control=30867.8 30848.1
+RAW eigh n=20 c64 threads=1 baseline=seq block=8 ours=30830.3 bare=30865.6 control=30851.5 30806.2
+RAW eigh n=20 c64 threads=1 baseline=seq block=9 ours=30881.5 bare=30883.7 control=30836.5 30790.3
+RAW eigh n=20 c64 threads=1 baseline=seq block=10 ours=30873.1 bare=30906.2 control=30942.8 30881.2
+RAW eigh n=20 c64 threads=1 baseline=seq block=11 ours=30890.6 bare=30913.7 control=30868.4 30921.5
+RAW eigh n=20 c64 threads=1 baseline=seq block=12 ours=30910.9 bare=30930.3 control=30857.2 30861.2
+RAW eigh n=20 c64 threads=1 baseline=seq block=13 ours=30885.6 bare=30930.3 control=30910.3 30859.3
+RAW eigh n=20 c64 threads=1 baseline=seq block=14 ours=30829.7 bare=30905.0 control=30869.0 30950.0
+RAW eigh n=20 c64 threads=1 baseline=seq block=15 ours=30958.1 bare=30919.0 control=30953.7 30979.0
+RAW eigh n=20 c64 threads=1 baseline=seq block=16 ours=30925.0 bare=30926.2 control=30953.1 30896.5
+RAW eigh n=20 c64 threads=1 baseline=seq block=17 ours=30854.7 bare=30880.3 control=30870.9 30825.3
+RAW eigh n=20 c64 threads=1 baseline=seq block=18 ours=30850.9 bare=30840.6 control=30900.3 30896.8
+RAW eigh n=20 c64 threads=1 baseline=seq block=19 ours=30852.5 bare=30860.0 control=30857.5 30855.9
+RAW eigh n=20 c64 threads=1 baseline=seq block=20 ours=30841.8 bare=30840.6 control=30839.0 30827.8
+RAW eigh n=20 c64 threads=1 baseline=seq block=21 ours=30857.2 bare=30830.3 control=30809.1 30866.8
+RAW eigh n=20 c64 threads=1 baseline=seq block=22 ours=30815.6 bare=30850.6 control=30880.9 30873.4
+RAW eigh n=20 c64 threads=1 baseline=seq block=23 ours=30846.8 bare=30836.5 control=30933.7 30874.0
+RAW eigh n=20 c64 threads=1 baseline=seq block=24 ours=30846.8 bare=30861.8 control=30856.2 30888.7
+RAW eigh n=20 c64 threads=1 baseline=seq block=25 ours=30885.9 bare=30881.2 control=30858.7 30900.3
+RAW eigh n=20 c64 threads=1 baseline=seq block=26 ours=30823.4 bare=30876.5 control=30866.8 30924.7
+RAW eigh n=20 c64 threads=1 baseline=seq block=27 ours=30921.5 bare=30929.3 control=30878.7 30866.2
+RAW eigh n=20 c64 threads=1 baseline=seq block=28 ours=30890.6 bare=30880.0 control=30926.5 30879.7
+RAW eigh n=20 c64 threads=1 baseline=seq block=29 ours=31164.0 bare=30875.9 control=30879.7 30932.2
+RAW eigh n=40 f64 threads=1 baseline=seq block=0 ours=45406.3 bare=45064.5 control=44969.0 44967.3
+RAW eigh n=40 f64 threads=1 baseline=seq block=1 ours=45358.1 bare=44979.5 control=45013.1 44952.2
+RAW eigh n=40 f64 threads=1 baseline=seq block=2 ours=45383.6 bare=45100.4 control=44961.3 44959.5
+RAW eigh n=40 f64 threads=1 baseline=seq block=3 ours=45362.7 bare=44960.9 control=45035.8 44964.5
+RAW eigh n=40 f64 threads=1 baseline=seq block=4 ours=45258.1 bare=44918.2 control=44995.0 45026.3
+RAW eigh n=40 f64 threads=1 baseline=seq block=5 ours=45376.8 bare=45014.0 control=45067.2 47934.9
+RAW eigh n=40 f64 threads=1 baseline=seq block=6 ours=45329.5 bare=44950.9 control=45109.5 45035.4
+RAW eigh n=40 f64 threads=1 baseline=seq block=7 ours=45445.4 bare=44991.8 control=45063.2 44963.1
+RAW eigh n=40 f64 threads=1 baseline=seq block=8 ours=45347.6 bare=44980.9 control=45030.9 44986.8
+RAW eigh n=40 f64 threads=1 baseline=seq block=9 ours=45400.4 bare=45042.7 control=45013.1 44970.4
+RAW eigh n=40 f64 threads=1 baseline=seq block=10 ours=45345.9 bare=44987.7 control=44914.5 44964.0
+RAW eigh n=40 f64 threads=1 baseline=seq block=11 ours=45299.5 bare=44999.0 control=44970.9 44973.1
+RAW eigh n=40 f64 threads=1 baseline=seq block=12 ours=45313.5 bare=45009.5 control=44947.7 44999.1
+RAW eigh n=40 f64 threads=1 baseline=seq block=13 ours=45341.3 bare=44969.0 control=45013.1 45022.2
+RAW eigh n=40 f64 threads=1 baseline=seq block=14 ours=45352.7 bare=44961.3 control=45042.2 44926.8
+RAW eigh n=40 f64 threads=1 baseline=seq block=15 ours=45340.9 bare=44907.2 control=44985.0 44954.5
+RAW eigh n=40 f64 threads=1 baseline=seq block=16 ours=45352.7 bare=45017.2 control=45051.3 44996.3
+RAW eigh n=40 f64 threads=1 baseline=seq block=17 ours=45381.7 bare=44971.3 control=45010.4 44959.5
+RAW eigh n=40 f64 threads=1 baseline=seq block=18 ours=45425.4 bare=45000.9 control=45030.9 44995.9
+RAW eigh n=40 f64 threads=1 baseline=seq block=19 ours=45367.2 bare=44971.3 control=45064.0 44990.0
+RAW eigh n=40 f64 threads=1 baseline=seq block=20 ours=45383.6 bare=45003.1 control=44984.9 44992.2
+RAW eigh n=40 f64 threads=1 baseline=seq block=21 ours=45382.7 bare=44951.8 control=45025.4 44999.5
+RAW eigh n=40 f64 threads=1 baseline=seq block=22 ours=45333.6 bare=45047.2 control=44965.4 44959.0
+RAW eigh n=40 f64 threads=1 baseline=seq block=23 ours=45358.1 bare=45000.0 control=45029.0 45035.4
+RAW eigh n=40 f64 threads=1 baseline=seq block=24 ours=45347.2 bare=44982.7 control=45018.2 47739.0
+RAW eigh n=40 f64 threads=1 baseline=seq block=25 ours=45347.2 bare=45040.4 control=44980.9 44950.4
+RAW eigh n=40 f64 threads=1 baseline=seq block=26 ours=45315.4 bare=45026.3 control=44938.6 44987.2
+RAW eigh n=40 f64 threads=1 baseline=seq block=27 ours=45379.0 bare=45064.0 control=45062.7 44996.3
+RAW eigh n=40 f64 threads=1 baseline=seq block=28 ours=45323.1 bare=44974.0 control=44970.0 44914.5
+RAW eigh n=40 f64 threads=1 baseline=seq block=29 ours=45292.6 bare=45023.6 control=44998.1 44867.7
+RAW eigh n=40 c64 threads=1 baseline=seq block=0 ours=101982.4 bare=101909.0 control=102114.6 101715.8
+RAW eigh n=40 c64 threads=1 baseline=seq block=1 ours=101992.3 bare=102057.9 control=101889.0 102118.0
+RAW eigh n=40 c64 threads=1 baseline=seq block=2 ours=101967.9 bare=101923.4 control=102006.8 101880.2
+RAW eigh n=40 c64 threads=1 baseline=seq block=3 ours=102033.4 bare=102066.8 control=102046.8 101826.9
+RAW eigh n=40 c64 threads=1 baseline=seq block=4 ours=101980.1 bare=102072.3 control=102040.1 102041.3
+RAW eigh n=40 c64 threads=1 baseline=seq block=5 ours=102043.4 bare=102057.9 control=101987.9 102153.6
+RAW eigh n=40 c64 threads=1 baseline=seq block=6 ours=101911.2 bare=102001.2 control=102113.4 101906.9
+RAW eigh n=40 c64 threads=1 baseline=seq block=7 ours=102025.7 bare=102124.6 control=102009.0 101950.2
+RAW eigh n=40 c64 threads=1 baseline=seq block=8 ours=102050.1 bare=102054.6 control=102139.0 102104.6
+RAW eigh n=40 c64 threads=1 baseline=seq block=9 ours=102062.3 bare=102125.8 control=101967.9 101981.3
+RAW eigh n=40 c64 threads=1 baseline=seq block=10 ours=101853.4 bare=101910.1 control=102081.2 102242.3
+RAW eigh n=40 c64 threads=1 baseline=seq block=11 ours=102012.3 bare=102049.1 control=101940.1 102099.1
+RAW eigh n=40 c64 threads=1 baseline=seq block=12 ours=102014.6 bare=103459.0 control=102110.1 102062.3
+RAW eigh n=40 c64 threads=1 baseline=seq block=13 ours=101996.9 bare=101834.6 control=102037.9 102056.8
+RAW eigh n=40 c64 threads=1 baseline=seq block=14 ours=102099.0 bare=102086.8 control=102308.0 102241.2
+RAW eigh n=40 c64 threads=1 baseline=seq block=15 ours=101920.1 bare=101975.7 control=101860.2 101964.6
+RAW eigh n=40 c64 threads=1 baseline=seq block=16 ours=101723.4 bare=101963.4 control=102125.8 101944.6
+RAW eigh n=40 c64 threads=1 baseline=seq block=17 ours=102011.3 bare=101963.4 control=101952.3 101919.0
+RAW eigh n=40 c64 threads=1 baseline=seq block=18 ours=102035.7 bare=102039.0 control=101936.9 102017.9
+RAW eigh n=40 c64 threads=1 baseline=seq block=19 ours=101935.8 bare=101961.2 control=102012.3 102025.7
+RAW eigh n=40 c64 threads=1 baseline=seq block=20 ours=101945.7 bare=101898.0 control=101955.7 101970.1
+RAW eigh n=40 c64 threads=1 baseline=seq block=21 ours=102080.2 bare=101942.3 control=101851.2 101973.4
+RAW eigh n=40 c64 threads=1 baseline=seq block=22 ours=102030.1 bare=101726.9 control=101966.8 102091.2
+RAW eigh n=40 c64 threads=1 baseline=seq block=23 ours=101967.9 bare=102098.0 control=101856.8 101926.8
+RAW eigh n=40 c64 threads=1 baseline=seq block=24 ours=101911.2 bare=101932.4 control=102003.4 102031.2
+RAW eigh n=40 c64 threads=1 baseline=seq block=25 ours=101764.6 bare=101884.7 control=102555.7 102017.9
+RAW eigh n=40 c64 threads=1 baseline=seq block=26 ours=101949.0 bare=102082.4 control=102090.1 101952.3
+RAW eigh n=40 c64 threads=1 baseline=seq block=27 ours=101857.9 bare=102100.2 control=101917.9 101995.7
+RAW eigh n=40 c64 threads=1 baseline=seq block=28 ours=102071.2 bare=101923.6 control=101989.0 102207.9
+RAW eigh n=40 c64 threads=1 baseline=seq block=29 ours=101967.9 bare=101888.0 control=102051.2 101972.3
+RAW eigh n=60 f64 threads=1 baseline=seq block=0 ours=103106.8 bare=102471.2 control=102581.2 101769.1
+RAW eigh n=60 f64 threads=1 baseline=seq block=1 ours=102363.4 bare=101863.4 control=102365.7 102271.2
+RAW eigh n=60 f64 threads=1 baseline=seq block=2 ours=102016.8 bare=101676.9 control=101516.8 100784.7
+RAW eigh n=60 f64 threads=1 baseline=seq block=3 ours=101541.3 bare=100759.0 control=101981.2 102113.4
+RAW eigh n=60 f64 threads=1 baseline=seq block=4 ours=101505.8 bare=100961.2 control=101988.0 101367.9
+RAW eigh n=60 f64 threads=1 baseline=seq block=5 ours=101639.0 bare=101823.4 control=101203.6 101606.8
+RAW eigh n=60 f64 threads=1 baseline=seq block=6 ours=101818.0 bare=101473.4 control=102401.2 102309.0
+RAW eigh n=60 f64 threads=1 baseline=seq block=7 ours=101485.7 bare=101625.8 control=100982.4 100914.6
+RAW eigh n=60 f64 threads=1 baseline=seq block=8 ours=101649.1 bare=101131.2 control=101834.6 100952.4
+RAW eigh n=60 f64 threads=1 baseline=seq block=9 ours=102342.3 bare=102857.9 control=102186.8 102008.0
+RAW eigh n=60 f64 threads=1 baseline=seq block=10 ours=101472.3 bare=101286.8 control=101233.6 102256.8
+RAW eigh n=60 f64 threads=1 baseline=seq block=11 ours=101770.1 bare=102370.1 control=102170.2 102572.3
+RAW eigh n=60 f64 threads=1 baseline=seq block=12 ours=102470.1 bare=102575.7 control=102882.3 102841.2
+RAW eigh n=60 f64 threads=1 baseline=seq block=13 ours=101628.0 bare=101580.1 control=101712.3 100946.9
+RAW eigh n=60 f64 threads=1 baseline=seq block=14 ours=102100.1 bare=102477.9 control=101352.3 101298.0
+RAW eigh n=60 f64 threads=1 baseline=seq block=15 ours=101240.2 bare=100937.9 control=101384.6 101491.3
+RAW eigh n=60 f64 threads=1 baseline=seq block=16 ours=101512.3 bare=102339.0 control=102351.2 101443.6
+RAW eigh n=60 f64 threads=1 baseline=seq block=17 ours=101934.7 bare=101389.0 control=102599.1 103785.6
+RAW eigh n=60 f64 threads=1 baseline=seq block=18 ours=103334.6 bare=102744.6 control=102882.3 103354.6
+RAW eigh n=60 f64 threads=1 baseline=seq block=19 ours=102824.6 bare=103189.0 control=103147.9 102575.7
+RAW eigh n=60 f64 threads=1 baseline=seq block=20 ours=103101.2 bare=102631.2 control=102950.1 103159.0
+RAW eigh n=60 f64 threads=1 baseline=seq block=21 ours=102925.7 bare=102933.4 control=102101.2 102626.8
+RAW eigh n=60 f64 threads=1 baseline=seq block=22 ours=102721.2 bare=102250.1 control=102674.6 102959.0
+RAW eigh n=60 f64 threads=1 baseline=seq block=23 ours=102394.7 bare=103264.6 control=103275.7 103511.1
+RAW eigh n=60 f64 threads=1 baseline=seq block=24 ours=102779.0 bare=103236.8 control=102637.9 102659.0
+RAW eigh n=60 f64 threads=1 baseline=seq block=25 ours=102787.9 bare=102916.8 control=102655.7 102329.1
+RAW eigh n=60 f64 threads=1 baseline=seq block=26 ours=103154.4 bare=102359.1 control=102759.0 102733.4
+RAW eigh n=60 f64 threads=1 baseline=seq block=27 ours=101827.9 bare=102676.8 control=102765.7 102056.8
+RAW eigh n=60 f64 threads=1 baseline=seq block=28 ours=103301.2 bare=103215.7 control=102490.1 101776.9
+RAW eigh n=60 f64 threads=1 baseline=seq block=29 ours=101957.9 bare=101702.3 control=102185.7 102916.8
+RAW eigh n=60 c64 threads=1 baseline=seq block=0 ours=212299.2 bare=211363.4 control=211293.4 211239.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=1 ours=212889.4 bare=211575.4 control=211565.4 211385.2
+RAW eigh n=60 c64 threads=1 baseline=seq block=2 ours=212411.4 bare=211533.4 control=211171.4 211343.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=3 ours=212379.4 bare=211391.4 control=211453.2 211343.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=4 ours=213119.4 bare=211623.4 control=212995.4 211731.2
+RAW eigh n=60 c64 threads=1 baseline=seq block=5 ours=212509.4 bare=211483.4 control=211495.4 211487.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=6 ours=212453.2 bare=211553.4 control=211823.4 211425.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=7 ours=212501.4 bare=211349.4 control=211541.4 211503.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=8 ours=212505.2 bare=211967.4 control=211267.4 211395.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=9 ours=212493.2 bare=211339.4 control=211113.6 211335.2
+RAW eigh n=60 c64 threads=1 baseline=seq block=10 ours=212391.4 bare=211401.4 control=211215.4 211489.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=11 ours=212079.4 bare=211353.4 control=211383.2 210985.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=12 ours=212479.4 bare=211323.4 control=211787.4 211137.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=13 ours=212267.2 bare=211261.4 control=211417.4 211343.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=14 ours=212891.4 bare=211483.4 control=211319.4 211307.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=15 ours=212335.2 bare=211259.4 control=211173.4 211287.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=16 ours=212179.4 bare=211427.4 control=211359.4 211969.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=17 ours=212165.4 bare=211265.2 control=211407.4 210969.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=18 ours=212425.4 bare=211443.4 control=211281.4 211325.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=19 ours=212237.2 bare=211187.4 control=211311.4 211527.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=20 ours=212323.4 bare=211329.4 control=211331.4 211021.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=21 ours=212023.2 bare=211493.4 control=211299.4 211365.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=22 ours=212255.4 bare=211315.4 control=211277.4 211347.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=23 ours=212407.2 bare=211371.4 control=211431.4 211187.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=24 ours=212255.4 bare=211159.4 control=211153.4 210921.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=25 ours=212479.2 bare=211447.4 control=211183.4 211117.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=26 ours=212197.4 bare=211451.4 control=211355.4 211159.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=27 ours=212197.4 bare=211351.4 control=211523.4 211023.2
+RAW eigh n=60 c64 threads=1 baseline=seq block=28 ours=212241.4 bare=211355.4 control=210955.4 211169.4
+RAW eigh n=60 c64 threads=1 baseline=seq block=29 ours=211907.4 bare=211485.4 control=210571.4 211669.4
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=0 ours=5919.9 bare=5688.7 control=5697.6 5704.6
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=1 ours=6133.1 bare=5701.6 control=5770.9 5701.7
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=2 ours=5920.0 bare=5693.9 control=5672.8 5673.2
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=3 ours=6090.1 bare=5670.3 control=5680.5 5678.5
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=4 ours=5888.9 bare=5656.7 control=5661.4 5665.8
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=5 ours=6075.3 bare=5658.1 control=5666.8 5660.9
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=6 ours=5889.1 bare=5665.0 control=5657.9 5658.1
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=7 ours=6073.9 bare=5664.6 control=5667.8 5661.2
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=8 ours=5884.7 bare=5660.2 control=5661.1 5654.6
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=9 ours=6065.2 bare=5661.0 control=5671.5 5659.8
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=10 ours=5885.4 bare=5661.8 control=5663.0 5661.7
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=11 ours=6059.0 bare=5664.6 control=5665.9 5661.6
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=12 ours=5886.8 bare=5660.8 control=5655.2 5661.8
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=13 ours=6018.2 bare=5648.1 control=5662.4 5671.3
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=14 ours=5891.4 bare=5660.7 control=5648.7 5651.0
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=15 ours=5891.7 bare=5662.0 control=5660.7 5660.1
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=16 ours=5897.2 bare=5663.8 control=5665.2 5661.4
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=17 ours=5891.8 bare=5661.1 control=5655.7 5662.8
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=18 ours=5887.5 bare=5662.6 control=5661.3 5658.3
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=19 ours=5880.3 bare=5658.4 control=5660.2 5711.2
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=20 ours=5876.9 bare=5656.9 control=5665.9 5660.3
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=21 ours=5882.2 bare=5661.2 control=5654.8 5656.2
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=22 ours=5886.6 bare=5659.1 control=5658.6 5659.8
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=23 ours=5890.4 bare=5635.8 control=5663.6 5659.4
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=24 ours=5887.7 bare=5661.4 control=5660.3 5657.6
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=25 ours=5882.7 bare=5658.1 control=5659.1 5661.0
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=26 ours=5885.4 bare=5653.3 control=5658.5 5659.8
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=27 ours=5880.2 bare=5654.0 control=5654.7 5655.4
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=28 ours=5886.1 bare=5660.7 control=5660.5 5659.0
+RAW eigh n=10 f64 threads=2 baseline=team-kept block=29 ours=5883.2 bare=5667.6 control=5671.7 5660.8
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=0 ours=8921.7 bare=8668.3 control=8669.6 8669.2
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=1 ours=8909.4 bare=8659.8 control=8668.3 8660.6
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=2 ours=8905.4 bare=8664.1 control=8695.6 8667.5
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=3 ours=8898.0 bare=8671.8 control=8669.3 8661.3
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=4 ours=8903.8 bare=8666.7 control=8762.6 8671.8
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=5 ours=8904.4 bare=8666.6 control=8662.6 8672.7
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=6 ours=8914.2 bare=8643.8 control=8662.8 8636.6
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=7 ours=8899.3 bare=8667.8 control=8665.7 8656.6
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=8 ours=8905.9 bare=8653.6 control=8655.4 8660.5
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=9 ours=8914.7 bare=8658.9 control=8667.8 8673.9
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=10 ours=8913.4 bare=8673.8 control=8668.4 8664.1
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=11 ours=8897.5 bare=8654.4 control=8670.5 8679.5
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=12 ours=9269.4 bare=8792.4 control=8671.5 8675.6
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=13 ours=8914.0 bare=8665.5 control=8667.8 8671.6
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=14 ours=9206.0 bare=8806.0 control=8686.1 8678.2
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=15 ours=8918.3 bare=8682.0 control=8677.7 8676.8
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=16 ours=9215.7 bare=8814.7 control=8677.9 8681.2
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=17 ours=8913.9 bare=8678.0 control=8682.3 8671.4
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=18 ours=9198.4 bare=8800.6 control=8686.0 8672.5
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=19 ours=8914.9 bare=8678.8 control=8680.6 8685.4
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=20 ours=9221.4 bare=8784.2 control=8673.6 8681.5
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=21 ours=9355.6 bare=8683.1 control=8687.4 8691.7
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=22 ours=9182.8 bare=8685.5 control=8681.7 8692.8
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=23 ours=9164.4 bare=8693.4 control=8691.6 8679.1
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=24 ours=9188.0 bare=8679.6 control=8689.2 8672.3
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=25 ours=8930.1 bare=8695.3 control=8688.2 8669.5
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=26 ours=9187.0 bare=8668.8 control=8671.8 8659.3
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=27 ours=8900.7 bare=8667.6 control=8660.7 8661.2
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=28 ours=9179.5 bare=8665.9 control=8657.0 8664.0
+RAW eigh n=10 c64 threads=2 baseline=team-kept block=29 ours=8897.2 bare=8668.5 control=8675.6 8662.7
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=0 ours=18737.7 bare=18334.2 control=18382.1 18381.1
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=1 ours=18638.8 bare=18357.0 control=18302.6 18367.2
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=2 ours=18670.9 bare=18415.5 control=18360.4 18425.3
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=3 ours=19715.2 bare=18457.9 control=19019.6 18376.2
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=4 ours=18761.3 bare=18426.4 control=18372.1 18378.3
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=5 ours=19748.2 bare=18351.3 control=19002.2 18356.2
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=6 ours=18734.7 bare=18351.7 control=18352.5 18369.8
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=7 ours=18693.9 bare=18333.2 control=18365.3 18339.6
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=8 ours=18663.9 bare=18346.2 control=18317.2 18294.0
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=9 ours=18643.9 bare=18332.1 control=18339.8 18293.2
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=10 ours=18622.4 bare=18331.9 control=18307.5 18300.4
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=11 ours=18591.5 bare=18303.8 control=18298.1 18327.0
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=12 ours=18684.9 bare=18353.2 control=18319.4 18299.4
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=13 ours=18637.2 bare=18326.8 control=18340.7 18369.6
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=14 ours=18633.0 bare=18285.3 control=18334.7 18320.0
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=15 ours=18653.4 bare=18368.9 control=18327.3 18325.3
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=16 ours=18630.9 bare=18314.5 control=18345.5 18338.8
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=17 ours=18633.4 bare=18314.0 control=18301.5 18316.4
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=18 ours=18586.6 bare=18321.1 control=18338.7 18347.2
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=19 ours=18634.1 bare=18365.3 control=18269.1 18282.1
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=20 ours=18586.8 bare=18264.3 control=18273.2 18308.9
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=21 ours=18592.2 bare=18282.8 control=18299.6 18263.6
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=22 ours=18560.9 bare=18274.7 control=18212.1 18257.7
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=23 ours=18552.6 bare=18275.7 control=18252.6 18250.6
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=24 ours=18632.2 bare=18296.0 control=18258.7 18267.5
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=25 ours=18574.7 bare=18268.7 control=18250.2 18308.9
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=26 ours=18572.8 bare=18238.7 control=18303.4 18341.7
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=27 ours=18549.2 bare=18283.2 control=18280.0 18272.6
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=28 ours=18607.0 bare=18257.9 control=18272.3 18282.6
+RAW eigh n=20 f64 threads=2 baseline=team-kept block=29 ours=18593.9 bare=18259.1 control=18314.7 18296.0
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=0 ours=30941.2 bare=30663.7 control=30686.2 30755.0
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=1 ours=31036.5 bare=30744.3 control=30750.0 30722.2
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=2 ours=31000.6 bare=30700.0 control=30763.4 30724.3
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=3 ours=30981.8 bare=30680.3 control=30707.5 30703.7
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=4 ours=30966.2 bare=30707.5 control=30691.2 30684.7
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=5 ours=30962.4 bare=30707.5 control=30716.9 30700.6
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=6 ours=30984.0 bare=30763.4 control=30733.4 30755.6
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=7 ours=30948.7 bare=30718.1 control=30675.3 30711.2
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=8 ours=30943.1 bare=30721.9 control=30659.4 30660.6
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=9 ours=30921.2 bare=30683.4 control=30702.5 30669.0
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=10 ours=30958.1 bare=30742.8 control=30691.2 30663.4
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=11 ours=30956.5 bare=30657.2 control=30717.8 30654.7
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=12 ours=30855.9 bare=30681.8 control=30655.6 30990.0
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=13 ours=30876.5 bare=30710.9 control=30638.4 31403.7
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=14 ours=31112.5 bare=30705.0 control=30636.2 30692.5
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=15 ours=33152.7 bare=30645.6 control=30675.9 30674.3
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=16 ours=30940.6 bare=30649.0 control=30666.2 30627.8
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=17 ours=30928.1 bare=30679.7 control=30652.5 30686.5
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=18 ours=30929.7 bare=30620.9 control=30580.6 30612.2
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=19 ours=30880.6 bare=30621.2 control=30610.6 30654.0
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=20 ours=30893.1 bare=30683.8 control=30650.9 30633.4
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=21 ours=30852.8 bare=30591.8 control=30597.5 30571.2
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=22 ours=30764.0 bare=30649.0 control=30580.6 30609.1
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=23 ours=30870.9 bare=30612.8 control=30640.3 30587.2
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=24 ours=30862.2 bare=30614.7 control=30580.6 30602.5
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=25 ours=30854.1 bare=30590.9 control=30590.3 30554.3
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=26 ours=30840.9 bare=30570.3 control=30566.2 30550.6
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=27 ours=30812.5 bare=30562.8 control=30553.8 30562.2
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=28 ours=30853.4 bare=30563.1 control=30580.9 30552.2
+RAW eigh n=20 c64 threads=2 baseline=team-kept block=29 ours=30818.1 bare=30643.4 control=30577.5 30635.9
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=0 ours=45678.6 bare=45320.5 control=45249.0 45291.0
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=1 ours=45583.3 bare=45216.2 control=45312.9 45333.9
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=2 ours=45570.5 bare=45359.0 control=45243.8 45538.6
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=3 ours=45562.9 bare=45230.0 control=45296.7 45253.3
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=4 ours=45581.9 bare=45298.1 control=45321.4 45299.1
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=5 ours=45587.1 bare=45217.7 control=45348.1 45287.1
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=6 ours=45580.0 bare=45316.7 control=45341.0 45320.5
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=7 ours=45566.2 bare=45332.4 control=45291.5 45300.0
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=8 ours=45561.0 bare=45211.0 control=45291.0 45274.3
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=9 ours=45557.1 bare=45217.6 control=45243.9 45237.7
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=10 ours=45516.7 bare=45217.6 control=45184.3 45193.3
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=11 ours=45521.4 bare=45253.8 control=45215.8 45360.5
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=12 ours=45548.6 bare=45258.6 control=45203.3 45249.0
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=13 ours=46158.1 bare=45220.0 control=45298.6 45234.3
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=14 ours=45575.2 bare=45257.1 control=45253.4 45219.0
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=15 ours=45556.7 bare=45243.8 control=45181.0 45377.6
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=16 ours=45451.0 bare=45261.0 control=45236.2 45229.0
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=17 ours=45543.3 bare=45278.6 control=45198.1 45320.0
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=18 ours=45572.4 bare=45271.9 control=45211.5 45231.9
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=19 ours=45539.5 bare=45239.5 control=45273.8 45211.4
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=20 ours=45570.0 bare=45310.5 control=45252.9 45276.7
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=21 ours=45624.3 bare=45274.8 control=45183.8 45247.1
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=22 ours=45531.4 bare=45221.9 control=45232.9 45222.9
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=23 ours=45516.7 bare=45337.1 control=45256.7 45276.2
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=24 ours=45595.2 bare=45296.2 control=45311.4 45335.2
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=25 ours=45547.7 bare=45276.2 control=45192.4 45338.1
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=26 ours=45606.2 bare=45173.3 control=45264.3 45295.7
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=27 ours=45523.9 bare=45208.6 control=45224.8 45253.8
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=28 ours=45514.8 bare=45271.0 control=45253.3 45268.1
+RAW eigh n=40 f64 threads=2 baseline=team-kept block=29 ours=45441.5 bare=45228.1 control=45300.5 45324.3
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=0 ours=102075.7 bare=101699.0 control=101780.2 101794.7
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=1 ours=103439.0 bare=101737.9 control=101843.4 101889.0
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=2 ours=102163.4 bare=101693.6 control=101729.0 101833.4
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=3 ours=102151.3 bare=101563.6 control=101762.3 101620.1
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=4 ours=102112.3 bare=101526.9 control=101591.3 101695.7
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=5 ours=102253.6 bare=101635.7 control=101675.7 101579.0
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=6 ours=101915.7 bare=101336.9 control=101640.2 101670.1
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=7 ours=102063.6 bare=101640.2 control=101642.3 101610.1
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=8 ours=102160.1 bare=101784.7 control=101585.8 101624.6
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=9 ours=101731.3 bare=101633.4 control=101653.4 101587.9
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=10 ours=102036.8 bare=101575.8 control=101603.4 101563.4
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=11 ours=101991.2 bare=101613.6 control=101877.9 101790.1
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=12 ours=102065.7 bare=101378.0 control=101673.4 101612.3
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=13 ours=102007.9 bare=101689.1 control=101529.0 101480.1
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=14 ours=102164.6 bare=101641.3 control=101573.4 101695.7
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=15 ours=101752.3 bare=101585.8 control=101736.8 101702.3
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=16 ours=101961.3 bare=101651.2 control=101660.1 101544.7
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=17 ours=101951.2 bare=101553.6 control=101654.6 101510.1
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=18 ours=102155.8 bare=101489.0 control=101359.0 101653.6
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=19 ours=101986.8 bare=101625.8 control=101510.1 101541.3
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=20 ours=102005.7 bare=101647.9 control=101581.3 101686.9
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=21 ours=101916.8 bare=101739.0 control=101515.8 101756.9
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=22 ours=102010.1 bare=101606.8 control=101614.7 101626.9
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=23 ours=102030.1 bare=101657.9 control=101631.3 101700.1
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=24 ours=101970.1 bare=101730.1 control=101380.2 101589.0
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=25 ours=102005.7 bare=101706.8 control=101645.8 101529.0
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=26 ours=101917.9 bare=101640.1 control=101484.7 101601.2
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=27 ours=102005.7 bare=101637.9 control=101324.7 101406.8
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=28 ours=102131.2 bare=101598.0 control=101653.4 101646.8
+RAW eigh n=40 c64 threads=2 baseline=team-kept block=29 ours=101926.9 bare=101496.8 control=101413.4 101532.3
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=0 ours=100354.9 bare=100418.8 control=99802.9 99377.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=1 ours=100798.9 bare=99827.9 control=100514.8 101070.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=2 ours=101673.9 bare=100769.8 control=100336.8 100433.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=3 ours=100124.9 bare=99790.8 control=99743.9 99780.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=4 ours=100147.9 bare=99845.9 control=100159.8 101404.8
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=5 ours=101205.8 bare=101380.9 control=101250.8 101010.8
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=6 ours=102674.8 bare=101390.8 control=101393.8 101859.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=7 ours=102304.7 bare=101821.9 control=100907.9 100235.8
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=8 ours=101097.8 bare=100554.9 control=100443.9 100355.8
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=9 ours=101404.8 bare=101310.8 control=101647.8 101235.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=10 ours=101761.8 bare=101490.8 control=102962.8 101787.8
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=11 ours=101675.8 bare=103253.8 control=99960.9 99999.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=12 ours=101153.8 bare=100237.8 control=100214.9 107508.6
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=13 ours=107829.6 bare=104940.7 control=98521.9 98216.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=14 ours=98231.9 bare=97911.0 control=97674.0 98283.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=15 ours=98172.0 bare=97958.9 control=98026.0 98342.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=16 ours=98491.9 bare=97413.9 control=97461.0 97296.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=17 ours=96934.9 bare=97410.0 control=96644.0 96975.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=18 ours=96881.0 bare=96466.0 control=96549.0 96663.0
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=19 ours=98077.0 bare=97133.9 control=96919.9 97249.0
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=20 ours=97027.9 bare=97159.0 control=97181.9 96946.0
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=21 ours=97799.0 bare=96932.9 control=97410.9 96886.0
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=22 ours=97273.0 bare=96936.0 control=97012.9 96923.0
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=23 ours=98558.9 bare=97074.9 control=99529.9 98097.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=24 ours=97935.0 bare=97264.9 control=97244.0 97122.0
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=25 ours=98034.0 bare=97291.9 control=97114.9 99707.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=26 ours=99058.9 bare=98074.9 control=99538.9 98071.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=27 ours=97880.9 bare=98559.9 control=97834.0 98245.9
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=28 ours=97651.9 bare=97888.9 control=97352.0 104752.7
+RAW eigh n=60 f64 threads=2 baseline=team-kept block=29 ours=97942.9 bare=99044.9 control=97275.0 97034.9
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=0 ours=211739.4 bare=211577.4 control=211373.2 211263.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=1 ours=230884.8 bare=211189.4 control=227253.0 212421.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=2 ours=211865.4 bare=211797.2 control=211583.4 211865.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=3 ours=211725.4 bare=211977.4 control=211669.2 211621.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=4 ours=211709.4 bare=211669.4 control=211835.4 211807.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=5 ours=211875.4 bare=212021.4 control=211953.2 212117.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=6 ours=211891.4 bare=211839.4 control=211811.4 211749.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=7 ours=213173.4 bare=215741.2 control=215767.2 213523.2
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=8 ours=215213.4 bare=213533.2 control=213381.4 223931.0
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=9 ours=212053.4 bare=211695.4 control=220441.0 211639.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=10 ours=213187.4 bare=211879.4 control=212203.4 211939.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=11 ours=212075.4 bare=211883.4 control=211651.4 211691.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=12 ours=211677.2 bare=211683.4 control=211781.4 211629.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=13 ours=211801.2 bare=211951.4 control=211725.4 211315.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=14 ours=211703.4 bare=211849.4 control=211761.4 211873.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=15 ours=211693.2 bare=211707.4 control=211829.4 211807.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=16 ours=211639.4 bare=211787.4 control=211749.2 211489.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=17 ours=211635.4 bare=212065.4 control=211681.4 211599.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=18 ours=211729.4 bare=211807.4 control=211567.4 211787.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=19 ours=211725.4 bare=211607.4 control=211849.4 211513.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=20 ours=211913.4 bare=211865.4 control=211859.4 211689.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=21 ours=211893.4 bare=212229.4 control=211667.4 211463.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=22 ours=211773.4 bare=211851.4 control=211745.4 211745.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=23 ours=211521.4 bare=211739.2 control=211701.4 211535.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=24 ours=211355.4 bare=211837.4 control=211877.4 211637.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=25 ours=212481.2 bare=211565.4 control=211783.4 211921.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=26 ours=211847.4 bare=211515.2 control=211463.4 211649.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=27 ours=211533.2 bare=211757.4 control=211747.4 211799.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=28 ours=211591.4 bare=211689.4 control=211353.2 211439.4
+RAW eigh n=60 c64 threads=2 baseline=team-kept block=29 ours=217495.2 bare=211473.4 control=227204.8 212137.4
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=0 ours=5942.9 bare=6011.9 control=5723.3 5697.1
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=1 ours=5915.5 bare=5698.3 control=5688.7 5689.9
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=2 ours=5911.8 bare=5700.4 control=5685.6 5679.8
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=3 ours=5890.3 bare=5680.9 control=5680.6 5676.0
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=4 ours=5896.0 bare=5677.4 control=5683.8 5678.8
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=5 ours=5900.7 bare=5679.9 control=5681.8 5681.2
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=6 ours=5890.7 bare=5675.7 control=5679.6 5675.1
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=7 ours=5895.5 bare=5685.2 control=5679.4 5682.6
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=8 ours=5902.7 bare=5680.2 control=5683.5 5684.5
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=9 ours=5925.0 bare=5691.7 control=5696.0 5684.8
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=10 ours=5901.7 bare=5682.3 control=5685.9 5689.8
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=11 ours=5895.4 bare=5690.3 control=5683.2 5689.8
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=12 ours=5906.4 bare=5697.9 control=5698.4 5699.1
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=13 ours=5906.5 bare=5704.5 control=5693.3 5695.5
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=14 ours=5903.0 bare=5695.0 control=5702.2 5696.4
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=15 ours=5905.6 bare=5695.6 control=5697.9 5698.2
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=16 ours=5900.2 bare=5692.3 control=5690.3 5688.2
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=17 ours=5902.1 bare=5691.6 control=5699.7 5696.5
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=18 ours=5898.1 bare=5694.9 control=5694.9 5696.1
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=19 ours=5906.0 bare=5692.9 control=5690.1 5697.6
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=20 ours=5904.4 bare=5691.7 control=5687.4 5694.0
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=21 ours=5902.4 bare=5697.4 control=5691.7 5690.2
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=22 ours=5902.2 bare=5702.3 control=5690.8 5692.5
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=23 ours=5905.3 bare=5744.3 control=5697.5 5690.6
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=24 ours=5900.0 bare=5696.9 control=5689.8 5694.3
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=25 ours=5907.6 bare=5699.4 control=5698.4 5691.3
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=26 ours=5905.8 bare=5691.0 control=5692.3 5701.8
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=27 ours=5908.2 bare=5698.8 control=5695.3 5694.6
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=28 ours=5912.1 bare=5696.3 control=5695.2 5692.6
+RAW eigh n=10 f64 threads=2 baseline=token-per-call block=29 ours=5911.4 bare=5709.6 control=5713.9 5699.4
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=0 ours=8890.3 bare=8757.7 control=8754.5 8778.6
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=1 ours=8884.6 bare=8755.2 control=8742.9 8747.4
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=2 ours=8889.2 bare=8756.1 control=8756.7 8757.9
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=3 ours=8886.2 bare=8752.4 control=8750.8 8745.5
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=4 ours=8889.0 bare=8749.0 control=8749.7 8748.1
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=5 ours=8880.3 bare=8745.5 control=8748.3 8748.6
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=6 ours=8883.5 bare=8759.1 control=8744.5 8756.7
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=7 ours=8898.5 bare=8766.7 control=8763.3 9043.6
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=8 ours=8906.0 bare=8745.7 control=8744.4 8746.5
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=9 ours=8891.6 bare=8742.0 control=8746.1 8747.5
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=10 ours=8892.3 bare=8748.2 control=8745.9 8745.5
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=11 ours=8870.3 bare=8757.0 control=8742.4 8736.7
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=12 ours=8879.8 bare=8740.3 control=8743.7 8742.9
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=13 ours=8877.0 bare=8747.2 control=8750.2 8737.6
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=14 ours=8918.8 bare=8745.7 control=8746.7 8745.5
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=15 ours=8894.5 bare=8749.1 control=8764.5 8764.0
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=16 ours=8902.2 bare=8760.1 control=8765.7 8765.3
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=17 ours=8879.0 bare=8765.1 control=8739.2 8743.1
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=18 ours=8874.5 bare=8748.9 control=8759.4 8751.4
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=19 ours=8898.5 bare=8754.3 control=8754.4 8748.8
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=20 ours=8883.1 bare=8747.0 control=8751.9 8750.3
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=21 ours=8884.0 bare=8752.1 control=8757.0 8745.3
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=22 ours=8889.6 bare=8753.3 control=8746.3 8746.5
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=23 ours=8884.3 bare=8755.2 control=8744.7 8799.5
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=24 ours=8881.3 bare=8744.4 control=8748.6 8750.2
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=25 ours=8881.4 bare=8749.9 control=8739.8 8748.9
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=26 ours=8881.2 bare=8744.7 control=8748.8 8757.4
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=27 ours=8878.3 bare=8757.2 control=8737.1 8742.6
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=28 ours=8889.0 bare=8744.1 control=8754.7 8753.4
+RAW eigh n=10 c64 threads=2 baseline=token-per-call block=29 ours=8884.6 bare=8742.1 control=8748.1 8745.1
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=0 ours=18703.7 bare=18437.6 control=18439.2 18459.4
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=1 ours=18742.4 bare=18449.4 control=18486.1 18462.0
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=2 ours=18696.4 bare=18529.8 control=18495.2 18526.1
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=3 ours=18697.2 bare=18488.1 control=18470.5 18448.3
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=4 ours=18681.3 bare=18427.4 control=18532.2 18458.3
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=5 ours=18690.5 bare=18478.1 control=18525.5 18463.9
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=6 ours=18702.0 bare=18460.0 control=18470.7 18494.0
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=7 ours=18680.5 bare=18437.8 control=18412.2 18431.1
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=8 ours=18677.0 bare=18449.6 control=18453.3 18443.3
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=9 ours=18690.7 bare=18460.7 control=18460.4 18466.8
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=10 ours=18776.8 bare=18455.9 control=18427.0 18441.4
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=11 ours=18676.6 bare=18475.7 control=18521.4 18518.3
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=12 ours=18733.7 bare=18441.6 control=18478.9 18507.0
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=13 ours=18728.7 bare=18507.9 control=18484.2 18491.6
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=14 ours=18681.8 bare=18476.3 control=18429.2 18419.6
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=15 ours=18709.0 bare=18402.8 control=18452.2 18436.5
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=16 ours=18662.0 bare=18437.6 control=18468.7 18538.5
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=17 ours=18701.6 bare=18512.4 control=18462.4 18484.6
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=18 ours=18739.4 bare=18485.7 control=18447.4 18457.2
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=19 ours=18699.6 bare=18448.5 control=18452.6 18447.8
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=20 ours=18655.7 bare=18431.8 control=18423.7 18461.1
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=21 ours=18677.4 bare=18456.6 control=18426.3 18447.0
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=22 ours=18687.9 bare=18388.3 control=18375.7 18580.7
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=23 ours=18641.8 bare=18417.0 control=18445.7 18443.9
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=24 ours=18651.1 bare=18415.9 control=18407.4 18404.8
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=25 ours=18695.9 bare=18408.7 control=18428.3 18419.1
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=26 ours=18657.4 bare=18455.0 control=18430.0 18423.1
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=27 ours=18677.4 bare=18416.5 control=18422.9 18404.2
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=28 ours=18677.4 bare=18473.5 control=18415.2 18393.9
+RAW eigh n=20 f64 threads=2 baseline=token-per-call block=29 ours=18611.3 bare=18429.4 control=18395.9 18433.7
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=0 ours=31263.1 bare=31055.3 control=31086.2 31074.3
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=1 ours=31289.0 bare=31046.2 control=31064.7 30991.8
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=2 ours=31288.1 bare=31066.5 control=31032.2 31031.8
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=3 ours=31198.1 bare=31025.3 control=30981.8 31012.8
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=4 ours=31218.1 bare=31114.3 control=31037.8 31076.5
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=5 ours=31194.7 bare=30968.7 control=31059.3 30980.9
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=6 ours=31187.2 bare=30902.5 control=31007.8 31014.3
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=7 ours=31173.4 bare=30990.3 control=30937.8 30939.7
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=8 ours=31096.2 bare=30878.7 control=30890.6 30915.9
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=9 ours=31198.1 bare=30932.5 control=30945.3 30946.2
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=10 ours=31251.5 bare=31001.8 control=31059.7 30963.7
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=11 ours=31006.5 bare=30824.3 control=30710.6 30735.3
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=12 ours=30923.7 bare=30757.5 control=30757.5 30744.0
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=13 ours=30990.6 bare=30822.8 control=30820.0 30809.7
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=14 ours=31034.3 bare=30804.7 control=30833.1 30790.6
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=15 ours=30979.3 bare=30798.1 control=30825.6 30778.1
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=16 ours=30958.1 bare=30773.4 control=30749.4 30750.6
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=17 ours=31013.7 bare=30747.5 control=30747.5 30770.0
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=18 ours=31043.4 bare=30780.0 control=30791.5 30812.2
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=19 ours=30981.5 bare=30794.1 control=30795.6 30746.8
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=20 ours=31006.5 bare=31170.0 control=30817.8 30743.4
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=21 ours=31045.6 bare=30800.3 control=30805.0 30789.7
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=22 ours=31004.7 bare=30785.3 control=30800.0 30738.4
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=23 ours=30915.3 bare=30696.5 control=30752.2 30749.0
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=24 ours=30991.8 bare=30729.7 control=30763.8 30742.8
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=25 ours=30998.7 bare=30749.7 control=30745.3 30747.2
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=26 ours=30949.7 bare=30713.1 control=30744.1 30733.1
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=27 ours=30910.6 bare=30790.9 control=30764.7 30721.5
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=28 ours=30933.7 bare=30769.0 control=30733.1 30726.5
+RAW eigh n=20 c64 threads=2 baseline=token-per-call block=29 ours=30964.0 bare=30743.7 control=30757.5 30721.6
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=0 ours=46119.5 bare=45205.4 control=45222.7 45241.3
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=1 ours=45904.5 bare=45307.2 control=45160.4 45144.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=2 ours=45968.5 bare=45216.3 control=45203.6 45167.2
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=3 ours=45952.6 bare=45128.1 control=45157.2 45159.5
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=4 ours=46021.7 bare=45192.7 control=45162.7 45208.1
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=5 ours=45984.5 bare=45140.4 control=45112.2 45155.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=6 ours=45936.3 bare=45275.0 control=45160.4 45169.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=7 ours=45997.2 bare=45216.3 control=45163.6 45247.7
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=8 ours=46025.4 bare=45112.7 control=45205.4 45110.8
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=9 ours=45970.0 bare=45139.0 control=45215.0 45128.6
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=10 ours=45960.8 bare=45180.0 control=45174.0 45117.2
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=11 ours=45880.4 bare=45196.8 control=45179.5 45131.3
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=12 ours=45918.5 bare=45152.7 control=45110.0 45094.5
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=13 ours=46004.5 bare=45241.3 control=45058.6 45280.4
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=14 ours=45961.3 bare=45050.9 control=45128.6 45150.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=15 ours=46030.8 bare=45176.8 control=44981.8 45385.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=16 ours=46047.2 bare=45024.0 control=45162.7 45145.4
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=17 ours=45929.9 bare=45128.6 control=45175.4 45141.8
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=18 ours=45929.0 bare=45148.1 control=45155.0 45109.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=19 ours=45931.7 bare=45135.0 control=45042.2 45169.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=20 ours=45953.5 bare=45183.6 control=45177.2 45125.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=21 ours=45948.5 bare=45135.9 control=45168.1 45117.2
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=22 ours=45953.1 bare=45168.1 control=45121.3 45073.6
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=23 ours=45898.1 bare=45120.9 control=45147.7 45125.4
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=24 ours=45924.9 bare=45173.6 control=45158.6 45154.5
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=25 ours=45882.2 bare=45181.3 control=45148.1 45219.5
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=26 ours=45913.1 bare=45061.8 control=45093.1 45176.3
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=27 ours=45876.3 bare=45111.3 control=45163.1 45140.4
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=28 ours=45907.7 bare=45139.5 control=45090.0 45055.0
+RAW eigh n=40 f64 threads=2 baseline=token-per-call block=29 ours=45923.6 bare=45124.5 control=45121.3 45149.5
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=0 ours=102144.6 bare=102274.6 control=102156.9 101972.3
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=1 ours=102124.6 bare=102333.4 control=102210.1 102208.0
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=2 ours=102214.6 bare=102312.3 control=102313.4 102212.3
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=3 ours=102056.9 bare=102243.4 control=102074.6 101881.2
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=4 ours=102098.0 bare=102287.9 control=102216.8 102513.4
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=5 ours=102154.6 bare=102309.0 control=102124.7 102127.9
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=6 ours=102143.4 bare=102196.8 control=102304.6 102216.8
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=7 ours=102170.1 bare=102015.8 control=102201.2 102186.8
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=8 ours=102133.6 bare=102291.2 control=102200.1 102001.2
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=9 ours=102088.0 bare=102219.0 control=102165.7 102149.0
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=10 ours=101843.4 bare=102166.8 control=102122.4 102112.3
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=11 ours=102067.9 bare=102147.9 control=102218.0 102111.2
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=12 ours=102095.7 bare=102170.1 control=102256.8 102292.3
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=13 ours=101911.2 bare=102299.1 control=102306.8 102180.1
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=14 ours=102245.8 bare=102190.1 control=102175.7 102321.2
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=15 ours=102214.7 bare=102181.2 control=102204.6 102230.1
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=16 ours=102166.8 bare=101935.7 control=102087.9 102205.8
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=17 ours=102205.7 bare=102309.0 control=102305.7 102131.3
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=18 ours=102142.3 bare=102209.0 control=102277.9 102129.1
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=19 ours=102034.6 bare=102166.9 control=102036.8 102316.8
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=20 ours=102151.2 bare=102364.7 control=102256.8 102224.6
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=21 ours=102151.2 bare=102201.2 control=102194.7 102376.8
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=22 ours=102257.9 bare=102319.0 control=102043.4 102383.6
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=23 ours=102150.1 bare=102189.1 control=102106.8 102157.9
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=24 ours=102223.4 bare=102260.2 control=102321.2 102220.1
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=25 ours=102102.3 bare=102084.6 control=102353.6 102031.2
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=26 ours=102102.3 bare=102114.6 control=102182.4 102191.2
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=27 ours=101999.0 bare=102239.0 control=102240.1 102074.6
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=28 ours=102059.1 bare=102134.6 control=102227.9 101935.7
+RAW eigh n=40 c64 threads=2 baseline=token-per-call block=29 ours=102105.7 bare=102213.6 control=102024.6 102185.7
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=0 ours=100184.7 bare=100360.2 control=99886.9 100105.8
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=1 ours=100610.2 bare=100931.3 control=99973.4 100092.4
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=2 ours=101088.0 bare=100839.0 control=100094.7 100496.9
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=3 ours=100083.4 bare=100118.0 control=100410.2 100744.7
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=4 ours=100217.9 bare=101114.7 control=100042.4 100316.9
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=5 ours=100459.0 bare=102059.1 control=99940.2 100081.3
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=6 ours=100225.8 bare=99814.7 control=100350.1 99771.3
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=7 ours=100901.3 bare=100008.0 control=100827.9 100264.7
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=8 ours=100456.9 bare=99890.2 control=99785.7 100122.4
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=9 ours=99864.7 bare=99838.0 control=101442.3 100766.9
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=10 ours=100781.3 bare=100179.0 control=100738.0 99910.2
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=11 ours=99772.4 bare=100125.7 control=99882.4 100075.8
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=12 ours=100746.9 bare=100681.2 control=101405.8 101291.2
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=13 ours=101538.0 bare=101760.1 control=101084.6 100424.7
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=14 ours=101481.2 bare=101214.7 control=101345.7 101035.8
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=15 ours=100692.4 bare=101521.2 control=100316.9 100640.1
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=16 ours=101324.7 bare=101043.4 control=100665.8 100584.6
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=17 ours=99962.4 bare=100635.8 control=100171.3 99894.7
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=18 ours=100271.2 bare=100082.4 control=99826.9 100159.1
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=19 ours=100076.9 bare=100225.7 control=100136.9 99814.7
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=20 ours=100055.8 bare=100036.8 control=100068.0 99905.8
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=21 ours=100053.6 bare=100004.7 control=100062.4 99966.8
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=22 ours=100028.0 bare=99786.9 control=99922.4 100032.4
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=23 ours=100246.9 bare=99825.8 control=100760.2 100218.0
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=24 ours=100143.4 bare=99956.9 control=100072.4 100112.4
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=25 ours=100195.7 bare=99831.3 control=100199.1 99936.9
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=26 ours=100226.9 bare=99935.8 control=99934.6 100011.3
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=27 ours=100339.1 bare=100116.9 control=99991.3 100076.8
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=28 ours=100071.3 bare=100046.9 control=100048.0 100175.8
+RAW eigh n=60 f64 threads=2 baseline=token-per-call block=29 ours=100194.7 bare=100070.1 control=100022.4 99943.6
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=0 ours=212347.4 bare=212259.4 control=212543.2 212277.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=1 ours=212413.4 bare=212349.4 control=212439.4 212139.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=2 ours=212169.4 bare=212295.4 control=212363.2 212371.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=3 ours=212179.4 bare=212565.4 control=212345.4 212423.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=4 ours=212943.4 bare=212581.4 control=212435.4 212269.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=5 ours=212463.4 bare=212575.4 control=212435.2 212291.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=6 ours=212743.4 bare=212605.4 control=212315.2 212481.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=7 ours=212157.2 bare=212379.4 control=212433.4 212831.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=8 ours=212133.4 bare=212391.4 control=212377.2 212297.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=9 ours=212311.2 bare=212323.4 control=212465.4 212299.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=10 ours=212319.4 bare=212541.2 control=212595.4 212337.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=11 ours=212183.4 bare=212343.4 control=212517.2 216555.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=12 ours=212263.4 bare=212383.4 control=212327.2 212407.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=13 ours=212147.4 bare=212197.4 control=212391.4 212389.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=14 ours=212067.4 bare=212435.4 control=212315.4 212081.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=15 ours=212293.4 bare=212509.4 control=212229.4 212567.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=16 ours=212239.4 bare=212507.4 control=212497.4 212259.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=17 ours=212261.4 bare=212175.4 control=212259.4 212111.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=18 ours=212321.2 bare=212301.4 control=212229.4 212041.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=19 ours=211865.4 bare=212415.4 control=212307.4 212427.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=20 ours=212371.2 bare=212533.4 control=212151.4 212221.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=21 ours=212231.2 bare=212107.4 control=212187.4 212003.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=22 ours=212049.4 bare=212267.2 control=211951.4 212071.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=23 ours=211885.4 bare=212013.4 control=212169.2 212171.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=24 ours=212465.4 bare=211985.4 control=212335.4 212131.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=25 ours=211911.4 bare=212229.4 control=212307.4 212125.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=26 ours=212023.4 bare=212289.4 control=212345.4 212183.2
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=27 ours=212029.4 bare=212111.4 control=212419.4 212109.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=28 ours=212903.2 bare=212281.4 control=212223.4 212345.4
+RAW eigh n=60 c64 threads=2 baseline=token-per-call block=29 ours=212247.4 bare=212303.4 control=212389.4 212425.4
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=0 ours=6040.5 bare=5740.5 control=5740.8 5741.3
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=1 ours=6038.1 bare=5743.5 control=5760.2 5748.9
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=2 ours=6042.4 bare=5761.5 control=5758.5 5746.1
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=3 ours=6049.5 bare=5737.1 control=5754.5 5739.2
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=4 ours=6040.0 bare=5725.6 control=5708.2 5706.9
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=5 ours=6007.9 bare=5724.9 control=5721.6 5722.3
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=6 ours=6010.7 bare=5725.8 control=5720.3 5726.7
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=7 ours=6012.3 bare=5712.2 control=5712.7 5710.5
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=8 ours=6000.9 bare=5707.4 control=5717.8 5707.4
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=9 ours=5997.8 bare=5717.9 control=5716.8 5708.1
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=10 ours=6011.2 bare=5709.2 control=5707.2 5708.4
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=11 ours=5999.6 bare=5713.4 control=5817.4 5715.9
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=12 ours=5998.9 bare=5725.3 control=5701.5 5706.3
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=13 ours=6374.8 bare=5717.3 control=5830.5 5747.7
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=14 ours=6050.2 bare=5745.1 control=5740.2 5746.7
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=15 ours=6272.7 bare=5723.4 control=5831.6 5748.9
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=16 ours=6040.9 bare=5738.3 control=5752.4 5738.9
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=17 ours=6030.9 bare=5749.1 control=5753.0 5746.5
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=18 ours=6036.1 bare=5743.3 control=5748.5 5750.6
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=19 ours=6037.2 bare=5744.4 control=5736.7 5746.9
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=20 ours=6034.1 bare=5739.8 control=5751.7 5745.8
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=21 ours=6046.1 bare=5740.5 control=5748.8 5736.0
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=22 ours=6032.2 bare=5742.3 control=5746.5 5737.4
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=23 ours=6037.6 bare=5743.0 control=5745.3 5741.1
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=24 ours=6031.6 bare=5738.9 control=5731.7 5739.4
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=25 ours=6028.2 bare=5738.0 control=5740.9 5739.6
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=26 ours=6029.6 bare=5739.1 control=5735.6 5745.0
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=27 ours=6008.2 bare=5718.1 control=5708.9 5720.5
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=28 ours=6006.6 bare=5713.4 control=5708.8 5713.5
+RAW eigh n=10 f64 threads=4 baseline=team-kept block=29 ours=6009.4 bare=5706.4 control=5715.8 5710.7
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=0 ours=8900.8 bare=8712.7 control=8707.1 8692.4
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=1 ours=8895.0 bare=8705.2 control=8701.7 8715.6
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=2 ours=8896.0 bare=8703.0 control=8696.5 8684.2
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=3 ours=8891.5 bare=8662.2 control=8689.1 8672.7
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=4 ours=8896.8 bare=8677.9 control=8687.9 8672.7
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=5 ours=8906.6 bare=8681.4 control=8677.4 8696.5
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=6 ours=8889.8 bare=8670.2 control=8687.6 8689.9
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=7 ours=8877.2 bare=8682.8 control=8707.4 8699.5
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=8 ours=8886.8 bare=8704.7 control=8703.2 8711.8
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=9 ours=8879.7 bare=8701.6 control=8697.4 8695.9
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=10 ours=8884.3 bare=8703.1 control=8702.8 8697.7
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=11 ours=8876.0 bare=8696.2 control=8706.6 8704.9
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=12 ours=8886.9 bare=8688.6 control=8684.2 8683.6
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=13 ours=8867.2 bare=8681.9 control=8684.0 8690.3
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=14 ours=8876.6 bare=8684.8 control=8685.0 8683.8
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=15 ours=8872.4 bare=8686.7 control=8686.0 8689.0
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=16 ours=8875.7 bare=8684.9 control=8685.3 8805.2
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=17 ours=8871.2 bare=8698.5 control=8701.0 8699.0
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=18 ours=8883.7 bare=8706.5 control=8702.8 8703.0
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=19 ours=8887.6 bare=8698.4 control=8696.0 8687.9
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=20 ours=8876.8 bare=8684.1 control=8693.5 8691.5
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=21 ours=8889.6 bare=8688.1 control=8708.6 8703.0
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=22 ours=8891.1 bare=8688.5 control=8690.9 8695.4
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=23 ours=8877.9 bare=8692.6 control=8700.1 8693.9
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=24 ours=8897.5 bare=8699.9 control=8696.1 8691.6
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=25 ours=8885.0 bare=8706.9 control=8713.2 8707.0
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=26 ours=8893.6 bare=8703.6 control=8706.9 8712.7
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=27 ours=8895.3 bare=8699.4 control=8704.0 8700.2
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=28 ours=8902.6 bare=8682.5 control=8686.9 8683.8
+RAW eigh n=10 c64 threads=4 baseline=team-kept block=29 ours=8880.5 bare=8690.0 control=8671.1 8670.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=0 ours=18850.2 bare=18518.1 control=18523.2 18610.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=1 ours=18778.1 bare=18548.1 control=18504.0 18525.6
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=2 ours=18778.8 bare=18529.4 control=18515.5 18530.9
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=3 ours=18710.7 bare=18452.6 control=18472.1 18444.3
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=4 ours=18710.4 bare=18510.7 control=18463.8 18475.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=5 ours=18758.3 bare=18544.2 control=18478.5 18449.4
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=6 ours=20049.2 bare=19058.5 control=18486.0 18464.3
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=7 ours=18734.7 bare=18495.7 control=18490.9 18496.2
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=8 ours=19460.5 bare=19187.7 control=18488.8 18549.6
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=9 ours=18794.5 bare=18586.4 control=18541.9 18514.3
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=10 ours=19328.2 bare=19160.9 control=18557.2 18570.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=11 ours=18785.1 bare=18571.3 control=18560.2 18543.2
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=12 ours=19454.3 bare=19074.7 control=18473.6 18463.0
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=13 ours=18749.4 bare=18473.8 control=18500.0 18540.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=14 ours=19368.1 bare=19115.2 control=18480.4 18476.2
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=15 ours=18731.7 bare=18517.9 control=18491.5 18511.9
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=16 ours=19322.2 bare=19145.5 control=18507.5 18539.8
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=17 ours=18761.9 bare=18511.3 control=18515.6 18500.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=18 ours=18729.6 bare=18504.1 control=18510.0 18493.9
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=19 ours=18720.9 bare=18492.4 control=18515.5 18488.1
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=20 ours=18752.2 bare=18531.1 control=18529.8 18531.5
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=21 ours=18759.4 bare=18505.8 control=18520.2 18485.1
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=22 ours=18822.8 bare=18552.2 control=18510.5 18500.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=23 ours=18722.6 bare=18497.2 control=18469.4 18482.2
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=24 ours=18722.4 bare=18463.2 control=18473.0 18452.8
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=25 ours=18704.5 bare=18449.2 control=18498.8 18446.4
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=26 ours=18730.2 bare=18487.9 control=18470.9 18437.5
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=27 ours=18728.1 bare=18533.2 control=18493.8 18627.7
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=28 ours=18707.7 bare=18470.2 control=18492.3 18500.5
+RAW eigh n=20 f64 threads=4 baseline=team-kept block=29 ours=18727.9 bare=18471.7 control=18510.0 18507.5
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=0 ours=31076.5 bare=30772.8 control=30781.5 30752.8
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=1 ours=31018.7 bare=30812.2 control=30793.4 30756.5
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=2 ours=30976.5 bare=31019.7 control=30792.2 30818.4
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=3 ours=30992.8 bare=30796.5 control=30779.7 30790.0
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=4 ours=30997.2 bare=30797.8 control=30762.5 30817.8
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=5 ours=31001.5 bare=33162.7 control=30799.3 30753.1
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=6 ours=30948.7 bare=30757.5 control=30748.4 30725.6
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=7 ours=30990.3 bare=30784.3 control=30775.9 30753.4
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=8 ours=30953.4 bare=30778.7 control=30851.5 30825.0
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=9 ours=31038.4 bare=30774.3 control=30825.0 30817.2
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=10 ours=31011.8 bare=30811.8 control=30801.8 30805.6
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=11 ours=31012.5 bare=30835.0 control=30805.9 30788.4
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=12 ours=31017.8 bare=30817.8 control=30807.2 30817.8
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=13 ours=30968.7 bare=30789.0 control=30791.9 30811.8
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=14 ours=31001.2 bare=30820.3 control=30708.7 30782.2
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=15 ours=30952.8 bare=30771.6 control=30786.5 30761.5
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=16 ours=30937.8 bare=30784.7 control=30781.2 30783.1
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=17 ours=31068.1 bare=30836.2 control=30849.7 30804.0
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=18 ours=31015.9 bare=30836.8 control=30812.2 30813.4
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=19 ours=30973.7 bare=30775.6 control=30826.5 30790.0
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=20 ours=31044.0 bare=30799.0 control=30851.2 30835.6
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=21 ours=31053.7 bare=30802.2 control=30782.5 30818.4
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=22 ours=31003.4 bare=30820.9 control=30750.6 30795.9
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=23 ours=31013.7 bare=30779.3 control=30819.0 30745.6
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=24 ours=30923.7 bare=30681.8 control=30665.0 30646.9
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=25 ours=30960.6 bare=30741.2 control=30795.9 30845.3
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=26 ours=30965.9 bare=30802.8 control=30755.9 30764.7
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=27 ours=30973.1 bare=30817.5 control=30741.5 30765.3
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=28 ours=31046.8 bare=30805.3 control=30797.8 30764.0
+RAW eigh n=20 c64 threads=4 baseline=team-kept block=29 ours=30903.1 bare=30698.7 control=30687.2 30735.3
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=0 ours=45775.2 bare=45531.4 control=45554.8 45414.8
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=1 ours=45727.1 bare=45507.6 control=45365.8 45442.9
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=2 ours=45646.6 bare=45397.7 control=45439.5 45450.5
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=3 ours=45732.4 bare=45405.2 control=45415.2 45389.5
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=4 ours=45668.1 bare=45421.0 control=46504.7 45463.8
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=5 ours=45651.0 bare=45482.4 control=45321.4 45380.0
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=6 ours=45810.0 bare=45449.5 control=45487.6 45488.6
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=7 ours=45851.4 bare=45459.0 control=45505.7 45428.1
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=8 ours=45854.8 bare=45336.7 control=45497.1 45471.4
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=9 ours=45781.0 bare=45480.5 control=45470.0 45489.5
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=10 ours=45877.1 bare=45494.8 control=45414.8 45462.0
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=11 ours=45795.2 bare=45496.7 control=45445.8 45422.9
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=12 ours=45807.1 bare=45394.3 control=45474.3 46986.1
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=13 ours=45907.1 bare=45540.5 control=45494.8 45467.1
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=14 ours=45822.9 bare=45374.8 control=45351.0 45369.0
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=15 ours=45677.1 bare=45395.7 control=48840.9 45405.2
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=16 ours=45826.7 bare=45390.0 control=45406.2 45445.7
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=17 ours=45732.9 bare=45511.0 control=45334.3 45359.5
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=18 ours=45742.4 bare=45403.8 control=45477.6 45452.9
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=19 ours=45650.5 bare=45428.6 control=45361.9 45410.5
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=20 ours=45732.9 bare=45447.1 control=45410.0 45446.7
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=21 ours=46299.5 bare=45305.2 control=45453.3 45441.4
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=22 ours=45747.1 bare=45444.8 control=45402.4 45390.5
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=23 ours=45659.5 bare=45391.0 control=45408.1 45444.3
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=24 ours=45838.6 bare=45431.4 control=45356.2 45359.0
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=25 ours=45669.0 bare=45386.7 control=45419.0 45395.2
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=26 ours=45773.8 bare=45457.6 control=45483.8 45426.7
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=27 ours=45785.2 bare=45294.8 control=45343.8 45421.9
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=28 ours=45711.4 bare=45466.2 control=45423.8 45456.2
+RAW eigh n=40 f64 threads=4 baseline=team-kept block=29 ours=45778.1 bare=45481.9 control=45438.6 45408.6
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=0 ours=102470.1 bare=101620.1 control=101974.6 101911.2
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=1 ours=102194.7 bare=101871.2 control=101850.1 101710.1
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=2 ours=102215.7 bare=102219.0 control=101905.8 101835.8
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=3 ours=102026.8 bare=101723.4 control=101611.3 101885.7
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=4 ours=102167.9 bare=101836.8 control=101843.4 101869.0
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=5 ours=102144.6 bare=101685.8 control=101756.8 101853.4
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=6 ours=102214.6 bare=101700.2 control=101604.6 101722.3
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=7 ours=102169.1 bare=101685.7 control=101764.6 101701.2
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=8 ours=102124.6 bare=101833.4 control=101640.2 101710.1
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=9 ours=102029.1 bare=101735.7 control=101534.6 101476.8
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=10 ours=102031.2 bare=101765.7 control=101690.2 101699.0
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=11 ours=102003.4 bare=101771.2 control=101676.9 101766.8
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=12 ours=102190.1 bare=101711.2 control=101702.4 101623.4
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=13 ours=102143.4 bare=101856.8 control=101897.9 101689.1
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=14 ours=102115.7 bare=101745.7 control=101754.6 101809.1
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=15 ours=102096.8 bare=101759.0 control=101661.2 101544.7
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=16 ours=102095.8 bare=101669.0 control=101715.7 101791.3
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=17 ours=102273.4 bare=101799.1 control=101834.6 101986.8
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=18 ours=102183.4 bare=101733.6 control=101650.1 101824.6
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=19 ours=102152.4 bare=101500.1 control=101614.6 101833.4
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=20 ours=102109.0 bare=101801.3 control=101685.8 101825.7
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=21 ours=102131.2 bare=101752.3 control=101792.4 101796.9
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=22 ours=101822.3 bare=101793.4 control=101676.9 101681.2
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=23 ours=102051.2 bare=101754.6 control=101762.3 101723.6
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=24 ours=102100.1 bare=101713.4 control=101664.7 101748.0
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=25 ours=110481.0 bare=101587.9 control=107206.7 102097.9
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=26 ours=102477.9 bare=102034.6 control=102983.4 102126.8
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=27 ours=110681.0 bare=102136.8 control=107664.4 102043.4
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=28 ours=102494.6 bare=102120.1 control=102112.3 101929.0
+RAW eigh n=40 c64 threads=4 baseline=team-kept block=29 ours=102168.0 bare=101835.7 control=102077.9 102079.0
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=0 ours=102152.4 bare=101912.3 control=102094.6 102173.4
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=1 ours=102960.1 bare=102027.9 control=101992.3 102032.3
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=2 ours=102314.7 bare=102656.9 control=102116.9 101881.3
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=3 ours=101766.8 bare=101855.7 control=101405.8 101632.3
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=4 ours=101680.1 bare=101019.1 control=102275.7 101982.3
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=5 ours=102245.7 bare=101844.6 control=101664.7 102008.0
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=6 ours=101561.2 bare=101495.7 control=101571.3 101304.7
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=7 ours=100602.4 bare=100824.6 control=101540.1 100942.4
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=8 ours=101493.4 bare=101753.4 control=104857.9 103253.3
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=9 ours=102336.9 bare=102257.9 control=102467.9 102053.4
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=10 ours=101953.4 bare=101666.8 control=110883.2 102907.9
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=11 ours=102335.7 bare=101916.8 control=102753.4 101869.0
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=12 ours=101613.6 bare=101966.8 control=102019.0 103540.1
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=13 ours=103173.4 bare=103907.8 control=102690.1 102960.1
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=14 ours=103144.6 bare=102271.2 control=106300.0 102117.9
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=15 ours=102676.8 bare=102949.0 control=102067.9 102946.8
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=16 ours=103004.6 bare=103074.6 control=103114.6 102951.2
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=17 ours=102384.6 bare=102081.2 control=101975.7 102699.0
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=18 ours=103052.3 bare=103165.7 control=102242.3 102366.8
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=19 ours=102092.3 bare=102105.7 control=101942.4 103246.8
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=20 ours=103580.1 bare=102094.6 control=101523.6 102640.1
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=21 ours=103352.3 bare=103966.7 control=103766.8 102852.3
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=22 ours=103146.8 bare=102662.4 control=103089.0 103231.2
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=23 ours=103432.3 bare=103206.8 control=103096.8 103465.7
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=24 ours=103473.4 bare=102865.7 control=102216.8 103234.6
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=25 ours=104365.6 bare=103052.3 control=103519.0 104167.9
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=26 ours=103526.8 bare=103822.2 control=104053.4 103866.7
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=27 ours=104576.7 bare=104187.9 control=104876.8 103070.1
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=28 ours=104030.0 bare=103642.3 control=103660.1 103604.4
+RAW eigh n=60 f64 threads=4 baseline=team-kept block=29 ours=103077.9 bare=103481.2 control=103026.8 102300.1
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=0 ours=212269.2 bare=212171.4 control=211927.4 212151.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=1 ours=212469.4 bare=211985.4 control=213943.2 212099.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=2 ours=212653.4 bare=211927.4 control=211833.4 211981.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=3 ours=212771.2 bare=212017.4 control=212355.4 212039.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=4 ours=212177.2 bare=212165.4 control=212031.4 212001.2
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=5 ours=214603.2 bare=215813.4 control=212117.4 211975.2
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=6 ours=212189.4 bare=212075.4 control=211905.4 212087.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=7 ours=212035.4 bare=212185.4 control=212081.2 215437.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=8 ours=212473.4 bare=212193.4 control=211925.4 212401.2
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=9 ours=212197.4 bare=212479.4 control=212237.2 212029.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=10 ours=212215.4 bare=211939.4 control=212011.2 212139.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=11 ours=212449.2 bare=212185.4 control=212147.4 211753.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=12 ours=212305.4 bare=212085.2 control=212193.4 212199.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=13 ours=212379.4 bare=212645.4 control=211899.4 211791.2
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=14 ours=212057.4 bare=211911.4 control=211873.4 211779.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=15 ours=212097.4 bare=211747.4 control=211881.4 211723.2
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=16 ours=211979.4 bare=212029.4 control=211761.4 211871.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=17 ours=212121.4 bare=212607.4 control=212033.2 211967.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=18 ours=212171.4 bare=211905.4 control=211941.4 211919.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=19 ours=212001.4 bare=211957.4 control=211873.4 211751.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=20 ours=211919.4 bare=212007.4 control=211799.2 211815.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=21 ours=212159.4 bare=212137.4 control=212137.2 212059.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=22 ours=212061.4 bare=211867.4 control=212011.4 211841.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=23 ours=211957.4 bare=211705.4 control=211779.2 211711.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=24 ours=211917.4 bare=211713.2 control=211655.4 212767.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=25 ours=212277.2 bare=211951.4 control=211903.4 211717.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=26 ours=212041.4 bare=211859.4 control=211615.4 211889.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=27 ours=211991.2 bare=211791.4 control=211861.4 211901.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=28 ours=212055.4 bare=211867.2 control=211799.4 211769.4
+RAW eigh n=60 c64 threads=4 baseline=team-kept block=29 ours=212107.4 bare=211743.2 control=212049.4 211715.4
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=0 ours=6057.3 bare=5865.1 control=5864.9 5869.3
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=1 ours=6061.4 bare=5869.5 control=5861.6 5854.5
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=2 ours=6028.5 bare=5838.0 control=5831.6 5829.4
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=3 ours=6025.8 bare=5835.3 control=5824.2 5827.6
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=4 ours=6021.9 bare=5828.4 control=5832.8 5833.5
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=5 ours=6023.5 bare=5832.0 control=5834.2 5836.4
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=6 ours=6032.5 bare=5831.2 control=5836.8 5829.6
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=7 ours=6025.8 bare=5830.6 control=5835.1 5826.5
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=8 ours=6038.7 bare=5835.9 control=5838.2 5832.8
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=9 ours=6024.5 bare=5830.6 control=5834.4 5831.1
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=10 ours=6020.6 bare=5831.2 control=5837.7 5837.7
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=11 ours=6028.9 bare=5835.0 control=5836.6 5833.9
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=12 ours=6029.1 bare=5839.5 control=5834.8 5831.1
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=13 ours=6032.9 bare=5828.9 control=5838.0 5840.7
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=14 ours=6034.6 bare=5831.6 control=5836.9 5833.6
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=15 ours=6023.3 bare=5834.6 control=5832.0 5838.6
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=16 ours=6033.5 bare=5834.9 control=6035.6 5817.9
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=17 ours=6011.5 bare=5789.0 control=5783.1 5786.0
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=18 ours=6004.1 bare=5793.5 control=5784.9 5792.4
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=19 ours=6001.5 bare=5784.1 control=5788.9 5794.2
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=20 ours=6001.5 bare=5778.4 control=5780.3 5779.2
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=21 ours=5989.4 bare=5777.4 control=5771.4 5779.9
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=22 ours=5991.1 bare=5781.2 control=5807.7 5781.6
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=23 ours=5997.6 bare=5780.3 control=5786.2 5781.1
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=24 ours=5999.9 bare=5777.1 control=5780.6 5772.5
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=25 ours=5988.6 bare=5775.8 control=5775.3 5776.5
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=26 ours=5999.2 bare=5776.1 control=5768.6 5777.6
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=27 ours=5990.5 bare=5777.6 control=5776.2 5781.4
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=28 ours=5993.6 bare=5775.8 control=5778.4 5767.5
+RAW eigh n=10 f64 threads=4 baseline=token-per-call block=29 ours=5992.9 bare=5784.3 control=5778.9 5777.5
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=0 ours=8953.6 bare=8831.9 control=8830.3 8825.8
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=1 ours=9021.6 bare=8833.8 control=8839.4 8830.9
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=2 ours=8959.4 bare=8832.6 control=8833.6 8830.6
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=3 ours=8945.7 bare=8824.9 control=8822.2 8824.0
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=4 ours=8943.4 bare=8818.0 control=8814.0 8816.7
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=5 ours=8951.0 bare=8817.1 control=8820.7 8818.6
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=6 ours=8951.8 bare=8820.8 control=8827.9 8829.4
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=7 ours=8942.0 bare=8823.4 control=8807.2 8810.8
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=8 ours=8947.4 bare=8822.0 control=8819.3 8830.5
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=9 ours=8951.0 bare=8823.3 control=8826.7 8818.1
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=10 ours=8938.8 bare=8819.4 control=8820.9 8818.3
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=11 ours=8940.1 bare=8822.0 control=8819.7 8812.9
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=12 ours=8941.4 bare=8823.4 control=8815.7 8821.2
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=13 ours=8946.4 bare=8819.0 control=8815.8 8818.5
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=14 ours=8948.8 bare=8829.5 control=8837.6 8829.5
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=15 ours=8964.6 bare=8843.7 control=8841.0 8832.8
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=16 ours=8961.8 bare=8840.2 control=8819.7 8823.5
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=17 ours=8963.6 bare=8837.0 control=8835.7 8818.2
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=18 ours=8944.0 bare=8822.8 control=8824.8 8827.8
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=19 ours=8949.4 bare=8838.4 control=8833.6 8838.5
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=20 ours=8965.7 bare=8832.5 control=8832.6 8823.6
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=21 ours=8950.2 bare=8817.6 control=8820.9 8822.4
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=22 ours=8941.8 bare=9460.9 control=8818.5 8818.5
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=23 ours=8945.8 bare=8818.0 control=8818.8 8816.9
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=24 ours=8937.9 bare=8818.3 control=8827.1 8822.6
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=25 ours=8941.7 bare=8823.0 control=8829.4 8817.6
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=26 ours=8945.6 bare=8820.5 control=8818.1 8824.4
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=27 ours=8952.9 bare=8816.8 control=8818.7 8823.8
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=28 ours=8954.6 bare=8835.6 control=8833.0 8832.6
+RAW eigh n=10 c64 threads=4 baseline=token-per-call block=29 ours=8953.7 bare=8829.5 control=8824.1 8819.5
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=0 ours=18741.3 bare=18523.2 control=18599.6 18480.7
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=1 ours=18737.0 bare=18533.4 control=18508.5 18526.2
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=2 ours=18737.9 bare=18530.5 control=18499.0 18524.5
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=3 ours=18751.9 bare=18576.8 control=18507.4 18497.9
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=4 ours=18688.5 bare=18544.9 control=18505.8 18481.5
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=5 ours=18731.7 bare=18500.4 control=18448.3 18467.2
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=6 ours=18690.0 bare=18471.3 control=18522.8 18516.0
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=7 ours=18707.2 bare=18510.9 control=18475.1 18486.4
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=8 ours=18703.8 bare=18447.0 control=18413.9 18447.2
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=9 ours=18691.1 bare=18418.3 control=18458.8 18430.8
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=10 ours=18696.0 bare=18517.9 control=18569.0 18560.0
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=11 ours=18749.8 bare=18487.4 control=18441.3 18428.8
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=12 ours=18698.1 bare=18478.9 control=18478.8 18483.0
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=13 ours=18724.5 bare=18484.2 control=18498.5 18512.2
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=14 ours=18708.3 bare=18483.6 control=18448.7 18509.0
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=15 ours=18715.8 bare=18504.7 control=18485.1 18440.5
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=16 ours=18695.1 bare=18483.9 control=18508.5 18602.4
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=17 ours=18727.5 bare=18498.8 control=18451.1 18450.2
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=18 ours=18653.8 bare=18480.4 control=18475.1 18485.8
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=19 ours=18689.0 bare=18456.6 control=19895.0 18482.1
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=20 ours=18732.2 bare=18505.5 control=18495.5 18473.6
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=21 ours=18674.1 bare=18443.0 control=18473.4 18462.1
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=22 ours=18696.0 bare=18463.8 control=18470.0 18478.3
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=23 ours=18739.0 bare=18467.7 control=18476.0 18458.7
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=24 ours=18754.9 bare=18491.9 control=18472.4 18449.0
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=25 ours=18710.5 bare=18463.4 control=18451.5 18485.1
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=26 ours=18732.8 bare=18478.5 control=18461.7 18481.7
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=27 ours=18722.2 bare=18430.8 control=18426.4 18421.1
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=28 ours=18691.9 bare=18446.6 control=18475.1 18442.2
+RAW eigh n=20 f64 threads=4 baseline=token-per-call block=29 ours=18678.5 bare=18471.3 control=18427.0 18410.8
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=0 ours=31179.7 bare=31160.3 control=31142.4 31149.7
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=1 ours=31110.3 bare=31163.7 control=31165.6 31100.3
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=2 ours=31051.2 bare=31106.5 control=31108.1 31075.9
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=3 ours=31083.7 bare=31126.5 control=31129.3 31121.5
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=4 ours=31141.5 bare=31175.2 control=31090.9 31127.8
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=5 ours=31096.5 bare=31119.3 control=31077.2 31126.8
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=6 ours=31102.2 bare=31093.7 control=31086.5 31051.5
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=7 ours=31060.9 bare=31103.4 control=31108.1 31118.1
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=8 ours=31039.3 bare=31175.0 control=31140.0 31105.9
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=9 ours=31129.0 bare=31141.8 control=31172.8 31162.8
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=10 ours=31133.4 bare=31169.3 control=31163.1 31146.8
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=11 ours=31127.4 bare=31125.6 control=31190.9 31139.7
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=12 ours=31125.0 bare=31136.2 control=31110.9 31136.8
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=13 ours=31096.5 bare=31128.7 control=31126.8 31162.2
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=14 ours=31062.8 bare=31142.5 control=31125.9 31145.6
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=15 ours=31099.7 bare=31118.7 control=31146.2 31105.3
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=16 ours=31067.5 bare=31127.2 control=31153.1 31128.4
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=17 ours=31130.9 bare=31140.6 control=31123.1 31155.9
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=18 ours=31129.7 bare=31137.2 control=31145.0 31154.3
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=19 ours=31152.5 bare=31134.3 control=31129.3 31119.0
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=20 ours=31097.4 bare=31097.2 control=31118.4 31142.2
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=21 ours=31189.3 bare=31123.1 control=31116.8 31105.6
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=22 ours=31093.4 bare=31170.6 control=31133.4 31128.1
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=23 ours=31092.2 bare=31137.5 control=31130.3 31100.3
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=24 ours=31131.2 bare=31142.2 control=31169.7 31125.0
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=25 ours=31091.2 bare=31123.4 control=31179.0 31153.4
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=26 ours=31132.5 bare=31169.3 control=31184.9 31190.9
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=27 ours=31160.0 bare=31149.3 control=31211.8 31138.1
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=28 ours=31160.3 bare=31327.8 control=31231.5 31215.0
+RAW eigh n=20 c64 threads=4 baseline=token-per-call block=29 ours=31214.9 bare=31204.7 control=31156.8 31203.7
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=0 ours=45605.0 bare=45423.1 control=45450.4 45411.8
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=1 ours=45649.5 bare=45399.9 control=45374.0 45464.5
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=2 ours=45735.4 bare=45385.4 control=45396.7 45404.5
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=3 ours=45629.9 bare=45425.9 control=45422.2 45359.0
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=4 ours=45679.0 bare=45412.2 control=45435.9 45488.6
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=5 ours=45694.5 bare=45451.3 control=45529.5 45470.4
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=6 ours=45774.0 bare=45445.0 control=45450.0 45406.8
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=7 ours=45692.7 bare=45411.3 control=45436.3 45457.7
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=8 ours=45681.3 bare=45393.1 control=45462.7 45423.1
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=9 ours=45671.8 bare=45499.9 control=45400.4 45426.7
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=10 ours=45708.6 bare=45436.3 control=45345.4 45396.3
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=11 ours=45725.8 bare=45403.1 control=45402.7 45422.2
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=12 ours=45765.4 bare=45460.0 control=45412.2 45364.5
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=13 ours=45597.7 bare=45403.6 control=45349.5 45335.0
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=14 ours=45661.8 bare=45371.7 control=45369.5 45331.8
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=15 ours=45560.4 bare=45372.7 control=45388.6 45319.0
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=16 ours=45677.2 bare=45400.4 control=45428.1 45390.8
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=17 ours=45619.0 bare=45408.6 control=45299.0 45355.4
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=18 ours=45643.6 bare=45449.0 control=45385.9 45350.9
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=19 ours=45609.0 bare=45340.4 control=45312.2 45318.6
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=20 ours=45640.4 bare=45363.1 control=45315.4 45365.4
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=21 ours=45595.8 bare=45338.6 control=45265.4 45362.2
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=22 ours=45634.5 bare=45376.8 control=45389.0 45319.5
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=23 ours=45612.7 bare=45375.4 control=45352.2 45285.4
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=24 ours=45681.3 bare=45330.9 control=45341.3 45354.0
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=25 ours=45598.6 bare=45335.0 control=45629.9 45391.3
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=26 ours=45653.5 bare=45333.1 control=45418.6 45343.6
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=27 ours=45605.9 bare=45334.5 control=45335.0 45355.9
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=28 ours=45614.5 bare=45324.5 control=45265.9 45240.0
+RAW eigh n=40 f64 threads=4 baseline=token-per-call block=29 ours=45657.7 bare=45361.3 control=45302.7 45356.7
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=0 ours=102616.8 bare=101974.7 control=102042.3 101819.0
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=1 ours=102428.0 bare=102132.3 control=102023.4 102171.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=2 ours=102452.3 bare=101967.9 control=102124.6 102089.1
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=3 ours=102563.4 bare=102163.4 control=102012.3 101885.8
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=4 ours=102455.7 bare=102220.1 control=102256.8 102084.6
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=5 ours=102470.1 bare=101975.8 control=102049.0 102193.4
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=6 ours=102345.7 bare=101976.8 control=102008.0 102051.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=7 ours=102465.7 bare=101839.0 control=102023.6 101913.4
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=8 ours=102374.6 bare=102011.2 control=102046.9 102105.7
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=9 ours=102323.4 bare=102044.6 control=102009.0 102030.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=10 ours=102186.8 bare=102176.8 control=102183.4 102063.6
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=11 ours=102560.1 bare=101986.8 control=102150.1 101983.4
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=12 ours=102437.9 bare=102035.8 control=102157.9 102092.3
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=13 ours=102339.0 bare=103332.3 control=102045.7 102130.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=14 ours=102489.0 bare=102066.8 control=102085.7 102130.1
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=15 ours=102475.7 bare=102224.7 control=102210.1 102062.3
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=16 ours=102490.1 bare=102013.6 control=101980.1 102031.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=17 ours=102379.0 bare=102004.6 control=102171.3 102046.8
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=18 ours=102469.0 bare=102172.3 control=102053.4 102170.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=19 ours=102590.1 bare=102144.6 control=101956.8 102088.0
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=20 ours=102719.1 bare=102129.0 control=102272.3 102087.9
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=21 ours=102524.6 bare=102097.9 control=102080.2 102171.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=22 ours=102487.9 bare=102095.7 control=102137.9 101974.7
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=23 ours=102497.9 bare=102011.2 control=102027.9 102319.1
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=24 ours=102562.4 bare=102102.3 control=101973.4 101949.0
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=25 ours=102554.7 bare=102087.9 control=102004.6 101831.2
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=26 ours=102574.6 bare=102281.2 control=102093.6 101969.0
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=27 ours=102446.8 bare=102003.4 control=102064.7 102073.4
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=28 ours=102589.0 bare=102034.6 control=102050.1 102049.1
+RAW eigh n=40 c64 threads=4 baseline=token-per-call block=29 ours=102553.4 bare=101893.4 control=102125.7 102126.8
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=0 ours=102951.2 bare=103147.9 control=103164.6 104006.7
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=1 ours=103323.4 bare=103651.2 control=101730.1 102070.2
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=2 ours=102297.9 bare=102793.4 control=103834.4 103030.1
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=3 ours=102522.3 bare=102638.0 control=102524.6 102983.4
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=4 ours=103217.9 bare=102957.8 control=103404.6 103083.4
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=5 ours=103236.8 bare=103735.7 control=103374.6 103035.7
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=6 ours=103391.2 bare=102576.8 control=102914.6 103020.1
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=7 ours=103590.0 bare=103627.9 control=103214.6 103515.7
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=8 ours=103299.0 bare=103100.1 control=102803.4 102653.4
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=9 ours=102879.0 bare=102649.0 control=103105.7 102663.4
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=10 ours=102731.2 bare=102959.0 control=104135.7 104364.4
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=11 ours=103699.0 bare=104115.7 control=103457.9 102593.4
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=12 ours=103237.9 bare=103854.4 control=103154.6 103505.7
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=13 ours=103907.9 bare=103863.4 control=103526.7 103736.8
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=14 ours=104486.8 bare=103945.6 control=103672.3 104115.7
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=15 ours=104811.2 bare=104103.3 control=104408.9 103713.4
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=16 ours=105500.1 bare=105274.4 control=105173.3 104116.8
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=17 ours=104746.7 bare=103953.4 control=103824.6 104615.6
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=18 ours=105039.0 bare=104545.6 control=113235.3 103610.1
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=19 ours=104501.1 bare=103831.2 control=104083.4 104254.6
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=20 ours=104055.6 bare=103241.2 control=103893.4 103581.2
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=21 ours=104634.6 bare=103745.6 control=103585.7 103605.7
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=22 ours=103570.1 bare=103914.4 control=103050.1 102790.1
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=23 ours=103205.7 bare=103072.3 control=103506.8 103409.0
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=24 ours=104090.0 bare=103613.4 control=103285.7 103086.8
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=25 ours=102994.6 bare=102949.0 control=103001.2 102802.3
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=26 ours=103841.2 bare=104424.4 control=104572.3 103511.2
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=27 ours=103283.4 bare=103269.0 control=102814.6 102752.3
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=28 ours=103761.2 bare=104315.7 control=103553.4 104586.7
+RAW eigh n=60 f64 threads=4 baseline=token-per-call block=29 ours=103837.9 bare=104169.0 control=103445.6 104777.9
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=0 ours=213011.4 bare=212607.4 control=212617.2 212205.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=1 ours=212699.4 bare=212561.4 control=212475.2 212091.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=2 ours=212855.4 bare=212387.4 control=212437.2 212033.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=3 ours=212679.4 bare=212107.4 control=212461.2 212229.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=4 ours=212715.4 bare=212407.2 control=212209.4 212175.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=5 ours=212763.2 bare=214917.4 control=212283.4 211985.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=6 ours=212837.2 bare=212395.4 control=212439.4 212221.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=7 ours=212603.4 bare=212123.2 control=212141.4 212291.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=8 ours=212795.2 bare=212315.4 control=212149.4 212179.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=9 ours=212685.4 bare=212733.2 control=212409.4 212207.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=10 ours=212851.2 bare=212423.4 control=212123.4 212311.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=11 ours=212355.4 bare=212189.2 control=212153.4 212069.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=12 ours=212597.2 bare=212205.4 control=211961.4 212019.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=13 ours=212477.2 bare=212597.4 control=212133.4 212127.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=14 ours=212535.2 bare=212271.4 control=212085.4 212015.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=15 ours=212557.2 bare=212495.4 control=212205.4 212123.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=16 ours=212483.4 bare=212121.4 control=212193.2 212247.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=17 ours=212881.2 bare=212733.4 control=212167.4 212235.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=18 ours=212841.4 bare=212171.2 control=212237.4 212531.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=19 ours=212799.2 bare=212047.4 control=212275.4 212089.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=20 ours=212701.4 bare=212339.2 control=212105.4 212123.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=21 ours=212663.2 bare=212701.4 control=212427.4 212145.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=22 ours=212531.2 bare=212225.4 control=212295.4 212285.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=23 ours=212923.2 bare=212313.4 control=212181.4 212343.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=24 ours=212695.4 bare=212337.2 control=212057.4 212165.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=25 ours=212719.2 bare=212705.4 control=212423.4 212183.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=26 ours=212577.4 bare=212233.2 control=212263.4 212371.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=27 ours=212763.2 bare=212133.4 control=212183.4 212151.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=28 ours=212749.4 bare=212271.2 control=212091.4 212189.4
+RAW eigh n=60 c64 threads=4 baseline=token-per-call block=29 ours=212855.2 bare=212743.4 control=212293.4 212231.4
+DECISION
+SUMMARY svd n=2 calls=771 ours=1512.0 bare=1298.1 difference=213.9 control=1.0 valid=true allocations=1 bare_allocations=3 limit=Some(200.0) verdict=FAIL
+SUMMARY svd n=8 calls=170 ours=6161.7 bare=5952.7 difference=213.0 control=5.9 valid=true allocations=1 bare_allocations=3 limit=None verdict=REPORT
+SUMMARY svd n=32 calls=20 ours=49839.2 bare=49572.2 difference=245.3 control=178.0 valid=true allocations=1 bare_allocations=3 limit=None verdict=REPORT
+SUMMARY cholesky n=2 calls=3847 ours=337.6 bare=245.4 difference=92.1 control=0.3 valid=true allocations=0 bare_allocations=1 limit=Some(60.0) verdict=FAIL
+SUMMARY cholesky n=8 calls=2366 ours=515.9 bare=422.1 difference=93.9 control=0.5 valid=true allocations=0 bare_allocations=1 limit=None verdict=REPORT
+SUMMARY cholesky n=32 calls=464 ours=2026.8 bare=2118.6 difference=-91.2 control=5.1 valid=true allocations=0 bare_allocations=1 limit=None verdict=REPORT
+SUMMARY eigh n=10 f64 threads=1 baseline=seq calls=176 ours=5831.8 bare=5651.2 difference=179.9 control=5.7 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 c64 threads=1 baseline=seq calls=115 ours=8780.7 bare=8616.5 difference=170.4 control=5.0 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 f64 threads=1 baseline=seq calls=54 ours=18616.6 bare=18443.4 difference=177.9 control=21.1 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 c64 threads=1 baseline=seq calls=32 ours=30885.8 bare=30905.6 difference=-7.7 control=37.7 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 f64 threads=1 baseline=seq calls=22 ours=45352.7 bare=44995.4 difference=360.5 control=49.1 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 c64 threads=1 baseline=seq calls=9 ours=101987.4 bare=101988.4 difference=-29.4 control=92.7 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 f64 threads=1 baseline=seq calls=9 ours=102058.4 bare=102349.1 difference=135.6 control=402.7 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 c64 threads=1 baseline=seq calls=5 ours=212357.3 bare=211381.4 difference=989.0 control=205.0 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 f64 threads=2 baseline=team-kept calls=173 ours=5889.0 bare=5661.1 difference=228.6 control=4.0 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 c64 threads=2 baseline=team-kept calls=115 ours=8914.8 bare=8670.3 difference=250.9 control=8.0 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 f64 threads=2 baseline=team-kept calls=53 ours=18633.2 bare=18324.0 difference=317.1 control=19.3 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 c64 threads=2 baseline=team-kept calls=32 ours=30928.9 bare=30671.7 difference=258.4 control=30.2 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 f64 threads=2 baseline=team-kept calls=21 ours=45561.9 bare=45257.9 difference=299.5 control=26.4 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 c64 threads=2 baseline=team-kept calls=9 ours=102009.0 bare=101636.8 difference=387.7 control=84.9 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 f64 threads=2 baseline=team-kept calls=10 ours=98808.9 bare=98802.4 difference=376.0 control=371.9 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 c64 threads=2 baseline=team-kept calls=5 ours=211787.3 bare=211802.3 difference=-10.2 control=168.0 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 f64 threads=2 baseline=token-per-call calls=174 ours=5903.7 bare=5695.0 difference=209.7 control=4.2 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 c64 threads=2 baseline=token-per-call calls=114 ours=8884.6 bare=8749.5 difference=135.4 control=3.4 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 f64 threads=2 baseline=token-per-call calls=54 ours=18689.2 bare=18449.5 difference=228.7 control=19.5 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 c64 threads=2 baseline=token-per-call calls=32 ours=31010.1 bare=30802.5 difference=219.1 control=21.7 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 f64 threads=2 baseline=token-per-call calls=22 ours=45950.6 bare=45150.4 difference=783.0 control=44.1 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 c64 threads=2 baseline=token-per-call calls=9 ours=102137.9 bare=102211.3 difference=-88.9 control=122.3 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 f64 threads=2 baseline=token-per-call calls=9 ours=100226.3 bare=100117.4 difference=95.1 control=268.3 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 c64 threads=2 baseline=token-per-call calls=5 ours=212243.4 bare=212333.4 difference=-123.0 control=166.0 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 f64 threads=4 baseline=team-kept calls=171 ours=6031.9 bare=5737.5 difference=293.4 control=7.1 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 c64 threads=4 baseline=team-kept calls=114 ours=8886.9 bare=8691.3 difference=190.6 control=5.3 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 f64 threads=4 baseline=team-kept calls=53 ours=18755.3 bare=18518.0 difference=240.6 control=20.3 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 c64 threads=4 baseline=team-kept calls=32 ours=30999.2 bare=30798.4 difference=198.8 control=25.6 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 f64 threads=4 baseline=team-kept calls=21 ours=45774.5 bare=45438.1 difference=301.4 control=31.2 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 c64 threads=4 baseline=team-kept calls=9 ours=102148.5 bare=101756.8 difference=372.2 control=86.6 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 f64 threads=4 baseline=team-kept calls=9 ours=102818.4 bare=102264.6 difference=152.3 control=506.1 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 c64 threads=4 baseline=team-kept calls=5 ours=212165.4 bare=211996.4 difference=191.1 control=145.1 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 f64 threads=4 baseline=token-per-call calls=170 ours=6022.6 bare=5829.8 difference=202.9 control=4.8 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=10 c64 threads=4 baseline=token-per-call calls=113 ours=8949.1 bare=8823.3 difference=122.9 control=4.4 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 f64 threads=4 baseline=token-per-call calls=53 ours=18709.4 bare=18483.8 difference=227.7 control=18.3 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=20 c64 threads=4 baseline=token-per-call calls=32 ours=31117.6 bare=31137.3 difference=-27.5 control=25.8 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 f64 threads=4 baseline=token-per-call calls=22 ours=45651.5 bare=45396.5 difference=270.0 control=45.5 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=40 c64 threads=4 baseline=token-per-call calls=9 ours=102481.8 bare=102055.7 difference=424.4 control=118.3 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 f64 threads=4 baseline=token-per-call calls=9 ours=103580.1 bare=103693.4 difference=45.0 control=339.5 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT
+SUMMARY eigh n=60 c64 threads=4 baseline=token-per-call calls=5 ours=212708.4 bare=212338.2 difference=360.1 control=108.0 valid=true allocations=1 bare_allocations=2 limit=None verdict=REPORT

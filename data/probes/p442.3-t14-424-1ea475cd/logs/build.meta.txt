@@ -1,0 +1,27 @@
+label=build
+start_utc=2027-01-02T00:42:07Z
+host=EVO-X2
+slurm_job_id=10905
+slurm_job_name=B-p442.3-t14-build
+slurm_partition=perf
+slurm_cpus_per_task=4
+slurm_job_cpus_per_node=16
+nproc=16
+nproc_all=16
+cpus_allowed_list=0-15
+env_arm=plain
+OMP_NUM_THREADS=UNSET
+OPENBLAS_NUM_THREADS=UNSET
+MKL_NUM_THREADS=UNSET
+BLIS_NUM_THREADS=UNSET
+RAYON_NUM_THREADS=UNSET
+NUMEXPR_NUM_THREADS=UNSET
+PATH=SET=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+CARGO_TARGET_DIR=SET=$WORKDIR/target
+RUSTC_WRAPPER=SET=
+CARGO_BUILD_JOBS=SET=4
+command=$WORKDIR/scripts/build.sh
+revision=1ea475cd3ca248c08965080c89bb9b59553df6fe
+strided_patch_rev=05e1942ea5cf83d552a81499f5bfec75841e7a39
+power_before=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+start_utc=2027-01-02T00:42:07Z

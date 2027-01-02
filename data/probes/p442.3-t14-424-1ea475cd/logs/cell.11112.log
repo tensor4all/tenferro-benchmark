@@ -1,0 +1,28 @@
+CELL_START job=11112 name=B-p442.3-t14-short pin=0 launches=5 suites=fft ops host=EVO-X2 nproc=16 nproc_all=16 cpus_allowed_list=0-15 observer_cpu=1
+POWER_BEFORE power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=fft launch=1 rows=3 rc=0 mhz_median_all=2981.925
+LAUNCH_OK suite=fft launch=1 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=fft launch=2 rows=3 rc=0 mhz_median_all=2982.236
+LAUNCH_OK suite=fft launch=2 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=fft launch=3 rows=3 rc=0 mhz_median_all=2984.052
+LAUNCH_OK suite=fft launch=3 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=fft launch=4 rows=3 rc=0 mhz_median_all=2981.7605
+LAUNCH_OK suite=fft launch=4 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=fft launch=5 rows=3 rc=0 mhz_median_all=2978.963
+LAUNCH_OK suite=fft launch=5 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+AGG_OK suite=fft rows=3 gate_rows=1 launches=5
+SUITE_OK suite=fft launches=5
+LAUNCH_DONE suite=ops launch=1 rows=9 rc=0 mhz_median_all=2976.673
+LAUNCH_OK suite=ops launch=1 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=ops launch=2 rows=9 rc=0 mhz_median_all=2981.8379999999997
+LAUNCH_OK suite=ops launch=2 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=ops launch=3 rows=9 rc=0 mhz_median_all=2978.417
+LAUNCH_OK suite=ops launch=3 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=ops launch=4 rows=9 rc=0 mhz_median_all=2968.0715
+LAUNCH_OK suite=ops launch=4 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+LAUNCH_DONE suite=ops launch=5 rows=9 rc=0 mhz_median_all=2975.634
+LAUNCH_OK suite=ops launch=5 power_after=power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+AGG_OK suite=ops rows=9 gate_rows=1 launches=5
+SUITE_OK suite=ops launches=5
+POWER_AFTER power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+ALL_OK job=11112 end=2027-01-02T10:17:56+09:00
