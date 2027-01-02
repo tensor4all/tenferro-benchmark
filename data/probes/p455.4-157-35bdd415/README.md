@@ -64,7 +64,20 @@ round rows. Rehearsal numbers are not results.
 
 ## Jobs
 
-Pending submission. Work folder on evo2: `~/work/p455.4-157-35bdd415`.
+Submitted 2027-01-02T11:59:48 JST from `~/work/p455.4-157-35bdd415` on evo2.
+Class B: build `nice=23000` (30 min), cells `nice=21500` (15 min).
+The queue showed `A-p281.6-small-openblas-8t` (job 10952) running on `EVO-X2`;
+`scontrol show job 11143` predicted the build start at 12:53:00 JST.
+
+| job id | name | dependency | time limit | nice | state |
+|---:|---|---|---|---:|---|
+| 11143 | `B-p455.4-build` | - | 00:30:00 | 23000 | PENDING (Resources) |
+| 11144 | `B-p455.4-qr` | `afterok:11143` | 00:15:00 | 21500 | PENDING |
+| 11145 | `B-p455.4-gemm` | `afterok:11143,afterany:11144` | 00:15:00 | 21500 | PENDING |
+| 11146 | `B-p455.4-narrow` | `afterok:11143,afterany:11145` | 00:15:00 | 21500 | PENDING |
+| 11147 | `B-p455.4-dot` | `afterok:11143,afterany:11146` | 00:15:00 | 21500 | PENDING |
+
+Work folder on evo2: `~/work/p455.4-157-35bdd415`.
 
 ## Harvest command
 
