@@ -3,7 +3,9 @@
 # per cell (`--exclusive`, partition `perf`). The bench host (SSH route,
 # expected hostname, and work root) comes from campaign_toolkit/hosts.yaml
 # (default: evo2); pass --host <name> or --ssh-route <route> to target another
-# host, or --local / EVO2_SSH="" for local execution.
+# host, or --local / EVO2_SSH="" (with no explicit --host/--ssh-route) for
+# local execution on the default evo2 target; another host keeps SSH unless
+# --local is given.
 #
 # Usage:
 #   scripts/evo2/submit_perf_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
@@ -11,7 +13,14 @@
 #
 # Environment:
 #   BENCH_HOST        default for --host (short name in campaign_toolkit/hosts.yaml)
-#   EVO2_SSH          ssh route override for evo2 (set to empty for local)
+#   EVO2_SSH          ssh route override for evo2 (set to empty for local on
+#                     the default evo2 target; another host keeps SSH unless
+#                     --local is given; an unregistered alias resolves to evo2 and checks
+#                     EVO-X2; a value matching another table host's name or
+#                     alias selects that host; another host via an
+#                     unregistered alias needs --host <name> --ssh-route
+#                     <alias> or that host's ssh_route_env, e.g. EVO3_SSH
+#                     with --host evo3)
 #   EVO2_REPO_DIR     benchmark checkout on the cluster (default: this clone)
 #   EVO2_PERF_ROOT    campaign results root on the cluster
 #                     (default: <host work_root>/p147-3148)
@@ -62,13 +71,14 @@ while (( $# > 0 )); do
 done
 
 EFFECTIVE_ROUTE="$SSH_ROUTE_ARG"
-if (( LOCAL_MODE == 0 )) && [[ -z "$EFFECTIVE_ROUTE" && -z "$HOST_ARG" && -n "${EVO2_SSH:-}" ]]; then
+if [[ -z "$EFFECTIVE_ROUTE" && -z "$HOST_ARG" && -n "${EVO2_SSH:-}" ]]; then
     EFFECTIVE_ROUTE="${EVO2_SSH:-}"
 fi
 evo2_resolve_host "$HOST_ARG" "$EFFECTIVE_ROUTE" || exit $?
 if (( LOCAL_MODE == 1 )); then
     SSH_TARGET=""
-elif [[ -z "$HOST_ARG" && -z "$SSH_ROUTE_ARG" && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
+elif [[ -z "$SSH_ROUTE_ARG" && "$RESOLVED_HOST_NAME" == "evo2" \
+        && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
     SSH_TARGET=""
 else
     SSH_TARGET="$RESOLVED_SSH_ROUTE"
@@ -108,6 +118,11 @@ if [[ -n "$SSH_TARGET" && -n "$RESOLVED_HOST_NAME" ]]; then
         || { echo "ERROR: remote hostname check failed on $SSH_TARGET" >&2; exit 2; }
     evo2_check_remote_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
         || { echo "ERROR: remote hostname check failed on $SSH_TARGET (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')" >&2; exit 2; }
+elif [[ -n "$RESOLVED_EXPECTED_HOSTNAME" ]]; then
+    observed_hostname="$(evo2_local_hostname)" \
+        || { echo "ERROR: local hostname check failed (could not read hostname)" >&2; exit 2; }
+    evo2_check_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+        || { echo "ERROR: local hostname check failed (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')" >&2; exit 2; }
 fi
 
 remote "mkdir -p '$ROOT/run/logs' '$ROOT/cells'"

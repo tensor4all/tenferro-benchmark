@@ -44,10 +44,15 @@
 #   EVO2_SCONTROL            scontrol executable/command (default: scontrol)
 #   EVO2_JOBCOMP_LOG         Slurm job completion log fallback (default:
 #                            /var/log/slurm/jobcomp.log)
-#   EVO2_SSH                 ssh target of the cluster (e.g. evo2); when set,
-#                            queries run over ssh with BatchMode=yes and
-#                            ConnectTimeout so the wait loop stays on the
-#                            submitting host
+#   EVO2_SSH                 ssh route override for evo2 (set to empty for
+#                            local execution on the default evo2 target;
+#                            another host keeps SSH unless --local is given;
+#                            an unregistered alias resolves
+#                            to evo2 and checks EVO-X2; a value matching another
+#                            table host's name or alias selects that host;
+#                            another host via an unregistered alias needs
+#                            --host <name> --ssh-route <alias> or that host's
+#                            ssh_route_env, e.g. EVO3_SSH with --host evo3)
 #   EVO2_SSH_CONNECT_TIMEOUT ssh ConnectTimeout in seconds (default: 10)
 #   EVO2_SSH_OPTS            optional extra ssh flags (space-separated)
 #   EVO2_WAIT_INTERVAL       seconds between polls (default: 60)
@@ -219,6 +224,14 @@ preflight_slurm_tools() {
             || die "${RAW_SQUEUE_CMD[0]} is not on PATH (set EVO2_SQUEUE or EVO2_SSH)"
         command -v "${RAW_SCONTROL_CMD[0]}" >/dev/null 2>&1 \
             || die "${RAW_SCONTROL_CMD[0]} is not on PATH (set EVO2_SCONTROL or EVO2_SSH)"
+        if [[ -n "$RESOLVED_EXPECTED_HOSTNAME" ]]; then
+            local observed_hostname
+            if ! observed_hostname="$(evo2_local_hostname)"; then
+                die "local pre-flight failed (could not read hostname)"
+            fi
+            evo2_check_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+                || die "local hostname check failed (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
+        fi
     fi
 }
 
@@ -253,12 +266,19 @@ main() {
     RESOLVED_EXPECTED_HOSTNAME=""
     RESOLVED_WORK_ROOT=""
     RESOLVED_WORK_ROOT_EXPANDED=""
-    if (( local_mode == 0 )) && [[ -n "$host_arg" || -n "$ssh_route_arg" || -n "${EVO2_SSH:-}" ]]; then
-        local effective_route="$ssh_route_arg"
-        if [[ -z "$effective_route" && -z "$host_arg" ]]; then
-            effective_route="${EVO2_SSH:-}"
-        fi
-        evo2_resolve_host "$host_arg" "$effective_route" || return $?
+    local effective_route="$ssh_route_arg"
+    if [[ -z "$effective_route" && -z "$host_arg" && -n "${EVO2_SSH:-}" ]]; then
+        effective_route="${EVO2_SSH:-}"
+    fi
+    evo2_resolve_host "$host_arg" "$effective_route" || return $?
+    local use_ssh=1
+    if (( local_mode == 1 )); then
+        use_ssh=0
+    elif [[ -z "$ssh_route_arg" && "$RESOLVED_HOST_NAME" == "evo2" \
+            && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
+        use_ssh=0
+    fi
+    if (( use_ssh == 1 )); then
         SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
         if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
             read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"

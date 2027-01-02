@@ -31,13 +31,19 @@
 #   build, which the remaining margin covers (the perf cap may reduce it below
 #   the 10-minute default).
 #
-# It never runs a measurement, never touches data/ or result/. The driver can
-# run on the submitting host: with EVO2_SSH=evo2 it calls
-# `ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 sbatch ...` (and wait_cells.sh
-# calls `ssh ... squeue/scontrol`), so the measurement host only runs the jobs.
-# Before submitting any cell over SSH, a pre-flight confirms `sbatch` exists on
-# the remote host. Set EVO2_REPO_DIR/EVO2_REMOTE_WORKER/EVO2_REMOTE_RUN_DIR to
-# the cluster's paths when they differ from the driver's.
+# It never runs a measurement, never touches data/ or result/. The driver runs
+# on the submitting host and resolves the bench host from
+# campaign_toolkit/hosts.yaml (default evo2): it calls
+# `ssh -o BatchMode=yes -o ConnectTimeout=10 <route> sbatch ...` (and
+# wait_cells.sh calls `ssh ... squeue/scontrol`), so the measurement host only
+# runs the jobs. Pass --local, or EVO2_SSH="" (with no explicit
+# --host/--ssh-route) for local execution on the default evo2 target; another
+# host keeps SSH unless --local is given. Before submitting any cell over SSH, a pre-flight
+# confirms `sbatch` exists on the
+# remote host and checks the target hostname (local mode checks the local
+# hostname against the resolved host). Set
+# EVO2_REPO_DIR/EVO2_REMOTE_WORKER/EVO2_REMOTE_RUN_DIR to the cluster's paths
+# when they differ from the driver's.
 #
 # The table is read from the local worker (`--list-cells`); EVO2_REMOTE_WORKER
 # is the path submitted to the cluster (default: the same path). The format
@@ -50,7 +56,7 @@
 #                                [--dry-run] [--force]
 #
 #   --host NAME     bench host short name from campaign_toolkit/hosts.yaml
-#                   (default: evo2 when remote; weekly job name stays evo2)
+#                   (default: evo2; weekly job name stays evo2)
 #   --ssh-route R   override the SSH route (takes precedence over --host and
 #                   EVO2_SSH)
 #   --local         run sbatch locally without SSH
@@ -75,9 +81,15 @@
 #                            --run-dir; set when submitting over SSH without a
 #                            shared filesystem)
 #   EVO2_JOB_PREFIX          Slurm job-name prefix (default: tenferro-evo2-)
-#   EVO2_SSH                 ssh target of the cluster (e.g. evo2); when set,
-#                            sbatch runs over ssh with BatchMode=yes and
-#                            ConnectTimeout
+#   EVO2_SSH                 ssh route override for evo2 (set to empty for
+#                            local execution on the default evo2 target;
+#                            another host keeps SSH unless --local is given;
+#                            an unregistered alias resolves
+#                            to evo2 and checks EVO-X2; a value matching another
+#                            table host's name or alias selects that host;
+#                            another host via an unregistered alias needs
+#                            --host <name> --ssh-route <alias> or that host's
+#                            ssh_route_env, e.g. EVO3_SSH with --host evo3)
 #   EVO2_SSH_CONNECT_TIMEOUT ssh ConnectTimeout in seconds (default: 10)
 #   EVO2_SSH_OPTS            optional extra ssh flags (space-separated)
 #   EVO2_SBATCH              sbatch executable/command (default: sbatch)
@@ -280,12 +292,19 @@ main() {
     RESOLVED_EXPECTED_HOSTNAME=""
     RESOLVED_WORK_ROOT=""
     RESOLVED_WORK_ROOT_EXPANDED=""
-    if (( local_mode == 0 )) && [[ -n "$host_arg" || -n "$ssh_route_arg" || -n "${EVO2_SSH:-}" ]]; then
-        local effective_route="$ssh_route_arg"
-        if [[ -z "$effective_route" && -z "$host_arg" ]]; then
-            effective_route="${EVO2_SSH:-}"
-        fi
-        evo2_resolve_host "$host_arg" "$effective_route" || return $?
+    local effective_route="$ssh_route_arg"
+    if [[ -z "$effective_route" && -z "$host_arg" && -n "${EVO2_SSH:-}" ]]; then
+        effective_route="${EVO2_SSH:-}"
+    fi
+    evo2_resolve_host "$host_arg" "$effective_route" || return $?
+    local use_ssh=1
+    if (( local_mode == 1 )); then
+        use_ssh=0
+    elif [[ -z "$ssh_route_arg" && "$RESOLVED_HOST_NAME" == "evo2" \
+            && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
+        use_ssh=0
+    fi
+    if (( use_ssh == 1 )); then
         SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
         if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
             read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
@@ -376,6 +395,13 @@ main() {
                 evo2_check_remote_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
                     || die "remote hostname check failed on $RESOLVED_SSH_ROUTE (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
             fi
+        elif [[ -n "$RESOLVED_EXPECTED_HOSTNAME" ]]; then
+            local observed_hostname
+            if ! observed_hostname="$(evo2_local_hostname)"; then
+                die "local pre-flight failed (could not read hostname)"
+            fi
+            evo2_check_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+                || die "local hostname check failed (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
         fi
         mkdir -p "$run_dir/logs" "$run_dir/cells" || die "cannot create $run_dir"
         if (( ${#SSH_CMD[@]} > 0 )); then

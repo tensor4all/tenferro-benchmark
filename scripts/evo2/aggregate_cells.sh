@@ -8,15 +8,18 @@
 # per cell would overwrite it with that cell's thread row only.
 #
 # Supports two modes:
-#   - Remote SSH (`EVO2_SSH` set): reads `cells/<cell>.runs` (and `manifest.tsv`
-#     if not present locally) from `$EVO2_REMOTE_RUN_DIR` (default: `RUN_DIR`)
-#     over SSH with `BatchMode=yes` and `ConnectTimeout`, copies each recorded
-#     `data/results/...` run directory into the local checkout (`EVO2_REPO_DIR`),
-#     and renders once from those local paths.
-#   - Local / shared filesystem (`EVO2_SSH` unset): reads `$RUN_DIR/cells/*.runs`
-#     locally and requires every recorded run directory to exist inside the
-#     local checkout (`EVO2_REPO_DIR`), except a latency record under
-#     `~/work/<campaign>/` (never a worker slot), which is published in place.
+#   - Remote SSH (the default, or when `EVO2_SSH` is set): reads
+#     `cells/<cell>.runs` (and `manifest.tsv` if not present locally) from
+#     `$EVO2_REMOTE_RUN_DIR` (default: `RUN_DIR`) over SSH with `BatchMode=yes`
+#     and `ConnectTimeout`, copies each recorded `data/results/...` run
+#     directory into the local checkout (`EVO2_REPO_DIR`), and renders once
+#     from those local paths.
+#   - Local / shared filesystem (`--local`, or `EVO2_SSH=""` on the default
+#     evo2 target with no explicit `--host`/`--ssh-route`; another host keeps
+#     SSH unless `--local` is given): reads `$RUN_DIR/cells/*.runs` locally and requires every
+#     recorded run directory to exist inside the local checkout
+#     (`EVO2_REPO_DIR`), except a latency record under `~/work/<campaign>/`
+#     (never a worker slot), which is published in place.
 #
 # It refuses to publish while a cell in the manifest has no run list yet (that
 # cell has not finished or failed before recording), unless --allow-partial is
@@ -31,13 +34,19 @@
 #   BENCH_WORK_ROOT          override the host table's work root for latency
 #                            run discovery and import
 #   EVO2_REPO_DIR            local checkout root to render into (default: this clone)
-#   EVO2_SSH                 ssh target of the cluster (e.g. evo2); when set,
-#                            run lists and raw run directories are fetched over
-#                            ssh before publishing
+#   EVO2_SSH                 ssh route override for evo2 (set to empty for
+#                            local execution on the default evo2 target;
+#                            another host keeps SSH unless --local is given;
+#                            an unregistered alias resolves
+#                            to evo2 and checks EVO-X2; a value matching another
+#                            table host's name or alias selects that host;
+#                            another host via an unregistered alias needs
+#                            --host <name> --ssh-route <alias> or that host's
+#                            ssh_route_env, e.g. EVO3_SSH with --host evo3)
 #   EVO2_SSH_CONNECT_TIMEOUT ssh ConnectTimeout in seconds (default: 10)
 #   EVO2_SSH_OPTS            optional extra ssh flags (space-separated)
-#   EVO2_REMOTE_RUN_DIR      remote run dir holding `cells/<cell>.runs` when
-#                            EVO2_SSH is set (default: RUN_DIR)
+#   EVO2_REMOTE_RUN_DIR      remote run dir holding `cells/<cell>.runs` in
+#                            remote mode (default: RUN_DIR)
 #   EVO2_PYTHON              interpreter that runs scripts/publish_suite_runs.py
 #                            (default: the repo .venv, else `uv run python`)
 set -euo pipefail
@@ -161,11 +170,18 @@ main() {
     RESOLVED_WORK_ROOT=""
     RESOLVED_WORK_ROOT_EXPANDED=""
     local effective_route="$ssh_route_arg"
-    if (( local_mode == 0 )) && [[ -z "$effective_route" && -z "$host_arg" && -n "${EVO2_SSH:-}" ]]; then
+    if [[ -z "$effective_route" && -z "$host_arg" && -n "${EVO2_SSH:-}" ]]; then
         effective_route="${EVO2_SSH:-}"
     fi
     evo2_resolve_host "$host_arg" "$effective_route" || return $?
-    if (( local_mode == 0 )) && [[ -n "$host_arg" || -n "$ssh_route_arg" || -n "${EVO2_SSH:-}" ]]; then
+    local use_ssh=1
+    if (( local_mode == 1 )); then
+        use_ssh=0
+    elif [[ -z "$ssh_route_arg" && "$RESOLVED_HOST_NAME" == "evo2" \
+            && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
+        use_ssh=0
+    fi
+    if (( use_ssh == 1 )); then
         SSH_CMD=(ssh -n -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
         if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
             read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
@@ -204,6 +220,14 @@ main() {
             fi
         fi
     else
+        if [[ -n "$RESOLVED_EXPECTED_HOSTNAME" ]]; then
+            local observed_hostname
+            if ! observed_hostname="$(evo2_local_hostname)"; then
+                die "local pre-flight failed (could not read hostname)"
+            fi
+            evo2_check_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+                || die "local hostname check failed (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
+        fi
         [[ -r "$manifest" ]] || die "$manifest is not readable (nothing submitted?)"
         manifest_content="$(cat "$manifest")"
     fi

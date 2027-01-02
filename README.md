@@ -155,10 +155,18 @@ Profile-specific:
 - `evo2-zen5-16c`: maintained Slurm-managed CPU profile on `evo2` (AMD Ryzen AI
   MAX+ 395, 1 cell = 1 exclusive Slurm job). Bench host settings (SSH route,
   expected hostname, and work root) come from `campaign_toolkit/hosts.yaml`
-  (default `evo2`; pass `--host <name>` and/or `--ssh-route <route>` to the
-  Slurm drivers in `scripts/evo2/` — an unregistered `--ssh-route` also
-  requires `--host <name>`). Weekly runs stay on `evo2`, and before/after
-  comparisons refuse runs recorded on different hosts. See
+  (default `evo2`). The Slurm drivers in `scripts/evo2/` resolve that default
+  host and run over SSH; pass `--local`, or set `EVO2_SSH=""` (with no explicit
+  `--host`/`--ssh-route`) for local execution on the default `evo2` target, and
+  pass `--host <name>` and/or `--ssh-route <route>` to target another host. A
+  host other than `evo2` keeps SSH unless `--local` is given. `EVO2_SSH` overrides `evo2`'s
+  SSH route: an unregistered alias resolves to `evo2` (and checks `EVO-X2`),
+  while a value matching another table host's name or alias selects that host.
+  Targeting another host through an unregistered alias requires
+  `--host <name> --ssh-route <alias>` (or that host's `ssh_route_env`, e.g.
+  `EVO3_SSH` with `--host evo3`); an unregistered `--ssh-route` requires
+  `--host <name>`. Weekly runs stay on `evo2`, and before/after comparisons
+  refuse runs recorded on different hosts. See
   [evo2 Slurm workflow](docs/zen5-cpu-runner.md).
 - `ryzen-9955hx-cpu`: optional manual reference 1/4/8-thread collection in the
   CPU devcontainer. See [9955HX manual reference](docs/9955hx-cpu.md).
