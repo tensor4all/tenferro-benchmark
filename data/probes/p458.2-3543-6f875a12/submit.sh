@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p logs
+# Verify the requested 40-minute perf allocation before creating any jobs.
+sbatch --test-only --job-name=p458.2-build --time=40 --nice=14000 build.sbatch
 set -o noclobber
 exec 3>jobs.tsv
 printf 'cell\tjob\tminutes\tnice\tdependency\n' >&3

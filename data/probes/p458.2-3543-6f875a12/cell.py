@@ -100,9 +100,10 @@ def main():
             for phase in pair:
                 arm = {'A': 'before', 'B': 'after'}[phase]
                 binary = Path(f'bin/{arm}')
-                sha = hashlib.file_digest(binary.open('rb'), 'sha256').hexdigest()
+                with binary.open('rb') as stream:
+                    sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+                idle(domain)
                 boost, gov, cap, mhz_before = power(cpus, rehearse)
-                idle(cpus)
                 print(f'launch round={round_id} arm={arm}', flush=True)
                 result = subprocess.check_output(['taskset', '-c', mask(cpus), str(binary), width, kind], text=True)
                 boost_after, gov_after, cap_after, mhz_after = power(cpus, rehearse)
