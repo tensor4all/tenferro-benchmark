@@ -12,7 +12,7 @@ The PR body uses the older `992106a62` baseline for its minisforum numbers; the 
 
 ## Scope and method
 
-39 rows per width (117 total across 1/4/8 threads): `log_softmax`, `masked_softmax`, `masked_log_softmax`; `16x16` and `1024x1024` on column-major contiguous axis 0 and strided axis 1 (`eager_forward`, `traced_forward`, and `traced_forward_backward`). `8x4096` axis 0 is `eager_forward` only. Short jobs precede large jobs at 1/4/8T; these are targeted comparisons, not a general suite or a publication campaign.
+39 comparisons per thread count (21 short + 18 large = 39; 117 total across 1/4/8 threads): `log_softmax`, `masked_softmax`, `masked_log_softmax`; `16x16` and `1024x1024` on column-major contiguous axis 0 and strided axis 1 (`eager_forward`, `traced_forward`, and `traced_forward_backward`). `8x4096` axis 0 is `eager_forward` only. Short jobs precede large jobs at 1/4/8T; these are targeted comparisons, not a general suite or a publication campaign.
 
 The build replaces the upstream `softmax_row` bench source with the same local driver (`softmax_row.rs`) in both exact checkouts (`RUSTFLAGS='-C target-cpu=native'`). Inputs, pool, eager session entry, trace compilation and runtime preparation are untimed. Compiled trace times the `Runtime::run` boundary, including intrinsic per-run dispatch. Outputs live to the end of each batch, then are dropped untimed. Each fresh launch has 3 warmups and 15 batches (128 operations per batch for `16x16`, 4 otherwise); five before/after rounds alternate `BA AB BA AB BA` (10 launches per cell, 60 measurement launches total), with median-of-launch-medians per arm. Gate threshold: no row may exceed `1.03` (`after/before`); this is not an A/A-characterized confirmation campaign.
 
