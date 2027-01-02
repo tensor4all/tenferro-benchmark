@@ -1,0 +1,18 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+[2027-01-02T11:01:58Z] firsttouch_k1m_t8 or_base T=8 round=0 fwd shapes=500x2000x263
+[2027-01-02T11:01:58Z] firsttouch_k1m_t8 or_head_touch T=8 round=0 fwd shapes=500x2000x263
+[2027-01-02T11:02:01Z] firsttouch_k1m_t8 or_head_touch T=8 round=1 rev shapes=500x2000x263
+[2027-01-02T11:02:01Z] firsttouch_k1m_t8 or_base T=8 round=1 rev shapes=500x2000x263
+[2027-01-02T11:02:04Z] firsttouch_k1m_t8 or_base T=8 round=2 fwd shapes=500x2000x263
+[2027-01-02T11:02:04Z] firsttouch_k1m_t8 or_head_touch T=8 round=2 fwd shapes=500x2000x263
+[2027-01-02T11:02:07Z] firsttouch_k1m_t8 or_head_touch T=8 round=3 rev shapes=500x2000x263
+[2027-01-02T11:02:07Z] firsttouch_k1m_t8 or_base T=8 round=3 rev shapes=500x2000x263
+[2027-01-02T11:02:10Z] firsttouch_k1m_t8 or_base T=8 round=4 fwd shapes=500x2000x263
+[2027-01-02T11:02:10Z] firsttouch_k1m_t8 or_head_touch T=8 round=4 fwd shapes=500x2000x263
+[2027-01-02T11:02:14Z] firsttouch_k1m_t8 or_head_touch T=8 round=5 rev shapes=500x2000x263
+[2027-01-02T11:02:14Z] firsttouch_k1m_t8 or_base T=8 round=5 rev shapes=500x2000x263
+[2027-01-02T11:02:17Z] firsttouch_k1m_t8 or_base T=8 round=6 fwd shapes=500x2000x263
+[2027-01-02T11:02:17Z] firsttouch_k1m_t8 or_head_touch T=8 round=6 fwd shapes=500x2000x263
+[2027-01-02T11:02:17Z] cell t3530_k1m_t8 done job=11246
+cell done cell=t3530_k1m_t8 job=11246 end=2027-01-02T11:02:17+00:00
