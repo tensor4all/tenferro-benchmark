@@ -31,7 +31,7 @@ verify_evo2_power_state
 
 mkdir -p "$D/logs" "$D/bin"
 JOB_LABEL="${SLURM_JOB_ID:-rehearsal}"
-trap 'rc=$?; echo "job=$SLURM_JOB_ID kind=build rc=$rc" >>"$D/events.log"; sync -f "$D/events.log" 2>/dev/null || true' EXIT
+trap 'rc=$?; echo "job=${SLURM_JOB_ID:-rehearsal} kind=build rc=$rc" >>"$D/events.log"; sync -f "$D/events.log" 2>/dev/null || true' EXIT
 
 declare -A TREE=(
     [main_base]=base_main
@@ -76,6 +76,9 @@ for label in main_base main_head or_base or_head; do
     rev="${REV[$label]}"
     pkg="${PKG[$label]}"
     cdir="$D/harness/$tree"
+    # Use the revision's committed dependency lock so the harness links the
+    # same strided/threadteam versions as the PR's own build.
+    cp "$D/src/$tree/Cargo.lock" "$cdir/Cargo.lock"
     echo "build label=$label tree=$tree rev=$rev pkg=$pkg start=$(date -u -Is)"
     (cd "$cdir" && cargo build --release -j4)
     built="$CARGO_TARGET_DIR/release/$pkg"

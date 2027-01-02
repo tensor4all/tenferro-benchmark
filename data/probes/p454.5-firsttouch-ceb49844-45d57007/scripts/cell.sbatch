@@ -55,7 +55,7 @@ else
 fi
 mkdir -p "$OUT_ROOT" "$D/logs"
 
-trap 'rc=$?; echo "job=$SLURM_JOB_ID kind=cell-$CELL rc=$rc" >>"$D/events.log"; sync -f "$D/events.log" 2>/dev/null || true' EXIT
+trap 'rc=$?; echo "job=${SLURM_JOB_ID:-rehearsal} kind=cell-$CELL rc=$rc" >>"$D/events.log"; sync -f "$D/events.log" 2>/dev/null || true' EXIT
 
 {
     echo "cell=$CELL"

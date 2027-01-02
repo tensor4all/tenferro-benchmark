@@ -1,0 +1,7 @@
+p454.5 dry run (rehearsal on evo worker host, not evo2, non-authoritative)
+host=shinaoka-EVO-X1Pro nproc=8 cpus_allowed=4-11 rustc=1.100.1
+cell=hero rows=12 status=ok
+cell=controls rows=20 status=ok
+cell=sweep rows=6 status=ok
+cell=serial rows=6 status=ok
+all four cell kinds ran to their record files (rehearsal/<cell>/rows.tsv)

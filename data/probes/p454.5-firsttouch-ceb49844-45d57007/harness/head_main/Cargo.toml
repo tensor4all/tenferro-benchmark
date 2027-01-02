@@ -9,3 +9,11 @@ edition = "2021"
 tenferro-cpu = { path = "../../../src/head_main/crates/tenferro-cpu" }
 tenferro-tensor = { path = "../../../src/head_main/crates/tenferro-tensor" }
 libc = "0.2"
+strided-basic = "=0.19.6"
+strided-fused = "=0.19.6"
+strided-kernel = "=0.19.6"
+strided-nn = "=0.19.6"
+strided-perm = "=0.19.6"
+strided-traits = "=0.19.6"
+strided-view = "=0.19.6"
+threadteam = "=0.7.6"
