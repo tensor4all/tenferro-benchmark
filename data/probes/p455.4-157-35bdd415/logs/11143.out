@@ -1,0 +1,6 @@
+p455.4 build job=11143 host=EVO-X2 nproc=16 rustc=rustc 1.100.0 (0ef1bc386 2026-11-09) cargo=cargo 1.100.0 (3acc79c0c 2026-11-05)
+power check (build-before): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+built arm=a rev=858b2908b04ce605d54574690e479a5a8747acb0 sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e
+built arm=b rev=35bdd4152968c7a70f5e408b31e03e0ff1bbe8cf sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936
+power check (build-after): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+BUILD_OK job=11143 end=2027-01-02T12:13:51+09:00
