@@ -1,0 +1,22 @@
+round=2
+before_sha=c6fd85a96adb5de5d0881038f3a45944f0607d6b
+after_sha=a6c6cc77a586590422f7ef9df20dd90df5ab2751
+harness_revision=2556a32c6315775818049f3d4b189265af71961b
+probe_sha256=b4bb98e1f6d2143f40e6121aba8a7534eedfb7dfee32b522b305c0d56842ec81
+reference_sha256=f0790f83e54980b304cff9ee7faf2ad3097857c3b7cd0ebb91559e94349190fd
+job_id=10335
+partition=perf
+host=EVO-X2
+nproc=16
+nproc_all=16
+alloc_cpus=0-15
+start=2026-12-31T16:00:55+00:00
+governor=performance
+boost=0
+rustc=rustc 1.99.1 (58cf8f9c3 2026-10-13)
+power_check: OK governor=performance boost=0 max_freq=3000000 cpus=16
+binary_sha256[base]=97cfa2e197b31f502dc95a82d9e109b63272f562bc25095928b67a267ccc6227
+binary_sha256[cand]=b65994b682aa675626d47b853ae69815d8fd25db3333ede0f2f5aa4c29f8ffc4
+power_check: OK governor=performance boost=0 max_freq=3000000 cpus=16
+end=2026-12-31T16:08:15+00:00
+rc=0

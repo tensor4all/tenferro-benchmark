@@ -1,0 +1,1599 @@
+host_check: OK host=EVO-X2 nproc=16 nproc_all=16 cpu=model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power_check: OK governor=performance boost=0 max_freq=3000000 cpus=16
+STATE cand threads 1 round 2 trees comb+binary 2026-12-31T16:00:55Z load1 2.81 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2000000
+RUN cand threads 1 round 2 trees comb+binary
+config comb chi 16 N 100000 threads 1 sites 30 max_bond 16 pools 633x633 peak_rss_mib 35 load1 2.81
+  comb chi 16 N 100000 threads 1 rep 0 cand wall 0.008775 s us_per_pt 0.088 peak_rss_mib 50 load1 2.81
+  comb chi 16 N 100000 threads 1 rep 0 ref wall 0.029312 s us_per_pt 0.293 peak_rss_mib 59 load1 2.81
+  comb chi 16 N 100000 threads 1 rep 0 cand_wide wall 0.005163 s us_per_pt 0.052 peak_rss_mib 59 load1 2.81
+  comb chi 16 N 100000 threads 1 rep 0 ref_fixed wall 0.048576 s us_per_pt 0.486 peak_rss_mib 89 load1 2.81
+  comb chi 16 N 100000 threads 1 rep 0 ref_noshare wall 0.029631 s us_per_pt 0.296 peak_rss_mib 89 load1 2.81
+  comb chi 16 N 100000 threads 1 rep 0 flat wall 0.149579 s us_per_pt 1.496 peak_rss_mib 89 load1 2.81
+  comb chi 16 N 100000 threads 1 rep 0 flat_wide wall 0.158262 s us_per_pt 1.583 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b4 wall 0.086306 s us_per_pt 0.863 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b16 wall 0.089940 s us_per_pt 0.899 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b64 wall 0.082254 s us_per_pt 0.823 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b256 wall 0.141974 s us_per_pt 1.420 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b1024 wall 0.046937 s us_per_pt 0.469 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b4096 wall 0.040858 s us_per_pt 0.409 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b16384 wall 0.049189 s us_per_pt 0.492 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 0 flat_b65536 wall 0.135765 s us_per_pt 1.358 peak_rss_mib 131 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b65536 wall 0.132969 s us_per_pt 1.330 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b16384 wall 0.048784 s us_per_pt 0.488 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b4096 wall 0.040473 s us_per_pt 0.405 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b1024 wall 0.044955 s us_per_pt 0.450 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b256 wall 0.138431 s us_per_pt 1.384 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b64 wall 0.082491 s us_per_pt 0.825 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b16 wall 0.089707 s us_per_pt 0.897 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_b4 wall 0.084452 s us_per_pt 0.845 peak_rss_mib 141 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat_wide wall 0.154201 s us_per_pt 1.542 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 flat wall 0.148300 s us_per_pt 1.483 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 ref_noshare wall 0.030137 s us_per_pt 0.301 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 ref_fixed wall 0.044690 s us_per_pt 0.447 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 cand_wide wall 0.005342 s us_per_pt 0.053 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 ref wall 0.027779 s us_per_pt 0.278 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 1 cand wall 0.005265 s us_per_pt 0.053 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 cand wall 0.004934 s us_per_pt 0.049 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 ref wall 0.026841 s us_per_pt 0.268 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 cand_wide wall 0.005265 s us_per_pt 0.053 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 ref_fixed wall 0.040776 s us_per_pt 0.408 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 ref_noshare wall 0.028846 s us_per_pt 0.288 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat wall 0.148488 s us_per_pt 1.485 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_wide wall 0.152396 s us_per_pt 1.524 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b4 wall 0.085606 s us_per_pt 0.856 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b16 wall 0.090059 s us_per_pt 0.901 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b64 wall 0.081432 s us_per_pt 0.814 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b256 wall 0.140688 s us_per_pt 1.407 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b1024 wall 0.047213 s us_per_pt 0.472 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b4096 wall 0.040855 s us_per_pt 0.409 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b16384 wall 0.048970 s us_per_pt 0.490 peak_rss_mib 157 load1 2.67
+  comb chi 16 N 100000 threads 1 rep 2 flat_b65536 wall 0.131726 s us_per_pt 1.317 peak_rss_mib 157 load1 2.67
+SUMMARY comb chi 16 N 100000 threads 1 median_s cand 0.005265 ref 0.027779 cand_wide 0.005265 ref_fixed 0.044690 ref_noshare 0.029631 flat 0.148488 flat_wide 0.154201 flat_b4 0.085606 flat_b16 0.089940 flat_b64 0.082254 flat_b256 0.140688 flat_b1024 0.046937 flat_b4096 0.040855 flat_b16384 0.048970 flat_b65536 0.132969 cand/ref 0.19 max_rel_diff 1.09e-15 OK peak_rss_mib 157 load1 2.67
+config comb chi 64 N 100000 threads 1 sites 30 max_bond 64 pools 633x633 peak_rss_mib 157 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 cand wall 0.039064 s us_per_pt 0.391 peak_rss_mib 157 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 ref wall 0.069545 s us_per_pt 0.695 peak_rss_mib 157 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 cand_wide wall 0.028407 s us_per_pt 0.284 peak_rss_mib 157 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 ref_fixed wall 0.208900 s us_per_pt 2.089 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 ref_noshare wall 0.070873 s us_per_pt 0.709 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat wall 0.185587 s us_per_pt 1.856 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_wide wall 0.191721 s us_per_pt 1.917 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b4 wall 0.166887 s us_per_pt 1.669 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b16 wall 0.129955 s us_per_pt 1.300 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b64 wall 0.107011 s us_per_pt 1.070 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b256 wall 0.090722 s us_per_pt 0.907 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b1024 wall 0.079511 s us_per_pt 0.795 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b4096 wall 0.067153 s us_per_pt 0.672 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b16384 wall 0.075205 s us_per_pt 0.752 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 0 flat_b65536 wall 0.161224 s us_per_pt 1.612 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 1 flat_b65536 wall 0.142218 s us_per_pt 1.422 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 1 flat_b16384 wall 0.074920 s us_per_pt 0.749 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 1 flat_b4096 wall 0.065713 s us_per_pt 0.657 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 1 flat_b1024 wall 0.076175 s us_per_pt 0.762 peak_rss_mib 270 load1 2.67
+  comb chi 64 N 100000 threads 1 rep 1 flat_b256 wall 0.089530 s us_per_pt 0.895 peak_rss_mib 270 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 flat_b64 wall 0.105754 s us_per_pt 1.058 peak_rss_mib 270 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 flat_b16 wall 0.128676 s us_per_pt 1.287 peak_rss_mib 270 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 flat_b4 wall 0.159597 s us_per_pt 1.596 peak_rss_mib 270 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 flat_wide wall 0.188752 s us_per_pt 1.888 peak_rss_mib 270 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 flat wall 0.190017 s us_per_pt 1.900 peak_rss_mib 270 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 ref_noshare wall 0.073538 s us_per_pt 0.735 peak_rss_mib 270 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 ref_fixed wall 0.191969 s us_per_pt 1.920 peak_rss_mib 329 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 cand_wide wall 0.028432 s us_per_pt 0.284 peak_rss_mib 329 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 ref wall 0.062535 s us_per_pt 0.625 peak_rss_mib 329 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 1 cand wall 0.031107 s us_per_pt 0.311 peak_rss_mib 329 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 cand wall 0.030863 s us_per_pt 0.309 peak_rss_mib 329 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 ref wall 0.061719 s us_per_pt 0.617 peak_rss_mib 329 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 cand_wide wall 0.028220 s us_per_pt 0.282 peak_rss_mib 329 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 ref_fixed wall 0.191266 s us_per_pt 1.913 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 ref_noshare wall 0.065886 s us_per_pt 0.659 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat wall 0.187216 s us_per_pt 1.872 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_wide wall 0.170971 s us_per_pt 1.710 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b4 wall 0.161152 s us_per_pt 1.612 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b16 wall 0.128560 s us_per_pt 1.286 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b64 wall 0.105911 s us_per_pt 1.059 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b256 wall 0.089511 s us_per_pt 0.895 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b1024 wall 0.079171 s us_per_pt 0.792 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b4096 wall 0.066662 s us_per_pt 0.667 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b16384 wall 0.075041 s us_per_pt 0.750 peak_rss_mib 330 load1 2.53
+  comb chi 64 N 100000 threads 1 rep 2 flat_b65536 wall 0.144480 s us_per_pt 1.445 peak_rss_mib 330 load1 2.53
+SUMMARY comb chi 64 N 100000 threads 1 median_s cand 0.031107 ref 0.062535 cand_wide 0.028407 ref_fixed 0.191969 ref_noshare 0.070873 flat 0.187216 flat_wide 0.188752 flat_b4 0.161152 flat_b16 0.128676 flat_b64 0.105911 flat_b256 0.089530 flat_b1024 0.079171 flat_b4096 0.066662 flat_b16384 0.075041 flat_b65536 0.144480 cand/ref 0.50 max_rel_diff 2.34e-15 OK peak_rss_mib 330 load1 2.53
+config comb chi 128 N 100000 threads 1 sites 30 max_bond 128 pools 633x633 peak_rss_mib 330 load1 2.53
+  comb chi 128 N 100000 threads 1 rep 0 cand wall 0.217029 s us_per_pt 2.170 peak_rss_mib 357 load1 2.53
+  comb chi 128 N 100000 threads 1 rep 0 ref wall 0.286575 s us_per_pt 2.866 peak_rss_mib 570 load1 2.53
+  comb chi 128 N 100000 threads 1 rep 0 cand_wide wall 0.198949 s us_per_pt 1.989 peak_rss_mib 570 load1 2.53
+  comb chi 128 N 100000 threads 1 rep 0 ref_fixed wall 0.764150 s us_per_pt 7.641 peak_rss_mib 864 load1 2.53
+  comb chi 128 N 100000 threads 1 rep 0 ref_noshare wall 0.293308 s us_per_pt 2.933 peak_rss_mib 864 load1 2.53
+  comb chi 128 N 100000 threads 1 rep 0 flat wall 0.413599 s us_per_pt 4.136 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_wide wall 0.343415 s us_per_pt 3.434 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b4 wall 1.090152 s us_per_pt 10.902 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b16 wall 0.657172 s us_per_pt 6.572 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b64 wall 0.414224 s us_per_pt 4.142 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b256 wall 0.296646 s us_per_pt 2.966 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b1024 wall 0.268488 s us_per_pt 2.685 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b4096 wall 0.243355 s us_per_pt 2.434 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b16384 wall 0.248141 s us_per_pt 2.481 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 0 flat_b65536 wall 0.312641 s us_per_pt 3.126 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 1 flat_b65536 wall 0.318975 s us_per_pt 3.190 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 1 flat_b16384 wall 0.260661 s us_per_pt 2.607 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 1 flat_b4096 wall 0.253019 s us_per_pt 2.530 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 1 flat_b1024 wall 0.280277 s us_per_pt 2.803 peak_rss_mib 864 load1 2.41
+  comb chi 128 N 100000 threads 1 rep 1 flat_b256 wall 0.311349 s us_per_pt 3.113 peak_rss_mib 864 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 flat_b64 wall 0.415994 s us_per_pt 4.160 peak_rss_mib 864 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 flat_b16 wall 0.630560 s us_per_pt 6.306 peak_rss_mib 864 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 flat_b4 wall 1.003522 s us_per_pt 10.035 peak_rss_mib 864 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 flat_wide wall 0.350722 s us_per_pt 3.507 peak_rss_mib 864 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 flat wall 0.406579 s us_per_pt 4.066 peak_rss_mib 864 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 ref_noshare wall 0.291507 s us_per_pt 2.915 peak_rss_mib 864 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 ref_fixed wall 0.765553 s us_per_pt 7.656 peak_rss_mib 874 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 cand_wide wall 0.199002 s us_per_pt 1.990 peak_rss_mib 874 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 ref wall 0.288322 s us_per_pt 2.883 peak_rss_mib 874 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 1 cand wall 0.217507 s us_per_pt 2.175 peak_rss_mib 874 load1 2.30
+  comb chi 128 N 100000 threads 1 rep 2 cand wall 0.217110 s us_per_pt 2.171 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 ref wall 0.288454 s us_per_pt 2.885 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 cand_wide wall 0.198975 s us_per_pt 1.990 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 ref_fixed wall 0.775215 s us_per_pt 7.752 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 ref_noshare wall 0.296263 s us_per_pt 2.963 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 flat wall 0.408509 s us_per_pt 4.085 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 flat_wide wall 0.344043 s us_per_pt 3.440 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 flat_b4 wall 1.031791 s us_per_pt 10.318 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 flat_b16 wall 0.645236 s us_per_pt 6.452 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 flat_b64 wall 0.419651 s us_per_pt 4.197 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 flat_b256 wall 0.308384 s us_per_pt 3.084 peak_rss_mib 874 load1 2.19
+  comb chi 128 N 100000 threads 1 rep 2 flat_b1024 wall 0.269618 s us_per_pt 2.696 peak_rss_mib 874 load1 2.10
+  comb chi 128 N 100000 threads 1 rep 2 flat_b4096 wall 0.243020 s us_per_pt 2.430 peak_rss_mib 874 load1 2.10
+  comb chi 128 N 100000 threads 1 rep 2 flat_b16384 wall 0.248324 s us_per_pt 2.483 peak_rss_mib 874 load1 2.10
+  comb chi 128 N 100000 threads 1 rep 2 flat_b65536 wall 0.319666 s us_per_pt 3.197 peak_rss_mib 874 load1 2.10
+SUMMARY comb chi 128 N 100000 threads 1 median_s cand 0.217110 ref 0.288322 cand_wide 0.198975 ref_fixed 0.765553 ref_noshare 0.293308 flat 0.408509 flat_wide 0.344043 flat_b4 1.031791 flat_b16 0.645236 flat_b64 0.415994 flat_b256 0.308384 flat_b1024 0.269618 flat_b4096 0.243355 flat_b16384 0.248324 flat_b65536 0.318975 cand/ref 0.75 max_rel_diff 2.90e-15 OK peak_rss_mib 874 load1 2.10
+config binary chi 16 N 100000 threads 1 sites 31 max_bond 16 pools 633x633 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 cand wall 0.004833 s us_per_pt 0.048 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 ref wall 0.036864 s us_per_pt 0.369 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 cand_wide wall 0.004731 s us_per_pt 0.047 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 ref_fixed wall 0.029843 s us_per_pt 0.298 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 ref_noshare wall 0.039250 s us_per_pt 0.392 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat wall 0.056611 s us_per_pt 0.566 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_wide wall 0.146422 s us_per_pt 1.464 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b4 wall 0.088085 s us_per_pt 0.881 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b16 wall 0.068362 s us_per_pt 0.684 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b64 wall 0.061156 s us_per_pt 0.612 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b256 wall 0.052836 s us_per_pt 0.528 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b1024 wall 0.043217 s us_per_pt 0.432 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b4096 wall 0.037211 s us_per_pt 0.372 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b16384 wall 0.048066 s us_per_pt 0.481 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 0 flat_b65536 wall 0.119691 s us_per_pt 1.197 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b65536 wall 0.120595 s us_per_pt 1.206 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b16384 wall 0.047997 s us_per_pt 0.480 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b4096 wall 0.037561 s us_per_pt 0.376 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b1024 wall 0.043281 s us_per_pt 0.433 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b256 wall 0.052659 s us_per_pt 0.527 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b64 wall 0.060496 s us_per_pt 0.605 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b16 wall 0.067501 s us_per_pt 0.675 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_b4 wall 0.086440 s us_per_pt 0.864 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat_wide wall 0.161385 s us_per_pt 1.614 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 flat wall 0.057016 s us_per_pt 0.570 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 ref_noshare wall 0.040109 s us_per_pt 0.401 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 ref_fixed wall 0.029772 s us_per_pt 0.298 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 cand_wide wall 0.004750 s us_per_pt 0.048 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 ref wall 0.036780 s us_per_pt 0.368 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 1 cand wall 0.004734 s us_per_pt 0.047 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 cand wall 0.004354 s us_per_pt 0.044 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 ref wall 0.036732 s us_per_pt 0.367 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 cand_wide wall 0.004673 s us_per_pt 0.047 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 ref_fixed wall 0.029496 s us_per_pt 0.295 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 ref_noshare wall 0.039252 s us_per_pt 0.393 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat wall 0.056355 s us_per_pt 0.564 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_wide wall 0.160205 s us_per_pt 1.602 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b4 wall 0.087397 s us_per_pt 0.874 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b16 wall 0.068238 s us_per_pt 0.682 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b64 wall 0.060847 s us_per_pt 0.608 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b256 wall 0.052828 s us_per_pt 0.528 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b1024 wall 0.043146 s us_per_pt 0.431 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b4096 wall 0.037180 s us_per_pt 0.372 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b16384 wall 0.047828 s us_per_pt 0.478 peak_rss_mib 874 load1 2.10
+  binary chi 16 N 100000 threads 1 rep 2 flat_b65536 wall 0.121002 s us_per_pt 1.210 peak_rss_mib 874 load1 2.10
+SUMMARY binary chi 16 N 100000 threads 1 median_s cand 0.004734 ref 0.036780 cand_wide 0.004731 ref_fixed 0.029772 ref_noshare 0.039252 flat 0.056611 flat_wide 0.160205 flat_b4 0.087397 flat_b16 0.068238 flat_b64 0.060847 flat_b256 0.052828 flat_b1024 0.043217 flat_b4096 0.037211 flat_b16384 0.047997 flat_b65536 0.120595 cand/ref 0.13 max_rel_diff 1.02e-15 OK peak_rss_mib 874 load1 2.10
+config binary chi 64 N 100000 threads 1 sites 31 max_bond 64 pools 633x633 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 cand wall 0.036436 s us_per_pt 0.364 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 ref wall 0.078274 s us_per_pt 0.783 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 cand_wide wall 0.028267 s us_per_pt 0.283 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 ref_fixed wall 0.066179 s us_per_pt 0.662 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 ref_noshare wall 0.120464 s us_per_pt 1.205 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat wall 0.236480 s us_per_pt 2.365 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_wide wall 0.204361 s us_per_pt 2.044 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_b4 wall 0.197708 s us_per_pt 1.977 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_b16 wall 0.140549 s us_per_pt 1.405 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_b64 wall 0.118741 s us_per_pt 1.187 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_b256 wall 0.100093 s us_per_pt 1.001 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_b1024 wall 0.078424 s us_per_pt 0.784 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_b4096 wall 0.064390 s us_per_pt 0.644 peak_rss_mib 874 load1 2.10
+  binary chi 64 N 100000 threads 1 rep 0 flat_b16384 wall 0.076115 s us_per_pt 0.761 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 0 flat_b65536 wall 0.149958 s us_per_pt 1.500 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b65536 wall 0.145410 s us_per_pt 1.454 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b16384 wall 0.074098 s us_per_pt 0.741 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b4096 wall 0.063196 s us_per_pt 0.632 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b1024 wall 0.076940 s us_per_pt 0.769 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b256 wall 0.098617 s us_per_pt 0.986 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b64 wall 0.117572 s us_per_pt 1.176 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b16 wall 0.143754 s us_per_pt 1.438 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_b4 wall 0.209105 s us_per_pt 2.091 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat_wide wall 0.205465 s us_per_pt 2.055 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 flat wall 0.251859 s us_per_pt 2.519 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 ref_noshare wall 0.124913 s us_per_pt 1.249 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 ref_fixed wall 0.067291 s us_per_pt 0.673 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 cand_wide wall 0.027602 s us_per_pt 0.276 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 ref wall 0.073150 s us_per_pt 0.731 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 1 cand wall 0.033662 s us_per_pt 0.337 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 cand wall 0.033539 s us_per_pt 0.335 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 ref wall 0.074941 s us_per_pt 0.749 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 cand_wide wall 0.027899 s us_per_pt 0.279 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 ref_fixed wall 0.066168 s us_per_pt 0.662 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 ref_noshare wall 0.120920 s us_per_pt 1.209 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat wall 0.243969 s us_per_pt 2.440 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_wide wall 0.204592 s us_per_pt 2.046 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b4 wall 0.199229 s us_per_pt 1.992 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b16 wall 0.142820 s us_per_pt 1.428 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b64 wall 0.119629 s us_per_pt 1.196 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b256 wall 0.099633 s us_per_pt 0.996 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b1024 wall 0.077912 s us_per_pt 0.779 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b4096 wall 0.063688 s us_per_pt 0.637 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b16384 wall 0.074613 s us_per_pt 0.746 peak_rss_mib 874 load1 2.01
+  binary chi 64 N 100000 threads 1 rep 2 flat_b65536 wall 0.150185 s us_per_pt 1.502 peak_rss_mib 874 load1 2.01
+SUMMARY binary chi 64 N 100000 threads 1 median_s cand 0.033662 ref 0.074941 cand_wide 0.027899 ref_fixed 0.066179 ref_noshare 0.120920 flat 0.243969 flat_wide 0.204592 flat_b4 0.199229 flat_b16 0.142820 flat_b64 0.118741 flat_b256 0.099633 flat_b1024 0.077912 flat_b4096 0.063688 flat_b16384 0.074613 flat_b65536 0.149958 cand/ref 0.45 max_rel_diff 1.19e-15 OK peak_rss_mib 874 load1 2.01
+config binary chi 128 N 100000 threads 1 sites 31 max_bond 128 pools 633x633 peak_rss_mib 874 load1 2.01
+  binary chi 128 N 100000 threads 1 rep 0 cand wall 0.500273 s us_per_pt 5.003 peak_rss_mib 874 load1 2.01
+  binary chi 128 N 100000 threads 1 rep 0 ref wall 0.319796 s us_per_pt 3.198 peak_rss_mib 874 load1 2.01
+  binary chi 128 N 100000 threads 1 rep 0 cand_wide wall 0.189771 s us_per_pt 1.898 peak_rss_mib 874 load1 2.01
+  binary chi 128 N 100000 threads 1 rep 0 ref_fixed wall 0.310666 s us_per_pt 3.107 peak_rss_mib 874 load1 1.93
+  binary chi 128 N 100000 threads 1 rep 0 ref_noshare wall 0.621891 s us_per_pt 6.219 peak_rss_mib 874 load1 1.93
+  binary chi 128 N 100000 threads 1 rep 0 flat wall 1.636395 s us_per_pt 16.364 peak_rss_mib 874 load1 1.93
+  binary chi 128 N 100000 threads 1 rep 0 flat_wide wall 0.345267 s us_per_pt 3.453 peak_rss_mib 874 load1 1.93
+  binary chi 128 N 100000 threads 1 rep 0 flat_b4 wall 8.874150 s us_per_pt 88.742 peak_rss_mib 874 load1 1.78
+  binary chi 128 N 100000 threads 1 rep 0 flat_b16 wall 4.421637 s us_per_pt 44.216 peak_rss_mib 874 load1 1.72
+  binary chi 128 N 100000 threads 1 rep 0 flat_b64 wall 1.856136 s us_per_pt 18.561 peak_rss_mib 874 load1 1.72
+  binary chi 128 N 100000 threads 1 rep 0 flat_b256 wall 0.835532 s us_per_pt 8.355 peak_rss_mib 874 load1 1.72
+  binary chi 128 N 100000 threads 1 rep 0 flat_b1024 wall 0.403136 s us_per_pt 4.031 peak_rss_mib 874 load1 1.72
+  binary chi 128 N 100000 threads 1 rep 0 flat_b4096 wall 0.238819 s us_per_pt 2.388 peak_rss_mib 874 load1 1.72
+  binary chi 128 N 100000 threads 1 rep 0 flat_b16384 wall 0.235265 s us_per_pt 2.353 peak_rss_mib 874 load1 1.72
+  binary chi 128 N 100000 threads 1 rep 0 flat_b65536 wall 0.319479 s us_per_pt 3.195 peak_rss_mib 874 load1 1.72
+  binary chi 128 N 100000 threads 1 rep 1 flat_b65536 wall 0.333522 s us_per_pt 3.335 peak_rss_mib 874 load1 1.66
+  binary chi 128 N 100000 threads 1 rep 1 flat_b16384 wall 0.241066 s us_per_pt 2.411 peak_rss_mib 874 load1 1.66
+  binary chi 128 N 100000 threads 1 rep 1 flat_b4096 wall 0.241216 s us_per_pt 2.412 peak_rss_mib 874 load1 1.66
+  binary chi 128 N 100000 threads 1 rep 1 flat_b1024 wall 0.408153 s us_per_pt 4.082 peak_rss_mib 874 load1 1.66
+  binary chi 128 N 100000 threads 1 rep 1 flat_b256 wall 0.828485 s us_per_pt 8.285 peak_rss_mib 874 load1 1.66
+  binary chi 128 N 100000 threads 1 rep 1 flat_b64 wall 1.858054 s us_per_pt 18.581 peak_rss_mib 874 load1 1.66
+  binary chi 128 N 100000 threads 1 rep 1 flat_b16 wall 4.483303 s us_per_pt 44.833 peak_rss_mib 874 load1 1.61
+  binary chi 128 N 100000 threads 1 rep 1 flat_b4 wall 9.052893 s us_per_pt 90.529 peak_rss_mib 874 load1 1.52
+  binary chi 128 N 100000 threads 1 rep 1 flat_wide wall 0.368795 s us_per_pt 3.688 peak_rss_mib 874 load1 1.52
+  binary chi 128 N 100000 threads 1 rep 1 flat wall 1.645814 s us_per_pt 16.458 peak_rss_mib 874 load1 1.52
+  binary chi 128 N 100000 threads 1 rep 1 ref_noshare wall 0.636668 s us_per_pt 6.367 peak_rss_mib 874 load1 1.52
+  binary chi 128 N 100000 threads 1 rep 1 ref_fixed wall 0.330629 s us_per_pt 3.306 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 1 cand_wide wall 0.184744 s us_per_pt 1.847 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 1 ref wall 0.327252 s us_per_pt 3.273 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 1 cand wall 0.507072 s us_per_pt 5.071 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 2 cand wall 0.509075 s us_per_pt 5.091 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 2 ref wall 0.328877 s us_per_pt 3.289 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 2 cand_wide wall 0.184052 s us_per_pt 1.841 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 2 ref_fixed wall 0.321539 s us_per_pt 3.215 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 2 ref_noshare wall 0.638043 s us_per_pt 6.380 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 2 flat wall 1.639751 s us_per_pt 16.398 peak_rss_mib 874 load1 1.55
+  binary chi 128 N 100000 threads 1 rep 2 flat_wide wall 0.368913 s us_per_pt 3.689 peak_rss_mib 874 load1 1.51
+  binary chi 128 N 100000 threads 1 rep 2 flat_b4 wall 8.969162 s us_per_pt 89.692 peak_rss_mib 874 load1 1.47
+  binary chi 128 N 100000 threads 1 rep 2 flat_b16 wall 4.441575 s us_per_pt 44.416 peak_rss_mib 874 load1 1.43
+  binary chi 128 N 100000 threads 1 rep 2 flat_b64 wall 1.855611 s us_per_pt 18.556 peak_rss_mib 874 load1 1.40
+  binary chi 128 N 100000 threads 1 rep 2 flat_b256 wall 0.833430 s us_per_pt 8.334 peak_rss_mib 874 load1 1.40
+  binary chi 128 N 100000 threads 1 rep 2 flat_b1024 wall 0.400796 s us_per_pt 4.008 peak_rss_mib 874 load1 1.40
+  binary chi 128 N 100000 threads 1 rep 2 flat_b4096 wall 0.237226 s us_per_pt 2.372 peak_rss_mib 874 load1 1.40
+  binary chi 128 N 100000 threads 1 rep 2 flat_b16384 wall 0.231805 s us_per_pt 2.318 peak_rss_mib 874 load1 1.40
+  binary chi 128 N 100000 threads 1 rep 2 flat_b65536 wall 0.311558 s us_per_pt 3.116 peak_rss_mib 874 load1 1.40
+SUMMARY binary chi 128 N 100000 threads 1 median_s cand 0.507072 ref 0.327252 cand_wide 0.184744 ref_fixed 0.321539 ref_noshare 0.636668 flat 1.639751 flat_wide 0.368795 flat_b4 8.969162 flat_b16 4.441575 flat_b64 1.856136 flat_b256 0.833430 flat_b1024 0.403136 flat_b4096 0.238819 flat_b16384 0.235265 flat_b65536 0.319479 cand/ref 1.55 max_rel_diff 1.54e-15 OK peak_rss_mib 874 load1 1.40
+END cand threads 1 round 2 trees comb+binary 2026-12-31T16:02:35Z load1 1.40 governor performance boost 0 core0_khz 2963865
+STATE cand threads 1 round 2 trees hub 2026-12-31T16:02:35Z load1 1.40 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2990384
+RUN cand threads 1 round 2 trees hub
+config hub chi 16 N 10000 threads 1 sites 30 max_bond 16 pools 200x2 peak_rss_mib 12 load1 1.40
+  hub chi 16 N 10000 threads 1 rep 0 flat wall 0.039291 s us_per_pt 3.929 peak_rss_mib 41 load1 1.40
+  hub chi 16 N 10000 threads 1 rep 0 flat_wide wall 0.038102 s us_per_pt 3.810 peak_rss_mib 82 load1 1.40
+  hub chi 16 N 10000 threads 1 rep 1 flat_wide wall 0.036013 s us_per_pt 3.601 peak_rss_mib 83 load1 1.40
+  hub chi 16 N 10000 threads 1 rep 1 flat wall 0.036258 s us_per_pt 3.626 peak_rss_mib 83 load1 1.40
+  hub chi 16 N 10000 threads 1 rep 2 flat wall 0.036068 s us_per_pt 3.607 peak_rss_mib 83 load1 1.40
+  hub chi 16 N 10000 threads 1 rep 2 flat_wide wall 0.036799 s us_per_pt 3.680 peak_rss_mib 85 load1 1.40
+SUMMARY hub chi 16 N 10000 threads 1 median_s flat 0.036258 flat_wide 0.036799 cand/ref 0.99 max_rel_diff 5.84e-16 OK peak_rss_mib 85 load1 1.40
+config hub chi 64 N 10000 threads 1 sites 30 max_bond 64 pools 200x2 peak_rss_mib 85 load1 1.40
+  hub chi 64 N 10000 threads 1 rep 0 flat wall 0.127104 s us_per_pt 12.710 peak_rss_mib 112 load1 1.40
+  hub chi 64 N 10000 threads 1 rep 0 flat_wide wall 0.124490 s us_per_pt 12.449 peak_rss_mib 239 load1 1.36
+  hub chi 64 N 10000 threads 1 rep 1 flat_wide wall 0.125282 s us_per_pt 12.528 peak_rss_mib 243 load1 1.36
+  hub chi 64 N 10000 threads 1 rep 1 flat wall 0.133285 s us_per_pt 13.328 peak_rss_mib 243 load1 1.36
+  hub chi 64 N 10000 threads 1 rep 2 flat wall 0.135078 s us_per_pt 13.508 peak_rss_mib 243 load1 1.36
+  hub chi 64 N 10000 threads 1 rep 2 flat_wide wall 0.131150 s us_per_pt 13.115 peak_rss_mib 243 load1 1.36
+SUMMARY hub chi 64 N 10000 threads 1 median_s flat 0.133285 flat_wide 0.125282 cand/ref 1.06 max_rel_diff 1.54e-15 OK peak_rss_mib 243 load1 1.36
+config hub chi 128 N 10000 threads 1 sites 30 max_bond 128 pools 200x2 peak_rss_mib 243 load1 1.36
+  hub chi 128 N 10000 threads 1 rep 0 flat wall 0.711276 s us_per_pt 71.128 peak_rss_mib 243 load1 1.36
+  hub chi 128 N 10000 threads 1 rep 0 flat_wide wall 0.299565 s us_per_pt 29.957 peak_rss_mib 424 load1 1.36
+  hub chi 128 N 10000 threads 1 rep 1 flat_wide wall 0.285162 s us_per_pt 28.516 peak_rss_mib 424 load1 1.36
+  hub chi 128 N 10000 threads 1 rep 1 flat wall 0.703142 s us_per_pt 70.314 peak_rss_mib 424 load1 1.36
+  hub chi 128 N 10000 threads 1 rep 2 flat wall 0.702069 s us_per_pt 70.207 peak_rss_mib 424 load1 1.36
+  hub chi 128 N 10000 threads 1 rep 2 flat_wide wall 0.292309 s us_per_pt 29.231 peak_rss_mib 430 load1 1.36
+SUMMARY hub chi 128 N 10000 threads 1 median_s flat 0.703142 flat_wide 0.292309 cand/ref 2.41 max_rel_diff 2.43e-15 OK peak_rss_mib 430 load1 1.36
+END cand threads 1 round 2 trees hub 2026-12-31T16:02:41Z load1 1.36 governor performance boost 0 core0_khz 2983366
+STATE cand threads 1 round 2 trees spread16+spread64 2026-12-31T16:02:41Z load1 1.36 l3_busy_cpus 0.02 governor performance boost 0 core0_khz 2000000
+RUN cand threads 1 round 2 trees spread16+spread64
+config spread16 chi 16 N 10000 threads 1 sites 22 max_bond 16 pools 200x2 peak_rss_mib 11 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 0 flat wall 0.020459 s us_per_pt 2.046 peak_rss_mib 21 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 0 flat_wide wall 0.011341 s us_per_pt 1.134 peak_rss_mib 30 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 0 flat_b16 wall 0.045718 s us_per_pt 4.572 peak_rss_mib 30 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 0 flat_b64 wall 0.024465 s us_per_pt 2.446 peak_rss_mib 30 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 1 flat_b64 wall 0.023968 s us_per_pt 2.397 peak_rss_mib 30 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 1 flat_b16 wall 0.045296 s us_per_pt 4.530 peak_rss_mib 30 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 1 flat_wide wall 0.010057 s us_per_pt 1.006 peak_rss_mib 31 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 1 flat wall 0.017935 s us_per_pt 1.794 peak_rss_mib 31 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 2 flat wall 0.017768 s us_per_pt 1.777 peak_rss_mib 31 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 2 flat_wide wall 0.009980 s us_per_pt 0.998 peak_rss_mib 31 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 2 flat_b16 wall 0.045191 s us_per_pt 4.519 peak_rss_mib 31 load1 1.26
+  spread16 chi 16 N 10000 threads 1 rep 2 flat_b64 wall 0.023913 s us_per_pt 2.391 peak_rss_mib 31 load1 1.26
+SUMMARY spread16 chi 16 N 10000 threads 1 median_s flat 0.017935 flat_wide 0.010057 flat_b16 0.045296 flat_b64 0.023968 cand/ref 1.78 max_rel_diff 7.31e-16 OK peak_rss_mib 31 load1 1.26
+config spread16 chi 64 N 10000 threads 1 sites 22 max_bond 64 pools 200x2 peak_rss_mib 31 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 0 flat wall 0.101882 s us_per_pt 10.188 peak_rss_mib 35 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 0 flat_wide wall 0.032192 s us_per_pt 3.219 peak_rss_mib 64 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 0 flat_b16 wall 0.084369 s us_per_pt 8.437 peak_rss_mib 64 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 0 flat_b64 wall 0.040896 s us_per_pt 4.090 peak_rss_mib 64 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 1 flat_b64 wall 0.040148 s us_per_pt 4.015 peak_rss_mib 64 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 1 flat_b16 wall 0.082113 s us_per_pt 8.211 peak_rss_mib 64 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 1 flat_wide wall 0.030187 s us_per_pt 3.019 peak_rss_mib 65 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 1 flat wall 0.098242 s us_per_pt 9.824 peak_rss_mib 65 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 2 flat wall 0.098318 s us_per_pt 9.832 peak_rss_mib 65 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 2 flat_wide wall 0.031598 s us_per_pt 3.160 peak_rss_mib 65 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 2 flat_b16 wall 0.086493 s us_per_pt 8.649 peak_rss_mib 65 load1 1.26
+  spread16 chi 64 N 10000 threads 1 rep 2 flat_b64 wall 0.040445 s us_per_pt 4.045 peak_rss_mib 65 load1 1.26
+SUMMARY spread16 chi 64 N 10000 threads 1 median_s flat 0.098318 flat_wide 0.031598 flat_b16 0.084369 flat_b64 0.040445 cand/ref 3.11 max_rel_diff 2.12e-15 OK peak_rss_mib 65 load1 1.26
+config spread16 chi 128 N 10000 threads 1 sites 22 max_bond 128 pools 200x2 peak_rss_mib 65 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 0 flat wall 0.320333 s us_per_pt 32.033 peak_rss_mib 67 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 0 flat_wide wall 0.073924 s us_per_pt 7.392 peak_rss_mib 121 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 0 flat_b16 wall 0.213749 s us_per_pt 21.375 peak_rss_mib 121 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 0 flat_b64 wall 0.080893 s us_per_pt 8.089 peak_rss_mib 121 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 1 flat_b64 wall 0.080415 s us_per_pt 8.041 peak_rss_mib 121 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 1 flat_b16 wall 0.203777 s us_per_pt 20.378 peak_rss_mib 121 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 1 flat_wide wall 0.067799 s us_per_pt 6.780 peak_rss_mib 122 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 1 flat wall 0.314344 s us_per_pt 31.434 peak_rss_mib 122 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 2 flat wall 0.313967 s us_per_pt 31.397 peak_rss_mib 122 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 2 flat_wide wall 0.070079 s us_per_pt 7.008 peak_rss_mib 122 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 2 flat_b16 wall 0.204522 s us_per_pt 20.452 peak_rss_mib 122 load1 1.26
+  spread16 chi 128 N 10000 threads 1 rep 2 flat_b64 wall 0.080632 s us_per_pt 8.063 peak_rss_mib 122 load1 1.26
+SUMMARY spread16 chi 128 N 10000 threads 1 median_s flat 0.314344 flat_wide 0.070079 flat_b16 0.204522 flat_b64 0.080632 cand/ref 4.49 max_rel_diff 2.69e-15 OK peak_rss_mib 122 load1 1.26
+config spread64 chi 16 N 10000 threads 1 sites 22 max_bond 16 pools 200x2 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 0 flat wall 0.040531 s us_per_pt 4.053 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 0 flat_wide wall 0.008391 s us_per_pt 0.839 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 0 flat_b16 wall 0.046041 s us_per_pt 4.604 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 0 flat_b64 wall 0.037884 s us_per_pt 3.788 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 1 flat_b64 wall 0.037629 s us_per_pt 3.763 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 1 flat_b16 wall 0.045846 s us_per_pt 4.585 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 1 flat_wide wall 0.007981 s us_per_pt 0.798 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 1 flat wall 0.040327 s us_per_pt 4.033 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 2 flat wall 0.040118 s us_per_pt 4.012 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 2 flat_wide wall 0.007940 s us_per_pt 0.794 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 2 flat_b16 wall 0.045949 s us_per_pt 4.595 peak_rss_mib 122 load1 1.26
+  spread64 chi 16 N 10000 threads 1 rep 2 flat_b64 wall 0.037916 s us_per_pt 3.792 peak_rss_mib 122 load1 1.26
+SUMMARY spread64 chi 16 N 10000 threads 1 median_s flat 0.040327 flat_wide 0.007981 flat_b16 0.045949 flat_b64 0.037884 cand/ref 5.05 max_rel_diff 6.02e-16 OK peak_rss_mib 122 load1 1.26
+config spread64 chi 64 N 10000 threads 1 sites 22 max_bond 64 pools 200x2 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 0 flat wall 0.142396 s us_per_pt 14.240 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 0 flat_wide wall 0.025619 s us_per_pt 2.562 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 0 flat_b16 wall 0.084255 s us_per_pt 8.426 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 0 flat_b64 wall 0.069486 s us_per_pt 6.949 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 1 flat_b64 wall 0.069165 s us_per_pt 6.916 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 1 flat_b16 wall 0.083288 s us_per_pt 8.329 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 1 flat_wide wall 0.023347 s us_per_pt 2.335 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 1 flat wall 0.143810 s us_per_pt 14.381 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 2 flat wall 0.142910 s us_per_pt 14.291 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 2 flat_wide wall 0.023203 s us_per_pt 2.320 peak_rss_mib 122 load1 1.26
+  spread64 chi 64 N 10000 threads 1 rep 2 flat_b16 wall 0.083949 s us_per_pt 8.395 peak_rss_mib 122 load1 1.23
+  spread64 chi 64 N 10000 threads 1 rep 2 flat_b64 wall 0.069200 s us_per_pt 6.920 peak_rss_mib 122 load1 1.23
+SUMMARY spread64 chi 64 N 10000 threads 1 median_s flat 0.142910 flat_wide 0.023347 flat_b16 0.083949 flat_b64 0.069200 cand/ref 6.12 max_rel_diff 1.72e-15 OK peak_rss_mib 122 load1 1.23
+config spread64 chi 128 N 10000 threads 1 sites 22 max_bond 128 pools 200x2 peak_rss_mib 122 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 0 flat wall 0.268142 s us_per_pt 26.814 peak_rss_mib 139 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 0 flat_wide wall 0.078172 s us_per_pt 7.817 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 0 flat_b16 wall 0.311576 s us_per_pt 31.158 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 0 flat_b64 wall 0.292103 s us_per_pt 29.210 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 1 flat_b64 wall 0.291365 s us_per_pt 29.136 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 1 flat_b16 wall 0.302453 s us_per_pt 30.245 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 1 flat_wide wall 0.076781 s us_per_pt 7.678 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 1 flat wall 0.269929 s us_per_pt 26.993 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 2 flat wall 0.259164 s us_per_pt 25.916 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 2 flat_wide wall 0.077395 s us_per_pt 7.740 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 2 flat_b16 wall 0.311102 s us_per_pt 31.110 peak_rss_mib 191 load1 1.23
+  spread64 chi 128 N 10000 threads 1 rep 2 flat_b64 wall 0.292830 s us_per_pt 29.283 peak_rss_mib 191 load1 1.23
+SUMMARY spread64 chi 128 N 10000 threads 1 median_s flat 0.268142 flat_wide 0.077395 flat_b16 0.311102 flat_b64 0.292103 cand/ref 3.46 max_rel_diff 1.45e-15 OK peak_rss_mib 191 load1 1.23
+END cand threads 1 round 2 trees spread16+spread64 2026-12-31T16:02:50Z load1 1.23 governor performance boost 0 core0_khz 2967068
+STATE base threads 1 round 2 trees comb+binary 2026-12-31T16:02:50Z load1 1.23 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2000000
+RUN base threads 1 round 2 trees comb+binary
+config comb chi 16 N 100000 threads 1 sites 30 max_bond 16 pools 633x633 peak_rss_mib 35 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 cand wall 0.009646 s us_per_pt 0.096 peak_rss_mib 51 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 ref wall 0.029008 s us_per_pt 0.290 peak_rss_mib 59 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 cand_wide wall 0.005757 s us_per_pt 0.058 peak_rss_mib 59 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 ref_fixed wall 0.048668 s us_per_pt 0.487 peak_rss_mib 89 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 ref_noshare wall 0.029491 s us_per_pt 0.295 peak_rss_mib 89 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat wall 0.149164 s us_per_pt 1.492 peak_rss_mib 89 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_wide wall 0.158300 s us_per_pt 1.583 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b4 wall 0.085495 s us_per_pt 0.855 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b16 wall 0.088756 s us_per_pt 0.888 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b64 wall 0.081165 s us_per_pt 0.812 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b256 wall 0.141349 s us_per_pt 1.413 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b1024 wall 0.046443 s us_per_pt 0.464 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b4096 wall 0.040778 s us_per_pt 0.408 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b16384 wall 0.049231 s us_per_pt 0.492 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 0 flat_b65536 wall 0.135594 s us_per_pt 1.356 peak_rss_mib 131 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b65536 wall 0.132873 s us_per_pt 1.329 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b16384 wall 0.049179 s us_per_pt 0.492 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b4096 wall 0.040786 s us_per_pt 0.408 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b1024 wall 0.044845 s us_per_pt 0.448 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b256 wall 0.138329 s us_per_pt 1.383 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b64 wall 0.082167 s us_per_pt 0.822 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b16 wall 0.088862 s us_per_pt 0.889 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_b4 wall 0.084313 s us_per_pt 0.843 peak_rss_mib 141 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat_wide wall 0.154374 s us_per_pt 1.544 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 flat wall 0.148321 s us_per_pt 1.483 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 ref_noshare wall 0.028729 s us_per_pt 0.287 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 ref_fixed wall 0.043641 s us_per_pt 0.436 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 cand_wide wall 0.005927 s us_per_pt 0.059 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 ref wall 0.026677 s us_per_pt 0.267 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 1 cand wall 0.005830 s us_per_pt 0.058 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 cand wall 0.005495 s us_per_pt 0.055 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 ref wall 0.026807 s us_per_pt 0.268 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 cand_wide wall 0.005813 s us_per_pt 0.058 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 ref_fixed wall 0.041313 s us_per_pt 0.413 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 ref_noshare wall 0.029176 s us_per_pt 0.292 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat wall 0.147203 s us_per_pt 1.472 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_wide wall 0.153721 s us_per_pt 1.537 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b4 wall 0.085873 s us_per_pt 0.859 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b16 wall 0.089044 s us_per_pt 0.890 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b64 wall 0.081180 s us_per_pt 0.812 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b256 wall 0.140491 s us_per_pt 1.405 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b1024 wall 0.046527 s us_per_pt 0.465 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b4096 wall 0.040713 s us_per_pt 0.407 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b16384 wall 0.048538 s us_per_pt 0.485 peak_rss_mib 157 load1 1.14
+  comb chi 16 N 100000 threads 1 rep 2 flat_b65536 wall 0.133501 s us_per_pt 1.335 peak_rss_mib 157 load1 1.14
+SUMMARY comb chi 16 N 100000 threads 1 median_s cand 0.005830 ref 0.026807 cand_wide 0.005813 ref_fixed 0.043641 ref_noshare 0.029176 flat 0.148321 flat_wide 0.154374 flat_b4 0.085495 flat_b16 0.088862 flat_b64 0.081180 flat_b256 0.140491 flat_b1024 0.046443 flat_b4096 0.040778 flat_b16384 0.049179 flat_b65536 0.133501 cand/ref 0.22 max_rel_diff 1.09e-15 OK peak_rss_mib 157 load1 1.14
+config comb chi 64 N 100000 threads 1 sites 30 max_bond 64 pools 633x633 peak_rss_mib 157 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 cand wall 0.037094 s us_per_pt 0.371 peak_rss_mib 157 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 ref wall 0.071222 s us_per_pt 0.712 peak_rss_mib 157 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 cand_wide wall 0.034370 s us_per_pt 0.344 peak_rss_mib 157 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 ref_fixed wall 0.208769 s us_per_pt 2.088 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 ref_noshare wall 0.068499 s us_per_pt 0.685 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat wall 0.199364 s us_per_pt 1.994 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_wide wall 0.192402 s us_per_pt 1.924 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b4 wall 0.168410 s us_per_pt 1.684 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b16 wall 0.129553 s us_per_pt 1.296 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b64 wall 0.106106 s us_per_pt 1.061 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b256 wall 0.091788 s us_per_pt 0.918 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b1024 wall 0.081896 s us_per_pt 0.819 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b4096 wall 0.072363 s us_per_pt 0.724 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b16384 wall 0.078997 s us_per_pt 0.790 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 0 flat_b65536 wall 0.148526 s us_per_pt 1.485 peak_rss_mib 278 load1 1.14
+  comb chi 64 N 100000 threads 1 rep 1 flat_b65536 wall 0.144676 s us_per_pt 1.447 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_b16384 wall 0.078791 s us_per_pt 0.788 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_b4096 wall 0.069435 s us_per_pt 0.694 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_b1024 wall 0.078735 s us_per_pt 0.787 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_b256 wall 0.089642 s us_per_pt 0.896 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_b64 wall 0.105297 s us_per_pt 1.053 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_b16 wall 0.126247 s us_per_pt 1.262 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_b4 wall 0.154236 s us_per_pt 1.542 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat_wide wall 0.198128 s us_per_pt 1.981 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 flat wall 0.183104 s us_per_pt 1.831 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 ref_noshare wall 0.071451 s us_per_pt 0.715 peak_rss_mib 278 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 ref_fixed wall 0.187527 s us_per_pt 1.875 peak_rss_mib 329 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 cand_wide wall 0.034335 s us_per_pt 0.343 peak_rss_mib 329 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 ref wall 0.061013 s us_per_pt 0.610 peak_rss_mib 329 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 1 cand wall 0.035225 s us_per_pt 0.352 peak_rss_mib 329 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 cand wall 0.034951 s us_per_pt 0.350 peak_rss_mib 329 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 ref wall 0.061219 s us_per_pt 0.612 peak_rss_mib 329 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 cand_wide wall 0.034221 s us_per_pt 0.342 peak_rss_mib 329 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 ref_fixed wall 0.187411 s us_per_pt 1.874 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 ref_noshare wall 0.064006 s us_per_pt 0.640 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat wall 0.182617 s us_per_pt 1.826 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_wide wall 0.176358 s us_per_pt 1.764 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b4 wall 0.156475 s us_per_pt 1.565 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b16 wall 0.126830 s us_per_pt 1.268 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b64 wall 0.105646 s us_per_pt 1.056 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b256 wall 0.090404 s us_per_pt 0.904 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b1024 wall 0.082788 s us_per_pt 0.828 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b4096 wall 0.070656 s us_per_pt 0.707 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b16384 wall 0.078850 s us_per_pt 0.789 peak_rss_mib 335 load1 1.12
+  comb chi 64 N 100000 threads 1 rep 2 flat_b65536 wall 0.147095 s us_per_pt 1.471 peak_rss_mib 335 load1 1.12
+SUMMARY comb chi 64 N 100000 threads 1 median_s cand 0.035225 ref 0.061219 cand_wide 0.034335 ref_fixed 0.187527 ref_noshare 0.068499 flat 0.183104 flat_wide 0.192402 flat_b4 0.156475 flat_b16 0.126830 flat_b64 0.105646 flat_b256 0.090404 flat_b1024 0.081896 flat_b4096 0.070656 flat_b16384 0.078850 flat_b65536 0.147095 cand/ref 0.58 max_rel_diff 2.34e-15 OK peak_rss_mib 335 load1 1.12
+config comb chi 128 N 100000 threads 1 sites 30 max_bond 128 pools 633x633 peak_rss_mib 335 load1 1.12
+  comb chi 128 N 100000 threads 1 rep 0 cand wall 0.227944 s us_per_pt 2.279 peak_rss_mib 338 load1 1.12
+  comb chi 128 N 100000 threads 1 rep 0 ref wall 0.281954 s us_per_pt 2.820 peak_rss_mib 550 load1 1.12
+  comb chi 128 N 100000 threads 1 rep 0 cand_wide wall 0.243888 s us_per_pt 2.439 peak_rss_mib 550 load1 1.12
+  comb chi 128 N 100000 threads 1 rep 0 ref_fixed wall 0.756957 s us_per_pt 7.570 peak_rss_mib 844 load1 1.12
+  comb chi 128 N 100000 threads 1 rep 0 ref_noshare wall 0.291422 s us_per_pt 2.914 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat wall 0.408871 s us_per_pt 4.089 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_wide wall 0.390636 s us_per_pt 3.906 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b4 wall 0.983955 s us_per_pt 9.840 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b16 wall 0.623658 s us_per_pt 6.237 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b64 wall 0.412591 s us_per_pt 4.126 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b256 wall 0.318630 s us_per_pt 3.186 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b1024 wall 0.307171 s us_per_pt 3.072 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b4096 wall 0.296057 s us_per_pt 2.961 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b16384 wall 0.303790 s us_per_pt 3.038 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 0 flat_b65536 wall 0.367215 s us_per_pt 3.672 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 1 flat_b65536 wall 0.366617 s us_per_pt 3.666 peak_rss_mib 844 load1 1.11
+  comb chi 128 N 100000 threads 1 rep 1 flat_b16384 wall 0.300556 s us_per_pt 3.006 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat_b4096 wall 0.295753 s us_per_pt 2.958 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat_b1024 wall 0.309578 s us_per_pt 3.096 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat_b256 wall 0.317016 s us_per_pt 3.170 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat_b64 wall 0.414748 s us_per_pt 4.147 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat_b16 wall 0.619754 s us_per_pt 6.198 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat_b4 wall 0.983272 s us_per_pt 9.833 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat_wide wall 0.392287 s us_per_pt 3.923 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 flat wall 0.398847 s us_per_pt 3.988 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 ref_noshare wall 0.291404 s us_per_pt 2.914 peak_rss_mib 844 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 ref_fixed wall 0.758013 s us_per_pt 7.580 peak_rss_mib 876 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 cand_wide wall 0.245361 s us_per_pt 2.454 peak_rss_mib 876 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 ref wall 0.291327 s us_per_pt 2.913 peak_rss_mib 876 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 1 cand wall 0.223993 s us_per_pt 2.240 peak_rss_mib 876 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 cand wall 0.226276 s us_per_pt 2.263 peak_rss_mib 876 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 ref wall 0.290831 s us_per_pt 2.908 peak_rss_mib 876 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 cand_wide wall 0.246452 s us_per_pt 2.465 peak_rss_mib 876 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 ref_fixed wall 0.761414 s us_per_pt 7.614 peak_rss_mib 877 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 ref_noshare wall 0.294439 s us_per_pt 2.944 peak_rss_mib 877 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 flat wall 0.406374 s us_per_pt 4.064 peak_rss_mib 877 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 flat_wide wall 0.389654 s us_per_pt 3.897 peak_rss_mib 877 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 flat_b4 wall 0.983222 s us_per_pt 9.832 peak_rss_mib 877 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 flat_b16 wall 0.626691 s us_per_pt 6.267 peak_rss_mib 877 load1 1.10
+  comb chi 128 N 100000 threads 1 rep 2 flat_b64 wall 0.405827 s us_per_pt 4.058 peak_rss_mib 877 load1 1.09
+  comb chi 128 N 100000 threads 1 rep 2 flat_b256 wall 0.320556 s us_per_pt 3.206 peak_rss_mib 877 load1 1.09
+  comb chi 128 N 100000 threads 1 rep 2 flat_b1024 wall 0.312474 s us_per_pt 3.125 peak_rss_mib 877 load1 1.09
+  comb chi 128 N 100000 threads 1 rep 2 flat_b4096 wall 0.295304 s us_per_pt 2.953 peak_rss_mib 877 load1 1.09
+  comb chi 128 N 100000 threads 1 rep 2 flat_b16384 wall 0.302432 s us_per_pt 3.024 peak_rss_mib 877 load1 1.09
+  comb chi 128 N 100000 threads 1 rep 2 flat_b65536 wall 0.370395 s us_per_pt 3.704 peak_rss_mib 877 load1 1.09
+SUMMARY comb chi 128 N 100000 threads 1 median_s cand 0.226276 ref 0.290831 cand_wide 0.245361 ref_fixed 0.758013 ref_noshare 0.291422 flat 0.406374 flat_wide 0.390636 flat_b4 0.983272 flat_b16 0.623658 flat_b64 0.412591 flat_b256 0.318630 flat_b1024 0.309578 flat_b4096 0.295753 flat_b16384 0.302432 flat_b65536 0.367215 cand/ref 0.78 max_rel_diff 2.90e-15 OK peak_rss_mib 877 load1 1.09
+config binary chi 16 N 100000 threads 1 sites 31 max_bond 16 pools 633x633 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 cand wall 0.005676 s us_per_pt 0.057 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 ref wall 0.036453 s us_per_pt 0.365 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 cand_wide wall 0.005669 s us_per_pt 0.057 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 ref_fixed wall 0.029448 s us_per_pt 0.294 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 ref_noshare wall 0.039206 s us_per_pt 0.392 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat wall 0.056161 s us_per_pt 0.562 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_wide wall 0.143750 s us_per_pt 1.438 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b4 wall 0.086459 s us_per_pt 0.865 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b16 wall 0.067607 s us_per_pt 0.676 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b64 wall 0.061036 s us_per_pt 0.610 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b256 wall 0.052778 s us_per_pt 0.528 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b1024 wall 0.043691 s us_per_pt 0.437 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b4096 wall 0.037676 s us_per_pt 0.377 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b16384 wall 0.048071 s us_per_pt 0.481 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 0 flat_b65536 wall 0.119388 s us_per_pt 1.194 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b65536 wall 0.120126 s us_per_pt 1.201 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b16384 wall 0.048105 s us_per_pt 0.481 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b4096 wall 0.038199 s us_per_pt 0.382 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b1024 wall 0.044042 s us_per_pt 0.440 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b256 wall 0.052821 s us_per_pt 0.528 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b64 wall 0.059998 s us_per_pt 0.600 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b16 wall 0.066827 s us_per_pt 0.668 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_b4 wall 0.086049 s us_per_pt 0.860 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat_wide wall 0.145671 s us_per_pt 1.457 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 flat wall 0.056548 s us_per_pt 0.565 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 ref_noshare wall 0.039942 s us_per_pt 0.399 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 ref_fixed wall 0.029064 s us_per_pt 0.291 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 cand_wide wall 0.005633 s us_per_pt 0.056 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 ref wall 0.036561 s us_per_pt 0.366 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 1 cand wall 0.005685 s us_per_pt 0.057 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 cand wall 0.005319 s us_per_pt 0.053 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 ref wall 0.036929 s us_per_pt 0.369 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 cand_wide wall 0.005675 s us_per_pt 0.057 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 ref_fixed wall 0.029330 s us_per_pt 0.293 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 ref_noshare wall 0.039197 s us_per_pt 0.392 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat wall 0.056358 s us_per_pt 0.564 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_wide wall 0.149063 s us_per_pt 1.491 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b4 wall 0.087399 s us_per_pt 0.874 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b16 wall 0.067642 s us_per_pt 0.676 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b64 wall 0.060690 s us_per_pt 0.607 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b256 wall 0.052849 s us_per_pt 0.528 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b1024 wall 0.043850 s us_per_pt 0.439 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b4096 wall 0.037933 s us_per_pt 0.379 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b16384 wall 0.047864 s us_per_pt 0.479 peak_rss_mib 877 load1 1.09
+  binary chi 16 N 100000 threads 1 rep 2 flat_b65536 wall 0.120561 s us_per_pt 1.206 peak_rss_mib 877 load1 1.09
+SUMMARY binary chi 16 N 100000 threads 1 median_s cand 0.005676 ref 0.036561 cand_wide 0.005669 ref_fixed 0.029330 ref_noshare 0.039206 flat 0.056358 flat_wide 0.145671 flat_b4 0.086459 flat_b16 0.067607 flat_b64 0.060690 flat_b256 0.052821 flat_b1024 0.043850 flat_b4096 0.037933 flat_b16384 0.048071 flat_b65536 0.120126 cand/ref 0.16 max_rel_diff 1.02e-15 OK peak_rss_mib 877 load1 1.09
+config binary chi 64 N 100000 threads 1 sites 31 max_bond 64 pools 633x633 peak_rss_mib 877 load1 1.09
+  binary chi 64 N 100000 threads 1 rep 0 cand wall 0.050330 s us_per_pt 0.503 peak_rss_mib 877 load1 1.09
+  binary chi 64 N 100000 threads 1 rep 0 ref wall 0.071227 s us_per_pt 0.712 peak_rss_mib 877 load1 1.09
+  binary chi 64 N 100000 threads 1 rep 0 cand_wide wall 0.049425 s us_per_pt 0.494 peak_rss_mib 877 load1 1.09
+  binary chi 64 N 100000 threads 1 rep 0 ref_fixed wall 0.062965 s us_per_pt 0.630 peak_rss_mib 877 load1 1.09
+  binary chi 64 N 100000 threads 1 rep 0 ref_noshare wall 0.117596 s us_per_pt 1.176 peak_rss_mib 877 load1 1.09
+  binary chi 64 N 100000 threads 1 rep 0 flat wall 0.231586 s us_per_pt 2.316 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_wide wall 0.207795 s us_per_pt 2.078 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b4 wall 0.197550 s us_per_pt 1.975 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b16 wall 0.142672 s us_per_pt 1.427 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b64 wall 0.120030 s us_per_pt 1.200 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b256 wall 0.106162 s us_per_pt 1.062 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b1024 wall 0.094609 s us_per_pt 0.946 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b4096 wall 0.083433 s us_per_pt 0.834 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b16384 wall 0.094121 s us_per_pt 0.941 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 0 flat_b65536 wall 0.169749 s us_per_pt 1.697 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b65536 wall 0.169815 s us_per_pt 1.698 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b16384 wall 0.100102 s us_per_pt 1.001 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b4096 wall 0.082189 s us_per_pt 0.822 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b1024 wall 0.091110 s us_per_pt 0.911 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b256 wall 0.104153 s us_per_pt 1.042 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b64 wall 0.120266 s us_per_pt 1.203 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b16 wall 0.141731 s us_per_pt 1.417 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_b4 wall 0.198246 s us_per_pt 1.982 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat_wide wall 0.231564 s us_per_pt 2.316 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 flat wall 0.234203 s us_per_pt 2.342 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 ref_noshare wall 0.122373 s us_per_pt 1.224 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 ref_fixed wall 0.063523 s us_per_pt 0.635 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 cand_wide wall 0.049443 s us_per_pt 0.494 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 ref wall 0.073003 s us_per_pt 0.730 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 1 cand wall 0.050122 s us_per_pt 0.501 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 cand wall 0.049856 s us_per_pt 0.499 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 ref wall 0.072887 s us_per_pt 0.729 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 cand_wide wall 0.049145 s us_per_pt 0.491 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 ref_fixed wall 0.064990 s us_per_pt 0.650 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 ref_noshare wall 0.120379 s us_per_pt 1.204 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat wall 0.239863 s us_per_pt 2.399 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_wide wall 0.230148 s us_per_pt 2.301 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b4 wall 0.201373 s us_per_pt 2.014 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b16 wall 0.143729 s us_per_pt 1.437 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b64 wall 0.122384 s us_per_pt 1.224 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b256 wall 0.106162 s us_per_pt 1.062 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b1024 wall 0.094216 s us_per_pt 0.942 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b4096 wall 0.084046 s us_per_pt 0.840 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b16384 wall 0.093477 s us_per_pt 0.935 peak_rss_mib 877 load1 1.08
+  binary chi 64 N 100000 threads 1 rep 2 flat_b65536 wall 0.173707 s us_per_pt 1.737 peak_rss_mib 877 load1 1.07
+SUMMARY binary chi 64 N 100000 threads 1 median_s cand 0.050122 ref 0.072887 cand_wide 0.049425 ref_fixed 0.063523 ref_noshare 0.120379 flat 0.234203 flat_wide 0.230148 flat_b4 0.198246 flat_b16 0.142672 flat_b64 0.120266 flat_b256 0.106162 flat_b1024 0.094216 flat_b4096 0.083433 flat_b16384 0.094121 flat_b65536 0.169815 cand/ref 0.69 max_rel_diff 1.19e-15 OK peak_rss_mib 877 load1 1.07
+config binary chi 128 N 100000 threads 1 sites 31 max_bond 128 pools 633x633 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 cand wall 0.556886 s us_per_pt 5.569 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 ref wall 0.283295 s us_per_pt 2.833 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 cand_wide wall 0.422701 s us_per_pt 4.227 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 ref_fixed wall 0.279230 s us_per_pt 2.792 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 ref_noshare wall 0.587412 s us_per_pt 5.874 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 flat wall 1.669584 s us_per_pt 16.696 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 flat_wide wall 0.581779 s us_per_pt 5.818 peak_rss_mib 877 load1 1.07
+  binary chi 128 N 100000 threads 1 rep 0 flat_b4 wall 9.046463 s us_per_pt 90.465 peak_rss_mib 877 load1 1.06
+  binary chi 128 N 100000 threads 1 rep 0 flat_b16 wall 4.515595 s us_per_pt 45.156 peak_rss_mib 877 load1 1.06
+  binary chi 128 N 100000 threads 1 rep 0 flat_b64 wall 1.869514 s us_per_pt 18.695 peak_rss_mib 877 load1 1.06
+  binary chi 128 N 100000 threads 1 rep 0 flat_b256 wall 0.895308 s us_per_pt 8.953 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 0 flat_b1024 wall 0.587244 s us_per_pt 5.872 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 0 flat_b4096 wall 0.475290 s us_per_pt 4.753 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 0 flat_b16384 wall 0.468533 s us_per_pt 4.685 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 0 flat_b65536 wall 0.553389 s us_per_pt 5.534 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 1 flat_b65536 wall 0.552800 s us_per_pt 5.528 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 1 flat_b16384 wall 0.471323 s us_per_pt 4.713 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 1 flat_b4096 wall 0.474255 s us_per_pt 4.743 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 1 flat_b1024 wall 0.586032 s us_per_pt 5.860 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 1 flat_b256 wall 0.888454 s us_per_pt 8.885 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 1 flat_b64 wall 1.881870 s us_per_pt 18.819 peak_rss_mib 877 load1 1.05
+  binary chi 128 N 100000 threads 1 rep 1 flat_b16 wall 4.481058 s us_per_pt 44.811 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 flat_b4 wall 9.008358 s us_per_pt 90.084 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 flat_wide wall 0.579830 s us_per_pt 5.798 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 flat wall 0.845832 s us_per_pt 8.458 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 ref_noshare wall 0.587993 s us_per_pt 5.880 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 ref_fixed wall 0.280807 s us_per_pt 2.808 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 cand_wide wall 0.426860 s us_per_pt 4.269 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 ref wall 0.324804 s us_per_pt 3.248 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 1 cand wall 0.559545 s us_per_pt 5.595 peak_rss_mib 877 load1 1.04
+  binary chi 128 N 100000 threads 1 rep 2 cand wall 0.558367 s us_per_pt 5.584 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 ref wall 0.320976 s us_per_pt 3.210 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 cand_wide wall 0.436971 s us_per_pt 4.370 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 ref_fixed wall 0.314149 s us_per_pt 3.141 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 ref_noshare wall 0.622691 s us_per_pt 6.227 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 flat wall 1.676259 s us_per_pt 16.763 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 flat_wide wall 0.585131 s us_per_pt 5.851 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 flat_b4 wall 9.067543 s us_per_pt 90.675 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 flat_b16 wall 4.503054 s us_per_pt 45.031 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 flat_b64 wall 1.867770 s us_per_pt 18.678 peak_rss_mib 877 load1 1.03
+  binary chi 128 N 100000 threads 1 rep 2 flat_b256 wall 0.889066 s us_per_pt 8.891 peak_rss_mib 877 load1 1.10
+  binary chi 128 N 100000 threads 1 rep 2 flat_b1024 wall 0.598903 s us_per_pt 5.989 peak_rss_mib 877 load1 1.10
+  binary chi 128 N 100000 threads 1 rep 2 flat_b4096 wall 0.485146 s us_per_pt 4.851 peak_rss_mib 877 load1 1.10
+  binary chi 128 N 100000 threads 1 rep 2 flat_b16384 wall 0.478820 s us_per_pt 4.788 peak_rss_mib 877 load1 1.10
+  binary chi 128 N 100000 threads 1 rep 2 flat_b65536 wall 0.556640 s us_per_pt 5.566 peak_rss_mib 877 load1 1.10
+SUMMARY binary chi 128 N 100000 threads 1 median_s cand 0.558367 ref 0.320976 cand_wide 0.426860 ref_fixed 0.280807 ref_noshare 0.587993 flat 1.669584 flat_wide 0.581779 flat_b4 9.046463 flat_b16 4.503054 flat_b64 1.869514 flat_b256 0.889066 flat_b1024 0.587244 flat_b4096 0.475290 flat_b16384 0.471323 flat_b65536 0.553389 cand/ref 1.74 max_rel_diff 1.54e-15 OK peak_rss_mib 877 load1 1.10
+END base threads 1 round 2 trees comb+binary 2026-12-31T16:04:35Z load1 1.10 governor performance boost 0 core0_khz 2963019
+STATE base threads 1 round 2 trees hub 2026-12-31T16:04:35Z load1 1.10 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2000000
+RUN base threads 1 round 2 trees hub
+config hub chi 16 N 10000 threads 1 sites 30 max_bond 16 pools 200x2 peak_rss_mib 13 load1 1.10
+  hub chi 16 N 10000 threads 1 rep 0 flat wall 0.038323 s us_per_pt 3.832 peak_rss_mib 41 load1 1.10
+  hub chi 16 N 10000 threads 1 rep 0 flat_wide wall 0.036396 s us_per_pt 3.640 peak_rss_mib 82 load1 1.10
+  hub chi 16 N 10000 threads 1 rep 1 flat_wide wall 0.036157 s us_per_pt 3.616 peak_rss_mib 86 load1 1.10
+  hub chi 16 N 10000 threads 1 rep 1 flat wall 0.037318 s us_per_pt 3.732 peak_rss_mib 86 load1 1.10
+  hub chi 16 N 10000 threads 1 rep 2 flat wall 0.036995 s us_per_pt 3.700 peak_rss_mib 86 load1 1.10
+  hub chi 16 N 10000 threads 1 rep 2 flat_wide wall 0.037283 s us_per_pt 3.728 peak_rss_mib 86 load1 1.10
+SUMMARY hub chi 16 N 10000 threads 1 median_s flat 0.037318 flat_wide 0.036396 cand/ref 1.03 max_rel_diff 5.84e-16 OK peak_rss_mib 86 load1 1.10
+config hub chi 64 N 10000 threads 1 sites 30 max_bond 64 pools 200x2 peak_rss_mib 86 load1 1.10
+  hub chi 64 N 10000 threads 1 rep 0 flat wall 0.128742 s us_per_pt 12.874 peak_rss_mib 113 load1 1.10
+  hub chi 64 N 10000 threads 1 rep 0 flat_wide wall 0.132449 s us_per_pt 13.245 peak_rss_mib 242 load1 1.10
+  hub chi 64 N 10000 threads 1 rep 1 flat_wide wall 0.127498 s us_per_pt 12.750 peak_rss_mib 242 load1 1.10
+  hub chi 64 N 10000 threads 1 rep 1 flat wall 0.133428 s us_per_pt 13.343 peak_rss_mib 242 load1 1.10
+  hub chi 64 N 10000 threads 1 rep 2 flat wall 0.132050 s us_per_pt 13.205 peak_rss_mib 242 load1 1.10
+  hub chi 64 N 10000 threads 1 rep 2 flat_wide wall 0.124399 s us_per_pt 12.440 peak_rss_mib 242 load1 1.10
+SUMMARY hub chi 64 N 10000 threads 1 median_s flat 0.132050 flat_wide 0.127498 cand/ref 1.04 max_rel_diff 1.54e-15 OK peak_rss_mib 242 load1 1.10
+config hub chi 128 N 10000 threads 1 sites 30 max_bond 128 pools 200x2 peak_rss_mib 242 load1 1.10
+  hub chi 128 N 10000 threads 1 rep 0 flat wall 0.661674 s us_per_pt 66.167 peak_rss_mib 242 load1 1.10
+  hub chi 128 N 10000 threads 1 rep 0 flat_wide wall 0.300887 s us_per_pt 30.089 peak_rss_mib 424 load1 1.10
+  hub chi 128 N 10000 threads 1 rep 1 flat_wide wall 0.285696 s us_per_pt 28.570 peak_rss_mib 424 load1 1.10
+  hub chi 128 N 10000 threads 1 rep 1 flat wall 0.666525 s us_per_pt 66.653 peak_rss_mib 424 load1 1.10
+  hub chi 128 N 10000 threads 1 rep 2 flat wall 0.666970 s us_per_pt 66.697 peak_rss_mib 424 load1 1.10
+  hub chi 128 N 10000 threads 1 rep 2 flat_wide wall 0.292797 s us_per_pt 29.280 peak_rss_mib 424 load1 1.10
+SUMMARY hub chi 128 N 10000 threads 1 median_s flat 0.666525 flat_wide 0.292797 cand/ref 2.28 max_rel_diff 2.43e-15 OK peak_rss_mib 424 load1 1.10
+END base threads 1 round 2 trees hub 2026-12-31T16:04:41Z load1 1.10 governor performance boost 0 core0_khz 2980982
+STATE base threads 1 round 2 trees spread16+spread64 2026-12-31T16:04:41Z load1 1.10 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2000000
+RUN base threads 1 round 2 trees spread16+spread64
+config spread16 chi 16 N 10000 threads 1 sites 22 max_bond 16 pools 200x2 peak_rss_mib 12 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 0 flat wall 0.020040 s us_per_pt 2.004 peak_rss_mib 21 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 0 flat_wide wall 0.011355 s us_per_pt 1.135 peak_rss_mib 30 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 0 flat_b16 wall 0.044854 s us_per_pt 4.485 peak_rss_mib 30 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 0 flat_b64 wall 0.023958 s us_per_pt 2.396 peak_rss_mib 30 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 1 flat_b64 wall 0.023511 s us_per_pt 2.351 peak_rss_mib 30 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 1 flat_b16 wall 0.044503 s us_per_pt 4.450 peak_rss_mib 30 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 1 flat_wide wall 0.009955 s us_per_pt 0.995 peak_rss_mib 31 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 1 flat wall 0.017893 s us_per_pt 1.789 peak_rss_mib 31 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 2 flat wall 0.017598 s us_per_pt 1.760 peak_rss_mib 31 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 2 flat_wide wall 0.009974 s us_per_pt 0.997 peak_rss_mib 31 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 2 flat_b16 wall 0.044832 s us_per_pt 4.483 peak_rss_mib 31 load1 1.01
+  spread16 chi 16 N 10000 threads 1 rep 2 flat_b64 wall 0.023435 s us_per_pt 2.343 peak_rss_mib 31 load1 1.01
+SUMMARY spread16 chi 16 N 10000 threads 1 median_s flat 0.017893 flat_wide 0.009974 flat_b16 0.044832 flat_b64 0.023511 cand/ref 1.79 max_rel_diff 7.31e-16 OK peak_rss_mib 31 load1 1.01
+config spread16 chi 64 N 10000 threads 1 sites 22 max_bond 64 pools 200x2 peak_rss_mib 31 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 0 flat wall 0.099261 s us_per_pt 9.926 peak_rss_mib 35 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 0 flat_wide wall 0.032345 s us_per_pt 3.234 peak_rss_mib 64 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 0 flat_b16 wall 0.088784 s us_per_pt 8.878 peak_rss_mib 64 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 0 flat_b64 wall 0.041444 s us_per_pt 4.144 peak_rss_mib 64 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 1 flat_b64 wall 0.039863 s us_per_pt 3.986 peak_rss_mib 64 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 1 flat_b16 wall 0.080897 s us_per_pt 8.090 peak_rss_mib 64 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 1 flat_wide wall 0.030561 s us_per_pt 3.056 peak_rss_mib 66 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 1 flat wall 0.097636 s us_per_pt 9.764 peak_rss_mib 66 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 2 flat wall 0.096813 s us_per_pt 9.681 peak_rss_mib 66 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 2 flat_wide wall 0.028932 s us_per_pt 2.893 peak_rss_mib 66 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 2 flat_b16 wall 0.082133 s us_per_pt 8.213 peak_rss_mib 66 load1 1.01
+  spread16 chi 64 N 10000 threads 1 rep 2 flat_b64 wall 0.039800 s us_per_pt 3.980 peak_rss_mib 66 load1 1.01
+SUMMARY spread16 chi 64 N 10000 threads 1 median_s flat 0.097636 flat_wide 0.030561 flat_b16 0.082133 flat_b64 0.039863 cand/ref 3.19 max_rel_diff 2.12e-15 OK peak_rss_mib 66 load1 1.01
+config spread16 chi 128 N 10000 threads 1 sites 22 max_bond 128 pools 200x2 peak_rss_mib 66 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 0 flat wall 0.340111 s us_per_pt 34.011 peak_rss_mib 67 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 0 flat_wide wall 0.076941 s us_per_pt 7.694 peak_rss_mib 121 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 0 flat_b16 wall 0.208486 s us_per_pt 20.849 peak_rss_mib 121 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 0 flat_b64 wall 0.081842 s us_per_pt 8.184 peak_rss_mib 121 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 1 flat_b64 wall 0.080889 s us_per_pt 8.089 peak_rss_mib 121 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 1 flat_b16 wall 0.203049 s us_per_pt 20.305 peak_rss_mib 121 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 1 flat_wide wall 0.069956 s us_per_pt 6.996 peak_rss_mib 122 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 1 flat wall 0.325777 s us_per_pt 32.578 peak_rss_mib 122 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 2 flat wall 0.325571 s us_per_pt 32.557 peak_rss_mib 122 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 2 flat_wide wall 0.070402 s us_per_pt 7.040 peak_rss_mib 122 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 2 flat_b16 wall 0.204015 s us_per_pt 20.401 peak_rss_mib 122 load1 1.01
+  spread16 chi 128 N 10000 threads 1 rep 2 flat_b64 wall 0.080450 s us_per_pt 8.045 peak_rss_mib 122 load1 1.01
+SUMMARY spread16 chi 128 N 10000 threads 1 median_s flat 0.325777 flat_wide 0.070402 flat_b16 0.204015 flat_b64 0.080889 cand/ref 4.63 max_rel_diff 2.69e-15 OK peak_rss_mib 122 load1 1.01
+config spread64 chi 16 N 10000 threads 1 sites 22 max_bond 16 pools 200x2 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 0 flat wall 0.040780 s us_per_pt 4.078 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 0 flat_wide wall 0.008411 s us_per_pt 0.841 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 0 flat_b16 wall 0.045990 s us_per_pt 4.599 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 0 flat_b64 wall 0.037557 s us_per_pt 3.756 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 1 flat_b64 wall 0.037394 s us_per_pt 3.739 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 1 flat_b16 wall 0.045606 s us_per_pt 4.561 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 1 flat_wide wall 0.007991 s us_per_pt 0.799 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 1 flat wall 0.040037 s us_per_pt 4.004 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 2 flat wall 0.039958 s us_per_pt 3.996 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 2 flat_wide wall 0.008044 s us_per_pt 0.804 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 2 flat_b16 wall 0.045307 s us_per_pt 4.531 peak_rss_mib 122 load1 1.01
+  spread64 chi 16 N 10000 threads 1 rep 2 flat_b64 wall 0.037635 s us_per_pt 3.763 peak_rss_mib 122 load1 1.01
+SUMMARY spread64 chi 16 N 10000 threads 1 median_s flat 0.040037 flat_wide 0.008044 flat_b16 0.045606 flat_b64 0.037557 cand/ref 4.98 max_rel_diff 6.02e-16 OK peak_rss_mib 122 load1 1.01
+config spread64 chi 64 N 10000 threads 1 sites 22 max_bond 64 pools 200x2 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 0 flat wall 0.137444 s us_per_pt 13.744 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 0 flat_wide wall 0.025702 s us_per_pt 2.570 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 0 flat_b16 wall 0.086861 s us_per_pt 8.686 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 0 flat_b64 wall 0.068891 s us_per_pt 6.889 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 1 flat_b64 wall 0.068756 s us_per_pt 6.876 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 1 flat_b16 wall 0.082451 s us_per_pt 8.245 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 1 flat_wide wall 0.023438 s us_per_pt 2.344 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 1 flat wall 0.137485 s us_per_pt 13.748 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 2 flat wall 0.137187 s us_per_pt 13.719 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 2 flat_wide wall 0.023411 s us_per_pt 2.341 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 2 flat_b16 wall 0.083000 s us_per_pt 8.300 peak_rss_mib 122 load1 1.01
+  spread64 chi 64 N 10000 threads 1 rep 2 flat_b64 wall 0.068965 s us_per_pt 6.897 peak_rss_mib 122 load1 1.01
+SUMMARY spread64 chi 64 N 10000 threads 1 median_s flat 0.137444 flat_wide 0.023438 flat_b16 0.083000 flat_b64 0.068891 cand/ref 5.86 max_rel_diff 1.72e-15 OK peak_rss_mib 122 load1 1.01
+config spread64 chi 128 N 10000 threads 1 sites 22 max_bond 128 pools 200x2 peak_rss_mib 122 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 0 flat wall 0.265404 s us_per_pt 26.540 peak_rss_mib 141 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 0 flat_wide wall 0.077426 s us_per_pt 7.743 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 0 flat_b16 wall 0.310757 s us_per_pt 31.076 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 0 flat_b64 wall 0.289790 s us_per_pt 28.979 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 1 flat_b64 wall 0.288138 s us_per_pt 28.814 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 1 flat_b16 wall 0.303336 s us_per_pt 30.334 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 1 flat_wide wall 0.076126 s us_per_pt 7.613 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 1 flat wall 0.265747 s us_per_pt 26.575 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 2 flat wall 0.257598 s us_per_pt 25.760 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 2 flat_wide wall 0.077624 s us_per_pt 7.762 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 2 flat_b16 wall 0.309772 s us_per_pt 30.977 peak_rss_mib 192 load1 1.01
+  spread64 chi 128 N 10000 threads 1 rep 2 flat_b64 wall 0.289048 s us_per_pt 28.905 peak_rss_mib 192 load1 1.01
+SUMMARY spread64 chi 128 N 10000 threads 1 median_s flat 0.265404 flat_wide 0.077426 flat_b16 0.309772 flat_b64 0.289048 cand/ref 3.43 max_rel_diff 1.45e-15 OK peak_rss_mib 192 load1 1.01
+END base threads 1 round 2 trees spread16+spread64 2026-12-31T16:04:50Z load1 1.01 governor performance boost 0 core0_khz 2987158
+STATE cand threads 4 round 2 trees comb+binary 2026-12-31T16:04:50Z load1 1.01 l3_busy_cpus 0.01 governor performance boost 0 core0_khz 2000000
+RUN cand threads 4 round 2 trees comb+binary
+config comb chi 16 N 100000 threads 4 sites 30 max_bond 16 pools 633x633 peak_rss_mib 35 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 cand wall 0.009318 s us_per_pt 0.093 peak_rss_mib 52 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 ref wall 0.029710 s us_per_pt 0.297 peak_rss_mib 60 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 cand_wide wall 0.005272 s us_per_pt 0.053 peak_rss_mib 60 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 ref_fixed wall 0.052808 s us_per_pt 0.528 peak_rss_mib 90 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 ref_noshare wall 0.030249 s us_per_pt 0.302 peak_rss_mib 90 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat wall 0.151831 s us_per_pt 1.518 peak_rss_mib 90 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_wide wall 0.158478 s us_per_pt 1.585 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b4 wall 0.090126 s us_per_pt 0.901 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b16 wall 0.092777 s us_per_pt 0.928 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b64 wall 0.083184 s us_per_pt 0.832 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b256 wall 0.143813 s us_per_pt 1.438 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b1024 wall 0.047441 s us_per_pt 0.474 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b4096 wall 0.041701 s us_per_pt 0.417 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b16384 wall 0.049553 s us_per_pt 0.496 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 0 flat_b65536 wall 0.141713 s us_per_pt 1.417 peak_rss_mib 133 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b65536 wall 0.134168 s us_per_pt 1.342 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b16384 wall 0.049274 s us_per_pt 0.493 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b4096 wall 0.040697 s us_per_pt 0.407 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b1024 wall 0.045509 s us_per_pt 0.455 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b256 wall 0.140505 s us_per_pt 1.405 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b64 wall 0.083827 s us_per_pt 0.838 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b16 wall 0.092911 s us_per_pt 0.929 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_b4 wall 0.088718 s us_per_pt 0.887 peak_rss_mib 142 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat_wide wall 0.153321 s us_per_pt 1.533 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 flat wall 0.151025 s us_per_pt 1.510 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 ref_noshare wall 0.029414 s us_per_pt 0.294 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 ref_fixed wall 0.048580 s us_per_pt 0.486 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 cand_wide wall 0.005587 s us_per_pt 0.056 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 ref wall 0.027425 s us_per_pt 0.274 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 1 cand wall 0.005456 s us_per_pt 0.055 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 cand wall 0.005016 s us_per_pt 0.050 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 ref wall 0.027111 s us_per_pt 0.271 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 cand_wide wall 0.005460 s us_per_pt 0.055 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 ref_fixed wall 0.045451 s us_per_pt 0.455 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 ref_noshare wall 0.029507 s us_per_pt 0.295 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat wall 0.151211 s us_per_pt 1.512 peak_rss_mib 158 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_wide wall 0.157570 s us_per_pt 1.576 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b4 wall 0.090487 s us_per_pt 0.905 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b16 wall 0.093306 s us_per_pt 0.933 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b64 wall 0.082764 s us_per_pt 0.828 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b256 wall 0.141761 s us_per_pt 1.418 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b1024 wall 0.047205 s us_per_pt 0.472 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b4096 wall 0.040856 s us_per_pt 0.409 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b16384 wall 0.048982 s us_per_pt 0.490 peak_rss_mib 159 load1 0.93
+  comb chi 16 N 100000 threads 4 rep 2 flat_b65536 wall 0.132052 s us_per_pt 1.321 peak_rss_mib 159 load1 0.93
+SUMMARY comb chi 16 N 100000 threads 4 median_s cand 0.005456 ref 0.027425 cand_wide 0.005460 ref_fixed 0.048580 ref_noshare 0.029507 flat 0.151211 flat_wide 0.157570 flat_b4 0.090126 flat_b16 0.092911 flat_b64 0.083184 flat_b256 0.141761 flat_b1024 0.047205 flat_b4096 0.040856 flat_b16384 0.049274 flat_b65536 0.134168 cand/ref 0.20 max_rel_diff 1.16e-15 OK peak_rss_mib 159 load1 0.93
+config comb chi 64 N 100000 threads 4 sites 30 max_bond 64 pools 633x633 peak_rss_mib 159 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 cand wall 0.022864 s us_per_pt 0.229 peak_rss_mib 159 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 ref wall 0.065521 s us_per_pt 0.655 peak_rss_mib 159 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 cand_wide wall 0.020911 s us_per_pt 0.209 peak_rss_mib 159 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 ref_fixed wall 0.179051 s us_per_pt 1.791 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 ref_noshare wall 0.063052 s us_per_pt 0.631 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat wall 0.179257 s us_per_pt 1.793 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_wide wall 0.180430 s us_per_pt 1.804 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b4 wall 0.160159 s us_per_pt 1.602 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b16 wall 0.126731 s us_per_pt 1.267 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b64 wall 0.097610 s us_per_pt 0.976 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b256 wall 0.080319 s us_per_pt 0.803 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b1024 wall 0.068193 s us_per_pt 0.682 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b4096 wall 0.058050 s us_per_pt 0.580 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b16384 wall 0.067032 s us_per_pt 0.670 peak_rss_mib 269 load1 0.93
+  comb chi 64 N 100000 threads 4 rep 0 flat_b65536 wall 0.139080 s us_per_pt 1.391 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b65536 wall 0.133538 s us_per_pt 1.335 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b16384 wall 0.066994 s us_per_pt 0.670 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b4096 wall 0.057669 s us_per_pt 0.577 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b1024 wall 0.067367 s us_per_pt 0.674 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b256 wall 0.079832 s us_per_pt 0.798 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b64 wall 0.097277 s us_per_pt 0.973 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b16 wall 0.124344 s us_per_pt 1.243 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_b4 wall 0.153898 s us_per_pt 1.539 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat_wide wall 0.182143 s us_per_pt 1.821 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 flat wall 0.177508 s us_per_pt 1.775 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 ref_noshare wall 0.067162 s us_per_pt 0.672 peak_rss_mib 269 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 ref_fixed wall 0.165798 s us_per_pt 1.658 peak_rss_mib 333 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 cand_wide wall 0.021925 s us_per_pt 0.219 peak_rss_mib 333 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 ref wall 0.057154 s us_per_pt 0.572 peak_rss_mib 333 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 1 cand wall 0.021861 s us_per_pt 0.219 peak_rss_mib 333 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 cand wall 0.021666 s us_per_pt 0.217 peak_rss_mib 333 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 ref wall 0.057245 s us_per_pt 0.572 peak_rss_mib 333 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 cand_wide wall 0.020869 s us_per_pt 0.209 peak_rss_mib 333 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 ref_fixed wall 0.166822 s us_per_pt 1.668 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 ref_noshare wall 0.058330 s us_per_pt 0.583 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat wall 0.174863 s us_per_pt 1.749 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_wide wall 0.160801 s us_per_pt 1.608 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b4 wall 0.154872 s us_per_pt 1.549 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b16 wall 0.126166 s us_per_pt 1.262 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b64 wall 0.097625 s us_per_pt 0.976 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b256 wall 0.080198 s us_per_pt 0.802 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b1024 wall 0.067938 s us_per_pt 0.679 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b4096 wall 0.057791 s us_per_pt 0.578 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b16384 wall 0.067111 s us_per_pt 0.671 peak_rss_mib 341 load1 1.17
+  comb chi 64 N 100000 threads 4 rep 2 flat_b65536 wall 0.137581 s us_per_pt 1.376 peak_rss_mib 341 load1 1.17
+SUMMARY comb chi 64 N 100000 threads 4 median_s cand 0.021861 ref 0.057245 cand_wide 0.020911 ref_fixed 0.166822 ref_noshare 0.063052 flat 0.177508 flat_wide 0.180430 flat_b4 0.154872 flat_b16 0.126166 flat_b64 0.097610 flat_b256 0.080198 flat_b1024 0.067938 flat_b4096 0.057791 flat_b16384 0.067032 flat_b65536 0.137581 cand/ref 0.38 max_rel_diff 1.93e-15 OK peak_rss_mib 341 load1 1.17
+config comb chi 128 N 100000 threads 4 sites 30 max_bond 128 pools 633x633 peak_rss_mib 341 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 cand wall 0.118747 s us_per_pt 1.187 peak_rss_mib 341 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 ref wall 0.202928 s us_per_pt 2.029 peak_rss_mib 541 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 cand_wide wall 0.111537 s us_per_pt 1.115 peak_rss_mib 541 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 ref_fixed wall 0.471072 s us_per_pt 4.711 peak_rss_mib 835 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 ref_noshare wall 0.206669 s us_per_pt 2.067 peak_rss_mib 835 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 flat wall 0.271179 s us_per_pt 2.712 peak_rss_mib 835 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 flat_wide wall 0.258251 s us_per_pt 2.583 peak_rss_mib 835 load1 1.17
+  comb chi 128 N 100000 threads 4 rep 0 flat_b4 wall 0.666681 s us_per_pt 6.667 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 0 flat_b16 wall 0.440205 s us_per_pt 4.402 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 0 flat_b64 wall 0.276004 s us_per_pt 2.760 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 0 flat_b256 wall 0.197677 s us_per_pt 1.977 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 0 flat_b1024 wall 0.171071 s us_per_pt 1.711 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 0 flat_b4096 wall 0.154437 s us_per_pt 1.544 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 0 flat_b16384 wall 0.161312 s us_per_pt 1.613 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 0 flat_b65536 wall 0.232586 s us_per_pt 2.326 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b65536 wall 0.246746 s us_per_pt 2.467 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b16384 wall 0.162568 s us_per_pt 1.626 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b4096 wall 0.156842 s us_per_pt 1.568 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b1024 wall 0.172149 s us_per_pt 1.721 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b256 wall 0.195262 s us_per_pt 1.953 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b64 wall 0.274666 s us_per_pt 2.747 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b16 wall 0.442710 s us_per_pt 4.427 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_b4 wall 0.671615 s us_per_pt 6.716 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat_wide wall 0.267216 s us_per_pt 2.672 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 flat wall 0.282538 s us_per_pt 2.825 peak_rss_mib 835 load1 1.40
+  comb chi 128 N 100000 threads 4 rep 1 ref_noshare wall 0.225289 s us_per_pt 2.253 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 1 ref_fixed wall 0.490714 s us_per_pt 4.907 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 1 cand_wide wall 0.122952 s us_per_pt 1.230 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 1 ref wall 0.221907 s us_per_pt 2.219 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 1 cand wall 0.125255 s us_per_pt 1.253 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 cand wall 0.125806 s us_per_pt 1.258 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 ref wall 0.219699 s us_per_pt 2.197 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 cand_wide wall 0.121440 s us_per_pt 1.214 peak_rss_mib 835 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 ref_fixed wall 0.497327 s us_per_pt 4.973 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 ref_noshare wall 0.224947 s us_per_pt 2.249 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat wall 0.282043 s us_per_pt 2.820 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_wide wall 0.266210 s us_per_pt 2.662 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b4 wall 0.716746 s us_per_pt 7.167 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b16 wall 0.453433 s us_per_pt 4.534 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b64 wall 0.283208 s us_per_pt 2.832 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b256 wall 0.200331 s us_per_pt 2.003 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b1024 wall 0.171709 s us_per_pt 1.717 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b4096 wall 0.156051 s us_per_pt 1.561 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b16384 wall 0.163974 s us_per_pt 1.640 peak_rss_mib 836 load1 1.61
+  comb chi 128 N 100000 threads 4 rep 2 flat_b65536 wall 0.233632 s us_per_pt 2.336 peak_rss_mib 836 load1 1.56
+SUMMARY comb chi 128 N 100000 threads 4 median_s cand 0.125255 ref 0.219699 cand_wide 0.121440 ref_fixed 0.490714 ref_noshare 0.224947 flat 0.282043 flat_wide 0.266210 flat_b4 0.671615 flat_b16 0.442710 flat_b64 0.276004 flat_b256 0.197677 flat_b1024 0.171709 flat_b4096 0.156051 flat_b16384 0.162568 flat_b65536 0.233632 cand/ref 0.57 max_rel_diff 2.38e-15 OK peak_rss_mib 836 load1 1.56
+config binary chi 16 N 100000 threads 4 sites 31 max_bond 16 pools 633x633 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 cand wall 0.005028 s us_per_pt 0.050 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 ref wall 0.037231 s us_per_pt 0.372 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 cand_wide wall 0.004964 s us_per_pt 0.050 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 ref_fixed wall 0.030455 s us_per_pt 0.305 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 ref_noshare wall 0.039774 s us_per_pt 0.398 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat wall 0.057211 s us_per_pt 0.572 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_wide wall 0.161826 s us_per_pt 1.618 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b4 wall 0.093121 s us_per_pt 0.931 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b16 wall 0.071264 s us_per_pt 0.713 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b64 wall 0.062040 s us_per_pt 0.620 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b256 wall 0.053648 s us_per_pt 0.536 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b1024 wall 0.044093 s us_per_pt 0.441 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b4096 wall 0.037821 s us_per_pt 0.378 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b16384 wall 0.047566 s us_per_pt 0.476 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 0 flat_b65536 wall 0.124587 s us_per_pt 1.246 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b65536 wall 0.120593 s us_per_pt 1.206 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b16384 wall 0.048366 s us_per_pt 0.484 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b4096 wall 0.038226 s us_per_pt 0.382 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b1024 wall 0.043879 s us_per_pt 0.439 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b256 wall 0.053442 s us_per_pt 0.534 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b64 wall 0.061711 s us_per_pt 0.617 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b16 wall 0.070656 s us_per_pt 0.707 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_b4 wall 0.092417 s us_per_pt 0.924 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat_wide wall 0.159162 s us_per_pt 1.592 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 flat wall 0.057448 s us_per_pt 0.574 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 ref_noshare wall 0.039672 s us_per_pt 0.397 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 ref_fixed wall 0.030027 s us_per_pt 0.300 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 cand_wide wall 0.005007 s us_per_pt 0.050 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 ref wall 0.037605 s us_per_pt 0.376 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 1 cand wall 0.005020 s us_per_pt 0.050 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 cand wall 0.004454 s us_per_pt 0.045 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 ref wall 0.037567 s us_per_pt 0.376 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 cand_wide wall 0.005002 s us_per_pt 0.050 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 ref_fixed wall 0.030232 s us_per_pt 0.302 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 ref_noshare wall 0.039819 s us_per_pt 0.398 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat wall 0.057280 s us_per_pt 0.573 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_wide wall 0.161125 s us_per_pt 1.611 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b4 wall 0.091374 s us_per_pt 0.914 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b16 wall 0.071074 s us_per_pt 0.711 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b64 wall 0.061960 s us_per_pt 0.620 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b256 wall 0.053566 s us_per_pt 0.536 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b1024 wall 0.043722 s us_per_pt 0.437 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b4096 wall 0.037795 s us_per_pt 0.378 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b16384 wall 0.047661 s us_per_pt 0.477 peak_rss_mib 836 load1 1.56
+  binary chi 16 N 100000 threads 4 rep 2 flat_b65536 wall 0.121085 s us_per_pt 1.211 peak_rss_mib 836 load1 1.56
+SUMMARY binary chi 16 N 100000 threads 4 median_s cand 0.005020 ref 0.037567 cand_wide 0.005002 ref_fixed 0.030232 ref_noshare 0.039774 flat 0.057280 flat_wide 0.161125 flat_b4 0.092417 flat_b16 0.071074 flat_b64 0.061960 flat_b256 0.053566 flat_b1024 0.043879 flat_b4096 0.037821 flat_b16384 0.047661 flat_b65536 0.121085 cand/ref 0.13 max_rel_diff 1.04e-15 OK peak_rss_mib 836 load1 1.56
+config binary chi 64 N 100000 threads 4 sites 31 max_bond 64 pools 633x633 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 cand wall 0.023047 s us_per_pt 0.230 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 ref wall 0.074484 s us_per_pt 0.745 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 cand_wide wall 0.020165 s us_per_pt 0.202 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 ref_fixed wall 0.057728 s us_per_pt 0.577 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 ref_noshare wall 0.101159 s us_per_pt 1.012 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat wall 0.201947 s us_per_pt 2.019 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_wide wall 0.180728 s us_per_pt 1.807 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b4 wall 0.183683 s us_per_pt 1.837 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b16 wall 0.128239 s us_per_pt 1.282 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b64 wall 0.099232 s us_per_pt 0.992 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b256 wall 0.081393 s us_per_pt 0.814 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b1024 wall 0.065998 s us_per_pt 0.660 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b4096 wall 0.055423 s us_per_pt 0.554 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b16384 wall 0.065225 s us_per_pt 0.652 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 0 flat_b65536 wall 0.142322 s us_per_pt 1.423 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b65536 wall 0.138435 s us_per_pt 1.384 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b16384 wall 0.065620 s us_per_pt 0.656 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b4096 wall 0.054968 s us_per_pt 0.550 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b1024 wall 0.065280 s us_per_pt 0.653 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b256 wall 0.080859 s us_per_pt 0.809 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b64 wall 0.096372 s us_per_pt 0.964 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b16 wall 0.122455 s us_per_pt 1.225 peak_rss_mib 836 load1 1.56
+  binary chi 64 N 100000 threads 4 rep 1 flat_b4 wall 0.167114 s us_per_pt 1.671 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 1 flat_wide wall 0.192595 s us_per_pt 1.926 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 1 flat wall 0.203303 s us_per_pt 2.033 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 1 ref_noshare wall 0.103293 s us_per_pt 1.033 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 1 ref_fixed wall 0.057836 s us_per_pt 0.578 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 1 cand_wide wall 0.020226 s us_per_pt 0.202 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 1 ref wall 0.068522 s us_per_pt 0.685 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 1 cand wall 0.022520 s us_per_pt 0.225 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 cand wall 0.022171 s us_per_pt 0.222 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 ref wall 0.069548 s us_per_pt 0.695 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 cand_wide wall 0.020157 s us_per_pt 0.202 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 ref_fixed wall 0.057471 s us_per_pt 0.575 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 ref_noshare wall 0.101141 s us_per_pt 1.011 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat wall 0.199183 s us_per_pt 1.992 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_wide wall 0.193422 s us_per_pt 1.934 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b4 wall 0.171399 s us_per_pt 1.714 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b16 wall 0.122307 s us_per_pt 1.223 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b64 wall 0.096948 s us_per_pt 0.969 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b256 wall 0.081315 s us_per_pt 0.813 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b1024 wall 0.065857 s us_per_pt 0.659 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b4096 wall 0.056227 s us_per_pt 0.562 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b16384 wall 0.065449 s us_per_pt 0.654 peak_rss_mib 836 load1 1.75
+  binary chi 64 N 100000 threads 4 rep 2 flat_b65536 wall 0.141728 s us_per_pt 1.417 peak_rss_mib 836 load1 1.75
+SUMMARY binary chi 64 N 100000 threads 4 median_s cand 0.022520 ref 0.069548 cand_wide 0.020165 ref_fixed 0.057728 ref_noshare 0.101159 flat 0.201947 flat_wide 0.192595 flat_b4 0.171399 flat_b16 0.122455 flat_b64 0.096948 flat_b256 0.081315 flat_b1024 0.065857 flat_b4096 0.055423 flat_b16384 0.065449 flat_b65536 0.141728 cand/ref 0.32 max_rel_diff 1.13e-15 OK peak_rss_mib 836 load1 1.75
+config binary chi 128 N 100000 threads 4 sites 31 max_bond 128 pools 633x633 peak_rss_mib 836 load1 1.75
+  binary chi 128 N 100000 threads 4 rep 0 cand wall 0.334059 s us_per_pt 3.341 peak_rss_mib 836 load1 1.75
+  binary chi 128 N 100000 threads 4 rep 0 ref wall 0.267135 s us_per_pt 2.671 peak_rss_mib 836 load1 1.75
+  binary chi 128 N 100000 threads 4 rep 0 cand_wide wall 0.124985 s us_per_pt 1.250 peak_rss_mib 836 load1 1.75
+  binary chi 128 N 100000 threads 4 rep 0 ref_fixed wall 0.261054 s us_per_pt 2.611 peak_rss_mib 836 load1 1.75
+  binary chi 128 N 100000 threads 4 rep 0 ref_noshare wall 0.403467 s us_per_pt 4.035 peak_rss_mib 836 load1 1.75
+  binary chi 128 N 100000 threads 4 rep 0 flat wall 1.427756 s us_per_pt 14.278 peak_rss_mib 836 load1 1.93
+  binary chi 128 N 100000 threads 4 rep 0 flat_wide wall 0.292250 s us_per_pt 2.922 peak_rss_mib 836 load1 1.93
+  binary chi 128 N 100000 threads 4 rep 0 flat_b4 wall 8.668015 s us_per_pt 86.680 peak_rss_mib 836 load1 2.10
+  binary chi 128 N 100000 threads 4 rep 0 flat_b16 wall 4.283629 s us_per_pt 42.836 peak_rss_mib 836 load1 2.25
+  binary chi 128 N 100000 threads 4 rep 0 flat_b64 wall 1.658485 s us_per_pt 16.585 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 0 flat_b256 wall 0.675421 s us_per_pt 6.754 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 0 flat_b1024 wall 0.310278 s us_per_pt 3.103 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 0 flat_b4096 wall 0.171579 s us_per_pt 1.716 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 0 flat_b16384 wall 0.162387 s us_per_pt 1.624 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 0 flat_b65536 wall 0.252981 s us_per_pt 2.530 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_b65536 wall 0.255044 s us_per_pt 2.550 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_b16384 wall 0.167579 s us_per_pt 1.676 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_b4096 wall 0.167280 s us_per_pt 1.673 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_b1024 wall 0.310288 s us_per_pt 3.103 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_b256 wall 0.681429 s us_per_pt 6.814 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_b64 wall 1.677970 s us_per_pt 16.780 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_b16 wall 4.179147 s us_per_pt 41.791 peak_rss_mib 836 load1 2.36
+  binary chi 128 N 100000 threads 4 rep 1 flat_b4 wall 8.531332 s us_per_pt 85.313 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat_wide wall 0.292864 s us_per_pt 2.929 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 flat wall 1.423170 s us_per_pt 14.232 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 ref_noshare wall 0.405612 s us_per_pt 4.056 peak_rss_mib 836 load1 2.39
+  binary chi 128 N 100000 threads 4 rep 1 ref_fixed wall 0.260779 s us_per_pt 2.608 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 1 cand_wide wall 0.113872 s us_per_pt 1.139 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 1 ref wall 0.272387 s us_per_pt 2.724 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 1 cand wall 0.344626 s us_per_pt 3.446 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 cand wall 0.342799 s us_per_pt 3.428 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 ref wall 0.274961 s us_per_pt 2.750 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 cand_wide wall 0.117135 s us_per_pt 1.171 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 ref_fixed wall 0.266966 s us_per_pt 2.670 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 ref_noshare wall 0.407780 s us_per_pt 4.078 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 flat wall 1.415232 s us_per_pt 14.152 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 flat_wide wall 0.280260 s us_per_pt 2.803 peak_rss_mib 836 load1 2.44
+  binary chi 128 N 100000 threads 4 rep 2 flat_b4 wall 8.531899 s us_per_pt 85.319 peak_rss_mib 836 load1 2.46
+  binary chi 128 N 100000 threads 4 rep 2 flat_b16 wall 4.294218 s us_per_pt 42.942 peak_rss_mib 836 load1 2.34
+  binary chi 128 N 100000 threads 4 rep 2 flat_b64 wall 1.654269 s us_per_pt 16.543 peak_rss_mib 836 load1 2.34
+  binary chi 128 N 100000 threads 4 rep 2 flat_b256 wall 0.673356 s us_per_pt 6.734 peak_rss_mib 836 load1 2.34
+  binary chi 128 N 100000 threads 4 rep 2 flat_b1024 wall 0.309924 s us_per_pt 3.099 peak_rss_mib 836 load1 2.34
+  binary chi 128 N 100000 threads 4 rep 2 flat_b4096 wall 0.173049 s us_per_pt 1.730 peak_rss_mib 836 load1 2.34
+  binary chi 128 N 100000 threads 4 rep 2 flat_b16384 wall 0.162745 s us_per_pt 1.627 peak_rss_mib 836 load1 2.34
+  binary chi 128 N 100000 threads 4 rep 2 flat_b65536 wall 0.246698 s us_per_pt 2.467 peak_rss_mib 836 load1 2.34
+SUMMARY binary chi 128 N 100000 threads 4 median_s cand 0.342799 ref 0.272387 cand_wide 0.117135 ref_fixed 0.261054 ref_noshare 0.405612 flat 1.423170 flat_wide 0.292250 flat_b4 8.531899 flat_b16 4.283629 flat_b64 1.658485 flat_b256 0.675421 flat_b1024 0.310278 flat_b4096 0.171579 flat_b16384 0.162745 flat_b65536 0.252981 cand/ref 1.26 max_rel_diff 1.85e-15 OK peak_rss_mib 836 load1 2.34
+END cand threads 4 round 2 trees comb+binary 2026-12-31T16:06:17Z load1 2.34 governor performance boost 0 core0_khz 2968710
+STATE cand threads 4 round 2 trees hub 2026-12-31T16:06:17Z load1 2.34 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2000000
+RUN cand threads 4 round 2 trees hub
+config hub chi 16 N 10000 threads 4 sites 30 max_bond 16 pools 200x2 peak_rss_mib 13 load1 2.15
+  hub chi 16 N 10000 threads 4 rep 0 flat wall 0.041533 s us_per_pt 4.153 peak_rss_mib 41 load1 2.15
+  hub chi 16 N 10000 threads 4 rep 0 flat_wide wall 0.036513 s us_per_pt 3.651 peak_rss_mib 85 load1 2.15
+  hub chi 16 N 10000 threads 4 rep 1 flat_wide wall 0.029719 s us_per_pt 2.972 peak_rss_mib 88 load1 2.15
+  hub chi 16 N 10000 threads 4 rep 1 flat wall 0.034899 s us_per_pt 3.490 peak_rss_mib 88 load1 2.15
+  hub chi 16 N 10000 threads 4 rep 2 flat wall 0.034373 s us_per_pt 3.437 peak_rss_mib 88 load1 2.15
+  hub chi 16 N 10000 threads 4 rep 2 flat_wide wall 0.028638 s us_per_pt 2.864 peak_rss_mib 88 load1 2.15
+SUMMARY hub chi 16 N 10000 threads 4 median_s flat 0.034899 flat_wide 0.029719 cand/ref 1.17 max_rel_diff 7.27e-16 OK peak_rss_mib 88 load1 2.15
+config hub chi 64 N 10000 threads 4 sites 30 max_bond 64 pools 200x2 peak_rss_mib 88 load1 2.15
+  hub chi 64 N 10000 threads 4 rep 0 flat wall 0.126732 s us_per_pt 12.673 peak_rss_mib 125 load1 2.15
+  hub chi 64 N 10000 threads 4 rep 0 flat_wide wall 0.108720 s us_per_pt 10.872 peak_rss_mib 247 load1 2.15
+  hub chi 64 N 10000 threads 4 rep 1 flat_wide wall 0.105948 s us_per_pt 10.595 peak_rss_mib 247 load1 2.15
+  hub chi 64 N 10000 threads 4 rep 1 flat wall 0.133488 s us_per_pt 13.349 peak_rss_mib 247 load1 2.15
+  hub chi 64 N 10000 threads 4 rep 2 flat wall 0.132258 s us_per_pt 13.226 peak_rss_mib 247 load1 2.15
+  hub chi 64 N 10000 threads 4 rep 2 flat_wide wall 0.115279 s us_per_pt 11.528 peak_rss_mib 248 load1 2.15
+SUMMARY hub chi 64 N 10000 threads 4 median_s flat 0.132258 flat_wide 0.108720 cand/ref 1.22 max_rel_diff 1.67e-15 OK peak_rss_mib 248 load1 2.15
+config hub chi 128 N 10000 threads 4 sites 30 max_bond 128 pools 200x2 peak_rss_mib 248 load1 2.15
+  hub chi 128 N 10000 threads 4 rep 0 flat wall 0.720982 s us_per_pt 72.098 peak_rss_mib 248 load1 2.15
+  hub chi 128 N 10000 threads 4 rep 0 flat_wide wall 0.226201 s us_per_pt 22.620 peak_rss_mib 434 load1 2.15
+  hub chi 128 N 10000 threads 4 rep 1 flat_wide wall 0.213102 s us_per_pt 21.310 peak_rss_mib 434 load1 2.15
+  hub chi 128 N 10000 threads 4 rep 1 flat wall 0.718019 s us_per_pt 71.802 peak_rss_mib 434 load1 2.15
+  hub chi 128 N 10000 threads 4 rep 2 flat wall 0.713628 s us_per_pt 71.363 peak_rss_mib 434 load1 2.30
+  hub chi 128 N 10000 threads 4 rep 2 flat_wide wall 0.211977 s us_per_pt 21.198 peak_rss_mib 434 load1 2.30
+SUMMARY hub chi 128 N 10000 threads 4 median_s flat 0.718019 flat_wide 0.213102 cand/ref 3.37 max_rel_diff 2.37e-15 OK peak_rss_mib 434 load1 2.30
+END cand threads 4 round 2 trees hub 2026-12-31T16:06:23Z load1 2.30 governor performance boost 0 core0_khz 2987823
+STATE cand threads 4 round 2 trees spread16+spread64 2026-12-31T16:06:23Z load1 2.30 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2987421
+RUN cand threads 4 round 2 trees spread16+spread64
+config spread16 chi 16 N 10000 threads 4 sites 22 max_bond 16 pools 200x2 peak_rss_mib 12 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 0 flat wall 0.021161 s us_per_pt 2.116 peak_rss_mib 22 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 0 flat_wide wall 0.011773 s us_per_pt 1.177 peak_rss_mib 32 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 0 flat_b16 wall 0.046667 s us_per_pt 4.667 peak_rss_mib 32 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 0 flat_b64 wall 0.025458 s us_per_pt 2.546 peak_rss_mib 32 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 1 flat_b64 wall 0.025128 s us_per_pt 2.513 peak_rss_mib 32 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 1 flat_b16 wall 0.046446 s us_per_pt 4.645 peak_rss_mib 32 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 1 flat_wide wall 0.009550 s us_per_pt 0.955 peak_rss_mib 34 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 1 flat wall 0.018557 s us_per_pt 1.856 peak_rss_mib 34 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 2 flat wall 0.018711 s us_per_pt 1.871 peak_rss_mib 34 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 2 flat_wide wall 0.010095 s us_per_pt 1.010 peak_rss_mib 34 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 2 flat_b16 wall 0.046794 s us_per_pt 4.679 peak_rss_mib 34 load1 2.30
+  spread16 chi 16 N 10000 threads 4 rep 2 flat_b64 wall 0.025148 s us_per_pt 2.515 peak_rss_mib 34 load1 2.30
+SUMMARY spread16 chi 16 N 10000 threads 4 median_s flat 0.018711 flat_wide 0.010095 flat_b16 0.046667 flat_b64 0.025148 cand/ref 1.85 max_rel_diff 7.31e-16 OK peak_rss_mib 34 load1 2.30
+config spread16 chi 64 N 10000 threads 4 sites 22 max_bond 64 pools 200x2 peak_rss_mib 34 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 0 flat wall 0.126238 s us_per_pt 12.624 peak_rss_mib 37 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 0 flat_wide wall 0.026149 s us_per_pt 2.615 peak_rss_mib 67 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 0 flat_b16 wall 0.113001 s us_per_pt 11.300 peak_rss_mib 67 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 0 flat_b64 wall 0.045006 s us_per_pt 4.501 peak_rss_mib 67 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 1 flat_b64 wall 0.044618 s us_per_pt 4.462 peak_rss_mib 67 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 1 flat_b16 wall 0.113195 s us_per_pt 11.319 peak_rss_mib 67 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 1 flat_wide wall 0.022086 s us_per_pt 2.209 peak_rss_mib 68 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 1 flat wall 0.124825 s us_per_pt 12.483 peak_rss_mib 68 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 2 flat wall 0.123455 s us_per_pt 12.346 peak_rss_mib 68 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 2 flat_wide wall 0.021856 s us_per_pt 2.186 peak_rss_mib 68 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 2 flat_b16 wall 0.112901 s us_per_pt 11.290 peak_rss_mib 68 load1 2.30
+  spread16 chi 64 N 10000 threads 4 rep 2 flat_b64 wall 0.044824 s us_per_pt 4.482 peak_rss_mib 68 load1 2.30
+SUMMARY spread16 chi 64 N 10000 threads 4 median_s flat 0.124825 flat_wide 0.022086 flat_b16 0.113001 flat_b64 0.044824 cand/ref 5.65 max_rel_diff 1.91e-15 OK peak_rss_mib 68 load1 2.30
+config spread16 chi 128 N 10000 threads 4 sites 22 max_bond 128 pools 200x2 peak_rss_mib 68 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 0 flat wall 0.270201 s us_per_pt 27.020 peak_rss_mib 73 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 0 flat_wide wall 0.046738 s us_per_pt 4.674 peak_rss_mib 126 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 0 flat_b16 wall 0.163184 s us_per_pt 16.318 peak_rss_mib 126 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 0 flat_b64 wall 0.067788 s us_per_pt 6.779 peak_rss_mib 126 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 1 flat_b64 wall 0.071348 s us_per_pt 7.135 peak_rss_mib 126 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 1 flat_b16 wall 0.169558 s us_per_pt 16.956 peak_rss_mib 126 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 1 flat_wide wall 0.044011 s us_per_pt 4.401 peak_rss_mib 128 load1 2.30
+  spread16 chi 128 N 10000 threads 4 rep 1 flat wall 0.274195 s us_per_pt 27.420 peak_rss_mib 128 load1 2.44
+  spread16 chi 128 N 10000 threads 4 rep 2 flat wall 0.272354 s us_per_pt 27.235 peak_rss_mib 128 load1 2.44
+  spread16 chi 128 N 10000 threads 4 rep 2 flat_wide wall 0.046606 s us_per_pt 4.661 peak_rss_mib 128 load1 2.44
+  spread16 chi 128 N 10000 threads 4 rep 2 flat_b16 wall 0.164496 s us_per_pt 16.450 peak_rss_mib 128 load1 2.44
+  spread16 chi 128 N 10000 threads 4 rep 2 flat_b64 wall 0.068625 s us_per_pt 6.863 peak_rss_mib 128 load1 2.44
+SUMMARY spread16 chi 128 N 10000 threads 4 median_s flat 0.272354 flat_wide 0.046606 flat_b16 0.164496 flat_b64 0.068625 cand/ref 5.84 max_rel_diff 2.60e-15 OK peak_rss_mib 128 load1 2.44
+config spread64 chi 16 N 10000 threads 4 sites 22 max_bond 16 pools 200x2 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 0 flat wall 0.041310 s us_per_pt 4.131 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 0 flat_wide wall 0.008602 s us_per_pt 0.860 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 0 flat_b16 wall 0.047052 s us_per_pt 4.705 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 0 flat_b64 wall 0.038786 s us_per_pt 3.879 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 1 flat_b64 wall 0.038705 s us_per_pt 3.870 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 1 flat_b16 wall 0.046805 s us_per_pt 4.680 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 1 flat_wide wall 0.008471 s us_per_pt 0.847 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 1 flat wall 0.040859 s us_per_pt 4.086 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 2 flat wall 0.040494 s us_per_pt 4.049 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 2 flat_wide wall 0.008429 s us_per_pt 0.843 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 2 flat_b16 wall 0.047423 s us_per_pt 4.742 peak_rss_mib 128 load1 2.44
+  spread64 chi 16 N 10000 threads 4 rep 2 flat_b64 wall 0.039053 s us_per_pt 3.905 peak_rss_mib 128 load1 2.44
+SUMMARY spread64 chi 16 N 10000 threads 4 median_s flat 0.040859 flat_wide 0.008471 flat_b16 0.047052 flat_b64 0.038786 cand/ref 4.82 max_rel_diff 6.02e-16 OK peak_rss_mib 128 load1 2.44
+config spread64 chi 64 N 10000 threads 4 sites 22 max_bond 64 pools 200x2 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 0 flat wall 0.172899 s us_per_pt 17.290 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 0 flat_wide wall 0.021832 s us_per_pt 2.183 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 0 flat_b16 wall 0.112972 s us_per_pt 11.297 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 0 flat_b64 wall 0.097225 s us_per_pt 9.723 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 1 flat_b64 wall 0.097435 s us_per_pt 9.743 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 1 flat_b16 wall 0.112921 s us_per_pt 11.292 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 1 flat_wide wall 0.019458 s us_per_pt 1.946 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 1 flat wall 0.172758 s us_per_pt 17.276 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 2 flat wall 0.171407 s us_per_pt 17.141 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 2 flat_wide wall 0.019104 s us_per_pt 1.910 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 2 flat_b16 wall 0.112847 s us_per_pt 11.285 peak_rss_mib 128 load1 2.44
+  spread64 chi 64 N 10000 threads 4 rep 2 flat_b64 wall 0.096988 s us_per_pt 9.699 peak_rss_mib 128 load1 2.44
+SUMMARY spread64 chi 64 N 10000 threads 4 median_s flat 0.172758 flat_wide 0.019458 flat_b16 0.112921 flat_b64 0.097225 cand/ref 8.88 max_rel_diff 1.72e-15 OK peak_rss_mib 128 load1 2.44
+config spread64 chi 128 N 10000 threads 4 sites 22 max_bond 128 pools 200x2 peak_rss_mib 152 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 0 flat wall 0.163656 s us_per_pt 16.366 peak_rss_mib 152 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 0 flat_wide wall 0.052406 s us_per_pt 5.241 peak_rss_mib 196 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 0 flat_b16 wall 0.200761 s us_per_pt 20.076 peak_rss_mib 196 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 0 flat_b64 wall 0.179588 s us_per_pt 17.959 peak_rss_mib 196 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 1 flat_b64 wall 0.194575 s us_per_pt 19.458 peak_rss_mib 196 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 1 flat_b16 wall 0.197747 s us_per_pt 19.775 peak_rss_mib 196 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 1 flat_wide wall 0.053728 s us_per_pt 5.373 peak_rss_mib 197 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 1 flat wall 0.168745 s us_per_pt 16.875 peak_rss_mib 197 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 2 flat wall 0.168590 s us_per_pt 16.859 peak_rss_mib 197 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 2 flat_wide wall 0.053626 s us_per_pt 5.363 peak_rss_mib 197 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 2 flat_b16 wall 0.201177 s us_per_pt 20.118 peak_rss_mib 197 load1 2.44
+  spread64 chi 128 N 10000 threads 4 rep 2 flat_b64 wall 0.184474 s us_per_pt 18.447 peak_rss_mib 197 load1 2.44
+SUMMARY spread64 chi 128 N 10000 threads 4 median_s flat 0.168590 flat_wide 0.053626 flat_b16 0.200761 flat_b64 0.184474 cand/ref 3.14 max_rel_diff 1.26e-15 OK peak_rss_mib 197 load1 2.44
+END cand threads 4 round 2 trees spread16+spread64 2026-12-31T16:06:31Z load1 2.44 governor performance boost 0 core0_khz 2978347
+STATE base threads 4 round 2 trees comb+binary 2026-12-31T16:06:31Z load1 2.44 l3_busy_cpus 0.01 governor performance boost 0 core0_khz 2977896
+RUN base threads 4 round 2 trees comb+binary
+config comb chi 16 N 100000 threads 4 sites 30 max_bond 16 pools 633x633 peak_rss_mib 36 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 cand wall 0.010172 s us_per_pt 0.102 peak_rss_mib 53 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 ref wall 0.029534 s us_per_pt 0.295 peak_rss_mib 62 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 cand_wide wall 0.006055 s us_per_pt 0.061 peak_rss_mib 62 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 ref_fixed wall 0.052097 s us_per_pt 0.521 peak_rss_mib 92 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 ref_noshare wall 0.029779 s us_per_pt 0.298 peak_rss_mib 92 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat wall 0.158387 s us_per_pt 1.584 peak_rss_mib 92 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_wide wall 0.157435 s us_per_pt 1.574 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b4 wall 0.096174 s us_per_pt 0.962 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b16 wall 0.098476 s us_per_pt 0.985 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b64 wall 0.089957 s us_per_pt 0.900 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b256 wall 0.149203 s us_per_pt 1.492 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b1024 wall 0.050699 s us_per_pt 0.507 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b4096 wall 0.042527 s us_per_pt 0.425 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b16384 wall 0.049958 s us_per_pt 0.500 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 0 flat_b65536 wall 0.135787 s us_per_pt 1.358 peak_rss_mib 134 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b65536 wall 0.133064 s us_per_pt 1.331 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b16384 wall 0.049645 s us_per_pt 0.496 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b4096 wall 0.041498 s us_per_pt 0.415 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b1024 wall 0.049290 s us_per_pt 0.493 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b256 wall 0.146486 s us_per_pt 1.465 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b64 wall 0.090291 s us_per_pt 0.903 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b16 wall 0.098315 s us_per_pt 0.983 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_b4 wall 0.094597 s us_per_pt 0.946 peak_rss_mib 143 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat_wide wall 0.153352 s us_per_pt 1.534 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 flat wall 0.159065 s us_per_pt 1.591 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 ref_noshare wall 0.029139 s us_per_pt 0.291 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 ref_fixed wall 0.048697 s us_per_pt 0.487 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 cand_wide wall 0.006234 s us_per_pt 0.062 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 ref wall 0.026841 s us_per_pt 0.268 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 1 cand wall 0.006059 s us_per_pt 0.061 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 cand wall 0.005649 s us_per_pt 0.056 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 ref wall 0.026796 s us_per_pt 0.268 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 cand_wide wall 0.006052 s us_per_pt 0.061 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 ref_fixed wall 0.044930 s us_per_pt 0.449 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 ref_noshare wall 0.029317 s us_per_pt 0.293 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat wall 0.156543 s us_per_pt 1.565 peak_rss_mib 158 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_wide wall 0.154455 s us_per_pt 1.545 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b4 wall 0.096199 s us_per_pt 0.962 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b16 wall 0.098922 s us_per_pt 0.989 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b64 wall 0.089329 s us_per_pt 0.893 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b256 wall 0.147014 s us_per_pt 1.470 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b1024 wall 0.050673 s us_per_pt 0.507 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b4096 wall 0.042218 s us_per_pt 0.422 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b16384 wall 0.049273 s us_per_pt 0.493 peak_rss_mib 159 load1 2.32
+  comb chi 16 N 100000 threads 4 rep 2 flat_b65536 wall 0.132500 s us_per_pt 1.325 peak_rss_mib 159 load1 2.32
+SUMMARY comb chi 16 N 100000 threads 4 median_s cand 0.006059 ref 0.026841 cand_wide 0.006055 ref_fixed 0.048697 ref_noshare 0.029317 flat 0.158387 flat_wide 0.154455 flat_b4 0.096174 flat_b16 0.098476 flat_b64 0.089957 flat_b256 0.147014 flat_b1024 0.050673 flat_b4096 0.042218 flat_b16384 0.049645 flat_b65536 0.133064 cand/ref 0.23 max_rel_diff 1.16e-15 OK peak_rss_mib 159 load1 2.32
+config comb chi 64 N 100000 threads 4 sites 30 max_bond 64 pools 633x633 peak_rss_mib 159 load1 2.32
+  comb chi 64 N 100000 threads 4 rep 0 cand wall 0.024865 s us_per_pt 0.249 peak_rss_mib 159 load1 2.32
+  comb chi 64 N 100000 threads 4 rep 0 ref wall 0.063921 s us_per_pt 0.639 peak_rss_mib 159 load1 2.32
+  comb chi 64 N 100000 threads 4 rep 0 cand_wide wall 0.023678 s us_per_pt 0.237 peak_rss_mib 159 load1 2.32
+  comb chi 64 N 100000 threads 4 rep 0 ref_fixed wall 0.177989 s us_per_pt 1.780 peak_rss_mib 273 load1 2.32
+  comb chi 64 N 100000 threads 4 rep 0 ref_noshare wall 0.062112 s us_per_pt 0.621 peak_rss_mib 273 load1 2.32
+  comb chi 64 N 100000 threads 4 rep 0 flat wall 0.177155 s us_per_pt 1.772 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_wide wall 0.179602 s us_per_pt 1.796 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b4 wall 0.156512 s us_per_pt 1.565 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b16 wall 0.128774 s us_per_pt 1.288 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b64 wall 0.103179 s us_per_pt 1.032 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b256 wall 0.083683 s us_per_pt 0.837 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b1024 wall 0.072354 s us_per_pt 0.724 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b4096 wall 0.060723 s us_per_pt 0.607 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b16384 wall 0.068423 s us_per_pt 0.684 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 0 flat_b65536 wall 0.138369 s us_per_pt 1.384 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b65536 wall 0.134007 s us_per_pt 1.340 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b16384 wall 0.068340 s us_per_pt 0.683 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b4096 wall 0.059185 s us_per_pt 0.592 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b1024 wall 0.072175 s us_per_pt 0.722 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b256 wall 0.085026 s us_per_pt 0.850 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b64 wall 0.102137 s us_per_pt 1.021 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b16 wall 0.126729 s us_per_pt 1.267 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_b4 wall 0.154455 s us_per_pt 1.545 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat_wide wall 0.184564 s us_per_pt 1.846 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 flat wall 0.178248 s us_per_pt 1.782 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 ref_noshare wall 0.064925 s us_per_pt 0.649 peak_rss_mib 273 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 ref_fixed wall 0.168240 s us_per_pt 1.682 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 cand_wide wall 0.023548 s us_per_pt 0.235 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 ref wall 0.055863 s us_per_pt 0.559 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 1 cand wall 0.024423 s us_per_pt 0.244 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 cand wall 0.024150 s us_per_pt 0.242 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 ref wall 0.055182 s us_per_pt 0.552 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 cand_wide wall 0.023502 s us_per_pt 0.235 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 ref_fixed wall 0.178988 s us_per_pt 1.790 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 ref_noshare wall 0.062704 s us_per_pt 0.627 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat wall 0.178395 s us_per_pt 1.784 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_wide wall 0.179536 s us_per_pt 1.795 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b4 wall 0.156819 s us_per_pt 1.568 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b16 wall 0.127649 s us_per_pt 1.276 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b64 wall 0.102289 s us_per_pt 1.023 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b256 wall 0.085354 s us_per_pt 0.854 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b1024 wall 0.072268 s us_per_pt 0.723 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b4096 wall 0.060562 s us_per_pt 0.606 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b16384 wall 0.068383 s us_per_pt 0.684 peak_rss_mib 330 load1 2.46
+  comb chi 64 N 100000 threads 4 rep 2 flat_b65536 wall 0.138024 s us_per_pt 1.380 peak_rss_mib 330 load1 2.46
+SUMMARY comb chi 64 N 100000 threads 4 median_s cand 0.024423 ref 0.055863 cand_wide 0.023548 ref_fixed 0.177989 ref_noshare 0.062704 flat 0.178248 flat_wide 0.179602 flat_b4 0.156512 flat_b16 0.127649 flat_b64 0.102289 flat_b256 0.085026 flat_b1024 0.072268 flat_b4096 0.060562 flat_b16384 0.068383 flat_b65536 0.138024 cand/ref 0.44 max_rel_diff 1.93e-15 OK peak_rss_mib 330 load1 2.46
+config comb chi 128 N 100000 threads 4 sites 30 max_bond 128 pools 633x633 peak_rss_mib 330 load1 2.46
+  comb chi 128 N 100000 threads 4 rep 0 cand wall 0.123282 s us_per_pt 1.233 peak_rss_mib 330 load1 2.46
+  comb chi 128 N 100000 threads 4 rep 0 ref wall 0.200156 s us_per_pt 2.002 peak_rss_mib 540 load1 2.46
+  comb chi 128 N 100000 threads 4 rep 0 cand_wide wall 0.130568 s us_per_pt 1.306 peak_rss_mib 540 load1 2.46
+  comb chi 128 N 100000 threads 4 rep 0 ref_fixed wall 0.466466 s us_per_pt 4.665 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 ref_noshare wall 0.205230 s us_per_pt 2.052 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat wall 0.273552 s us_per_pt 2.736 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_wide wall 0.273145 s us_per_pt 2.731 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b4 wall 0.661804 s us_per_pt 6.618 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b16 wall 0.446664 s us_per_pt 4.467 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b64 wall 0.280785 s us_per_pt 2.808 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b256 wall 0.207791 s us_per_pt 2.078 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b1024 wall 0.184313 s us_per_pt 1.843 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b4096 wall 0.173265 s us_per_pt 1.733 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b16384 wall 0.180906 s us_per_pt 1.809 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 0 flat_b65536 wall 0.252500 s us_per_pt 2.525 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 1 flat_b65536 wall 0.256829 s us_per_pt 2.568 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 1 flat_b16384 wall 0.178314 s us_per_pt 1.783 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 1 flat_b4096 wall 0.172407 s us_per_pt 1.724 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 1 flat_b1024 wall 0.182675 s us_per_pt 1.827 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 1 flat_b256 wall 0.207766 s us_per_pt 2.078 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 1 flat_b64 wall 0.296678 s us_per_pt 2.967 peak_rss_mib 834 load1 2.58
+  comb chi 128 N 100000 threads 4 rep 1 flat_b16 wall 0.457781 s us_per_pt 4.578 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 flat_b4 wall 0.697209 s us_per_pt 6.972 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 flat_wide wall 0.308157 s us_per_pt 3.082 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 flat wall 0.286440 s us_per_pt 2.864 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 ref_noshare wall 0.221713 s us_per_pt 2.217 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 ref_fixed wall 0.482973 s us_per_pt 4.830 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 cand_wide wall 0.144373 s us_per_pt 1.444 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 ref wall 0.219631 s us_per_pt 2.196 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 1 cand wall 0.132595 s us_per_pt 1.326 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 cand wall 0.130134 s us_per_pt 1.301 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 ref wall 0.220275 s us_per_pt 2.203 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 cand_wide wall 0.140674 s us_per_pt 1.407 peak_rss_mib 834 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 ref_fixed wall 0.486679 s us_per_pt 4.867 peak_rss_mib 839 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 ref_noshare wall 0.226250 s us_per_pt 2.263 peak_rss_mib 839 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 flat wall 0.281163 s us_per_pt 2.812 peak_rss_mib 839 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 flat_wide wall 0.300815 s us_per_pt 3.008 peak_rss_mib 839 load1 2.45
+  comb chi 128 N 100000 threads 4 rep 2 flat_b4 wall 0.691770 s us_per_pt 6.918 peak_rss_mib 839 load1 2.34
+  comb chi 128 N 100000 threads 4 rep 2 flat_b16 wall 0.460829 s us_per_pt 4.608 peak_rss_mib 839 load1 2.34
+  comb chi 128 N 100000 threads 4 rep 2 flat_b64 wall 0.296419 s us_per_pt 2.964 peak_rss_mib 839 load1 2.34
+  comb chi 128 N 100000 threads 4 rep 2 flat_b256 wall 0.215982 s us_per_pt 2.160 peak_rss_mib 839 load1 2.34
+  comb chi 128 N 100000 threads 4 rep 2 flat_b1024 wall 0.194680 s us_per_pt 1.947 peak_rss_mib 839 load1 2.34
+  comb chi 128 N 100000 threads 4 rep 2 flat_b4096 wall 0.182517 s us_per_pt 1.825 peak_rss_mib 839 load1 2.34
+  comb chi 128 N 100000 threads 4 rep 2 flat_b16384 wall 0.189530 s us_per_pt 1.895 peak_rss_mib 839 load1 2.34
+  comb chi 128 N 100000 threads 4 rep 2 flat_b65536 wall 0.259668 s us_per_pt 2.597 peak_rss_mib 839 load1 2.34
+SUMMARY comb chi 128 N 100000 threads 4 median_s cand 0.130134 ref 0.219631 cand_wide 0.140674 ref_fixed 0.482973 ref_noshare 0.221713 flat 0.281163 flat_wide 0.300815 flat_b4 0.691770 flat_b16 0.457781 flat_b64 0.296419 flat_b256 0.207791 flat_b1024 0.184313 flat_b4096 0.173265 flat_b16384 0.180906 flat_b65536 0.256829 cand/ref 0.59 max_rel_diff 2.38e-15 OK peak_rss_mib 839 load1 2.34
+config binary chi 16 N 100000 threads 4 sites 31 max_bond 16 pools 633x633 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 cand wall 0.005764 s us_per_pt 0.058 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 ref wall 0.037145 s us_per_pt 0.371 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 cand_wide wall 0.005599 s us_per_pt 0.056 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 ref_fixed wall 0.030015 s us_per_pt 0.300 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 ref_noshare wall 0.039292 s us_per_pt 0.393 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat wall 0.063300 s us_per_pt 0.633 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_wide wall 0.144509 s us_per_pt 1.445 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b4 wall 0.097438 s us_per_pt 0.974 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b16 wall 0.078162 s us_per_pt 0.782 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b64 wall 0.068518 s us_per_pt 0.685 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b256 wall 0.059881 s us_per_pt 0.599 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b1024 wall 0.047806 s us_per_pt 0.478 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b4096 wall 0.039316 s us_per_pt 0.393 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b16384 wall 0.048229 s us_per_pt 0.482 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 0 flat_b65536 wall 0.120208 s us_per_pt 1.202 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b65536 wall 0.120472 s us_per_pt 1.205 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b16384 wall 0.048171 s us_per_pt 0.482 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b4096 wall 0.039608 s us_per_pt 0.396 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b1024 wall 0.048120 s us_per_pt 0.481 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b256 wall 0.059639 s us_per_pt 0.596 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b64 wall 0.068291 s us_per_pt 0.683 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b16 wall 0.077023 s us_per_pt 0.770 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_b4 wall 0.096347 s us_per_pt 0.963 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat_wide wall 0.145665 s us_per_pt 1.457 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 flat wall 0.063623 s us_per_pt 0.636 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 ref_noshare wall 0.039015 s us_per_pt 0.390 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 ref_fixed wall 0.029561 s us_per_pt 0.296 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 cand_wide wall 0.005628 s us_per_pt 0.056 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 ref wall 0.037203 s us_per_pt 0.372 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 1 cand wall 0.005635 s us_per_pt 0.056 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 cand wall 0.005211 s us_per_pt 0.052 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 ref wall 0.037300 s us_per_pt 0.373 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 cand_wide wall 0.005707 s us_per_pt 0.057 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 ref_fixed wall 0.029855 s us_per_pt 0.299 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 ref_noshare wall 0.039368 s us_per_pt 0.394 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat wall 0.063131 s us_per_pt 0.631 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_wide wall 0.143118 s us_per_pt 1.431 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b4 wall 0.097118 s us_per_pt 0.971 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b16 wall 0.077455 s us_per_pt 0.775 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b64 wall 0.068681 s us_per_pt 0.687 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b256 wall 0.059201 s us_per_pt 0.592 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b1024 wall 0.047710 s us_per_pt 0.477 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b4096 wall 0.039096 s us_per_pt 0.391 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b16384 wall 0.047856 s us_per_pt 0.479 peak_rss_mib 839 load1 2.34
+  binary chi 16 N 100000 threads 4 rep 2 flat_b65536 wall 0.121114 s us_per_pt 1.211 peak_rss_mib 839 load1 2.34
+SUMMARY binary chi 16 N 100000 threads 4 median_s cand 0.005635 ref 0.037203 cand_wide 0.005628 ref_fixed 0.029855 ref_noshare 0.039292 flat 0.063300 flat_wide 0.144509 flat_b4 0.097118 flat_b16 0.077455 flat_b64 0.068518 flat_b256 0.059639 flat_b1024 0.047806 flat_b4096 0.039316 flat_b16384 0.048171 flat_b65536 0.120472 cand/ref 0.15 max_rel_diff 1.04e-15 OK peak_rss_mib 839 load1 2.34
+config binary chi 64 N 100000 threads 4 sites 31 max_bond 64 pools 633x633 peak_rss_mib 839 load1 2.34
+  binary chi 64 N 100000 threads 4 rep 0 cand wall 0.029094 s us_per_pt 0.291 peak_rss_mib 839 load1 2.34
+  binary chi 64 N 100000 threads 4 rep 0 ref wall 0.067699 s us_per_pt 0.677 peak_rss_mib 839 load1 2.34
+  binary chi 64 N 100000 threads 4 rep 0 cand_wide wall 0.028675 s us_per_pt 0.287 peak_rss_mib 839 load1 2.34
+  binary chi 64 N 100000 threads 4 rep 0 ref_fixed wall 0.057249 s us_per_pt 0.572 peak_rss_mib 839 load1 2.34
+  binary chi 64 N 100000 threads 4 rep 0 ref_noshare wall 0.099560 s us_per_pt 0.996 peak_rss_mib 839 load1 2.34
+  binary chi 64 N 100000 threads 4 rep 0 flat wall 0.209877 s us_per_pt 2.099 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_wide wall 0.183328 s us_per_pt 1.833 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b4 wall 0.179117 s us_per_pt 1.791 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b16 wall 0.133495 s us_per_pt 1.335 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b64 wall 0.105762 s us_per_pt 1.058 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b256 wall 0.089706 s us_per_pt 0.897 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b1024 wall 0.075120 s us_per_pt 0.751 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b4096 wall 0.062734 s us_per_pt 0.627 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b16384 wall 0.072039 s us_per_pt 0.720 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 0 flat_b65536 wall 0.146950 s us_per_pt 1.469 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b65536 wall 0.149496 s us_per_pt 1.495 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b16384 wall 0.073828 s us_per_pt 0.738 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b4096 wall 0.061968 s us_per_pt 0.620 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b1024 wall 0.073316 s us_per_pt 0.733 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b256 wall 0.087843 s us_per_pt 0.878 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b64 wall 0.103255 s us_per_pt 1.033 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b16 wall 0.131381 s us_per_pt 1.314 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_b4 wall 0.182584 s us_per_pt 1.826 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat_wide wall 0.203257 s us_per_pt 2.033 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 flat wall 0.219567 s us_per_pt 2.196 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 ref_noshare wall 0.100722 s us_per_pt 1.007 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 ref_fixed wall 0.057675 s us_per_pt 0.577 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 cand_wide wall 0.027885 s us_per_pt 0.279 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 ref wall 0.068122 s us_per_pt 0.681 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 1 cand wall 0.028615 s us_per_pt 0.286 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 cand wall 0.028441 s us_per_pt 0.284 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 ref wall 0.066839 s us_per_pt 0.668 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 cand_wide wall 0.027980 s us_per_pt 0.280 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 ref_fixed wall 0.055867 s us_per_pt 0.559 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 ref_noshare wall 0.100060 s us_per_pt 1.001 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat wall 0.216846 s us_per_pt 2.168 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_wide wall 0.187306 s us_per_pt 1.873 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b4 wall 0.183764 s us_per_pt 1.838 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b16 wall 0.132638 s us_per_pt 1.326 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b64 wall 0.103249 s us_per_pt 1.032 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b256 wall 0.088915 s us_per_pt 0.889 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b1024 wall 0.074477 s us_per_pt 0.745 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b4096 wall 0.062789 s us_per_pt 0.628 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b16384 wall 0.071478 s us_per_pt 0.715 peak_rss_mib 839 load1 2.23
+  binary chi 64 N 100000 threads 4 rep 2 flat_b65536 wall 0.145343 s us_per_pt 1.453 peak_rss_mib 839 load1 2.23
+SUMMARY binary chi 64 N 100000 threads 4 median_s cand 0.028615 ref 0.067699 cand_wide 0.027980 ref_fixed 0.057249 ref_noshare 0.100060 flat 0.216846 flat_wide 0.187306 flat_b4 0.182584 flat_b16 0.132638 flat_b64 0.103255 flat_b256 0.088915 flat_b1024 0.074477 flat_b4096 0.062734 flat_b16384 0.072039 flat_b65536 0.146950 cand/ref 0.42 max_rel_diff 1.15e-15 OK peak_rss_mib 839 load1 2.23
+config binary chi 128 N 100000 threads 4 sites 31 max_bond 128 pools 633x633 peak_rss_mib 839 load1 2.23
+  binary chi 128 N 100000 threads 4 rep 0 cand wall 0.355221 s us_per_pt 3.552 peak_rss_mib 839 load1 2.23
+  binary chi 128 N 100000 threads 4 rep 0 ref wall 0.256722 s us_per_pt 2.567 peak_rss_mib 839 load1 2.23
+  binary chi 128 N 100000 threads 4 rep 0 cand_wide wall 0.209598 s us_per_pt 2.096 peak_rss_mib 839 load1 2.37
+  binary chi 128 N 100000 threads 4 rep 0 ref_fixed wall 0.261273 s us_per_pt 2.613 peak_rss_mib 839 load1 2.37
+  binary chi 128 N 100000 threads 4 rep 0 ref_noshare wall 0.401559 s us_per_pt 4.016 peak_rss_mib 839 load1 2.37
+  binary chi 128 N 100000 threads 4 rep 0 flat wall 1.453110 s us_per_pt 14.531 peak_rss_mib 839 load1 2.37
+  binary chi 128 N 100000 threads 4 rep 0 flat_wide wall 0.356376 s us_per_pt 3.564 peak_rss_mib 839 load1 2.37
+  binary chi 128 N 100000 threads 4 rep 0 flat_b4 wall 8.694801 s us_per_pt 86.948 peak_rss_mib 839 load1 2.23
+  binary chi 128 N 100000 threads 4 rep 0 flat_b16 wall 4.284776 s us_per_pt 42.848 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 0 flat_b64 wall 1.672237 s us_per_pt 16.722 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 0 flat_b256 wall 0.701304 s us_per_pt 7.013 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 0 flat_b1024 wall 0.379084 s us_per_pt 3.791 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 0 flat_b4096 wall 0.260669 s us_per_pt 2.607 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 0 flat_b16384 wall 0.258247 s us_per_pt 2.582 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 0 flat_b65536 wall 0.331829 s us_per_pt 3.318 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 1 flat_b65536 wall 0.329443 s us_per_pt 3.294 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 1 flat_b16384 wall 0.242934 s us_per_pt 2.429 peak_rss_mib 839 load1 2.38
+  binary chi 128 N 100000 threads 4 rep 1 flat_b4096 wall 0.253398 s us_per_pt 2.534 peak_rss_mib 839 load1 2.27
+  binary chi 128 N 100000 threads 4 rep 1 flat_b1024 wall 0.377642 s us_per_pt 3.776 peak_rss_mib 839 load1 2.27
+  binary chi 128 N 100000 threads 4 rep 1 flat_b256 wall 0.690846 s us_per_pt 6.908 peak_rss_mib 839 load1 2.27
+  binary chi 128 N 100000 threads 4 rep 1 flat_b64 wall 1.696021 s us_per_pt 16.960 peak_rss_mib 839 load1 2.27
+  binary chi 128 N 100000 threads 4 rep 1 flat_b16 wall 4.243849 s us_per_pt 42.438 peak_rss_mib 839 load1 2.16
+  binary chi 128 N 100000 threads 4 rep 1 flat_b4 wall 8.676768 s us_per_pt 86.768 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 1 flat_wide wall 0.364174 s us_per_pt 3.642 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 1 flat wall 1.436919 s us_per_pt 14.369 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 1 ref_noshare wall 0.362909 s us_per_pt 3.629 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 1 ref_fixed wall 0.248277 s us_per_pt 2.483 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 1 cand_wide wall 0.209895 s us_per_pt 2.099 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 1 ref wall 0.256826 s us_per_pt 2.568 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 1 cand wall 0.360104 s us_per_pt 3.601 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 2 cand wall 0.363269 s us_per_pt 3.633 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 2 ref wall 0.257902 s us_per_pt 2.579 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 2 cand_wide wall 0.209142 s us_per_pt 2.091 peak_rss_mib 839 load1 2.22
+  binary chi 128 N 100000 threads 4 rep 2 ref_fixed wall 0.252936 s us_per_pt 2.529 peak_rss_mib 839 load1 2.29
+  binary chi 128 N 100000 threads 4 rep 2 ref_noshare wall 0.400775 s us_per_pt 4.008 peak_rss_mib 839 load1 2.29
+  binary chi 128 N 100000 threads 4 rep 2 flat wall 1.460030 s us_per_pt 14.600 peak_rss_mib 839 load1 2.29
+  binary chi 128 N 100000 threads 4 rep 2 flat_wide wall 0.361528 s us_per_pt 3.615 peak_rss_mib 839 load1 2.29
+  binary chi 128 N 100000 threads 4 rep 2 flat_b4 wall 8.644045 s us_per_pt 86.440 peak_rss_mib 839 load1 2.33
+  binary chi 128 N 100000 threads 4 rep 2 flat_b16 wall 4.267032 s us_per_pt 42.670 peak_rss_mib 839 load1 2.46
+  binary chi 128 N 100000 threads 4 rep 2 flat_b64 wall 1.683484 s us_per_pt 16.835 peak_rss_mib 839 load1 2.46
+  binary chi 128 N 100000 threads 4 rep 2 flat_b256 wall 0.708518 s us_per_pt 7.085 peak_rss_mib 839 load1 2.46
+  binary chi 128 N 100000 threads 4 rep 2 flat_b1024 wall 0.381434 s us_per_pt 3.814 peak_rss_mib 839 load1 2.46
+  binary chi 128 N 100000 threads 4 rep 2 flat_b4096 wall 0.260260 s us_per_pt 2.603 peak_rss_mib 839 load1 2.46
+  binary chi 128 N 100000 threads 4 rep 2 flat_b16384 wall 0.257024 s us_per_pt 2.570 peak_rss_mib 839 load1 2.46
+  binary chi 128 N 100000 threads 4 rep 2 flat_b65536 wall 0.335438 s us_per_pt 3.354 peak_rss_mib 839 load1 2.46
+SUMMARY binary chi 128 N 100000 threads 4 median_s cand 0.360104 ref 0.256826 cand_wide 0.209598 ref_fixed 0.252936 ref_noshare 0.400775 flat 1.453110 flat_wide 0.361528 flat_b4 8.676768 flat_b16 4.267032 flat_b64 1.683484 flat_b256 0.701304 flat_b1024 0.379084 flat_b4096 0.260260 flat_b16384 0.257024 flat_b65536 0.331829 cand/ref 1.40 max_rel_diff 1.86e-15 OK peak_rss_mib 839 load1 2.46
+END base threads 4 round 2 trees comb+binary 2026-12-31T16:08:01Z load1 2.46 governor performance boost 0 core0_khz 2931529
+STATE base threads 4 round 2 trees hub 2026-12-31T16:08:01Z load1 2.46 l3_busy_cpus 0.00 governor performance boost 0 core0_khz 2000000
+RUN base threads 4 round 2 trees hub
+config hub chi 16 N 10000 threads 4 sites 30 max_bond 16 pools 200x2 peak_rss_mib 13 load1 2.27
+  hub chi 16 N 10000 threads 4 rep 0 flat wall 0.041008 s us_per_pt 4.101 peak_rss_mib 42 load1 2.27
+  hub chi 16 N 10000 threads 4 rep 0 flat_wide wall 0.037784 s us_per_pt 3.778 peak_rss_mib 86 load1 2.27
+  hub chi 16 N 10000 threads 4 rep 1 flat_wide wall 0.037819 s us_per_pt 3.782 peak_rss_mib 87 load1 2.27
+  hub chi 16 N 10000 threads 4 rep 1 flat wall 0.039878 s us_per_pt 3.988 peak_rss_mib 87 load1 2.27
+  hub chi 16 N 10000 threads 4 rep 2 flat wall 0.039212 s us_per_pt 3.921 peak_rss_mib 87 load1 2.27
+  hub chi 16 N 10000 threads 4 rep 2 flat_wide wall 0.035991 s us_per_pt 3.599 peak_rss_mib 87 load1 2.27
+SUMMARY hub chi 16 N 10000 threads 4 median_s flat 0.039878 flat_wide 0.037784 cand/ref 1.06 max_rel_diff 7.27e-16 OK peak_rss_mib 87 load1 2.27
+config hub chi 64 N 10000 threads 4 sites 30 max_bond 64 pools 200x2 peak_rss_mib 87 load1 2.27
+  hub chi 64 N 10000 threads 4 rep 0 flat wall 0.133798 s us_per_pt 13.380 peak_rss_mib 121 load1 2.27
+  hub chi 64 N 10000 threads 4 rep 0 flat_wide wall 0.117385 s us_per_pt 11.739 peak_rss_mib 245 load1 2.27
+  hub chi 64 N 10000 threads 4 rep 1 flat_wide wall 0.118059 s us_per_pt 11.806 peak_rss_mib 248 load1 2.27
+  hub chi 64 N 10000 threads 4 rep 1 flat wall 0.136037 s us_per_pt 13.604 peak_rss_mib 248 load1 2.27
+  hub chi 64 N 10000 threads 4 rep 2 flat wall 0.135390 s us_per_pt 13.539 peak_rss_mib 248 load1 2.27
+  hub chi 64 N 10000 threads 4 rep 2 flat_wide wall 0.116842 s us_per_pt 11.684 peak_rss_mib 248 load1 2.27
+SUMMARY hub chi 64 N 10000 threads 4 median_s flat 0.135390 flat_wide 0.117385 cand/ref 1.15 max_rel_diff 1.67e-15 OK peak_rss_mib 248 load1 2.27
+config hub chi 128 N 10000 threads 4 sites 30 max_bond 128 pools 200x2 peak_rss_mib 248 load1 2.27
+  hub chi 128 N 10000 threads 4 rep 0 flat wall 0.684835 s us_per_pt 68.483 peak_rss_mib 248 load1 2.27
+  hub chi 128 N 10000 threads 4 rep 0 flat_wide wall 0.232069 s us_per_pt 23.207 peak_rss_mib 433 load1 2.27
+  hub chi 128 N 10000 threads 4 rep 1 flat_wide wall 0.223526 s us_per_pt 22.353 peak_rss_mib 435 load1 2.27
+  hub chi 128 N 10000 threads 4 rep 1 flat wall 0.681835 s us_per_pt 68.183 peak_rss_mib 435 load1 2.27
+  hub chi 128 N 10000 threads 4 rep 2 flat wall 0.674303 s us_per_pt 67.430 peak_rss_mib 435 load1 2.27
+  hub chi 128 N 10000 threads 4 rep 2 flat_wide wall 0.221214 s us_per_pt 22.121 peak_rss_mib 435 load1 2.27
+SUMMARY hub chi 128 N 10000 threads 4 median_s flat 0.681835 flat_wide 0.223526 cand/ref 3.05 max_rel_diff 2.37e-15 OK peak_rss_mib 435 load1 2.27
+END base threads 4 round 2 trees hub 2026-12-31T16:08:07Z load1 2.27 governor performance boost 0 core0_khz 2983527
+STATE base threads 4 round 2 trees spread16+spread64 2026-12-31T16:08:07Z load1 2.27 l3_busy_cpus 0.03 governor performance boost 0 core0_khz 2980135
+RUN base threads 4 round 2 trees spread16+spread64
+config spread16 chi 16 N 10000 threads 4 sites 22 max_bond 16 pools 200x2 peak_rss_mib 13 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 0 flat wall 0.020872 s us_per_pt 2.087 peak_rss_mib 22 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 0 flat_wide wall 0.011790 s us_per_pt 1.179 peak_rss_mib 33 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 0 flat_b16 wall 0.046313 s us_per_pt 4.631 peak_rss_mib 33 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 0 flat_b64 wall 0.024774 s us_per_pt 2.477 peak_rss_mib 33 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 1 flat_b64 wall 0.024758 s us_per_pt 2.476 peak_rss_mib 33 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 1 flat_b16 wall 0.045589 s us_per_pt 4.559 peak_rss_mib 33 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 1 flat_wide wall 0.009513 s us_per_pt 0.951 peak_rss_mib 34 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 1 flat wall 0.018207 s us_per_pt 1.821 peak_rss_mib 34 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 2 flat wall 0.018302 s us_per_pt 1.830 peak_rss_mib 34 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 2 flat_wide wall 0.010114 s us_per_pt 1.011 peak_rss_mib 34 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 2 flat_b16 wall 0.046090 s us_per_pt 4.609 peak_rss_mib 34 load1 2.08
+  spread16 chi 16 N 10000 threads 4 rep 2 flat_b64 wall 0.024719 s us_per_pt 2.472 peak_rss_mib 34 load1 2.08
+SUMMARY spread16 chi 16 N 10000 threads 4 median_s flat 0.018302 flat_wide 0.010114 flat_b16 0.046090 flat_b64 0.024758 cand/ref 1.81 max_rel_diff 7.31e-16 OK peak_rss_mib 34 load1 2.08
+config spread16 chi 64 N 10000 threads 4 sites 22 max_bond 64 pools 200x2 peak_rss_mib 34 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 0 flat wall 0.125827 s us_per_pt 12.583 peak_rss_mib 37 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 0 flat_wide wall 0.026359 s us_per_pt 2.636 peak_rss_mib 67 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 0 flat_b16 wall 0.111451 s us_per_pt 11.145 peak_rss_mib 67 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 0 flat_b64 wall 0.045002 s us_per_pt 4.500 peak_rss_mib 67 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 1 flat_b64 wall 0.044862 s us_per_pt 4.486 peak_rss_mib 67 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 1 flat_b16 wall 0.112256 s us_per_pt 11.226 peak_rss_mib 67 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 1 flat_wide wall 0.021993 s us_per_pt 2.199 peak_rss_mib 68 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 1 flat wall 0.122753 s us_per_pt 12.275 peak_rss_mib 68 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 2 flat wall 0.122409 s us_per_pt 12.241 peak_rss_mib 68 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 2 flat_wide wall 0.021857 s us_per_pt 2.186 peak_rss_mib 69 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 2 flat_b16 wall 0.112789 s us_per_pt 11.279 peak_rss_mib 69 load1 2.08
+  spread16 chi 64 N 10000 threads 4 rep 2 flat_b64 wall 0.044795 s us_per_pt 4.480 peak_rss_mib 69 load1 2.08
+SUMMARY spread16 chi 64 N 10000 threads 4 median_s flat 0.122753 flat_wide 0.021993 flat_b16 0.112256 flat_b64 0.044862 cand/ref 5.58 max_rel_diff 1.91e-15 OK peak_rss_mib 69 load1 2.08
+config spread16 chi 128 N 10000 threads 4 sites 22 max_bond 128 pools 200x2 peak_rss_mib 69 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 0 flat wall 0.266980 s us_per_pt 26.698 peak_rss_mib 70 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 0 flat_wide wall 0.047222 s us_per_pt 4.722 peak_rss_mib 126 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 0 flat_b16 wall 0.171667 s us_per_pt 17.167 peak_rss_mib 126 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 0 flat_b64 wall 0.071402 s us_per_pt 7.140 peak_rss_mib 126 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 1 flat_b64 wall 0.070797 s us_per_pt 7.080 peak_rss_mib 126 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 1 flat_b16 wall 0.170118 s us_per_pt 17.012 peak_rss_mib 126 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 1 flat_wide wall 0.043639 s us_per_pt 4.364 peak_rss_mib 128 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 1 flat wall 0.261628 s us_per_pt 26.163 peak_rss_mib 128 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 2 flat wall 0.261656 s us_per_pt 26.166 peak_rss_mib 128 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 2 flat_wide wall 0.045515 s us_per_pt 4.552 peak_rss_mib 128 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 2 flat_b16 wall 0.170999 s us_per_pt 17.100 peak_rss_mib 128 load1 2.08
+  spread16 chi 128 N 10000 threads 4 rep 2 flat_b64 wall 0.071906 s us_per_pt 7.191 peak_rss_mib 128 load1 2.08
+SUMMARY spread16 chi 128 N 10000 threads 4 median_s flat 0.261656 flat_wide 0.045515 flat_b16 0.170999 flat_b64 0.071402 cand/ref 5.75 max_rel_diff 2.60e-15 OK peak_rss_mib 128 load1 2.08
+config spread64 chi 16 N 10000 threads 4 sites 22 max_bond 16 pools 200x2 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 0 flat wall 0.040740 s us_per_pt 4.074 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 0 flat_wide wall 0.008473 s us_per_pt 0.847 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 0 flat_b16 wall 0.046547 s us_per_pt 4.655 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 0 flat_b64 wall 0.038486 s us_per_pt 3.849 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 1 flat_b64 wall 0.038441 s us_per_pt 3.844 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 1 flat_b16 wall 0.046191 s us_per_pt 4.619 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 1 flat_wide wall 0.008355 s us_per_pt 0.835 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 1 flat wall 0.040384 s us_per_pt 4.038 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 2 flat wall 0.039872 s us_per_pt 3.987 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 2 flat_wide wall 0.008339 s us_per_pt 0.834 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 2 flat_b16 wall 0.046594 s us_per_pt 4.659 peak_rss_mib 128 load1 2.08
+  spread64 chi 16 N 10000 threads 4 rep 2 flat_b64 wall 0.038414 s us_per_pt 3.841 peak_rss_mib 128 load1 2.08
+SUMMARY spread64 chi 16 N 10000 threads 4 median_s flat 0.040384 flat_wide 0.008355 flat_b16 0.046547 flat_b64 0.038441 cand/ref 4.83 max_rel_diff 6.02e-16 OK peak_rss_mib 128 load1 2.08
+config spread64 chi 64 N 10000 threads 4 sites 22 max_bond 64 pools 200x2 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 0 flat wall 0.169187 s us_per_pt 16.919 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 0 flat_wide wall 0.020978 s us_per_pt 2.098 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 0 flat_b16 wall 0.114624 s us_per_pt 11.462 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 0 flat_b64 wall 0.099588 s us_per_pt 9.959 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 1 flat_b64 wall 0.100683 s us_per_pt 10.068 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 1 flat_b16 wall 0.115651 s us_per_pt 11.565 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 1 flat_wide wall 0.019626 s us_per_pt 1.963 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 1 flat wall 0.168467 s us_per_pt 16.847 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 2 flat wall 0.167403 s us_per_pt 16.740 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 2 flat_wide wall 0.019280 s us_per_pt 1.928 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 2 flat_b16 wall 0.114296 s us_per_pt 11.430 peak_rss_mib 128 load1 2.08
+  spread64 chi 64 N 10000 threads 4 rep 2 flat_b64 wall 0.100655 s us_per_pt 10.066 peak_rss_mib 128 load1 2.08
+SUMMARY spread64 chi 64 N 10000 threads 4 median_s flat 0.168467 flat_wide 0.019626 flat_b16 0.114624 flat_b64 0.100655 cand/ref 8.58 max_rel_diff 1.72e-15 OK peak_rss_mib 128 load1 2.08
+config spread64 chi 128 N 10000 threads 4 sites 22 max_bond 128 pools 200x2 peak_rss_mib 152 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 0 flat wall 0.170523 s us_per_pt 17.052 peak_rss_mib 152 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 0 flat_wide wall 0.051512 s us_per_pt 5.151 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 0 flat_b16 wall 0.208430 s us_per_pt 20.843 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 0 flat_b64 wall 0.187860 s us_per_pt 18.786 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 1 flat_b64 wall 0.187944 s us_per_pt 18.794 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 1 flat_b16 wall 0.206566 s us_per_pt 20.657 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 1 flat_wide wall 0.053610 s us_per_pt 5.361 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 1 flat wall 0.176856 s us_per_pt 17.686 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 2 flat wall 0.170357 s us_per_pt 17.036 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 2 flat_wide wall 0.053625 s us_per_pt 5.363 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 2 flat_b16 wall 0.211260 s us_per_pt 21.126 peak_rss_mib 196 load1 2.08
+  spread64 chi 128 N 10000 threads 4 rep 2 flat_b64 wall 0.188875 s us_per_pt 18.887 peak_rss_mib 196 load1 2.08
+SUMMARY spread64 chi 128 N 10000 threads 4 median_s flat 0.170523 flat_wide 0.053610 flat_b16 0.208430 flat_b64 0.187944 cand/ref 3.18 max_rel_diff 1.26e-15 OK peak_rss_mib 196 load1 2.08
+END base threads 4 round 2 trees spread16+spread64 2026-12-31T16:08:15Z load1 2.08 governor performance boost 0 core0_khz 2985057
+CELL_OK job=10335 round=2

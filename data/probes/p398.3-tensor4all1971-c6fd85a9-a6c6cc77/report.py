@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Applies the gates of docs/worklogs/2026-12-30-1962-shared-prefixes.md to one log of run.sh.
 
-Usage: report.py <run.log> <results.csv>   (prints the Markdown report)
+Usage: report.py [--rounds N] <run.log> <results.csv>   (prints the Markdown report)
 """
+import argparse
 import csv
 import random
 import re
@@ -25,31 +26,34 @@ def cases(trees, arms):
 CASES = cases(("comb", "binary"), ARMS) + cases(("hub",), ["flat", "flat_wide"])
 CASES += cases(("spread16", "spread64"), ["flat", "flat_wide", "flat_b16", "flat_b64"])
 CONTROL_CASES = cases(("comb", "binary"), CONTROLS)
-
-# The timed processes in the order run.sh starts them; each has one record STATE, RUN and END, in this order.
-PROCESSES = [
-    (side, threads, r, trees)
-    for r in range(1, ROUNDS + 1)
-    for threads in (1, 4)
-    for side in (SIDES if r % 2 else SIDES[::-1])
-    for trees in ("comb+binary", "hub", "spread16+spread64")
-]
-RECORDS = [(kind, *process) for process in PROCESSES for kind in ("STATE", "RUN", "END")]
 # The points of one call on each tree.
 POINTS = {"comb": 100_000, "binary": 100_000, "hub": 10_000, "spread16": 10_000, "spread64": 10_000}
-SUMMARIES = [
-    (*process, tree, bond, POINTS[tree], process[1])
-    for process in PROCESSES
-    for tree in process[3].split("+")
-    for bond in (16, 64, 128)
-]
-# The (points, repetition) of every sample of one case, side and round.
-SAMPLES = {
-    (*case, side, r): [(POINTS[case[0]], rep) for rep in range(REPS)]
-    for case in CASES + CONTROL_CASES
-    for side in SIDES
-    for r in range(1, ROUNDS + 1)
-}
+
+
+def build_expectations(rounds):
+    # The timed processes in the order run.sh starts them; each has one record STATE, RUN and END, in this order.
+    processes = [
+        (side, threads, r, trees)
+        for r in range(1, rounds + 1)
+        for threads in (1, 4)
+        for side in (SIDES if r % 2 else SIDES[::-1])
+        for trees in ("comb+binary", "hub", "spread16+spread64")
+    ]
+    records = [(kind, *process) for process in processes for kind in ("STATE", "RUN", "END")]
+    summaries = [
+        (*process, tree, bond, POINTS[tree], process[1])
+        for process in processes
+        for tree in process[3].split("+")
+        for bond in (16, 64, 128)
+    ]
+    # The (points, repetition) of every sample of one case, side and round.
+    samples = {
+        (*case, side, r): [(POINTS[case[0]], rep) for rep in range(REPS)]
+        for case in CASES + CONTROL_CASES
+        for side in SIDES
+        for r in range(1, rounds + 1)
+    }
+    return processes, records, summaries, samples
 
 
 def parse(path):
@@ -93,25 +97,26 @@ def parse(path):
     return samples, stray, records, busy, loads, modes, values, complete
 
 
-def compare(walls, case, rng):
+def compare(walls, case, rng, rounds_count=ROUNDS):
     """Median and quartiles of all samples per side, then the paired ratio base/cand and its 95 % bootstrap interval."""
-    rounds = range(1, ROUNDS + 1)
+    rounds = range(1, rounds_count + 1)
     samples = [[wall for r in rounds for wall in walls[*case, side, r]] for side in SIDES]
     ratios = [median(walls[*case, "base", r]) / median(walls[*case, "cand", r]) for r in rounds]
-    boot = sorted(median(rng.choices(ratios, k=ROUNDS)) for _ in range(10_000))
+    boot = sorted(median(rng.choices(ratios, k=rounds_count)) for _ in range(10_000))
     stats = [x for s in samples for x in (median(s), *quantiles(s, n=4)[::2])]
     return [*stats, median(ratios), boot[249], boot[9749]]
 
 
-def report(log, table):
+def report(log, table, rounds_count=ROUNDS):
+    processes, expected_records, expected_summaries, expected_samples = build_expectations(rounds_count)
     samples, stray, records, busy, loads, modes, values, complete = parse(log)
     everything = CASES + CONTROL_CASES
     found_samples = {key: sorted(sample[:2] for sample in group) for key, group in samples.items()}
-    wrong = [key for key in SAMPLES | found_samples if found_samples.get(key) != SAMPLES.get(key)]
+    wrong = [key for key in expected_samples | found_samples if found_samples.get(key) != expected_samples.get(key)]
     before, after = (sum(record[0] == kind for record in records) for kind in ("STATE", "END"))
     problems = [
-        (records != RECORDS, f"{before} STATE and {after} END records, not one of each per process in the registered order"),
-        ([key for key, _ in values] != SUMMARIES, f"{len(values)} value summaries, not one per configuration"),
+        (records != expected_records, f"{before} STATE and {after} END records, not one of each per process in the registered order"),
+        ([key for key, _ in values] != expected_summaries, f"{len(values)} value summaries, not one per configuration"),
         (
             wrong,
             f"{len(wrong)} sample groups without exactly the repetitions 0 to {REPS - 1} at the registered point count,"
@@ -126,7 +131,7 @@ def report(log, table):
     walls = {key: [wall for *_, wall in group] for key, group in samples.items()}
     largest = max(value for _, value in values)
     rng = random.Random(1962)
-    results = {case: compare(walls, case, rng) for case in everything}
+    results = {case: compare(walls, case, rng, rounds_count) for case in everything}
     with open(table, "w", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow("tree bond threads arm base_ms base_q1 base_q3 cand_ms cand_q1 cand_q3 ratio ci_low ci_high".split())
@@ -136,11 +141,11 @@ def report(log, table):
     mean = geometric_mean(controls)
     highest_busy, load = max(busy), max(loads)
     validity = [
-        ("processes with one record before and one after", before, f"{len(PROCESSES)}", before == after == len(PROCESSES)),
+        ("processes with one record before and one after", before, f"{len(processes)}", before == after == len(processes)),
         (
             f"sample groups with exactly the repetitions 0 to {REPS - 1} at the registered point count",
-            len(SAMPLES) - len(wrong),
-            f"{len(SAMPLES)}",
+            len(expected_samples) - len(wrong),
+            f"{len(expected_samples)}",
             not wrong,
         ),
         ("CPUs busy on cores 0–7 before a process, highest", highest_busy, "≤ 1.0", highest_busy <= 1.0),
@@ -189,4 +194,9 @@ def report(log, table):
 
 
 if __name__ == "__main__":
-    report(*sys.argv[1:])
+    parser = argparse.ArgumentParser(description="Apply shared-prefix report gates.")
+    parser.add_argument("--rounds", type=int, default=ROUNDS, help="Number of completed rounds (default: 10).")
+    parser.add_argument("log", help="Combined run.log path")
+    parser.add_argument("table", help="Output results.csv path")
+    ns = parser.parse_args()
+    report(ns.log, ns.table, rounds_count=ns.rounds)

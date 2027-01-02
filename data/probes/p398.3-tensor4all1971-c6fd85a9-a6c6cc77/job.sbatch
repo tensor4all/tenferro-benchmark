@@ -15,8 +15,8 @@ set -euo pipefail
 
 BEFORE_SHA=c6fd85a96adb5de5d0881038f3a45944f0607d6b
 AFTER_SHA=a6c6cc77a586590422f7ef9df20dd90df5ab2751
-WORK_ROOT="${P398_WORK_ROOT:-/home/shinaoka/work/p398.3-tensor4all1971}"
-SLOT_ROOT="${P398_SLOT_ROOT:-/home/shinaoka/work/p398.3-tensor4all1971-slot}"
+WORK_ROOT="${P398_WORK_ROOT:-$HOME/work/p398.3-tensor4all1971}"
+SLOT_ROOT="${P398_SLOT_ROOT:-$HOME/work/p398.3-tensor4all1971-build}"
 REHEARSAL="${P398_REHEARSAL:-0}"
 export REHEARSAL
 ROUNDS=10

@@ -1,0 +1,12 @@
+kind	round	job_id	dependency	time_limit
+build	-	10333	afterany:10332	00:45:00
+cell	1	10334	afterok:10333	00:45:00
+cell	2	10335	afterok:10333,afterany:10334	00:45:00
+cell	3	10336	afterok:10333,afterany:10335	00:45:00
+cell	4	10337	afterok:10333,afterany:10336	00:45:00
+cell	5	10338	afterok:10333,afterany:10337	00:45:00
+cell	6	10339	afterok:10333,afterany:10338	00:45:00
+cell	7	10340	afterok:10333,afterany:10339	00:45:00
+cell	8	10341	afterok:10333,afterany:10340	00:45:00
+cell	9	10342	afterok:10333,afterany:10341	00:45:00
+cell	10	10343	afterok:10333,afterany:10342	00:45:00

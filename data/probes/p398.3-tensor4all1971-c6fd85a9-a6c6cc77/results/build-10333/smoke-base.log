@@ -1,0 +1,17 @@
+config comb chi 16 N 1000 threads 1 sites 30 max_bond 16 pools 64x64 peak_rss_mib 11 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 cand wall 0.002971 s us_per_pt 2.971 peak_rss_mib 16 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 ref wall 0.000775 s us_per_pt 0.775 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 cand_wide wall 0.001714 s us_per_pt 1.714 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 ref_fixed wall 0.001116 s us_per_pt 1.116 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 ref_noshare wall 0.000717 s us_per_pt 0.717 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat wall 0.002584 s us_per_pt 2.584 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_wide wall 0.002123 s us_per_pt 2.123 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b4 wall 0.004577 s us_per_pt 4.577 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b16 wall 0.003874 s us_per_pt 3.874 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b64 wall 0.002702 s us_per_pt 2.702 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b256 wall 0.002299 s us_per_pt 2.299 peak_rss_mib 17 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b1024 wall 0.002089 s us_per_pt 2.089 peak_rss_mib 18 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b4096 wall 0.002008 s us_per_pt 2.008 peak_rss_mib 18 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b16384 wall 0.002049 s us_per_pt 2.049 peak_rss_mib 18 load1 11.61
+  comb chi 16 N 1000 threads 1 rep 0 flat_b65536 wall 0.002140 s us_per_pt 2.140 peak_rss_mib 18 load1 11.61
+SUMMARY comb chi 16 N 1000 threads 1 median_s cand 0.002971 ref 0.000775 cand_wide 0.001714 ref_fixed 0.001116 ref_noshare 0.000717 flat 0.002584 flat_wide 0.002123 flat_b4 0.004577 flat_b16 0.003874 flat_b64 0.002702 flat_b256 0.002299 flat_b1024 0.002089 flat_b4096 0.002008 flat_b16384 0.002049 flat_b65536 0.002140 cand/ref 3.83 max_rel_diff 1.25e-15 OK peak_rss_mib 18 load1 11.61
