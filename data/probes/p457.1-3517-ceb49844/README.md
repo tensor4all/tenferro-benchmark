@@ -36,7 +36,7 @@ All 5 release binaries were built from scratch on `keyaki` with `rustc 1.100.0 (
 - **Correctness gate:** PASS — across all 2,340 rows, `max_abs_diff <= 1.279e-13`, `max_rel_diff <= 1.651e-15` (predeclared gate `< 1e-12`, all finite).
 - **Host & clock gate:** PASS — `boost = 0`, `governor = performance`, `cpus_allowed = 0-59` on 2,340 / 2,340 rows; `mhz_med` spans `1989.8–2000.0 MHz` (`0` rows outside `[1980, 2020] MHz`). Note: `act50 < threads` occurred only on `rep = 0` of the short `500x2000x10741 @ 60T c_panels_into` cells (`48–54`, ~19 ms call; `act50 = 60` on `rep = 1..4`).
 - **Acceptance / regression gates:**
-  - **Fresh-output page-fault gate (`<= 1.05x`):** PASS — on `500x2000x250000` at `8/16/32/60T`, `a_dot_fresh` drops from `4.67x–19.40x` minor faults per output page (`v0191`, `main_125a5d6a`) to exact `1.000x` (`244,141`–`244,171` faults) across `pr3529_ceb49844`, `main_gemm71`, and `pr3529_gemm71`.
+  - **Fresh-output page-fault gate (`<= 1.05x`):** PASS — on `500x2000x250000` at `8/16/32/60T`, `a_dot_fresh` drops from `4.67x–19.40x` minor faults per output page (`v0191`, `main_125a5d6a`) to a rounded median of `1.000x` (`244,141`–`244,171` median faults for `244,141` output pages; individual repeats up to `244,317`, `1.0007x`) across `pr3529_ceb49844`, `main_gemm71`, and `pr3529_gemm71`.
   - **Touched `b_dot_into` regression gate (`<= +3%` vs `main_125a5d6a`):** PASS across all 130 cells. Worst slowdown across all 3 repaired builds is `+1.09%` (`pr3529_ceb49844` on `500x65x250000` and `500x2000x10741` at 60T); worst slowdown for `pr3529_gemm71` is `+0.36%` (`2000x2000x2000` at 8T).
   - **Combined performance (`pr3529_gemm71` vs `main_125a5d6a` at 60T hero):**
     - `a_dot_fresh`: `5294.4 ms` (`94.4 GF/s`, `4.74M` faults) -> `366.2 ms` (`1365.4 GF/s`, `244k` faults) — **14.46x faster**.
@@ -172,7 +172,7 @@ For `500x2000x4096` (`15.6 MiB`, `4,000` pages) and `2000x2000x2000` (`30.5 MiB`
 | --- | --- | --- |
 | `a_dot_fresh` | `fresh_output_reset_pool` | `alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)` |
 | `b_dot_into` | `reused_pretouched_dst` | `alg=Faer;reason=Fused;fixed=None;exec=Some(Faer)` |
-| `c_panels_into` | `reused_pretouched_dst_panels` | `panels=3*T;w=ceil(n/(3*T));last_w=...;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))` |
+| `c_panels_into` | `reused_pretouched_dst_panels` | `panels=ceil(n/w);w=max(1,ceil(n/(3*T)));last_w=n-(panels-1)*w;p0=(alg=Faer;reason=Fused;fixed=None;exec=Some(Faer))` |
 | `d_colmat_direct` | `reused_pretouched_dst_colmat` | `colmat::matmul(Par::Team(T))` (`Par::Seq` at `1T`) |
 
 ## Goal & Predeclared Protocol
