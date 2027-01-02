@@ -50,20 +50,28 @@ and hashes in `binaries_sha256.tsv`. No binaries are committed.
   - `11220` (`sweep_4t8t`, 4T & 8T): 5 rounds alternating (`fwd, rev, fwd, rev, fwd`) × 3 arms × 7 shapes × 2 PRs × 2 thread counts = **420 rows**
   - `11221` (`k65_4t8t`, 4T & 8T): 5 rounds alternating (`fwd, rev, fwd, rev, fwd`) × 3 arms × 1 shape × 2 PRs × 2 thread counts = **60 rows**
   - `11222` (`add_4t8t`, 4T & 8T): 5 rounds alternating (`fwd, rev, fwd, rev, fwd`) × 4 arms × 1 shape × 2 PRs × 2 thread counts = **80 rows**
-- **Correctness & residuals:** **0** non-finite or `<= 0` timings/metrics across
-  all 812 rows; every `(op, shape)` has **1 unique 64-bit output digest** across
-  all 4 revisions (`main_base`, `main_head`, `or_base`, `or_head`), all modes
-  (`fresh`/`kept`, `unset`/`off`/`touch`), and all thread counts (`1T/4T/8T/16T`).
-  No floating-point residual or bit-level discrepancy (`0 err`).
+- **Correctness & digest agreement:** All 812 rows have finite, strictly positive
+  elapsed time (`elapsed_ms` `0.961–1734.222 ms`) and throughput (`gflops`
+  `1.64–1228.56`), and non-negative page-fault counts (`minflt == ru_minflt >= 0`,
+  with `34/34` `kept` output rows legitimately recording `0` minor faults and all
+  `778/778` `fresh` rows `> 0`). Every `(op, shape)` has **1 unique 64-bit output
+  digest** across all 4 revisions (`main_base`, `main_head`, `or_base`,
+  `or_head`), all modes (`fresh`/`kept`, `unset`/`off`/`touch`), and all thread
+  counts (`1T/4T/8T/16T`) (`0` digest mismatches). These rows establish exact
+  bit-level output digest agreement across arms, but do not record numerical
+  residuals or independently establish finiteness of every output element.
 - **Per-row host/clock provenance:** `host=EVO-X2`, `governor=performance`,
   `boost=0` on `812/812` rows; exact `(nproc, cpus_allowed)` per thread count:
   `1T -> (1, 0)`, `4T -> (4, 0-3)`, `8T -> (8, 0-7)`, `16T -> (16, 0-15)`.
-  `mhz_max` is `2866.8–3011.4 MHz` across all 812 rows (`2959.9–3011.4 MHz` on
-  every row where `mhz_med == 2000.0`). Note: the harness samples
+  `mhz_max` is `2866.8–3011.4 MHz` across all 812 rows (`2959.9–3009.0 MHz` on
+  all `361` rows where `mhz_med == 2000.0`; the overall maximum `3011.4 MHz`
+  occurs at `mhz_med = 3009.2 MHz`). Note: the harness samples
   `scaling_cur_freq` *after* the single-threaded 64-bit output digest scan and
-  `drop(out_opt)` (`munmap`), so for large outputs (`>= 256 MiB`) the idle
-  worker CPUs have already dropped to `2000.0 MHz` (`mhz_med = 2000.0`) while
-  the active CPU stays near `3.0 GHz` (`mhz_max ~ 2990–3008 MHz`).
+  `drop(out_opt)` (`munmap`), so for large outputs (`>= 256 MiB`, `404` rows)
+  idle worker CPUs commonly drop to `2000.0 MHz` (`mhz_med = 2000.0` on
+  `361/404` rows, while `43/404` remain at `2966.2–3001.7 MHz`), with the
+  active CPU staying near `3.0 GHz` (`mhz_max` `2959.9–3009.0 MHz` on those
+  `361` rows).
 
 ### Slurm Jobs (`jobs.tsv`)
 
