@@ -65,17 +65,24 @@ starts with `cpu/einsum` at 1T, so the default run pays the cold build on
 `bench`; a subset that starts with a `perf` cell is paid for the same way.
 
 A worker on `evo` (the submitting host) runs the three steps in order; the
-jobs run on `evo2` over ssh (`BatchMode=yes`, `ConnectTimeout=10`), so nothing
-stays resident there:
+jobs run on the selected bench host over ssh (`BatchMode=yes`, `ConnectTimeout=10`),
+so nothing stays resident there. Bench host settings (SSH route, expected
+hostname, and work root) come from `campaign_toolkit/hosts.yaml` (default
+`evo2`, with `--host <name>` and `--ssh-route <route>` supported by
+`submit_cells.sh`, `wait_cells.sh`, `aggregate_cells.sh`, and
+`submit_perf_cells.sh`; an unregistered `--ssh-route` also requires
+`--host <name>`). Weekly runs stay on `evo2` (the default job prefix
+`tenferro-evo2-` does not move with `--host`), and before/after comparisons
+(`scripts/detect_regressions.py` and `campaign-toolkit`'s `compare_runs`) refuse
+runs recorded on different hosts:
 
 ```bash
-export EVO2_SSH=evo2                                # sbatch/squeue/scontrol/fetch go over ssh
 export EVO2_REPO_DIR=/home/shinaoka/work/tenferro-evo2-0.12/tenferro-benchmark
 export EVO2_REMOTE_WORKER="$EVO2_REPO_DIR/scripts/evo2/run.sbatch"
 export EVO2_REMOTE_RUN_DIR=/home/shinaoka/work/tenferro-evo2-0.12/run-<UTC>
-scripts/evo2/submit_cells.sh --run-dir /tmp/evo2-run-<UTC>  # submit; prints the run dir
-scripts/evo2/wait_cells.sh /tmp/evo2-run-<UTC>              # wait; one line per cell
-scripts/evo2/aggregate_cells.sh /tmp/evo2-run-<UTC>         # fetch remote runs and render pages once
+scripts/evo2/submit_cells.sh --host evo2 --run-dir /tmp/evo2-run-<UTC>  # submit; prints the run dir
+scripts/evo2/wait_cells.sh --host evo2 /tmp/evo2-run-<UTC>              # wait; one line per cell
+scripts/evo2/aggregate_cells.sh --host evo2 /tmp/evo2-run-<UTC>         # fetch remote runs and render pages once
 ```
 
 The driver reads the cell table from the local `EVO2_WORKER` and submits

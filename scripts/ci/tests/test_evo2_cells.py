@@ -125,6 +125,10 @@ printf 'JobId=%s JobName=tenferro-evo2-cell JobState=%s ExitCode=%s RunTime=%s\n
     "$jid" "$state" "$exit_code" "$elapsed"
 """
 
+FAKE_HOSTNAME = r"""#!/usr/bin/env bash
+printf '%s\n' "${FAKE_HOSTNAME:-EVO-X2}"
+"""
+
 # Fake `ssh` that records the full argv (including -o options), strips options
 # and host, and runs the remote command (supporting builtins like `command -v`).
 FAKE_SSH = r"""#!/usr/bin/env bash
@@ -410,6 +414,7 @@ class FakeClusterTest(unittest.TestCase):
         write_executable(self.bin / "sbatch", FAKE_SBATCH)
         write_executable(self.bin / "squeue", FAKE_SQUEUE)
         write_executable(self.bin / "scontrol", FAKE_SCONTROL)
+        write_executable(self.bin / "hostname", FAKE_HOSTNAME)
         (self.tmp / "home").mkdir()
         self.jobcomp_log = self.tmp / "jobcomp.log"
         self.env = {
@@ -993,7 +998,7 @@ while (( $# > 0 )); do
     esac
 done
 shift
-if [[ "$1" == "command" ]]; then
+if [[ "$1" == "command" || "$1" == "hostname" ]]; then
     "$@"
     exit $?
 fi
@@ -1249,7 +1254,7 @@ shift
         argv = self.python_log.read_text(encoding="utf-8").splitlines()
         self.assertEqual(argv, ["scripts/publish_suite_runs.py", *expected_dirs])
         calls = ssh_calls.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(calls), 9, calls)  # 4 cat cells/*.runs + 5 tar fetches
+        self.assertEqual(len(calls), 10, calls)  # 1 hostname check + 4 cat cells/*.runs + 5 tar fetches
         for call in calls:
             self.assertIn("-n", call.split(), call)
 

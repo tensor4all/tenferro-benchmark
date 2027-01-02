@@ -27,8 +27,11 @@ export BENCHMARK_TARGET_PROFILE="${BENCHMARK_TARGET_PROFILE:-amd-cpu}"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 [[ -x "$PYTHON" ]] || PYTHON=python3
 TIMESTAMP="${BENCHMARK_TIMESTAMP:-$(date -u +%Y%m%d_%H%M%S)}"
+WORK_ROOT="${BENCH_WORK_ROOT:-$HOME/work}"
+WORK_ROOT="${WORK_ROOT/#\~\//$HOME/}"
+WORK_ROOT="${WORK_ROOT/#\$HOME\//$HOME/}"
 RUN_DIR="$($PYTHON -c 'from pathlib import Path; from scripts.benchmark_layout import latency_record_dir; import sys; print(latency_record_dir(Path(sys.argv[1]), Path.cwd()))' \
-    "${BENCH_RUN_DIR:-$HOME/work/tenferro-latency/$BENCHMARK_TARGET_PROFILE/$TIMESTAMP}")"
+    "${BENCH_RUN_DIR:-$WORK_ROOT/tenferro-latency/$BENCHMARK_TARGET_PROFILE/$TIMESTAMP}")"
 if [[ $# -gt 0 ]]; then
     THREAD_COUNTS=("$@")
 else

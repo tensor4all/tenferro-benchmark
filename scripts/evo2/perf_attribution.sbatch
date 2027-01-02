@@ -41,7 +41,10 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO="${EVO2_REPO_DIR:-${SLURM_SUBMIT_DIR:-$(cd "$SCRIPT_DIR/../.." && pwd)}}"
-ROOT="${EVO2_PERF_ROOT:-$HOME/work/p147-3148}"
+WORK_ROOT="${BENCH_WORK_ROOT:-$HOME/work}"
+WORK_ROOT="${WORK_ROOT/#\~\//$HOME/}"
+WORK_ROOT="${WORK_ROOT/#\$HOME\//$HOME/}"
+ROOT="${EVO2_PERF_ROOT:-$WORK_ROOT/p147-3148}"
 CELL="${1:-}"
 if [[ "${CELL}" == "--cell" ]]; then
     CELL="${2:-}"

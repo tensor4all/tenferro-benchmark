@@ -45,9 +45,15 @@
 # table can be used with EVO2_WORKER/EVO2_REMOTE_WORKER/EVO2_JOB_PREFIX.
 #
 # Usage:
-#   scripts/evo2/submit_cells.sh [--run-dir DIR] [--cells id[,id...]] [--list]
+#   scripts/evo2/submit_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
+#                                [--run-dir DIR] [--cells id[,id...]] [--list]
 #                                [--dry-run] [--force]
 #
+#   --host NAME     bench host short name from campaign_toolkit/hosts.yaml
+#                   (default: evo2 when remote; weekly job name stays evo2)
+#   --ssh-route R   override the SSH route (takes precedence over --host and
+#                   EVO2_SSH)
+#   --local         run sbatch locally without SSH
 #   --run-dir DIR   run directory (default: $EVO2_RUN_ROOT/<UTC timestamp>,
 #                   EVO2_RUN_ROOT defaults to $HOME/evo2-runs)
 #   --cells LIST    submit only these cells, in the given order (default: all)
@@ -58,6 +64,7 @@
 #   --dry-run       print the sbatch command of each cell without submitting
 #
 # Environment:
+#   BENCH_HOST               default for --host (short name in hosts.yaml)
 #   EVO2_REPO_DIR            repo checkout to submit from (default: this clone)
 #   EVO2_WORKER              local worker whose --list-cells defines the table
 #                            (default: <this dir>/run.sbatch)
@@ -90,6 +97,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=scripts/evo2/host_env.sh
+source "$SCRIPT_DIR/host_env.sh"
 REPO_DIR="${EVO2_REPO_DIR:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
 WORKER="${EVO2_WORKER:-$SCRIPT_DIR/run.sbatch}"
 REMOTE_WORKER="${EVO2_REMOTE_WORKER:-$WORKER}"
@@ -122,22 +131,22 @@ unset value value_name
 
 SSH_CMD=()
 SBATCH_CMD=("${RAW_SBATCH_CMD[@]}")
-if [[ -n "${EVO2_SSH:-}" ]]; then
-    SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
-    if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
-        read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
-        SSH_CMD+=("${extra_ssh_opts[@]}")
-        unset extra_ssh_opts
-    fi
-    SSH_CMD+=("$EVO2_SSH")
-    SBATCH_CMD=("${SSH_CMD[@]}" "${RAW_SBATCH_CMD[@]}")
-fi
+RESOLVED_HOST_NAME=""
+RESOLVED_SSH_ROUTE=""
+RESOLVED_EXPECTED_HOSTNAME=""
+RESOLVED_WORK_ROOT=""
+RESOLVED_WORK_ROOT_EXPANDED=""
 
 usage() {
     cat <<'EOF'
-usage: scripts/evo2/submit_cells.sh [--run-dir DIR] [--cells id[,id...]]
+usage: scripts/evo2/submit_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
+                                     [--run-dir DIR] [--cells id[,id...]]
                                      [--list] [--dry-run] [--force]
 
+  --host NAME     bench host short name from campaign_toolkit/hosts.yaml
+                  (default: evo2; weekly job prefix stays tenferro-evo2-)
+  --ssh-route R   override the SSH route (overrides --host and EVO2_SSH)
+  --local         submit locally without SSH
   --run-dir DIR   run directory (default: $EVO2_RUN_ROOT/<UTC timestamp>,
                   EVO2_RUN_ROOT defaults to $HOME/evo2-runs)
   --cells LIST    submit only these cells, in the given order (default: all)
@@ -147,9 +156,9 @@ usage: scripts/evo2/submit_cells.sh [--run-dir DIR] [--cells id[,id...]]
                   (including first-cell cold-build relocation) and suites
   --dry-run       print the sbatch command of each cell without submitting
 
-Environment: EVO2_REPO_DIR, EVO2_REMOTE_RUN_DIR, EVO2_RUN_ROOT, EVO2_CELLS,
-EVO2_SSH, EVO2_SSH_CONNECT_TIMEOUT, EVO2_SSH_OPTS, EVO2_CPUS_PER_TASK,
-EVO2_MEM, EVO2_PERF_MAX_MINUTES, EVO2_TIME_MARGIN_MINUTES,
+Environment: BENCH_HOST, EVO2_REPO_DIR, EVO2_REMOTE_RUN_DIR, EVO2_RUN_ROOT,
+EVO2_CELLS, EVO2_SSH, EVO2_SSH_CONNECT_TIMEOUT, EVO2_SSH_OPTS,
+EVO2_CPUS_PER_TASK, EVO2_MEM, EVO2_PERF_MAX_MINUTES, EVO2_TIME_MARGIN_MINUTES,
 EVO2_BUILD_ALLOWANCE_MINUTES, BENCHMARK_RAW_ONLY (see the file header).
 EOF
 }
@@ -239,10 +248,16 @@ record_manifest_row() {   # <cell> <manifest line>  (manifest from the caller)
 
 main() {
     local run_dir="" cell_list="" list_only=0 dry_run=0 force=0
+    local host_arg="${BENCH_HOST:-}" ssh_route_arg="" local_mode=0
     local -a selected=()
 
     while (( $# > 0 )); do
         case "$1" in
+            --host) [[ $# -ge 2 && -n "$2" ]] || die "--host needs a host name"; host_arg="$2"; shift 2 ;;
+            --host=*) host_arg="${1#*=}"; shift ;;
+            --ssh-route) [[ $# -ge 2 && -n "$2" ]] || die "--ssh-route needs an SSH route"; ssh_route_arg="$2"; shift 2 ;;
+            --ssh-route=*) ssh_route_arg="${1#*=}"; shift ;;
+            --local) local_mode=1; shift ;;
             --run-dir) [[ $# -ge 2 && -n "$2" ]] || die "--run-dir needs a directory"; run_dir="$2"; shift 2 ;;
             --run-dir=*) run_dir="${1#*=}"; shift ;;
             --cells) [[ $# -ge 2 && -n "$2" ]] || die "--cells needs a list"; cell_list="$2"; shift 2 ;;
@@ -256,6 +271,29 @@ main() {
     done
     if (( force == 1 )) && [[ -z "$cell_list" ]]; then
         die "--force needs --cells <id[,id...]>; it never re-submits the whole table"
+    fi
+
+    SSH_CMD=()
+    SBATCH_CMD=("${RAW_SBATCH_CMD[@]}")
+    RESOLVED_HOST_NAME=""
+    RESOLVED_SSH_ROUTE=""
+    RESOLVED_EXPECTED_HOSTNAME=""
+    RESOLVED_WORK_ROOT=""
+    RESOLVED_WORK_ROOT_EXPANDED=""
+    if (( local_mode == 0 )) && [[ -n "$host_arg" || -n "$ssh_route_arg" || -n "${EVO2_SSH:-}" ]]; then
+        local effective_route="$ssh_route_arg"
+        if [[ -z "$effective_route" && -z "$host_arg" ]]; then
+            effective_route="${EVO2_SSH:-}"
+        fi
+        evo2_resolve_host "$host_arg" "$effective_route" || return $?
+        SSH_CMD=(ssh -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+        if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
+            read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
+            SSH_CMD+=("${extra_ssh_opts[@]}")
+            unset extra_ssh_opts
+        fi
+        SSH_CMD+=("$RESOLVED_SSH_ROUTE")
+        SBATCH_CMD=("${SSH_CMD[@]}" "${RAW_SBATCH_CMD[@]}")
     fi
 
     [[ -n "$REPO_DIR" ]] || die "empty EVO2_REPO_DIR"
@@ -328,14 +366,22 @@ main() {
         if (( ${#SSH_CMD[@]} > 0 )); then
             local preflight_out
             if ! preflight_out="$("${SSH_CMD[@]}" command -v "${RAW_SBATCH_CMD[0]}" 2>&1)"; then
-                die "remote pre-flight failed on $EVO2_SSH (${RAW_SBATCH_CMD[0]} not available or ssh failed): $preflight_out"
+                die "remote pre-flight failed on $RESOLVED_SSH_ROUTE (${RAW_SBATCH_CMD[0]} not available or ssh failed): $preflight_out"
+            fi
+            if [[ -n "$RESOLVED_HOST_NAME" ]]; then
+                local observed_hostname
+                if ! observed_hostname="$("${SSH_CMD[@]}" hostname 2>&1)"; then
+                    die "remote pre-flight failed on $RESOLVED_SSH_ROUTE (could not read hostname): $observed_hostname"
+                fi
+                evo2_check_remote_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+                    || die "remote hostname check failed on $RESOLVED_SSH_ROUTE (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
             fi
         fi
         mkdir -p "$run_dir/logs" "$run_dir/cells" || die "cannot create $run_dir"
         if (( ${#SSH_CMD[@]} > 0 )); then
             local mkdir_out
             if ! mkdir_out="$("${SSH_CMD[@]}" mkdir -p "$remote_run_dir/logs" "$remote_run_dir/cells" 2>&1)"; then
-                die "cannot create remote run dir $remote_run_dir on $EVO2_SSH: $mkdir_out"
+                die "cannot create remote run dir $remote_run_dir on $RESOLVED_SSH_ROUTE: $mkdir_out"
             fi
         fi
         # Snapshot the whole table (not just the selected cells): a re-run of the
@@ -391,8 +437,13 @@ main() {
             rm -f "$run_dir/cells/$cell.runs"
             if (( ${#SSH_CMD[@]} > 0 )); then
                 "${SSH_CMD[@]}" rm -f "$remote_run_dir/cells/$cell.runs" >/dev/null 2>&1 \
-                    || die "cannot remove stale remote run list $remote_run_dir/cells/$cell.runs on $EVO2_SSH"
+                    || die "cannot remove stale remote run list $remote_run_dir/cells/$cell.runs on $RESOLVED_SSH_ROUTE"
             fi
+        fi
+
+        local export_spec="ALL,BENCHMARK_RAW_ONLY=$RAW_ONLY,EVO2_RUN_DIR=$remote_run_dir,EVO2_REPO_DIR=$REPO_DIR"
+        if [[ -n "$RESOLVED_WORK_ROOT" && "$RESOLVED_WORK_ROOT" != '$HOME/work' ]]; then
+            export_spec+=",BENCH_WORK_ROOT=$RESOLVED_WORK_ROOT"
         fi
 
         argv=("${SBATCH_CMD[@]}" --parsable
@@ -406,7 +457,7 @@ main() {
             --job-name="$JOB_PREFIX$cell"
             --chdir="$REPO_DIR"
             --output="$remote_run_dir/logs/$cell.%j.log"
-            --export="ALL,BENCHMARK_RAW_ONLY=$RAW_ONLY,EVO2_RUN_DIR=$remote_run_dir,EVO2_REPO_DIR=$REPO_DIR"
+            --export="$export_spec"
             "$REMOTE_WORKER" --cell "$cell")
 
         if [[ "$dry_run" == "1" ]]; then

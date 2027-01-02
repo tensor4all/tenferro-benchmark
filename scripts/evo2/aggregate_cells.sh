@@ -23,9 +23,13 @@
 # given. It never submits or measures anything.
 #
 # Usage:
-#   scripts/evo2/aggregate_cells.sh RUN_DIR [--allow-partial]
+#   scripts/evo2/aggregate_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
+#                                   RUN_DIR [--allow-partial]
 #
 # Environment:
+#   BENCH_HOST               default for --host (short name in hosts.yaml)
+#   BENCH_WORK_ROOT          override the host table's work root for latency
+#                            run discovery and import
 #   EVO2_REPO_DIR            local checkout root to render into (default: this clone)
 #   EVO2_SSH                 ssh target of the cluster (e.g. evo2); when set,
 #                            run lists and raw run directories are fetched over
@@ -39,6 +43,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=scripts/evo2/host_env.sh
+source "$SCRIPT_DIR/host_env.sh"
 REPO_DIR="${EVO2_REPO_DIR:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
 REMOTE_RUN_DIR_ENV="${EVO2_REMOTE_RUN_DIR:-}"
 SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
@@ -46,22 +52,22 @@ SSH_CONNECT_TIMEOUT="${EVO2_SSH_CONNECT_TIMEOUT:-10}"
     || { echo "ERROR: EVO2_SSH_CONNECT_TIMEOUT must be a positive whole number ('$SSH_CONNECT_TIMEOUT')" >&2; exit 2; }
 
 SSH_CMD=()
-if [[ -n "${EVO2_SSH:-}" ]]; then
-    SSH_CMD=(ssh -n -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
-    if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
-        read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
-        SSH_CMD+=("${extra_ssh_opts[@]}")
-        unset extra_ssh_opts
-    fi
-    SSH_CMD+=("$EVO2_SSH")
-fi
+RESOLVED_HOST_NAME=""
+RESOLVED_SSH_ROUTE=""
+RESOLVED_EXPECTED_HOSTNAME=""
+RESOLVED_WORK_ROOT=""
+RESOLVED_WORK_ROOT_EXPANDED=""
 
 usage() {
     cat <<'EOF'
-usage: scripts/evo2/aggregate_cells.sh RUN_DIR [--allow-partial]
+usage: scripts/evo2/aggregate_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
+                                       RUN_DIR [--allow-partial]
 
-  RUN_DIR          run dir written by submit_cells.sh (manifest.tsv + cells/*.runs)
-  --allow-partial  publish the cells that recorded runs even when others did not
+  --host NAME        bench host short name from campaign_toolkit/hosts.yaml
+  --ssh-route ROUTE  override SSH route (overrides --host and EVO2_SSH)
+  --local            read runs locally without SSH
+  RUN_DIR            run dir written by submit_cells.sh (manifest.tsv + cells/*.runs)
+  --allow-partial    publish the cells that recorded runs even when others did not
 EOF
 }
 
@@ -108,7 +114,7 @@ fetch_remote_run_dir() {   # <remote_run> <local_run>
     stage="$(mktemp -d "$parent/.fetch-stage.XXXXXX")"
     if ! "${SSH_CMD[@]}" tar -C "$remote_run" -cf - . </dev/null | tar -C "$stage" -xf -; then
         rm -rf "$stage"
-        die "failed to fetch remote run directory '$remote_run' from $EVO2_SSH"
+        die "failed to fetch remote run directory '$remote_run' from $RESOLVED_SSH_ROUTE"
     fi
     if [[ -e "$local_run" || -L "$local_run" ]]; then
         # A retry of a partial aggregation may already have installed this
@@ -131,8 +137,14 @@ fetch_remote_run_dir() {   # <remote_run> <local_run>
 
 main() {
     local run_dir="" allow_partial=0
+    local host_arg="${BENCH_HOST:-}" ssh_route_arg="" local_mode=0
     while (( $# > 0 )); do
         case "$1" in
+            --host) [[ $# -ge 2 && -n "$2" ]] || die "--host needs a host name"; host_arg="$2"; shift 2 ;;
+            --host=*) host_arg="${1#*=}"; shift ;;
+            --ssh-route) [[ $# -ge 2 && -n "$2" ]] || die "--ssh-route needs an SSH route"; ssh_route_arg="$2"; shift 2 ;;
+            --ssh-route=*) ssh_route_arg="${1#*=}"; shift ;;
+            --local) local_mode=1; shift ;;
             --allow-partial) allow_partial=1; shift ;;
             -h|--help) usage; return 0 ;;
             -*) die "unknown argument '$1' (try --help)" ;;
@@ -141,21 +153,54 @@ main() {
     done
     [[ -n "$run_dir" ]] || die "give the run dir submit_cells.sh printed"
     [[ -d "$REPO_DIR" ]] || die "EVO2_REPO_DIR=$REPO_DIR is not a directory"
-    local repo_real home_real
+
+    SSH_CMD=()
+    RESOLVED_HOST_NAME=""
+    RESOLVED_SSH_ROUTE=""
+    RESOLVED_EXPECTED_HOSTNAME=""
+    RESOLVED_WORK_ROOT=""
+    RESOLVED_WORK_ROOT_EXPANDED=""
+    local effective_route="$ssh_route_arg"
+    if (( local_mode == 0 )) && [[ -z "$effective_route" && -z "$host_arg" && -n "${EVO2_SSH:-}" ]]; then
+        effective_route="${EVO2_SSH:-}"
+    fi
+    evo2_resolve_host "$host_arg" "$effective_route" || return $?
+    if (( local_mode == 0 )) && [[ -n "$host_arg" || -n "$ssh_route_arg" || -n "${EVO2_SSH:-}" ]]; then
+        SSH_CMD=(ssh -n -o BatchMode=yes -o "ConnectTimeout=$SSH_CONNECT_TIMEOUT")
+        if [[ -n "${EVO2_SSH_OPTS:-}" ]]; then
+            read -r -a extra_ssh_opts <<< "$EVO2_SSH_OPTS"
+            SSH_CMD+=("${extra_ssh_opts[@]}")
+            unset extra_ssh_opts
+        fi
+        SSH_CMD+=("$RESOLVED_SSH_ROUTE")
+    fi
+
+    local repo_real work_root_expanded work_root_real
     repo_real="$(cd "$REPO_DIR" && pwd -P)"
-    home_real="$(realpath -m -- "$HOME")"
+    work_root_expanded="${BENCH_WORK_ROOT:-$RESOLVED_WORK_ROOT_EXPANDED}"
+    work_root_expanded="${work_root_expanded/#\~\//$HOME/}"
+    work_root_expanded="${work_root_expanded/#\$HOME\//$HOME/}"
+    work_root_real="$(realpath -m -- "$work_root_expanded")"
 
     local remote_run_dir="${REMOTE_RUN_DIR_ENV:-$run_dir}"
     local manifest_content=""
     local manifest="$run_dir/manifest.tsv"
     if (( ${#SSH_CMD[@]} > 0 )); then
         command -v ssh >/dev/null 2>&1 || die "ssh is not on PATH"
+        if [[ -n "$RESOLVED_HOST_NAME" ]]; then
+            local observed_hostname
+            if ! observed_hostname="$("${SSH_CMD[@]}" hostname </dev/null 2>&1)"; then
+                die "remote pre-flight failed on $RESOLVED_SSH_ROUTE (could not read hostname): $observed_hostname"
+            fi
+            evo2_check_remote_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+                || die "remote hostname check failed on $RESOLVED_SSH_ROUTE (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')"
+        fi
         if [[ -r "$manifest" ]]; then
             manifest_content="$(cat "$manifest")"
         else
             local remote_manifest="$remote_run_dir/manifest.tsv"
             if ! manifest_content="$("${SSH_CMD[@]}" cat "$remote_manifest" </dev/null 2>&1)"; then
-                die "$manifest is not readable locally and remote $remote_manifest could not be read on $EVO2_SSH: $manifest_content"
+                die "$manifest is not readable locally and remote $remote_manifest could not be read on $RESOLVED_SSH_ROUTE: $manifest_content"
             fi
         fi
     else
@@ -174,7 +219,7 @@ main() {
             rc=0
             runs_text="$(read_remote_runs_file "$runs_file")" || rc=$?
             if (( rc == 2 )); then
-                die "failed reading remote run list $runs_file on $EVO2_SSH"
+                die "failed reading remote run list $runs_file on $RESOLVED_SSH_ROUTE"
             elif (( rc != 0 )); then
                 missing+=("$cell")
                 continue
@@ -185,7 +230,7 @@ main() {
                 rel="$(relative_result_path "$run")"
                 local_run="$repo_real/$rel"
                 if [[ "$cell" == latency ]]; then
-                    local_run="$HOME/work/tenferro-latency-import/$rel"
+                    local_run="$work_root_expanded/tenferro-latency-import/$rel"
                 fi
                 fetch_remote_run_dir "$run" "$local_run"
                 run_dirs+=("$local_run")
@@ -208,11 +253,11 @@ main() {
                     die "recorded run directory '$run' does not exist locally (shared checkout path required without EVO2_SSH; set EVO2_SSH to fetch from the cluster)"
                 fi
                 resolved="$(cd "$candidate" && pwd -P)"
-                if [[ "$cell" == latency && "$resolved" == "$home_real/work/workers/"* ]]; then
+                if [[ "$cell" == latency && "$resolved" == "$work_root_real/workers/"* ]]; then
                     die "recorded latency run directory '$run' is inside a worker slot; record under ~/work/<campaign>/ instead"
                 fi
                 if [[ "$cell" == latency \
-                    && "$resolved" == "$home_real/work/"*/data/results/*/cpu/latency/* \
+                    && "$resolved" == "$work_root_real/"*/data/results/*/cpu/latency/* \
                     && "$resolved" != "$repo_real" \
                     && "$resolved" != "$repo_real/"* ]]; then
                     run_dirs+=("$resolved")
