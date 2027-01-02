@@ -123,6 +123,17 @@ def arms_add(pr):
     ]
 
 
+def pin_for_threads(base_pin, threads):
+    if not base_pin:
+        return ""
+    if base_pin == "0-15":
+        if threads == 4:
+            return "0-3"
+        if threads == 8:
+            return "0-7"
+    return base_pin
+
+
 def orders_for(rounds):
     if rounds == 4:
         return ["fwd", "rev", "rev", "fwd"]
@@ -155,7 +166,7 @@ class Runner:
         b = self.builds[build_label]
         env = base_env()
         env.update(env_over)
-        pin = self.args.pin
+        pin = pin_for_threads(self.args.pin, threads)
         cmd = [
             b["bin"],
             "--build-label", build_label,
@@ -185,7 +196,7 @@ class Runner:
             seq = arms if order == "fwd" else list(reversed(arms))
             # One 3 s idle gate before each round (the arm sweep of one round is
             # a single launch block; the node is exclusive).
-            self.gate(self.args.pin, f"{suite}-{pr}-r{r}")
+            self.gate(self.args.pin, f"{suite}-{pr}-t{threads}-r{r}")
             for arm_name, build_label, output_mode, env_over in seq:
                 self.invoke(pr, arm_name, build_label, output_mode, env_over,
                             suite, op, shapes, threads, r, order,
@@ -194,7 +205,11 @@ class Runner:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cell", choices=["hero", "controls", "sweep", "serial"], required=True)
+    ap.add_argument(
+        "--cell",
+        choices=["hero", "controls", "sweep", "serial", "sweep_4t8t", "k65_4t8t", "add_4t8t"],
+        required=True,
+    )
     ap.add_argument("--job", required=True)
     ap.add_argument("--work-dir", required=True)
     ap.add_argument("--out-dir", required=True)
@@ -244,6 +259,24 @@ def main():
     elif cell == "serial":
         for pr in ("main", "or"):
             runner.run_set(pr, "serial_1t", "dot", arms3(pr), serial_shape, 1, serial_rounds)
+    elif cell == "sweep_4t8t":
+        threads_list = (4,) if args.rehearse else (4, 8)
+        rounds = 1 if args.rehearse else 5
+        for th in threads_list:
+            for pr in ("main", "or"):
+                runner.run_set(pr, "dot_sweep", "dot", arms3(pr), SWEEP_SHAPES, th, rounds)
+    elif cell == "k65_4t8t":
+        threads_list = (4,) if args.rehearse else (4, 8)
+        rounds = 1 if args.rehearse else 5
+        for th in threads_list:
+            for pr in ("main", "or"):
+                runner.run_set(pr, "k64_vs_k65", "dot", arms3(pr), "500x65x250000", th, rounds)
+    elif cell == "add_4t8t":
+        threads_list = (4,) if args.rehearse else (4, 8)
+        rounds = 1 if args.rehearse else 5
+        for th in threads_list:
+            for pr in ("main", "or"):
+                runner.run_set(pr, "add_control", "add", arms_add(pr), HERO_SHAPE, th, rounds)
 
     print(f"[{ts()}] cell {cell} done job={args.job}", flush=True)
 

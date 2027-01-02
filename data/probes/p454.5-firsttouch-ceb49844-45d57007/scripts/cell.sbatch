@@ -10,7 +10,7 @@
 #SBATCH --job-name=A-p454.5-cell
 #SBATCH --output=logs/cell.%j.log
 cd "$SLURM_SUBMIT_DIR"
-# One cell of p454.5: usage: sbatch scripts/cell.sbatch <hero|controls|sweep|serial>
+# One cell of p454.5: usage: sbatch scripts/cell.sbatch <hero|controls|sweep|serial|sweep_4t8t|k65_4t8t|add_4t8t>
 #   rehearsal on the worker host: REHEARSE=1 bash scripts/cell.sbatch hero
 set -euo pipefail
 
@@ -57,6 +57,12 @@ mkdir -p "$OUT_ROOT" "$D/logs"
 
 trap 'rc=$?; echo "job=${SLURM_JOB_ID:-rehearsal} kind=cell-$CELL rc=$rc" >>"$D/events.log"; sync -f "$D/events.log" 2>/dev/null || true' EXIT
 
+case "$CELL" in
+    serial) THREADS_LABEL="1" ;;
+    *_4t8t) THREADS_LABEL="4,8" ;;
+    *) THREADS_LABEL="16" ;;
+esac
+
 {
     echo "cell=$CELL"
     echo "job=$JOB_LABEL"
@@ -67,7 +73,7 @@ trap 'rc=$?; echo "job=${SLURM_JOB_ID:-rehearsal} kind=cell-$CELL rc=$rc" >>"$D/
     echo "nproc_all=$(nproc --all)"
     echo "cpus_allowed_list=$ALLOC_CPUS"
     echo "pin=$PIN"
-    echo "threads_cell=$([[ "$CELL" == serial ]] && echo 1 || echo 16)"
+    echo "threads_cell=$THREADS_LABEL"
     echo "rehearse=$REHEARSE"
     echo "rustc=$(rustc -V | tr '\n' ';')"
     echo "cargo=$(cargo --version)"
