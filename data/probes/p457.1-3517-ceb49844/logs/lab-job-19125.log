@@ -1,0 +1,412 @@
+job 19125 on keyaki, 2027-01-02T15:06:44+09:00, CPUs 0-59
+boost 0, governor performance, huge pages always [madvise] never, load 1.27 2.99 2.26
+[2027-01-02T06:06:44Z] Building v0191...
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling autocfg v1.5.2
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling bitflags v2.13.4
+   Compiling libm v0.2.16
+   Compiling version_check v0.9.5
+   Compiling num-traits v0.2.19
+   Compiling paste v1.0.15
+   Compiling either v1.19.0
+   Compiling raw-cpuid v11.6.0
+   Compiling pulp v0.22.3
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling cfg-if v1.0.5
+   Compiling reborrow v0.5.5
+   Compiling thiserror v1.0.69
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling libc v0.2.192
+   Compiling tinyvec v1.13.3
+   Compiling dyn-stack-macros v0.1.3
+   Compiling syn v1.0.109
+   Compiling dyn-stack v0.13.2
+   Compiling seq-macro v0.3.6
+   Compiling num-complex v0.4.6
+   Compiling once_cell v1.21.4
+   Compiling nano-gemm-core v0.2.1
+   Compiling thiserror v2.0.31
+   Compiling crossbeam-channel v0.5.17
+   Compiling strided-traits v0.19.7
+   Compiling crossbeam-queue v0.3.14
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling defer v0.2.1
+   Compiling atomic-wait v1.1.0
+   Compiling cbrng v0.19.1
+   Compiling num_cpus v1.17.0
+   Compiling equator-macro v0.6.0
+   Compiling tenferro-core-ops v0.19.1
+   Compiling generativity v1.2.1
+   Compiling crossbeam v0.8.5
+   Compiling hostbuf v0.1.1
+   Compiling equator v0.6.0
+   Compiling fearless_simd v1.4.0
+   Compiling rayon v1.12.0
+   Compiling foldhash v0.2.0
+   Compiling t4a-cost v0.1.1
+   Compiling tcontract-kernel v0.18.2
+   Compiling elem-simd-math v0.1.3
+   Compiling hashbrown v0.17.2
+   Compiling computegraph v0.1.0
+   Compiling t4a-desc v0.1.1
+   Compiling lru v0.18.5
+   Compiling syn v2.0.119
+   Compiling syn v3.0.15
+   Compiling t4a-gemm-common v0.21.0
+   Compiling qd v0.8.0
+   Compiling colmat-traits v0.26.0
+   Compiling interpol v0.2.1
+   Compiling thiserror-impl v1.0.69
+   Compiling equator-macro v0.4.2
+   Compiling equator-macro v0.2.1
+   Compiling tenferro-internal-extension-macros v0.19.1
+   Compiling thiserror-impl v2.0.31
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling equator v0.4.2
+   Compiling equator v0.2.2
+   Compiling t4a-private-gemm-x86 v0.1.35
+   Compiling t4a-gemm v0.21.0
+   Compiling spindle v0.2.6
+   Compiling nano-gemm v0.2.2
+   Compiling strided-view v0.19.7
+   Compiling threadteam v0.7.6
+   Compiling strided-perm v0.19.7
+   Compiling strided-basic v0.19.7
+   Compiling strided-fused v0.19.7
+   Compiling tenferro-tensor-core v0.19.1
+   Compiling strided-kernel v0.19.7
+   Compiling tenferro-tensor v0.19.1
+   Compiling colmat v0.37.1
+   Compiling tenferro-internal-ops v0.19.1
+   Compiling tenferro-cpu-basic v0.19.1
+   Compiling tenferro-runtime v0.19.1
+   Compiling tenferro-internal-cpu-kernels v0.19.1
+   Compiling tcontract-exec v0.18.1
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1
+   Compiling probe_3517 v0.1.0 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/build_v0191)
+    Finished `release` profile [optimized] target(s) in 14.09s
+[2027-01-02T06:06:58Z] Built v0191 in 14.1s (bin=77cca412b815, lock=5020b62fe392)
+[2027-01-02T06:06:58Z] Building main_125a5d6a...
+   Compiling cbrng v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/cbrng)
+   Compiling tenferro-tensor-core v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-tensor-core)
+   Compiling tenferro-internal-extension-macros v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-internal-extension-macros)
+   Compiling colmat v0.37.2
+   Compiling tcontract-exec v0.18.1
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-core-ops v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-core-ops)
+   Compiling tenferro-tensor v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-tensor)
+   Compiling tenferro-cpu-basic v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-ops v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-internal-ops)
+   Compiling tenferro-runtime v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-runtime)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-cpu v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-cpu)
+   Compiling probe_3517 v0.1.0 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/build_main_125a5d6a)
+    Finished `release` profile [optimized] target(s) in 1m 01s
+[2027-01-02T06:07:59Z] Built main_125a5d6a in 61.1s (bin=2e1aba92272c, lock=adb74b2c4f3c)
+[2027-01-02T06:07:59Z] Building pr3529_ceb49844...
+   Compiling cbrng v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/cbrng)
+   Compiling tenferro-tensor-core v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-tensor-core)
+   Compiling tenferro-internal-extension-macros v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-internal-extension-macros)
+   Compiling tenferro-core-ops v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-core-ops)
+   Compiling tenferro-tensor v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-tensor)
+   Compiling tenferro-internal-ops v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-internal-ops)
+   Compiling tenferro-cpu-basic v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-cpu-basic)
+   Compiling tenferro-runtime v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-runtime)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-cpu v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-cpu)
+   Compiling probe_3517 v0.1.0 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/build_pr3529_ceb49844)
+    Finished `release` profile [optimized] target(s) in 55.50s
+[2027-01-02T06:08:55Z] Built pr3529_ceb49844 in 55.5s (bin=4c9616142035, lock=3df3c603e5c1)
+[2027-01-02T06:08:55Z] Building main_gemm71...
+   Compiling t4a-private-gemm-x86 v0.1.35 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/t4a-private-gemm-x86-71)
+   Compiling colmat v0.37.2
+   Compiling tcontract-exec v0.18.1
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-main/crates/tenferro-cpu)
+   Compiling probe_3517 v0.1.0 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/build_main_gemm71)
+    Finished `release` profile [optimized] target(s) in 2m 11s
+[2027-01-02T06:11:06Z] Built main_gemm71 in 131.1s (bin=8becd0a05b22, lock=15213c86623b)
+[2027-01-02T06:11:06Z] Building pr3529_gemm71...
+   Compiling tenferro-cpu v0.19.1 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/src/tenferro-rs-pr3529/crates/tenferro-cpu)
+   Compiling probe_3517 v0.1.0 (<work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/build_pr3529_gemm71)
+    Finished `release` profile [optimized] target(s) in 42.42s
+[2027-01-02T06:11:48Z] Built pr3529_gemm71 in 42.5s (bin=bba24f85a5e0, lock=770366540688)
+[2027-01-02T06:11:48Z] RUN build=v0191 shape=500x2000x250000 threads=60 repeats=5
+[2027-01-02T06:12:36Z] DONE build=v0191 shape=500x2000x250000 threads=60 in 47.6s
+[2027-01-02T06:12:36Z] RUN build=main_125a5d6a shape=500x2000x250000 threads=60 repeats=5
+[2027-01-02T06:13:24Z] DONE build=main_125a5d6a shape=500x2000x250000 threads=60 in 48.2s
+[2027-01-02T06:13:24Z] RUN build=pr3529_ceb49844 shape=500x2000x250000 threads=60 repeats=5
+[2027-01-02T06:13:49Z] DONE build=pr3529_ceb49844 shape=500x2000x250000 threads=60 in 24.8s
+[2027-01-02T06:13:49Z] RUN build=main_gemm71 shape=500x2000x250000 threads=60 repeats=5
+[2027-01-02T06:14:10Z] DONE build=main_gemm71 shape=500x2000x250000 threads=60 in 21.0s
+[2027-01-02T06:14:10Z] RUN build=pr3529_gemm71 shape=500x2000x250000 threads=60 repeats=5
+[2027-01-02T06:14:31Z] DONE build=pr3529_gemm71 shape=500x2000x250000 threads=60 in 21.0s
+[2027-01-02T06:14:31Z] RUN build=v0191 shape=500x2000x250000 threads=32 repeats=5
+[2027-01-02T06:15:18Z] DONE build=v0191 shape=500x2000x250000 threads=32 in 46.8s
+[2027-01-02T06:15:18Z] RUN build=main_125a5d6a shape=500x2000x250000 threads=32 repeats=5
+[2027-01-02T06:16:04Z] DONE build=main_125a5d6a shape=500x2000x250000 threads=32 in 46.8s
+[2027-01-02T06:16:04Z] RUN build=pr3529_ceb49844 shape=500x2000x250000 threads=32 repeats=5
+[2027-01-02T06:16:34Z] DONE build=pr3529_ceb49844 shape=500x2000x250000 threads=32 in 30.0s
+[2027-01-02T06:16:34Z] RUN build=main_gemm71 shape=500x2000x250000 threads=32 repeats=5
+[2027-01-02T06:17:00Z] DONE build=main_gemm71 shape=500x2000x250000 threads=32 in 25.9s
+[2027-01-02T06:17:00Z] RUN build=pr3529_gemm71 shape=500x2000x250000 threads=32 repeats=5
+[2027-01-02T06:17:26Z] DONE build=pr3529_gemm71 shape=500x2000x250000 threads=32 in 25.9s
+[2027-01-02T06:17:26Z] RUN build=v0191 shape=500x2000x250000 threads=16 repeats=5
+[2027-01-02T06:18:21Z] DONE build=v0191 shape=500x2000x250000 threads=16 in 54.3s
+[2027-01-02T06:18:21Z] RUN build=main_125a5d6a shape=500x2000x250000 threads=16 repeats=5
+[2027-01-02T06:19:15Z] DONE build=main_125a5d6a shape=500x2000x250000 threads=16 in 54.3s
+[2027-01-02T06:19:15Z] RUN build=pr3529_ceb49844 shape=500x2000x250000 threads=16 repeats=5
+[2027-01-02T06:19:57Z] DONE build=pr3529_ceb49844 shape=500x2000x250000 threads=16 in 42.6s
+[2027-01-02T06:19:57Z] RUN build=main_gemm71 shape=500x2000x250000 threads=16 repeats=5
+[2027-01-02T06:20:35Z] DONE build=main_gemm71 shape=500x2000x250000 threads=16 in 37.2s
+[2027-01-02T06:20:35Z] RUN build=pr3529_gemm71 shape=500x2000x250000 threads=16 repeats=5
+[2027-01-02T06:21:12Z] DONE build=pr3529_gemm71 shape=500x2000x250000 threads=16 in 37.4s
+[2027-01-02T06:21:12Z] RUN build=v0191 shape=500x2000x250000 threads=8 repeats=5
+[2027-01-02T06:22:22Z] DONE build=v0191 shape=500x2000x250000 threads=8 in 69.8s
+[2027-01-02T06:22:22Z] RUN build=main_125a5d6a shape=500x2000x250000 threads=8 repeats=5
+[2027-01-02T06:23:32Z] DONE build=main_125a5d6a shape=500x2000x250000 threads=8 in 69.9s
+[2027-01-02T06:23:32Z] RUN build=pr3529_ceb49844 shape=500x2000x250000 threads=8 repeats=5
+[2027-01-02T06:24:39Z] DONE build=pr3529_ceb49844 shape=500x2000x250000 threads=8 in 67.7s
+[2027-01-02T06:24:39Z] RUN build=main_gemm71 shape=500x2000x250000 threads=8 repeats=5
+[2027-01-02T06:25:41Z] DONE build=main_gemm71 shape=500x2000x250000 threads=8 in 61.2s
+[2027-01-02T06:25:41Z] RUN build=pr3529_gemm71 shape=500x2000x250000 threads=8 repeats=5
+[2027-01-02T06:26:42Z] DONE build=pr3529_gemm71 shape=500x2000x250000 threads=8 in 61.3s
+[2027-01-02T06:26:42Z] RUN build=v0191 shape=500x2000x62500 threads=60 repeats=5
+[2027-01-02T06:26:54Z] DONE build=v0191 shape=500x2000x62500 threads=60 in 12.0s
+[2027-01-02T06:26:54Z] RUN build=main_125a5d6a shape=500x2000x62500 threads=60 repeats=5
+[2027-01-02T06:27:06Z] DONE build=main_125a5d6a shape=500x2000x62500 threads=60 in 12.0s
+[2027-01-02T06:27:06Z] RUN build=pr3529_ceb49844 shape=500x2000x62500 threads=60 repeats=5
+[2027-01-02T06:27:12Z] DONE build=pr3529_ceb49844 shape=500x2000x62500 threads=60 in 6.4s
+[2027-01-02T06:27:12Z] RUN build=main_gemm71 shape=500x2000x62500 threads=60 repeats=5
+[2027-01-02T06:27:18Z] DONE build=main_gemm71 shape=500x2000x62500 threads=60 in 5.6s
+[2027-01-02T06:27:18Z] RUN build=pr3529_gemm71 shape=500x2000x62500 threads=60 repeats=5
+[2027-01-02T06:27:23Z] DONE build=pr3529_gemm71 shape=500x2000x62500 threads=60 in 5.5s
+[2027-01-02T06:27:23Z] RUN build=v0191 shape=500x2000x62500 threads=32 repeats=5
+[2027-01-02T06:27:35Z] DONE build=v0191 shape=500x2000x62500 threads=32 in 11.9s
+[2027-01-02T06:27:35Z] RUN build=main_125a5d6a shape=500x2000x62500 threads=32 repeats=5
+[2027-01-02T06:27:47Z] DONE build=main_125a5d6a shape=500x2000x62500 threads=32 in 11.9s
+[2027-01-02T06:27:47Z] RUN build=pr3529_ceb49844 shape=500x2000x62500 threads=32 repeats=5
+[2027-01-02T06:27:55Z] DONE build=pr3529_ceb49844 shape=500x2000x62500 threads=32 in 7.9s
+[2027-01-02T06:27:55Z] RUN build=main_gemm71 shape=500x2000x62500 threads=32 repeats=5
+[2027-01-02T06:28:02Z] DONE build=main_gemm71 shape=500x2000x62500 threads=32 in 6.7s
+[2027-01-02T06:28:02Z] RUN build=pr3529_gemm71 shape=500x2000x62500 threads=32 repeats=5
+[2027-01-02T06:28:09Z] DONE build=pr3529_gemm71 shape=500x2000x62500 threads=32 in 6.7s
+[2027-01-02T06:28:09Z] RUN build=v0191 shape=500x2000x62500 threads=16 repeats=5
+[2027-01-02T06:28:23Z] DONE build=v0191 shape=500x2000x62500 threads=16 in 14.0s
+[2027-01-02T06:28:23Z] RUN build=main_125a5d6a shape=500x2000x62500 threads=16 repeats=5
+[2027-01-02T06:28:36Z] DONE build=main_125a5d6a shape=500x2000x62500 threads=16 in 13.9s
+[2027-01-02T06:28:36Z] RUN build=pr3529_ceb49844 shape=500x2000x62500 threads=16 repeats=5
+[2027-01-02T06:28:47Z] DONE build=pr3529_ceb49844 shape=500x2000x62500 threads=16 in 10.9s
+[2027-01-02T06:28:47Z] RUN build=main_gemm71 shape=500x2000x62500 threads=16 repeats=5
+[2027-01-02T06:28:57Z] DONE build=main_gemm71 shape=500x2000x62500 threads=16 in 9.6s
+[2027-01-02T06:28:57Z] RUN build=pr3529_gemm71 shape=500x2000x62500 threads=16 repeats=5
+[2027-01-02T06:29:06Z] DONE build=pr3529_gemm71 shape=500x2000x62500 threads=16 in 9.5s
+[2027-01-02T06:29:06Z] RUN build=v0191 shape=500x2000x62500 threads=8 repeats=5
+[2027-01-02T06:29:24Z] DONE build=v0191 shape=500x2000x62500 threads=8 in 17.7s
+[2027-01-02T06:29:24Z] RUN build=main_125a5d6a shape=500x2000x62500 threads=8 repeats=5
+[2027-01-02T06:29:42Z] DONE build=main_125a5d6a shape=500x2000x62500 threads=8 in 17.7s
+[2027-01-02T06:29:42Z] RUN build=pr3529_ceb49844 shape=500x2000x62500 threads=8 repeats=5
+[2027-01-02T06:29:59Z] DONE build=pr3529_ceb49844 shape=500x2000x62500 threads=8 in 17.1s
+[2027-01-02T06:29:59Z] RUN build=main_gemm71 shape=500x2000x62500 threads=8 repeats=5
+[2027-01-02T06:30:14Z] DONE build=main_gemm71 shape=500x2000x62500 threads=8 in 15.5s
+[2027-01-02T06:30:14Z] RUN build=pr3529_gemm71 shape=500x2000x62500 threads=8 repeats=5
+[2027-01-02T06:30:30Z] DONE build=pr3529_gemm71 shape=500x2000x62500 threads=8 in 15.5s
+[2027-01-02T06:30:30Z] RUN build=v0191 shape=500x2000x10741 threads=60 repeats=5
+[2027-01-02T06:30:32Z] DONE build=v0191 shape=500x2000x10741 threads=60 in 2.3s
+[2027-01-02T06:30:32Z] RUN build=main_125a5d6a shape=500x2000x10741 threads=60 repeats=5
+[2027-01-02T06:30:34Z] DONE build=main_125a5d6a shape=500x2000x10741 threads=60 in 2.3s
+[2027-01-02T06:30:34Z] RUN build=pr3529_ceb49844 shape=500x2000x10741 threads=60 repeats=5
+[2027-01-02T06:30:36Z] DONE build=pr3529_ceb49844 shape=500x2000x10741 threads=60 in 1.4s
+[2027-01-02T06:30:36Z] RUN build=main_gemm71 shape=500x2000x10741 threads=60 repeats=5
+[2027-01-02T06:30:37Z] DONE build=main_gemm71 shape=500x2000x10741 threads=60 in 1.3s
+[2027-01-02T06:30:37Z] RUN build=pr3529_gemm71 shape=500x2000x10741 threads=60 repeats=5
+[2027-01-02T06:30:38Z] DONE build=pr3529_gemm71 shape=500x2000x10741 threads=60 in 1.3s
+[2027-01-02T06:30:38Z] RUN build=v0191 shape=500x2000x10741 threads=32 repeats=5
+[2027-01-02T06:30:41Z] DONE build=v0191 shape=500x2000x10741 threads=32 in 2.2s
+[2027-01-02T06:30:41Z] RUN build=main_125a5d6a shape=500x2000x10741 threads=32 repeats=5
+[2027-01-02T06:30:43Z] DONE build=main_125a5d6a shape=500x2000x10741 threads=32 in 2.2s
+[2027-01-02T06:30:43Z] RUN build=pr3529_ceb49844 shape=500x2000x10741 threads=32 repeats=5
+[2027-01-02T06:30:44Z] DONE build=pr3529_ceb49844 shape=500x2000x10741 threads=32 in 1.5s
+[2027-01-02T06:30:44Z] RUN build=main_gemm71 shape=500x2000x10741 threads=32 repeats=5
+[2027-01-02T06:30:46Z] DONE build=main_gemm71 shape=500x2000x10741 threads=32 in 1.4s
+[2027-01-02T06:30:46Z] RUN build=pr3529_gemm71 shape=500x2000x10741 threads=32 repeats=5
+[2027-01-02T06:30:47Z] DONE build=pr3529_gemm71 shape=500x2000x10741 threads=32 in 1.4s
+[2027-01-02T06:30:47Z] RUN build=v0191 shape=500x2000x10741 threads=16 repeats=5
+[2027-01-02T06:30:50Z] DONE build=v0191 shape=500x2000x10741 threads=16 in 2.5s
+[2027-01-02T06:30:50Z] RUN build=main_125a5d6a shape=500x2000x10741 threads=16 repeats=5
+[2027-01-02T06:30:52Z] DONE build=main_125a5d6a shape=500x2000x10741 threads=16 in 2.5s
+[2027-01-02T06:30:52Z] RUN build=pr3529_ceb49844 shape=500x2000x10741 threads=16 repeats=5
+[2027-01-02T06:30:54Z] DONE build=pr3529_ceb49844 shape=500x2000x10741 threads=16 in 2.0s
+[2027-01-02T06:30:54Z] RUN build=main_gemm71 shape=500x2000x10741 threads=16 repeats=5
+[2027-01-02T06:30:56Z] DONE build=main_gemm71 shape=500x2000x10741 threads=16 in 1.8s
+[2027-01-02T06:30:56Z] RUN build=pr3529_gemm71 shape=500x2000x10741 threads=16 repeats=5
+[2027-01-02T06:30:58Z] DONE build=pr3529_gemm71 shape=500x2000x10741 threads=16 in 1.8s
+[2027-01-02T06:30:58Z] RUN build=v0191 shape=500x2000x10741 threads=8 repeats=5
+[2027-01-02T06:31:01Z] DONE build=v0191 shape=500x2000x10741 threads=8 in 3.2s
+[2027-01-02T06:31:01Z] RUN build=main_125a5d6a shape=500x2000x10741 threads=8 repeats=5
+[2027-01-02T06:31:04Z] DONE build=main_125a5d6a shape=500x2000x10741 threads=8 in 3.2s
+[2027-01-02T06:31:04Z] RUN build=pr3529_ceb49844 shape=500x2000x10741 threads=8 repeats=5
+[2027-01-02T06:31:07Z] DONE build=pr3529_ceb49844 shape=500x2000x10741 threads=8 in 3.1s
+[2027-01-02T06:31:07Z] RUN build=main_gemm71 shape=500x2000x10741 threads=8 repeats=5
+[2027-01-02T06:31:10Z] DONE build=main_gemm71 shape=500x2000x10741 threads=8 in 2.8s
+[2027-01-02T06:31:10Z] RUN build=pr3529_gemm71 shape=500x2000x10741 threads=8 repeats=5
+[2027-01-02T06:31:13Z] DONE build=pr3529_gemm71 shape=500x2000x10741 threads=8 in 2.8s
+[2027-01-02T06:31:13Z] RUN build=v0191 shape=500x2000x4096 threads=60 repeats=5
+[2027-01-02T06:31:14Z] DONE build=v0191 shape=500x2000x4096 threads=60 in 0.8s
+[2027-01-02T06:31:14Z] RUN build=main_125a5d6a shape=500x2000x4096 threads=60 repeats=5
+[2027-01-02T06:31:14Z] DONE build=main_125a5d6a shape=500x2000x4096 threads=60 in 0.7s
+[2027-01-02T06:31:14Z] RUN build=pr3529_ceb49844 shape=500x2000x4096 threads=60 repeats=5
+[2027-01-02T06:31:15Z] DONE build=pr3529_ceb49844 shape=500x2000x4096 threads=60 in 0.7s
+[2027-01-02T06:31:15Z] RUN build=main_gemm71 shape=500x2000x4096 threads=60 repeats=5
+[2027-01-02T06:31:16Z] DONE build=main_gemm71 shape=500x2000x4096 threads=60 in 0.8s
+[2027-01-02T06:31:16Z] RUN build=pr3529_gemm71 shape=500x2000x4096 threads=60 repeats=5
+[2027-01-02T06:31:17Z] DONE build=pr3529_gemm71 shape=500x2000x4096 threads=60 in 0.7s
+[2027-01-02T06:31:17Z] RUN build=v0191 shape=500x2000x4096 threads=32 repeats=5
+[2027-01-02T06:31:17Z] DONE build=v0191 shape=500x2000x4096 threads=32 in 0.8s
+[2027-01-02T06:31:17Z] RUN build=main_125a5d6a shape=500x2000x4096 threads=32 repeats=5
+[2027-01-02T06:31:18Z] DONE build=main_125a5d6a shape=500x2000x4096 threads=32 in 0.8s
+[2027-01-02T06:31:18Z] RUN build=pr3529_ceb49844 shape=500x2000x4096 threads=32 repeats=5
+[2027-01-02T06:31:19Z] DONE build=pr3529_ceb49844 shape=500x2000x4096 threads=32 in 0.7s
+[2027-01-02T06:31:19Z] RUN build=main_gemm71 shape=500x2000x4096 threads=32 repeats=5
+[2027-01-02T06:31:20Z] DONE build=main_gemm71 shape=500x2000x4096 threads=32 in 0.7s
+[2027-01-02T06:31:20Z] RUN build=pr3529_gemm71 shape=500x2000x4096 threads=32 repeats=5
+[2027-01-02T06:31:20Z] DONE build=pr3529_gemm71 shape=500x2000x4096 threads=32 in 0.7s
+[2027-01-02T06:31:20Z] RUN build=v0191 shape=500x2000x4096 threads=16 repeats=5
+[2027-01-02T06:31:21Z] DONE build=v0191 shape=500x2000x4096 threads=16 in 0.9s
+[2027-01-02T06:31:21Z] RUN build=main_125a5d6a shape=500x2000x4096 threads=16 repeats=5
+[2027-01-02T06:31:22Z] DONE build=main_125a5d6a shape=500x2000x4096 threads=16 in 0.9s
+[2027-01-02T06:31:22Z] RUN build=pr3529_ceb49844 shape=500x2000x4096 threads=16 repeats=5
+[2027-01-02T06:31:23Z] DONE build=pr3529_ceb49844 shape=500x2000x4096 threads=16 in 0.9s
+[2027-01-02T06:31:23Z] RUN build=main_gemm71 shape=500x2000x4096 threads=16 repeats=5
+[2027-01-02T06:31:24Z] DONE build=main_gemm71 shape=500x2000x4096 threads=16 in 0.8s
+[2027-01-02T06:31:24Z] RUN build=pr3529_gemm71 shape=500x2000x4096 threads=16 repeats=5
+[2027-01-02T06:31:24Z] DONE build=pr3529_gemm71 shape=500x2000x4096 threads=16 in 0.8s
+[2027-01-02T06:31:24Z] RUN build=v0191 shape=500x2000x4096 threads=8 repeats=5
+[2027-01-02T06:31:26Z] DONE build=v0191 shape=500x2000x4096 threads=8 in 1.3s
+[2027-01-02T06:31:26Z] RUN build=main_125a5d6a shape=500x2000x4096 threads=8 repeats=5
+[2027-01-02T06:31:27Z] DONE build=main_125a5d6a shape=500x2000x4096 threads=8 in 1.3s
+[2027-01-02T06:31:27Z] RUN build=pr3529_ceb49844 shape=500x2000x4096 threads=8 repeats=5
+[2027-01-02T06:31:28Z] DONE build=pr3529_ceb49844 shape=500x2000x4096 threads=8 in 1.2s
+[2027-01-02T06:31:28Z] RUN build=main_gemm71 shape=500x2000x4096 threads=8 repeats=5
+[2027-01-02T06:31:29Z] DONE build=main_gemm71 shape=500x2000x4096 threads=8 in 1.2s
+[2027-01-02T06:31:29Z] RUN build=pr3529_gemm71 shape=500x2000x4096 threads=8 repeats=5
+[2027-01-02T06:31:31Z] DONE build=pr3529_gemm71 shape=500x2000x4096 threads=8 in 1.2s
+[2027-01-02T06:31:31Z] RUN build=v0191 shape=2000x2000x2000 threads=60 repeats=5
+[2027-01-02T06:31:32Z] DONE build=v0191 shape=2000x2000x2000 threads=60 in 1.1s
+[2027-01-02T06:31:32Z] RUN build=main_125a5d6a shape=2000x2000x2000 threads=60 repeats=5
+[2027-01-02T06:31:33Z] DONE build=main_125a5d6a shape=2000x2000x2000 threads=60 in 1.1s
+[2027-01-02T06:31:33Z] RUN build=pr3529_ceb49844 shape=2000x2000x2000 threads=60 repeats=5
+[2027-01-02T06:31:34Z] DONE build=pr3529_ceb49844 shape=2000x2000x2000 threads=60 in 1.0s
+[2027-01-02T06:31:34Z] RUN build=main_gemm71 shape=2000x2000x2000 threads=60 repeats=5
+[2027-01-02T06:31:35Z] DONE build=main_gemm71 shape=2000x2000x2000 threads=60 in 1.1s
+[2027-01-02T06:31:35Z] RUN build=pr3529_gemm71 shape=2000x2000x2000 threads=60 repeats=5
+[2027-01-02T06:31:36Z] DONE build=pr3529_gemm71 shape=2000x2000x2000 threads=60 in 1.0s
+[2027-01-02T06:31:36Z] RUN build=v0191 shape=2000x2000x2000 threads=32 repeats=5
+[2027-01-02T06:31:37Z] DONE build=v0191 shape=2000x2000x2000 threads=32 in 1.4s
+[2027-01-02T06:31:37Z] RUN build=main_125a5d6a shape=2000x2000x2000 threads=32 repeats=5
+[2027-01-02T06:31:39Z] DONE build=main_125a5d6a shape=2000x2000x2000 threads=32 in 1.3s
+[2027-01-02T06:31:39Z] RUN build=pr3529_ceb49844 shape=2000x2000x2000 threads=32 repeats=5
+[2027-01-02T06:31:40Z] DONE build=pr3529_ceb49844 shape=2000x2000x2000 threads=32 in 1.3s
+[2027-01-02T06:31:40Z] RUN build=main_gemm71 shape=2000x2000x2000 threads=32 repeats=5
+[2027-01-02T06:31:41Z] DONE build=main_gemm71 shape=2000x2000x2000 threads=32 in 1.3s
+[2027-01-02T06:31:41Z] RUN build=pr3529_gemm71 shape=2000x2000x2000 threads=32 repeats=5
+[2027-01-02T06:31:43Z] DONE build=pr3529_gemm71 shape=2000x2000x2000 threads=32 in 1.3s
+[2027-01-02T06:31:43Z] RUN build=v0191 shape=2000x2000x2000 threads=16 repeats=5
+[2027-01-02T06:31:44Z] DONE build=v0191 shape=2000x2000x2000 threads=16 in 1.6s
+[2027-01-02T06:31:44Z] RUN build=main_125a5d6a shape=2000x2000x2000 threads=16 repeats=5
+[2027-01-02T06:31:46Z] DONE build=main_125a5d6a shape=2000x2000x2000 threads=16 in 1.6s
+[2027-01-02T06:31:46Z] RUN build=pr3529_ceb49844 shape=2000x2000x2000 threads=16 repeats=5
+[2027-01-02T06:31:47Z] DONE build=pr3529_ceb49844 shape=2000x2000x2000 threads=16 in 1.6s
+[2027-01-02T06:31:47Z] RUN build=main_gemm71 shape=2000x2000x2000 threads=16 repeats=5
+[2027-01-02T06:31:49Z] DONE build=main_gemm71 shape=2000x2000x2000 threads=16 in 1.6s
+[2027-01-02T06:31:49Z] RUN build=pr3529_gemm71 shape=2000x2000x2000 threads=16 repeats=5
+[2027-01-02T06:31:51Z] DONE build=pr3529_gemm71 shape=2000x2000x2000 threads=16 in 1.6s
+[2027-01-02T06:31:51Z] RUN build=v0191 shape=2000x2000x2000 threads=8 repeats=5
+[2027-01-02T06:31:53Z] DONE build=v0191 shape=2000x2000x2000 threads=8 in 2.3s
+[2027-01-02T06:31:53Z] RUN build=main_125a5d6a shape=2000x2000x2000 threads=8 repeats=5
+[2027-01-02T06:31:55Z] DONE build=main_125a5d6a shape=2000x2000x2000 threads=8 in 2.3s
+[2027-01-02T06:31:55Z] RUN build=pr3529_ceb49844 shape=2000x2000x2000 threads=8 repeats=5
+[2027-01-02T06:31:58Z] DONE build=pr3529_ceb49844 shape=2000x2000x2000 threads=8 in 2.3s
+[2027-01-02T06:31:58Z] RUN build=main_gemm71 shape=2000x2000x2000 threads=8 repeats=5
+[2027-01-02T06:32:00Z] DONE build=main_gemm71 shape=2000x2000x2000 threads=8 in 2.3s
+[2027-01-02T06:32:00Z] RUN build=pr3529_gemm71 shape=2000x2000x2000 threads=8 repeats=5
+[2027-01-02T06:32:02Z] DONE build=pr3529_gemm71 shape=2000x2000x2000 threads=8 in 2.3s
+[2027-01-02T06:32:02Z] RUN build=v0191 shape=500x65x250000 threads=60 repeats=3
+[2027-01-02T06:32:23Z] DONE build=v0191 shape=500x65x250000 threads=60 in 21.3s
+[2027-01-02T06:32:23Z] RUN build=main_125a5d6a shape=500x65x250000 threads=60 repeats=3
+[2027-01-02T06:32:44Z] DONE build=main_125a5d6a shape=500x65x250000 threads=60 in 20.9s
+[2027-01-02T06:32:44Z] RUN build=pr3529_ceb49844 shape=500x65x250000 threads=60 repeats=3
+[2027-01-02T06:32:52Z] DONE build=pr3529_ceb49844 shape=500x65x250000 threads=60 in 7.5s
+[2027-01-02T06:32:52Z] RUN build=main_gemm71 shape=500x65x250000 threads=60 repeats=3
+[2027-01-02T06:32:59Z] DONE build=main_gemm71 shape=500x65x250000 threads=60 in 7.2s
+[2027-01-02T06:32:59Z] RUN build=pr3529_gemm71 shape=500x65x250000 threads=60 repeats=3
+[2027-01-02T06:33:06Z] DONE build=pr3529_gemm71 shape=500x65x250000 threads=60 in 7.2s
+[2027-01-02T06:33:06Z] RUN build=v0191 shape=500x2000x62500 threads=1 repeats=3
+[2027-01-02T06:34:11Z] DONE build=v0191 shape=500x2000x62500 threads=1 in 65.1s
+[2027-01-02T06:34:11Z] RUN build=main_125a5d6a shape=500x2000x62500 threads=1 repeats=3
+[2027-01-02T06:35:16Z] DONE build=main_125a5d6a shape=500x2000x62500 threads=1 in 64.9s
+[2027-01-02T06:35:16Z] RUN build=pr3529_ceb49844 shape=500x2000x62500 threads=1 repeats=3
+[2027-01-02T06:36:22Z] DONE build=pr3529_ceb49844 shape=500x2000x62500 threads=1 in 65.2s
+[2027-01-02T06:36:22Z] RUN build=main_gemm71 shape=500x2000x62500 threads=1 repeats=3
+[2027-01-02T06:37:27Z] DONE build=main_gemm71 shape=500x2000x62500 threads=1 in 65.3s
+[2027-01-02T06:37:27Z] RUN build=pr3529_gemm71 shape=500x2000x62500 threads=1 repeats=3
+[2027-01-02T06:38:32Z] DONE build=pr3529_gemm71 shape=500x2000x62500 threads=1 in 65.1s
+[2027-01-02T06:38:32Z] RUN build=v0191 shape=500x2000x10741 threads=1 repeats=3
+[2027-01-02T06:38:43Z] DONE build=v0191 shape=500x2000x10741 threads=1 in 11.3s
+[2027-01-02T06:38:43Z] RUN build=main_125a5d6a shape=500x2000x10741 threads=1 repeats=3
+[2027-01-02T06:38:54Z] DONE build=main_125a5d6a shape=500x2000x10741 threads=1 in 11.3s
+[2027-01-02T06:38:54Z] RUN build=pr3529_ceb49844 shape=500x2000x10741 threads=1 repeats=3
+[2027-01-02T06:39:06Z] DONE build=pr3529_ceb49844 shape=500x2000x10741 threads=1 in 11.3s
+[2027-01-02T06:39:06Z] RUN build=main_gemm71 shape=500x2000x10741 threads=1 repeats=3
+[2027-01-02T06:39:17Z] DONE build=main_gemm71 shape=500x2000x10741 threads=1 in 11.3s
+[2027-01-02T06:39:17Z] RUN build=pr3529_gemm71 shape=500x2000x10741 threads=1 repeats=3
+[2027-01-02T06:39:28Z] DONE build=pr3529_gemm71 shape=500x2000x10741 threads=1 in 11.3s
+[2027-01-02T06:39:28Z] RUN build=v0191 shape=500x2000x4096 threads=1 repeats=3
+[2027-01-02T06:39:33Z] DONE build=v0191 shape=500x2000x4096 threads=1 in 4.3s
+[2027-01-02T06:39:33Z] RUN build=main_125a5d6a shape=500x2000x4096 threads=1 repeats=3
+[2027-01-02T06:39:37Z] DONE build=main_125a5d6a shape=500x2000x4096 threads=1 in 4.3s
+[2027-01-02T06:39:37Z] RUN build=pr3529_ceb49844 shape=500x2000x4096 threads=1 repeats=3
+[2027-01-02T06:39:41Z] DONE build=pr3529_ceb49844 shape=500x2000x4096 threads=1 in 4.3s
+[2027-01-02T06:39:41Z] RUN build=main_gemm71 shape=500x2000x4096 threads=1 repeats=3
+[2027-01-02T06:39:46Z] DONE build=main_gemm71 shape=500x2000x4096 threads=1 in 4.3s
+[2027-01-02T06:39:46Z] RUN build=pr3529_gemm71 shape=500x2000x4096 threads=1 repeats=3
+[2027-01-02T06:39:50Z] DONE build=pr3529_gemm71 shape=500x2000x4096 threads=1 in 4.3s
+[2027-01-02T06:39:50Z] RUN build=v0191 shape=2000x2000x2000 threads=1 repeats=3
+[2027-01-02T06:39:58Z] DONE build=v0191 shape=2000x2000x2000 threads=1 in 8.3s
+[2027-01-02T06:39:58Z] RUN build=main_125a5d6a shape=2000x2000x2000 threads=1 repeats=3
+[2027-01-02T06:40:07Z] DONE build=main_125a5d6a shape=2000x2000x2000 threads=1 in 8.3s
+[2027-01-02T06:40:07Z] RUN build=pr3529_ceb49844 shape=2000x2000x2000 threads=1 repeats=3
+[2027-01-02T06:40:15Z] DONE build=pr3529_ceb49844 shape=2000x2000x2000 threads=1 in 8.3s
+[2027-01-02T06:40:15Z] RUN build=main_gemm71 shape=2000x2000x2000 threads=1 repeats=3
+[2027-01-02T06:40:23Z] DONE build=main_gemm71 shape=2000x2000x2000 threads=1 in 8.3s
+[2027-01-02T06:40:23Z] RUN build=pr3529_gemm71 shape=2000x2000x2000 threads=1 repeats=3
+[2027-01-02T06:40:32Z] DONE build=pr3529_gemm71 shape=2000x2000x2000 threads=1 in 8.3s
+[2027-01-02T06:40:32Z] RUN build=v0191 shape=500x2000x250000 threads=1 repeats=2
+[2027-01-02T06:43:32Z] DONE build=v0191 shape=500x2000x250000 threads=1 in 180.5s
+[2027-01-02T06:43:32Z] RUN build=main_125a5d6a shape=500x2000x250000 threads=1 repeats=2
+[2027-01-02T06:46:33Z] DONE build=main_125a5d6a shape=500x2000x250000 threads=1 in 180.8s
+[2027-01-02T06:46:33Z] RUN build=pr3529_ceb49844 shape=500x2000x250000 threads=1 repeats=2
+[2027-01-02T06:49:34Z] DONE build=pr3529_ceb49844 shape=500x2000x250000 threads=1 in 181.2s
+[2027-01-02T06:49:34Z] RUN build=main_gemm71 shape=500x2000x250000 threads=1 repeats=2
+[2027-01-02T06:52:35Z] DONE build=main_gemm71 shape=500x2000x250000 threads=1 in 180.9s
+[2027-01-02T06:52:35Z] RUN build=pr3529_gemm71 shape=500x2000x250000 threads=1 repeats=2
+[2027-01-02T06:55:36Z] DONE build=pr3529_gemm71 shape=500x2000x250000 threads=1 in 181.1s
+[2027-01-02T06:55:36Z] FULL RUN COMPLETE: <work>/lab-jobs/p457-1-3517-full-20270102-150631-1703484/results/rows.tsv
+end 2027-01-02T15:55:36+09:00, status 0
