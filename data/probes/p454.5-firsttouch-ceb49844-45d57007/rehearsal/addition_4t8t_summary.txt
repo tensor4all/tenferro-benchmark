@@ -1,5 +1,5 @@
 p454.5 4T/8T addition rehearsal on the evo worker host (not evo2, non-authoritative)
-host=shinaoka-EVO-X1Pro nproc=8 cpus_allowed=4-11
+host=EVO-X1Pro nproc=8 cpus_allowed=4-11
 date=2027-01-02T08:23:10Z..08:25:15Z
 binaries=evo2 job 11202 (SHA-256 verified against evo2 binaries_sha256.tsv; no rebuild)
 

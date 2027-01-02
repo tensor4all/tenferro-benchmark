@@ -1,0 +1,9 @@
+job=11195 kind=build rc=101
+job=11202 kind=build rc=0
+job=11203 kind=cell-hero rc=0
+job=11204 kind=cell-controls rc=0
+job=11205 kind=cell-sweep rc=0
+job=11206 kind=cell-serial rc=0
+job=11220 kind=cell-sweep_4t8t rc=0
+job=11221 kind=cell-k65_4t8t rc=0
+job=11222 kind=cell-add_4t8t rc=0

@@ -1,0 +1,190 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+build label=main_base tree=base_main rev=c8a999c25640421fcde013d720c242c5d0d6b6fd pkg=bench_main_base start=2027-01-02T07:47:51+00:00
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling num-traits v0.2.19
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling either v1.19.0
+   Compiling syn v2.0.119
+   Compiling libm v0.2.16
+   Compiling num-complex v0.4.6
+   Compiling paste v1.0.15
+   Compiling version_check v0.9.5
+   Compiling bitflags v2.13.2
+   Compiling pulp v0.22.3
+   Compiling rayon v1.12.0
+   Compiling raw-cpuid v11.6.0
+   Compiling thiserror v1.0.69
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling cfg-if v1.0.5
+   Compiling reborrow v0.5.5
+   Compiling thiserror-impl v1.0.69
+   Compiling libc v0.2.191
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling strided-traits v0.19.6
+   Compiling tinyvec v1.13.3
+   Compiling dyn-stack-macros v0.1.3
+   Compiling dyn-stack v0.13.2
+   Compiling strided-view v0.19.6
+   Compiling once_cell v1.21.4
+   Compiling threadteam v0.7.6
+   Compiling seq-macro v0.3.6
+   Compiling syn v1.0.109
+   Compiling syn v3.0.9
+   Compiling thiserror v2.0.21
+   Compiling nano-gemm-core v0.2.1
+   Compiling strided-perm v0.19.6
+   Compiling thiserror-impl v2.0.21
+   Compiling interpol v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling t4a-gemm-common v0.21.0
+   Compiling strided-basic v0.19.6
+   Compiling equator-macro v0.4.2
+   Compiling crossbeam-queue v0.3.14
+   Compiling crossbeam-channel v0.5.17
+   Compiling defer v0.2.1
+   Compiling cbrng v0.19.1 (<WORK>/src/base_main/crates/cbrng)
+   Compiling tenferro-core-ops v0.19.1 (<WORK>/src/base_main/crates/tenferro-core-ops)
+   Compiling t4a-private-gemm-x86 v0.1.34
+   Compiling crossbeam v0.8.5
+   Compiling equator v0.4.2
+   Compiling tenferro-tensor-core v0.19.1 (<WORK>/src/base_main/crates/tenferro-tensor-core)
+   Compiling atomic-wait v1.1.0
+   Compiling equator-macro v0.2.1
+   Compiling fearless_simd v1.2.0
+   Compiling hostbuf v0.1.1
+   Compiling tenferro-tensor v0.19.1 (<WORK>/src/base_main/crates/tenferro-tensor)
+   Compiling equator v0.2.2
+   Compiling spindle v0.2.6
+   Compiling elem-simd-math v0.1.3
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling qd v0.8.0
+   Compiling num_cpus v1.17.0
+   Compiling equator-macro v0.6.0
+   Compiling generativity v1.2.1
+   Compiling colmat-traits v0.26.0
+   Compiling equator v0.6.0
+   Compiling t4a-gemm v0.21.0
+   Compiling nano-gemm v0.2.2
+   Compiling colmat v0.37.1
+   Compiling strided-fused v0.19.6
+   Compiling foldhash v0.2.0
+   Compiling t4a-cost v0.1.0
+   Compiling hashbrown v0.17.1
+   Compiling tenferro-cpu-basic v0.19.1 (<WORK>/src/base_main/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-extension-macros v0.19.1 (<WORK>/src/base_main/crates/tenferro-internal-extension-macros)
+   Compiling tcontract-kernel v0.18.1
+   Compiling t4a-desc v0.1.1
+   Compiling computegraph v0.1.0
+   Compiling tenferro-internal-ops v0.19.1 (<WORK>/src/base_main/crates/tenferro-internal-ops)
+   Compiling lru v0.18.5
+   Compiling strided-kernel v0.19.6
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<WORK>/src/base_main/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-runtime v0.19.1 (<WORK>/src/base_main/crates/tenferro-runtime)
+   Compiling tenferro-cpu-fused v0.19.1 (<WORK>/src/base_main/crates/tenferro-cpu-fused)
+   Compiling strided-nn v0.19.6
+   Compiling tenferro-cpu v0.19.1 (<WORK>/src/base_main/crates/tenferro-cpu)
+   Compiling bench_main_base v0.1.0 (<WORK>/harness/base_main)
+    Finished `release` profile [optimized] target(s) in 5m 17s
+built label=main_base sha=4fbb3450936571d0a93e5b9bd22176814db5fd79376a09762865b2a1f787d246 lock=d1fcffbda04d5984a8c3bc9bd685b503ab79bae55242c722b88ca1980d53bba4
+build label=main_head tree=head_main rev=ceb498444097f5a8b0bc3e494ea614bfcddf5666 pkg=bench_main_head start=2027-01-02T07:53:08+00:00
+   Compiling cbrng v0.19.1 (<WORK>/src/head_main/crates/cbrng)
+   Compiling tenferro-tensor-core v0.19.1 (<WORK>/src/head_main/crates/tenferro-tensor-core)
+   Compiling tenferro-internal-extension-macros v0.19.1 (<WORK>/src/head_main/crates/tenferro-internal-extension-macros)
+   Compiling tenferro-core-ops v0.19.1 (<WORK>/src/head_main/crates/tenferro-core-ops)
+   Compiling tenferro-tensor v0.19.1 (<WORK>/src/head_main/crates/tenferro-tensor)
+   Compiling tenferro-cpu-basic v0.19.1 (<WORK>/src/head_main/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-ops v0.19.1 (<WORK>/src/head_main/crates/tenferro-internal-ops)
+   Compiling tenferro-runtime v0.19.1 (<WORK>/src/head_main/crates/tenferro-runtime)
+   Compiling tenferro-cpu-fused v0.19.1 (<WORK>/src/head_main/crates/tenferro-cpu-fused)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<WORK>/src/head_main/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-cpu v0.19.1 (<WORK>/src/head_main/crates/tenferro-cpu)
+   Compiling bench_main_head v0.1.0 (<WORK>/harness/head_main)
+    Finished `release` profile [optimized] target(s) in 1m 54s
+built label=main_head sha=b58dddd8d234826e8ff0df201adaf31325fcab912f5cbef36d975089f78ea930 lock=69f8b9e8c534f77f5d2572d13fe156631650ad53751a27d1802fce02b5a92306
+build label=or_base tree=base_or rev=e28b504c99660ccd70c4de75fd2aa16b11958847 pkg=bench_or_base start=2027-01-02T07:55:03+00:00
+    Updating crates.io index
+     Locking 1 package to highest compatible version
+      Adding strided-traits v0.19.6 (available: v0.19.7)
+   Compiling strided-traits v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling cbrng v0.19.1 (<WORK>/src/base_or/crates/cbrng)
+   Compiling colmat v0.37.2
+   Compiling tenferro-internal-extension-macros v0.19.1 (<WORK>/src/base_or/crates/tenferro-internal-extension-macros)
+   Compiling strided-view v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-core-ops v0.19.1 (<WORK>/src/base_or/crates/tenferro-core-ops)
+   Compiling strided-perm v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling strided-basic v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-tensor-core v0.19.1 (<WORK>/src/base_or/crates/tenferro-tensor-core)
+   Compiling tenferro-tensor v0.19.1 (<WORK>/src/base_or/crates/tenferro-tensor)
+   Compiling tenferro-internal-ops v0.19.1 (<WORK>/src/base_or/crates/tenferro-internal-ops)
+   Compiling tenferro-runtime v0.19.1 (<WORK>/src/base_or/crates/tenferro-runtime)
+   Compiling strided-fused v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tcontract-exec v0.18.0
+   Compiling tenferro-cpu-basic v0.19.1 (<WORK>/src/base_or/crates/tenferro-cpu-basic)
+   Compiling tcontract v0.23.0
+   Compiling strided-kernel v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<WORK>/src/base_or/crates/tenferro-internal-cpu-kernels)
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-cpu-fused v0.19.1 (<WORK>/src/base_or/crates/tenferro-cpu-fused)
+   Compiling tenferro-core v0.19.1 (<WORK>/src/base_or/crates/tenferro-core)
+   Compiling strided-nn v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-cpu v0.19.1 (<WORK>/src/base_or/crates/tenferro-cpu)
+   Compiling tenferro-ops v0.19.1 (<WORK>/src/base_or/crates/tenferro-ops)
+   Compiling bench_or_base v0.1.0 (<WORK>/harness/base_or)
+warning: unused dependency `strided-traits`
+  --> Cargo.toml:18:1
+   |
+18 | strided-traits = "=0.19.6"
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `strided-traits`
+warning: `bench_or_base` (manifest) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 7m 01s
+built label=or_base sha=e5acb55f940ec89610f0c7d92787ac6ec0dd01927950dfc10e61f7263b5a778c lock=7365934601922c115842b8c48b8d062400a2449c968dbeecf2522c7e2d0e6a64
+build label=or_head tree=head_or rev=45d57007763d0d966a194e937bc7790cb29eaf38 pkg=bench_or_head start=2027-01-02T08:02:06+00:00
+    Updating crates.io index
+     Locking 1 package to highest compatible version
+      Adding strided-traits v0.19.6 (available: v0.19.7)
+   Compiling cbrng v0.19.1 (<WORK>/src/head_or/crates/cbrng)
+   Compiling tenferro-tensor-core v0.19.1 (<WORK>/src/head_or/crates/tenferro-tensor-core)
+   Compiling tenferro-internal-extension-macros v0.19.1 (<WORK>/src/head_or/crates/tenferro-internal-extension-macros)
+   Compiling tenferro-core v0.19.1 (<WORK>/src/head_or/crates/tenferro-core)
+   Compiling tenferro-core-ops v0.19.1 (<WORK>/src/head_or/crates/tenferro-core-ops)
+   Compiling tenferro-tensor v0.19.1 (<WORK>/src/head_or/crates/tenferro-tensor)
+   Compiling tenferro-cpu-basic v0.19.1 (<WORK>/src/head_or/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-ops v0.19.1 (<WORK>/src/head_or/crates/tenferro-internal-ops)
+   Compiling tenferro-runtime v0.19.1 (<WORK>/src/head_or/crates/tenferro-runtime)
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (<WORK>/src/head_or/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-cpu-fused v0.19.1 (<WORK>/src/head_or/crates/tenferro-cpu-fused)
+   Compiling tenferro-cpu v0.19.1 (<WORK>/src/head_or/crates/tenferro-cpu)
+   Compiling tenferro-ops v0.19.1 (<WORK>/src/head_or/crates/tenferro-ops)
+   Compiling bench_or_head v0.1.0 (<WORK>/harness/head_or)
+warning: unused dependency `strided-traits`
+  --> Cargo.toml:18:1
+   |
+18 | strided-traits = "=0.19.6"
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `strided-traits`
+warning: `bench_or_head` (manifest) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 3m 51s
+built label=or_head sha=cfc30988eb26a8000f40aa87b92d773939196b8b77229bed5695b46c29fe1f66 lock=2e80b98f9cab7659a42fe33a0555dd67d074ecc6270cb04d7a153582ef2faa50
+BUILD_OK job=11202 done=2027-01-02T08:05:58+00:00

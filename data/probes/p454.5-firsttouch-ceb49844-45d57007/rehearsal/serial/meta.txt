@@ -1,7 +1,7 @@
 cell=serial
 job=rehearsal
 partition=rehearsal
-host=shinaoka-EVO-X1Pro
+host=EVO-X1Pro
 start_utc=2027-01-02T07:47:04Z
 nproc=8
 nproc_all=12

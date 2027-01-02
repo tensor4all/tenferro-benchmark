@@ -1,5 +1,5 @@
 p454.5 rehearsal on the evo worker host (not evo2, non-authoritative)
-host=shinaoka-EVO-X1Pro nproc=8 cpus_allowed=4-11 rustc=1.100.1 cargo=1.100.1
+host=EVO-X1Pro nproc=8 cpus_allowed=4-11 rustc=1.100.1 cargo=1.100.1
 date=2027-01-02T07:41:07Z..07:47:05Z
 
 path fix: harness/{base_main,head_main,base_or,head_or}/Cargo.toml

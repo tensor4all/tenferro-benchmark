@@ -4,6 +4,6 @@ cell	hero	A-p454.5-hero	11203	afterok:11202	00:15:00	11500	perf	COMPLETED	0:0	2m
 cell	controls	A-p454.5-controls	11204	afterok:11202,afterany:11203	00:15:00	11500	perf	COMPLETED	0:0	1m26s
 cell	sweep	A-p454.5-sweep	11205	afterok:11202,afterany:11204	00:15:00	11500	perf	COMPLETED	0:0	1m39s
 cell	serial	A-p454.5-serial	11206	afterok:11202,afterany:11205	00:15:00	11500	perf	COMPLETED	0:0	1m22s
-cell	sweep_4t8t	A-p454.5-sweep48	11220	afterany:11208	00:25:00	12500	perf	PENDING		
-cell	k65_4t8t	A-p454.5-k6548	11221	afterany:11220	00:15:00	11500	perf	PENDING		
-cell	add_4t8t	A-p454.5-add48	11222	afterany:11221	00:15:00	11500	perf	PENDING		
+cell	sweep_4t8t	A-p454.5-sweep48	11220	afterany:11208	00:25:00	12500	perf	COMPLETED	0:0	6m54s
+cell	k65_4t8t	A-p454.5-k6548	11221	afterany:11220	00:15:00	11500	perf	COMPLETED	0:0	1m37s
+cell	add_4t8t	A-p454.5-add48	11222	afterany:11221	00:15:00	11500	perf	COMPLETED	0:0	2m25s
