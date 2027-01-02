@@ -1,0 +1,13 @@
+op,dtype,size_bucket,size_label,threads,suite,case,group,backend,median,unit,median_ms,shape,source
+lu,f64,large,1024x1024,4,cpu/public_api,lu,suite=cpu/linalg_uncovered / dtype=f64 / threads=4 / shape=1024x1024,tenferro-direct,6.088739,ms,6.088739,1024x1024,frozen
+det,f64,small,1024x1024,4,cpu/public_api,det,suite=cpu/linalg_uncovered / dtype=f64 / threads=4 / shape=1024x1024,tenferro-direct,6.186127,ms,6.186127,1024x1024,frozen
+slogdet,f64,small,1024x1024,4,cpu/public_api,slogdet,suite=cpu/linalg_uncovered / dtype=f64 / threads=4 / shape=1024x1024,tenferro-direct,6.202076,ms,6.202076,1024x1024,frozen
+triangular_solve,f64,small,"1024x2x2,rhs=1",4,cpu/public_api,batched_triangular_solve,"suite=cpu/linalg_batched / dtype=f64 / threads=4 / shape=1024x2x2,rhs=1",tenferro-direct,0.037259,ms,0.037259,"1024x2x2,rhs=1",frozen
+lu,f64,unlabelled,1024x2x2,4,cpu/public_api,batched_lu,suite=cpu/linalg_batch_families / dtype=f64 / threads=4 / shape=1024x2x2,tenferro-direct,,ms,,1024x2x2,added-guard
+qr,f64,unlabelled,1024x2x2,4,cpu/public_api,batched_qr,suite=cpu/linalg_batch_families / dtype=f64 / threads=4 / shape=1024x2x2,tenferro-direct,,ms,,1024x2x2,added-guard
+lu,f64,large,1024x1024,8,cpu/public_api,lu,suite=cpu/linalg_uncovered / dtype=f64 / threads=8 / shape=1024x1024,tenferro-direct,5.076931,ms,5.076931,1024x1024,frozen
+det,f64,small,1024x1024,8,cpu/public_api,det,suite=cpu/linalg_uncovered / dtype=f64 / threads=8 / shape=1024x1024,tenferro-direct,5.018613,ms,5.018613,1024x1024,frozen
+slogdet,f64,small,1024x1024,8,cpu/public_api,slogdet,suite=cpu/linalg_uncovered / dtype=f64 / threads=8 / shape=1024x1024,tenferro-direct,5.10409,ms,5.10409,1024x1024,frozen
+triangular_solve,f64,small,"1024x2x2,rhs=1",8,cpu/public_api,batched_triangular_solve,"suite=cpu/linalg_batched / dtype=f64 / threads=8 / shape=1024x2x2,rhs=1",tenferro-direct,0.037089,ms,0.037089,"1024x2x2,rhs=1",frozen
+lu,f64,unlabelled,1024x2x2,8,cpu/public_api,batched_lu,suite=cpu/linalg_batch_families / dtype=f64 / threads=8 / shape=1024x2x2,tenferro-direct,,ms,,1024x2x2,added-guard
+qr,f64,unlabelled,1024x2x2,8,cpu/public_api,batched_qr,suite=cpu/linalg_batch_families / dtype=f64 / threads=8 / shape=1024x2x2,tenferro-direct,,ms,,1024x2x2,added-guard
