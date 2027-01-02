@@ -18,6 +18,16 @@ p442.3/p430.3 plan/directory label, not a row count in this file.
 71.8 ns > 60, contraction `shape=2x2 bare=plan` 106.69 ns > 60; 2 PASS — fft
 `length 4` 50.59 ns ≤ 60, ops `neg_vs_strided length 4` 7.23 ns ≤ 60.
 
+**2000.0 MHz note:** Rows with a 2000.0 MHz median or minimum are not to be
+used for a gate until the clock question is settled. The 1 ms sampler is pinned
+to observer CPU 4 but reads
+`/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq`, and cpu0 is inside
+`taskset -c 0-3`: 2000.0 MHz is cpu0's minimum cpufreq (2000000 kHz) while cpu0
+was idle because the work ran on other allowed CPUs (1-3), not a 2.0 GHz
+execution clock (the same single-threaded harness on `taskset -c 0` records
+2970-2990 MHz, and p445.1's 4T job records 2000.0 MHz on cpu0 with unchanged
+timings when its thread lands outside cpu0).
+
 ## Source and host
 
 - **tenferro-rs:** `1ea475cd3ca248c08965080c89bb9b59553df6fe` (branch
@@ -53,13 +63,13 @@ p442.3/p430.3 plan/directory label, not a row count in this file.
 - **Idle gate:** a 3 s idle gate (`BENCHMARK_MEASURED_CPUS=0` or `0-3`,
   `BENCHMARK_IDLE_WINDOW_SECONDS=3`, `BENCHMARK_IDLE_MAX_BUSY=0.05`) runs
   before every launch and refuses a busy host (exit 75).
-- **MHz:** `scaling_cur_freq` of the measured CPU is sampled every 1 ms on an
-  observer CPU outside the measured set; each row records its median and
-  minimum MHz, and the table row is the median over launches of the per-launch
-  row median (minimum over launches of the per-launch row minimum).
-  Rows recorded at 2000.0 MHz (29/46 linalg medians and 17/50 contraction
-  medians; mins 30/46 and 18/50) are reported as recorded (cpu0 sampled
-  2000000 kHz while taskset ran on another CPU).
+- **MHz:** `scaling_cur_freq` of cpu0 (the first CPU in the taskset set) is
+  read every 1 ms by a sampler pinned on an observer CPU outside the measured
+  set (cpu4 for `taskset -c 0-3`); each row records its median and minimum MHz,
+  and the table row is the median over launches of the per-launch row median
+  (minimum over launches of the per-launch row minimum). Rows with a 2000.0 MHz
+  median or minimum (29/46 linalg medians and 17/50 contraction medians; mins
+  30/46 and 18/50) are reported as recorded; see the 2000.0 MHz note above.
 - **Per-launch meta:** each launch writes
   `results/meta/<suite>.launch-<n>.meta.txt` via the #750 `record_meta.py`
   (six thread-limit variables SET/UNSET, script variables, exact command line
