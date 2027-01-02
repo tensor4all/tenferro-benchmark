@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "probe_3517"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libc = "0.2"
+tenferro-cpu = { version = "=0.19.1", default-features = false, features = ["dtype-c64", "route-report"] }
+tenferro-tensor = "=0.19.1"
+cpueinsum = { version = "=0.21.0", default-features = false, features = ["dtype-c64"] }
+tcontract = { version = "=0.23.0", default-features = false, features = ["dtype-c64"] }
+colmat = { version = "=0.37.1", default-features = false, features = ["std", "threadteam"] }
+threadteam = "=0.7.6"
