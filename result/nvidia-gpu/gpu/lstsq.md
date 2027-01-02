@@ -2,9 +2,9 @@
 
 Measured cells: **2**. Unsupported cells: **2**, including **0** numerically verified but timing-excluded cells. Unsupported cells do not count as measured coverage.
 
-Logical traffic: this run measured a plain device copy of 67108864 bytes at **1452.8 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
+Logical traffic: this run measured a plain device copy of 67108864 bytes at **1433.8 GB/s** on this device. Every record carries the logical bytes the case must move per operation and the ratio of the case's implied rate to that copy rate, in the sampling table below. Logical bytes are the declared array sizes, not device DRAM traffic: a case whose operands stay in cache moves less DRAM than its arrays suggest, so a ratio above 1 is recorded, not rejected.
 
-Raw run: `data/results/nvidia-gpu/gpu/lstsq/20261227_081951/`.
+Raw run: `data/results/nvidia-gpu/gpu/lstsq/20270102_082518/`.
 
 Isolated public APIs and explicit unsupported timing contracts. Issue 155.
 
@@ -20,7 +20,7 @@ All measured output elements are checked against independently generated NumPy/S
 
 | Case | tenferro-cuda-direct | tenferro-cuda-direct launches/op | pytorch-cuda | jax-cuda |
 | --- | ---: | ---: | ---: | ---: |
-| lstsq_tall_f64_s256_rhs8 | 1681.097 (10.004) | 5 | unsupported | unsupported |
+| lstsq_tall_f64_s256_rhs8 | 1672.038 (9.177) | 5 | unsupported | unsupported |
 
 ## API-inclusive eager results
 
@@ -28,7 +28,7 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 
 | Case | tenferro-cuda-eager | tenferro-cuda-eager launches/op |
 | --- | ---: | ---: |
-| lstsq_tall_f64_s256_rhs8 | 1812.024 (42.786) | 7 |
+| lstsq_tall_f64_s256_rhs8 | 1758.585 (7.258) | 7 |
 
 ## Sampling
 
@@ -36,8 +36,8 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | lstsq_tall_f64_s256_rhs8 | jax-cuda | — | — | — | 1097728 | unavailable | No verified single public solution-only least-squares API with the same requested outputs; native candidate APIs also return residual/rank/singular-value outputs. |
 | lstsq_tall_f64_s256_rhs8 | pytorch-cuda | — | — | — | 1097728 | unavailable | No verified single public solution-only least-squares API with the same requested outputs; native candidate APIs also return residual/rank/singular-value outputs. |
-| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-direct | 2 | 15 | 3.362 | 1097728 | 0.000 | 2.477e-06 |
-| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-eager | 2 | 15 | 3.624 | 1097728 | 0.000 | 2.477e-06 |
+| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-direct | 2 | 15 | 3.344 | 1097728 | 0.000 | 2.523e-06 |
+| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-eager | 2 | 15 | 3.517 | 1097728 | 0.000 | 2.523e-06 |
 
 ## Run metadata
 
@@ -45,297 +45,96 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 schema_version: 1
 target_profile: nvidia-gpu
 suite_id: gpu/lstsq
-suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_081951/gpu_lstsq.yaml
-timestamp: '2026-12-27T08:19:51+00:00'
+suite_file: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20270102_082518/gpu_lstsq.yaml
+timestamp: '2027-01-02T08:25:18+00:00'
 tenferro_rs:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
-  commit: 4a9a7fdca885c1717fdf5a7c7c6246920e796dcd
+  commit: 99666418ed3522d8b4369101ccf3826fdb006a39
   dirty: false
   features:
   - cuda
   resolved_path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/extern/tenferro-rs
 harness:
   path: /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark
-  commit: 633d2111e9ec56b536a1b09f32d20969065252fe
+  commit: fa67cfe09a6f39d8a4b49622fd8144759d4870e0
   dirty: false
 resolved_deps:
   strided-perm:
   - 0.8.0
-  - 0.18.0
+  - 0.19.3
   strided-view:
   - 0.7.1
-  - 0.18.0
+  - 0.19.3
   threadteam:
   - 0.1.0
-  - 0.6.1
+  - 0.7.5
 host:
-  cpu: AMD EPYC 7763 64-Core Processor
-  logical_cpus: 252
+  cpu: Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz
+  logical_cpus: 96
   power:
+    intel_no_turbo: '0'
+    governor: schedutil
+    scaling_max_freq_khz: '4000000'
     smt:
-      active: '0'
-      control: notsupported
+      active: '1'
+      control: 'on'
   numa:
     nodes: 2
     cpulists:
-      '0': 0-125
-      '1': 126-251
+      '0': 0-23,48-71
+      '1': 24-47,72-95
   smt_siblings:
-  - '0'
-  - '1'
-  - '2'
-  - '3'
-  - '4'
-  - '5'
-  - '6'
-  - '7'
-  - '8'
-  - '9'
-  - '10'
-  - '11'
-  - '12'
-  - '13'
-  - '14'
-  - '15'
-  - '16'
-  - '17'
-  - '18'
-  - '19'
-  - '20'
-  - '21'
-  - '22'
-  - '23'
-  - '24'
-  - '25'
-  - '26'
-  - '27'
-  - '28'
-  - '29'
-  - '30'
-  - '31'
-  - '32'
-  - '33'
-  - '34'
-  - '35'
-  - '36'
-  - '37'
-  - '38'
-  - '39'
-  - '40'
-  - '41'
-  - '42'
-  - '43'
-  - '44'
-  - '45'
-  - '46'
-  - '47'
-  - '48'
-  - '49'
-  - '50'
-  - '51'
-  - '52'
-  - '53'
-  - '54'
-  - '55'
-  - '56'
-  - '57'
-  - '58'
-  - '59'
-  - '60'
-  - '61'
-  - '62'
-  - '63'
-  - '64'
-  - '65'
-  - '66'
-  - '67'
-  - '68'
-  - '69'
-  - '70'
-  - '71'
-  - '72'
-  - '73'
-  - '74'
-  - '75'
-  - '76'
-  - '77'
-  - '78'
-  - '79'
-  - '80'
-  - '81'
-  - '82'
-  - '83'
-  - '84'
-  - '85'
-  - '86'
-  - '87'
-  - '88'
-  - '89'
-  - '90'
-  - '91'
-  - '92'
-  - '93'
-  - '94'
-  - '95'
-  - '96'
-  - '97'
-  - '98'
-  - '99'
-  - '100'
-  - '101'
-  - '102'
-  - '103'
-  - '104'
-  - '105'
-  - '106'
-  - '107'
-  - '108'
-  - '109'
-  - '110'
-  - '111'
-  - '112'
-  - '113'
-  - '114'
-  - '115'
-  - '116'
-  - '117'
-  - '118'
-  - '119'
-  - '120'
-  - '121'
-  - '122'
-  - '123'
-  - '124'
-  - '125'
-  - '126'
-  - '127'
-  - '128'
-  - '129'
-  - '130'
-  - '131'
-  - '132'
-  - '133'
-  - '134'
-  - '135'
-  - '136'
-  - '137'
-  - '138'
-  - '139'
-  - '140'
-  - '141'
-  - '142'
-  - '143'
-  - '144'
-  - '145'
-  - '146'
-  - '147'
-  - '148'
-  - '149'
-  - '150'
-  - '151'
-  - '152'
-  - '153'
-  - '154'
-  - '155'
-  - '156'
-  - '157'
-  - '158'
-  - '159'
-  - '160'
-  - '161'
-  - '162'
-  - '163'
-  - '164'
-  - '165'
-  - '166'
-  - '167'
-  - '168'
-  - '169'
-  - '170'
-  - '171'
-  - '172'
-  - '173'
-  - '174'
-  - '175'
-  - '176'
-  - '177'
-  - '178'
-  - '179'
-  - '180'
-  - '181'
-  - '182'
-  - '183'
-  - '184'
-  - '185'
-  - '186'
-  - '187'
-  - '188'
-  - '189'
-  - '190'
-  - '191'
-  - '192'
-  - '193'
-  - '194'
-  - '195'
-  - '196'
-  - '197'
-  - '198'
-  - '199'
-  - '200'
-  - '201'
-  - '202'
-  - '203'
-  - '204'
-  - '205'
-  - '206'
-  - '207'
-  - '208'
-  - '209'
-  - '210'
-  - '211'
-  - '212'
-  - '213'
-  - '214'
-  - '215'
-  - '216'
-  - '217'
-  - '218'
-  - '219'
-  - '220'
-  - '221'
-  - '222'
-  - '223'
-  - '224'
-  - '225'
-  - '226'
-  - '227'
-  - '228'
-  - '229'
-  - '230'
-  - '231'
-  - '232'
-  - '233'
-  - '234'
-  - '235'
-  - '236'
-  - '237'
-  - '238'
-  - '239'
-  - '240'
-  - '241'
-  - '242'
-  - '243'
-  - '244'
-  - '245'
-  - '246'
-  - '247'
-  - '248'
-  - '249'
-  - '250'
-  - '251'
+  - 0,48
+  - 1,49
+  - 2,50
+  - 3,51
+  - 4,52
+  - 5,53
+  - 6,54
+  - 7,55
+  - 8,56
+  - 9,57
+  - 10,58
+  - 11,59
+  - 12,60
+  - 13,61
+  - 14,62
+  - 15,63
+  - 16,64
+  - 17,65
+  - 18,66
+  - 19,67
+  - 20,68
+  - 21,69
+  - 22,70
+  - 23,71
+  - 24,72
+  - 25,73
+  - 26,74
+  - 27,75
+  - 28,76
+  - 29,77
+  - 30,78
+  - 31,79
+  - 32,80
+  - 33,81
+  - 34,82
+  - 35,83
+  - 36,84
+  - 37,85
+  - 38,86
+  - 39,87
+  - 40,88
+  - 41,89
+  - 42,90
+  - 43,91
+  - 44,92
+  - 45,93
+  - 46,94
+  - 47,95
   l3_domains:
-  - 0-125
-  - 126-251
+  - 0-23,48-71
+  - 24-47,72-95
 build:
   toolchain:
     rustc: null
@@ -344,7 +143,7 @@ build:
     target_cpu: null
 environment:
   container: devcontainer
-  hostname: e7850a7688ea
+  hostname: e16b50fb5664
   os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
   arch: x86_64
   cpu: x86_64
@@ -354,13 +153,13 @@ environment:
     observer_cpus: null
     override_of: null
     thread_budget: '1'
-    measured_cpus: 0-251
+    measured_cpus: 0-95
     l3_domains:
-    - 0-125
-    - 126-251
+    - 0-23,48-71
+    - 24-47,72-95
     cpu_boost: null
-    scaling_governor: null
-    scaling_driver: null
+    scaling_governor: schedutil
+    scaling_driver: intel_cpufreq
   env:
     OMP_NUM_THREADS: '1'
     RAYON_NUM_THREADS: '1'
@@ -370,7 +169,7 @@ environment:
     CUDA_HOME: /opt/tenferro-benchmark-ci/cuda
     CUDA_PATH: /opt/tenferro-benchmark-ci/cuda
     TENFERRO_CUTENSOR_PATH: /opt/tenferro-benchmark-ci/cutensor/lib/libcutensor.so.2
-    GPU_RUNTIME_SHA256: 6c570aee61e5c65ff784270426de74a90ea9e1222dd17345d99b1792c8aed6b7
+    GPU_RUNTIME_SHA256: c8fe254d6f1f287d8410f63fc6a48c27fe354273720b630dc630a28ac5d26b11
     UV_PROJECT_ENVIRONMENT: /opt/tenferro-benchmark-ci/venv
     BENCH_RUNS: '15'
     BENCH_WARMUPS: '3'
@@ -399,8 +198,8 @@ python_backends:
       \ oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R)\
       \ 64 architecture applications\n  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)\n\
       \  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided\
-      \ by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX2\n  - CUDA Runtime\
-      \ 12.8\n  - NVCC architecture flags: -gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_100,code=sm_100;-gencode;arch=compute_120,code=sm_120\n\
+      \ by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - CUDA\
+      \ Runtime 12.8\n  - NVCC architecture flags: -gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_100,code=sm_100;-gencode;arch=compute_120,code=sm_120\n\
       \  - CuDNN 91.9  (built against CUDA 12.9)\n  - Magma 2.6.1\n  - Build settings:\
       \ BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45,\
       \ CUDA_VERSION=12.8, CUDNN_VERSION=9.19.0, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++,\
@@ -437,7 +236,7 @@ julia:
 cuda:
   device_ordinal: 0
   device_name: NVIDIA A100 80GB PCIe
-  device_uuid: GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5
+  device_uuid: GPU-2f32ebac-c886-c5af-af82-3b822d285b0b
   device_memory_bytes: 85899345920
   driver_version: 595.112.13
   runtime_version: '12.8'
@@ -461,31 +260,31 @@ gpu_memory_calibration:
   traffic_model: one read plus one write of buffer_bytes per copy
   warmups: 3
   sample_ms:
-  - 0.091274
-  - 0.090582
-  - 0.090771
-  - 0.092384
-  - 0.096854
-  - 0.091574
-  - 0.093597
-  - 0.097043
-  - 0.093377
-  - 0.096282
-  - 0.091612
-  - 0.090451
-  - 0.090512
-  - 0.093327
-  - 0.095881
-  median_ms: 0.092384
-  bytes_per_second: 1452824385174.922
+  - 0.093617
+  - 0.093536
+  - 0.094924
+  - 0.093607
+  - 0.093169
+  - 0.093558
+  - 0.093212
+  - 0.095468
+  - 0.094664
+  - 0.092658
+  - 0.093794
+  - 0.093033
+  - 0.094254
+  - 0.095035
+  - 0.093108
+  median_ms: 0.093607
+  bytes_per_second: 1433842853632.7412
   torch_version: 2.11.0+cu128
   cuda_version: '12.8'
-  timestamp: '2026-12-27T08:31:46.251800+00:00'
+  timestamp: '2027-01-02T08:38:04.099364+00:00'
 gpu_assignment:
   role: benchmark
   physical_device_index: 0
-  device_uuid: GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5
-  cuda_visible_devices: GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5
+  device_uuid: GPU-2f32ebac-c886-c5af-af82-3b822d285b0b
+  cuda_visible_devices: GPU-2f32ebac-c886-c5af-af82-3b822d285b0b
   process_device_ordinal: 0
   verification_only: false
 collection:
@@ -510,8 +309,8 @@ collection:
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/benchmark_gpu_public_api.py: cc2ff6a800ce0a232d944dcbafedf2f9c4e42f1c8638657bbb8d4100ca67480d
     /tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/scripts/gpu_public_api_ops.py: b6f23e5407b1305bbf6bc5ec651dadc0106c99d6bd7adb59399ab638b61ce36e
     scripts/run_gpu_public_api.sh: b6e863eb405813766614d960a06b65d7469886a3c047519654ba8a27f66b3662
-    data/results/nvidia-gpu/gpu/lstsq/20261227_081951/fixtures/manifest.json: 159814706a4c363e77a6523e3609f9fb8e291bd5b2c4ad9c00efed1e535fbd15
-    target/release/benchmark_gpu_public_api: b84e28778d330dd29ff609300472218c6d809c6104b15cce2aa393749cd380bb
+    data/results/nvidia-gpu/gpu/lstsq/20270102_082518/fixtures/manifest.json: 159814706a4c363e77a6523e3609f9fb8e291bd5b2c4ad9c00efed1e535fbd15
+    target/release/benchmark_gpu_public_api: beb48bf45ca097b63c07aa41d22eb55693aca49b87942a97264d2eef2932377c
   reference_numpy_version: 2.4.2
   measurement_cpu:
     policy: 'disabled (GPU_BENCH_CPU_SELECT unset): arms run on the allocation unpinned'
@@ -521,27 +320,27 @@ collection:
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-27T08:32:00Z'
+        finished_at: '2027-01-02T08:38:16Z'
       pytorch-cuda:
         arm: pytorch-cuda
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-27T08:31:58Z'
+        finished_at: '2027-01-02T08:38:14Z'
       tenferro-cuda-direct:
         arm: tenferro-cuda-direct
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-27T08:31:51Z'
+        finished_at: '2027-01-02T08:38:08Z'
       tenferro-cuda-eager:
         arm: tenferro-cuda-eager
         status: disabled
         reason: 'GPU_BENCH_CPU_SELECT is not 1: the arm runs on the allocation unpinned'
         exit_code: 0
-        finished_at: '2026-12-27T08:31:55Z'
+        finished_at: '2027-01-02T08:38:11Z'
   compile:
-    case_wall_seconds: 6.111
+    case_wall_seconds: 4.507
     compiling_processes: 0
     modules_compiled: 0
     compile_time_ms: null
@@ -556,5 +355,5 @@ Each row records the wall clock it spent outside its timed region. These cases s
 
 | Case | Backend | Warning |
 | --- | --- | --- |
-| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-direct | lstsq_tall_f64_s256_rhs8 untimed 3027.3 ms is 6002% of the 50.4 ms timed region (budget 20%) |
-| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-eager | lstsq_tall_f64_s256_rhs8 untimed 2978.7 ms is 5457% of the 54.6 ms timed region (budget 20%) |
+| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-direct | lstsq_tall_f64_s256_rhs8 untimed 2249.5 ms is 4485% of the 50.2 ms timed region (budget 20%) |
+| lstsq_tall_f64_s256_rhs8 | tenferro-cuda-eager | lstsq_tall_f64_s256_rhs8 untimed 2154.2 ms is 4082% of the 52.8 ms timed region (budget 20%) |

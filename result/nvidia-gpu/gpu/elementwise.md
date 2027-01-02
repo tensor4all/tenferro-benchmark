@@ -2,17 +2,17 @@
 
 - Target profile: `nvidia-gpu`
 - Suite: `gpu/elementwise`
-- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_081951/gpu_elementwise.yaml`
-- Timestamp: `2026-12-27T08:19:51+00:00`
-- tenferro-rs commit: `4a9a7fdca885c1717fdf5a7c7c6246920e796dcd`
+- Suite file: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20270102_082518/gpu_elementwise.yaml`
+- Timestamp: `2027-01-02T08:25:18+00:00`
+- tenferro-rs commit: `99666418ed3522d8b4369101ccf3826fdb006a39`
 - Effort: `standard`; manifest version: `2`
-- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20261227_081951/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
+- Selection and case accounting: `/tmp/actions-runner/_work/tenferro-benchmark/tenferro-benchmark/data/results/nvidia-gpu/gpu/routine_selection/20270102_082518/selection.json` (see adjacent `case_status.json` and `report.md`; unselected rows are not covered)
 
 ## GPU Information
 
 - Device: `cuda:0`
 - Name: `NVIDIA A100 80GB PCIe`
-- UUID: `GPU-bbed17d7-479d-57b4-9e4e-37d48d6cfcc5`
+- UUID: `GPU-2f32ebac-c886-c5af-af82-3b822d285b0b`
 - Memory: `80 GiB`
 - Driver version: `595.112.13`
 - CUDA version: `13.2`
@@ -26,17 +26,17 @@
 
 ## CPU Information
 
-- Model: `AMD EPYC 7763 64-Core Processor`
-- Vendor: `AuthenticAMD`
-- Logical CPUs: `252`
+- Model: `Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz`
+- Vendor: `GenuineIntel`
+- Logical CPUs: `96`
 - Sockets: `2`
-- Cores per socket: `126`
-- Threads per core: `1`
+- Cores per socket: `24`
+- Threads per core: `2`
 - NUMA nodes: `2`
 - Transparent huge pages: `madvise (always [madvise] never)`
 - Transparent huge page defrag: `madvise (always defer defer+madvise [madvise] never)`
 - Python platform: `Linux-6.8.0-149-generic-x86_64-with-glibc2.39`
-- L3 domains (shared CPUs): `0-125; 126-251`
+- L3 domains (shared CPUs): `0-23,48-71; 24-47,72-95`
 - Container: `devcontainer`
 
 Median time is reported in milliseconds for `ok` records.
@@ -51,13 +51,13 @@ Non-`ok` cells show the structured backend status.
 
 | Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
 |---|---:|---:|---:|
-| elementwise_chain_f64_1k | 0.021 | 0.149 | 0.072 |
+| elementwise_chain_f64_1k | 0.023 | 0.181 | 0.054 |
 
 ## gpu/elementwise / elementwise_chain / allocating output / throughput
 
 | Problem | tenferro-rs CUDA trace | PyTorch CUDA | JAX CUDA JIT |
 |---|---:|---:|---:|
-| elementwise_chain_f64_1m | 0.090 | 0.314 | 0.087 |
+| elementwise_chain_f64_1m | 0.090 | 0.311 | 0.086 |
 
 ## API-inclusive eager results
 
@@ -67,13 +67,13 @@ These values include eager dispatch through the `EagerTensor` API and any AD boo
 
 | Problem | tenferro-rs CUDA eager |
 |---|---:|
-| elementwise_chain_f64_1k | 0.146 |
+| elementwise_chain_f64_1k | 0.241 |
 
 ### gpu/elementwise / elementwise_chain / allocating output / throughput
 
 | Problem | tenferro-rs CUDA eager |
 |---|---:|
-| elementwise_chain_f64_1m | 0.328 |
+| elementwise_chain_f64_1m | 0.327 |
 
 ## Sampling
 
@@ -81,11 +81,11 @@ JAX uses compiled JIT execution; compilation, planning and numerical checks are 
 
 | Problem | Backend | Ops/sample | Raw batch ms | Setup and precision |
 | --- | --- | ---: | --- | --- |
-| elementwise_chain_f64_1k | tenferro-cuda-trace | 128 | 2.71234, 2.71228, 2.73045, 2.74978, 2.74995, 2.73932, 2.7557 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
-| elementwise_chain_f64_1m | tenferro-cuda-trace | 16 | 1.44553, 1.42785, 1.45582, 1.44356, 1.43048, 1.43465, 1.44019 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
-| elementwise_chain_f64_1k | tenferro-cuda-eager | 16 | 2.64756, 2.44788, 2.3008, 2.30255, 2.33904, 2.37761, 2.34035 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
-| elementwise_chain_f64_1m | tenferro-cuda-eager | 8 | 2.62023, 2.61832, 2.61927, 2.62005, 2.62625, 2.62244, 2.62376 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
-| elementwise_chain_f64_1k | pytorch-cuda | 16 | 2.38893, 2.38949, 2.39637, 2.39613, 2.38961, 2.39075, 2.41048 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
-| elementwise_chain_f64_1m | pytorch-cuda | 8 | 2.50206, 2.50958, 2.51184, 2.50924, 2.5097, 2.50718, 2.50811 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
-| elementwise_chain_f64_1k | jax-cuda | 32 | 2.29042, 2.31036, 2.11435, 2.1652, 2.34471, 2.23827, 2.38095 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
-| elementwise_chain_f64_1m | jax-cuda | 16 | 1.38739, 1.37829, 1.37953, 1.40437, 1.39232, 1.3821, 1.3859 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| elementwise_chain_f64_1k | tenferro-cuda-trace | 128 | 2.90584, 2.91434, 2.88308, 2.88879, 2.88704, 2.92554, 2.87742 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
+| elementwise_chain_f64_1m | tenferro-cuda-trace | 16 | 1.46227, 1.44334, 1.44408, 1.44261, 1.44334, 1.44209, 1.44268 | one caller-held CUDA engine for every sample; each Runtime::run call pays its own device-completion barrier inside the batch interval; inputs, plans and compilation outside clocks; native declared dtype; no AD recording |
+| elementwise_chain_f64_1k | tenferro-cuda-eager | 16 | 3.87071, 3.84794, 3.8594, 3.84516, 3.86136, 3.87792, 3.9825 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
+| elementwise_chain_f64_1m | tenferro-cuda-eager | 4 | 1.30196, 1.30909, 1.31319, 1.30577, 1.31944, 1.30954, 1.30871 | one entered eager session; input wrapping, transfers, argument handles, initialization and validation outside clocks; native declared dtype; no AD recording |
+| elementwise_chain_f64_1k | pytorch-cuda | 16 | 2.89492, 2.87723, 2.94571, 2.9261, 2.74529, 2.87726, 2.88868 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| elementwise_chain_f64_1m | pytorch-cuda | 8 | 2.48485, 2.4635, 2.48515, 2.49934, 2.49153, 2.52245, 2.47205 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| elementwise_chain_f64_1k | jax-cuda | 64 | 3.32244, 3.32284, 3.46038, 3.40351, 3.43272, 3.53672, 3.45495 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
+| elementwise_chain_f64_1m | jax-cuda | 16 | 1.38807, 1.38644, 1.37456, 1.37832, 1.37544, 1.38514, 1.37725 | inputs/transfers, plans, compilation, lazy initialization and validation outside clocks; JAX x64/highest; PyTorch TF32 disabled |
