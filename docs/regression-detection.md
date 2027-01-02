@@ -68,9 +68,11 @@ names here.
 
 ## Detector
 
-- `detect_regressions.py scan --baseline RUN --candidate RUN`:
+- `detect_regressions.py scan --baseline RUN --candidate RUN [--config CFG]`:
   `SUSPECT_SLOWER` / `SUSPECT_FASTER` only when per-op sample ranges do not
-  overlap. Never fails on timing.
+  overlap. Never fails on timing. Refuses a sampled thread with no
+  `run_t<N>.yaml`, and when `--config` declares `host.hostname` refuses a run
+  with no recorded hostname.
 - `detect_regressions.py aa --aa-dir DIR`: A/A statistic, spread and CoV per
   case, used to declare thresholds. No verdicts.
 - `detect_regressions.py confirm --config CFG --paired-dir DIR --aa-dir DIR`:

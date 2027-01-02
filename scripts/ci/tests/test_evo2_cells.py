@@ -428,6 +428,10 @@ class FakeClusterTest(unittest.TestCase):
             "FAKE_SQUEUE_CALLS": str(self.tmp / "squeue.calls"),
             "FAKE_SCONTROL_CALLS": str(self.tmp / "scontrol.calls"),
             "EVO2_JOBCOMP_LOG": str(self.jobcomp_log),
+            # The drivers default to SSH to the resolved bench host; these tests
+            # exercise the local path explicitly.
+            "EVO2_SSH": "",
+            "BENCH_TOOLKIT_PYTHON": sys.executable,
             # The cold-build allowance is exercised by its own tests; keep the
             # table-driven partition expectations below unaffected by it.
             "EVO2_BUILD_ALLOWANCE_MINUTES": "0",
@@ -975,6 +979,7 @@ class WaitCellsTest(FakeClusterTest):
         # 1. PATH without squeue/scontrol must fail closed (exit 2).
         empty_bin = self.tmp / "empty-bin"
         empty_bin.mkdir()
+        write_executable(empty_bin / "hostname", FAKE_HOSTNAME)
         result = self.run_script(WAIT, str(self.run_dir), "--once",
                                  extra_env={"PATH": f"{empty_bin}:/usr/bin:/bin"})
         self.assertEqual(result.returncode, 2)

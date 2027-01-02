@@ -3,7 +3,8 @@
 # per cell (`--exclusive`, partition `perf`). The bench host (SSH route,
 # expected hostname, and work root) comes from campaign_toolkit/hosts.yaml
 # (default: evo2); pass --host <name> or --ssh-route <route> to target another
-# host, or --local / EVO2_SSH="" for local execution.
+# host, or --local / EVO2_SSH="" (with no explicit --ssh-route) for local
+# execution.
 #
 # Usage:
 #   scripts/evo2/submit_perf_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
@@ -11,7 +12,9 @@
 #
 # Environment:
 #   BENCH_HOST        default for --host (short name in campaign_toolkit/hosts.yaml)
-#   EVO2_SSH          ssh route override for evo2 (set to empty for local)
+#   EVO2_SSH          ssh route override for evo2 (set to empty for local; a
+#                     value that is not a bench host name or table alias needs
+#                     --host <name>)
 #   EVO2_REPO_DIR     benchmark checkout on the cluster (default: this clone)
 #   EVO2_PERF_ROOT    campaign results root on the cluster
 #                     (default: <host work_root>/p147-3148)
@@ -68,7 +71,7 @@ fi
 evo2_resolve_host "$HOST_ARG" "$EFFECTIVE_ROUTE" || exit $?
 if (( LOCAL_MODE == 1 )); then
     SSH_TARGET=""
-elif [[ -z "$HOST_ARG" && -z "$SSH_ROUTE_ARG" && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
+elif [[ -z "$SSH_ROUTE_ARG" && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
     SSH_TARGET=""
 else
     SSH_TARGET="$RESOLVED_SSH_ROUTE"
@@ -108,6 +111,11 @@ if [[ -n "$SSH_TARGET" && -n "$RESOLVED_HOST_NAME" ]]; then
         || { echo "ERROR: remote hostname check failed on $SSH_TARGET" >&2; exit 2; }
     evo2_check_remote_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
         || { echo "ERROR: remote hostname check failed on $SSH_TARGET (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')" >&2; exit 2; }
+elif [[ -n "$RESOLVED_EXPECTED_HOSTNAME" ]]; then
+    observed_hostname="$(evo2_local_hostname)" \
+        || { echo "ERROR: local hostname check failed (could not read hostname)" >&2; exit 2; }
+    evo2_check_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" \
+        || { echo "ERROR: local hostname check failed (host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME', observed '$observed_hostname')" >&2; exit 2; }
 fi
 
 remote "mkdir -p '$ROOT/run/logs' '$ROOT/cells'"

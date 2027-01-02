@@ -162,11 +162,19 @@ def load_run(run_dir: Path) -> dict:
     return {"dir": str(run_dir), "rows": rows, "status": status, "meta": meta}
 
 
-def host_findings(baseline: dict | None, candidate: dict) -> list[dict]:
+def host_findings(
+    baseline: dict | None,
+    candidate: dict,
+    *,
+    declared_host: str | None = None,
+    require_metadata: bool = False,
+) -> list[dict]:
     """Validate host metadata independently of ``case_status``.
 
     Missing hostname metadata (no recorded hostname) is treated explicitly as
-    unknown rather than as a distinct host identity.
+    unknown rather than as a distinct host identity unless a host is declared.
+    A sampled thread without its ``run_t<N>.yaml`` has unknown metadata and is
+    refused when ``require_metadata`` is set (or a host is declared).
     """
     findings = []
     sides = [("candidate", candidate["meta"])]
@@ -175,6 +183,42 @@ def host_findings(baseline: dict | None, candidate: dict) -> list[dict]:
     for side, meta in sides:
         for conflict in meta.get("hostname_conflicts", ()):
             findings.append({"kind": "CHANGED_BASELINE", "case": side, "detail": conflict})
+        if require_metadata or declared_host is not None:
+            for missing_meta in meta.get("missing_metadata_files", ()):
+                detail = f"{missing_meta}: missing metadata file"
+                if declared_host is not None:
+                    detail += f"; cannot verify against declared host {declared_host!r}"
+                else:
+                    detail += "; cannot verify the host of every sampled thread"
+                findings.append({"kind": "CHANGED_BASELINE", "case": side, "detail": detail})
+        if declared_host is not None:
+            run_hosts = meta.get("hostnames", ())
+            if not run_hosts:
+                findings.append({
+                    "kind": "CHANGED_BASELINE",
+                    "case": side,
+                    "detail": (
+                        f"run has no recorded hostname; "
+                        f"cannot verify against declared host {declared_host!r}"
+                    ),
+                })
+            else:
+                for missing_file in meta.get("missing_hostname_files", ()):
+                    findings.append({
+                        "kind": "CHANGED_BASELINE",
+                        "case": side,
+                        "detail": (
+                            f"{missing_file}: missing hostname; "
+                            f"cannot verify against declared host {declared_host!r}"
+                        ),
+                    })
+                for host in run_hosts:
+                    if host != declared_host:
+                        findings.append({
+                            "kind": "CHANGED_BASELINE",
+                            "case": side,
+                            "detail": f"host {host!r} != declared {declared_host!r}",
+                        })
     if baseline is not None:
         b_hosts = set(baseline["meta"].get("hostnames", ()))
         c_hosts = set(candidate["meta"].get("hostnames", ()))
@@ -193,8 +237,16 @@ def host_findings(baseline: dict | None, candidate: dict) -> list[dict]:
     return findings
 
 
-def deterministic(baseline: dict | None, candidate: dict) -> list[dict]:
-    findings = host_findings(baseline, candidate)
+def deterministic(
+    baseline: dict | None,
+    candidate: dict,
+    *,
+    declared_host: str | None = None,
+    require_metadata: bool = False,
+) -> list[dict]:
+    findings = host_findings(
+        baseline, candidate, declared_host=declared_host, require_metadata=require_metadata
+    )
     status = candidate["status"]
     if status is None:
         findings.append({"kind": "MISSING", "case": "*", "detail": "candidate has no case_status"})
@@ -520,12 +572,25 @@ def render(result: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def declared_hostname(config_path: Path | None) -> str | None:
+    if config_path is None:
+        return None
+    data = yaml.safe_load(config_path.read_text())
+    if not isinstance(data, dict):
+        return None
+    host = data.get("host")
+    value = host.get("hostname") if isinstance(host, dict) else None
+    return str(value).strip() if isinstance(value, str) and value.strip() else None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="mode", required=True)
     s = sub.add_parser("scan")
     s.add_argument("--baseline", type=Path, required=True)
     s.add_argument("--candidate", type=Path, required=True)
+    s.add_argument("--config", type=Path,
+                   help="optional config whose host.hostname, when declared, must match run metadata")
     a = sub.add_parser("aa", help="characterize A/A noise (no thresholds, no verdicts)")
     a.add_argument("--aa-dir", type=Path, required=True)
     a.add_argument("--json", type=Path)
@@ -542,8 +607,18 @@ def main() -> int:
         return characterize_aa(load_paired(args.aa_dir), args.json, args.markdown)
     if args.mode == "scan":
         baseline, candidate = load_run(args.baseline), load_run(args.candidate)
-        det = deterministic(baseline, candidate)
-        timing = [] if host_findings(baseline, candidate) else scan(baseline, candidate)
+        try:
+            declared_host = declared_hostname(args.config)
+        except (OSError, yaml.YAMLError) as error:
+            print(f"error: cannot read config {args.config}: {error}", file=sys.stderr)
+            return 2
+        det = deterministic(
+            baseline, candidate, declared_host=declared_host, require_metadata=True
+        )
+        host_issues = host_findings(
+            baseline, candidate, declared_host=declared_host, require_metadata=True
+        )
+        timing = [] if host_issues else scan(baseline, candidate)
         confirmed_regression = False
     else:
         try:

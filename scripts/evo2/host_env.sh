@@ -57,7 +57,15 @@ evo2_resolve_host() {   # <host_name_or_empty> <ssh_route_or_empty>
     } <<< "$out"
 }
 
-evo2_check_remote_hostname() {   # <host_name> <observed_hostname>
+evo2_check_hostname() {   # <host_name> <observed_hostname>
     local host_name="$1" observed="$2"
     _evo2_run_bench_host --host "$host_name" --check-hostname "$observed" >/dev/null
+}
+
+evo2_check_remote_hostname() {   # <host_name> <observed_hostname>
+    evo2_check_hostname "$1" "$2"
+}
+
+evo2_local_hostname() {
+    hostname 2>/dev/null || uname -n
 }

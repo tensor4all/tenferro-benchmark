@@ -203,6 +203,53 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("NO_SIGNAL", out)
 
+    def test_scan_refuses_sampled_thread_missing_its_metadata_file(self):
+        b = write_multithread_run(
+            self.tmp / "b_missing_meta",
+            {
+                1: ([row(KEY_A_T1, 1000, workers=1, threads=1)], "EVO-X2"),
+                4: ([row(KEY_A, 1000, workers=4, threads=4)], "EVO-X2"),
+            },
+        )
+        c = write_multithread_run(
+            self.tmp / "c_missing_meta",
+            {
+                1: ([row(KEY_A_T1, 1000, workers=1, threads=1)], "EVO-X2"),
+                4: ([row(KEY_A, 2000, workers=4, threads=4)], "EVO-X2"),
+            },
+        )
+        (c / "run_t4.yaml").unlink()
+        json_out = self.tmp / "scan_missing_meta.json"
+        code, out = run("scan", "--baseline", b, "--candidate", c, "--json", json_out)
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("run_t4.yaml", out)
+        self.assertNotIn("SUSPECT_SLOWER", out)
+        self.assertEqual(json.loads(json_out.read_text())["timing"], [])
+
+    def test_scan_refuses_declared_host_when_run_has_no_hostname(self):
+        b = write_run(self.tmp / "b_unknown_host", [row(KEY_A, 1000)], hostname=None)
+        c = write_run(self.tmp / "c_unknown_host", [row(KEY_A, 1000)], hostname=None)
+        cfg = declared_config(self.tmp / "scan_declared_host.yaml")
+        json_out = self.tmp / "scan_unknown_host.json"
+        code, out = run("scan", "--baseline", b, "--candidate", c, "--config", cfg, "--json", json_out)
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("no recorded hostname", out)
+        self.assertEqual(json.loads(json_out.read_text())["timing"], [])
+
+    def test_scan_legacy_single_run_yaml_layout_passes_without_declared_host(self):
+        def _to_legacy(path):
+            (path / "run_t4.yaml").rename(path / "run.yaml")
+            (path / "case_status_t4.json").rename(path / "case_status.json")
+            return path
+
+        b = _to_legacy(write_run(self.tmp / "b_legacy", [row(KEY_A, 1000)], hostname=None))
+        c = _to_legacy(write_run(self.tmp / "c_legacy", [row(KEY_A, 1000)], hostname=None))
+        code, out = run("scan", "--baseline", b, "--candidate", c)
+        self.assertEqual(code, 0, out)
+        self.assertIn("NO_SIGNAL", out)
+
     def test_worker_or_provider_mismatch_is_deterministic(self):
         b = write_run(self.tmp / "b", [row(KEY_A, 1000), row(KEY_B, 500)])
         c = write_run(self.tmp / "c", [row(KEY_A, 1000, workers=1), row(KEY_B, 500)])

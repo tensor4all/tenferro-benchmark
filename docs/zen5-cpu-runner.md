@@ -70,9 +70,13 @@ so nothing stays resident there. Bench host settings (SSH route, expected
 hostname, and work root) come from `campaign_toolkit/hosts.yaml` (default
 `evo2`, with `--host <name>` and `--ssh-route <route>` supported by
 `submit_cells.sh`, `wait_cells.sh`, `aggregate_cells.sh`, and
-`submit_perf_cells.sh`; an unregistered `--ssh-route` also requires
-`--host <name>`). Weekly runs stay on `evo2` (the default job prefix
-`tenferro-evo2-` does not move with `--host`), and before/after comparisons
+`submit_perf_cells.sh`). All four drivers resolve the default `evo2` host and
+use SSH by default; `--local` or `EVO2_SSH=""` (with no explicit `--ssh-route`)
+selects local execution, where the local hostname is still checked against the
+resolved host's expected hostname. An unregistered `--ssh-route` requires
+`--host <name>`, and an `EVO2_SSH` value that is not a bench host name or table
+alias also requires `--host <name>`. Weekly runs stay on `evo2` (the default
+job prefix `tenferro-evo2-` does not move with `--host`), and before/after comparisons
 (`scripts/detect_regressions.py` and `campaign-toolkit`'s `compare_runs`) refuse
 runs recorded on different hosts:
 
@@ -90,13 +94,15 @@ The driver reads the cell table from the local `EVO2_WORKER` and submits
 `EVO2_REPO_DIR` when the checkout is not at the same path on both hosts, and
 `EVO2_REMOTE_RUN_DIR` when the submitting host and compute node do not share a
 filesystem (keeping raw measurement data under `/home/shinaoka/work/` on `evo2`
-rather than on the submitting slot). When `EVO2_SSH` is set, `submit_cells.sh`
-runs a remote pre-flight (`command -v sbatch`) before submitting any cell, and
-`aggregate_cells.sh` reads `cells/<cell>.runs` from `EVO2_REMOTE_RUN_DIR` over
-SSH, copies each recorded `data/results/...` directory into the local checkout,
-and publishes once from those local paths. When `EVO2_SSH` is unset,
-`aggregate_cells.sh` enforces that every run directory listed in
-`cells/<cell>.runs` exists inside the local checkout (shared-path requirement).
+rather than on the submitting slot). In remote mode (the default, or when
+`EVO2_SSH` is set), `submit_cells.sh` runs a remote pre-flight
+(`command -v sbatch`) before submitting any cell, and `aggregate_cells.sh`
+reads `cells/<cell>.runs` from `EVO2_REMOTE_RUN_DIR` over SSH, copies each
+recorded `data/results/...` directory into the local checkout, and publishes
+once from those local paths. In local mode (`--local` or `EVO2_SSH=""` with no
+explicit `--ssh-route`), `aggregate_cells.sh` enforces that every run directory
+listed in `cells/<cell>.runs` exists inside the local checkout (shared-path
+requirement).
 `EVO2_WORKER`, `EVO2_REMOTE_WORKER` and `EVO2_JOB_PREFIX`
 are also what makes the driver runner-independent: a zen5 batch file that
 prints the same five-column `--list-cells` table uses the same driver,
@@ -110,7 +116,7 @@ unless `--run-dir` is given. The driver passes `EVO2_RUN_DIR` (using
 checkout even when the driver runs from another directory. It writes
 `manifest.tsv` (cell, job id, partition, time limit, budget) and `cells.tsv`
 (the table the run used) and validates every cell (and remote `sbatch`
-availability when `EVO2_SSH` is set) before submitting anything, so a bad table
+availability in remote mode) before submitting anything, so a bad table
 or missing `sbatch` never leaves a half-submitted run behind. Re-running it on
 the same run dir submits only the cells the manifest does not list yet.
 `--list` shows the effective partition and time limit per cell without

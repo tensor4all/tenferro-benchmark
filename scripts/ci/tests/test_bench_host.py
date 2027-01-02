@@ -142,17 +142,37 @@ class DefaultEvo2IdentityTest(unittest.TestCase):
         )
         local_res = subprocess.run(
             ["bash", str(SUBMIT_CELLS), "--run-dir", run_dir, "--cells", "fft,overhead_smoke", "--dry-run"],
-            env=base_env,
+            env={**base_env, "EVO2_SSH": ""},
             capture_output=True,
             text=True,
         )
         self.assertEqual(local_res.returncode, 0, local_res.stderr)
         self.assertEqual(local_res.stdout, expected_local)
 
+        explicit_local = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--local", "--run-dir", run_dir,
+             "--cells", "fft,overhead_smoke", "--dry-run"],
+            env=base_env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(explicit_local.returncode, 0, explicit_local.stderr)
+        self.assertEqual(explicit_local.stdout, expected_local)
+
         expected_ssh = expected_local.replace(
             "dry_run: sbatch ",
             "dry_run: ssh -o BatchMode=yes -o ConnectTimeout=10 evo2 sbatch ",
         )
+        # Default host resolution when EVO2_SSH is unset runs over SSH to evo2.
+        default_res = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--run-dir", run_dir, "--cells", "fft,overhead_smoke", "--dry-run"],
+            env=base_env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(default_res.returncode, 0, default_res.stderr)
+        self.assertEqual(default_res.stdout, expected_ssh)
+
         ssh_env = {**base_env, "EVO2_SSH": "evo2"}
         ssh_res = subprocess.run(
             ["bash", str(SUBMIT_CELLS), "--run-dir", run_dir, "--cells", "fft,overhead_smoke", "--dry-run"],
@@ -512,6 +532,90 @@ class SecondHostTableTest(unittest.TestCase):
         calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
         self.assertTrue(any(" custom_evo3_alias " in c and "sbatch --parsable" in c for c in calls), calls)
 
+    def test_submit_and_wait_cells_default_to_table_host_and_local_modes(self):
+        write_executable(self.bin / "squeue", FAKE_SQUEUE)
+        write_executable(self.bin / "scontrol", FAKE_SCONTROL)
+        env = {**self.base_env, "FAKE_HOSTNAME": "EVO-X2"}
+
+        # EVO2_SSH unset: resolve default evo2 from the table and use SSH.
+        run_dir = self.tmp / "run-default-host"
+        res = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--run-dir", str(run_dir), "--cells", "fft"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo2 command -v sbatch" in c for c in calls), calls)
+        self.assertTrue(any(" evo2 sbatch --parsable " in c for c in calls), calls)
+        wait_res = subprocess.run(
+            ["bash", str(WAIT_CELLS), "--once", str(run_dir)],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(wait_res.returncode, 0, wait_res.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo2 scontrol show job -o 20001" in c for c in calls), calls)
+
+        # EVO2_SSH="" selects local execution for both submit and wait.
+        (self.tmp / "ssh.calls").unlink()
+        local_run = self.tmp / "run-local-host"
+        local_res = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--run-dir", str(local_run), "--cells", "fft"],
+            env={**env, "EVO2_SSH": ""},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(local_res.returncode, 0, local_res.stderr)
+        self.assertTrue((local_run / "manifest.tsv").is_file())
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+        local_wait = subprocess.run(
+            ["bash", str(WAIT_CELLS), "--once", str(local_run)],
+            env={**env, "EVO2_SSH": ""},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(local_wait.returncode, 0, local_wait.stderr)
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+
+    def test_local_mode_refuses_hostname_mismatch(self):
+        write_executable(self.bin / "squeue", FAKE_SQUEUE)
+        write_executable(self.bin / "scontrol", FAKE_SCONTROL)
+        run_dir = self.tmp / "run-local-mismatch"
+        run_dir.mkdir()
+        (run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "fft\t20001\tperf\t00:30:00\t15\n",
+            encoding="utf-8",
+        )
+        env = {**self.base_env, "FAKE_HOSTNAME": "EVO-X2"}
+        checks = [
+            (["bash", str(SUBMIT_CELLS), "--local", "--host", "evo3",
+              "--run-dir", str(self.tmp / "run-mismatch"), "--cells", "fft"], "submit_cells"),
+            (["bash", str(WAIT_CELLS), "--local", "--host", "evo3", "--once", str(run_dir)], "wait_cells"),
+            (["bash", str(SUBMIT_PERF), "--local", "--host", "evo3", "--cells", "compute_t1"], "submit_perf"),
+            (["bash", str(AGGREGATE_CELLS), "--local", "--host", "evo3", str(run_dir)], "aggregate_cells"),
+        ]
+        for cmd, label in checks:
+            res = subprocess.run(cmd, env=env, capture_output=True, text=True)
+            self.assertEqual(res.returncode, 2, (label, res.stdout, res.stderr))
+            self.assertIn("hostname mismatch", res.stderr, (label, res.stderr))
+            self.assertIn("local hostname check failed", res.stderr, (label, res.stderr))
+        self.assertFalse((self.tmp / "sbatch").exists())
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+
+        # With EVO2_SSH="" the same local check applies (no --local flag needed).
+        no_ssh = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--host", "evo3", "--cells", "compute_t1"],
+            env={**env, "EVO2_SSH": ""},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(no_ssh.returncode, 2, no_ssh.stdout + no_ssh.stderr)
+        self.assertIn("local hostname check failed", no_ssh.stderr)
+
     def test_wait_and_aggregate_cells_support_second_host_and_work_root(self):
         run_dir = self.tmp / "run-wait"
         run_dir.mkdir()
@@ -559,6 +663,7 @@ class SecondHostTableTest(unittest.TestCase):
             "EVO2_REPO_DIR": str(local_repo),
             "EVO2_PYTHON": str(fake_py),
             "PY_LOG": str(py_log),
+            "FAKE_HOSTNAME": "EVO-X3",
         }
         agg_wrong_host = subprocess.run(
             ["bash", str(AGGREGATE_CELLS), "--host", "evo3", str(run_dir)],
