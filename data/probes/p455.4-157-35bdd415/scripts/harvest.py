@@ -167,10 +167,13 @@ for key in sorted(groups, key=sort_key):
         b2, _, _, _ = parse_variant(r["variant"])
         if b2 != variant:
             continue
-        if cell == "qr" and r["kind"] == "raw":
-            ph = "first" if int(r["index"]) == 0 else "later"
-            if ph != phase:
+        if cell in ("qr", "gemm"):
+            if r["kind"] != "raw":
                 continue
+            if cell == "qr":
+                ph = "first" if int(r["index"]) == 0 else "later"
+                if ph != phase:
+                    continue
         try:
             m = float(r["mhz"])
             if m > 0:
