@@ -1,0 +1,6 @@
+step	cell_id	job_id	dependency	args	time_limit	nice	submitted_at
+B-p455.4-build	B-p455.4-build	11143	-	build	00:30:00	23000	2027-01-02T11:59:48
+B-p455.4-qr	B-p455.4-qr	11144	afterok:11143	qr	00:15:00	21500	2027-01-02T11:59:48
+B-p455.4-gemm	B-p455.4-gemm	11145	afterok:11143,afterany:11144	gemm	00:15:00	21500	2027-01-02T11:59:48
+B-p455.4-narrow	B-p455.4-narrow	11146	afterok:11143,afterany:11145	narrow	00:15:00	21500	2027-01-02T11:59:48
+B-p455.4-dot	B-p455.4-dot	11147	afterok:11143,afterany:11146	dot	00:15:00	21500	2027-01-02T11:59:48
