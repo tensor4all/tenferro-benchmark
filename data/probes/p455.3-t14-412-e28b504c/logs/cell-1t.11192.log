@@ -1,0 +1,9 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+CELL_START job=11192 kind=1t rounds=5 host=EVO-X2 nproc=16 nproc_all=16 cpus_allowed_list=0-15
+launch round=1 side=before threads=1 pin=0 observer_cpu=1 order=AB-1 start=2027-01-02T07:01:55+00:00
+idle gate failed for cpu_ops: ERROR: refusing to collect benchmark timings on a busy host.
+Competing compiler/test/benchmark processes:
+ 175985 python3 -I $WORKDIR/scripts/run_cell.py --bin-dir $WORKDIR/bin/before --side before --revision c86b7f13d505f183db97e896f4cf1eb9f6f41641 --threads 1 --round 1 --or
+Wait for them to finish, or set BENCHMARK_ALLOW_BUSY_HOST=1 for non-publication diagnostics.
+
