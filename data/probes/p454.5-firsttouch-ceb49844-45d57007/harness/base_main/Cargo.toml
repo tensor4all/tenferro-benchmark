@@ -6,8 +6,8 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-tenferro-cpu = { path = "../../../src/base_main/crates/tenferro-cpu" }
-tenferro-tensor = { path = "../../../src/base_main/crates/tenferro-tensor" }
+tenferro-cpu = { path = "../../src/base_main/crates/tenferro-cpu" }
+tenferro-tensor = { path = "../../src/base_main/crates/tenferro-tensor" }
 libc = "0.2"
 strided-basic = "=0.19.6"
 strided-fused = "=0.19.6"
