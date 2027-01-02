@@ -3,8 +3,9 @@
 # per cell (`--exclusive`, partition `perf`). The bench host (SSH route,
 # expected hostname, and work root) comes from campaign_toolkit/hosts.yaml
 # (default: evo2); pass --host <name> or --ssh-route <route> to target another
-# host, or --local / EVO2_SSH="" (with no explicit --ssh-route) for local
-# execution.
+# host, or --local / EVO2_SSH="" (with no explicit --host/--ssh-route) for
+# local execution on the default evo2 target; another host keeps SSH unless
+# --local is given.
 #
 # Usage:
 #   scripts/evo2/submit_perf_cells.sh [--host NAME] [--ssh-route ROUTE] [--local]
@@ -12,8 +13,9 @@
 #
 # Environment:
 #   BENCH_HOST        default for --host (short name in campaign_toolkit/hosts.yaml)
-#   EVO2_SSH          ssh route override for evo2 (set to empty for local;
-#                     an unregistered alias resolves to evo2 and checks
+#   EVO2_SSH          ssh route override for evo2 (set to empty for local on
+#                     the default evo2 target; another host keeps SSH unless
+#                     --local is given; an unregistered alias resolves to evo2 and checks
 #                     EVO-X2; a value matching another table host's name or
 #                     alias selects that host; another host via an
 #                     unregistered alias needs --host <name> --ssh-route
@@ -69,13 +71,14 @@ while (( $# > 0 )); do
 done
 
 EFFECTIVE_ROUTE="$SSH_ROUTE_ARG"
-if (( LOCAL_MODE == 0 )) && [[ -z "$EFFECTIVE_ROUTE" && -z "$HOST_ARG" && -n "${EVO2_SSH:-}" ]]; then
+if [[ -z "$EFFECTIVE_ROUTE" && -z "$HOST_ARG" && -n "${EVO2_SSH:-}" ]]; then
     EFFECTIVE_ROUTE="${EVO2_SSH:-}"
 fi
 evo2_resolve_host "$HOST_ARG" "$EFFECTIVE_ROUTE" || exit $?
 if (( LOCAL_MODE == 1 )); then
     SSH_TARGET=""
-elif [[ -z "$SSH_ROUTE_ARG" && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
+elif [[ -z "$SSH_ROUTE_ARG" && "$RESOLVED_HOST_NAME" == "evo2" \
+        && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
     SSH_TARGET=""
 else
     SSH_TARGET="$RESOLVED_SSH_ROUTE"

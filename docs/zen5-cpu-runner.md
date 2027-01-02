@@ -71,9 +71,11 @@ hostname, and work root) come from `campaign_toolkit/hosts.yaml` (default
 `evo2`, with `--host <name>` and `--ssh-route <route>` supported by
 `submit_cells.sh`, `wait_cells.sh`, `aggregate_cells.sh`, and
 `submit_perf_cells.sh`). All four drivers resolve the default `evo2` host and
-use SSH by default; `--local` or `EVO2_SSH=""` (with no explicit `--ssh-route`)
-selects local execution, where the local hostname is still checked against the
-resolved host's expected hostname. `EVO2_SSH` overrides `evo2`'s SSH route: an
+use SSH by default; `--local`, or `EVO2_SSH=""` (with no explicit
+`--host`/`--ssh-route`) for the default `evo2` target, selects local execution,
+where the local hostname is still checked against the resolved host's expected
+hostname. A host other than `evo2` keeps SSH unless `--local` is given.
+`EVO2_SSH` overrides `evo2`'s SSH route: an
 unregistered alias resolves to `evo2` (and checks `EVO-X2`), while a value
 matching another table host's name or alias selects that host. Targeting
 another host through an unregistered alias requires `--host <name>

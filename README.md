@@ -156,9 +156,10 @@ Profile-specific:
   MAX+ 395, 1 cell = 1 exclusive Slurm job). Bench host settings (SSH route,
   expected hostname, and work root) come from `campaign_toolkit/hosts.yaml`
   (default `evo2`). The Slurm drivers in `scripts/evo2/` resolve that default
-  host and run over SSH; pass `--local` or set `EVO2_SSH=""` (with no explicit
-  `--ssh-route`) for local execution, and pass `--host <name>` and/or
-  `--ssh-route <route>` to target another host. `EVO2_SSH` overrides `evo2`'s
+  host and run over SSH; pass `--local`, or set `EVO2_SSH=""` (with no explicit
+  `--host`/`--ssh-route`) for local execution on the default `evo2` target, and
+  pass `--host <name>` and/or `--ssh-route <route>` to target another host. A
+  host other than `evo2` keeps SSH unless `--local` is given. `EVO2_SSH` overrides `evo2`'s
   SSH route: an unregistered alias resolves to `evo2` (and checks `EVO-X2`),
   while a value matching another table host's name or alias selects that host.
   Targeting another host through an unregistered alias requires

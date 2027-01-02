@@ -45,7 +45,9 @@
 #   EVO2_JOBCOMP_LOG         Slurm job completion log fallback (default:
 #                            /var/log/slurm/jobcomp.log)
 #   EVO2_SSH                 ssh route override for evo2 (set to empty for
-#                            local execution; an unregistered alias resolves
+#                            local execution on the default evo2 target;
+#                            another host keeps SSH unless --local is given;
+#                            an unregistered alias resolves
 #                            to evo2 and checks EVO-X2; a value matching another
 #                            table host's name or alias selects that host;
 #                            another host via an unregistered alias needs
@@ -265,14 +267,15 @@ main() {
     RESOLVED_WORK_ROOT=""
     RESOLVED_WORK_ROOT_EXPANDED=""
     local effective_route="$ssh_route_arg"
-    if (( local_mode == 0 )) && [[ -z "$effective_route" && -z "$host_arg" && -n "${EVO2_SSH:-}" ]]; then
+    if [[ -z "$effective_route" && -z "$host_arg" && -n "${EVO2_SSH:-}" ]]; then
         effective_route="${EVO2_SSH:-}"
     fi
     evo2_resolve_host "$host_arg" "$effective_route" || return $?
     local use_ssh=1
     if (( local_mode == 1 )); then
         use_ssh=0
-    elif [[ -z "$ssh_route_arg" && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
+    elif [[ -z "$ssh_route_arg" && "$RESOLVED_HOST_NAME" == "evo2" \
+            && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then
         use_ssh=0
     fi
     if (( use_ssh == 1 )); then

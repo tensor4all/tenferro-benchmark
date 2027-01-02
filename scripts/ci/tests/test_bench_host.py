@@ -695,18 +695,190 @@ class SecondHostTableTest(unittest.TestCase):
             self.assertEqual(res.returncode, 2, (label, res.stdout, res.stderr))
             self.assertIn("hostname mismatch", res.stderr, (label, res.stderr))
             self.assertIn("local hostname check failed", res.stderr, (label, res.stderr))
+            self.assertIn("expects 'EVO-X3'", res.stderr, (label, res.stderr))
         self.assertFalse((self.tmp / "sbatch").exists())
         self.assertFalse((self.tmp / "ssh.calls").exists())
 
-        # With EVO2_SSH="" the same local check applies (no --local flag needed).
+        # With EVO2_SSH="" the same local check applies for the default evo2 target.
         no_ssh = subprocess.run(
-            ["bash", str(SUBMIT_PERF), "--host", "evo3", "--cells", "compute_t1"],
-            env={**env, "EVO2_SSH": ""},
+            ["bash", str(SUBMIT_PERF), "--cells", "compute_t1"],
+            env={**env, "EVO2_SSH": "", "FAKE_HOSTNAME": "EVO-X3"},
             capture_output=True,
             text=True,
         )
         self.assertEqual(no_ssh.returncode, 2, no_ssh.stdout + no_ssh.stderr)
         self.assertIn("local hostname check failed", no_ssh.stderr)
+        self.assertIn("expects 'EVO-X2'", no_ssh.stderr)
+
+    def test_local_mode_with_explicit_host_checks_that_hosts_hostname(self):
+        write_executable(self.bin / "squeue", FAKE_SQUEUE)
+        write_executable(self.bin / "scontrol", FAKE_SCONTROL)
+        env = {**self.base_env, "FAKE_HOSTNAME": "EVO-X3"}
+
+        # submit_cells --local --host evo3 resolves evo3 and runs locally.
+        run_dir = self.tmp / "run-local-evo3"
+        res = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--local", "--host", "evo3",
+             "--run-dir", str(run_dir), "--cells", "fft"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertTrue((run_dir / "manifest.tsv").is_file())
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+
+        # submit_perf_cells --local --host evo3 runs locally and uses evo3's work_root.
+        perf = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--local", "--host", "evo3", "--cells", "compute_t1"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(perf.returncode, 0, perf.stderr)
+        self.assertTrue((self.home / "bench-work/p147-3148/submitted.tsv").is_file())
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+
+        # wait_cells --local --host evo3 checks the local hostname and queries local Slurm.
+        wait = subprocess.run(
+            ["bash", str(WAIT_CELLS), "--local", "--host", "evo3", "--once", str(run_dir)],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(wait.returncode, 0, wait.stderr)
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+
+        # aggregate_cells --local --host evo3 publishes local runs without SSH.
+        local_repo = self.tmp / "local-evo3-repo"
+        local_result = local_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000003"
+        local_result.mkdir(parents=True)
+        (local_result / "run.yaml").write_text("suite_id: cpu/fft\n", encoding="utf-8")
+        (run_dir / "cells").mkdir(exist_ok=True)
+        (run_dir / "cells/fft.runs").write_text(f"{local_result}\n", encoding="utf-8")
+        fake_py = self.bin / "fake-py-local"
+        py_log = self.tmp / "py-local.argv"
+        write_executable(fake_py, "#!/usr/bin/env bash\nprintf '%s\\n' \"$@\" > \"$PY_LOG\"\n")
+        agg = subprocess.run(
+            ["bash", str(AGGREGATE_CELLS), "--local", "--host", "evo3", str(run_dir)],
+            env={**env, "EVO2_REPO_DIR": str(local_repo), "EVO2_PYTHON": str(fake_py),
+                 "PY_LOG": str(py_log)},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(agg.returncode, 0, agg.stdout + agg.stderr)
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+
+    def test_evo2_ssh_empty_with_explicit_host_keeps_ssh_to_that_host(self):
+        write_executable(self.bin / "squeue", FAKE_SQUEUE)
+        write_executable(self.bin / "scontrol", FAKE_SCONTROL)
+        base = {**self.base_env, "EVO2_SSH": ""}
+
+        # submit_cells still uses SSH to evo3 and checks evo3's remote hostname.
+        bad_run = self.tmp / "run-empty-ssh-bad"
+        bad = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--host", "evo3",
+             "--run-dir", str(bad_run), "--cells", "fft"],
+            env={**base, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(bad.returncode, 2, bad.stdout + bad.stderr)
+        self.assertIn("remote hostname check failed", bad.stderr)
+        self.assertNotIn("local hostname check failed", bad.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo3 hostname" in c for c in calls), calls)
+        self.assertFalse((self.tmp / "sbatch").exists())
+
+        ok_run = self.tmp / "run-empty-ssh-ok"
+        ok = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--host", "evo3",
+             "--run-dir", str(ok_run), "--cells", "fft"],
+            env={**base, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo3 sbatch --parsable " in c for c in calls), calls)
+
+        # submit_perf_cells still uses SSH to evo3.
+        perf_bad = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--host", "evo3", "--cells", "compute_t1"],
+            env={**base, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(perf_bad.returncode, 2, perf_bad.stdout + perf_bad.stderr)
+        self.assertIn("remote hostname check failed", perf_bad.stderr)
+        self.assertNotIn("local hostname check failed", perf_bad.stderr)
+        perf_ok = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--host", "evo3", "--cells", "compute_t1"],
+            env={**base, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(perf_ok.returncode, 0, perf_ok.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo3 " in c and "sbatch --parsable" in c for c in calls), calls)
+
+        # wait_cells still uses SSH to evo3.
+        wait_bad = subprocess.run(
+            ["bash", str(WAIT_CELLS), "--host", "evo3", "--once", str(ok_run)],
+            env={**base, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(wait_bad.returncode, 2, wait_bad.stdout + wait_bad.stderr)
+        self.assertIn("remote hostname check failed", wait_bad.stderr)
+        wait_ok = subprocess.run(
+            ["bash", str(WAIT_CELLS), "--host", "evo3", "--once", str(ok_run)],
+            env={**base, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(wait_ok.returncode, 0, wait_ok.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo3 scontrol show job -o " in c for c in calls), calls)
+
+        # aggregate_cells still uses SSH to evo3.
+        remote_repo = self.tmp / "remote-evo3-repo"
+        remote_run = remote_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000001"
+        remote_run.mkdir(parents=True)
+        (remote_run / "run.yaml").write_text("suite_id: cpu/fft\n", encoding="utf-8")
+        (ok_run / "cells").mkdir(exist_ok=True)
+        (ok_run / "cells/fft.runs").write_text(f"{remote_run}\n", encoding="utf-8")
+        dest_repo = self.tmp / "dest-evo3-repo"
+        dest_repo.mkdir()
+        fake_py = self.bin / "fake-py-evo3"
+        py_log = self.tmp / "py-evo3.argv"
+        write_executable(fake_py, "#!/usr/bin/env bash\nprintf '%s\\n' \"$@\" > \"$PY_LOG\"\n")
+        agg_env = {
+            **base,
+            "EVO2_REPO_DIR": str(dest_repo),
+            "EVO2_PYTHON": str(fake_py),
+            "PY_LOG": str(py_log),
+        }
+        agg_bad = subprocess.run(
+            ["bash", str(AGGREGATE_CELLS), "--host", "evo3", str(ok_run)],
+            env={**agg_env, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(agg_bad.returncode, 2, agg_bad.stdout + agg_bad.stderr)
+        self.assertIn("remote hostname check failed", agg_bad.stderr)
+        agg_ok = subprocess.run(
+            ["bash", str(AGGREGATE_CELLS), "--host", "evo3", str(ok_run)],
+            env={**agg_env, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(agg_ok.returncode, 0, agg_ok.stdout + agg_ok.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo3 hostname" in c for c in calls), calls)
+        self.assertTrue(any(" evo3 tar " in c for c in calls), calls)
+        fetched = dest_repo / "data/results/evo2-zen5-16c/cpu/fft/20260101_000001/run.yaml"
+        self.assertTrue(fetched.is_file())
 
     def test_wait_and_aggregate_cells_support_second_host_and_work_root(self):
         run_dir = self.tmp / "run-wait"
