@@ -70,7 +70,11 @@ class A:
   completion (`COMPLETED 0:0`, cell log and all 10 t8 idle-gate logs present),
   but its raw and summary rows were not retained anywhere (stdout is redirected
   to the cell file, not to `logs/`). Only the 16-thread wake-up rows are in
-  `rows.tsv`/`summary.*`.
+  `rows.tsv`/`summary.*`. The owner read the 8-thread wake-up rows before they
+  were lost: 264 → 173 us (B/A ≈ 0.655), 10 runs each side, for both the 20 ms
+  and 200 ms wake-up gaps. These numbers are the owner's reading and are not in
+  the committed rows. There is no rerun (owner 2026-01-02 22:15). The template
+  is changed so one file per job (separate change, not in this PR).
 
 ## Host and method
 
@@ -216,7 +220,12 @@ Before → after (B/A medians):
 ## Not covered
 
 - **Missing 8-thread wake-up cell:** job `11244` ran, but its `cells/wakeup.tsv`
-  was overwritten by job `11245`; no 8T wakeup raw/summary rows exist.
+  was overwritten by job `11245`; no 8T wakeup raw/summary rows exist. The
+  owner read them before they were lost: 264 → 173 us (B/A ≈ 0.655), 10 runs
+  each side, for both the 20 ms and 200 ms wake-up gaps; these numbers are the
+  owner's reading, not in the committed rows. No rerun (owner 2026-01-02
+  22:15); the template is changed so one file per job (separate change, not in
+  this PR).
 - No released-crate `threadteam 0.7.6` arm: both arms were built from source
   trees (`src/threadteam-base` at `858b2908`, `src/threadteam-head` at
   `8d024f6d`), both reporting version 0.7.6.
