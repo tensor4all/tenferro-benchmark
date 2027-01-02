@@ -1,0 +1,6 @@
+job=10372 kind=build side=before rc=0
+job=10373 kind=build side=after rc=0
+job=10374 cell=before-r1 rc=0 wall_s=3
+job=10375 cell=after-r1 rc=0 wall_s=3
+job=10376 cell=before-r2 rc=0 wall_s=3
+job=10377 cell=after-r2 rc=0 wall_s=3
