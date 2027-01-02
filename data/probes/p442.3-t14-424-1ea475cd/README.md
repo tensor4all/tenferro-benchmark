@@ -1,8 +1,22 @@
-# p442.3 — 424 T14 gate rows at 1ea475cd without the five repaired ops
+# p442.3 — T14 gate rows at 1ea475cd without the five repaired ops
 
 Quiet-host evo2 measurement of the T14 CPU-overhead gate harness rows for
 `tensor4all/tenferro-rs` at `1ea475cd3ca248c08965080c89bb9b59553df6fe` with the
 six `strided-*` crates patched at `05e1942ea5cf83d552a81499f5bfec75841e7a39`.
+
+This file holds 108 unique SUMMARY rows across the four measured suites (fft 3,
+ops 9, linalg 46, contraction 50). `scripts/run_launch.py` dedupes repeated
+SUMMARY prints within each launch: `harness.log` emits 130 SUMMARY lines per
+launch (fft 6, ops 18, linalg 46, contraction 60), leaving 540 unique per-launch
+rows over 5 launches, which `aggregate.py` reduces to the 108 median-over-launch
+rows below. The `424` in the directory name `p442.3-t14-424-1ea475cd` is the
+p442.3/p430.3 plan/directory label, not a row count in this file.
+
+## Gate outcomes
+
+5 gate rows: 3 FAIL — linalg `svd n=2` 211.5 ns > 200, linalg `cholesky n=2`
+71.8 ns > 60, contraction `shape=2x2 bare=plan` 106.69 ns > 60; 2 PASS — fft
+`length 4` 50.59 ns ≤ 60, ops `neg_vs_strided length 4` 7.23 ns ≤ 60.
 
 ## Source and host
 
@@ -43,6 +57,9 @@ six `strided-*` crates patched at `05e1942ea5cf83d552a81499f5bfec75841e7a39`.
   observer CPU outside the measured set; each row records its median and
   minimum MHz, and the table row is the median over launches of the per-launch
   row median (minimum over launches of the per-launch row minimum).
+  Rows recorded at 2000.0 MHz (29/46 linalg medians and 17/50 contraction
+  medians; mins 30/46 and 18/50) are reported as recorded (cpu0 sampled
+  2000000 kHz while taskset ran on another CPU).
 - **Per-launch meta:** each launch writes
   `results/meta/<suite>.launch-<n>.meta.txt` via the #750 `record_meta.py`
   (six thread-limit variables SET/UNSET, script variables, exact command line
@@ -100,6 +117,15 @@ cp README.md table.md
   per-launch MHz/raw recorder, median-over-launches aggregator, fixed-profile
   checker.
 - `jobs.tsv` — Slurm job records.
+- `results/` — per-launch `harness.log`, `raw.log`, `rows.tsv` and `freq.txt`
+  under `results/launches/<suite>/launch-<n>/`, per-suite `summary.tsv`,
+  aggregated `results/<suite>.log`, and `results/meta/`.
+- `logs/` — Slurm build and cell logs (`build.10905.log`, `build.meta.txt`,
+  `cell.11112.log`, `cell.11113.log`, `cell.11114.log`).
+- `bin/<suite>_cpu_overhead_gate.sha256` — binary sha256 checksums for the four
+  suites.
+- `events.log` — event log.
+- `table.md` — identical copy of this README (`cp README.md table.md`).
 
 ## fft (3 rows)
 
