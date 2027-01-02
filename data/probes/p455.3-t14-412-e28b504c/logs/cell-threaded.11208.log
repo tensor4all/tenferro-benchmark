@@ -1,0 +1,45 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+CELL_START job=11208 kind=threaded rounds=5 host=EVO-X2 nproc=16 nproc_all=16 cpus_allowed_list=0-15
+launch round=1 side=before threads=4 pin=0-3 observer_cpu=4 order=AB-1 start=2027-01-02T08:19:31+00:00
+CELL_DONE side=before round=1 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.3 out=$WORKDIR/results/cells-tthreaded-11208/round-1/before/t4/rows-t4-before-r1.tsv
+launch round=1 side=before threads=8 pin=0-7 observer_cpu=8 order=AB-1 start=2027-01-02T08:20:10+00:00
+CELL_DONE side=before round=1 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.7 out=$WORKDIR/results/cells-tthreaded-11208/round-1/before/t8/rows-t8-before-r1.tsv
+launch round=1 side=after threads=4 pin=0-3 observer_cpu=4 order=AB-2 start=2027-01-02T08:20:46+00:00
+CELL_DONE side=after round=1 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.5 out=$WORKDIR/results/cells-tthreaded-11208/round-1/after/t4/rows-t4-after-r1.tsv
+launch round=1 side=after threads=8 pin=0-7 observer_cpu=8 order=AB-2 start=2027-01-02T08:21:26+00:00
+CELL_DONE side=after round=1 threads=8 rows=171 ok=171 non_ok=0 wall_s=36.0 out=$WORKDIR/results/cells-tthreaded-11208/round-1/after/t8/rows-t8-after-r1.tsv
+launch round=2 side=before threads=4 pin=0-3 observer_cpu=4 order=AB-1 start=2027-01-02T08:22:03+00:00
+CELL_DONE side=before round=2 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.5 out=$WORKDIR/results/cells-tthreaded-11208/round-2/before/t4/rows-t4-before-r2.tsv
+launch round=2 side=before threads=8 pin=0-7 observer_cpu=8 order=AB-1 start=2027-01-02T08:22:43+00:00
+CELL_DONE side=before round=2 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.6 out=$WORKDIR/results/cells-tthreaded-11208/round-2/before/t8/rows-t8-before-r2.tsv
+launch round=2 side=after threads=4 pin=0-3 observer_cpu=4 order=AB-2 start=2027-01-02T08:23:19+00:00
+CELL_DONE side=after round=2 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.5 out=$WORKDIR/results/cells-tthreaded-11208/round-2/after/t4/rows-t4-after-r2.tsv
+launch round=2 side=after threads=8 pin=0-7 observer_cpu=8 order=AB-2 start=2027-01-02T08:23:59+00:00
+CELL_DONE side=after round=2 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.9 out=$WORKDIR/results/cells-tthreaded-11208/round-2/after/t8/rows-t8-after-r2.tsv
+launch round=3 side=before threads=4 pin=0-3 observer_cpu=4 order=AB-1 start=2027-01-02T08:24:35+00:00
+CELL_DONE side=before round=3 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.5 out=$WORKDIR/results/cells-tthreaded-11208/round-3/before/t4/rows-t4-before-r3.tsv
+launch round=3 side=before threads=8 pin=0-7 observer_cpu=8 order=AB-1 start=2027-01-02T08:25:15+00:00
+CELL_DONE side=before round=3 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.9 out=$WORKDIR/results/cells-tthreaded-11208/round-3/before/t8/rows-t8-before-r3.tsv
+launch round=3 side=after threads=4 pin=0-3 observer_cpu=4 order=AB-2 start=2027-01-02T08:25:52+00:00
+CELL_DONE side=after round=3 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.3 out=$WORKDIR/results/cells-tthreaded-11208/round-3/after/t4/rows-t4-after-r3.tsv
+launch round=3 side=after threads=8 pin=0-7 observer_cpu=8 order=AB-2 start=2027-01-02T08:26:31+00:00
+CELL_DONE side=after round=3 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.8 out=$WORKDIR/results/cells-tthreaded-11208/round-3/after/t8/rows-t8-after-r3.tsv
+launch round=4 side=before threads=4 pin=0-3 observer_cpu=4 order=AB-1 start=2027-01-02T08:27:08+00:00
+CELL_DONE side=before round=4 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.3 out=$WORKDIR/results/cells-tthreaded-11208/round-4/before/t4/rows-t4-before-r4.tsv
+launch round=4 side=before threads=8 pin=0-7 observer_cpu=8 order=AB-1 start=2027-01-02T08:27:48+00:00
+CELL_DONE side=before round=4 threads=8 rows=171 ok=171 non_ok=0 wall_s=36.0 out=$WORKDIR/results/cells-tthreaded-11208/round-4/before/t8/rows-t8-before-r4.tsv
+launch round=4 side=after threads=4 pin=0-3 observer_cpu=4 order=AB-2 start=2027-01-02T08:28:24+00:00
+CELL_DONE side=after round=4 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.5 out=$WORKDIR/results/cells-tthreaded-11208/round-4/after/t4/rows-t4-after-r4.tsv
+launch round=4 side=after threads=8 pin=0-7 observer_cpu=8 order=AB-2 start=2027-01-02T08:29:04+00:00
+CELL_DONE side=after round=4 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.8 out=$WORKDIR/results/cells-tthreaded-11208/round-4/after/t8/rows-t8-after-r4.tsv
+launch round=5 side=before threads=4 pin=0-3 observer_cpu=4 order=AB-1 start=2027-01-02T08:29:40+00:00
+CELL_DONE side=before round=5 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.4 out=$WORKDIR/results/cells-tthreaded-11208/round-5/before/t4/rows-t4-before-r5.tsv
+launch round=5 side=before threads=8 pin=0-7 observer_cpu=8 order=AB-1 start=2027-01-02T08:30:20+00:00
+CELL_DONE side=before round=5 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.8 out=$WORKDIR/results/cells-tthreaded-11208/round-5/before/t8/rows-t8-before-r5.tsv
+launch round=5 side=after threads=4 pin=0-3 observer_cpu=4 order=AB-2 start=2027-01-02T08:30:56+00:00
+CELL_DONE side=after round=5 threads=4 rows=176 ok=176 non_ok=0 wall_s=39.3 out=$WORKDIR/results/cells-tthreaded-11208/round-5/after/t4/rows-t4-after-r5.tsv
+launch round=5 side=after threads=8 pin=0-7 observer_cpu=8 order=AB-2 start=2027-01-02T08:31:36+00:00
+CELL_DONE side=after round=5 threads=8 rows=171 ok=171 non_ok=0 wall_s=35.9 out=$WORKDIR/results/cells-tthreaded-11208/round-5/after/t8/rows-t8-after-r5.tsv
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+CELL_JOB_OK job=11208 kind=threaded rounds=5 wall_s=762 end=2027-01-02T08:32:13+00:00

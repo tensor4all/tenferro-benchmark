@@ -1,0 +1,25 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+CELL_START job=11207 kind=1t rounds=5 host=EVO-X2 nproc=16 nproc_all=16 cpus_allowed_list=0-15
+launch round=1 side=before threads=1 pin=0 observer_cpu=1 order=AB-1 start=2027-01-02T08:13:10+00:00
+CELL_DONE side=before round=1 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.2 out=$WORKDIR/results/cells-t1t-11207/round-1/before/t1/rows-t1-before-r1.tsv
+launch round=1 side=after threads=1 pin=0 observer_cpu=1 order=AB-2 start=2027-01-02T08:13:47+00:00
+CELL_DONE side=after round=1 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.3 out=$WORKDIR/results/cells-t1t-11207/round-1/after/t1/rows-t1-after-r1.tsv
+launch round=2 side=before threads=1 pin=0 observer_cpu=1 order=AB-1 start=2027-01-02T08:14:25+00:00
+CELL_DONE side=before round=2 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.3 out=$WORKDIR/results/cells-t1t-11207/round-2/before/t1/rows-t1-before-r2.tsv
+launch round=2 side=after threads=1 pin=0 observer_cpu=1 order=AB-2 start=2027-01-02T08:15:03+00:00
+CELL_DONE side=after round=2 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.2 out=$WORKDIR/results/cells-t1t-11207/round-2/after/t1/rows-t1-after-r2.tsv
+launch round=3 side=before threads=1 pin=0 observer_cpu=1 order=AB-1 start=2027-01-02T08:15:41+00:00
+CELL_DONE side=before round=3 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.2 out=$WORKDIR/results/cells-t1t-11207/round-3/before/t1/rows-t1-before-r3.tsv
+launch round=3 side=after threads=1 pin=0 observer_cpu=1 order=AB-2 start=2027-01-02T08:16:18+00:00
+CELL_DONE side=after round=3 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.2 out=$WORKDIR/results/cells-t1t-11207/round-3/after/t1/rows-t1-after-r3.tsv
+launch round=4 side=before threads=1 pin=0 observer_cpu=1 order=AB-1 start=2027-01-02T08:16:56+00:00
+CELL_DONE side=before round=4 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.4 out=$WORKDIR/results/cells-t1t-11207/round-4/before/t1/rows-t1-before-r4.tsv
+launch round=4 side=after threads=1 pin=0 observer_cpu=1 order=AB-2 start=2027-01-02T08:17:34+00:00
+CELL_DONE side=after round=4 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.3 out=$WORKDIR/results/cells-t1t-11207/round-4/after/t1/rows-t1-after-r4.tsv
+launch round=5 side=before threads=1 pin=0 observer_cpu=1 order=AB-1 start=2027-01-02T08:18:12+00:00
+CELL_DONE side=before round=5 threads=1 rows=65 ok=65 non_ok=0 wall_s=38.6 out=$WORKDIR/results/cells-t1t-11207/round-5/before/t1/rows-t1-before-r5.tsv
+launch round=5 side=after threads=1 pin=0 observer_cpu=1 order=AB-2 start=2027-01-02T08:18:51+00:00
+CELL_DONE side=after round=5 threads=1 rows=65 ok=65 non_ok=0 wall_s=37.2 out=$WORKDIR/results/cells-t1t-11207/round-5/after/t1/rows-t1-after-r5.tsv
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+CELL_JOB_OK job=11207 kind=1t rounds=5 wall_s=379 end=2027-01-02T08:19:29+00:00

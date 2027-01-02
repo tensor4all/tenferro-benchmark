@@ -1,0 +1,7 @@
+kind	cell	job_id	dependency	time_limit	state	exit	nice	runtime
+build	before	11190	-	00:30:00	COMPLETED	0:0	13000	00:14:11
+build	after	11191	-	00:30:00	COMPLETED	0:0	13000	00:15:24
+cell	1t	11192	afterok:11190:11191	00:20:00	FAILED	1:0	12000	00:00:05
+cell	threaded	11193	afterok:11190:11191,afterany:11192	00:50:00	FAILED	1:0	15000	00:00:04
+cell	1t	11207	-	00:20:00	COMPLETED	0:0	12000	00:06:20
+cell	threaded	11208	afterany:11207	00:50:00	COMPLETED	0:0	15000	00:12:43
