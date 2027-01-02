@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run on evo from the local staging folder: copies the prepared work folder to
-# evo2:~/work/p454.3-3541-a8374462/ (without clone/target/bin/results/logs)
+# evo2:~/work/p454.3b-3541-d9e97e48/ (without clone/target/bin/results/logs)
 # and runs scripts/submit_evo2.sh there.
 set -euo pipefail
 WORK="${WORK:-$PWD}"
