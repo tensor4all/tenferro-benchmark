@@ -82,7 +82,8 @@ def main():
     kind, width, *flags = sys.argv[1:]
     threads = int(width)
     rehearse = flags == ['--rehearse']
-    assert kind in ('short', 'large') and threads in (1, 4, 8) and (not flags or rehearse)
+    dry = flags == ['--dry']
+    assert kind in ('short', 'large') and threads in (1, 4, 8) and (not flags or rehearse or dry)
     allowed = os.sched_getaffinity(0)
     domains = sorted({tuple(cpulist((SYS / f'cpu{cpu}/cache/index3/shared_cpu_list').read_text()))
                       for cpu in allowed})
@@ -91,12 +92,12 @@ def main():
     observer = allowed - domain
     os.sched_setaffinity(0, observer)
     print(f'{kind=} {threads=} measured={mask(cpus)} observer={mask(observer)}', flush=True)
-    folder = Path('rehearsal' if rehearse else 'cells')
+    folder = Path('rehearsal' if rehearse or dry else 'cells')
     folder.mkdir(exist_ok=True)
     with (folder / f'{kind}-t{threads}.csv').open('x', newline='') as out:
         writer = csv.writer(out)
         writer.writerow('form,shape,axis,mode,sample,batch_ops,ns,kind,threads,round,arm,host,job,measured,observer,boost,governor,cap_khz,mhz_before,mhz_after,sha256'.split(','))
-        for round_id, pair in enumerate(('BA',) if rehearse else ('BA', 'AB', 'BA', 'AB', 'BA'), 1):
+        for round_id, pair in enumerate(('B',) if dry else ('BA',) if rehearse else ('BA', 'AB', 'BA', 'AB', 'BA'), 1):
             for phase in pair:
                 arm = {'A': 'before', 'B': 'after'}[phase]
                 binary = Path(f'bin/{arm}')
@@ -105,7 +106,8 @@ def main():
                 idle(domain)
                 boost, gov, cap, mhz_before = power(cpus, rehearse)
                 print(f'launch round={round_id} arm={arm}', flush=True)
-                result = subprocess.check_output(['taskset', '-c', mask(cpus), str(binary), width, kind], text=True)
+                args = ['taskset', '-c', mask(cpus), str(binary), width, kind]
+                result = subprocess.check_output(args + (['--dry'] if dry else []), text=True)
                 boost_after, gov_after, cap_after, mhz_after = power(cpus, rehearse)
                 if not rehearse and (boost, gov, cap) != (boost_after, gov_after, cap_after):
                     raise RuntimeError('power state changed mid-launch')

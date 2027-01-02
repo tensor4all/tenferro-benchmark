@@ -5,11 +5,13 @@ use tenferro_cpu::{CpuEngine, Pool};
 use tenferro_runtime::{ExecutionEngine, GraphCompiler, Runtime, TraceContext};
 
 fn sample<T>(key: &str, steps: usize, mut run: impl FnMut() -> T) {
-    for _ in 0..3 {
+    let dry = std::env::args().nth(3).as_deref() == Some("--dry");
+    let steps = if dry { 1 } else { steps };
+    for _ in 0..if dry { 1 } else { 3 } {
         black_box(run());
     }
     let mut held = Vec::with_capacity(steps);
-    for i in 0..15 {
+    for i in 0..if dry { 1 } else { 15 } {
         let start = Instant::now();
         for _ in 0..steps {
             held.push(black_box(run()));
