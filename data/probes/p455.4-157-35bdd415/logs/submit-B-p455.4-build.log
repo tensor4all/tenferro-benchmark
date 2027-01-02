@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=23000 --time=00:30:00 --chdir=~/work/p455.4-157-35bdd415 --job-name=B-p455.4-build --output=~/work/p455.4-157-35bdd415/logs/%j.out --error=~/work/p455.4-157-35bdd415/logs/%j.err ~/work/p455.4-157-35bdd415/scripts/build.sbatch build
+rc=0
+11143
+
+

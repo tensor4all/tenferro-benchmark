@@ -1,0 +1,18 @@
+[package]
+name = "tt157-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+threadteam = { path = "@THREADTEAM@" }
+colmat = { version = "=0.37.2", default-features = false, features = ["std", "threadteam"] }
+tenferro-cpu = { version = "=0.19.1", default-features = false, features = ["dtype-c64", "route-report"] }
+tenferro-tensor = "=0.19.1"
+libc = "0.2"
+
+[patch.crates-io]
+threadteam = { path = "@THREADTEAM@" }
+
+[profile.release]
+debug = 0

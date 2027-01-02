@@ -1,0 +1,1 @@
+power check (build-after): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16

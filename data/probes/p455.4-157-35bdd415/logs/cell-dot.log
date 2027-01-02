@@ -1,0 +1,230 @@
+=== p455.4 cell=dot job=11147 rehearse=0 host=EVO-X2 nproc=16 rounds=3 start=2027-01-02T12:23:28+09:00 ===
+pid 4042982's current affinity list: 0-15
+power check (cell-dot-before): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+cpu0 busy=0.000
+cpu1 busy=0.010
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.007
+cpu15 busy=0.000
+idle gate: window=3.0s max_busy=0.05 worst=0.010 ok
+--- arm=a tag=r1s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 1 start=2027-01-02T12:23:31+09:00 ---
+--- arm=a tag=r1s1a done end=2027-01-02T12:23:31+09:00 ---
+--- arm=b tag=r1s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 1 start=2027-01-02T12:23:31+09:00 ---
+--- arm=b tag=r1s2b done end=2027-01-02T12:23:31+09:00 ---
+--- arm=b tag=r1s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 1 start=2027-01-02T12:23:31+09:00 ---
+--- arm=b tag=r1s3b done end=2027-01-02T12:23:31+09:00 ---
+--- arm=a tag=r1s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 1 start=2027-01-02T12:23:31+09:00 ---
+--- arm=a tag=r1s4a done end=2027-01-02T12:23:31+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.003
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.003
+cpu15 busy=0.007
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag=r2s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 1 start=2027-01-02T12:23:34+09:00 ---
+--- arm=a tag=r2s1a done end=2027-01-02T12:23:34+09:00 ---
+--- arm=b tag=r2s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 1 start=2027-01-02T12:23:34+09:00 ---
+--- arm=b tag=r2s2b done end=2027-01-02T12:23:34+09:00 ---
+--- arm=b tag=r2s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 1 start=2027-01-02T12:23:34+09:00 ---
+--- arm=b tag=r2s3b done end=2027-01-02T12:23:35+09:00 ---
+--- arm=a tag=r2s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 1 start=2027-01-02T12:23:35+09:00 ---
+--- arm=a tag=r2s4a done end=2027-01-02T12:23:35+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.003
+cpu15 busy=0.007
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag=r3s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 1 start=2027-01-02T12:23:38+09:00 ---
+--- arm=a tag=r3s1a done end=2027-01-02T12:23:38+09:00 ---
+--- arm=b tag=r3s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 1 start=2027-01-02T12:23:38+09:00 ---
+--- arm=b tag=r3s2b done end=2027-01-02T12:23:38+09:00 ---
+--- arm=b tag=r3s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 1 start=2027-01-02T12:23:38+09:00 ---
+--- arm=b tag=r3s3b done end=2027-01-02T12:23:38+09:00 ---
+--- arm=a tag=r3s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 1 start=2027-01-02T12:23:38+09:00 ---
+--- arm=a tag=r3s4a done end=2027-01-02T12:23:38+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.003
+cpu15 busy=0.007
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag=r1s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 2 start=2027-01-02T12:23:41+09:00 ---
+--- arm=a tag=r1s1a done end=2027-01-02T12:23:42+09:00 ---
+--- arm=b tag=r1s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 2 start=2027-01-02T12:23:42+09:00 ---
+--- arm=b tag=r1s2b done end=2027-01-02T12:23:42+09:00 ---
+--- arm=b tag=r1s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 2 start=2027-01-02T12:23:42+09:00 ---
+--- arm=b tag=r1s3b done end=2027-01-02T12:23:42+09:00 ---
+--- arm=a tag=r1s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 2 start=2027-01-02T12:23:42+09:00 ---
+--- arm=a tag=r1s4a done end=2027-01-02T12:23:42+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.007
+cpu15 busy=0.003
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag=r2s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 2 start=2027-01-02T12:23:45+09:00 ---
+--- arm=a tag=r2s1a done end=2027-01-02T12:23:45+09:00 ---
+--- arm=b tag=r2s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 2 start=2027-01-02T12:23:45+09:00 ---
+--- arm=b tag=r2s2b done end=2027-01-02T12:23:46+09:00 ---
+--- arm=b tag=r2s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 2 start=2027-01-02T12:23:46+09:00 ---
+--- arm=b tag=r2s3b done end=2027-01-02T12:23:46+09:00 ---
+--- arm=a tag=r2s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 2 start=2027-01-02T12:23:46+09:00 ---
+--- arm=a tag=r2s4a done end=2027-01-02T12:23:46+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.017
+cpu15 busy=0.043
+idle gate: window=3.0s max_busy=0.05 worst=0.043 ok
+--- arm=a tag=r3s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 2 start=2027-01-02T12:23:49+09:00 ---
+--- arm=a tag=r3s1a done end=2027-01-02T12:23:49+09:00 ---
+--- arm=b tag=r3s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 2 start=2027-01-02T12:23:49+09:00 ---
+--- arm=b tag=r3s2b done end=2027-01-02T12:23:49+09:00 ---
+--- arm=b tag=r3s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 2 start=2027-01-02T12:23:49+09:00 ---
+--- arm=b tag=r3s3b done end=2027-01-02T12:23:50+09:00 ---
+--- arm=a tag=r3s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 2 start=2027-01-02T12:23:50+09:00 ---
+--- arm=a tag=r3s4a done end=2027-01-02T12:23:50+09:00 ---
+cpu0 busy=0.003
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.003
+cpu15 busy=0.007
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag=r1s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 4 start=2027-01-02T12:23:53+09:00 ---
+--- arm=a tag=r1s1a done end=2027-01-02T12:23:53+09:00 ---
+--- arm=b tag=r1s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 4 start=2027-01-02T12:23:53+09:00 ---
+--- arm=b tag=r1s2b done end=2027-01-02T12:23:53+09:00 ---
+--- arm=b tag=r1s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 4 start=2027-01-02T12:23:53+09:00 ---
+--- arm=b tag=r1s3b done end=2027-01-02T12:23:53+09:00 ---
+--- arm=a tag=r1s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 4 start=2027-01-02T12:23:53+09:00 ---
+--- arm=a tag=r1s4a done end=2027-01-02T12:23:54+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.007
+cpu15 busy=0.003
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag=r2s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 4 start=2027-01-02T12:23:57+09:00 ---
+--- arm=a tag=r2s1a done end=2027-01-02T12:23:57+09:00 ---
+--- arm=b tag=r2s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 4 start=2027-01-02T12:23:57+09:00 ---
+--- arm=b tag=r2s2b done end=2027-01-02T12:23:57+09:00 ---
+--- arm=b tag=r2s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 4 start=2027-01-02T12:23:57+09:00 ---
+--- arm=b tag=r2s3b done end=2027-01-02T12:23:57+09:00 ---
+--- arm=a tag=r2s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 4 start=2027-01-02T12:23:57+09:00 ---
+--- arm=a tag=r2s4a done end=2027-01-02T12:23:57+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.003
+cpu15 busy=0.003
+idle gate: window=3.0s max_busy=0.05 worst=0.003 ok
+--- arm=a tag=r3s1a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 4 start=2027-01-02T12:24:00+09:00 ---
+--- arm=a tag=r3s1a done end=2027-01-02T12:24:01+09:00 ---
+--- arm=b tag=r3s2b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 4 start=2027-01-02T12:24:01+09:00 ---
+--- arm=b tag=r3s2b done end=2027-01-02T12:24:01+09:00 ---
+--- arm=b tag=r3s3b sha256=d316e3e5f575fae82ba6b4d624f809e13f696f8ad27ee98bd43d93c22f990936 cmd=dot 4 start=2027-01-02T12:24:01+09:00 ---
+--- arm=b tag=r3s3b done end=2027-01-02T12:24:01+09:00 ---
+--- arm=a tag=r3s4a sha256=4851d6ad2a1d2572a997cbc4d3cb2e712468a6b03e1a6667bc3a6f8e43de856e cmd=dot 4 start=2027-01-02T12:24:01+09:00 ---
+--- arm=a tag=r3s4a done end=2027-01-02T12:24:01+09:00 ---
+power check (cell-dot-after): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+=== p455.4 cell=dot done end=2027-01-02T12:24:01+09:00 ===

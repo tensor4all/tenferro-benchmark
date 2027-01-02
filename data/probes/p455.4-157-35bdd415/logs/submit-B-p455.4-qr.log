@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=21500 --time=00:15:00 --chdir=~/work/p455.4-157-35bdd415 --job-name=B-p455.4-qr --output=~/work/p455.4-157-35bdd415/logs/%j.out --error=~/work/p455.4-157-35bdd415/logs/%j.err --dependency=afterok:11143 ~/work/p455.4-157-35bdd415/scripts/cell.sbatch qr
+rc=0
+11144
+
+
