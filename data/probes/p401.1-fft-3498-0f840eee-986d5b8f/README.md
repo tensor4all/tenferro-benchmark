@@ -14,7 +14,8 @@ Quiet-host evo2 paired measurement of the FFT `cpu_overhead_gate` example
 
 `tensor4all/tenferro-rs#3498` merged at `2026-12-31T08:08:12Z`. The measured
 AFTER revision `986d5b8fb3afb53e5e767a32a2b1d9c305fe14cb` is **2 commits behind
-the merged head** `01e3f280` (merged commit). These rows measure the head that
+the final PR head** `01e3f280` (merge commit
+`cbe1f5d5c79abb7ed079a1601263c63abc265222`). These rows measure the head that
 was submitted to the gate, not the final merge commit.
 
 ## Host and measurement conditions
