@@ -1,0 +1,12 @@
+[workspace]
+
+[package]
+name = "bench_or_base"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tenferro-core = { path = "../../../src/base_or/crates/tenferro-core" }
+tenferro-cpu = { path = "../../../src/base_or/crates/tenferro-cpu" }
+tenferro-ops = { path = "../../../src/base_or/crates/tenferro-ops" }
+libc = "0.2"
