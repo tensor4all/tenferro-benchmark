@@ -1,0 +1,7 @@
+kind	cell	job_id	dependency	time_limit	state	exit
+build	before	10372	afterany:10371	00:30:00	COMPLETED	0:0
+build	after	10373	afterany:10371	00:30:00	COMPLETED	0:0
+cell	before-r1	10374	afterok:10372	00:10:00	COMPLETED	0:0
+cell	after-r1	10375	afterok:10373,afterany:10374	00:10:00	COMPLETED	0:0
+cell	before-r2	10376	afterok:10372,afterany:10375	00:10:00	COMPLETED	0:0
+cell	after-r2	10377	afterok:10373,afterany:10376	00:10:00	COMPLETED	0:0
