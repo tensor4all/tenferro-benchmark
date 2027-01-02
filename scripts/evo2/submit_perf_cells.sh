@@ -61,7 +61,11 @@ while (( $# > 0 )); do
     esac
 done
 
-evo2_resolve_host "$HOST_ARG" "$SSH_ROUTE_ARG" || exit $?
+EFFECTIVE_ROUTE="$SSH_ROUTE_ARG"
+if (( LOCAL_MODE == 0 )) && [[ -z "$EFFECTIVE_ROUTE" && -z "$HOST_ARG" && -n "${EVO2_SSH:-}" ]]; then
+    EFFECTIVE_ROUTE="${EVO2_SSH:-}"
+fi
+evo2_resolve_host "$HOST_ARG" "$EFFECTIVE_ROUTE" || exit $?
 if (( LOCAL_MODE == 1 )); then
     SSH_TARGET=""
 elif [[ -z "$HOST_ARG" && -z "$SSH_ROUTE_ARG" && "${EVO2_SSH+set}" == "set" && -z "${EVO2_SSH}" ]]; then

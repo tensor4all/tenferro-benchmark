@@ -369,7 +369,7 @@ class ConfirmTest(unittest.TestCase):
         self.assertIn("run_t4.yaml", out)
         self.assertEqual(json.loads(json_out.read_text())["timing"], [])
 
-    def test_missing_hostname_in_one_round_is_not_treated_as_different_host_in_confirm(self):
+    def test_missing_hostname_in_round_is_refused_when_host_is_declared_in_confirm(self):
         pdir = self.tmp / "p_missing_host"
         pdir.mkdir()
         order = [(1, "baseline"), (1, "candidate"), (2, "candidate"), (2, "baseline")]
@@ -392,6 +392,7 @@ class ConfirmTest(unittest.TestCase):
             tenferro={"a": BASE, "b": BASE},
             hostnames={"a": "EVO-X2", "b": "EVO-X2"},
         )
+        json_out = self.tmp / "confirm_missing_host.json"
         code, out = run(
             "confirm",
             "--config",
@@ -403,9 +404,94 @@ class ConfirmTest(unittest.TestCase):
             pdir,
             "--aa-dir",
             aa_same,
+            "--json",
+            json_out,
         )
-        self.assertEqual(code, 0, out)
-        self.assertIn("NO_CHANGE", out)
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("no recorded hostname", out)
+        self.assertNotIn("NO_CHANGE", out)
+        self.assertEqual(json.loads(json_out.read_text())["timing"], [])
+
+    def test_multithread_missing_hostname_file_is_refused_when_host_is_declared_in_confirm(self):
+        pdir = self.tmp / "p_mt_missing_host"
+        pdir.mkdir()
+        order = [(1, "baseline"), (1, "candidate"), (2, "candidate"), (2, "baseline")]
+        entries = []
+        for rnd, arm in order:
+            name = f"r{rnd:02d}_{arm}"
+            t4_host = None if (arm == "candidate" and rnd == 2) else "EVO-X2"
+            write_multithread_run(
+                pdir / name,
+                {
+                    1: ([row(KEY_A_T1, 1000, workers=1, threads=1)], "EVO-X2"),
+                    4: ([row(KEY_A, 1000 if arm == "baseline" else 1010, workers=4, threads=4)], t4_host),
+                },
+                tenferro=BASE if arm == "baseline" else CAND,
+            )
+            entries.append({"round": rnd, "arm": arm, "dir": name})
+        (pdir / "plan.json").write_text(json.dumps({"order": entries, "threads": [1, 4]}))
+        aa_same = paired(
+            self.tmp / "aa_mt_missing",
+            ("a", "b"),
+            lambda arm, r: [row(KEY_A, 1000, noise=0.01)],
+            tenferro={"a": BASE, "b": BASE},
+            hostnames={"a": "EVO-X2", "b": "EVO-X2"},
+        )
+        json_out = self.tmp / "confirm_mt_missing_host.json"
+        code, out = run(
+            "confirm",
+            "--config",
+            declared_config(
+                self.tmp / "c_mt_missing_host.yaml",
+                host={"target_profile": "evo2-zen5-16c", "hostname": "EVO-X2", "affinity": "allocated", "provider": "faer"},
+                threads=[1, 4],
+            ),
+            "--paired-dir",
+            pdir,
+            "--aa-dir",
+            aa_same,
+            "--json",
+            json_out,
+        )
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("run_t4.yaml", out)
+        self.assertEqual(json.loads(json_out.read_text())["timing"], [])
+
+    def test_missing_hostname_in_aa_round_is_refused_when_host_is_declared_in_confirm(self):
+        pdir = paired(
+            self.tmp / "p_for_aa_missing",
+            ("baseline", "candidate"),
+            lambda arm, r: [row(KEY_A, 1000 if arm == "baseline" else 1010, noise=0.01)],
+            hostnames={"baseline": "EVO-X2", "candidate": "EVO-X2"},
+        )
+        aa_missing = paired(
+            self.tmp / "aa_missing_host",
+            ("a", "b"),
+            lambda arm, r: [row(KEY_A, 1000, noise=0.01)],
+            tenferro={"a": BASE, "b": BASE},
+            hostnames={"a": "EVO-X2", "b": None},
+        )
+        json_out = self.tmp / "confirm_aa_missing_host.json"
+        code, out = run(
+            "confirm",
+            "--config",
+            declared_config(
+                self.tmp / "c_aa_missing_host.yaml",
+                host={"target_profile": "evo2-zen5-16c", "hostname": "EVO-X2", "affinity": "allocated", "provider": "faer"},
+            ),
+            "--paired-dir",
+            pdir,
+            "--aa-dir",
+            aa_missing,
+            "--json",
+            json_out,
+        )
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("no recorded hostname", out)
+        self.assertEqual(json.loads(json_out.read_text())["timing"], [])
 
 
 if __name__ == "__main__":

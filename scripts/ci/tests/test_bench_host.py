@@ -326,6 +326,34 @@ class SecondHostTableTest(unittest.TestCase):
         with self.assertRaisesRegex(hosts.HostError, "unknown bench host 'nope'.*--ssh-route"):
             bench_host.resolve_host_config(host_name="nope", hosts_file=self.hosts_file, env={"HOME": "/h"})
 
+        # A route-only override that cannot be mapped to a table entry must require --host.
+        with self.assertRaisesRegex(hosts.HostError, "unknown_alias.*--host"):
+            bench_host.resolve_host_config(
+                ssh_route="unknown_alias", hosts_file=self.hosts_file, env={"HOME": "/h"}
+            )
+
+        # Explicit --host plus a custom route keeps the host identity and work_root.
+        custom_with_host = bench_host.resolve_host_config(
+            host_name="evo3",
+            ssh_route="unknown_alias",
+            hosts_file=self.hosts_file,
+            env={"HOME": "/h"},
+        )
+        self.assertEqual(custom_with_host["name"], "evo3")
+        self.assertEqual(custom_with_host["ssh_route"], "unknown_alias")
+        self.assertEqual(custom_with_host["hostname"], "EVO-X3")
+        self.assertEqual(custom_with_host["work_root"], "$HOME/bench-work")
+
+        # A table entry's static route beats another host's ssh_route_env (e.g. EVO2_SSH=evo3).
+        via_evo2_env_to_evo3 = bench_host.resolve_host_config(
+            ssh_route="evo3",
+            hosts_file=self.hosts_file,
+            env={"HOME": "/h", "EVO2_SSH": "evo3"},
+        )
+        self.assertEqual(via_evo2_env_to_evo3["name"], "evo3")
+        self.assertEqual(via_evo2_env_to_evo3["hostname"], "EVO-X3")
+        self.assertEqual(via_evo2_env_to_evo3["work_root"], "$HOME/bench-work")
+
     def test_submit_cells_second_host_uses_route_work_root_checks_hostname_and_keeps_weekly_job_name(self):
         run_dir = self.tmp / "run-evo3"
         # Wrong remote hostname is refused before sbatch runs.
@@ -387,6 +415,102 @@ class SecondHostTableTest(unittest.TestCase):
         calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
         self.assertTrue(any(" evo3 " in c and "sbatch --parsable" in c for c in calls), calls)
         self.assertTrue((self.home / "bench-work/p147-3148/submitted.tsv").is_file())
+
+    def test_submit_perf_cells_evo2_ssh_second_host_resolves_work_root_and_hostname(self):
+        env_evo3 = {**self.base_env, "EVO2_SSH": "evo3"}
+        dry = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--cells", "compute_t1", "--dry-run"],
+            env=env_evo3,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(dry.returncode, 0, dry.stderr)
+        self.assertIn(f"EVO2_PERF_ROOT={self.home}/bench-work/p147-3148", dry.stdout)
+
+        bad = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--cells", "compute_t1"],
+            env={**env_evo3, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(bad.returncode, 2)
+        self.assertIn("hostname mismatch", bad.stderr)
+        self.assertFalse((self.tmp / "sbatch").exists())
+
+        ok = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--cells", "compute_t1"],
+            env={**env_evo3, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" evo3 " in c and "sbatch --parsable" in c for c in calls), calls)
+        self.assertTrue((self.home / "bench-work/p147-3148/submitted.tsv").is_file())
+
+    def test_unmapped_ssh_route_requires_host_and_explicit_host_plus_custom_route_verifies_hostname(self):
+        run_dir = self.tmp / "run-route"
+        run_dir.mkdir()
+        (run_dir / "manifest.tsv").write_text(
+            "# cell\tjob_id\tpartition\ttime_limit\tbudget_minutes\n"
+            "fft\t20001\tperf\t00:30:00\t15\n",
+            encoding="utf-8",
+        )
+        for cmd in (
+            ["bash", str(SUBMIT_CELLS), "--ssh-route", "unknown_alias", "--run-dir", str(run_dir), "--cells", "fft"],
+            ["bash", str(SUBMIT_PERF), "--ssh-route", "unknown_alias", "--cells", "compute_t1"],
+            ["bash", str(WAIT_CELLS), "--ssh-route", "unknown_alias", "--once", str(run_dir)],
+            ["bash", str(AGGREGATE_CELLS), "--ssh-route", "unknown_alias", str(run_dir)],
+        ):
+            res = subprocess.run(cmd, env=self.base_env, capture_output=True, text=True)
+            self.assertEqual(res.returncode, 2, (cmd, res.stdout, res.stderr))
+            self.assertIn("--host", res.stderr, (cmd, res.stderr))
+        self.assertFalse((self.tmp / "ssh.calls").exists())
+        self.assertFalse((self.tmp / "sbatch").exists())
+
+        # Explicit --host with a custom --ssh-route still enforces hostname verification.
+        bad_cells = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--host", "evo3", "--ssh-route", "custom_evo3_alias",
+             "--run-dir", str(self.tmp / "run-custom"), "--cells", "fft"],
+            env={**self.base_env, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(bad_cells.returncode, 2)
+        self.assertIn("hostname mismatch", bad_cells.stderr)
+        self.assertFalse((self.tmp / "sbatch").exists())
+
+        ok_cells = subprocess.run(
+            ["bash", str(SUBMIT_CELLS), "--host", "evo3", "--ssh-route", "custom_evo3_alias",
+             "--run-dir", str(self.tmp / "run-custom"), "--cells", "fft"],
+            env={**self.base_env, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(ok_cells.returncode, 0, ok_cells.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" custom_evo3_alias sbatch --parsable " in c for c in calls), calls)
+
+        bad_perf = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--host", "evo3", "--ssh-route", "custom_evo3_alias",
+             "--cells", "compute_t1"],
+            env={**self.base_env, "FAKE_HOSTNAME": "EVO-X2"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(bad_perf.returncode, 2)
+        self.assertIn("hostname mismatch", bad_perf.stderr)
+
+        ok_perf = subprocess.run(
+            ["bash", str(SUBMIT_PERF), "--host", "evo3", "--ssh-route", "custom_evo3_alias",
+             "--cells", "compute_t1"],
+            env={**self.base_env, "FAKE_HOSTNAME": "EVO-X3"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(ok_perf.returncode, 0, ok_perf.stderr)
+        calls = (self.tmp / "ssh.calls").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(" custom_evo3_alias " in c and "sbatch --parsable" in c for c in calls), calls)
 
     def test_wait_and_aggregate_cells_support_second_host_and_work_root(self):
         run_dir = self.tmp / "run-wait"

@@ -42,9 +42,25 @@ def _find_in_table(
         return None
     if key in table:
         return table[key]
-    for entry in table.values():
-        if key in (entry.ssh_route, hosts.ssh_route(entry, env=dict(env))):
-            return entry
+    static_matches = [entry for entry in table.values() if entry.ssh_route == key]
+    if len(static_matches) == 1:
+        return static_matches[0]
+    if len(static_matches) > 1:
+        names = ", ".join(entry.name for entry in static_matches)
+        raise hosts.HostError(
+            f"SSH route {key!r} matches multiple bench hosts ({names}); pass --host <name>"
+        )
+    env_dict = dict(env)
+    env_matches = [
+        entry for entry in table.values() if hosts.ssh_route(entry, env=env_dict) == key
+    ]
+    if len(env_matches) == 1:
+        return env_matches[0]
+    if len(env_matches) > 1:
+        names = ", ".join(entry.name for entry in env_matches)
+        raise hosts.HostError(
+            f"SSH route {key!r} matches multiple bench hosts ({names}); pass --host <name>"
+        )
     return None
 
 
@@ -77,34 +93,35 @@ def resolve_host_config(
     cli_host = str(host_name).strip() if host_name is not None and str(host_name).strip() else None
     cli_route = str(ssh_route).strip() if ssh_route is not None and str(ssh_route).strip() else None
 
-    entry: hosts.Host | None
+    entry: hosts.Host
     if cli_host is not None:
         if cli_host not in table:
             known = ", ".join(table)
             raise hosts.HostError(
                 f"unknown bench host {cli_host!r}; known hosts: {known} "
                 f"(add an entry to campaign_toolkit/hosts.yaml; "
-                f"for an SSH route pass --ssh-route <route>)"
+                f"for an SSH route override pass --host <name> --ssh-route <route>)"
             )
         entry = table[cli_host]
     elif cli_route is not None:
-        entry = _find_in_table(table, cli_route, values)
+        matched = _find_in_table(table, cli_route, values)
+        if matched is None:
+            known = ", ".join(table)
+            raise hosts.HostError(
+                f"SSH route {cli_route!r} does not match any bench host in the host table "
+                f"(known hosts: {known}); pass --host <name> with --ssh-route {cli_route!r}"
+            )
+        entry = matched
     else:
         entry = default_entry
 
-    if cli_route is not None:
-        resolved_route = cli_route
-    elif entry is not None:
-        resolved_route = hosts.ssh_route(entry, env=dict(values))
-    else:
-        resolved_route = hosts.ssh_route(default_entry, env=dict(values))
-
-    work_root = (entry.work_root if entry is not None else default_entry.work_root).rstrip("/")
+    resolved_route = cli_route if cli_route is not None else hosts.ssh_route(entry, env=dict(values))
+    work_root = entry.work_root.rstrip("/")
     return {
-        "name": entry.name if entry is not None else "",
+        "name": entry.name,
         "ssh_route": resolved_route,
-        "hostname": entry.hostname if entry is not None else "",
-        "hardware_profile": entry.hardware_profile if entry is not None else "",
+        "hostname": entry.hostname,
+        "hardware_profile": entry.hardware_profile,
         "work_root": work_root,
         "work_root_expanded": expand_work_root(work_root, values),
         "default_host": default_name,
