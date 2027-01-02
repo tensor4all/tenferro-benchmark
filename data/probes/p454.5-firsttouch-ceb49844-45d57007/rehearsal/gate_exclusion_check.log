@@ -1,0 +1,12 @@
+--- 1a) stub ps: ancestor matching the busy regex is excluded
+GATE_PASS
+--- 1b) stub ps: unrelated competing process is caught
+PASS: unrelated competing process caught
+--- 2) real ps: ancestor chain is excluded (unless host is busy)
+BUSY_SKIP: another slot's compiler/test is running on shinaoka-EVO-X1Pro
+1364735 /home/shinaoka/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/bin/cargo test --locked -p koushi-gpui-client --lib
+1365632 /home/shinaoka/.local/bin/kache /home/shinaoka/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name syn --edition=2021 /home/shinaoka/.cargo/registry/src/index.crates.io-
+1365640 /home/shinaoka/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/bin/rustc --remap-path-prefix=/tmp=/kache/tmp --remap-path-prefix=/home/shinaoka=/kache/home --remap-path-prefix=/home/shinao
+1366919 /home/shinaoka/.local/bin/kache /home/shinaoka/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name zvariant_utils --edition=2024 /home/shinaoka/.cargo/registry/src/index
+1366924 /home/shinaoka/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/bin/rustc --remap-path-prefix=/tmp=/kache/tmp --remap-path-prefix=/home/shinaoka=/kache/home --remap-path-prefix=/home/shinao
+GATE_EXCLUSION_CHECK_OK

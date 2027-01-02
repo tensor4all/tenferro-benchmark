@@ -57,10 +57,23 @@ assert_benchmark_host_idle() {
         fi
     fi
 
+    # Exclude this gate process and its ancestors by pid, so the harness's
+    # own launch chain (gate -> run_cell.py -> cell job) is not mistaken for a
+    # competing process. BENCHMARK_ALLOW_BUSY_HOST is deliberately not used.
+    local p="$$" ancestor_pids="$$"
+    while [[ "$p" =~ ^[0-9]+$ ]] && (( p > 1 )); do
+        p="$(awk '/^PPid:/{print $2}' "/proc/$p/status" 2>/dev/null || true)"
+        [[ "$p" =~ ^[0-9]+$ ]] || break
+        ancestor_pids="$ancestor_pids $p"
+    done
+
     local busy
     busy="$({
         ps -axo pid=,command= 2>/dev/null || true
-    } | grep -E \
+    } | awk -v skip="$ancestor_pids" '
+        BEGIN { n = split(skip, a, " "); for (i = 1; i <= n; i++) excluded[a[i]] = 1 }
+        !($1 in excluded)
+    ' | grep -E \
         '[r]ustc |[c]lippy-driver |cargo-clippy |cargo-nextest nextest|cargo (nextest|test|bench|clippy)( |$)|premerge_gate\.sh|metamorphic_equivalence\.sh|target/(release|debug)/benchmark_|python[^ ]* .*benchmark_.*\.py' \
         | grep -v ' grep -E ' \
         | head -20 \

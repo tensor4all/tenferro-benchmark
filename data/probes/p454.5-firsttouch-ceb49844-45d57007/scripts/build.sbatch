@@ -80,6 +80,7 @@ for label in main_base main_head or_base or_head; do
     # same strided/threadteam versions as the PR's own build.
     cp "$D/src/$tree/Cargo.lock" "$cdir/Cargo.lock"
     echo "build label=$label tree=$tree rev=$rev pkg=$pkg start=$(date -u -Is)"
+    (cd "$cdir" && cargo metadata --format-version 1 >/dev/null)
     (cd "$cdir" && cargo build --release -j4)
     built="$CARGO_TARGET_DIR/release/$pkg"
     [[ -x "$built" ]] || { echo "ERROR: missing $built" >&2; exit 1; }
