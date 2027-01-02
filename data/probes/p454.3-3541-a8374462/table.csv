@@ -1,0 +1,8 @@
+suite,op,case,n,row,role,nproc,before_ours_med_ns,after_ours_med_ns,ratio_after_over_before,ours_delta_pct,before_bare_med_ns,after_bare_med_ns,before_diff_med_ns,after_diff_med_ns,diff_delta_pct,before_PASS_FAIL_INVALID,after_PASS_FAIL_INVALID,mhz_before_med_p5_p95,mhz_after_med_p5_p95,slow_gt1_ours,slow_gt3_ours,slow_gt1_diff,slow_gt3_diff
+reduce,Reduce,sum,4,reduce sum n=4,gate,16,210.75,199.77,0.948,-5.21,126.36,125.67,84.79,73.67,-13.11,0/5/0,0/5/0,2981.0/2966.6/2986.0,2980.5/2960.8/2985.6,no,no,no,no
+reduce,Reduce,sum_keepdims,4,reduce sum_keepdims n=4,report,16,220.98,206.83,0.936,-6.40,126.42,126.17,92.47,80.99,-12.41,0/0/0,0/0/0,2979.5/2966.9/2982.7,2979.8/2959.6/2982.4,no,no,no,no
+indexing,Slice,slice_step2,4,indexing slice_step2 n=4,gate,16,193.59,169.04,0.873,-12.68,97.09,96.63,95.38,70.82,-25.75,0/5/0,0/5/0,2980.4/2967.4/2982.8,2980.2/2966.3/2986.9,no,no,no,no
+structural,Reshape,reshape,4,structural reshape n=4,gate,16,185.15,188.61,1.019,1.87,106.72,105.14,79.15,82.29,3.97,0/5/0,0/5/0,2980.8/2968.3/2987.4,2981.3/2968.9/2987.6,yes,no,yes,yes
+softmax,Softmax,softmax,4,softmax softmax n=4,gate,16,200.59,249.84,1.246,24.55,115.16,119.52,85.19,131.18,53.99,0/5/0,0/5/0,2978.8/2961.0/2983.4,2979.2/2972.8/2985.9,yes,yes,yes,yes
+norm,Norm,layer_norm,4,norm layer_norm n=4,gate,16,167.99,148.44,0.884,-11.64,84.29,84.47,83.67,63.82,-23.72,0/5/0,0/5/0,2979.7/2962.2/2985.6,2979.8/2973.1/2984.9,no,no,no,no
+contraction,MatMul,matmul,,matmul 2x2 bare=plan,gate,16,230.30,239.51,1.040,4.00,120.47,119.07,105.51,119.90,13.64,0/5/0,0/5/0,2982.2/2960.3/2988.1,2982.0/2975.5/2986.7,yes,yes,yes,yes

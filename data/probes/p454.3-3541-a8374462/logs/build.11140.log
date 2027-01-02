@@ -1,0 +1,221 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+build side=before start=2027-01-02T01:45:45+00:00 host=EVO-X2 nproc=16 job=11140 rev=e28b504c99660ccd70c4de75fd2aa16b11958847 target=~/work/p454.3-3541-a8374462/target-before
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling num-traits v0.2.19
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling bitflags v2.13.2
+   Compiling either v1.19.0
+   Compiling syn v2.0.119
+   Compiling paste v1.0.15
+   Compiling num-complex v0.4.6
+   Compiling version_check v0.9.5
+   Compiling libm v0.2.16
+   Compiling pulp v0.22.3
+   Compiling raw-cpuid v11.6.0
+   Compiling rayon v1.12.0
+   Compiling thiserror v1.0.69
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling reborrow v0.5.5
+   Compiling cfg-if v1.0.5
+   Compiling thiserror-impl v1.0.69
+   Compiling libc v0.2.191
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling strided-traits v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tinyvec v1.13.3
+   Compiling dyn-stack-macros v0.1.3
+   Compiling dyn-stack v0.13.2
+   Compiling strided-view v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling syn v3.0.9
+   Compiling threadteam v0.7.6
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling syn v1.0.109
+   Compiling seq-macro v0.3.6
+   Compiling strided-perm v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling thiserror-impl v2.0.21
+   Compiling nano-gemm-core v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling equator-macro v0.4.2
+   Compiling crossbeam-channel v0.5.17
+   Compiling strided-basic v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling t4a-gemm-common v0.21.0
+   Compiling interpol v0.2.1
+   Compiling crossbeam-queue v0.3.14
+   Compiling cbrng v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/cbrng)
+   Compiling defer v0.2.1
+   Compiling hostbuf v0.1.1
+   Compiling t4a-private-gemm-x86 v0.1.34
+   Compiling tenferro-core-ops v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-core-ops)
+   Compiling crossbeam v0.8.5
+   Compiling equator v0.4.2
+   Compiling tenferro-tensor-core v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-tensor-core)
+   Compiling atomic-wait v1.1.0
+   Compiling equator-macro v0.2.1
+   Compiling fearless_simd v1.2.0
+   Compiling equator v0.2.2
+   Compiling spindle v0.2.6
+   Compiling tenferro-tensor v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-tensor)
+   Compiling elem-simd-math v0.1.3
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling qd v0.8.0
+   Compiling num_cpus v1.17.0
+   Compiling generativity v1.2.1
+   Compiling equator-macro v0.6.0
+   Compiling equator v0.6.0
+   Compiling colmat-traits v0.26.0
+   Compiling t4a-gemm v0.21.0
+   Compiling nano-gemm v0.2.2
+   Compiling colmat v0.37.2
+   Compiling strided-fused v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling foldhash v0.2.0
+   Compiling t4a-cost v0.1.0
+   Compiling hashbrown v0.17.1
+   Compiling tenferro-cpu-basic v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-extension-macros v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-internal-extension-macros)
+   Compiling tcontract-kernel v0.18.1
+   Compiling t4a-desc v0.1.1
+   Compiling computegraph v0.1.0
+   Compiling tenferro-internal-ops v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-internal-ops)
+   Compiling lru v0.18.5
+   Compiling strided-kernel v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-runtime v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-runtime)
+   Compiling tenferro-cpu-fused v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-cpu-fused)
+   Compiling strided-nn v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-core v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-core)
+   Compiling tenferro-cpu v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-cpu)
+   Compiling tenferro-ops v0.19.1 (~/work/p454.3-3541-a8374462/before/crates/tenferro-ops)
+    Finished `release` profile [optimized] target(s) in 7m 55s
+build side=after start=2027-01-02T01:53:41+00:00 host=EVO-X2 nproc=16 job=11140 rev=a8374462f3d2f3b5fc23e2e92a05c4bfcf06fa2d target=~/work/p454.3-3541-a8374462/target-after
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling num-traits v0.2.19
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling paste v1.0.15
+   Compiling syn v2.0.119
+   Compiling version_check v0.9.5
+   Compiling num-complex v0.4.6
+   Compiling libm v0.2.16
+   Compiling bitflags v2.13.2
+   Compiling either v1.19.0
+   Compiling raw-cpuid v11.6.0
+   Compiling pulp v0.22.3
+   Compiling rayon v1.12.0
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling reborrow v0.5.5
+   Compiling thiserror v1.0.69
+   Compiling cfg-if v1.0.5
+   Compiling thiserror-impl v1.0.69
+   Compiling libc v0.2.191
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling strided-traits v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tinyvec v1.13.3
+   Compiling dyn-stack-macros v0.1.3
+   Compiling dyn-stack v0.13.2
+   Compiling syn v3.0.9
+   Compiling strided-view v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling threadteam v0.7.6
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling seq-macro v0.3.6
+   Compiling syn v1.0.109
+   Compiling strided-perm v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling thiserror-impl v2.0.21
+   Compiling nano-gemm-core v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling equator-macro v0.4.2
+   Compiling crossbeam-channel v0.5.17
+   Compiling t4a-gemm-common v0.21.0
+   Compiling strided-basic v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling interpol v0.2.1
+   Compiling crossbeam-queue v0.3.14
+   Compiling hostbuf v0.1.1
+   Compiling defer v0.2.1
+   Compiling cbrng v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/cbrng)
+   Compiling t4a-private-gemm-x86 v0.1.34
+   Compiling tenferro-core-ops v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-core-ops)
+   Compiling crossbeam v0.8.5
+   Compiling equator v0.4.2
+   Compiling tenferro-tensor-core v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-tensor-core)
+   Compiling atomic-wait v1.1.0
+   Compiling equator-macro v0.2.1
+   Compiling fearless_simd v1.2.0
+   Compiling equator v0.2.2
+   Compiling spindle v0.2.6
+   Compiling tenferro-tensor v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-tensor)
+   Compiling elem-simd-math v0.1.3
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling qd v0.8.0
+   Compiling num_cpus v1.17.0
+   Compiling generativity v1.2.1
+   Compiling equator-macro v0.6.0
+   Compiling equator v0.6.0
+   Compiling colmat-traits v0.26.0
+   Compiling t4a-gemm v0.21.0
+   Compiling nano-gemm v0.2.2
+   Compiling colmat v0.37.2
+   Compiling strided-fused v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling foldhash v0.2.0
+   Compiling t4a-cost v0.1.0
+   Compiling hashbrown v0.17.1
+   Compiling tenferro-cpu-basic v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-cpu-basic)
+   Compiling tenferro-internal-extension-macros v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-internal-extension-macros)
+   Compiling tcontract-kernel v0.18.1
+   Compiling computegraph v0.1.0
+   Compiling t4a-desc v0.1.1
+   Compiling tenferro-internal-ops v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-internal-ops)
+   Compiling lru v0.18.5
+   Compiling strided-kernel v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tcontract-exec v0.18.0
+   Compiling tcontract v0.23.0
+   Compiling cpueinsum v0.21.0
+   Compiling tenferro-internal-cpu-kernels v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-internal-cpu-kernels)
+   Compiling tenferro-runtime v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-runtime)
+   Compiling tenferro-cpu-fused v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-cpu-fused)
+   Compiling strided-nn v0.19.6 (https://github.com/tensor4all/strided-rs?rev=05e1942ea5cf83d552a81499f5bfec75841e7a39#05e1942e)
+   Compiling tenferro-core v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-core)
+   Compiling tenferro-cpu v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-cpu)
+   Compiling tenferro-ops v0.19.1 (~/work/p454.3-3541-a8374462/after/crates/tenferro-ops)
+    Finished `release` profile [optimized] target(s) in 7m 54s
+BUILD_OK job=11140 done=2027-01-02T02:01:37+00:00
+before_reduce_binary_sha256=18e26be0cd8a60d97a744e55f59cb6a0bdacaf0c682e6b976976f0e986b4572d
+before_indexing_binary_sha256=d47261c9daf31f3a85e6ba8ff34b365f48bc5cd73c40c468e068202f22f2f1ef
+before_structural_binary_sha256=9ee1c0740e03056f3549d98163cb872c02b57694c0e673292b32ab329d0eb5d3
+before_softmax_binary_sha256=ae2e985990267bcb6392472a61a442f04d0a3a6b3762a0c47a88cd28c4756732
+before_norm_binary_sha256=2ea7e5d36bbc7a34f2d89a095a0dfe49964893ad2fa0fcaa72196e4fa1f97642
+before_contraction_binary_sha256=b80bc959744b2a807ecc39ca912b9ac4c57ff987b9d0361cd5d2dde355e05071
+after_reduce_binary_sha256=16225dee9c68fc1dc4dfccc2466f8575396c1179ba4a8442f0ded2516ea3d2e4
+after_indexing_binary_sha256=9c9e9d2bb5426f45809493b5eb1526b7d62f33f09ec1a7bfb5465aa421c16b8f
+after_structural_binary_sha256=9de5d5652ecc0f511f8511f8a1ffbbf088040b1a80a81a4008a2e2fe8abc0fb1
+after_softmax_binary_sha256=5e31f0929faa864a6e92c78009bad21122de955d3c26e8a84fef47a5595b88be
+after_norm_binary_sha256=6e96d71bd003835546707cfe59752998cebb0fa87e9dc403dd971ee2667cc7f9
+after_contraction_binary_sha256=df0b790a75578fc9376b3fddc8941163700337017a24cd15373b32297a7aaecb

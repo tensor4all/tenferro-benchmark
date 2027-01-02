@@ -1,0 +1,15 @@
+suite	row	arm	n_launches	ours_median_ns_median	ours_median_ns_min	ours_median_ns_max	bare_median_ns_median	bare_median_ns_min	bare_median_ns_max	diff_median_ns_median	diff_median_ns_min	diff_median_ns_max	aa_median_abs_ns_median	aa_median_abs_ns_min	aa_median_abs_ns_max	PASS	FAIL	INVALID	mhz_median	mhz_p5	mhz_p95	mhz_min
+reduce	reduce sum n=4	BEFORE	5	210.75	210.46	211.51	126.36	123.27	132.79	84.79	78.18	86.65	1.04	0.81	1.39	0	5	0	2981.0	2966.6	2986.0	2966.2
+reduce	reduce sum n=4	AFTER	5	199.77	198.81	206.03	125.67	122.65	135.09	73.67	70.56	77.76	0.95	0.58	1.37	0	5	0	2980.5	2960.8	2985.6	2960.1
+reduce	reduce sum_keepdims n=4	BEFORE	5	220.98	218.63	221.54	126.42	123.04	132.95	92.47	88.59	98.11	1.02	0.47	1.52	0	0	0	2979.5	2966.9	2982.7	2966.6
+reduce	reduce sum_keepdims n=4	AFTER	5	206.83	205.34	213.05	126.17	123.19	134.98	80.99	78.09	82.09	0.77	0.39	1.31	0	0	0	2979.8	2959.6	2982.4	2958.5
+indexing	indexing slice_step2 n=4	BEFORE	5	193.59	189.63	200.14	97.09	94.32	106.10	95.38	92.10	96.54	0.47	0.17	0.76	0	5	0	2980.4	2967.4	2982.8	2967.3
+indexing	indexing slice_step2 n=4	AFTER	5	169.04	167.51	175.06	96.63	94.57	104.03	70.82	70.20	77.80	0.47	0.31	0.69	0	5	0	2980.2	2966.3	2986.9	2965.2
+structural	structural reshape n=4	BEFORE	5	185.15	184.57	188.57	106.72	105.18	112.24	79.15	74.85	82.36	0.09	0.04	1.61	0	5	0	2980.8	2968.3	2987.4	2962.9
+structural	structural reshape n=4	AFTER	5	188.61	186.81	190.75	105.14	105.11	106.14	82.29	81.59	85.42	1.42	0.07	1.86	0	5	0	2981.3	2968.9	2987.6	2965.6
+softmax	softmax softmax n=4	BEFORE	5	200.59	197.37	206.41	115.16	114.69	116.09	85.19	82.57	91.06	0.47	0.25	0.60	0	5	0	2978.8	2961.0	2983.4	2959.4
+softmax	softmax softmax n=4	AFTER	5	249.84	246.90	257.94	119.52	116.79	120.29	131.18	127.33	137.62	0.55	0.44	1.27	0	5	0	2979.2	2972.8	2985.9	2969.8
+norm	norm layer_norm n=4	BEFORE	5	167.99	166.06	175.20	84.29	81.11	84.67	83.67	81.23	94.17	0.16	0.12	0.35	0	5	0	2979.7	2962.2	2985.6	2961.1
+norm	norm layer_norm n=4	AFTER	5	148.44	147.74	151.28	84.47	84.17	85.13	63.82	63.42	67.09	0.11	0.09	0.17	0	5	0	2979.8	2973.1	2984.9	2972.8
+contraction	matmul 2x2 bare=plan	BEFORE	5	230.30	225.23	244.43	120.47	118.97	130.98	105.51	97.47	123.88	0.92	0.50	1.27	0	5	0	2982.2	2960.3	2988.1	2959.9
+contraction	matmul 2x2 bare=plan	AFTER	5	239.51	238.65	243.53	119.07	118.76	128.30	119.90	110.43	123.38	0.87	0.59	1.23	0	5	0	2982.0	2975.5	2986.7	2975.0
