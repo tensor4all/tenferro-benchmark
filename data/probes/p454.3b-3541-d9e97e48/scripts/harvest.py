@@ -470,7 +470,7 @@ def main():
         lines.append("- **Class A Slurm jobs on evo2:** see `jobs.tsv` (job ids, time limits, "
                      "nice 13000 for the 30 min build and nice 11500 for the 15 min cell job; "
                      "the cell job depends on `afterok:<build>`).")
-    lines.append("- **Launches (AB pairing):** 5 launches per arm per cell; BEFORE and AFTER are "
+    lines.append("- **Launches (5 launches per arm, alternating AB):** BEFORE and AFTER are "
                  "paired in the same job, alternating in 5 rounds (`A B A B A B A B A B`, meta "
                  "`order=AB-1` for BEFORE and `AB-2` for AFTER; A=BEFORE, B=AFTER).")
     lines.append(f"- **Pin:** 1T `taskset -c {measured_cpus}`; **plain environment:** the six "

@@ -1,0 +1,497 @@
+host_cpu: model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+job=11188 pin=0 rounds=5 host=EVO-X2 start=2027-01-02T05:53:46+00:00 out=results/cells-t1-11188
+alloc_cpus=0-15 measured_cpus=0 observer_cpu=8
+governor=performance boost=0 scaling_max_freq=3000000
+run wall_s=0.141 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=211.25 bare=126.52 diff=84.22 aa=1.23 limit=60 valid=true gate=FAIL mhz=2980.4/2979.2-2981.7 samples=33
+ROW suite=reduce row='reduce sum n=64' ours=217.19 bare=134.83 diff=82.33 aa=0.80 limit= valid=true gate=REPORT mhz=2980.6/2980.1-2980.9 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=242.50 bare=184.89 diff=57.79 aa=0.89 limit= valid=true gate=REPORT mhz=2979.5/2979.3-2979.7 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1166.70 bare=1023.98 diff=144.00 aa=7.02 limit= valid=true gate=REPORT mhz=2978.9/2977.6-2979.7 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26459.10 bare=26930.10 diff=-384.90 aa=361.10 limit= valid=true gate=REPORT mhz=2976.9/2974.8-2979.2 samples=31
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=219.92 bare=126.49 diff=94.00 aa=1.48 limit= valid=true gate=REPORT mhz=2978.9/2977.9-2979.9 samples=34
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=250.29 bare=185.69 diff=64.60 aa=0.91 limit= valid=true gate=REPORT mhz=2980.4/2980.4-2980.5 samples=3
+ROW suite=reduce row='reduce sum_strided n=64' ours=898.61 bare=148.86 diff=750.11 aa=0.30 limit= valid=true gate=REPORT mhz=2982.9/2981.0-2983.7 samples=12
+run wall_s=0.129 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=192.86 bare=114.20 diff=78.55 aa=0.42 limit=60 valid=true gate=FAIL mhz=2980.6/2979.4-2981.9 samples=30
+ROW suite=indexing row='indexing slice_step2 n=64' ours=197.40 bare=121.30 diff=76.04 aa=0.43 limit= valid=true gate=REPORT mhz=2980.2/2979.4-2981.2 samples=5
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=399.29 bare=313.09 diff=87.30 aa=3.50 limit= valid=true gate=REPORT mhz=2982.2/2980.7-2982.5 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=2991.15 bare=2895.65 diff=96.50 aa=7.53 limit= valid=true gate=REPORT mhz=2979.8/2979.2-2980.9 samples=14
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=46289.50 bare=45707.60 diff=605.90 aa=296.90 limit= valid=true gate=REPORT mhz=2974.6/2969.3-2975.9 samples=52
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=421.32 bare=121.06 diff=300.52 aa=0.34 limit= valid=true gate=REPORT mhz=2983.2/2977.1-2984.5 samples=7
+run wall_s=0.129 rows=6
+ROW suite=structural row='structural reshape n=4' ours=186.11 bare=105.13 diff=81.09 aa=2.10 limit=60 valid=true gate=FAIL mhz=2981.4/2980.4-2982.7 samples=29
+ROW suite=structural row='structural reshape n=64' ours=197.16 bare=112.93 diff=84.10 aa=0.10 limit= valid=true gate=REPORT mhz=2980.9/2980.3-2981.7 samples=4
+ROW suite=structural row='structural reshape n=1024' ours=240.29 bare=189.69 diff=50.30 aa=0.31 limit= valid=true gate=REPORT mhz=2981.8/2981.0-2981.8 samples=3
+ROW suite=structural row='structural reshape n=16384' ours=2105.43 bare=2080.68 diff=26.25 aa=2.00 limit= valid=true gate=REPORT mhz=2981.1/2979.5-2982.3 samples=10
+ROW suite=structural row='structural reshape n=262144' ours=49910.40 bare=47857.50 diff=2170.00 aa=637.90 limit= valid=true gate=REPORT mhz=2977.7/2975.7-2979.2 samples=55
+ROW suite=structural row='structural reshape_strided_in n=64' ours=498.05 bare=301.33 diff=196.76 aa=0.56 limit= valid=true gate=REPORT mhz=2982.2/2980.8-2984.1 samples=12
+run wall_s=0.250 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=198.76 bare=116.13 diff=83.37 aa=1.19 limit=60 valid=true gate=FAIL mhz=2980.7/2979.5-2983.9 samples=31
+ROW suite=softmax row='softmax softmax n=64' ours=246.79 bare=164.79 diff=82.13 aa=0.46 limit= valid=true gate=REPORT mhz=2983.0/2981.5-2984.1 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1158.76 bare=1088.16 diff=69.22 aa=2.20 limit= valid=true gate=REPORT mhz=2983.2/2982.2-2984.0 samples=7
+ROW suite=softmax row='softmax softmax n=16384' ours=23123.20 bare=23266.20 diff=-60.90 aa=276.00 limit= valid=true gate=REPORT mhz=2982.0/2980.9-2983.1 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=390284.33 bare=392147.67 diff=-976.33 aa=1363.33 limit= valid=true gate=REPORT mhz=2981.0/2979.7-2982.1 samples=132
+ROW suite=softmax row='softmax softmax_masked n=64' ours=342.29 bare=173.49 diff=169.16 aa=0.26 limit= valid=true gate=REPORT mhz=2983.4/2982.3-2984.2 samples=7
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=738.48 bare=163.90 diff=574.31 aa=0.30 limit= valid=true gate=REPORT mhz=2983.3/2982.0-2984.4 samples=11
+run wall_s=0.573 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=170.12 bare=81.85 diff=87.99 aa=0.12 limit=60 valid=true gate=FAIL mhz=2979.5/2978.4-2980.5 samples=23
+ROW suite=norm row='norm layer_norm n=64' ours=258.59 bare=164.80 diff=95.49 aa=0.17 limit= valid=true gate=REPORT mhz=2980.3/2979.1-2981.0 samples=7
+ROW suite=norm row='norm layer_norm n=1024' ours=1364.26 bare=1276.96 diff=86.90 aa=6.40 limit= valid=true gate=REPORT mhz=2981.4/2980.0-2982.3 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20329.10 bare=20193.10 diff=141.78 aa=27.53 limit= valid=true gate=REPORT mhz=2981.4/2980.5-2982.8 samples=92
+ROW suite=norm row='norm layer_norm n=262144' ours=323728.70 bare=322670.80 diff=853.00 aa=477.00 limit= valid=true gate=REPORT mhz=2980.2/2978.5-2982.1 samples=367
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=764.71 bare=165.50 diff=599.14 aa=0.53 limit= valid=true gate=REPORT mhz=2984.4/2983.8-2985.7 samples=11
+run wall_s=15.351 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=475.29 bare=207.69 diff=266.89 aa=0.34 limit= valid=true gate=REPORT mhz=2981.8/2981.5-2982.0 samples=6
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=469.69 bare=377.59 diff=93.25 aa=1.20 limit= valid=true gate=REPORT mhz=2980.6/2980.0-2981.6 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=234.43 bare=16.80 diff=217.62 aa=0.01 limit= valid=true gate=REPORT mhz=2981.0/2980.3-2981.7 samples=17
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=235.60 bare=118.78 diff=116.49 aa=0.73 limit=60 valid=true gate=FAIL mhz=2981.5/2979.6-2984.6 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=255.81 bare=22.89 diff=232.91 aa=0.01 limit= valid=true gate=REPORT mhz=2980.0/2979.2-2981.7 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=255.38 bare=135.31 diff=119.97 aa=0.34 limit= valid=true gate=REPORT mhz=2982.4/2980.7-2983.1 samples=18
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=411.67 bare=132.26 diff=279.15 aa=0.34 limit= valid=true gate=REPORT mhz=2980.7/2980.0-2981.4 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=412.63 bare=249.63 diff=163.57 aa=1.56 limit= valid=true gate=REPORT mhz=2981.5/2980.7-2982.4 samples=17
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=393.43 bare=64.64 diff=328.07 aa=0.17 limit= valid=true gate=REPORT mhz=2980.9/2979.6-2981.8 samples=34
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=392.13 bare=185.87 diff=206.92 aa=1.71 limit= valid=true gate=REPORT mhz=2981.2/2980.2-2982.1 samples=54
+run wall_s=0.135 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=184.94 bare=123.30 diff=61.64 aa=1.34 limit=60 valid=true gate=FAIL mhz=2981.8/2980.5-2985.1 samples=31
+ROW suite=reduce row='reduce sum n=64' ours=199.66 bare=133.26 diff=66.66 aa=0.40 limit= valid=true gate=REPORT mhz=2979.9/2979.5-2980.4 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=226.60 bare=155.69 diff=71.69 aa=0.51 limit= valid=true gate=REPORT mhz=2980.4/2979.9-2980.8 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1167.45 bare=1033.95 diff=138.98 aa=12.27 limit= valid=true gate=REPORT mhz=2979.4/2978.5-2980.8 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26202.10 bare=26922.10 diff=-651.90 aa=343.10 limit= valid=true gate=REPORT mhz=2977.4/2975.0-2979.6 samples=30
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=193.20 bare=123.66 diff=69.07 aa=0.80 limit= valid=true gate=REPORT mhz=2980.2/2979.1-2982.0 samples=32
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=237.29 bare=154.89 diff=82.21 aa=0.81 limit= valid=true gate=REPORT mhz=2979.9/2978.9-2980.8 samples=3
+ROW suite=reduce row='reduce sum_strided n=64' ours=986.57 bare=147.43 diff=838.24 aa=0.40 limit= valid=true gate=REPORT mhz=2983.1/2981.3-2983.5 samples=12
+run wall_s=0.125 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=182.48 bare=98.39 diff=84.13 aa=0.25 limit=60 valid=true gate=FAIL mhz=2980.4/2979.7-2981.1 samples=26
+ROW suite=indexing row='indexing slice_step2 n=64' ours=196.63 bare=107.83 diff=88.86 aa=0.33 limit= valid=true gate=REPORT mhz=2981.5/2981.2-2981.8 samples=4
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=412.29 bare=334.28 diff=79.11 aa=5.80 limit= valid=true gate=REPORT mhz=2983.4/2982.0-2984.8 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3000.40 bare=2921.90 diff=78.03 aa=1.97 limit= valid=true gate=REPORT mhz=2983.8/2983.0-2984.2 samples=13
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=46187.50 bare=46369.50 diff=-16.10 aa=410.90 limit= valid=true gate=REPORT mhz=2979.4/2977.3-2981.2 samples=52
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=411.82 bare=108.30 diff=303.46 aa=0.40 limit= valid=true gate=REPORT mhz=2982.8/2980.2-2983.9 samples=6
+run wall_s=0.133 rows=6
+ROW suite=structural row='structural reshape n=4' ours=181.53 bare=106.81 diff=74.61 aa=0.03 limit=60 valid=true gate=FAIL mhz=2982.8/2981.2-2985.9 samples=28
+ROW suite=structural row='structural reshape n=64' ours=194.43 bare=112.83 diff=81.43 aa=0.30 limit= valid=true gate=REPORT mhz=2982.5/2982.2-2982.7 samples=5
+ROW suite=structural row='structural reshape n=1024' ours=241.29 bare=187.40 diff=53.60 aa=0.30 limit= valid=true gate=REPORT mhz=2982.9/2982.8-2983.0 samples=2
+ROW suite=structural row='structural reshape n=16384' ours=2116.68 bare=2069.45 diff=47.98 aa=2.27 limit= valid=true gate=REPORT mhz=2982.9/2982.2-2983.1 samples=9
+ROW suite=structural row='structural reshape n=262144' ours=53887.30 bare=52181.30 diff=1564.00 aa=684.10 limit= valid=true gate=REPORT mhz=2979.7/2977.0-2981.0 samples=60
+ROW suite=structural row='structural reshape_strided_in n=64' ours=470.95 bare=300.82 diff=168.90 aa=1.00 limit= valid=true gate=REPORT mhz=2983.3/2982.4-2985.2 samples=12
+run wall_s=0.250 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=200.25 bare=113.51 diff=86.41 aa=0.65 limit=60 valid=true gate=FAIL mhz=2979.8/2978.6-2982.5 samples=31
+ROW suite=softmax row='softmax softmax n=64' ours=245.49 bare=166.96 diff=78.63 aa=1.07 limit= valid=true gate=REPORT mhz=2982.7/2981.7-2983.7 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1127.56 bare=1089.36 diff=39.22 aa=1.18 limit= valid=true gate=REPORT mhz=2981.8/2981.1-2982.6 samples=7
+ROW suite=softmax row='softmax softmax n=16384' ours=23081.30 bare=23367.30 diff=-129.00 aa=232.00 limit= valid=true gate=REPORT mhz=2980.1/2979.2-2981.5 samples=27
+ROW suite=softmax row='softmax softmax n=262144' ours=389844.33 bare=392537.67 diff=-2236.67 aa=1723.33 limit= valid=true gate=REPORT mhz=2979.2/2977.8-2980.4 samples=133
+ROW suite=softmax row='softmax softmax_masked n=64' ours=341.39 bare=173.93 diff=167.43 aa=0.47 limit= valid=true gate=REPORT mhz=2980.5/2980.1-2981.8 samples=7
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=724.08 bare=164.23 diff=559.52 aa=0.60 limit= valid=true gate=REPORT mhz=2981.7/2980.0-2982.8 samples=10
+run wall_s=0.569 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=149.84 bare=83.66 diff=66.22 aa=0.62 limit=60 valid=true gate=FAIL mhz=2979.5/2976.0-2981.9 samples=22
+ROW suite=norm row='norm layer_norm n=64' ours=249.43 bare=166.26 diff=83.17 aa=0.23 limit= valid=true gate=REPORT mhz=2983.2/2980.3-2983.7 samples=7
+ROW suite=norm row='norm layer_norm n=1024' ours=1357.45 bare=1279.36 diff=74.50 aa=3.40 limit= valid=true gate=REPORT mhz=2984.3/2982.8-2985.1 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20292.35 bare=20193.38 diff=94.75 aa=21.72 limit= valid=true gate=REPORT mhz=2982.4/2981.4-2983.7 samples=91
+ROW suite=norm row='norm layer_norm n=262144' ours=322768.80 bare=323273.80 diff=-681.00 aa=893.00 limit= valid=true gate=REPORT mhz=2980.6/2978.9-2982.5 samples=365
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=757.98 bare=166.19 diff=591.85 aa=0.26 limit= valid=true gate=REPORT mhz=2983.4/2981.4-2984.2 samples=11
+run wall_s=15.292 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=494.79 bare=207.44 diff=287.20 aa=0.25 limit= valid=true gate=REPORT mhz=2981.6/2981.0-2982.7 samples=6
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=499.74 bare=345.89 diff=158.40 aa=5.90 limit= valid=true gate=REPORT mhz=2982.3/2981.3-2983.3 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=232.93 bare=18.87 diff=214.06 aa=0.01 limit= valid=true gate=REPORT mhz=2980.1/2978.8-2982.2 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=234.93 bare=118.72 diff=116.34 aa=1.10 limit=60 valid=true gate=FAIL mhz=2983.5/2982.6-2987.3 samples=34
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=286.89 bare=23.21 diff=263.66 aa=0.01 limit= valid=true gate=REPORT mhz=2982.2/2981.2-2983.5 samples=11
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=287.77 bare=136.03 diff=151.81 aa=5.55 limit= valid=true gate=REPORT mhz=2983.1/2981.6-2984.1 samples=20
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=442.05 bare=127.96 diff=310.77 aa=0.14 limit= valid=true gate=REPORT mhz=2982.1/2981.4-2983.1 samples=12
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=443.67 bare=269.35 diff=176.01 aa=1.24 limit= valid=true gate=REPORT mhz=2982.9/2982.3-2984.0 samples=18
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=371.23 bare=64.41 diff=306.82 aa=0.19 limit= valid=true gate=REPORT mhz=2981.8/2980.9-2982.5 samples=32
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=372.80 bare=198.89 diff=173.01 aa=4.31 limit= valid=true gate=REPORT mhz=2981.8/2980.3-2982.8 samples=54
+run wall_s=0.142 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=221.71 bare=126.49 diff=95.27 aa=0.87 limit=60 valid=true gate=FAIL mhz=2982.3/2981.0-2984.5 samples=33
+ROW suite=reduce row='reduce sum n=64' ours=229.26 bare=134.73 diff=94.60 aa=0.74 limit= valid=true gate=REPORT mhz=2982.2/2981.2-2983.0 samples=6
+ROW suite=reduce row='reduce sum n=1024' ours=254.99 bare=187.19 diff=68.00 aa=1.41 limit= valid=true gate=REPORT mhz=2982.5/2982.2-2982.9 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1191.22 bare=1022.23 diff=170.98 aa=9.25 limit= valid=true gate=REPORT mhz=2981.7/2981.4-2982.3 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26273.20 bare=26424.20 diff=-133.10 aa=380.00 limit= valid=true gate=REPORT mhz=2980.6/2977.1-2982.5 samples=30
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=232.03 bare=125.90 diff=106.31 aa=0.30 limit= valid=true gate=REPORT mhz=2982.2/2981.3-2982.8 samples=34
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=264.09 bare=186.99 diff=77.19 aa=0.69 limit= valid=true gate=REPORT mhz=2982.5/2981.5-2982.8 samples=3
+ROW suite=reduce row='reduce sum_strided n=64' ours=898.54 bare=149.19 diff=749.61 aa=0.40 limit= valid=true gate=REPORT mhz=2984.7/2984.1-2985.8 samples=11
+run wall_s=0.125 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=203.33 bare=99.49 diff=103.86 aa=0.18 limit=60 valid=true gate=FAIL mhz=2981.6/2980.8-2983.3 samples=28
+ROW suite=indexing row='indexing slice_step2 n=64' ours=209.89 bare=106.40 diff=103.50 aa=0.37 limit= valid=true gate=REPORT mhz=2981.1/2980.7-2981.3 samples=5
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=398.49 bare=316.59 diff=81.90 aa=0.50 limit= valid=true gate=REPORT mhz=2984.4/2982.0-2985.3 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3003.65 bare=2905.18 diff=97.50 aa=1.75 limit= valid=true gate=REPORT mhz=2983.2/2982.2-2984.5 samples=14
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=46114.60 bare=45665.60 diff=287.90 aa=458.00 limit= valid=true gate=REPORT mhz=2978.0/2974.5-2979.8 samples=52
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=423.65 bare=106.00 diff=317.76 aa=0.27 limit= valid=true gate=REPORT mhz=2987.3/2984.9-2988.1 samples=6
+run wall_s=0.138 rows=6
+ROW suite=structural row='structural reshape n=4' ours=200.46 bare=114.06 diff=86.31 aa=1.14 limit=60 valid=true gate=FAIL mhz=2983.4/2982.2-2984.8 samples=31
+ROW suite=structural row='structural reshape n=64' ours=212.56 bare=121.33 diff=91.23 aa=0.17 limit= valid=true gate=REPORT mhz=2983.3/2982.7-2985.0 samples=5
+ROW suite=structural row='structural reshape n=1024' ours=256.19 bare=194.10 diff=61.90 aa=0.19 limit= valid=true gate=REPORT mhz=2983.8/2983.1-2984.5 samples=2
+ROW suite=structural row='structural reshape n=16384' ours=2139.70 bare=2080.70 diff=63.27 aa=5.52 limit= valid=true gate=REPORT mhz=2983.1/2982.5-2983.9 samples=9
+ROW suite=structural row='structural reshape n=262144' ours=51730.30 bare=51073.40 diff=964.90 aa=816.00 limit= valid=true gate=REPORT mhz=2979.5/2977.4-2981.6 samples=58
+ROW suite=structural row='structural reshape_strided_in n=64' ours=502.25 bare=319.59 diff=182.36 aa=1.13 limit= valid=true gate=REPORT mhz=2983.2/2982.6-2984.8 samples=12
+run wall_s=0.245 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=198.46 bare=116.45 diff=82.35 aa=0.45 limit=60 valid=true gate=FAIL mhz=2981.8/2980.7-2982.9 samples=31
+ROW suite=softmax row='softmax softmax n=64' ours=246.96 bare=165.83 diff=81.16 aa=0.43 limit= valid=true gate=REPORT mhz=2983.0/2982.2-2983.8 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1150.16 bare=1105.76 diff=42.80 aa=16.02 limit= valid=true gate=REPORT mhz=2981.4/2975.8-2981.8 samples=6
+ROW suite=softmax row='softmax softmax n=16384' ours=22826.30 bare=22595.30 diff=92.00 aa=244.00 limit= valid=true gate=REPORT mhz=2982.1/2980.4-2983.4 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=382714.67 bare=379361.33 diff=2956.67 aa=903.33 limit= valid=true gate=REPORT mhz=2981.7/2980.2-2983.2 samples=129
+ROW suite=softmax row='softmax softmax_masked n=64' ours=353.69 bare=174.13 diff=179.62 aa=0.40 limit= valid=true gate=REPORT mhz=2981.8/2981.3-2982.0 samples=8
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=741.14 bare=164.56 diff=576.35 aa=0.23 limit= valid=true gate=REPORT mhz=2984.1/2982.4-2985.4 samples=10
+run wall_s=0.570 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=163.94 bare=81.12 diff=83.00 aa=0.16 limit=60 valid=true gate=FAIL mhz=2981.1/2979.7-2986.3 samples=23
+ROW suite=norm row='norm layer_norm n=64' ours=259.79 bare=158.10 diff=100.86 aa=0.44 limit= valid=true gate=REPORT mhz=2983.6/2981.4-2984.1 samples=7
+ROW suite=norm row='norm layer_norm n=1024' ours=1369.06 bare=1278.86 diff=90.79 aa=3.80 limit= valid=true gate=REPORT mhz=2983.6/2978.6-2984.8 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20315.10 bare=20179.38 diff=135.25 aa=37.47 limit= valid=true gate=REPORT mhz=2982.9/2981.8-2984.4 samples=91
+ROW suite=norm row='norm layer_norm n=262144' ours=322617.80 bare=322565.80 diff=79.00 aa=868.10 limit= valid=true gate=REPORT mhz=2980.9/2979.1-2982.9 samples=365
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=764.51 bare=167.36 diff=597.34 aa=0.44 limit= valid=true gate=REPORT mhz=2983.4/2982.0-2984.1 samples=11
+run wall_s=15.299 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=473.38 bare=208.04 diff=265.60 aa=0.20 limit= valid=true gate=REPORT mhz=2982.5/2982.4-2982.6 samples=6
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=470.63 bare=354.04 diff=128.64 aa=2.70 limit= valid=true gate=REPORT mhz=2981.9/2979.0-2983.0 samples=8
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=222.63 bare=16.78 diff=205.87 aa=0.00 limit= valid=true gate=REPORT mhz=2983.4/2982.4-2984.0 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=223.34 bare=118.53 diff=104.79 aa=0.64 limit=60 valid=true gate=FAIL mhz=2983.6/2982.2-2985.2 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=245.21 bare=22.88 diff=222.31 aa=0.01 limit= valid=true gate=REPORT mhz=2982.0/2980.7-2983.5 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=245.62 bare=136.01 diff=109.10 aa=1.27 limit= valid=true gate=REPORT mhz=2984.4/2983.5-2985.8 samples=18
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=412.43 bare=127.62 diff=285.05 aa=0.16 limit= valid=true gate=REPORT mhz=2982.6/2979.5-2982.8 samples=12
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=408.75 bare=248.31 diff=159.51 aa=2.00 limit= valid=true gate=REPORT mhz=2982.8/2982.3-2983.7 samples=16
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=381.78 bare=64.18 diff=317.68 aa=0.18 limit= valid=true gate=REPORT mhz=2982.6/2979.0-2983.6 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=378.00 bare=186.26 diff=190.66 aa=1.66 limit= valid=true gate=REPORT mhz=2982.0/2980.9-2983.2 samples=53
+run wall_s=0.140 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=198.12 bare=129.29 diff=69.09 aa=1.00 limit=60 valid=true gate=FAIL mhz=2981.6/2979.5-2983.2 samples=33
+ROW suite=reduce row='reduce sum n=64' ours=210.69 bare=139.06 diff=71.43 aa=0.53 limit= valid=true gate=REPORT mhz=2981.6/2981.0-2981.8 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=237.49 bare=160.59 diff=77.09 aa=0.79 limit= valid=true gate=REPORT mhz=2982.4/2981.6-2982.6 samples=3
+ROW suite=reduce row='reduce sum n=16384' ours=1186.97 bare=1033.72 diff=155.23 aa=6.73 limit= valid=true gate=REPORT mhz=2981.1/2980.7-2982.7 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26694.10 bare=27047.20 diff=-164.10 aa=353.00 limit= valid=true gate=REPORT mhz=2980.1/2975.8-2981.3 samples=31
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=204.74 bare=129.24 diff=75.56 aa=0.55 limit= valid=true gate=REPORT mhz=2981.5/2980.6-2982.5 samples=34
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=244.59 bare=160.29 diff=84.20 aa=0.69 limit= valid=true gate=REPORT mhz=2982.5/2982.5-2982.5 samples=2
+ROW suite=reduce row='reduce sum_strided n=64' ours=984.37 bare=153.50 diff=829.88 aa=0.70 limit= valid=true gate=REPORT mhz=2983.8/2982.6-2985.2 samples=12
+run wall_s=0.124 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=181.90 bare=96.79 diff=85.40 aa=1.60 limit=60 valid=true gate=FAIL mhz=2978.7/2976.7-2982.5 samples=27
+ROW suite=indexing row='indexing slice_step2 n=64' ours=196.09 bare=107.46 diff=88.56 aa=0.23 limit= valid=true gate=REPORT mhz=2979.0/2975.4-2983.1 samples=4
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=425.79 bare=329.99 diff=95.69 aa=0.40 limit= valid=true gate=REPORT mhz=2986.6/2982.3-2987.1 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3017.15 bare=2914.15 diff=103.25 aa=2.03 limit= valid=true gate=REPORT mhz=2983.9/2981.6-2985.3 samples=13
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=45977.60 bare=46465.60 diff=-316.00 aa=376.10 limit= valid=true gate=REPORT mhz=2980.4/2976.5-2982.4 samples=52
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=418.35 bare=107.73 diff=310.79 aa=0.43 limit= valid=true gate=REPORT mhz=2984.6/2982.5-2985.9 samples=7
+run wall_s=0.135 rows=6
+ROW suite=structural row='structural reshape n=4' ours=190.47 bare=105.02 diff=85.30 aa=1.59 limit=60 valid=true gate=FAIL mhz=2980.0/2975.0-2981.6 samples=29
+ROW suite=structural row='structural reshape n=64' ours=203.13 bare=114.76 diff=88.46 aa=0.10 limit= valid=true gate=REPORT mhz=2977.8/2977.0-2981.1 samples=4
+ROW suite=structural row='structural reshape n=1024' ours=250.69 bare=195.69 diff=55.00 aa=0.41 limit= valid=true gate=REPORT mhz=2982.2/2982.0-2982.4 samples=2
+ROW suite=structural row='structural reshape n=16384' ours=2116.93 bare=2081.70 diff=38.27 aa=11.77 limit= valid=true gate=REPORT mhz=2981.0/2978.8-2981.8 samples=10
+ROW suite=structural row='structural reshape n=262144' ours=54076.30 bare=52394.40 diff=1484.80 aa=1143.90 limit= valid=true gate=REPORT mhz=2979.0/2975.4-2980.6 samples=59
+ROW suite=structural row='structural reshape_strided_in n=64' ours=461.48 bare=302.09 diff=152.66 aa=0.97 limit= valid=true gate=REPORT mhz=2982.7/2981.6-2984.7 samples=11
+run wall_s=0.250 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=196.28 bare=114.68 diff=81.61 aa=0.47 limit=60 valid=true gate=FAIL mhz=2978.1/2975.6-2981.6 samples=30
+ROW suite=softmax row='softmax softmax n=64' ours=241.56 bare=165.93 diff=75.36 aa=1.26 limit= valid=true gate=REPORT mhz=2978.4/2976.5-2982.0 samples=7
+ROW suite=softmax row='softmax softmax n=1024' ours=1123.56 bare=1102.96 diff=20.20 aa=13.40 limit= valid=true gate=REPORT mhz=2980.2/2979.0-2982.8 samples=6
+ROW suite=softmax row='softmax softmax n=16384' ours=23212.20 bare=23364.30 diff=-91.90 aa=343.90 limit= valid=true gate=REPORT mhz=2976.5/2974.7-2982.2 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=389871.00 bare=392117.67 diff=-1966.67 aa=1796.67 limit= valid=true gate=REPORT mhz=2981.9/2976.7-2983.4 samples=133
+ROW suite=softmax row='softmax softmax_masked n=64' ours=341.79 bare=173.83 diff=167.96 aa=0.73 limit= valid=true gate=REPORT mhz=2981.8/2979.8-2984.4 samples=8
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=717.34 bare=164.50 diff=552.98 aa=0.20 limit= valid=true gate=REPORT mhz=2984.6/2982.5-2985.8 samples=10
+run wall_s=0.568 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=151.68 bare=83.72 diff=67.56 aa=0.51 limit=60 valid=true gate=FAIL mhz=2976.1/2975.3-2978.1 samples=23
+ROW suite=norm row='norm layer_norm n=64' ours=249.06 bare=170.26 diff=78.80 aa=10.36 limit= valid=true gate=REPORT mhz=2978.2/2976.2-2983.6 samples=7
+ROW suite=norm row='norm layer_norm n=1024' ours=1347.96 bare=1288.06 diff=60.80 aa=4.60 limit= valid=true gate=REPORT mhz=2980.8/2977.4-2983.8 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20322.10 bare=20200.62 diff=125.78 aa=35.78 limit= valid=true gate=REPORT mhz=2980.5/2975.8-2983.6 samples=91
+ROW suite=norm row='norm layer_norm n=262144' ours=322623.80 bare=322253.80 diff=274.90 aa=364.90 limit= valid=true gate=REPORT mhz=2982.1/2979.7-2983.7 samples=364
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=764.21 bare=168.06 diff=595.68 aa=0.36 limit= valid=true gate=REPORT mhz=2984.5/2982.9-2985.2 samples=11
+run wall_s=15.276 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=498.49 bare=207.75 diff=290.55 aa=0.20 limit= valid=true gate=REPORT mhz=2979.4/2976.9-2982.9 samples=6
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=502.94 bare=344.69 diff=161.75 aa=7.90 limit= valid=true gate=REPORT mhz=2977.7/2976.8-2980.3 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=230.16 bare=18.90 diff=211.09 aa=0.01 limit= valid=true gate=REPORT mhz=2977.5/2974.7-2982.6 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=229.78 bare=118.55 diff=111.18 aa=0.62 limit=60 valid=true gate=FAIL mhz=2981.1/2978.2-2984.2 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=285.78 bare=23.21 diff=262.57 aa=0.01 limit= valid=true gate=REPORT mhz=2981.2/2977.6-2982.8 samples=10
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=286.07 bare=135.62 diff=150.49 aa=6.86 limit= valid=true gate=REPORT mhz=2979.5/2977.8-2981.6 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=441.75 bare=127.68 diff=312.75 aa=0.14 limit= valid=true gate=REPORT mhz=2980.9/2977.7-2984.4 samples=12
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=442.79 bare=270.07 diff=173.97 aa=1.02 limit= valid=true gate=REPORT mhz=2980.4/2977.5-2983.8 samples=18
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=370.08 bare=65.17 diff=304.93 aa=0.11 limit= valid=true gate=REPORT mhz=2983.1/2980.4-2984.0 samples=32
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=375.60 bare=199.29 diff=175.23 aa=4.08 limit= valid=true gate=REPORT mhz=2983.2/2979.4-2983.9 samples=55
+run wall_s=0.140 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=207.46 bare=126.38 diff=81.05 aa=1.02 limit=60 valid=true gate=FAIL mhz=2976.8/2973.8-2982.2 samples=33
+ROW suite=reduce row='reduce sum n=64' ours=217.46 bare=135.20 diff=82.20 aa=0.24 limit= valid=true gate=REPORT mhz=2977.3/2975.2-2981.0 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=240.79 bare=185.69 diff=55.19 aa=0.61 limit= valid=true gate=REPORT mhz=2977.7/2976.4-2979.1 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1187.22 bare=1025.47 diff=162.23 aa=8.52 limit= valid=true gate=REPORT mhz=2976.7/2972.5-2980.6 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26231.20 bare=26650.20 diff=-340.90 aa=388.00 limit= valid=true gate=REPORT mhz=2978.2/2975.4-2979.3 samples=30
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=217.76 bare=126.65 diff=90.76 aa=1.31 limit= valid=true gate=REPORT mhz=2974.9/2973.1-2979.6 samples=34
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=250.10 bare=185.89 diff=64.00 aa=0.49 limit= valid=true gate=REPORT mhz=2976.5/2975.6-2977.4 samples=2
+ROW suite=reduce row='reduce sum_strided n=64' ours=912.30 bare=149.53 diff=762.94 aa=0.23 limit= valid=true gate=REPORT mhz=2983.1/2980.1-2984.1 samples=11
+run wall_s=0.123 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=190.32 bare=94.89 diff=95.62 aa=0.37 limit=60 valid=true gate=FAIL mhz=2975.1/2973.6-2978.2 samples=27
+ROW suite=indexing row='indexing slice_step2 n=64' ours=197.16 bare=103.63 diff=93.50 aa=0.30 limit= valid=true gate=REPORT mhz=2975.4/2975.0-2978.6 samples=4
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=389.39 bare=310.19 diff=79.39 aa=1.00 limit= valid=true gate=REPORT mhz=2978.8/2977.0-2981.5 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=2989.65 bare=2895.93 diff=94.28 aa=1.28 limit= valid=true gate=REPORT mhz=2980.3/2976.6-2983.5 samples=13
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=45897.50 bare=45553.60 diff=427.00 aa=430.00 limit= valid=true gate=REPORT mhz=2977.8/2973.5-2979.8 samples=52
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=422.15 bare=103.63 diff=318.52 aa=0.27 limit= valid=true gate=REPORT mhz=2986.4/2982.7-2986.9 samples=7
+run wall_s=0.133 rows=6
+ROW suite=structural row='structural reshape n=4' ours=186.00 bare=106.86 diff=79.26 aa=0.04 limit=60 valid=true gate=FAIL mhz=2977.1/2975.2-2981.9 samples=28
+ROW suite=structural row='structural reshape n=64' ours=197.46 bare=114.63 diff=82.86 aa=0.17 limit= valid=true gate=REPORT mhz=2976.9/2976.9-2977.6 samples=5
+ROW suite=structural row='structural reshape n=1024' ours=238.39 bare=188.19 diff=49.99 aa=0.19 limit= valid=true gate=REPORT mhz=2977.5/2976.5-2978.5 samples=2
+ROW suite=structural row='structural reshape n=16384' ours=2109.68 bare=2083.68 diff=27.27 aa=3.77 limit= valid=true gate=REPORT mhz=2976.4/2975.9-2980.2 samples=9
+ROW suite=structural row='structural reshape n=262144' ours=51322.40 bare=52243.30 diff=-216.00 aa=826.90 limit= valid=true gate=REPORT mhz=2979.3/2972.1-2980.6 samples=59
+ROW suite=structural row='structural reshape_strided_in n=64' ours=496.78 bare=298.56 diff=198.50 aa=0.66 limit= valid=true gate=REPORT mhz=2981.9/2977.9-2984.0 samples=11
+run wall_s=0.248 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=202.40 bare=116.72 diff=85.10 aa=1.24 limit=60 valid=true gate=FAIL mhz=2975.1/2974.2-2978.5 samples=32
+ROW suite=softmax row='softmax softmax n=64' ours=245.43 bare=166.63 diff=78.80 aa=0.66 limit= valid=true gate=REPORT mhz=2976.1/2974.8-2977.0 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1148.16 bare=1088.78 diff=59.20 aa=1.20 limit= valid=true gate=REPORT mhz=2976.4/2975.4-2980.6 samples=7
+ROW suite=softmax row='softmax softmax n=16384' ours=22761.30 bare=22517.20 diff=222.90 aa=240.00 limit= valid=true gate=REPORT mhz=2976.2/2974.3-2977.8 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=384761.00 bare=379901.00 diff=4749.67 aa=1456.67 limit= valid=true gate=REPORT mhz=2976.7/2974.1-2982.1 samples=129
+ROW suite=softmax row='softmax softmax_masked n=64' ours=338.82 bare=175.73 diff=163.16 aa=0.43 limit= valid=true gate=REPORT mhz=2976.9/2976.7-2980.1 samples=7
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=739.28 bare=164.63 diff=574.22 aa=0.34 limit= valid=true gate=REPORT mhz=2980.7/2977.6-2984.1 samples=11
+run wall_s=0.571 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=168.35 bare=80.98 diff=87.00 aa=0.14 limit=60 valid=true gate=FAIL mhz=2977.4/2975.7-2985.0 samples=23
+ROW suite=norm row='norm layer_norm n=64' ours=250.59 bare=159.33 diff=90.99 aa=0.26 limit= valid=true gate=REPORT mhz=2977.6/2977.4-2978.2 samples=6
+ROW suite=norm row='norm layer_norm n=1024' ours=1363.96 bare=1282.16 diff=81.09 aa=5.99 limit= valid=true gate=REPORT mhz=2978.8/2977.9-2980.9 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20343.10 bare=20210.10 diff=128.75 aa=20.78 limit= valid=true gate=REPORT mhz=2978.4/2976.5-2980.1 samples=91
+ROW suite=norm row='norm layer_norm n=262144' ours=322320.80 bare=322201.80 diff=218.00 aa=646.00 limit= valid=true gate=REPORT mhz=2983.2/2977.9-2985.0 samples=366
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=759.81 bare=166.66 diff=593.21 aa=0.43 limit= valid=true gate=REPORT mhz=2986.9/2984.4-2988.4 samples=11
+run wall_s=15.288 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=480.74 bare=209.09 diff=272.54 aa=0.25 limit= valid=true gate=REPORT mhz=2978.1/2976.4-2981.9 samples=6
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=470.63 bare=361.54 diff=120.10 aa=1.15 limit= valid=true gate=REPORT mhz=2978.0/2977.3-2982.7 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=225.67 bare=18.91 diff=206.72 aa=0.00 limit= valid=true gate=REPORT mhz=2974.8/2973.5-2977.8 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=225.50 bare=123.83 diff=102.03 aa=1.29 limit=60 valid=true gate=FAIL mhz=2978.4/2977.0-2983.8 samples=34
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=248.71 bare=22.93 diff=225.77 aa=0.01 limit= valid=true gate=REPORT mhz=2977.2/2975.2-2980.4 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=248.80 bare=139.69 diff=108.67 aa=0.52 limit= valid=true gate=REPORT mhz=2977.3/2976.4-2979.1 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=410.55 bare=129.66 diff=280.71 aa=0.28 limit= valid=true gate=REPORT mhz=2980.3/2977.3-2983.3 samples=12
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=415.97 bare=250.61 diff=164.51 aa=1.84 limit= valid=true gate=REPORT mhz=2978.9/2977.6-2983.0 samples=16
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=379.82 bare=66.29 diff=313.61 aa=0.33 limit= valid=true gate=REPORT mhz=2977.1/2976.0-2981.5 samples=32
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=380.04 bare=184.51 diff=194.91 aa=1.30 limit= valid=true gate=REPORT mhz=2976.8/2975.4-2978.3 samples=53
+run wall_s=0.137 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=185.01 bare=126.05 diff=59.03 aa=1.22 limit=60 valid=true gate=PASS mhz=2975.6/2974.3-2977.3 samples=32
+ROW suite=reduce row='reduce sum n=64' ours=199.56 bare=136.16 diff=63.67 aa=1.16 limit= valid=true gate=REPORT mhz=2977.2/2976.5-2978.5 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=226.79 bare=157.70 diff=68.89 aa=1.01 limit= valid=true gate=REPORT mhz=2978.4/2978.4-2978.5 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1160.20 bare=1028.47 diff=130.48 aa=7.48 limit= valid=true gate=REPORT mhz=2972.7/2972.1-2975.0 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26313.10 bare=26940.20 diff=-483.90 aa=422.10 limit= valid=true gate=REPORT mhz=2978.9/2972.6-2980.8 samples=31
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=192.64 bare=126.22 diff=66.41 aa=1.45 limit= valid=true gate=REPORT mhz=2975.1/2974.3-2980.9 samples=32
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=235.49 bare=157.60 diff=78.00 aa=0.71 limit= valid=true gate=REPORT mhz=2977.7/2977.3-2978.0 samples=2
+ROW suite=reduce row='reduce sum_strided n=64' ours=980.04 bare=149.33 diff=830.34 aa=0.40 limit= valid=true gate=REPORT mhz=2984.3/2982.6-2985.7 samples=13
+run wall_s=0.125 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=195.66 bare=101.24 diff=94.68 aa=2.08 limit=60 valid=true gate=FAIL mhz=2976.9/2975.6-2978.7 samples=28
+ROW suite=indexing row='indexing slice_step2 n=64' ours=210.83 bare=109.06 diff=101.63 aa=0.40 limit= valid=true gate=REPORT mhz=2977.4/2975.9-2977.5 samples=5
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=433.78 bare=329.29 diff=104.29 aa=1.00 limit= valid=true gate=REPORT mhz=2980.9/2979.7-2981.1 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3012.68 bare=2918.90 diff=93.75 aa=1.72 limit= valid=true gate=REPORT mhz=2978.2/2977.7-2978.8 samples=13
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=46155.60 bare=46000.60 diff=196.90 aa=384.00 limit= valid=true gate=REPORT mhz=2978.6/2970.3-2980.3 samples=52
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=412.29 bare=109.56 diff=302.59 aa=0.53 limit= valid=true gate=REPORT mhz=2979.9/2975.9-2984.2 samples=6
+run wall_s=0.138 rows=6
+ROW suite=structural row='structural reshape n=4' ours=205.91 bare=106.30 diff=99.59 aa=0.04 limit=60 valid=true gate=FAIL mhz=2976.4/2975.2-2977.3 samples=30
+ROW suite=structural row='structural reshape n=64' ours=216.29 bare=113.80 diff=102.93 aa=0.24 limit= valid=true gate=REPORT mhz=2975.8/2974.8-2977.0 samples=5
+ROW suite=structural row='structural reshape n=1024' ours=261.10 bare=187.59 diff=73.51 aa=0.31 limit= valid=true gate=REPORT mhz=2977.9/2977.6-2978.1 samples=2
+ROW suite=structural row='structural reshape n=16384' ours=2107.70 bare=2076.45 diff=30.77 aa=3.98 limit= valid=true gate=REPORT mhz=2976.6/2976.0-2977.3 samples=9
+ROW suite=structural row='structural reshape n=262144' ours=55450.30 bare=53680.30 diff=1950.90 aa=740.80 limit= valid=true gate=REPORT mhz=2980.4/2971.9-2983.0 samples=61
+ROW suite=structural row='structural reshape_strided_in n=64' ours=462.75 bare=297.86 diff=165.23 aa=0.73 limit= valid=true gate=REPORT mhz=2978.3/2976.2-2983.5 samples=11
+run wall_s=0.250 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=194.74 bare=114.95 diff=79.60 aa=0.95 limit=60 valid=true gate=FAIL mhz=2973.0/2971.6-2975.9 samples=30
+ROW suite=softmax row='softmax softmax n=64' ours=242.82 bare=169.79 diff=73.07 aa=0.40 limit= valid=true gate=REPORT mhz=2975.7/2973.6-2976.9 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1144.56 bare=1123.16 diff=23.20 aa=2.80 limit= valid=true gate=REPORT mhz=2973.7/2973.2-2974.7 samples=7
+ROW suite=softmax row='softmax softmax n=16384' ours=23111.30 bare=23277.30 diff=-216.00 aa=362.10 limit= valid=true gate=REPORT mhz=2973.7/2971.9-2975.2 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=391207.67 bare=393540.67 diff=-2503.33 aa=1236.67 limit= valid=true gate=REPORT mhz=2973.7/2972.0-2975.3 samples=133
+ROW suite=softmax row='softmax softmax_masked n=64' ours=345.36 bare=176.39 diff=169.26 aa=0.64 limit= valid=true gate=REPORT mhz=2975.2/2974.2-2976.8 samples=7
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=719.24 bare=168.80 diff=550.55 aa=0.30 limit= valid=true gate=REPORT mhz=2976.2/2973.8-2977.3 samples=10
+run wall_s=0.569 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=149.86 bare=80.69 diff=69.19 aa=0.12 limit=60 valid=true gate=FAIL mhz=2973.3/2972.6-2974.9 samples=22
+ROW suite=norm row='norm layer_norm n=64' ours=244.82 bare=166.23 diff=78.43 aa=0.27 limit= valid=true gate=REPORT mhz=2976.0/2973.8-2976.3 samples=6
+ROW suite=norm row='norm layer_norm n=1024' ours=1351.76 bare=1286.66 diff=72.40 aa=5.90 limit= valid=true gate=REPORT mhz=2976.6/2975.5-2977.5 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20351.35 bare=20247.85 diff=103.75 aa=75.03 limit= valid=true gate=REPORT mhz=2975.6/2973.9-2977.1 samples=92
+ROW suite=norm row='norm layer_norm n=262144' ours=323464.80 bare=322926.80 diff=579.00 aa=261.00 limit= valid=true gate=REPORT mhz=2974.1/2972.1-2980.1 samples=365
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=794.44 bare=166.53 diff=627.62 aa=0.14 limit= valid=true gate=REPORT mhz=2976.8/2973.8-2977.7 samples=11
+run wall_s=15.283 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=498.83 bare=207.54 diff=291.00 aa=0.25 limit= valid=true gate=REPORT mhz=2977.5/2977.4-2978.1 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=503.28 bare=345.09 diff=162.94 aa=7.35 limit= valid=true gate=REPORT mhz=2978.1/2977.6-2979.3 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=229.58 bare=16.82 diff=212.72 aa=0.00 limit= valid=true gate=REPORT mhz=2976.4/2975.7-2977.4 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=231.97 bare=120.55 diff=111.89 aa=1.14 limit=60 valid=true gate=FAIL mhz=2976.6/2975.2-2978.9 samples=34
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=286.82 bare=22.92 diff=263.85 aa=0.01 limit= valid=true gate=REPORT mhz=2976.3/2975.7-2977.2 samples=10
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=286.29 bare=136.29 diff=150.72 aa=6.14 limit= valid=true gate=REPORT mhz=2977.6/2976.6-2978.6 samples=20
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=442.45 bare=127.64 diff=314.73 aa=0.20 limit= valid=true gate=REPORT mhz=2977.9/2977.4-2979.2 samples=12
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=444.44 bare=269.93 diff=174.79 aa=1.02 limit= valid=true gate=REPORT mhz=2977.8/2977.0-2978.4 samples=18
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=374.88 bare=64.26 diff=310.50 aa=0.33 limit= valid=true gate=REPORT mhz=2977.9/2976.2-2979.2 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=371.44 bare=200.44 diff=173.35 aa=4.27 limit= valid=true gate=REPORT mhz=2977.6/2976.6-2979.2 samples=55
+run wall_s=0.139 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=210.72 bare=123.22 diff=87.25 aa=1.02 limit=60 valid=true gate=FAIL mhz=2975.8/2974.8-2982.6 samples=33
+ROW suite=reduce row='reduce sum n=64' ours=219.33 bare=134.26 diff=85.33 aa=0.54 limit= valid=true gate=REPORT mhz=2974.1/2973.9-2974.3 samples=6
+ROW suite=reduce row='reduce sum n=1024' ours=244.29 bare=182.69 diff=61.79 aa=0.61 limit= valid=true gate=REPORT mhz=2975.2/2975.1-2975.3 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1188.72 bare=1045.22 diff=145.02 aa=9.52 limit= valid=true gate=REPORT mhz=2973.5/2972.8-2974.4 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26569.20 bare=26921.10 diff=-108.10 aa=384.00 limit= valid=true gate=REPORT mhz=2972.2/2970.1-2976.2 samples=30
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=221.64 bare=123.17 diff=98.10 aa=1.39 limit= valid=true gate=REPORT mhz=2974.5/2972.9-2976.2 samples=33
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=252.69 bare=182.59 diff=70.20 aa=0.69 limit= valid=true gate=REPORT mhz=2976.2/2976.1-2976.3 samples=2
+ROW suite=reduce row='reduce sum_strided n=64' ours=928.47 bare=146.56 diff=782.34 aa=0.27 limit= valid=true gate=REPORT mhz=2977.5/2974.9-2979.3 samples=12
+run wall_s=0.127 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=200.20 bare=112.35 diff=88.12 aa=0.84 limit=60 valid=true gate=FAIL mhz=2975.9/2975.2-2978.0 samples=30
+ROW suite=indexing row='indexing slice_step2 n=64' ours=206.56 bare=118.76 diff=87.60 aa=0.40 limit= valid=true gate=REPORT mhz=2974.3/2973.7-2975.0 samples=5
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=402.59 bare=306.79 diff=95.30 aa=1.20 limit= valid=true gate=REPORT mhz=2977.2/2975.0-2979.0 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3000.65 bare=2895.18 diff=106.75 aa=1.97 limit= valid=true gate=REPORT mhz=2977.1/2976.3-2977.8 samples=13
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=46001.60 bare=45593.50 diff=292.90 aa=338.10 limit= valid=true gate=REPORT mhz=2972.2/2967.7-2975.1 samples=51
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=425.49 bare=118.73 diff=306.39 aa=0.37 limit= valid=true gate=REPORT mhz=2981.8/2978.2-2985.4 samples=7
+run wall_s=0.137 rows=6
+ROW suite=structural row='structural reshape n=4' ours=190.59 bare=105.12 diff=85.43 aa=1.39 limit=60 valid=true gate=FAIL mhz=2978.5/2977.0-2979.7 samples=29
+ROW suite=structural row='structural reshape n=64' ours=200.26 bare=113.03 diff=87.16 aa=0.07 limit= valid=true gate=REPORT mhz=2979.2/2978.4-2979.9 samples=4
+ROW suite=structural row='structural reshape n=1024' ours=241.99 bare=190.10 diff=51.91 aa=0.39 limit= valid=true gate=REPORT mhz=2979.2/2979.0-2979.4 samples=3
+ROW suite=structural row='structural reshape n=16384' ours=2126.68 bare=2081.43 diff=45.27 aa=7.27 limit= valid=true gate=REPORT mhz=2978.6/2977.9-2979.1 samples=10
+ROW suite=structural row='structural reshape n=262144' ours=55343.30 bare=53593.40 diff=1186.90 aa=951.00 limit= valid=true gate=REPORT mhz=2974.9/2972.3-2977.3 samples=61
+ROW suite=structural row='structural reshape_strided_in n=64' ours=493.48 bare=302.22 diff=191.69 aa=0.57 limit= valid=true gate=REPORT mhz=2978.1/2976.9-2980.8 samples=12
+run wall_s=0.250 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=199.94 bare=116.25 diff=84.15 aa=1.55 limit=60 valid=true gate=FAIL mhz=2976.0/2974.9-2978.0 samples=31
+ROW suite=softmax row='softmax softmax n=64' ours=244.16 bare=167.26 diff=77.23 aa=0.40 limit= valid=true gate=REPORT mhz=2977.3/2976.2-2978.5 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1140.36 bare=1103.16 diff=39.40 aa=7.58 limit= valid=true gate=REPORT mhz=2975.8/2974.3-2976.5 samples=6
+ROW suite=softmax row='softmax softmax n=16384' ours=23136.20 bare=23443.20 diff=-343.90 aa=298.90 limit= valid=true gate=REPORT mhz=2975.1/2974.4-2976.1 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=390811.00 bare=392677.67 diff=-1363.33 aa=1846.67 limit= valid=true gate=REPORT mhz=2975.6/2974.1-2977.1 samples=133
+ROW suite=softmax row='softmax softmax_masked n=64' ours=341.82 bare=174.39 diff=167.80 aa=0.26 limit= valid=true gate=REPORT mhz=2976.0/2975.7-2976.4 samples=7
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=740.44 bare=164.90 diff=575.12 aa=0.14 limit= valid=true gate=REPORT mhz=2976.6/2975.7-2977.6 samples=11
+run wall_s=0.571 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=167.90 bare=81.31 diff=86.60 aa=0.18 limit=60 valid=true gate=FAIL mhz=2973.9/2972.8-2976.0 samples=23
+ROW suite=norm row='norm layer_norm n=64' ours=251.09 bare=158.43 diff=92.69 aa=0.23 limit= valid=true gate=REPORT mhz=2975.7/2974.2-2976.5 samples=6
+ROW suite=norm row='norm layer_norm n=1024' ours=1362.35 bare=1281.76 diff=80.50 aa=3.80 limit= valid=true gate=REPORT mhz=2977.7/2976.6-2978.4 samples=14
+ROW suite=norm row='norm layer_norm n=16384' ours=20358.85 bare=20211.85 diff=155.28 aa=21.22 limit= valid=true gate=REPORT mhz=2976.3/2975.2-2978.0 samples=92
+ROW suite=norm row='norm layer_norm n=262144' ours=323774.80 bare=323463.80 diff=183.00 aa=692.90 limit= valid=true gate=REPORT mhz=2975.1/2973.6-2976.7 samples=366
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=782.71 bare=166.26 diff=616.22 aa=0.43 limit= valid=true gate=REPORT mhz=2977.7/2975.7-2979.1 samples=11
+run wall_s=15.320 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=476.49 bare=208.54 diff=267.64 aa=0.16 limit= valid=true gate=REPORT mhz=2976.9/2976.5-2977.5 samples=6
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=470.63 bare=377.64 diff=100.55 aa=1.25 limit= valid=true gate=REPORT mhz=2976.2/2975.4-2976.7 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=236.09 bare=16.84 diff=219.26 aa=0.00 limit= valid=true gate=REPORT mhz=2975.2/2974.0-2975.9 samples=17
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=235.70 bare=118.86 diff=116.57 aa=0.64 limit=60 valid=true gate=FAIL mhz=2977.2/2975.8-2979.4 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=257.08 bare=22.92 diff=234.14 aa=0.01 limit= valid=true gate=REPORT mhz=2975.3/2974.9-2976.8 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=257.35 bare=136.26 diff=121.04 aa=1.10 limit= valid=true gate=REPORT mhz=2977.4/2976.1-2978.3 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=408.71 bare=129.22 diff=279.33 aa=0.20 limit= valid=true gate=REPORT mhz=2976.1/2975.8-2977.4 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=411.89 bare=249.21 diff=163.33 aa=1.80 limit= valid=true gate=REPORT mhz=2977.5/2976.8-2978.3 samples=17
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=393.64 bare=65.76 diff=328.30 aa=0.14 limit= valid=true gate=REPORT mhz=2975.9/2974.1-2977.7 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=391.97 bare=187.14 diff=205.37 aa=1.72 limit= valid=true gate=REPORT mhz=2976.5/2975.2-2977.6 samples=54
+run wall_s=0.143 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=187.94 bare=140.40 diff=47.46 aa=1.35 limit=60 valid=true gate=PASS mhz=2976.6/2975.6-2982.7 samples=34
+ROW suite=reduce row='reduce sum n=64' ours=200.83 bare=147.19 diff=53.90 aa=0.40 limit= valid=true gate=REPORT mhz=2975.8/2975.6-2977.1 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=227.79 bare=170.09 diff=57.39 aa=1.61 limit= valid=true gate=REPORT mhz=2976.4/2976.2-2976.6 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1175.22 bare=1045.72 diff=131.98 aa=7.48 limit= valid=true gate=REPORT mhz=2976.0/2975.0-2976.5 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26240.20 bare=26800.10 diff=-521.90 aa=396.10 limit= valid=true gate=REPORT mhz=2973.4/2968.3-2974.5 samples=31
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=198.29 bare=139.53 diff=58.78 aa=1.25 limit= valid=true gate=REPORT mhz=2976.7/2975.8-2977.6 samples=35
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=237.09 bare=172.10 diff=65.20 aa=1.69 limit= valid=true gate=REPORT mhz=2977.0/2976.5-2977.5 samples=2
+ROW suite=reduce row='reduce sum_strided n=64' ours=983.27 bare=163.40 diff=821.01 aa=0.97 limit= valid=true gate=REPORT mhz=2978.5/2975.1-2978.9 samples=13
+run wall_s=0.125 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=180.98 bare=97.51 diff=83.41 aa=0.35 limit=60 valid=true gate=FAIL mhz=2977.2/2975.4-2982.5 samples=27
+ROW suite=indexing row='indexing slice_step2 n=64' ours=196.96 bare=107.43 diff=89.90 aa=0.33 limit= valid=true gate=REPORT mhz=2977.3/2976.2-2977.7 samples=4
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=423.29 bare=340.69 diff=82.29 aa=0.80 limit= valid=true gate=REPORT mhz=2981.3/2980.3-2982.1 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3016.15 bare=2938.65 diff=83.47 aa=1.28 limit= valid=true gate=REPORT mhz=2978.3/2977.8-2979.8 samples=14
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=45968.50 bare=46371.50 diff=-159.90 aa=382.90 limit= valid=true gate=REPORT mhz=2974.9/2972.4-2977.0 samples=53
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=412.89 bare=107.66 diff=305.32 aa=0.17 limit= valid=true gate=REPORT mhz=2979.7/2976.8-2980.5 samples=6
+run wall_s=0.132 rows=6
+ROW suite=structural row='structural reshape n=4' ours=180.63 bare=105.09 diff=75.39 aa=1.90 limit=60 valid=true gate=FAIL mhz=2977.7/2976.0-2983.8 samples=28
+ROW suite=structural row='structural reshape n=64' ours=194.49 bare=113.26 diff=80.93 aa=0.06 limit= valid=true gate=REPORT mhz=2977.7/2977.3-2978.6 samples=5
+ROW suite=structural row='structural reshape n=1024' ours=238.10 bare=188.00 diff=49.71 aa=0.31 limit= valid=true gate=REPORT mhz=2977.7/2977.7-2977.7 samples=2
+ROW suite=structural row='structural reshape n=16384' ours=2116.18 bare=2087.20 diff=29.00 aa=5.48 limit= valid=true gate=REPORT mhz=2977.3/2976.1-2978.0 samples=9
+ROW suite=structural row='structural reshape n=262144' ours=53868.30 bare=50977.40 diff=3055.80 aa=1131.80 limit= valid=true gate=REPORT mhz=2974.1/2970.9-2976.1 samples=59
+ROW suite=structural row='structural reshape_strided_in n=64' ours=454.75 bare=293.89 diff=160.02 aa=0.70 limit= valid=true gate=REPORT mhz=2979.1/2976.4-2979.9 samples=12
+run wall_s=0.249 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=196.13 bare=113.44 diff=82.79 aa=0.49 limit=60 valid=true gate=FAIL mhz=2974.4/2973.7-2975.3 samples=30
+ROW suite=softmax row='softmax softmax n=64' ours=243.99 bare=169.16 diff=74.63 aa=0.80 limit= valid=true gate=REPORT mhz=2976.6/2975.4-2978.0 samples=7
+ROW suite=softmax row='softmax softmax n=1024' ours=1134.96 bare=1099.56 diff=35.00 aa=16.80 limit= valid=true gate=REPORT mhz=2976.5/2975.9-2977.7 samples=6
+ROW suite=softmax row='softmax softmax n=16384' ours=23280.30 bare=23349.20 diff=-2.00 aa=200.00 limit= valid=true gate=REPORT mhz=2975.4/2974.5-2976.1 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=390971.00 bare=392864.00 diff=-1906.33 aa=1936.67 limit= valid=true gate=REPORT mhz=2975.6/2973.3-2977.1 samples=133
+ROW suite=softmax row='softmax softmax_masked n=64' ours=344.62 bare=175.73 diff=168.96 aa=0.60 limit= valid=true gate=REPORT mhz=2977.0/2976.3-2977.5 samples=7
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=718.94 bare=168.36 diff=550.18 aa=0.30 limit= valid=true gate=REPORT mhz=2977.7/2977.0-2978.9 samples=10
+run wall_s=0.569 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=150.47 bare=80.96 diff=69.31 aa=0.08 limit=60 valid=true gate=FAIL mhz=2973.4/2971.6-2975.0 samples=22
+ROW suite=norm row='norm layer_norm n=64' ours=252.89 bare=166.33 diff=86.40 aa=0.40 limit= valid=true gate=REPORT mhz=2977.0/2976.1-2977.7 samples=6
+ROW suite=norm row='norm layer_norm n=1024' ours=1363.16 bare=1286.85 diff=71.21 aa=4.10 limit= valid=true gate=REPORT mhz=2976.3/2975.5-2977.0 samples=14
+ROW suite=norm row='norm layer_norm n=16384' ours=20349.85 bare=20228.60 diff=120.22 aa=31.97 limit= valid=true gate=REPORT mhz=2975.8/2974.4-2978.1 samples=92
+ROW suite=norm row='norm layer_norm n=262144' ours=323558.80 bare=323532.80 diff=181.10 aa=471.90 limit= valid=true gate=REPORT mhz=2972.7/2970.9-2974.5 samples=365
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=760.71 bare=167.29 diff=592.95 aa=1.50 limit= valid=true gate=REPORT mhz=2976.8/2973.7-2978.1 samples=11
+run wall_s=15.327 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=498.63 bare=208.09 diff=289.69 aa=0.39 limit= valid=true gate=REPORT mhz=2975.9/2975.3-2976.5 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=500.69 bare=343.29 diff=161.85 aa=9.00 limit= valid=true gate=REPORT mhz=2976.8/2975.6-2977.9 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=229.32 bare=18.92 diff=210.43 aa=0.01 limit= valid=true gate=REPORT mhz=2972.6/2971.4-2975.8 samples=17
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=229.28 bare=118.24 diff=111.78 aa=0.80 limit=60 valid=true gate=FAIL mhz=2976.2/2974.2-2978.2 samples=33
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=288.54 bare=22.94 diff=265.60 aa=0.02 limit= valid=true gate=REPORT mhz=2974.9/2973.5-2975.7 samples=10
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=288.71 bare=135.50 diff=152.83 aa=6.50 limit= valid=true gate=REPORT mhz=2975.8/2973.8-2976.6 samples=20
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=443.13 bare=128.15 diff=311.47 aa=0.22 limit= valid=true gate=REPORT mhz=2976.6/2975.8-2977.5 samples=12
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=444.64 bare=266.95 diff=177.55 aa=2.00 limit= valid=true gate=REPORT mhz=2976.3/2975.1-2977.1 samples=18
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=370.53 bare=66.11 diff=304.33 aa=0.15 limit= valid=true gate=REPORT mhz=2975.2/2974.5-2976.3 samples=32
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=372.14 bare=198.59 diff=174.89 aa=5.07 limit= valid=true gate=REPORT mhz=2975.9/2974.5-2977.2 samples=55
+run wall_s=0.138 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=210.19 bare=123.70 diff=86.58 aa=0.86 limit=60 valid=true gate=FAIL mhz=2974.8/2973.8-2976.1 samples=31
+ROW suite=reduce row='reduce sum n=64' ours=225.13 bare=133.03 diff=91.93 aa=0.60 limit= valid=true gate=REPORT mhz=2974.9/2974.6-2975.7 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=244.79 bare=184.10 diff=60.59 aa=1.21 limit= valid=true gate=REPORT mhz=2973.3/2973.1-2973.4 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1172.72 bare=1018.23 diff=154.48 aa=9.25 limit= valid=true gate=REPORT mhz=2972.9/2972.4-2974.2 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26530.20 bare=26754.20 diff=-68.90 aa=336.90 limit= valid=true gate=REPORT mhz=2972.7/2969.4-2973.9 samples=31
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=217.21 bare=123.70 diff=93.33 aa=0.94 limit= valid=true gate=REPORT mhz=2974.6/2973.1-2975.6 samples=34
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=250.19 bare=183.79 diff=67.19 aa=0.79 limit= valid=true gate=REPORT mhz=2974.1/2973.9-2974.3 samples=2
+ROW suite=reduce row='reduce sum_strided n=64' ours=918.44 bare=146.43 diff=771.67 aa=0.40 limit= valid=true gate=REPORT mhz=2976.3/2974.1-2977.4 samples=12
+run wall_s=0.124 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=197.91 bare=96.37 diff=101.67 aa=0.23 limit=60 valid=true gate=FAIL mhz=2974.8/2973.3-2978.8 samples=27
+ROW suite=indexing row='indexing slice_step2 n=64' ours=204.29 bare=103.83 diff=100.46 aa=0.27 limit= valid=true gate=REPORT mhz=2974.2/2973.2-2974.9 samples=4
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=407.89 bare=307.49 diff=99.50 aa=1.10 limit= valid=true gate=REPORT mhz=2976.5/2973.4-2977.3 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3003.18 bare=2898.65 diff=104.50 aa=1.03 limit= valid=true gate=REPORT mhz=2975.9/2975.6-2977.3 samples=14
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=45999.50 bare=45513.50 diff=540.90 aa=383.90 limit= valid=true gate=REPORT mhz=2970.3/2965.1-2972.5 samples=52
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=429.35 bare=103.76 diff=325.69 aa=0.27 limit= valid=true gate=REPORT mhz=2979.1/2973.9-2981.6 samples=7
+run wall_s=0.134 rows=6
+ROW suite=structural row='structural reshape n=4' ours=184.42 bare=105.14 diff=79.34 aa=1.94 limit=60 valid=true gate=FAIL mhz=2977.9/2976.8-2979.0 samples=28
+ROW suite=structural row='structural reshape n=64' ours=196.76 bare=114.36 diff=82.53 aa=0.20 limit= valid=true gate=REPORT mhz=2977.6/2977.3-2978.6 samples=5
+ROW suite=structural row='structural reshape n=1024' ours=236.89 bare=188.90 diff=47.99 aa=0.19 limit= valid=true gate=REPORT mhz=2978.7/2978.6-2978.9 samples=2
+ROW suite=structural row='structural reshape n=16384' ours=2119.70 bare=2077.93 diff=45.02 aa=4.25 limit= valid=true gate=REPORT mhz=2977.4/2977.2-2978.1 samples=9
+ROW suite=structural row='structural reshape n=262144' ours=54546.30 bare=51219.30 diff=3156.00 aa=1264.00 limit= valid=true gate=REPORT mhz=2973.9/2971.3-2976.1 samples=59
+ROW suite=structural row='structural reshape_strided_in n=64' ours=511.45 bare=297.39 diff=214.29 aa=0.60 limit= valid=true gate=REPORT mhz=2977.8/2975.6-2978.3 samples=12
+run wall_s=0.250 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=197.02 bare=115.77 diff=81.26 aa=0.96 limit=60 valid=true gate=FAIL mhz=2973.5/2972.4-2976.6 samples=31
+ROW suite=softmax row='softmax softmax n=64' ours=244.03 bare=166.16 diff=77.96 aa=0.66 limit= valid=true gate=REPORT mhz=2975.9/2973.9-2976.6 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1146.96 bare=1099.38 diff=49.00 aa=12.62 limit= valid=true gate=REPORT mhz=2976.0/2974.8-2976.6 samples=7
+ROW suite=softmax row='softmax softmax n=16384' ours=23028.20 bare=23184.30 diff=-7.00 aa=208.10 limit= valid=true gate=REPORT mhz=2974.9/2973.9-2976.4 samples=27
+ROW suite=softmax row='softmax softmax n=262144' ours=390260.67 bare=392864.33 diff=-2423.67 aa=2216.67 limit= valid=true gate=REPORT mhz=2974.6/2972.5-2975.9 samples=133
+ROW suite=softmax row='softmax softmax_masked n=64' ours=345.99 bare=174.93 diff=170.90 aa=0.37 limit= valid=true gate=REPORT mhz=2976.4/2975.4-2978.4 samples=7
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=734.88 bare=164.56 diff=569.82 aa=0.33 limit= valid=true gate=REPORT mhz=2977.4/2976.3-2978.4 samples=11
+run wall_s=0.572 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=171.72 bare=81.24 diff=90.74 aa=0.20 limit=60 valid=true gate=FAIL mhz=2974.5/2972.0-2975.8 samples=23
+ROW suite=norm row='norm layer_norm n=64' ours=256.86 bare=159.13 diff=97.36 aa=0.64 limit= valid=true gate=REPORT mhz=2975.2/2972.6-2976.4 samples=7
+ROW suite=norm row='norm layer_norm n=1024' ours=1368.16 bare=1279.86 diff=88.90 aa=10.30 limit= valid=true gate=REPORT mhz=2977.5/2976.4-2978.2 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20366.10 bare=20222.85 diff=153.72 aa=33.78 limit= valid=true gate=REPORT mhz=2976.1/2974.6-2977.6 samples=92
+ROW suite=norm row='norm layer_norm n=262144' ours=323865.70 bare=323617.70 diff=362.90 aa=735.10 limit= valid=true gate=REPORT mhz=2974.6/2973.2-2976.4 samples=365
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=771.01 bare=166.13 diff=604.78 aa=0.50 limit= valid=true gate=REPORT mhz=2977.2/2976.1-2978.7 samples=10
+run wall_s=15.299 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=482.79 bare=208.54 diff=274.53 aa=0.20 limit= valid=true gate=REPORT mhz=2975.5/2975.0-2976.3 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=471.38 bare=382.24 diff=110.05 aa=0.85 limit= valid=true gate=REPORT mhz=2975.6/2974.7-2976.8 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=230.01 bare=16.83 diff=213.18 aa=0.00 limit= valid=true gate=REPORT mhz=2974.8/2974.3-2975.9 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=232.80 bare=119.17 diff=113.24 aa=0.51 limit=60 valid=true gate=FAIL mhz=2977.3/2974.8-2979.2 samples=34
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=249.92 bare=22.94 diff=227.00 aa=0.01 limit= valid=true gate=REPORT mhz=2974.8/2973.3-2975.4 samples=9
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=252.45 bare=136.70 diff=115.93 aa=0.57 limit= valid=true gate=REPORT mhz=2976.2/2975.4-2977.7 samples=19
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=414.11 bare=128.30 diff=285.51 aa=0.16 limit= valid=true gate=REPORT mhz=2976.5/2975.4-2977.0 samples=11
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=417.59 bare=248.63 diff=169.64 aa=1.30 limit= valid=true gate=REPORT mhz=2975.5/2974.6-2976.4 samples=17
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=383.99 bare=65.30 diff=318.82 aa=0.09 limit= valid=true gate=REPORT mhz=2974.1/2973.0-2975.8 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=381.60 bare=186.63 diff=195.22 aa=1.40 limit= valid=true gate=REPORT mhz=2975.0/2974.1-2975.9 samples=53
+run wall_s=0.135 rows=8
+ROW suite=reduce row='reduce sum n=4' ours=185.44 bare=125.92 diff=59.98 aa=0.81 limit=60 valid=true gate=PASS mhz=2977.1/2975.7-2982.2 samples=31
+ROW suite=reduce row='reduce sum n=64' ours=198.19 bare=140.13 diff=58.20 aa=0.26 limit= valid=true gate=REPORT mhz=2974.3/2973.9-2974.3 samples=5
+ROW suite=reduce row='reduce sum n=1024' ours=225.80 bare=156.30 diff=69.79 aa=0.49 limit= valid=true gate=REPORT mhz=2975.9/2975.2-2976.6 samples=2
+ROW suite=reduce row='reduce sum n=16384' ours=1169.97 bare=1029.72 diff=141.23 aa=9.50 limit= valid=true gate=REPORT mhz=2974.0/2973.5-2975.3 samples=5
+ROW suite=reduce row='reduce sum n=262144' ours=26422.20 bare=26955.10 diff=-276.90 aa=362.00 limit= valid=true gate=REPORT mhz=2972.1/2969.5-2972.8 samples=30
+ROW suite=reduce row='reduce sum_keepdims n=4' ours=192.89 bare=125.39 diff=67.72 aa=0.95 limit= valid=true gate=REPORT mhz=2975.6/2974.5-2976.6 samples=33
+ROW suite=reduce row='reduce sum_keepdims n=1024' ours=231.90 bare=156.10 diff=75.49 aa=0.59 limit= valid=true gate=REPORT mhz=2975.9/2975.7-2976.0 samples=2
+ROW suite=reduce row='reduce sum_strided n=64' ours=950.94 bare=147.10 diff=803.41 aa=0.43 limit= valid=true gate=REPORT mhz=2977.8/2976.9-2978.7 samples=12
+run wall_s=0.124 rows=6
+ROW suite=indexing row='indexing slice_step2 n=4' ours=182.17 bare=98.41 diff=83.52 aa=0.31 limit=60 valid=true gate=FAIL mhz=2976.3/2975.4-2978.5 samples=27
+ROW suite=indexing row='indexing slice_step2 n=64' ours=197.16 bare=108.20 diff=88.93 aa=0.33 limit= valid=true gate=REPORT mhz=2977.2/2977.0-2977.8 samples=5
+ROW suite=indexing row='indexing slice_step2 n=1024' ours=413.28 bare=335.79 diff=77.29 aa=1.10 limit= valid=true gate=REPORT mhz=2980.8/2978.5-2981.7 samples=4
+ROW suite=indexing row='indexing slice_step2 n=16384' ours=3004.15 bare=2913.93 diff=90.25 aa=1.25 limit= valid=true gate=REPORT mhz=2979.6/2979.0-2980.4 samples=14
+ROW suite=indexing row='indexing slice_step2 n=262144' ours=46009.60 bare=46133.50 diff=50.90 aa=398.10 limit= valid=true gate=REPORT mhz=2973.8/2970.7-2975.6 samples=53
+ROW suite=indexing row='indexing slice_strided_in n=64' ours=412.29 bare=108.70 diff=303.42 aa=0.50 limit= valid=true gate=REPORT mhz=2976.5/2975.5-2978.5 samples=6
+run wall_s=0.136 rows=6
+ROW suite=structural row='structural reshape n=4' ours=180.87 bare=106.71 diff=75.31 aa=0.13 limit=60 valid=true gate=FAIL mhz=2977.4/2976.0-2981.5 samples=29
+ROW suite=structural row='structural reshape n=64' ours=194.73 bare=113.43 diff=81.36 aa=0.10 limit= valid=true gate=REPORT mhz=2977.8/2977.1-2978.2 samples=4
+ROW suite=structural row='structural reshape n=1024' ours=239.40 bare=190.30 diff=48.99 aa=0.31 limit= valid=true gate=REPORT mhz=2978.6/2978.5-2979.4 samples=3
+ROW suite=structural row='structural reshape n=16384' ours=2108.18 bare=2074.43 diff=34.02 aa=8.27 limit= valid=true gate=REPORT mhz=2978.0/2977.4-2979.4 samples=10
+ROW suite=structural row='structural reshape n=262144' ours=53463.30 bare=53575.30 diff=486.10 aa=752.00 limit= valid=true gate=REPORT mhz=2974.3/2971.7-2975.8 samples=60
+ROW suite=structural row='structural reshape_strided_in n=64' ours=482.62 bare=298.79 diff=183.76 aa=0.70 limit= valid=true gate=REPORT mhz=2977.5/2976.1-2978.7 samples=12
+run wall_s=0.251 rows=7
+ROW suite=softmax row='softmax softmax n=4' ours=199.43 bare=114.95 diff=84.73 aa=0.77 limit=60 valid=true gate=FAIL mhz=2974.8/2973.3-2976.7 samples=31
+ROW suite=softmax row='softmax softmax n=64' ours=246.36 bare=169.43 diff=77.06 aa=0.76 limit= valid=true gate=REPORT mhz=2977.7/2976.5-2978.3 samples=6
+ROW suite=softmax row='softmax softmax n=1024' ours=1137.16 bare=1118.36 diff=19.42 aa=26.02 limit= valid=true gate=REPORT mhz=2975.5/2974.7-2976.5 samples=7
+ROW suite=softmax row='softmax softmax n=16384' ours=23195.30 bare=23329.20 diff=-224.00 aa=409.90 limit= valid=true gate=REPORT mhz=2975.3/2974.4-2975.8 samples=26
+ROW suite=softmax row='softmax softmax n=262144' ours=392637.33 bare=394424.33 diff=-1923.33 aa=3523.00 limit= valid=true gate=REPORT mhz=2975.4/2973.6-2977.0 samples=134
+ROW suite=softmax row='softmax softmax_masked n=64' ours=356.85 bare=176.80 diff=180.10 aa=0.56 limit= valid=true gate=REPORT mhz=2977.0/2976.6-2978.0 samples=8
+ROW suite=softmax row='softmax softmax_strided_in n=64' ours=724.81 bare=168.59 diff=556.05 aa=0.36 limit= valid=true gate=REPORT mhz=2977.5/2976.5-2978.0 samples=10
+run wall_s=0.569 rows=6
+ROW suite=norm row='norm layer_norm n=4' ours=157.32 bare=81.79 diff=75.47 aa=0.11 limit=60 valid=true gate=FAIL mhz=2975.4/2974.2-2979.6 samples=23
+ROW suite=norm row='norm layer_norm n=64' ours=255.23 bare=166.53 diff=88.66 aa=0.30 limit= valid=true gate=REPORT mhz=2977.4/2976.9-2978.3 samples=7
+ROW suite=norm row='norm layer_norm n=1024' ours=1372.75 bare=1286.16 diff=88.30 aa=4.50 limit= valid=true gate=REPORT mhz=2978.0/2977.2-2979.6 samples=15
+ROW suite=norm row='norm layer_norm n=16384' ours=20347.35 bare=20211.10 diff=123.97 aa=26.47 limit= valid=true gate=REPORT mhz=2977.0/2976.0-2978.5 samples=91
+ROW suite=norm row='norm layer_norm n=262144' ours=323685.70 bare=323150.70 diff=723.90 aa=468.90 limit= valid=true gate=REPORT mhz=2975.3/2973.6-2977.0 samples=365
+ROW suite=norm row='norm layer_norm_strided_in n=64' ours=784.57 bare=166.43 diff=608.51 aa=0.30 limit= valid=true gate=REPORT mhz=2979.0/2978.1-2979.4 samples=11
+run wall_s=15.331 rows=10
+ROW suite=contraction row='matmul 16x16 bare=one_item' ours=509.74 bare=208.15 diff=301.20 aa=0.30 limit= valid=true gate=REPORT mhz=2978.6/2978.2-2979.8 samples=7
+ROW suite=contraction row='matmul 16x16 bare=plan' ours=505.79 bare=348.14 diff=157.25 aa=8.84 limit= valid=true gate=REPORT mhz=2979.3/2978.6-2980.1 samples=9
+ROW suite=contraction row='matmul 2x2 bare=one_item' ours=239.22 bare=18.91 diff=220.30 aa=0.01 limit= valid=true gate=REPORT mhz=2974.6/2973.5-2976.5 samples=16
+ROW suite=contraction row='matmul 2x2 bare=plan' ours=240.25 bare=123.00 diff=116.70 aa=1.43 limit=60 valid=true gate=FAIL mhz=2977.7/2976.7-2979.0 samples=34
+ROW suite=contraction row='matmul 4x4 bare=one_item' ours=296.42 bare=22.93 diff=273.49 aa=0.01 limit= valid=true gate=REPORT mhz=2976.2/2975.3-2977.6 samples=10
+ROW suite=contraction row='matmul 4x4 bare=plan' ours=296.14 bare=137.75 diff=158.37 aa=7.25 limit= valid=true gate=REPORT mhz=2978.3/2977.1-2979.9 samples=20
+ROW suite=contraction row='matmul 8x8 bare=one_item' ours=446.65 bare=129.54 diff=316.87 aa=0.22 limit= valid=true gate=REPORT mhz=2978.6/2977.7-2979.4 samples=12
+ROW suite=contraction row='matmul 8x8 bare=plan' ours=446.07 bare=271.91 diff=176.47 aa=1.42 limit= valid=true gate=REPORT mhz=2978.9/2977.7-2980.1 samples=18
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=one_item' ours=376.74 bare=65.96 diff=310.76 aa=0.12 limit= valid=true gate=REPORT mhz=2978.2/2977.4-2979.3 samples=33
+ROW suite=contraction row='matmul alt_2x2_3x2 bare=plan' ours=383.15 bare=198.85 diff=185.44 aa=3.76 limit= valid=true gate=REPORT mhz=2978.5/2977.3-2979.2 samples=55
+power: boost=0 (per-cpu, 16 CPUs; whole_host=0) scaling_max_freq=3000000 (16 CPUs) governor=performance (16 CPUs)
+cell done job=11188 wall_s=359 end=2027-01-02T05:59:45+00:00

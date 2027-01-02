@@ -63,7 +63,7 @@ All six suites run in every launch. Five launches per arm per cell: 70 harvested
 | cell | 1t | 11188 | afterok:11187 | 00:15:00 | 11500 | COMPLETED | 0:0 | 00:06:01 |
 
   Logs in `logs/` (`build.<id>.log`, `build.meta.txt`, `cell-1t.<id>.log`, `test-only.log`); raw results in `results/cells-t1-<cell id>/`; scripts in `scripts/`.
-- **Launches (AB pairing):** 5 launches per arm per cell; BEFORE and AFTER are paired in the same job, alternating in 5 rounds (`A B A B A B A B A B`, meta `order=AB-1` for BEFORE and `AB-2` for AFTER; A=BEFORE, B=AFTER).
+- **Launches (5 launches per arm, alternating AB):** BEFORE and AFTER are paired in the same job, alternating in 5 rounds (`A B A B A B A B A B`, meta `order=AB-1` for BEFORE and `AB-2` for AFTER; A=BEFORE, B=AFTER).
 - **Pin:** 1T `taskset -c 0`; **plain environment:** the six thread-limit variables (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `BLIS_NUM_THREADS`, `RAYON_NUM_THREADS`, `NUMEXPR_NUM_THREADS`) unset.
 - **Idle gate:** 3 s (`BENCHMARK_IDLE_WINDOW_SECONDS=3`, `BENCHMARK_IDLE_MAX_BUSY=0.05`) before every launch.
 - **Work folder:** `~/work/p454.3b-3541-d9e97e48` on evo2. Scripts start with `cd "$SLURM_SUBMIT_DIR"` and were submitted from the work folder; results and logs copied into this probe directory.
