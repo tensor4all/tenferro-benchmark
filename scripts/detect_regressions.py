@@ -81,23 +81,39 @@ def _extract_hostname(data: dict) -> tuple[list[str], str | None]:
 
 def load_run(run_dir: Path) -> dict:
     rows = {}
+    sampled_threads: list[str] = []
+    seen_threads: set[str] = set()
     for path in sorted(run_dir.glob("samples_t*.jsonl")):
+        had_rows = False
         for line in path.read_text().splitlines():
             if line.strip():
                 row = json.loads(line)
                 row["per_op"] = _per_op(row)
                 rows[_key(row)] = row
+                had_rows = True
+        if had_rows:
+            suffix = path.stem[len("samples_t"):]
+            if suffix and suffix not in seen_threads:
+                seen_threads.add(suffix)
+                sampled_threads.append(suffix)
     parts = [json.loads(p.read_text()) for p in sorted(run_dir.glob("case_status_t*.json"))]
     status = cs.merge_case_status(parts) if parts else None
     if status is None and (run_dir / "case_status.json").exists():
         status = json.loads((run_dir / "case_status.json").read_text())
     meta = {}
-    meta_paths = sorted(run_dir.glob("run_t*.yaml"))
-    if not meta_paths and (run_dir / "run.yaml").exists():
-        meta_paths = [run_dir / "run.yaml"]
+    thread_meta_paths = sorted(run_dir.glob("run_t*.yaml"))
+    use_legacy_single_meta = not thread_meta_paths and (run_dir / "run.yaml").exists()
+    meta_paths = [run_dir / "run.yaml"] if use_legacy_single_meta else thread_meta_paths
     observed_hosts: set[str] = set()
     file_host_map: dict[str, list[str]] = {}
     missing_hostname_files: list[str] = []
+    missing_metadata_files: list[str] = []
+    if not use_legacy_single_meta:
+        present_meta_names = {p.name for p in thread_meta_paths}
+        for thread in sampled_threads:
+            expected_meta = f"run_t{thread}.yaml"
+            if expected_meta not in present_meta_names:
+                missing_metadata_files.append(expected_meta)
     hostname_conflicts: list[str] = []
     for path in meta_paths:
         data = yaml.safe_load(path.read_text())
@@ -136,6 +152,7 @@ def load_run(run_dir: Path) -> dict:
     meta["hostnames"] = distinct_hosts
     meta["hostname"] = distinct_hosts[0] if len(distinct_hosts) == 1 else None
     meta["missing_hostname_files"] = missing_hostname_files
+    meta["missing_metadata_files"] = missing_metadata_files
     meta["hostname_conflicts"] = hostname_conflicts
     meta["hostname_conflict"] = "; ".join(hostname_conflicts) if hostname_conflicts else None
     if status is not None:
@@ -302,6 +319,15 @@ def confirm(config: dict, paired: dict, aa: dict | None) -> tuple[list[dict], li
         run_hosts = meta.get("hostnames", ())
         hostnames.update(run_hosts)
         if declared_host is not None:
+            for missing_meta in meta.get("missing_metadata_files", ()):
+                host_errors.append({
+                    "kind": "CHANGED_BASELINE",
+                    "case": case_label,
+                    "detail": (
+                        f"{missing_meta}: missing metadata file; "
+                        f"cannot verify against declared host {declared_host!r}"
+                    ),
+                })
             if not run_hosts:
                 host_errors.append({
                     "kind": "CHANGED_BASELINE",

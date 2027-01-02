@@ -493,6 +493,133 @@ class ConfirmTest(unittest.TestCase):
         self.assertIn("no recorded hostname", out)
         self.assertEqual(json.loads(json_out.read_text())["timing"], [])
 
+    def test_multithread_absent_metadata_file_is_refused_when_host_is_declared_in_confirm(self):
+        pdir = self.tmp / "p_mt_absent_meta"
+        pdir.mkdir()
+        order = [(1, "baseline"), (1, "candidate"), (2, "candidate"), (2, "baseline")]
+        entries = []
+        for rnd, arm in order:
+            name = f"r{rnd:02d}_{arm}"
+            write_multithread_run(
+                pdir / name,
+                {
+                    1: ([row(KEY_A_T1, 1000, workers=1, threads=1)], "EVO-X2"),
+                    4: ([row(KEY_A, 1000 if arm == "baseline" else 1010, workers=4, threads=4)], "EVO-X2"),
+                },
+                tenferro=BASE if arm == "baseline" else CAND,
+            )
+            entries.append({"round": rnd, "arm": arm, "dir": name})
+        (pdir / "plan.json").write_text(json.dumps({"order": entries, "threads": [1, 4]}))
+        # Delete the 4-thread metadata file while leaving 4-thread samples intact.
+        (pdir / "r02_candidate" / "run_t4.yaml").unlink()
+        aa_same = paired(
+            self.tmp / "aa_mt_absent_meta",
+            ("a", "b"),
+            lambda arm, r: [row(KEY_A, 1000, noise=0.01)],
+            tenferro={"a": BASE, "b": BASE},
+            hostnames={"a": "EVO-X2", "b": "EVO-X2"},
+        )
+        cfg = declared_config(
+            self.tmp / "c_mt_absent_meta.yaml",
+            host={"target_profile": "evo2-zen5-16c", "hostname": "EVO-X2", "affinity": "allocated", "provider": "faer"},
+            threads=[1, 4],
+        )
+        json_out = self.tmp / "confirm_mt_absent_meta.json"
+        code, out = run(
+            "confirm",
+            "--config",
+            cfg,
+            "--paired-dir",
+            pdir,
+            "--aa-dir",
+            aa_same,
+            "--json",
+            json_out,
+        )
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("run_t4.yaml", out)
+        self.assertNotIn("NO_CHANGE", out)
+        self.assertEqual(json.loads(json_out.read_text())["timing"], [])
+
+        # A canonical run.yaml copy alongside run_t1.yaml must not mask an absent run_t4.yaml.
+        (pdir / "r02_candidate" / "run.yaml").write_text(
+            (pdir / "r02_candidate" / "run_t1.yaml").read_text()
+        )
+        json_with_run_yaml = self.tmp / "confirm_mt_absent_meta_with_run_yaml.json"
+        code, out = run(
+            "confirm",
+            "--config",
+            cfg,
+            "--paired-dir",
+            pdir,
+            "--aa-dir",
+            aa_same,
+            "--json",
+            json_with_run_yaml,
+        )
+        self.assertEqual(code, 2, out)
+        self.assertIn("CHANGED_BASELINE", out)
+        self.assertIn("run_t4.yaml", out)
+        self.assertNotIn("NO_CHANGE", out)
+        self.assertEqual(json.loads(json_with_run_yaml.read_text())["timing"], [])
+
+    def test_legacy_single_run_yaml_format_is_preserved_in_confirm(self):
+        def _write_legacy_paired(root, arms, hostname):
+            root.mkdir(parents=True)
+            order = [(1, arms[0]), (1, arms[1]), (2, arms[1]), (2, arms[0])]
+            entries = []
+            for rnd, arm in order:
+                name = f"r{rnd:02d}_{arm}"
+                rdir = root / name
+                write_run(
+                    rdir,
+                    [row(KEY_A, 1000 if arm != "candidate" else 1010, noise=0.01)],
+                    tenferro=BASE if arm != "candidate" else CAND,
+                    hostname=hostname,
+                )
+                # Convert to legacy single-file metadata/status layout (run.yaml + case_status.json).
+                (rdir / "run_t4.yaml").rename(rdir / "run.yaml")
+                (rdir / "case_status_t4.json").rename(rdir / "case_status.json")
+                entries.append({"round": rnd, "arm": arm, "dir": name})
+            (root / "plan.json").write_text(json.dumps({"order": entries, "threads": [4]}))
+            return root
+
+        pdir_host = _write_legacy_paired(self.tmp / "p_legacy_host", ("baseline", "candidate"), "EVO-X2")
+        aa_host = _write_legacy_paired(self.tmp / "aa_legacy_host", ("a", "b"), "EVO-X2")
+        cfg_host = declared_config(
+            self.tmp / "c_legacy_host.yaml",
+            host={"target_profile": "evo2-zen5-16c", "hostname": "EVO-X2", "affinity": "allocated", "provider": "faer"},
+        )
+        code, out = run(
+            "confirm",
+            "--config",
+            cfg_host,
+            "--paired-dir",
+            pdir_host,
+            "--aa-dir",
+            aa_host,
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("NO_CHANGE", out)
+
+        # Legacy single-file runs without recorded hostnames keep working when no host is declared.
+        pdir_nohost = _write_legacy_paired(self.tmp / "p_legacy_nohost", ("baseline", "candidate"), None)
+        aa_nohost = _write_legacy_paired(self.tmp / "aa_legacy_nohost", ("a", "b"), None)
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import detect_regressions  # noqa: E402
+
+        cfg_data = yaml.safe_load(cfg_host.read_text())
+        cfg_data["host"] = {"target_profile": "amd-cpu", "hostname": None, "affinity": "none", "provider": "faer"}
+        findings, verdicts = detect_regressions.confirm(
+            cfg_data,
+            detect_regressions.load_paired(pdir_nohost),
+            detect_regressions.load_paired(aa_nohost),
+        )
+        self.assertEqual(findings, [])
+        self.assertEqual(len(verdicts), 1)
+        self.assertEqual(verdicts[0]["verdict"], "NO_CHANGE")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -70,7 +70,8 @@ so nothing stays resident there. Bench host settings (SSH route, expected
 hostname, and work root) come from `campaign_toolkit/hosts.yaml` (default
 `evo2`, with `--host <name>` and `--ssh-route <route>` supported by
 `submit_cells.sh`, `wait_cells.sh`, `aggregate_cells.sh`, and
-`submit_perf_cells.sh`). Weekly runs stay on `evo2` (the default job prefix
+`submit_perf_cells.sh`; an unregistered `--ssh-route` also requires
+`--host <name>`). Weekly runs stay on `evo2` (the default job prefix
 `tenferro-evo2-` does not move with `--host`), and before/after comparisons
 (`scripts/detect_regressions.py` and `campaign-toolkit`'s `compare_runs`) refuse
 runs recorded on different hosts:
