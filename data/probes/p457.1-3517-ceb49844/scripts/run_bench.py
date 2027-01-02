@@ -99,9 +99,12 @@ def dump_host_facts(out_path: Path) -> None:
         pass
 
     lines.append("=== source_revisions ===")
+    manifest_path = JOB_DIR / "manifest.json"
+    if manifest_path.exists():
+        lines.append(manifest_path.read_text().strip())
     for rel in ["src/tenferro-rs-main", "src/tenferro-rs-pr3529", "src/t4a-private-gemm-x86-71"]:
         repo = JOB_DIR / rel
-        if repo.exists():
+        if (repo / ".git").exists():
             try:
                 sha = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
             except Exception as exc:
@@ -238,10 +241,12 @@ def main() -> None:
         for build in BUILDS:
             run_cell(build, shape, 60, 3, out_tsv)
 
-    # Stage 4: 1-thread baseline & scaling across hero + controls (repeats=3)
-    for shape in CONTROL_SHAPES + [HERO_SHAPE]:
+    # Stage 4: 1-thread baseline & scaling across controls (repeats=3) and hero (repeats=2, fwd+rev)
+    for shape in CONTROL_SHAPES:
         for build in BUILDS:
             run_cell(build, shape, 1, 3, out_tsv)
+    for build in BUILDS:
+        run_cell(build, HERO_SHAPE, 1, 2, out_tsv)
 
     print(f"[{ts()}] FULL RUN COMPLETE: {out_tsv}", flush=True)
 

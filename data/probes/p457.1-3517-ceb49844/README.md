@@ -35,13 +35,13 @@ across all four requested arms (`a_dot_fresh`, `b_dot_into`, `c_panels_into`, `d
 Following `PERFORMANCE_TIPS.md#performance-gated-experiment-protocol`:
 
 1. **Timing boundary:**
-   - Untimed setup: `CpuEngine` / `Pool` creation, tiny `64×64×64` pool warmup, deterministic synthetic `A` (`m×k`) and `B` (`k×n`, 1-thread first-touch) allocation, reference product `C_ref` via `colmat::matmul`, and pre-touched `C_work` allocation.
+   - Untimed setup: `CpuEngine` / `Pool` creation, target-`(m, k)` warmup of `d`, `b`, and `c` (so every worker thread's `SERIAL_ENGINE` and `t4a-private-gemm-x86` packing buffers are initialized before `rep 0`), deterministic synthetic `A` (`m×k`) and `B` (`k×n`, 1-thread first-touch) allocation, reference product `C_ref` via `colmat::matmul`, and pre-touched `C_work` allocation.
    - Between timed repeats of `b`, `c`, `d`, `C_work` is filled with a finite sentinel (`1.23456789e9`) outside the timer to keep all pages physically backed while ensuring every element is overwritten.
    - Inside the timer: only the declared operation (including fresh output allocation for `a_dot_fresh` after `engine.reset_buffer_pool()`) and completion synchronization.
    - One cell (`build × shape × threads`) per process invocation so all OS memory/allocations are freed cleanly between cells.
 2. **Repetition and pairing:**
    - Each cell alternates arm order (`fwd`: `a, b, c, d`; `rev`: `d, c, b, a`) across repeats.
-   - `repeats = 5` for all multi-thread cells (`8, 16, 32, 60T`) on hero and control shapes; `repeats = 3` for `1T` cells and the `500x65x250000` 60T boundary control.
+   - `repeats = 5` for all multi-thread cells (`8, 16, 32, 60T`) on hero and control shapes; `repeats = 3` for `1T` controls and the `500x65x250000` 60T boundary control; `repeats = 2` (`fwd` + `rev`) for `1T` `500x2000x250000` (~19.2 s/call).
    - Primary summary statistic: median wall time (`med_ms`), IQR (`iqr_ms`), median GF/s, and median `getrusage(RUSAGE_SELF)` minor page faults (`ru_minflt`, cross-checked against `/proc/self/stat` `proc_minflt`).
 3. **Host-noise & validity criteria (predeclared):**
    - `boost == 0`, `governor == performance`, `cpus_allowed == 0-59`.
@@ -72,9 +72,20 @@ Following `PERFORMANCE_TIPS.md#performance-gated-experiment-protocol`:
   - `d_colmat_direct`: direct `colmat::linalg::matmul::matmul` (`Par::Team` / `Par::Seq`) into the same pre-touched destination
 - **Builds:** `v0191`, `main_125a5d6a`, `pr3529_ceb49844`, `main_gemm71`, `pr3529_gemm71` (5 builds × (5 shapes × 5 threads + 1 boundary cell) = 130 process cells × 4 arms).
 
+## Dry-Run Validation (Job `19121`, `keyaki`)
+
+Dry-run job `p457-1-3517-dry` (`lab-job -w keyaki -t 15`, Slurm job `19121`, `COMPLETED` exit `0` in `7m50s`) compiled all 5 release builds from scratch (`405.6 s` total build time) and ran `2000x2000x2000` (square) and `500x2000x4096` (narrow) at `60T` (`repeats=2`, 80 rows):
+
+- Host checks: `keyaki`, `Cpus_allowed_list=0-59`, `boost=0`, `governor=performance`, `mhz_med=1999.9–2000.0 MHz`, `act50=60`.
+- Correctness: `80 / 80` rows exact `max_abs_diff = 0.000000e0`, `max_rel_diff = 0.000000e0`.
+- Early signal at 60T:
+  - `2000x2000x2000` (`7,813` pages): `a_dot_fresh` drops from `124 ms` (`116k` faults = `14.9×`) on `v0191` / `main_125a5d6a` / `main_gemm71` to `21.3 ms` (`7,812` faults = `1.00×`) on `pr3529_ceb49844` / `pr3529_gemm71`; `b_dot_into` stays `19.4–20.3 ms` across all 5 builds (no square regression in `#71`).
+  - `500x2000x4096` (`4,000` pages): `a_dot_fresh` drops from `74 ms` (`77.7k` faults = `19.4×`) on `v0191` / `main_125a5d6a` / `main_gemm71` to `10.8 ms` (`4,000` faults = `1.00×`) on `pr3529_ceb49844` / `pr3529_gemm71`.
+- Harness fix caught by dry run: `c_panels_into` `rep 0` initially faulted per-worker `SERIAL_ENGINE` packing buffers (`35.9k` faults on `rep 0` vs `8` on `rep 1`); fixed before the full run by adding an untimed target-`(m, k)` warmup of `run_arm_c`.
+
 ## Results Table
 
-*Pending harvest of full `keyaki` `lab-job` run (staged in this turn; dry-run validation recorded below once complete).*
+*Full `keyaki` run (`p457-1-3517-full`) submitted detached; harvest turn populates the full tables, lockfiles, and raw rows.*
 
 ## What Is Not Covered
 

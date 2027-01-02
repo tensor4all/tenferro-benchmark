@@ -664,17 +664,23 @@ fn main() {
     let header = "build\tshape\tm\tk\tn\tc_bytes\tc_pages\tthreads\tarm\trepeat\torder\twall_ms\tgflops\tru_minflt\tproc_minflt\tflt_per_page\tmax_abs_diff\tmax_rel_diff\tact50\tcpu_wall\tmhz_med\tmhz_min\tmhz_max\tcpus_allowed\tboost\tgovernor\tloadavg_1m\talloc_behavior\tselected_route";
     let mut out = write_header_if_empty(&out_path, header);
 
-    // Setup (untimed): build engine, warm thread pool with a tiny 64x64x64 matmul,
-    // allocate A, B, C_ref, C_work, and compute reference output C_ref via colmat.
+    // Setup (untimed): build engine, warm thread pool and per-worker SERIAL_ENGINE +
+    // packing buffers at the target (m, k) so lazy allocations never land in rep 0,
+    // then allocate A, B, C_ref, C_work and compute reference output C_ref via colmat.
     let mut engine = build_engine(threads);
     let cfg = dot_config();
 
     {
-        let wa = make_a(64, 64);
-        let wb = make_b_1t(64, 64);
-        let mut wc = make_c_touched(64, 64);
-        let _ = run_arm_d(&mut engine, threads, Shape { m: 64, k: 64, n: 64 }, &wa, &wb, &mut wc);
+        let wm = shape.m.min(500);
+        let wk = shape.k;
+        let wn = shape.n.min((3 * threads * 32).max(64)).max(1);
+        let wshape = Shape { m: wm, k: wk, n: wn };
+        let wa = make_a(wm, wk);
+        let wb = make_b_1t(wk, wn);
+        let mut wc = make_c_touched(wm, wn);
+        let _ = run_arm_d(&mut engine, threads, wshape, &wa, &wb, &mut wc);
         let _ = run_arm_b(&mut engine, &wa, &wb, &mut wc, &cfg);
+        let _ = run_arm_c(&mut engine, threads, wshape, &wa, &wb, &mut wc, &cfg);
     }
 
     let a = make_a(shape.m, shape.k);

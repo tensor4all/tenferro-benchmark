@@ -1,0 +1,14 @@
+{
+  "probe": "p457.1-3517-ceb49844",
+  "issue": "tensor4all/tenferro-rs#3517",
+  "repairs": [
+    "tensor4all/tenferro-rs#3527 (PR #3529)",
+    "tensor4all/t4a-private-gemm-x86#71 (prototype/71-first-touch)"
+  ],
+  "revisions": {
+    "v0191": "crates.io:tenferro-cpu=0.19.1,tenferro-tensor=0.19.1,cpueinsum=0.21.0,tcontract=0.23.0,colmat=0.37.1,threadteam=0.7.6,t4a-private-gemm-x86=0.1.35",
+    "tenferro-rs-main": "125a5d6a03eb3631ade7340828cff7076421f0e7",
+    "tenferro-rs-pr3529": "ceb498444097f5a8b0bc3e494ea614bfcddf5666",
+    "t4a-private-gemm-x86-71": "ca46e8966ba9e8b710097c7421111ec6fdc6184b"
+  }
+}
