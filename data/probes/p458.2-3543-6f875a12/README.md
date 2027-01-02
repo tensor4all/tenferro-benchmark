@@ -53,7 +53,7 @@ All 8 jobs ran on `EVO-X2` (`NumCPUs=16`, partition `perf`, `--exclusive`) on 20
 
 ## Dry run
 
-**PASS** (job `11225`, `p458.2-dry`, `COMPLETED`, exit `0:0`, `00:00:05`; see `logs/dry-11225.log`). Verified one 1T `after` launch for `short` (`rehearsal/short-t1.csv`: 22 lines = header + 21 rows) and one for `large` (`rehearsal/large-t1.csv`: 19 lines = header + 18 rows; 41 lines total) on `measured=0`, `observer=8,9,10,11,12,13,14,15` under the same class A idle and power gates.
+**PASS** (job `11225`, `p458.2-dry`, `COMPLETED`, exit `0:0`, `00:00:05`). Verified one 1T `after` launch for `short` and one for `large` on `measured=0`, `observer=8,9,10,11,12,13,14,15` under the same class A idle and power gates. The dry-run CSVs (`rehearsal/short-t1.csv`, 22 lines = header + 21 rows; `rehearsal/large-t1.csv`, 19 lines = header + 18 rows; 41 lines total) are untracked run outputs excluded by `.gitignore`; `logs/dry-11225.log` is the retained evidence recording these line counts.
 
 ## Harvest and row counts
 
